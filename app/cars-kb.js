@@ -105,7 +105,7 @@
       zh: ['刹车有异响', '刹车关系到人身安全。这里只教你判断有多急，不建议自己拆。', ['只在雨后或久停后的头几脚轻响，很快消失，通常正常。', '持续的尖锐声，多半是刹车片上的磨损提示片碰到了刹车盘。尽快预约检查。', '低沉的金属摩擦声，说明刹车片可能磨光了。不要再开，叫拖车或就近维修。', '送修时说明声音是哪个车轮、什么车速、踩不踩刹车时出现。']],
       en: ['Brakes make noise', 'Brakes are safety-critical. This only helps you judge urgency. We do not suggest taking them apart.', ['A light noise for the first few stops after rain or long parking that goes away is usually normal.', 'A steady high squeal is usually the wear tab touching the disc. Book an inspection soon.', 'A deep metal grinding means the pads may be gone. Do not drive on. Tow it or use the nearest shop.', 'Tell the shop which wheel, what speed, and whether you were braking.']] },
     { id: 'brakelight', parts: ['brake', 'dash'], src: ['hind', 'camry', 'leak'], pro: 1,
-      kw: '刹车灯亮|刹车警告灯|制动灯|刹车故障灯|刹车油|刹车液|制动液|刹车软|刹车变软|刹车踏板软|手刹灯|abs|brake light on|brake warning|brake+light+dash|red brake|brake fluid|spongy|soft pedal|soft brake|parking brake light',
+      kw: '刹车灯亮|刹车警告灯|制动灯|刹车故障灯|刹车油|刹车液|制动液|刹车软|刹车变软|刹车踏板软|手刹灯|abs|brake light on|brake light is on|brake light came on|brake warning|brake+light+dash|red brake|brake fluid|spongy|soft pedal|soft brake|parking brake light',
       zh: ['刹车警告灯亮或踏板变软', '红色刹车灯可能是制动液不足或制动系统故障。', ['确认驻车制动已完全松开。', '灯还亮：立刻减速，找安全的地方停车。', '停稳后踩踏板。踩下去发软、没阻力，或比平时低很多，不要再开，叫拖车。', '踏板感觉正常，看制动液壶液位。低于下限说明刹车片磨损或有泄漏，不要只补液了事。', '规定的制动液是 {brake}。加错类型会损坏制动系统，交给维修人员处理。', '只有黄色 ABS 灯亮，普通刹车通常还在，但要小心驾驶并尽快检查。']],
       en: ['Brake warning light or soft pedal', 'A red brake light can mean low brake fluid or a brake system fault.', ['Check that the parking brake is fully released.', 'Still lit: slow down now and stop somewhere safe.', 'Once stopped, press the pedal. If it is soft, has no resistance or sits much lower than usual, do not drive. Call a tow.', 'If the pedal feels normal, look at the brake fluid level. Below the low mark means worn pads or a leak, so topping up alone is not a fix.', 'The specified fluid is {brake}. The wrong type damages the system, so leave it to a technician.', 'With only the yellow ABS light, normal braking is usually still there. Drive gently and have it checked soon.']] },
     { id: 'srs', parts: ['dash'], src: ['camry'], pro: 1,
@@ -125,7 +125,7 @@
       zh: ['前大灯不亮', '一边不亮多半是灯泡，两边都不亮先看保险丝和开关。', ['把灯光开关从自动拨到大灯位置，确认不是设置问题。', '两边都不亮，关闭电源后按“保险丝”步骤检查。', '只有一边不亮，查手册看是灯泡还是 LED。LED 大灯通常要换总成，交给经销商。', '是可换灯泡的话，先关灯并放凉。换同型号的，手指不要碰玻璃部分。', '换完打开近光和远光各试一次。夜间大灯不亮时不要上路。']],
       en: ['Headlight out', 'One side is usually the bulb. Both sides: check the fuse and switch first.', ['Turn the light switch from auto to headlights on, to rule out a setting.', 'Both out: switch the car off and follow the fuse steps.', 'One out: check your manual for bulb or LED. LED headlights are usually replaced as a unit by a dealer.', 'If it takes a bulb, switch off and let it cool. Use the same type and keep fingers off the glass.', 'Test low and high beam. Do not drive at night without headlights.']] },
     { id: 'taillight', parts: ['taillight', 'fuse'], src: ['camry', 'hfuse'],
-      kw: '尾灯|转向灯|刹车灯不亮|刹车灯+不亮|倒车灯|闪得快|闪得很快|转向+快闪|tail light|taillight|turn signal|blinker|brake light+out|brake lights+not|blinking fast|blinks fast|hyperflash|reverse light',
+      kw: '尾灯|转向灯|刹车灯不亮|刹车灯+不亮|倒车灯|闪得快|闪得很快|转向+快闪|tail light|taillight|turn signal|blinker|brake light+out|brake light+stopped|brake lights+not|blinking fast|blinks fast|hyperflash|reverse light',
       zh: ['尾灯、刹车灯或转向灯不亮', '转向灯闪得特别快，通常是其中一个灯泡坏了。', ['请人站在车后，依次试尾灯、刹车灯、转向灯和倒车灯，记下哪一个不亮。', '同一类灯全部不亮，先查保险丝。', '只有一个不亮，查手册看是灯泡还是 LED。LED 坏了通常要换总成。', '换灯泡前先关灯并放凉，换同型号的，装回后再试一次。', '刹车灯全都不亮时不要上路，后车看不到你减速。']],
       en: ['Tail, brake or turn light out', 'A turn signal that blinks unusually fast normally means one bulb is out.', ['Have someone stand behind while you try the tail, brake, turn and reverse lights. Note which one fails.', 'If every light of one kind is out, check the fuse first.', 'If only one is out, check your manual for bulb or LED. A failed LED usually means a new unit.', 'Before changing a bulb, switch off and let it cool. Fit the same type and test again.', 'Do not drive with no brake lights at all. Drivers behind cannot see you slowing.']] },
     { id: 'fuse', parts: ['fuse', 'dash'], src: ['camry', 'rav4', 'hfuse', 'rogue'], gas: 1,
@@ -174,16 +174,29 @@
       en: ['Open and close the hood', 'Park and let things cool before checking anything under the hood.', ['Shift to Park, set the parking brake, switch off and let it cool.', 'Pull the hood release from the driver\'s seat. Your manual shows where.', 'At the front, move the second latch through the gap, lift the hood and secure it.', 'Before closing, make sure no tools or rags are left inside.', 'Tug it upward to check it is locked. Do not drive if it is not.']] }
   ];
 
-  // Situations where the page must stop giving steps.
-  const DANGER = /冒烟|冒黑烟|冒白烟|着火|起火|自燃|火苗|烧焦|焦味|糊味|(很重|浓|强烈|一股|有|闻到)[^，。]{0,4}汽油味|漏汽油|汽油漏|触电|橙色.{0,3}(线|电缆)|刹车.{0,5}(失灵|没反应|踩到底|没用|没有了)|踩刹车没|刹不住|刹不了|没有刹车|方向盘.{0,4}(锁死|失灵|打不动)|(高压电池|动力电池|底盘电池).{0,8}(撞|破|进水|漏|鼓|受损|泡)|泡水|水淹|一氧化碳|头晕.{0,6}尾气|气囊.{0,4}(爆|弹)|(电瓶|电池).{0,4}(鼓包|鼓起|鼓了|漏液|裂开|裂了|冒烟)|\bsmok(e|ing)\b|on fire|caught fire|catch fire|flames|burning (smell|plastic|rubber|wire)|smell.{0,14}burn|(smell|leak).{0,14}(gas|gasoline|petrol|fuel)\b|(gas|gasoline|petrol|fuel) (leak|smell)|electric shock|orange cable|orange wire|brakes?.{0,14}(fail|failed|gone|not work|don't work|do not work|stopped working|to the floor)|no brakes|can't stop the car|won't stop when|steering.{0,10}(locked|failed|gone)|(high.voltage|traction|main) battery.{0,14}(damage|hit|leak|punctur|swoll|flood)|battery.{0,12}(swollen|swelling|bulging|leaking|cracked)|flooded|submerged|carbon monoxide|airbags? (deployed|went off)/i;
+  // Emergencies with their own first action, checked in this order. app.js holds the wording under the same names.
+  const KINDS = [
+    ['swallow', /吞.{0,8}电池|电池.{0,10}(吞|咽)|(吃了|吃掉|吃下).{0,6}电池|swallow.{0,25}batter|batter.{0,25}swallow|\bate .{0,12}batter/i],
+    ['crush', /千斤顶.{0,6}(倒|滑|塌|掉|歪|断)|(压|困|夹|卡)(在|到|住)?.{0,3}(车下|车底)|(车下|车底).{0,4}(压|困|夹)|被车.{0,2}压|车.{0,3}(掉|砸|压).{0,4}(人|身上|腿|手|脚)|(trapped|pinned|crushed)\b.{0,14}\b(under|beneath|by|below)|(someone|somebody|person|child|kid|man|woman|he|she|i|i'm|arm|leg|hand|foot).{0,14}stuck under|(fell|slipped|came|slid|rolled) off (the |a |its |my )?jack|\bjack\b.{0,12}(slipped|slipping|collapsed|collapsing|failed|fell|tipp|gave way)/i],
+    ['exhaust', /一氧化碳|(尾气|废气).{0,10}(头晕|头疼|头痛|恶心|想吐|进车|进了车|进到车|车里|车内)|(头晕|头疼|头痛|恶心|想吐).{0,12}(尾气|废气)|车(里|内).{0,8}(尾气|废气)|carbon monoxide|(exhaust|fumes).{0,30}(cabin|inside|in the car|in my car|dizzy|headache|nause|sick|sleepy)|(dizzy|headache|nause|sick|sleepy).{0,30}(exhaust|fumes)/i],
+    ['accel', /油门.{0,8}(卡|不回|回不来|弹不回|松不开|收不住)|(自己|自动|突然|一直|失控).{0,3}(加速|往前冲|猛冲)|加速.{0,3}(停不下|失控)|转速.{0,4}自己.{0,3}(升|涨|冲)|(gas|gas pedal|accelerator|throttle|accelerator pedal)( is| got| gets| was| has| seems)?( \w+)? (stuck|sticks|sticking|jammed|jams)|stuck (gas|accelerator|throttle)|(accelerat|speed)\w* (up )?(by itself|on its own|by its own|uncontroll)|(runaway|unintended|uncontrolled) (car|acceleration)|(surges|lunges|surged|lunged) forward/i],
+    ['brake', /刹车.{0,5}(失灵|没反应|踩到底|没用|没有了|没了|不管用|不起作用|坏了|失效|踩空)|刹车.{0,8}(空的|空空|到底了)|踩刹车.{0,3}没|刹不住|刹不了|刹不下|没有刹车|没刹车|制动失(灵|效)|brakes?\b.{0,14}(fail|gone|went out|go out|going out|gave out|giving out|give out|quit|not work|n't work|do not work|not respond|n't respond|stopped|stop working|does nothing|do nothing|to (the )?floor)|no brakes|lost (my |the |all )?brak|(can't|cannot|can not|won't|will not|doesn't|unable to) stop (the car|my car|the truck|when|at all)|car (won't|will not|doesn't) stop\b/i],
+    ['steer', /方向盘?.{0,6}(锁死|锁住|锁了|卡死|卡住|失灵|失控|打不动|转不动|动不了|没反应)|方向.{0,3}(失灵|失控)|转向.{0,3}失(灵|控|效)|steering( wheel)?.{0,12}(lock|fail|gone|stuck|jammed|seized|won't|will not|doesn't|does not|can't|not) ?(turn|move|work|respond|up|ed)?|(can't|cannot|won't) (steer|turn the (steering )?wheel)|lost (my |the |all )?steering/i],
+    ['wheel', /(车轮|轮子|轮胎).{0,3}(掉了|掉下|飞了|飞出|脱落|要掉|快掉)|wheels?.{0,10}(fell off|came off|come off|coming off|falling off|flew off|about to fall)|lost a wheel/i]
+  ];
+  // Everything else where the page must stop giving steps.
+  const DANGER = /冒烟|冒黑烟|冒白烟|着火|起火|自燃|火苗|烧焦|焦味|糊味|(很重|浓|强烈|一股|有|闻到)[^，。]{0,4}汽油味|漏汽油|汽油漏|触电|橙色.{0,3}(线|电缆)|(高压电池|动力电池|底盘电池).{0,8}(撞|破|进水|漏|鼓|受损|泡)|泡水|水淹|气囊.{0,4}(爆|弹)|(电瓶|电池).{0,4}(鼓包|鼓起|鼓了|漏液|裂开|裂了|冒烟)|\bsmok(e|ing)\b|on fire|caught fire|catch fire|flames|burning (smell|plastic|rubber|wire)|smell.{0,14}burn|(smell|leak).{0,14}(gas|gasoline|petrol|fuel)\b|(gas|gasoline|petrol|fuel) (leak|smell)|electric shock|orange cable|orange wire|(high.voltage|traction|main) battery.{0,14}(damage|hit|leak|punctur|swoll|flood)|battery.{0,12}(swollen|swelling|bulging|leaking|cracked)|flooded|submerged|airbags? (deployed|went off)/i;
   // Everyday phrases that contain a danger word but are not one: "will not fire up", spark plugs, burning oil, a draining battery.
-  const calm = q => q.replace(/[’‘]/g, "'").replace(/([打点])不着火/g, '$1不着').replace(/火花塞/g, '点火塞').replace(/(电瓶|电池)漏电/g, '电瓶亏电').replace(/spark ?plugs?/gi, 'ignition plug').replace(/(burning|burns) oil/gi, 'using oil');
+  const calm = q => q.replace(/[’‘]/g, "'").replace(/([打点])不着火/g, '$1不着').replace(/火花塞/g, '点火塞').replace(/(电瓶|电池)漏电/g, '电瓶亏电').replace(/spark ?plugs?/gi, 'ignition plug').replace(/(burning|burns) oil/gi, 'using oil').replace(/shock absorbers?|\bshocks\b/gi, 'dampers');
 
   KB.forEach(e => { e.keys = e.kw.split('|'); });
   function search(question, part, list) {
     const q = calm(question || '');
+    // A brake light is a lamp, not a brake.
+    const k = q.replace(/brake (lights?|lamps?)/gi, 'lamp').replace(/刹车灯/g, '灯');
+    for (const [kind, re] of KINDS) if (re.test(k)) return { danger: true, kind, hits: [] };
     return DANGER.test(q) ? { danger: true, hits: [] } : base.search(q, part, list || KB);
   }
-  const api = { KB, PARTS, S, CHECKED: '2026-12-21', DANGER, search, GAS, EV };
+  const api = { KB, PARTS, S, CHECKED: '2026-12-21', KINDS, DANGER, search, GAS, EV };
   if (typeof module !== 'undefined') module.exports = api; else root.CarAtlas = api;
 })(typeof self !== 'undefined' ? self : this);

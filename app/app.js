@@ -10,17 +10,35 @@
       ask: { who: 'You help car owners with simple checks and basic maintenance.', thing: 'Vehicle (US market)', stop: 'Say when to stop driving and get professional help. Never give do-it-yourself steps for brakes, steering, airbags, fuel lines, AC refrigerant or high-voltage parts, never suggest getting under a car held by a jack, and never suggest opening a hot radiator cap.', off: 'If the problem is not about a car, say this tool cannot help with it.' },
       text: {
         zh: { ph: '例如：早上打不着火', hot: '发动机舱可能很烫。先停稳熄火，等它放凉。风扇可能突然转动，手和衣物要远离。', pro: '这一项需要专业维修。下面只帮你判断有多急、下一步怎么做。', hand: '转给维修人员', handt: '已有的检查没有解决问题。把下面的记录发给经销商或维修人员。',
-          danger: '先停到安全的地方，不要继续开', dangert: '关闭车辆，所有人下车，远离车辆和车流。有明火、烟雾、浓汽油味，或高压电池受损时，不要打开引擎盖，也不要回车里取东西，立即拨打 911 或当地急救电话。刹车或方向失灵时，松开油门，双脚用力踩住刹车，慢慢靠边停下，然后叫拖车。不要再启动，也不要自己修。',
+          danger: '先停到安全的地方，不要继续开', dangert: '关闭车辆，所有人下车，远离车辆和车流。有明火、烟雾、浓汽油味，或高压电池受损时，不要打开引擎盖，也不要回车里取东西，立即拨打 911 或当地急救电话。不要再启动，也不要自己修。',
+          alarm: {
+            swallow: ['误吞纽扣电池：马上去急诊', '不要等症状出现，两小时内就可能严重烧伤食道。立即拨打 911 或赶往急诊。在美国可以同时拨打全国电池误吞热线 1-800-498-8666，按对方指示处理。不要催吐，不要自己决定喂食喂水。带上电池包装或同型号电池。', ['National Capital Poison Center', 'https://www.poison.org/battery']],
+            crush: ['离开车旁。有人被压住，立即拨打 911', '不要把手或身体伸到车下，也不要自己重新顶车去救人，车可能再次落下。让其他人离开，按急救人员的指示做。如果没有人受伤，也不要靠近或去扶车，叫道路救援。'],
+            exhaust: ['马上离开车，到空气新鲜的地方', '废气里的一氧化碳看不见、闻不到，能致命。正在开车就打开所有车窗，尽快安全停车熄火，所有人下车。有人头晕、头痛、恶心或昏迷，立即拨打 911。排气系统修好之前不要再开。', ['Toyota: Camry 2024 manual', 'https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM06291U/OM06291U.pdf']],
+            accel: ['踩住刹车，挂 N，靠边停下', '双脚稳稳用力踩住刹车，不要反复点踩。把挡位挂到 N，发动机转速升高也不要紧。慢慢靠边停下后再熄火。行驶中不要先熄火，否则刹车和转向会失去助力。只有挂不进 N 时，才在尽量减速后长按启动键熄火。停下后不要再开，叫拖车。', ['Toyota: Camry 2024 manual', 'https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM06291U/OM06291U.pdf']],
+            brake: ['松开油门，用力踩住刹车，靠边停下', '双脚稳稳用力踩住刹车，打双闪，换到低挡帮助减速，慢慢靠边停下。行驶中不要熄火，否则会失去助力。停稳后拉驻车制动，再熄火。不要再开，也不要自己修，叫拖车。', ['Honda CR-V 2024 manual', 'https://techinfo.honda.com/rjanisis/pubs/OM/AH/A3A02424IOM/enu/details/131240047-15984.html']],
+            steer: ['行驶中转不动方向：减速，靠边停下', '松开油门，打双闪，双手用力握住方向盘，平稳刹车，慢慢靠边停下。失去助力时方向盘会很重，但通常还能转。停下后不要再开，叫拖车。如果车本来就停着、没有启动，方向盘锁住通常是防盗功能：踩住刹车，一边左右轻转方向盘，一边启动。'],
+            wheel: ['握稳方向盘，慢慢减速停下', '不要急刹，也不要猛打方向。松开油门，让车自己慢下来，停到远离车流的地方，打双闪。所有人下车到安全处，叫拖车。车轮松动时也不要再开。']
+          },
           srcn: '步骤由我们根据来源重新整理，还没有经过维修技师审核。不同年份、配置和市场可能不一样，以你这台车的手册为准。', webn: '由 Claude 联网整理，未经核实。涉及刹车、转向、气囊、燃油或高压电时，请交给专业人员。', 
           note: '3D 图由我们自行绘制，只按轿车、SUV、皮卡和电动车的大致结构示意，不代表真实外观、尺寸或零件位置。车型按 2026 年前三季度美国销量挑选。品牌和型号名称归各自权利人所有，这里只用来说明适用的车辆。我们与这些品牌没有合作或授权关系。',
           gen: '通用步骤，车型和年份不同会有差别', genf: '通用步骤，数值已按这个车型填写', gen0: '通用步骤。选择品牌和车型，可以看到更准确的答案。', own: '按这个车型的厂家资料整理', model: '车型',
-          legal: '仅供参考，不是专业维修建议。按这里的内容操作，风险由你自行承担，我们不承担法律责任。请以车辆手册为准。涉及刹车、转向、气囊、燃油和高压电，请交给专业人员。', recall: '查这台车有没有召回（NHTSA）' },
+          legal: '测试版，仅供参考，不是专业维修建议。按这里的内容操作，风险由你自行承担，我们不承担法律责任。请以车辆手册为准。涉及刹车、转向、气囊、燃油和高压电，请交给专业人员。', recall: '查这台车有没有召回（NHTSA）' },
         en: { ph: 'For example: it will not start in the morning', hot: 'The engine bay can be very hot. Park, switch off and let it cool. The fan can start without warning, so keep hands and clothing clear.', pro: 'This one needs a professional. The steps only help you judge urgency and what to do next.', handt: 'The checks here did not solve it. Send this record to a dealer or technician.',
-          danger: 'Stop somewhere safe and do not keep driving', dangert: 'Switch the car off, get everyone out, and move away from the car and traffic. With flames, smoke, a strong gasoline smell or a damaged high-voltage battery, do not open the hood or go back for belongings. Call 911 or your local emergency number. If brakes or steering fail, lift off the gas, press the brake hard with both feet, ease to the side and stop, then call a tow. Do not restart it or repair it yourself.',
+          danger: 'Stop somewhere safe and do not keep driving', dangert: 'Switch the car off, get everyone out, and move away from the car and traffic. With flames, smoke, a strong gasoline smell or a damaged high-voltage battery, do not open the hood or go back for belongings. Call 911 or your local emergency number. Do not restart it or repair it yourself.',
+          alarm: {
+            swallow: ['Swallowed battery: go to an emergency room now', 'Do not wait for symptoms. It can badly burn the throat within two hours. Call 911 or go straight to an ER. In the US you can also call the National Battery Ingestion Hotline, 1-800-498-8666, and follow their directions. Do not cause vomiting, and do not decide on food or drink yourself. Bring the packaging or a matching battery.', ['National Capital Poison Center', 'https://www.poison.org/battery']],
+            crush: ['Stay clear of the car. If anyone is pinned, call 911 now', 'Do not reach or crawl under the car, and do not try to jack it up again yourself. It can drop a second time. Keep others back and do what the dispatcher says. If nobody is hurt, still stay clear, do not try to steady the car, and call roadside help.'],
+            exhaust: ['Get out of the car and into fresh air', 'Carbon monoxide in exhaust cannot be seen or smelled and can kill. If you are driving, open all windows, stop safely as soon as you can, switch off and get everyone out. If anyone is dizzy, sick, has a headache or passes out, call 911. Do not drive again until the exhaust is repaired.', ['Toyota: Camry 2024 manual', 'https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM06291U/OM06291U.pdf']],
+            accel: ['Hold the brake, shift to N, pull over', 'Press the brake hard and steadily with both feet. Do not pump it. Shift to N, and do not worry if the engine revs. Ease to the side, stop, then switch off. Do not switch off while moving, because you lose power help for brakes and steering. Only if N will not engage, slow down as much as you can and then hold the start button to shut the engine off. Do not drive it again. Call a tow.', ['Toyota: Camry 2024 manual', 'https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM06291U/OM06291U.pdf']],
+            brake: ['Lift off the gas, press the brake hard, pull over', 'Press hard and steadily with both feet, put the hazards on, use a lower gear to help slow down, and ease to the side. Do not switch off while moving, because you lose power assist. Once stopped, set the parking brake and then switch off. Do not drive it or repair it yourself. Call a tow.', ['Honda CR-V 2024 manual', 'https://techinfo.honda.com/rjanisis/pubs/OM/AH/A3A02424IOM/enu/details/131240047-15984.html']],
+            steer: ['Cannot steer while driving: slow down and pull over', 'Lift off the gas, put the hazards on, grip the wheel firmly with both hands, brake smoothly and ease to the side. Without power assist the wheel is very heavy but usually still turns. Do not drive on. Call a tow. If the car was already parked and switched off, a locked wheel is usually the anti-theft lock: hold the brake and turn the wheel gently left and right while starting the car.'],
+            wheel: ['Hold the wheel steady and slow down gently', 'Do not brake hard or steer sharply. Lift off the gas, let the car slow and stop away from traffic with the hazards on. Get everyone to a safe spot and call a tow. Do not drive on a loose wheel either.']
+          },
           srcn: 'Steps are rewritten in our own words and have not been reviewed by a mechanic. Years, trims and markets differ, so your own manual comes first.', webn: 'Put together by Claude from the web and not verified. Leave brakes, steering, airbags, fuel and high voltage to a professional.',
           note: 'The 3D drawing is our own. It shows the general layout of a sedan, SUV, pickup or electric car, not the real look, size or part positions. Models were chosen by US sales in the first three quarters of 2026. Brand and model names belong to their owners and are used only to say which vehicle the steps are for. We are not affiliated with or endorsed by these brands.',
           gen: 'General steps. Details vary by model and year', genf: 'General steps with this model\'s numbers filled in', gen0: 'General steps. Choose a brand and model for a closer answer.', own: 'Based on the maker\'s material for this model',
-          legal: 'For information only, not professional repair advice. You act on it at your own risk and we accept no legal liability. Your owner\'s manual comes first. Leave brakes, steering, airbags, fuel and high voltage to a professional.', recall: 'Check this vehicle for recalls (NHTSA)' }
+          legal: 'Beta. For information only, not professional repair advice. You act on it at your own risk and we accept no legal liability. Your owner\'s manual comes first. Leave brakes, steering, airbags, fuel and high voltage to a professional.', recall: 'Check this vehicle for recalls (NHTSA)' }
       } }
   };
   const T = {
@@ -30,12 +48,12 @@
       solved: '已解决', solvedt: '记下有效的一步，下次可以先试它。', hand: '转给维修人员', handt: '已有的检查没有解决问题。把下面的记录发给厂家或维修人员。', copy: '复制记录', copied: '已复制', copyno: '无法自动复制，请选中文字复制。', again: '重新查找',
       none: '资料库里没有可靠的答案', nonet: '我不会猜。可以换个说法、换一个零件，或联网查找。',
       danger: '立即停用并拔掉电源', dangert: '有冒烟、焦味、火花或触电时，不要继续排查，也不要再通电。如果插头发烫或无法安全靠近，先在配电箱断开这一路电源。起火或有人受伤，请立即拨打当地急救电话。之后联系专业人员检修。如果白雾只从蒸汽棒出来，也没有焦味，那是正常蒸汽。',
-      src: '来源', chk: '查阅于', srcn: '步骤由我们根据来源重新整理。不同机型可能不一样，以你的机型手册为准。', bad: '这条不对', badok: '谢谢提醒。这个版本还不能保存反馈，请先以手册为准。',
+      src: '来源', chk: '查阅于', srcn: '步骤由我们根据来源重新整理，还没有经过维修技师审核。不同机型可能不一样，以你的机型手册为准。', bad: '这条不对', badok: '谢谢提醒。这个版本还不能保存反馈，请先以手册为准。',
       searching: '正在联网查找…', webt: '联网结果', webn: '由 Claude 联网整理，未经核实。涉及拆机、用电或高压时，请先问维修人员。', nosrc: '这次没有返回来源，请不要只凭这段内容动手。', webno: '这里不能直接联网查找，可以打开搜索结果：', weberr: '联网查找没有成功，可以稍后再试，或打开搜索结果：', open: '网页搜索', openb: '用 Google 搜索', need: '请先写下问题，或选一个零件。',
       note: '3D 图由我们自行绘制，只按机型的内部结构示意，不代表真实外观、尺寸或零件位置。品牌和型号名称归各自权利人所有，这里只用来说明适用的机器。我们与这些品牌没有合作或授权关系。',
       kinds: { coffee: '咖啡机', car: '汽车' }, kindl: '种类', jack: '千斤顶只能在平整坚硬的地面上用。不要钻到车下，车里不要留人。', jump: '接错线会产生火花、损坏车辆或伤人。不要在电瓶旁抽烟。', burn: '发动机热的时候，绝对不要打开水箱盖或副水箱盖。', coin: '纽扣电池被误吞会致命，请远离儿童。', oilw: '机油', lugw: '车轮螺母扭矩', coolw: '冷却液', brakew: '制动液', keyw: '钥匙电池', pressw: ['胎压', '看驾驶座门框标签'], basis: '数据来自哪一年的手册', other: '其他年份请以自己的手册为准',
       brand: '品牌', model: '型号', any: '通用（不限型号）', own: '按这个型号的资料整理', gen: '通用步骤，已按这台机器的结构调整', gen0: '通用步骤。选择品牌和型号，可以看到更准确的答案。', specs: '规格来源', unk: '资料未写明',
-      legal: '仅供参考，不是专业维修建议。按这里的内容操作，风险由你自行承担，我们不承担法律责任。请以厂家手册为准，没有把握就找专业人员。', legal2: '仅供参考，我们不承担法律责任。',
+      legal: '测试版，仅供参考，不是专业维修建议。按这里的内容操作，风险由你自行承担，我们不承担法律责任。请以厂家手册为准，没有把握就找专业人员。', legal2: '仅供参考，我们不承担法律责任。',
       heat: { jet: 'ThermoJet 快速加热', coil: '盘管加热', block: '加热块', single: '单锅炉', hx: '热交换锅炉', dual: '双锅炉' }, spec: { pf: '手柄', tank: '水箱', heat: '加热方式', valve: '三通阀' }, grinder: '内置磨豆机', gauges: ['', '压力表', '两个压力表'], autom: '自动奶泡', noload: '3D 模型没能加载。仍然可以在旁边选择零件并查找。', rec: ['Repair Atlas 检查记录', '零件', '问题', '可能原因', '已检查'] },
     en: { sub: 'Click the part that is acting up and say what is wrong.', ex: 'Take apart', xr: 'See through', rs: 'Reset', pick: 'Choose a part', ql: 'What is going wrong?', ph: 'For example: water leaks around the handle', find: 'Find a fix', web: 'Search the web', lang: '中文',
       common: 'Common problems with this part', all: 'Common problems', also: 'It could also be', step: 'Step ', stepx: '', ok: 'That fixed it', next: 'Not fixed, next step', back: 'Previous step', last: 'Tried everything, not fixed',
@@ -43,12 +61,12 @@
       solved: 'Fixed', solvedt: 'Note which step worked so you can try it first next time.', hand: 'Hand over to a technician', handt: 'The checks here did not solve it. Send this record to the manufacturer or a technician.', copy: 'Copy record', copied: 'Copied', copyno: 'Could not copy automatically. Select the text and copy it.', again: 'Start over',
       none: 'No reliable answer in the library', nonet: 'We will not guess. Try other words, another part, or search the web.',
       danger: 'Stop using it and unplug it now', dangert: 'With smoke, a burning smell, sparks or a shock, do not troubleshoot and do not power it on again. If the plug is hot or you cannot reach it safely, cut that circuit at the breaker panel first. For a fire or an injury, call your local emergency number. Then have it checked by a professional. White mist that comes only from the steam wand, with no burning smell, is normal steam.',
-      src: 'Sources', chk: 'checked', srcn: 'Steps are rewritten in our own words from these sources. Models differ, so your own manual comes first.', bad: 'This is wrong', badok: 'Thanks. This version cannot save feedback yet, so go by your manual for now.',
+      src: 'Sources', chk: 'checked', srcn: 'Steps are rewritten in our own words from these sources and have not been reviewed by a technician. Models differ, so your own manual comes first.', bad: 'This is wrong', badok: 'Thanks. This version cannot save feedback yet, so go by your manual for now.',
       searching: 'Searching the web…', webt: 'From the web', webn: 'Put together by Claude from the web and not verified. Ask a technician before opening the machine or working near power or pressure.', nosrc: 'No sources came back this time, so do not act on this text alone.', webno: 'Web answers are not available here. You can open a search instead:', weberr: 'The web search did not work. Try again later, or open a search:', open: 'web search', openb: 'Search Google', need: 'Describe the problem or choose a part first.',
       note: 'The 3D drawing is our own. It shows the internal structure only, not the real look, size or part positions. Brand and model names belong to their owners and are used only to say which machine the steps are for. We are not affiliated with or endorsed by these brands.',
       kinds: { coffee: 'Coffee machines', car: 'Cars' }, kindl: 'Category', jack: 'Use a jack only on firm, level ground. Never get under the car, and leave nobody inside.', jump: 'A wrong connection can cause sparks, damage or injury. No smoking near the battery.', burn: 'Never open a radiator or reservoir cap while the engine is hot.', coin: 'Swallowed coin batteries can kill. Keep them away from children.', oilw: 'Oil', lugw: 'Wheel nut torque', coolw: 'Coolant', brakew: 'Brake fluid', keyw: 'Key battery', pressw: ['Tire pressure', 'see the driver\'s door label'], basis: 'Which manual and year this comes from', other: 'For other years, follow your own manual',
       brand: 'Brand', model: 'Model', any: 'Generic (any model)', own: 'Based on material for this model', gen: 'General steps, adjusted to this machine\'s structure', gen0: 'General steps. Choose a brand and model for a closer answer.', specs: 'Spec sources', unk: 'Not stated in our sources',
-      legal: 'For information only, not professional repair advice. You act on it at your own risk and we accept no legal liability. Your maker\'s manual comes first. If unsure, use a professional.', legal2: 'For information only. We accept no legal liability.',
+      legal: 'Beta. For information only, not professional repair advice. You act on it at your own risk and we accept no legal liability. Your maker\'s manual comes first. If unsure, use a professional.', legal2: 'For information only. We accept no legal liability.',
       heat: { jet: 'ThermoJet fast heater', coil: 'thermocoil', block: 'thermoblock', single: 'single boiler', hx: 'heat exchanger', dual: 'dual boiler' }, spec: { pf: 'portafilter', tank: 'tank', heat: 'heater', valve: 'three-way valve' }, grinder: 'built-in grinder', gauges: ['', 'pressure gauge', 'two pressure gauges'], autom: 'automatic milk frothing', noload: 'The 3D model could not load. You can still choose a part here and search.', rec: ['Repair Atlas check record', 'Part', 'Problem', 'Possible cause', 'Checked'] }
   };
   let st = { cat: 'coffee', lang: 'zh', brand: '', model: '', part: null, q: '', view: 'list', hits: [], id: null, step: 0, ex: 0, xray: false }, scene3 = null, ctl = null, run = 0, specOpen = false;
@@ -97,7 +115,7 @@
   function stopWeb() { run++; if (ctl) { ctl.abort(); ctl = null; } }
   function lookup() {
     const r = search(st.q, st.part, KB());
-    st.step = 0; st.id = null; st.hits = r.hits.map(h => h.e.id);
+    st.step = 0; st.id = null; st.kind = r.kind; st.hits = r.hits.map(h => h.e.id);
     st.view = r.danger ? 'danger' : !st.hits.length ? 'none' : st.q.trim() ? 'entry' : 'list';
     if (st.view === 'entry') { st.id = st.hits[0]; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; scene3 && scene3.focus(p[0]); } }
   }
@@ -111,7 +129,10 @@
   }
   function drawOut() {
     const o = $('out'); o.textContent = '';
-    if (st.view === 'danger') return o.append(el('div', { className: 'warn' }, el('h3', { textContent: t('danger') }), el('p', { textContent: t('dangert') })));
+    if (st.view === 'danger') {
+      const al = t('alarm'), [head, text, from] = al && al[st.kind] || [t('danger'), t('dangert')];
+      return o.append(el('div', { className: 'warn', role: 'alert' }, el('h3', { textContent: head }), el('p', { textContent: text }), from ? el('p', {}, t('src') + (st.lang === 'zh' ? '：' : ': '), el('a', { href: from[1], target: '_blank', rel: 'noopener', textContent: from[0] })) : null));
+    }
     if (st.view === 'none') return o.append(el('h3', { textContent: t('none') }), el('p', { textContent: t('nonet') }));
     if (st.view === 'need') return o.append(el('p', { textContent: t('need') }));
     if (st.view === 'list') {
@@ -146,7 +167,7 @@
 
   async function web() {
     st.q = $('q').value; stopWeb();
-    if (search(st.q, st.part, KB()).danger) { st.view = 'danger'; return draw(); }
+    const risk = search(st.q, st.part, KB()); if (risk.danger) { st.view = 'danger'; st.kind = risk.kind; return draw(); }
     if (!st.q.trim() && !st.part) { st.view = 'need'; return draw(); }
     if (!canAsk()) { window.open(searchLink().href, '_blank', 'noopener'); return; }
     const me = run, o = $('out'), head = el('h3', { textContent: t('webt') }), body = el('div', { className: 'ans', textContent: t('searching') }), foot = el('div');

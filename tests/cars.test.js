@@ -16,11 +16,22 @@ const T = [ // [question, part, expected entry | null = must not answer | 'DANGE
   ['怎么换空气滤芯', 'airfilter', 'airfilter'], ['replace engine air filter', 'airfilter', 'airfilter'], ['油箱盖坏了', 'fuel', 'gascap'], ['gas cap is cracked', 'fuel', 'gascap'], ['引擎盖打不开', 'hood', 'hoodopen'], ['How do I open the hood?', 'hood', 'hoodopen'],
   ['这车多少钱', null, null], ['How much is it worth?', null, null], ['保险怎么买', null, null], ['What colors does it come in?', 'body', null], ['怎么连蓝牙听歌', 'dash', null], ['Which car should I buy?', null, null], ['后备箱多大', 'body', null], ['How fast can it go?', 'engine', null], ['今天天气怎么样', null, null], ['how do I install a roof rack', 'body', null], ['火花塞多少钱', 'engine', null],
   ...['引擎盖冒烟了', '车着火了', '车里有汽油味', '闻到一股很浓的汽油味', '刹车失灵', '踩刹车没反应', '刹不住车', '有烧焦味', '电瓶鼓包了', '车被水淹了', '方向盘突然锁死', '橙色的线露出来了', 'smoke from the engine', 'my car is smoking', 'I smell gas in the car', 'gas leak under the car', 'the brakes failed', 'brake pedal goes to the floor', 'burning smell from the vents', 'engine caught fire', 'the 12v battery is swollen', 'the car was flooded', 'high-voltage battery is damaged', 'steering locked while driving'].map(q => [q, null, 'DANGER'])];
+// Emergencies with their own first action: [kind, questions].
+const K = { brake: ['刹车失灵', '踩刹车没反应', '刹不住车', '刹车踩下去是空的', '刹车没了', '刹车突然不管用', 'the brakes failed', 'my brakes went out', 'my brakes stopped responding', 'brake pedal goes to floor', 'brake pedal goes to the floor', "brakes don't work", "I can't stop the car", 'I lost my brakes'],
+  steer: ['方向盘转不动', '方向盘突然锁死', '开车时方向盘失灵', "steering wheel won't turn", 'steering locked while driving', "I can't steer"], accel: ['油门卡住了', '车自己加速', '油门松开了还是不回来', 'the gas pedal is stuck', 'accelerator stuck', 'my car speeds up on its own', 'the throttle got stuck'],
+  wheel: ['车轮掉了', 'wheel fell off', 'the front wheel came off'], crush: ['车从千斤顶上掉下来', '有人被压在车下', '千斤顶滑了', 'someone is trapped under the car', 'the car fell off the jack', 'the jack slipped', 'my leg is stuck under the car'],
+  exhaust: ['尾气进车里头晕', '车里有一氧化碳', '开车头晕，好像有废气', 'dizzy from exhaust fumes', 'exhaust smell inside the cabin', 'carbon monoxide alarm went off'], swallow: ['吞了纽扣电池', '孩子把钥匙电池吞下去了', 'child swallowed battery', 'my son swallowed the key fob battery', 'the battery was swallowed'] };
+// Everyday questions that must not be mistaken for those emergencies.
+const CALM = [['刹车灯不亮', 'taillight'], ['brake lights stopped working', 'taillight'], ['brake light is on', 'brakelight'], ['刹车有吱吱声', 'brakenoise'], ['方向盘抖', 'vibration'], ['steering wheel shakes', 'vibration'], ['方向盘不正', 'pull'], ['steering wheel is crooked', 'pull'], ['千斤顶放哪里', 'flat'], ['where do I put the jack', 'flat'], ['转弯有咔哒声', 'enginenoise'], ['钥匙电池怎么换', 'key'], ['how do I replace the key battery', 'key'], ['加速无力', 'airfilter'], ['排气声很大', 'enginenoise'], ['the shocks are worn', null], ['my car stops and won\'t start', 'nostart']];
 const EVQ = { nostart: 1, jump: 1, tpms: 1, flat: 1, tread: 1, vibration: 1, pull: 1, brakenoise: 1, brakelight: 1, srs: 1, wipers: 1, washer: 1, headlight: 1, taillight: 1, key: 1, acwarm: 1, cabinfilter: 1, foggy: 1 };
 const Q = [['modely', '充不进电', 'charge', 'charging', '橙色'], ['modely', "It won't charge at home", 'charge', 'charging', 'Amber'], ['modely', '屏幕黑屏', 'dash', 'screen', '滚轮'], ['modely', 'touchscreen is frozen', 'dash', 'screen', 'scroll'], ['modely', '续航变短', 'hv', 'hvinfo', '低温'], ['modely', '扎钉了', 'tire', 'flat', '175'], ['modely', '怎么搭电', 'battery', 'jump', '不能用来给别的车'],
   ['f150', '轮胎螺母扭矩', 'tire', 'flat', '204'], ['silverado', '用什么机油', 'oil', 'oilcheck', '5W-30（2.7L）'], ['sierra', 'flat tire', 'tire', 'flat', '140 lb·ft'], ['crv', 'overheating', 'coolant', 'overheat', 'leave the engine on'], ['rogue', '水温高', 'coolant', 'overheat', '不要熄火'], ['ram1500', 'jump start', 'battery', 'jump', 'fuses'], ['ram1500', 'flat tire', 'tire', 'flat', '130 lb·ft'],
   ['camry', '钥匙没电', 'key', 'key', 'CR2032'], ['tacoma', '钥匙没电', 'key', 'key', 'CR2450'], ['tacoma', 'flat tire', 'tire', 'flat', '154 lb·ft'], ['rav4', '换空调滤芯', 'cabin', 'cabinfilter', '阻尼杆'], ['camry', 'which oil', 'oil', 'oilcheck', '0W-16'], ['rogue', 'flat tire', 'tire', 'flat', '600 miles']];
 for (const [m, q, p, id, txt] of Q) { n++; const h = A.search(q, p, A.kbFor(m)).hits[0]; if (!h || h.e.id !== id) no(m, q, 'got', h && h.e.id); else if (!JSON.stringify([h.e.zh, h.e.en]).includes(txt)) no(m, q, 'missing', txt); }
+{ // Every emergency kind has wording in both languages.
+  const src = require('fs').readFileSync(require('path').join(__dirname, '../app/app.js'), 'utf8');
+  for (const [k] of A.KINDS) { n++; if (!K[k]) no('untested kind', k); if ((src.match(new RegExp('\\n +' + k + ": \\['", 'g')) || []).length !== 2) no('missing wording', k); }
+}
 const used = new Set();
 for (const m of [null, ...A.MODELS]) {
   const id = m && m.id, kb = A.kbFor(id), parts = A.partsOf(m);
@@ -29,6 +40,8 @@ for (const m of [null, ...A.MODELS]) {
     const r = A.search(q, parts.includes(p) ? p : null, kb), got = r.danger ? 'DANGER' : r.hits[0] ? r.hits[0].e.id : null;
     if (got !== w) no(id || 'generic', q, 'want', w, 'got', got);
   }
+  for (const k in K) for (const q of K[k]) { n++; const r = A.search(q, null, kb); if (!r.danger || r.kind !== k) no(id || 'generic', q, 'want', k, 'got', r.kind || (r.hits[0] && r.hits[0].e.id)); }
+  for (const [q, w] of CALM) { if (m && m.ev && !EVQ[w]) continue; n++; const r = A.search(q, null, kb), g = r.danger ? 'DANGER ' + r.kind : r.hits[0] ? r.hits[0].e.id : null; if (g !== w) no(id || 'generic', q, 'want', w, 'got', g); }
   for (const e of kb) {
     n++; const all = JSON.stringify([e.zh, e.en]);
     if (e.zh[2].length !== e.en[2].length || e.zh[2].length < 3) no(id, e.id, 'step count');
