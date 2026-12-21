@@ -3,10 +3,10 @@
   // One pack per category. api = data + search, build = 3D drawing, text = wording that differs from the shared T below.
   const PACKS = {
     coffee: { api: window.Atlas, build: (THREE, m) => window.buildMachine(THREE, m), first: ['noflow', 'gasketleak', 'steam', 'fast', 'nopower'], ghost: ['shell'], hidden: ['pump', 'boiler', 'valve', 'board', 'tank'], far: ['shell', 'tank', 'power', 'tray'], rear: ['power'],
-      dist: (e, tall) => 88 + e * 66 + tall * (1 - e) * 16, mid: (e, tall) => 16 + e * 5 + tall * (1 - e) * 5, query: ['咖啡机 ', 'espresso machine '],
+      query: ['咖啡机 ', 'espresso machine '],
       ask: { who: 'You help people troubleshoot a home semi-automatic espresso machine.', thing: 'Machine', stop: 'Say when to stop and call a technician. Never tell the user to open a plugged-in machine or bypass a safety device.', off: 'If the problem is not about a coffee machine, say this tool cannot help with it.' }, text: { zh: {}, en: {} } },
     car: { api: window.CarAtlas, build: (THREE, m) => window.buildCar(THREE, m || { body: 'suv' }), first: ['nostart', 'mil', 'overheat', 'tpms', 'flat', 'brakenoise'], ghost: ['body', 'hood'], hidden: ['battery', 'fuse', 'coolant', 'engine', 'oil', 'airfilter', 'washer', 'dash', 'cabin', 'brake', 'exhaust', 'motor', 'hv'], far: ['body', 'hood', 'hv', 'exhaust', 'tire'], rear: ['taillight'],
-      dist: e => 105 + e * 60, mid: e => 9 + e * 4, query: ['汽车 ', 'car '],
+      query: ['汽车 ', 'car '],
       ask: { who: 'You help car owners with simple checks and basic maintenance.', thing: 'Vehicle (US market)', stop: 'Say when to stop driving and get professional help. Never give do-it-yourself steps for brakes, steering, airbags, fuel lines, AC refrigerant or high-voltage parts, never suggest getting under a car held by a jack, and never suggest opening a hot radiator cap.', off: 'If the problem is not about a car, say this tool cannot help with it.' },
       text: {
         zh: { ph: '例如：早上打不着火', hot: '发动机舱可能很烫。先停稳熄火，等它放凉。风扇可能突然转动，手和衣物要远离。', pro: '这一项需要专业维修。下面只帮你判断有多急、下一步怎么做。', hand: '转给维修人员', handt: '已有的检查没有解决问题。把下面的记录发给经销商或维修人员。',
@@ -46,6 +46,7 @@
       common: '这个零件的常见问题', all: '常见问题', also: '也可能是', step: '第', stepx: '步', ok: '解决了', next: '没解决，下一步', back: '上一步', last: '都试过了，还没解决',
       hot: '机器和蒸汽可能很烫。拆零件前先关机、拔电，等它完全放凉并释放压力。', elec: '不要打开通电的机器。', pro: '如果需要打开机身，请交给维修人员。',
       solved: '已解决', solvedt: '记下有效的一步，下次可以先试它。', hand: '转给维修人员', handt: '已有的检查没有解决问题。把下面的记录发给厂家或维修人员。', copy: '复制记录', copied: '已复制', copyno: '无法自动复制，请选中文字复制。', again: '重新查找',
+      swap: '换型号', anyt: '通用机型', specst: '常用规格', other2: '换一个问题', later: '接下来', tried: '已试过', stepn: (i, n) => `第 ${i} 步，共 ${n} 步`,
       which: '你说的是哪一种？', maybe: '你是不是想问这个？', whicht: '这个说法对应好几种情况，选最像的一个。', whichl: '没有找到完全一样的说法，下面的意思最接近。都不像的话，换个说法或联网查找。', crosst: { coffee: '这像是咖啡机的问题', car: '这像是汽车的问题' },
       guess: '猜你想问的是这些', guesst: '没有找到完全对得上的答案，下面是最接近的猜测。先看看哪个像，再动手。', nothing: '没有找到相关的内容', nothingt: '可以加上零件和现象，例如“水泵不响”。也可以先看看这些常见问题，或联网查找。', crossg: { coffee: '“咖啡机”里也有接近的', car: '“汽车”里也有接近的' },
       none: '资料库里没有可靠的答案', nonet: '如果有人的身体被卡住或夹住，先关掉机器或车辆，马上找人帮忙。有危险或受伤时，拨打当地急救电话。',
@@ -61,6 +62,7 @@
       common: 'Common problems with this part', all: 'Common problems', also: 'It could also be', step: 'Step ', stepx: '', ok: 'That fixed it', next: 'Not fixed, next step', back: 'Previous step', last: 'Tried everything, not fixed',
       hot: 'The machine and steam can be very hot. Before removing parts, switch off, unplug, let it cool fully and release any pressure.', elec: 'Never open the machine while it is plugged in.', pro: 'If the housing has to come off, leave it to a technician.',
       solved: 'Fixed', solvedt: 'Note which step worked so you can try it first next time.', hand: 'Hand over to a technician', handt: 'The checks here did not solve it. Send this record to the manufacturer or a technician.', copy: 'Copy record', copied: 'Copied', copyno: 'Could not copy automatically. Select the text and copy it.', again: 'Start over',
+      swap: 'Change model', anyt: 'Any model', specst: 'Common specs', other2: 'Different problem', later: 'Next', tried: 'Already tried', stepn: (i, n) => `Step ${i} of ${n}`,
       which: 'Which one sounds right?', maybe: 'Is this what you mean?', whicht: 'That can mean several things. Pick the closest one.', whichl: 'We found no exact match. These are the closest in meaning. If none fits, try other words or search the web.', crosst: { coffee: 'This sounds like a coffee machine problem', car: 'This sounds like a car problem' },
       guess: 'Our best guesses', guesst: 'Nothing matches exactly. These are the closest guesses, so check that one fits before you act on it.', nothing: 'Nothing related found', nothingt: 'Try naming the part and what it does, such as "pump makes no sound". You can also look at these common problems, or search the web.', crossg: { coffee: 'Close matches in Coffee machines', car: 'Close matches in Cars' },
       none: 'No reliable answer in the library', nonet: 'If someone is caught or pinched, switch the machine or car off and get help right away. If there is danger or an injury, call your local emergency number.',
@@ -73,18 +75,21 @@
       legal: 'Beta. For information only, not professional repair advice. You act on it at your own risk and we accept no legal liability. Your maker\'s manual comes first. If unsure, use a professional.', legal2: 'For information only. We accept no legal liability.',
       heat: { jet: 'ThermoJet fast heater', coil: 'thermocoil', block: 'thermoblock', single: 'single boiler', hx: 'heat exchanger', dual: 'dual boiler' }, spec: { pf: 'portafilter', tank: 'tank', heat: 'heater', valve: 'three-way valve' }, grinder: 'built-in grinder', gauges: ['', 'pressure gauge', 'two pressure gauges'], autom: 'automatic milk frothing', noload: 'The 3D model could not load. You can still choose a part here and search.', rec: ['Repair Atlas check record', 'Part', 'Problem', 'Possible cause', 'Checked'] }
   };
-  let st = { cat: 'coffee', lang: 'zh', brand: '', model: '', part: null, q: '', view: 'list', hits: [], id: null, step: 0, ex: 0, xray: false }, scene3 = null, ctl = null, run = 0, specOpen = false;
+  // How far the drawing is taken apart to begin with: enough to see and label the inner parts.
+  const EX = 60;
+  let st = { cat: 'coffee', lang: 'zh', brand: '', model: '', part: null, q: '', view: 'list', hits: [], id: null, step: 0, ex: EX, xray: false }, scene3 = null, ctl = null, run = 0, specOpen = false;
   // Web answers need Claude. Elsewhere the button is a plain search link. Feedback goes to the public repo, so only the public site links to it.
   const REPORT = location.hostname.endsWith('.github.io') ? 'https://github.com/AlexStarCodeBase/repair-atlas/issues/new' : '', canAsk = () => !!(window.claude && window.claude.use);
   const kept = {}, M = window.AtlasMatch, P = () => PACKS[st.cat], A = () => P().api, partsOf = m => A().partsOf(m), search = (...a) => A().search(...a);
   const t = k => P().text[st.lang][k] ?? T[st.lang][k], li = () => st.lang === 'zh' ? 0 : 1, pn = id => A().PARTS[id][li()], KB = () => A().kbFor(st.model), mod = () => A().modelOf(st.model), entry = () => KB().find(e => e.id === st.id);
   const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props || {}); n.append(...kids.filter(k => k != null)); return n; };
+  const no = id => partsOf(mod()).indexOf(id) + 1, circle = n => el('span', { className: 'no', textContent: n || '–', ariaHidden: 'true' }), inStep = () => ['entry', 'solved', 'hand'].includes(st.view), narrow = matchMedia('(max-width:980px)');
   const btn = (text, fn, cls) => el('button', { type: 'button', textContent: text, onclick: fn, className: cls || '' });
 
   function setCat(c) {
     if (c === st.cat || !PACKS[c]) return;
     stopWeb(); kept[st.cat] = [st.brand, st.model]; st.cat = c; [st.brand, st.model] = kept[c] || ['', ''];
-    Object.assign(st, { part: null, auto: false, q: '', view: 'list', hits: [], id: null, step: 0, ex: 0, xray: false }); $('q').value = '';
+    Object.assign(st, { part: null, auto: false, q: '', view: 'list', hits: [], id: null, step: 0, ex: EX, xray: false }); $('q').value = '';
     try { localStorage.setItem('atlas-cat', c); } catch (x) { }
     scene3 && scene3.build(true); draw(); scene3 && scene3.focus(null);
   }
@@ -94,28 +99,35 @@
     draw(); scene3 && scene3.focus(id);
   }
   function setModel(id) {
-    stopWeb(); st.model = id; const m = mod(); if (m) st.brand = m.brand;
+    stopWeb(); st.model = id; const m = mod(); st.brand = m ? m.brand : '';
     if (st.part && !partsOf(m).includes(st.part)) st.part = null;
     if (st.q.trim()) lookup(); else Object.assign(st, { view: 'list', hits: [], id: null, step: 0 });
     scene3 && scene3.build(); draw(); scene3 && scene3.focus(st.part);
   }
   function specLine() {
-    const m = mod(), o = $('spec'); o.textContent = ''; o.hidden = !m; if (!m) return;
-    const zh = st.lang === 'zh', f = t('spec'), unk = [], S = A().S, cl = zh ? '：' : ': ';
+    const m = mod(), o = $('spec'), zh = st.lang === 'zh', f = t('spec'), unk = [], S = A().S, cl = zh ? '：' : ': ', and = zh ? '、' : ', ';
+    $('name').textContent = m ? m.full : t('anyt'); o.textContent = ''; o.hidden = !m; o.className = st.cat === 'car' ? '' : 'line';
+    if (!m) { $('sub').textContent = t('sub'); return; }
+    const from = el('details', {}, el('summary', { textContent: t(st.cat === 'car' ? 'basis' : 'specs') })); from.open = specOpen; from.ontoggle = () => { specOpen = from.open; };
+    const links = () => m.specs.forEach((k, i) => from.append(i ? ' · ' : '', el('a', { href: S[k][1], target: '_blank', rel: 'noopener', textContent: S[k][0] })));
     if (st.cat === 'car') {
-      const row = (k, v) => o.append(el('span', { className: 'sp' }, el('b', { textContent: k + cl }), v));
+      $('sub').textContent = m.basis[li()];
+      const dl = el('dl'), row = (k, v) => dl.append(el('div', {}, el('dt', { textContent: k }), el('dd', { textContent: v })));
       if (!m.ev) row(t('oilw'), m.oil[li()]);
       for (const [k, w] of [['lug', 'lugw'], ['cool', 'coolw'], ['brake', 'brakew'], ['key', 'keyw']]) if (m[k]) row(t(w), m[k][li()]); else if (!(m.ev && k === 'cool')) unk.push(t(w));
-      row(...t('pressw')); if (unk.length) row(t('unk'), unk.join(zh ? '、' : ', '));
-      const more = el('details', {}, el('summary', { textContent: t('basis') }), m.basis[li()] + (zh ? '。' : '. ') + t('other') + (zh ? '。' : '.'), el('br')); more.open = specOpen; more.ontoggle = () => { specOpen = more.open; };
-      more.append(t('specs') + cl); m.specs.forEach((k, i) => more.append(i ? ' · ' : '', el('a', { href: S[k][1], target: '_blank', rel: 'noopener', textContent: S[k][0] })));
-      o.append(el('a', { href: 'https://www.nhtsa.gov/recalls', target: '_blank', rel: 'noopener', textContent: t('recall') }), more); return;
+      row(...t('pressw')); if (unk.length) row(t('unk'), unk.join(and));
+      from.append(m.basis[li()] + (zh ? '。' : '. ') + t('other') + (zh ? '。' : '.'), el('br'), t('specs') + cl); links();
+      o.append(el('div', { className: 'bar' }, el('h2', { textContent: t('specst') }), el('a', { href: 'https://www.nhtsa.gov/recalls', target: '_blank', rel: 'noopener', textContent: t('recall') })), dl, from); return;
     }
-    const have = [m.heat ? t('heat')[m.heat] : (unk.push(f.heat), null), m.pf ? m.pf + (zh ? ' ' : ' ') + f.pf : (unk.push(f.pf), null), m.tank ? (zh ? f.tank + ' ' + m.tank : m.tank + ' ' + f.tank) : (unk.push(f.tank), null), m.grinder ? t('grinder') : null, m.gauge ? t('gauges')[m.gauge] : null, m.auto ? t('autom') : null].filter(Boolean);
+    const have = [m.heat ? t('heat')[m.heat] : (unk.push(f.heat), null), m.pf ? m.pf + ' ' + f.pf : (unk.push(f.pf), null), m.tank ? (zh ? f.tank + ' ' + m.tank : m.tank + ' ' + f.tank) : (unk.push(f.tank), null), m.grinder ? t('grinder') : null, m.gauge ? t('gauges')[m.gauge] : null, m.auto ? t('autom') : null].filter(Boolean);
     if (m.valve === null) unk.push(f.valve);
-    o.append(have.join(' · ')); if (unk.length) o.append(el('br'), t('unk') + (zh ? '：' : ': ') + unk.join(zh ? '、' : ', '));
-    o.append(el('br'), t('specs') + (zh ? '：' : ': ')); m.specs.forEach((k, i) => o.append(i ? ' · ' : '', el('a', { href: S[k][1], target: '_blank', rel: 'noopener', textContent: S[k][0] })));
+    $('sub').textContent = have.join(zh ? '，' : ', '); if (unk.length) from.append(t('unk') + cl + unk.join(and), el('br')); links(); o.append(from);
   }
+  function menu() {
+    const row = (id, name) => { const b = btn(name, () => { shut(true); setModel(id); }); b.setAttribute('aria-pressed', id === st.model); return b; };
+    $('menu').replaceChildren(row('', t('any')), ...A().MODELS.slice().sort((a, b) => a.full.localeCompare(b.full)).map(m => row(m.id, m.full)));
+  }
+  function shut(back) { if ($('menu').hidden) return; $('menu').hidden = true; $('swap').setAttribute('aria-expanded', 'false'); if (back) $('swap').focus(); }
   function stopWeb() { run++; if (ctl) { ctl.abort(); ctl = null; } }
   function lookup() {
     // A part the app picked while showing an earlier answer says nothing about this question.
@@ -123,11 +135,17 @@
     let r = search(st.q, st.part, KB()); st.alt = null; st.from = st.cat; st.loose = !!r.loose;
     // Nothing solid here: the question may belong to the other section.
     const open = !r.hits.length || r.loose;
+    // The question names a part that only this section has, such as the engine: stay here.
+    const named = M.read(st.q).set, has = p => Object.values(p.api.PARTS).some(n => [...M.read(n.join(' ')).set].some(x => /[A-Z]/.test(x) && named.has(x)));
+    const ours = has(PACKS[st.cat]) && !Object.keys(PACKS).some(c => c !== st.cat && has(PACKS[c]));
     if (!r.danger) for (const c in PACKS) if (c !== st.cat) {
       const o = PACKS[c].api.search(st.q, null, PACKS[c].api.kbFor(''));
       // A named emergency, such as failed brakes, stops everything even when this section found an answer.
       if (o.danger && (open || o.kind)) { r = o; st.from = c; break; }
-      const solid = o.hits.length && !o.loose, near = solid ? o.hits : o.guess && o.guess.length ? o.guess : o.hits, mine = (r.hits[0] || (r.guess || [])[0] || { score: 0 }).score;
+      const solid = o.hits.length && !o.loose;
+      // Both sections answer, but the other one fits far better (a headlight asked about in the coffee section).
+      if (!open && solid && !ours && o.hits[0].score >= 2 * r.hits[0].score) { st.alt = { cat: c, solid: true, ids: o.hits.slice(0, 3).map(h => h.e.id) }; r = { hits: [] }; break; }
+      const near = solid ? o.hits : o.guess && o.guess.length ? o.guess : o.hits, mine = (r.hits[0] || (r.guess || [])[0] || { score: 0 }).score;
       if (open && !r.hurt && near.length && (solid || near[0].score >= Math.max(1.2, mine * .6))) st.alt = { cat: c, solid: !!solid, ids: near.filter(h => solid || h.score >= near[0].score * .5).slice(0, 3).map(h => h.e.id) };
     }
     // Only a part was named: show what usually goes wrong with it.
@@ -143,10 +161,10 @@
   function openAlt(c, id) { const q = st.q; setCat(c); $('q').value = st.q = q; lookup(); st.alt = null; openEntry(id); }
   // Results from the other section. Opening one switches to that section.
   const altBox = () => { if (!st.alt) return null; const { cat: c, ids } = st.alt, api = PACKS[c].api, kb = api.kbFor((kept[c] || [])[1] || '');
-    return el('div', {}, el('h3', { textContent: t(st.alt.solid ? 'crosst' : 'crossg')[c] }), el('div', { className: 'pick' }, ...ids.map(id => kb.find(e => e.id === id)).filter(Boolean).map(e => el('button', { type: 'button', onclick: () => openAlt(c, e.id) }, e[st.lang][0], el('span', { textContent: api.PARTS[e.parts[0]][li()] }))))); };
+    return el('div', {}, el('h2', { textContent: t(st.alt.solid ? 'crosst' : 'crossg')[c] }), el('div', { className: 'pick' }, ...ids.map(id => kb.find(e => e.id === id)).filter(Boolean).map(e => el('button', { type: 'button', onclick: () => openAlt(c, e.id) }, el('span', { className: 'name', textContent: e[st.lang][0] }), el('span', { className: 'where', textContent: api.PARTS[e.parts[0]][li()] }))))); };
   function openEntry(id) { stopWeb(); st.id = id; st.step = 0; st.view = 'entry'; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } draw(); }
 
-  const listOf = (ids) => el('div', { className: 'pick' }, ...ids.map(id => { const e = KB().find(x => x.id === id); return el('button', { type: 'button', onclick: () => openEntry(id) }, e[st.lang][0], el('span', { textContent: pn(e.parts[0]) })); }));
+  const listOf = (ids) => el('div', { className: 'pick' }, ...ids.map(id => { const e = KB().find(x => x.id === id); return el('button', { type: 'button', onclick: () => openEntry(id) }, circle(no(e.parts[0])), el('span', { className: 'name', textContent: e[st.lang][0] }), el('span', { className: 'where', textContent: pn(e.parts[0]) })); }));
   const searchLink = () => el('a', { href: 'https://www.google.com/search?q=' + encodeURIComponent((mod() ? mod().full + ' ' : '') + P().query[li()] + (st.part ? pn(st.part) + ' ' : '') + st.q), target: '_blank', rel: 'noopener', textContent: t('open') });
   function record() {
     const e = entry(), r = t('rec'), c = st.lang === 'zh' ? '：' : ': ';
@@ -157,46 +175,56 @@
     const o = $('out'); o.textContent = '';
     if (st.view === 'danger') {
       const own = PACKS[st.from || st.cat].text[st.lang], w = k => own[k] ?? T[st.lang][k], al = w('alarm'), [head, text, from] = al && al[st.kind] || [w('danger'), w('dangert')];
-      return o.append(el('div', { className: 'warn', role: 'alert' }, el('h3', { textContent: head }), el('p', { textContent: text }), from ? el('p', {}, t('src') + (st.lang === 'zh' ? '：' : ': '), el('a', { href: from[1], target: '_blank', rel: 'noopener', textContent: from[0] })) : null));
+      return o.append(el('div', { className: 'warn', role: 'alert' }, el('h2', { textContent: head }), el('p', { textContent: text }), from ? el('p', {}, t('src') + (st.lang === 'zh' ? '：' : ': '), el('a', { href: from[1], target: '_blank', rel: 'noopener', textContent: from[0] })) : null));
     }
-    if (st.view === 'none') return o.append(el('h3', { textContent: t('none') }), el('p', { textContent: t('nonet') }));
-    if (st.view === 'choose') return o.append(...[el('h3', { textContent: t(st.hits.length > 1 ? 'which' : 'maybe') }), el('p', { textContent: t(st.loose ? 'whichl' : 'whicht') }), listOf(st.hits), altBox()].filter(Boolean));
+    if (st.view === 'none') return o.append(el('h2', { textContent: t('none') }), el('p', { textContent: t('nonet') }));
+    if (st.view === 'choose') return o.append(...[el('h2', { textContent: t(st.hits.length > 1 ? 'which' : 'maybe') }), el('p', { textContent: t(st.loose ? 'whichl' : 'whicht') }), listOf(st.hits), altBox()].filter(Boolean));
     if (st.view === 'guess') {
       const alt = altBox();
       if (alt && st.alt.solid) return o.append(alt);
-      if (st.hits.length) return o.append(...[el('h3', { textContent: t('guess') }), el('p', { textContent: t('guesst') }), listOf(st.hits), alt].filter(Boolean));
+      if (st.hits.length) return o.append(...[el('h2', { textContent: t('guess') }), el('p', { textContent: t('guesst') }), listOf(st.hits), alt].filter(Boolean));
       if (alt) return o.append(el('p', { textContent: t('guesst') }), alt);
-      return o.append(el('h3', { textContent: t('nothing') }), el('p', { textContent: t('nothingt') }), listOf(common()));
+      return o.append(el('h2', { textContent: t('nothing') }), el('p', { textContent: t('nothingt') }), listOf(common()));
     }
     if (st.view === 'need') return o.append(el('p', { textContent: t('need') }));
     if (st.view === 'list') {
       const ids = st.part ? search('', st.part, KB()).hits.map(h => h.e.id) : common();
-      return o.append(el('h3', { textContent: t(st.part ? 'common' : 'all') }), listOf(ids));
+      return o.append(el('h2', { textContent: t(st.part ? 'common' : 'all') }), listOf(ids));
     }
     if (st.view === 'entry' || st.view === 'solved' || st.view === 'hand') {
       const e = entry(), d = e[st.lang], n = d[2].length;
-      o.append(el('h3', { textContent: d[0] }), el('p', { className: 'basis' + (e.own ? ' own' : ''), textContent: t(e.own ? 'own' : !st.model ? 'gen0' : e.filled ? 'genf' : 'gen') }), el('p', { textContent: d[1] }));
+      const back = btn(t('other2'), leave, 'text'); back.id = 'back'; back.prepend(svg('M10 3L5 8l5 5', 16));
+      o.append(back, el('h2', { className: 'big', textContent: d[0] }), el('p', { className: 'basis' + (e.own ? ' own' : ''), textContent: t(e.own ? 'own' : !st.model ? 'gen0' : e.filled ? 'genf' : 'gen') }), el('p', { textContent: d[1] }));
       if (st.view === 'solved') { o.append(el('div', { className: 'ans' }, el('b', { textContent: t('solved') }), '\n' + d[2][st.step] + '\n' + t('solvedt')), btn(t('again'), restart)); }
       else if (st.view === 'hand') {
         const pre = el('div', { className: 'ans', textContent: record() }), say = el('span', { className: 'soft', role: 'status' });
         o.append(el('p', {}, el('b', { textContent: t('hand') })), el('p', { textContent: t('handt') }), pre, el('div', { className: 'chips' }, btn(t('copy'), () => { const no = () => say.textContent = t('copyno'); try { navigator.clipboard.writeText(record()).then(() => say.textContent = t('copied'), no); } catch (x) { no(); } }, 'go'), btn(t('again'), restart), say));
       } else {
         const w = [e.pro && t('pro'), e.hot && t('hot'), e.elec && t('elec'), ...['burn', 'jack', 'jump', 'coin'].map(k => e[k] && t(k))].filter(Boolean).join(st.lang === 'zh' ? '' : ' ');
-        if (w) o.append(el('div', { className: 'warn', textContent: w }));
-        o.append(el('ol', {}, ...d[2].map((s, i) => {
-          const now = i === st.step, l = el('li', { className: now ? 'now' : i < st.step ? 'done' : '' }, el('b', { textContent: t('step') + (st.lang === 'zh' ? ' ' : '') + (i + 1) + (st.lang === 'zh' ? ' 步' : '') }), s);
-          if (now) l.append(el('div', { className: 'chips' }, btn(t('ok'), () => { st.view = 'solved'; draw(); }, 'go'), btn(i + 1 < n ? t('next') : t('last'), () => { if (i + 1 < n) st.step++; else st.view = 'hand'; draw(); }), i ? btn(t('back'), () => { st.step--; draw(); }) : null));
-          return l;
-        })));
+        if (w) o.append(el('div', { className: 'care' }, svg('M12 3L2 21h20L12 3zM12 10v5M12 18v.01', 24), el('span', { textContent: w })));
+        const go = f => () => { f(); draw(); const s = document.querySelector('.now-step, #back'); s && s.focus({ preventScroll: true }); };
+        const list = (k, from, to) => to > from ? el('div', { className: 'rest' }, el('h2', { textContent: t(k) }), el('ol', {}, ...d[2].slice(from, to).map((s, i) => el('li', {}, el('b', { textContent: from + i + 1 }), el('span', { textContent: s }))))) : null;
+        const next = btn(st.step + 1 < n ? t('next') : t('last'), go(() => { if (st.step + 1 < n) st.step++; else st.view = 'hand'; }), 'next');
+        o.append(...[el('div', { className: 'prog', ariaHidden: 'true' }, ...d[2].map((s, i) => el('i', { className: i < st.step ? 'was' : i === st.step ? 'now' : '' }))),
+          el('p', { className: 'count', textContent: t('stepn')(st.step + 1, n) }), el('p', { className: 'now-step', tabIndex: -1, textContent: d[2][st.step] }),
+          el('div', { className: 'chips act' }, btn(t('ok'), go(() => { st.view = 'solved'; }), 'go'), next, st.step ? btn(t('back'), go(() => { st.step--; }), 'text') : null, el('p', { className: 'short', textContent: t('legal2') })),
+          list('later', st.step + 1, n), list('tried', 0, st.step)].filter(Boolean));
       }
       const rest = st.hits.filter(x => x !== st.id);
-      if (st.view === 'entry' && rest.length) o.append(el('p', {}, el('b', { textContent: t('also') })), listOf(rest));
+      if (st.view === 'entry' && rest.length) o.append(el('div', { className: 'rest' }, el('h2', { textContent: t('also') }), listOf(rest)));
       const flag = el('span', { className: 'soft', role: 'status' }), S = A().S, CHECKED = A().CHECKED, links = el('p', {}, el('b', { textContent: t('src') + (st.lang === 'zh' ? '：' : ': ') }));
       e.src.forEach((k, i) => links.append(i ? ' · ' : '', el('a', { href: S[k][1], target: '_blank', rel: 'noopener', textContent: S[k][0] })));
       links.append(st.lang === 'zh' ? '（' + t('chk') + ' ' + CHECKED + '）' : ' (' + t('chk') + ' ' + CHECKED + ')');
       o.append(el('div', { className: 'src' }, links, el('p', { className: 'soft', textContent: t('legal2') + (st.lang === 'zh' ? '' : ' ') + t('srcn') }), btn(t('bad'), () => { if (REPORT) window.open(REPORT + '?title=' + encodeURIComponent((mod() ? mod().full : t('any')) + ': ' + d[0]), '_blank', 'noopener'); else flag.textContent = ' ' + t('badok'); }), flag));
     }
   }
+  // Back from the steps to the list the reader came from.
+  function leave() {
+    stopWeb(); Object.assign(st, { id: null, step: 0 }); if (st.auto) { st.part = null; st.auto = false; }
+    if (st.q.trim()) { lookup(); if (st.view === 'entry') { st.view = 'choose'; st.id = null; st.part = null; st.auto = false; } } else st.view = 'list';
+    draw(); $('q').focus({ preventScroll: true });
+  }
+  const svg = (d, n) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS(s.namespaceURI, 'path'); for (const [k, v] of Object.entries({ viewBox: `0 0 ${n} ${n}`, width: n === 24 ? 22 : n, height: n === 24 ? 22 : n, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'aria-hidden': 'true' })) s.setAttribute(k, v); p.setAttribute('d', d); s.append(p); return s; };
   function restart() { stopWeb(); Object.assign(st, { q: '', view: 'list', hits: [], id: null, step: 0 }); $('q').value = ''; draw(); $('q').focus(); }
 
   async function web() {
@@ -204,7 +232,7 @@
     const risk = search(st.q, st.part, KB()); if (risk.danger) { st.view = 'danger'; st.kind = risk.kind; return draw(); }
     if (!st.q.trim() && !st.part) { st.view = 'need'; return draw(); }
     if (!canAsk()) { window.open(searchLink().href, '_blank', 'noopener'); return; }
-    const me = run, o = $('out'), head = el('h3', { textContent: t('webt') }), body = el('div', { className: 'ans', textContent: t('searching') }), foot = el('div');
+    const me = run, o = $('out'), head = el('h2', { textContent: t('webt') }), body = el('div', { className: 'ans', textContent: t('searching') }), foot = el('div');
     st.view = 'web'; draw(); o.append(head, body, foot);
     const fallback = k => { if (me !== run) return; body.textContent = t(k) + ' '; body.append(searchLink()); };
     let sample = null;
@@ -230,47 +258,49 @@
 
   function draw() {
     document.documentElement.lang = st.lang === 'zh' ? 'zh-CN' : 'en';
-    for (const [id, k] of [['sub', 'sub'], ['exl', 'ex'], ['xray', 'xr'], ['reset', 'rs'], ['ql', 'ql'], ['find', 'find'], ['web', 'web'], ['lang', 'lang'], ['note', 'note'], ['legal', 'legal'], ['bl', 'brand'], ['ml', 'model']]) $(id).textContent = t(k);
+    for (const [id, k] of [['swapt', 'swap'], ['exl', 'ex'], ['xray', 'xr'], ['reset', 'rs'], ['ql', 'ql'], ['find', 'find'], ['web', 'web'], ['lang', 'lang'], ['note', 'note'], ['legal', 'legal']]) $(id).textContent = t(k);
     $('web').textContent = t(canAsk() ? 'web' : 'openb'); $('q').placeholder = t('ph');
     $('xray').setAttribute('aria-pressed', st.xray); $('explode').value = st.ex;
     document.querySelectorAll('#cats button').forEach(b => { b.textContent = t('kinds')[b.dataset.cat]; b.setAttribute('aria-pressed', b.dataset.cat === st.cat); }); $('cats').setAttribute('aria-label', t('kindl'));
-    const MODELS = A().MODELS, brands = [...new Set(MODELS.map(m => m.brand))].sort();
-    $('brand').replaceChildren(new Option(t('any'), ''), ...brands.map(b => new Option(b, b))); $('brand').value = st.brand;
-    $('model').replaceChildren(...MODELS.filter(m => m.brand === st.brand).map(m => new Option(m.full.slice(m.brand.length + 1), m.id))); $('modelbox').hidden = !st.brand; $('model').value = st.model;
+    menu();
     specLine();
-    $('part').replaceChildren(new Option(t('pick'), ''), ...partsOf(mod()).map(id => new Option(pn(id), id))); $('part').value = st.part || ''; $('part').ariaLabel = t('pick');
+    $('part').replaceChildren(new Option(t('pick'), ''), ...partsOf(mod()).map(id => new Option(no(id) + ' ' + pn(id), id))); $('part').value = st.part || ''; $('part').ariaLabel = t('pick');
     if (st.view === 'web') $('out').textContent = ''; else drawOut();
+    const step = inStep(), was = document.body.classList.contains('step'); document.body.classList.toggle('step', step); $('ask').hidden = step;
+    if (step !== was) { $('scroll').scrollTop = 0; if (narrow.matches && step) scrollTo(0, 0); }
+    const aim = st.cat + st.part + step; if (scene3 && aim !== aimed) { aimed = aim; scene3.focus(st.part); }
     if (scene3) scene3.sync(); else if (failed) $('msg').textContent = t('noload');
     try { localStorage.setItem('atlas-lang', st.lang); } catch (x) { }
   }
-  let failed = false;
+  let failed = false, aimed = '';
 
-  $('ask').onsubmit = e => { e.preventDefault(); stopWeb(); st.q = $('q').value; if (!st.q.trim() && !st.part) st.view = 'need'; else lookup(); draw(); $('out').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  $('ask').onsubmit = e => { e.preventDefault(); stopWeb(); st.q = $('q').value; if (!st.q.trim() && !st.part) st.view = 'need'; else lookup(); draw(); if (!inStep()) $('out').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
   $('q').oninput = () => { st.q = $('q').value; };
   $('q').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('ask').requestSubmit(); } };
   $('web').onclick = web;
   document.querySelectorAll('#cats button').forEach(b => { b.onclick = () => setCat(b.dataset.cat); });
   $('part').onchange = e => setPart(e.target.value || null);
-  $('brand').onchange = e => { st.brand = e.target.value; const m = A().MODELS.find(x => x.brand === st.brand); setModel(m ? m.id : ''); };
-  $('model').onchange = e => setModel(e.target.value);
+  $('swap').onclick = () => { if (!$('menu').hidden) return shut(); $('menu').hidden = false; $('swap').setAttribute('aria-expanded', 'true'); const b = $('menu').querySelector('[aria-pressed=true]'); b && b.focus(); };
+  document.addEventListener('pointerdown', e => { if (!$('pop').contains(e.target)) shut(); });
+  $('pop').addEventListener('keydown', e => { if (e.key === 'Escape') shut(true); });
   $('lang').onclick = () => { stopWeb(); if (st.view === 'web') st.view = 'list'; st.lang = st.lang === 'zh' ? 'en' : 'zh'; draw(); };
   $('explode').oninput = e => { st.ex = +e.target.value; scene3 && scene3.sync(); };
   $('xray').onclick = () => { st.xray = !st.xray; draw(); };
-  $('reset').onclick = () => { st.ex = 0; st.xray = false; st.part = null; stopWeb(); Object.assign(st, { view: 'list', hits: [], id: null, step: 0 }); draw(); scene3 && scene3.focus(null); };
+  $('reset').onclick = () => { st.ex = EX; st.xray = false; st.part = null; stopWeb(); Object.assign(st, { view: 'list', hits: [], id: null, step: 0 }); draw(); scene3 && scene3.focus(null); };
 
   function start3D() {
     const THREE = window.THREE; THREE.ColorManagement.legacyMode = false;
-    const box = $('stage'), renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    const box = $('view'), renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     box.prepend(renderer.domElement);
     const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, 1, 600), orbit = new THREE.OrbitControls(cam, renderer.domElement);
     // A small painted room gives the metal something to reflect.
-    const env = new THREE.Scene(); env.add(new THREE.Mesh(new THREE.SphereGeometry(50, 24, 16), new THREE.MeshBasicMaterial({ color: 0x9a7d6c, side: THREE.BackSide })));
+    const env = new THREE.Scene(); env.add(new THREE.Mesh(new THREE.SphereGeometry(50, 24, 16), new THREE.MeshBasicMaterial({ color: 0x8d979c, side: THREE.BackSide })));
     for (const [x, y, z, w, h, c] of [[0, 35, 0, 50, 50, 0xffffff], [-35, 10, 15, 14, 40, 0xfff3e2], [35, 5, 10, 8, 40, 0xffffff]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); }
     const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(env, .03).texture;
     const key = new THREE.DirectionalLight(0xfff4e6, 1.5); key.position.set(-28, 60, 45); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0006; key.shadow.normalBias = .06;
-    Object.assign(key.shadow.camera, { left: -50, right: 50, top: 60, bottom: -40, near: 10, far: 160 }); scene.add(key, new THREE.HemisphereLight(0xffffff, 0xffd9c4, .35));
+    Object.assign(key.shadow.camera, { left: -50, right: 50, top: 60, bottom: -40, near: 10, far: 160 }); scene.add(key, new THREE.HemisphereLight(0xffffff, 0xdfe6ea, .35));
     const floor = new THREE.Mesh(new THREE.CircleGeometry(120, 48), new THREE.ShadowMaterial({ opacity: .28 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -.02; floor.receiveShadow = true; scene.add(floor);
     let root = null, parts = {}, meshes = [], slide = null;
     function load() {
@@ -281,9 +311,17 @@
     }
     load();
     const calm = matchMedia('(prefers-reduced-motion: reduce)'), ray = new THREE.Raycaster(), v = new THREE.Vector3();
-    orbit.enablePan = false; const narrow = matchMedia('(max-width:860px)'), touch = () => { renderer.domElement.style.touchAction = narrow.matches ? 'pan-y' : 'none'; }; touch(); narrow.addEventListener('change', touch); orbit.minDistance = 25; orbit.maxDistance = 210; orbit.maxPolarAngle = 1.62; orbit.enableDamping = true;
+    orbit.enablePan = false; const touch = () => { renderer.domElement.style.touchAction = narrow.matches ? 'pan-y' : 'none'; }; touch(); narrow.addEventListener('change', touch); orbit.minDistance = 25; orbit.maxDistance = 400; orbit.maxPolarAngle = 1.62; orbit.enableDamping = true;
+    let gutter = 165; // room kept free on each side for the part names
     let ex = 0, hover = null, want = null, pending = false, W = 1, Hh = 1;
-    const tall = () => mod() && mod().grinder ? 1 : 0, fit = e => (Math.max(1, 1.05 / cam.aspect)) * P().dist(e, tall()), mid = e => new THREE.Vector3(0, P().mid(e, tall()), 0), dir = new THREE.Vector3(.62, .34, 1).normalize();
+    const dir = new THREE.Vector3(.62, .34, 1).normalize(), box3 = new THREE.Box3();
+    const corners = f => { for (const m of meshes) { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox; for (let i = 0; i < 8; i++) f(v.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).applyMatrix4(m.matrixWorld)); } };
+    // Middle of the drawing as it stands now, and the distance from which all of it fits between the part names.
+    const mid = () => { box3.makeEmpty(); corners(p => box3.expandByPoint(p)); return box3.getCenter(new THREE.Vector3()); };
+    function fit() {
+      const c = mid(), x = new THREE.Vector3(0, 1, 0).cross(dir).normalize(), y = dir.clone().cross(x), t = Math.tan(cam.fov * Math.PI / 360), side = narrow.matches ? 16 : gutter, ty = t * Math.max(.4, (Hh - 40) / Hh), tx = t * Math.max(120, W - 2 * side) / Hh; let d = 0;
+      corners(p => { p.sub(c); const z = p.dot(dir); d = Math.max(d, z + Math.abs(p.dot(x)) / tx, z + Math.abs(p.dot(y)) / ty); }); return d;
+    }
     const centre = id => new THREE.Box3().setFromObject(parts[id]).getCenter(new THREE.Vector3());
     const kick = () => { if (!pending) { pending = true; requestAnimationFrame(frame); } };
     function place() { for (const id in parts) parts[id].position.copy(parts[id].userData.off).multiplyScalar(ex); if (slide) slide(ex); root.updateMatrixWorld(true); }
@@ -292,20 +330,72 @@
       const target = st.ex / 100, d = target - ex;
       if (Math.abs(d) > .001) { ex = calm.matches ? target : ex + d * .16; place(); busy = true; } else if (d) { ex = target; place(); }
       if (want) {
-        const k = calm.matches ? 1 : .12, goal = want.id ? centre(want.id) : mid(ex);
+        const k = calm.matches ? 1 : .12, goal = want.id ? centre(want.id) : mid();
         const off = cam.position.clone().sub(orbit.target); orbit.target.lerp(goal, k);
         const len = off.length() + (want.dist() - off.length()) * k; if (want.dir) off.normalize().lerp(want.dir, k);
         cam.position.copy(orbit.target).add(off.setLength(len)); busy = true;
         if (orbit.target.distanceTo(goal) < .05 && Math.abs(len - want.dist()) < .2 && !(Math.abs(target - ex) > .001) && (!want.dir || off.normalize().distanceTo(want.dir) < .01)) want = null;
       }
       if (orbit.update()) busy = true;
-      renderer.render(scene, cam); tag(); if (busy) kick();
+      renderer.render(scene, cam); labels(); if (busy) kick();
     }
-    function tag() {
-      const id = hover || st.part, n = $('tag'); n.hidden = !id; if (!id) return;
-      const b = new THREE.Box3().setFromObject(parts[id]); b.getCenter(v); v.y = b.max.y + .8; v.project(cam);
-      n.textContent = pn(id); const w = n.offsetWidth, x = (v.x + 1) / 2 * W - w / 2, y = (1 - v.y) / 2 * Hh - n.offsetHeight;
-      n.style.transform = 'translate(' + Math.max(8, Math.min(W - w - 8, x)) + 'px,' + Math.max(96, Math.min(Hh - 110, y)) + 'px)';
+    // Each part is pointed at through a spot that can be seen from the starting view with the drawing taken apart.
+    let anchors = {}, labs = {}; const NS = 'http://www.w3.org/2000/svg', wires = $('wires');
+    function anchor() {
+      const was = ex, eye = new THREE.PerspectiveCamera(cam.fov, 1.3, 1, 900), seen = {}; ex = EX / 100; place(); anchors = {};
+      const c = mid(); let far = 0; corners(p => { far = Math.max(far, p.distanceTo(c)); }); eye.position.copy(c).addScaledVector(dir, far * 3.6); eye.lookAt(c); eye.updateMatrixWorld(true);
+      for (let i = 0; i < 52; i++) for (let j = 0; j < 40; j++) { ray.setFromCamera({ x: i / 25.5 - 1, y: j / 19.5 - 1 }, eye); const h = ray.intersectObjects(meshes, false)[0]; if (h) { const o = seen[h.object.userData.part] ??= new Map(); o.has(h.object) || o.set(h.object, []); o.get(h.object).push(h.point); } }
+      for (const id of partsOf(mod())) {
+        if (seen[id]) {
+          const [m, ps] = [...seen[id]].sort((a, b) => b[1].length - a[1].length)[0], g = ps.reduce((a, p) => a.add(p), new THREE.Vector3()).divideScalar(ps.length);
+          anchors[id] = { m, c: m.worldToLocal(ps.sort((a, b) => a.distanceTo(g) - b.distanceTo(g))[0].clone()) }; continue;
+        }
+        // Not visible from there: use the middle of its largest piece.
+        let best = 0; for (const m of meshes) if (m.userData.part === id) { const b = m.geometry.boundingBox, n = b.getSize(new THREE.Vector3()).length(); if (n > best) { best = n; anchors[id] = { m, c: b.getCenter(new THREE.Vector3()) }; } }
+      }
+      ex = was; place();
+      $('labs').replaceChildren(); wires.replaceChildren(); labs = {};
+      for (const id in anchors) {
+        const line = document.createElementNS(NS, 'path'), dot = document.createElementNS(NS, 'circle'), nm = el('span', { className: 'nm' }), b = el('button', { type: 'button', className: 'lab', onclick: () => setPart(st.part === id ? null : id) }, circle(no(id)), nm);
+        dot.setAttribute('r', 4); dot.setAttribute('class', 'dot'); wires.append(line, dot); $('labs').append(b);
+        b.onpointerenter = e => { if (e.pointerType === 'mouse') { hover = id; sync(); } }; b.onpointerleave = () => { if (hover === id) { hover = null; sync(); } };
+        labs[id] = { b, nm, line, dot, side: 0 };
+      }
+    }
+    function labels() {
+      const one = inStep(), shown = []; let cx = W / 2;
+      for (const id in labs) {
+        const L = labs[id], on = id === st.part, inside = P().hidden.includes(id) && ex < .35 && !st.xray;
+        const show = one ? on : on || id === hover || !inside;
+        L.b.hidden = L.line.style.display = ''; if (!show) { L.b.hidden = true; L.line.style.display = L.dot.style.display = 'none'; continue; }
+        L.dot.style.display = narrow.matches && !on ? 'none' : ''; if (L.text !== pn(id)) { L.text = L.nm.textContent = pn(id); L.b.setAttribute('aria-label', pn(id)); L.w = 0; }
+        L.b.setAttribute('aria-pressed', on); L.b.classList.toggle('hot', id === hover && !on); L.line.setAttribute('class', on ? 'on' : '');
+        v.copy(anchors[id].c).applyMatrix4(anchors[id].m.matrixWorld).project(cam);
+        L.x = Math.max(4, Math.min(W - 4, (v.x + 1) / 2 * W)); L.y = Math.max(4, Math.min(Hh - 4, (1 - v.y) / 2 * Hh)); shown.push(L);
+      }
+      for (const L of shown) if (!L.w || L.on !== L.b.getAttribute('aria-pressed') + narrow.matches) { L.w = L.b.offsetWidth; L.on = L.b.getAttribute('aria-pressed') + narrow.matches; }
+      const put = (L, x, y) => { L.b.style.transform = `translate(${x.toFixed(1)}px,${(y - L.b.offsetHeight / 2).toFixed(1)}px)`; L.dot.setAttribute('cx', L.x); L.dot.setAttribute('cy', L.y); };
+      if (narrow.matches) {
+        // Small screens: numbers sit on the parts and are pushed apart until none overlap.
+        const pill = shown.find(L => L.b.getAttribute('aria-pressed') === 'true'); if (pill) shown.splice(shown.indexOf(pill), 1);
+        shown.forEach(L => { L.u = L.x; L.v = L.y; });
+        for (let k = 0; k < 24; k++) for (let i = 0; i < shown.length; i++) for (let j = 0; j < i; j++) { const a = shown[i], b = shown[j], dx = a.u - b.u || .1, dy = a.v - b.v, d = Math.hypot(dx, dy); if (d < 33) { const p = (33 - d) / 2 / d; a.u += dx * p; a.v += dy * p; b.u -= dx * p; b.v -= dy * p; } }
+        if (pill) { const L = pill, y = L.y > 76 ? L.y - 52 : L.y + 52, x = Math.max(8, Math.min(W - L.w - 8, L.x - L.w / 2)); put(L, x, y); L.line.setAttribute('d', `M${Math.max(x + 18, Math.min(x + L.w - 18, L.x))} ${y}L${L.x} ${L.y}`); }
+        shown.forEach(L => { const x = Math.max(4, Math.min(W - L.w - 4, L.u - 16)), y = Math.max(18, Math.min(Hh - 18, L.v)); put(L, x, y); L.line.setAttribute('d', `M${x + 16} ${y}L${L.x} ${L.y}`); });
+        return;
+      }
+      // Wide screens: names stand in two columns, in the same order as their parts, so the lines do not cross.
+      const room = Math.ceil(Math.max(120, ...shown.map(L => L.w)) + 40); if (!one && Math.abs(room - gutter) > 6) { gutter = room; if (!moved) { frameAll(); kick(); } }
+      const cap = Math.max(1, Math.floor((Hh - 16) / 34));
+      for (const L of shown) if (!L.side || Math.abs(L.x - cx) > 24) L.side = L.x < cx ? -1 : 1;
+      for (const s of [-1, 1]) { const col = shown.filter(L => L.side === s).sort((a, b) => Math.abs(a.x - cx) - Math.abs(b.x - cx)); while (col.length > Math.max(cap, 0) || col.length > shown.length * .62 + 1) { col.shift().side = -s; if (shown.filter(L => L.side === -s).length >= cap) break; } }
+      for (const s of [-1, 1]) {
+        const col = shown.filter(L => L.side === s).sort((a, b) => a.y - b.y); if (!col.length) continue;
+        const gap = Math.min(42, (Hh - 40) / Math.max(1, col.length - 1)); let y = 20;
+        col.forEach(L => { L.v = Math.max(y, L.y); y = L.v + gap; }); y = Hh - 20; for (const L of col.slice().reverse()) { L.v = Math.min(L.v, y); y = L.v - gap; }
+        const wide = Math.max(...col.map(L => L.w));
+        for (const L of col) { const x = s < 0 ? 24 : W - 24 - wide, from = s < 0 ? x + L.w + 2 : x - 2, bend = L.x + s * Math.min(40, Math.abs(L.x - from) / 2); put(L, x, L.v); L.line.setAttribute('d', `M${from} ${L.v}L${bend} ${L.v}L${L.x} ${L.y}`); }
+      }
     }
     function sync() {
       for (const m of meshes) {
@@ -323,27 +413,31 @@
       const h = ray.intersectObjects(st.xray ? meshes.filter(m => !P().ghost.includes(m.userData.part)) : meshes, false)[0]; return h ? h.object.userData.part : null;
     }
     let down = null;
-    renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; want = null; });
+    renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; want = null; moved = true; });
     renderer.domElement.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) { const id = pick(e); if (id) setPart(id); } down = null; });
     renderer.domElement.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || e.buttons) return; const id = pick(e); if (id !== hover) { hover = id; renderer.domElement.style.cursor = id ? 'pointer' : 'grab'; sync(); } });
     renderer.domElement.addEventListener('pointerleave', () => { if (hover) { hover = null; sync(); } });
-    renderer.domElement.addEventListener('wheel', () => { want = null; }, { passive: true });
+    renderer.domElement.addEventListener('wheel', () => { want = null; moved = true; }, { passive: true });
     orbit.addEventListener('change', kick);
-    const size = () => { W = box.clientWidth; Hh = box.clientHeight; if (!W || !Hh) return; renderer.setSize(W, Hh, false); cam.aspect = W / Hh; cam.updateProjectionMatrix(); kick(); };
+    // Until the reader turns or zooms the drawing, it is re-framed whenever the space for it changes.
+    let moved = false, autoX = false;
+    const frameAll = () => { const near = st.part && inStep(); want = { id: near ? st.part : null, dist: () => fit() * (near ? .8 : 1), dir: null }; };
+    const size = () => { W = box.clientWidth; Hh = box.clientHeight; if (!W || !Hh) return; renderer.setSize(W, Hh, false); cam.aspect = W / Hh; cam.updateProjectionMatrix(); if (!moved) frameAll(); kick(); };
     const ro = new ResizeObserver(size); size(); ro.observe(box);
-    let autoX = false;
     function focus(id) {
+      moved = false;
       if (id && P().hidden.includes(id) && st.ex < 40 && !st.xray) st.xray = autoX = true; else if (autoX && !P().hidden.includes(id)) st.xray = autoX = false;
       $('xray').setAttribute('aria-pressed', st.xray);
       const far = id && P().far.includes(id);
-      want = { id, dist: () => id ? fit(ex) * (far ? .92 : .68) : fit(ex), dir: P().rear.includes(id) ? new THREE.Vector3(.75, .35, -1).normalize() : (id === null || cam.position.z < orbit.target.z) ? dir : null };
+      const near = id && inStep();
+      want = { id: near ? id : null, dist: () => near ? fit() * (far ? .92 : narrow.matches ? .82 : .68) : fit(), dir: P().rear.includes(id) ? new THREE.Vector3(.75, .35, -1).normalize() : (id === null || cam.position.z < orbit.target.z) ? dir : null };
       sync();
     }
-    place(); orbit.target.copy(mid(0)); cam.position.copy(orbit.target).addScaledVector(dir, fit(0));
+    place(); anchor(); orbit.target.copy(mid()); cam.position.copy(orbit.target).addScaledVector(dir, fit());
     $('msg').hidden = true;
     // Slider moves also re-frame the whole machine unless a part is in focus.
-    $('explode').addEventListener('input', () => { want = { id: st.part, dist: () => fit(ex) * (st.part ? .8 : 1), dir: null }; kick(); });
-    return { build(fresh) { load(); hover = null; if (fresh) { ex = 0; autoX = false; orbit.target.copy(mid(0)); cam.position.copy(orbit.target).addScaledVector(dir, fit(0)); } place(); sync(); }, sync, focus, screen: id => { const c = centre(id).project(cam), r = renderer.domElement.getBoundingClientRect(); return [r.left + (c.x + 1) / 2 * W, r.top + (1 - c.y) / 2 * Hh]; }, pickAt: (x, y) => pick({ clientX: x, clientY: y }), idle: () => !pending };
+    $('explode').addEventListener('input', () => { frameAll(); kick(); });
+    return { build(fresh) { load(); hover = null; anchor(); if (fresh) { ex = 0; autoX = false; orbit.target.copy(mid()); cam.position.copy(orbit.target).addScaledVector(dir, fit()); } place(); if (fresh) focus(st.part); else sync(); }, sync, focus, screen: id => { const c = centre(id).project(cam), r = renderer.domElement.getBoundingClientRect(); return [r.left + (c.x + 1) / 2 * W, r.top + (1 - c.y) / 2 * Hh]; }, pickAt: (x, y) => pick({ clientX: x, clientY: y }), idle: () => !pending };
   }
 
   function boot(d) {
