@@ -1,0 +1,51 @@
+name: Test and publish site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run every test file
+        run: |
+          set -e
+          for f in tests/*.test.js; do echo "== $f"; node "$f"; done
+      - name: Check that no reference material is included
+        run: |
+          if git ls-files | grep -iE '(^|/)sources/|\.pdf$'; then
+            echo "Private reference files must not be committed." >&2
+            exit 1
+          fi
+
+  deploy:
+    needs: test
+    # GitHub Pages is turned on only once the repository is public.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: app
+      - id: deployment
+        uses: actions/deploy-pages@v4

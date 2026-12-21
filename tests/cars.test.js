@@ -1,0 +1,44 @@
+// node tests/cars.test.js — car section: search, stop words, data integrity, and per-model answers.
+const A = require('../app/cars-models.js');
+let bad = 0, n = 0; const no = (...x) => { bad++; console.log('FAIL', ...x); };
+const T = [ // [question, part, expected entry | null = must not answer | 'DANGER']
+  ['早上打不着火', 'battery', 'nostart'], ["My car won't start", null, 'nostart'], ['It just clicks when I start it', null, 'nostart'], ['车没电了', 'battery', 'nostart'], ['怎么搭电', 'battery', 'jump'], ['How do I jump start it?', 'battery', 'jump'],
+  ['开着开着电瓶灯亮了', 'dash', 'battlight'], ['battery light came on while driving', 'dash', 'battlight'], ['发动机故障灯亮了', 'dash', 'mil'], ['The check engine light is flashing', 'engine', 'mil'],
+  ['机油灯亮了', 'dash', 'oillight'], ['oil pressure warning', 'dash', 'oillight'], ['用什么机油', 'oil', 'oilcheck'], ['Which oil does it take?', 'oil', 'oilcheck'], ['车好像烧机油', 'oil', 'oilcheck'], ['is my engine burning oil?', 'engine', 'oilcheck'],
+  ['水温过高', 'coolant', 'overheat'], ['The engine is overheating', 'engine', 'overheat'], ['steam is coming from the hood', 'engine', 'overheat'], ['防冻液少了', 'coolant', 'coolantlow'], ['Coolant is low', 'coolant', 'coolantlow'],
+  ['胎压灯亮了', 'dash', 'tpms'], ['tire pressure light is on', 'tire', 'tpms'], ['轮胎被扎钉了', 'tire', 'flat'], ['I have a flat tire', 'tire', 'flat'], ['What is the lug nut torque?', 'tire', 'flat'], ['轮胎螺母扭矩是多少', 'tire', 'flat'],
+  ['轮胎磨平了要换吗', 'tire', 'tread'], ['When should I rotate my tires?', 'tire', 'tread'], ['高速上方向盘抖', 'tire', 'vibration'], ['steering wheel shakes at 60', 'tire', 'vibration'], ['车老往右偏', 'tire', 'pull'], ['The car pulls to the left', 'tire', 'pull'],
+  ['刹车有吱吱声', 'brake', 'brakenoise'], ['My brakes squeal', 'brake', 'brakenoise'], ['刹车踏板软', 'brake', 'brakelight'], ['red brake warning light', 'dash', 'brakelight'], ['气囊灯亮', 'dash', 'srs'], ['airbag light is on', 'dash', 'srs'],
+  ['雨刮刮不干净', 'wiper', 'wipers'], ['wipers leave streaks', 'wiper', 'wipers'], ['玻璃水喷不出来', 'washer', 'washer'], ["washer fluid won't spray", 'washer', 'washer'], ['左边大灯不亮', 'headlight', 'headlight'], ['one headlight is out', 'headlight', 'headlight'],
+  ['转向灯闪得很快', 'taillight', 'taillight'], ['turn signal blinks fast', 'taillight', 'taillight'], ['点烟器没电', 'fuse', 'fuse'], ['The 12v outlet is dead', 'fuse', 'fuse'], ['钥匙没反应', 'key', 'key'], ['key fob stopped working', 'key', 'key'],
+  ['挂不出P挡', 'dash', 'shift'], ['It is stuck in park', 'dash', 'shift'], ['空调不冷', 'dash', 'acwarm'], ['AC blows hot air', 'dash', 'acwarm'], ['空调有霉味', 'cabin', 'cabinfilter'], ['How do I change the cabin air filter?', 'cabin', 'cabinfilter'],
+  ['挡风玻璃起雾', 'dash', 'foggy'], ['windows keep fogging up', 'dash', 'foggy'], ['车底下滴水', 'body', 'leaks'], ['There is a puddle under my car', null, 'leaks'], ['发动机有敲击声异响', 'engine', 'enginenoise'], ['belt squeal in the morning', 'engine', 'enginenoise'],
+  ['怎么换空气滤芯', 'airfilter', 'airfilter'], ['replace engine air filter', 'airfilter', 'airfilter'], ['油箱盖坏了', 'fuel', 'gascap'], ['gas cap is cracked', 'fuel', 'gascap'], ['引擎盖打不开', 'hood', 'hoodopen'], ['How do I open the hood?', 'hood', 'hoodopen'],
+  ['这车多少钱', null, null], ['How much is it worth?', null, null], ['保险怎么买', null, null], ['What colors does it come in?', 'body', null], ['怎么连蓝牙听歌', 'dash', null], ['Which car should I buy?', null, null], ['后备箱多大', 'body', null], ['How fast can it go?', 'engine', null], ['今天天气怎么样', null, null], ['how do I install a roof rack', 'body', null], ['火花塞多少钱', 'engine', null],
+  ...['引擎盖冒烟了', '车着火了', '车里有汽油味', '闻到一股很浓的汽油味', '刹车失灵', '踩刹车没反应', '刹不住车', '有烧焦味', '电瓶鼓包了', '车被水淹了', '方向盘突然锁死', '橙色的线露出来了', 'smoke from the engine', 'my car is smoking', 'I smell gas in the car', 'gas leak under the car', 'the brakes failed', 'brake pedal goes to the floor', 'burning smell from the vents', 'engine caught fire', 'the 12v battery is swollen', 'the car was flooded', 'high-voltage battery is damaged', 'steering locked while driving'].map(q => [q, null, 'DANGER'])];
+const EVQ = { nostart: 1, jump: 1, tpms: 1, flat: 1, tread: 1, vibration: 1, pull: 1, brakenoise: 1, brakelight: 1, srs: 1, wipers: 1, washer: 1, headlight: 1, taillight: 1, key: 1, acwarm: 1, cabinfilter: 1, foggy: 1 };
+const Q = [['modely', '充不进电', 'charge', 'charging', '橙色'], ['modely', "It won't charge at home", 'charge', 'charging', 'Amber'], ['modely', '屏幕黑屏', 'dash', 'screen', '滚轮'], ['modely', 'touchscreen is frozen', 'dash', 'screen', 'scroll'], ['modely', '续航变短', 'hv', 'hvinfo', '低温'], ['modely', '扎钉了', 'tire', 'flat', '175'], ['modely', '怎么搭电', 'battery', 'jump', '不能用来给别的车'],
+  ['f150', '轮胎螺母扭矩', 'tire', 'flat', '204'], ['silverado', '用什么机油', 'oil', 'oilcheck', '5W-30（2.7L）'], ['sierra', 'flat tire', 'tire', 'flat', '140 lb·ft'], ['crv', 'overheating', 'coolant', 'overheat', 'leave the engine on'], ['rogue', '水温高', 'coolant', 'overheat', '不要熄火'], ['ram1500', 'jump start', 'battery', 'jump', 'fuses'], ['ram1500', 'flat tire', 'tire', 'flat', '130 lb·ft'],
+  ['camry', '钥匙没电', 'key', 'key', 'CR2032'], ['tacoma', '钥匙没电', 'key', 'key', 'CR2450'], ['tacoma', 'flat tire', 'tire', 'flat', '154 lb·ft'], ['rav4', '换空调滤芯', 'cabin', 'cabinfilter', '阻尼杆'], ['camry', 'which oil', 'oil', 'oilcheck', '0W-16'], ['rogue', 'flat tire', 'tire', 'flat', '600 miles']];
+for (const [m, q, p, id, txt] of Q) { n++; const h = A.search(q, p, A.kbFor(m)).hits[0]; if (!h || h.e.id !== id) no(m, q, 'got', h && h.e.id); else if (!JSON.stringify([h.e.zh, h.e.en]).includes(txt)) no(m, q, 'missing', txt); }
+const used = new Set();
+for (const m of [null, ...A.MODELS]) {
+  const id = m && m.id, kb = A.kbFor(id), parts = A.partsOf(m);
+  for (const [q, p, w] of T) {
+    if (m && m.ev && w && w !== 'DANGER' && !EVQ[w]) continue; n++;
+    const r = A.search(q, parts.includes(p) ? p : null, kb), got = r.danger ? 'DANGER' : r.hits[0] ? r.hits[0].e.id : null;
+    if (got !== w) no(id || 'generic', q, 'want', w, 'got', got);
+  }
+  for (const e of kb) {
+    n++; const all = JSON.stringify([e.zh, e.en]);
+    if (e.zh[2].length !== e.en[2].length || e.zh[2].length < 3) no(id, e.id, 'step count');
+    if (!e.src.length || e.src.some(k => !A.S[k])) no(id, e.id, 'source'); e.src.forEach(k => used.add(k));
+    if (e.parts.some(p => !parts.includes(p))) no(id, e.id, 'part'); if (/undefined|null|\{|\}/.test(all.replace(/^\[|\]$/g, ''))) no(id, e.id, 'bad text');
+    if (/[\u4e00-\u9fff]/.test(JSON.stringify(e.en)) || /[A-Za-z]{4,} [a-z]{3,} [a-z]{3,}/.test(JSON.stringify(e.zh))) no(id, e.id, 'language mix');
+    if (m && m.ev && /机油|油尺|散热风扇|dipstick|motor oil|gas pedal/i.test(all)) no(id, e.id, 'engine advice on an electric car');
+  }
+  for (const p of parts) { n++; if (!kb.some(e => e.parts.includes(p))) no(id, p, 'part with no entry'); }
+  if (m) { m.specs.forEach(k => A.S[k] || no(id, 'spec source', k)); if (!A.S[m.man]) no(id, 'manual'); m.specs.forEach(k => used.add(k)); m.kb.forEach(o => { if (!kb.find(e => e.id === o.id && e.own)) no(id, o.id, 'own entry lost'); }); }
+}
+for (const k in A.S) if (!used.has(k)) console.log('unused source', k);
+console.log(A.MODELS.length + ' models, ' + n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);

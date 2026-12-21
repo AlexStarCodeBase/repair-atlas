@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repair Atlas</title>
+<meta name="claude:search" content="Interactive 3D repair guide with two sections: home espresso machines (19 models) and cars (10 best-selling US models, such as Ford F-150, Honda CR-V, Toyota Camry, Tesla Model Y). Pick a model, rotate or take apart the 3D drawing, click a part, describe the problem in Chinese or English, and follow sourced checks one step at a time. Information only. Terracotta stage with a white answer panel. Also known as an exploded-view troubleshooting tool or repair assistant.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--stage:light-dark(#e2724a,#5a2415);--stageink:light-dark(#2a0f06,#ffe9dd);--bg:light-dark(#fff,#1c1614);--ink:light-dark(#241712,#f6ece6);--soft:light-dark(#6b554b,#c6b2a8);--line:light-dark(#e6dad3,#43342d);--fill:light-dark(#f8f1ec,#2a211d);--act:light-dark(#0f5a66,#7fd3df);--actink:light-dark(#fff,#07272c);--warn:light-dark(#a3170d,#ffb1a5);--warnbg:light-dark(#ffe7e2,#4a1610)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(360px,1fr);overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 14px}
+button.go{background:var(--act);color:var(--actink);border-color:var(--act);font-weight:700}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+#stage{position:relative;background:var(--stage);color:var(--stageink);overflow:hidden;touch-action:none}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+#stage header{position:absolute;left:24px;right:24px;top:18px;pointer-events:none}
+h1{font-size:clamp(26px,3vw,40px);line-height:1.1;margin:0;font-weight:900}
+header p{margin:6px 0 0;max-width:34em;font-weight:500}
+#tag{position:absolute;left:0;top:0;pointer-events:none;background:var(--stageink);color:var(--stage);font-weight:700;padding:4px 12px;border-radius:8px;white-space:nowrap}
+#tools{position:absolute;left:24px;right:24px;bottom:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#tools label{display:flex;align-items:center;gap:12px;background:var(--bg);color:var(--ink);border-radius:10px;padding:0 16px;height:44px;flex:1 1 240px;max-width:380px}
+#tools input{flex:1;accent-color:var(--act)}
+#tools button{color:var(--ink);border:0}
+#tools button[aria-pressed=true]{background:var(--stageink);color:var(--stage);font-weight:700}
+#msg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-weight:700;pointer-events:none}
+main{overflow-y:auto;padding:22px 24px 40px;overscroll-behavior:contain}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+select{font:inherit;font-size:22px;font-weight:700;color:var(--ink);background:var(--bg);border:0;border-bottom:3px solid var(--act);border-radius:0;height:46px;flex:1;max-width:330px;padding:0 4px 0 0;cursor:pointer}
+#cats{display:flex;gap:4px;margin:0 0 16px;padding:4px;background:var(--fill);border-radius:12px}
+#cats button{flex:1;border:0;background:transparent;font-weight:700}
+#cats button[aria-pressed=true]{background:var(--act);color:var(--actink)}
+.sp{display:block}
+summary{cursor:pointer;padding:6px 0;font-weight:700;color:var(--ink)}
+#out{scroll-margin-top:14px}
+.sp b{font-weight:700;color:var(--ink)}
+#legal{margin:0 0 16px;padding:10px 14px;border:1.5px solid var(--warn);border-radius:10px;font-size:14.5px;font-weight:500}
+.mm{display:grid;grid-template-columns:1fr 1.5fr;gap:10px}
+.mm label{display:grid;gap:4px;font-size:14.5px;font-weight:700}
+.mm select{font-size:16px;font-weight:500;border:1.5px solid var(--soft);border-radius:10px;max-width:none;width:100%;padding:0 10px}
+#spec{margin:10px 0 0}
+main .row{margin-top:20px}
+.basis{font-size:14.5px;color:var(--soft)}
+.basis.own{color:var(--act);font-weight:700}
+option{font-size:16px;background:var(--bg);color:var(--ink)}
+h3{font-size:21px;line-height:1.3;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips button{padding:6px 12px;background:var(--fill);border-color:transparent;font-size:15px}
+.chips button.go{background:var(--act);color:var(--actink)}
+form{display:grid;gap:10px;margin:18px 0 22px}
+label.q{font-weight:700}
+textarea{width:100%;min-height:76px;resize:vertical;border:1.5px solid var(--soft);border-radius:10px;background:var(--bg);padding:10px 12px;font-size:16px}
+.soft{color:var(--soft);font-size:14.5px}
+p{margin:8px 0}
+.pick{display:grid;gap:8px;margin:12px 0}
+.pick button{display:flex;justify-content:space-between;gap:12px;text-align:start;align-items:center;font-weight:500}
+.pick span{color:var(--soft);font-size:14px;font-weight:400;text-align:end}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 14px;font-weight:500;margin:12px 0}
+ol{list-style:none;margin:16px 0;padding:0;display:grid;gap:8px}
+li{padding:10px 14px;border-radius:10px;color:var(--soft)}
+li b{margin-inline-end:8px}
+li.done{text-decoration:line-through;text-decoration-thickness:1px}
+li.now{background:var(--fill);color:var(--ink);font-size:17px;padding:16px}
+li.now .chips{margin:12px 0 0}
+li.now .chips button{background:var(--bg);border-color:var(--line)}
+li.now .chips .go{background:var(--act);border-color:var(--act)}
+.src{border-top:1px solid var(--line);padding-top:12px;margin-top:18px;font-size:14.5px}
+a{color:var(--act);overflow-wrap:anywhere}
+.ans{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--fill);border-radius:10px;padding:14px 16px;margin:12px 0}
+[hidden]{display:none!important}
+@media(max-width:860px){html,body{height:auto}body{display:block;overflow:visible;overflow-x:clip}#stage{height:min(62vh,560px);touch-action:pan-y}#tools label{flex-basis:130px;gap:8px;padding:0 12px}#stage header{left:16px;right:16px;top:14px}header p{font-size:15px}#tools{left:16px;right:16px;bottom:12px}main{padding:18px 16px 40px;overflow:visible}}
+</style></head><body>
+<section id="stage"><div id="msg">正在加载 3D 模型…</div>
+<header><h1>Repair Atlas</h1><p id="sub">点击出问题的零件，说说怎么了。</p></header>
+<div id="tag" hidden></div>
+<div id="tools"><label><span id="exl">拆开</span><input id="explode" type="range" min="0" max="100" value="0"></label><button id="xray" aria-pressed="false">透视</button><button id="reset">复位</button></div></section>
+<main>
+<div id="cats" role="group"><button type="button" data-cat="coffee">咖啡机</button><button type="button" data-cat="car">汽车</button></div>
+<p id="legal"></p>
+<div class="mm"><label><span id="bl">品牌</span><select id="brand"></select></label><label id="modelbox" hidden><span id="ml">型号</span><select id="model"></select></label></div>
+<div class="soft" id="spec" hidden></div>
+<div class="row"><select id="part" aria-label="零件"></select><button id="lang">English</button></div>
+<form id="ask"><label class="q" for="q" id="ql">遇到了什么问题？</label><textarea id="q" maxlength="400"></textarea><div class="chips" style="margin:0"><button class="go" id="find">查找解决方案</button><button type="button" id="web">联网查找</button></div></form>
+<div id="out" aria-live="polite"></div>
+<p class="soft" id="note"></p>
+</main>
+<script src="kb.js"></script><script src="models.js"></script><script src="model.js"></script><script src="cars-kb.js"></script><script src="cars-models.js"></script><script src="cars-model.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="app.js"></script></body></html>

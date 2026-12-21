@@ -1,0 +1,4 @@
+sources/
+*.pdf
+.DS_Store
+node_modules/
