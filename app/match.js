@@ -37,12 +37,19 @@
     check: /检查|怎么看|\bcheck\w*/,
     add: /补充|加|\badd\b|\btop up\b|\brefill\w*/,
     // parts and places
+    BOILER: /锅炉|加热器|加热管|\bboilers?\b|\bheaters?\b|\bheating element\b/,
+    VALVE: /电磁阀|阀门?|\bvalves?\b|\bsolenoid\b/,
+    BOARD: /控制板|电路板|主板|\bcircuit board\b|\bcontrol board\b/,
+    RADIATOR: /散热器|\bradiator\b/,
+    EXHAUST: /排气管?|\bexhaust\b|\bmuffler\b/,
+    DASH: /仪表盘?|中控|\bdash(board)?\b/,
+    DOOR: /车门|\bdoors?\b/,
     SENSE: /缺水/,
     SCALE: /水垢|结垢|除垢|\blimescale\b|\bdescal\w*|\bscale\b/,
     PUCK: /粉饼|咖啡渣|粉渣|咖啡饼|\bpucks?\b|\b(coffee )?grounds\b/,
     SCREEN: /分水网|花洒|滤网|\bshower screen\b|\bscreen\b/,
     BREAKER: /总闸|空开|断路器|电闸|\bbreaker\b|\bgfci\b|\bgfi\b/,
-    HANDLE: /手柄|把手|手把|冲煮把|\bportafilter\b|\bhandle\b/,
+    HANDLE: /粉碗|\bbasket\b|手柄|把手|手把|冲煮把|\bportafilter\b|\bhandle\b/,
     GROUP: /冲煮头|冲泡头|出水口|酿造头|\bgroup ?heads?\b|\bbrew head\b|\bgroup\b/,
     TRAY: /接水盘|水盘|托盘|滴水盘|\b(drip )?tray\b/,
     WAND: /蒸汽(棒|管|杆|头|嘴)|奶棒|奶管|\bsteam (wand|pipe|arm|tip)\b|\bwand\b/,
@@ -54,14 +61,14 @@
     PRESS: /压力|气压|\bpressure\b/,
     BUTTON: /按键|按钮|\bbuttons?\b/,
     POWER: /电源|启动键|启动按钮|开机|通电|插电|开关/,
-    TIRE: /胎压|轮胎气?|车胎|胎纹|胎|\btpms\b|\bt[iy]re pressure\b|\bt[iy]res?\b/,
+    TIRE: /车轮|轮子|胎压|轮胎气?|车胎|胎纹|胎|\btpms\b|\bt[iy]re pressure\b|\bt[iy]res?\b/,
     BRAKE: /刹车|制动|\bbrak(e|es|ing)\b/,
     WIPER: /雨刮器?|雨刷器?|\bwipers?\b/,
     WASHER: /玻璃水|喷水壶|喷水|\bwasher\b/,
     HEADLIGHT: /大灯|前灯|车头灯|\bheadl(ight|amp)s?\b/,
     SIGNAL: /转向灯|尾灯|\bblinkers?\b|\bturn signals?\b|\btail ?lights?\b/,
     KEY: /车?钥匙|遥控器?|\bkey( ?fob)?\b|\bremote\b/,
-    GEAR: /换挡杆?|换档杆?|挡位|档位|挂[不上了]*[挡档]|挡|\bshift(er|ing)?\b|\bgear\b/,
+    GEAR: /变速箱|变速器|\btransmission\b|换挡杆?|换档杆?|挡位|档位|挂[不上了]*[挡档]|挡|\bshift(er|ing)?\b|\bgear\b/,
     AC: /空调|冷气|\ba\/?c\b|\bair con\w*/,
     VENT: /出风口?|风量|风|\bvents?\b|\bair ?flow\b/,
     WINDOW: /挡风玻璃|车窗|玻璃|\bwindshield\b|\bwindows?\b/,
@@ -146,8 +153,47 @@
     hits.sort((a, b) => b.score - a.score);
     return { broad, hits: broad ? hits : hits.filter(h => h.score >= hits[0].score * .7) };
   }
+  // Last resort: the closest entries to a question that nothing above could answer, such as "head broken".
+  // Any shared part, symptom or word counts, and rare words count more. The app labels these as guesses.
+  const EMPTY = new Set('the and for with are was has have had does did not can cannot could will would should what why how when where which who this that there here its it is my your our me you get got gets very too all any some one something thing things wrong broken broke break issue issues problem problems trouble help please need want fix fixed repair bad stopped working work works anymore about from into out off much many'.split(' '));
+  const VAGUE = /坏掉?了?|断了?|裂了?|变形|出?有?问题|不对劲|不正常|出错|故障|毛病|怎么办|怎么回事|怎么修|修理|维修|帮我|帮忙|请问|多少|什么/g;
+  const latin = s => (s.toLowerCase().match(/[a-z]{3,}/g) || []).filter(w => !EMPTY.has(w));
+  const pairs = s => (s.match(/[\u4e00-\u9fff]+/g) || []).flatMap(t => [...Array(Math.max(0, t.length - 1)).keys()].map(i => t.slice(i, i + 2)));
+  const books = new WeakMap();
+  function book(e, parts) {
+    if (books.has(e) && books.get(e).kw === e.kw) return books.get(e);
+    const main = parts[e.parts[0]].join(' '), other = e.parts.slice(1).map(p => parts[p].join(' ')).join(' ');
+    const near = [main, e.zh[0], e.en[0]].join(' '), far = [other, e.kw.replace(/[|+]/g, ' '), e.zh[1], e.en[1], ...e.zh[2], ...e.en[2]].join(' ');
+    const b = { kw: e.kw, main: read(main).set, title: new Set([...read(e.zh[0]).set, ...read(e.en[0]).set]), other: read(other).set, said: new Set(sets(e).flatMap(s => [...s])),
+      near: new Set([...latin(near), ...pairs(near)]), far: new Set([...latin(far), ...pairs(far)]) };
+    if (b.main.has('HEADLIGHT') || b.main.has('SIGNAL')) b.title.add('LIGHT');
+    books.set(e, b); return b;
+  }
+  const alike = (w, have) => {
+    if (have.has(w)) return 1;
+    if (!/^[a-z]/.test(w) || w.length < 4) return 0;
+    let best = 0;
+    for (const h of have) if (/^[a-z]/.test(h) && h.length >= 4) { if (h.startsWith(w) || w.startsWith(h)) best = Math.max(best, .8); else if (w.length >= 5 && h[0] === w[0] && apart(w, h) === 1) best = Math.max(best, .6); }
+    return best;
+  };
+  function guess(question, list, parts, part) {
+    const text = tidy(question), names = [...read(text).set], left = text.replace(VAGUE, ' '), words = [...new Set([...latin(left), ...pairs(left)])];
+    // "broken" names no symptom, so it only breaks ties; "no power" or "not responding" does.
+    const vague = /坏|\bbroken\b/.test(text);
+    const rows = list.map(e => ({ e, b: book(e, parts), score: 0 }));
+    for (const w of names) {
+      const by = rows.map(({ b }) => LOOSE.has(w) ? (b.title.has(w) ? (w === 'LIGHT' ? 2 : .6) : b.said.has(w) ? .3 : 0) : isPart(w) ? (b.main.has(w) ? 4 : b.title.has(w) ? 3.5 : b.other.has(w) ? 2.5 : b.said.has(w) ? 1.5 : 0) : PLAIN.has(w) ? (b.said.has(w) ? .7 : 0) : (b.title.has(w) ? 2 : b.said.has(w) ? 1.5 : 0) * (w === 'dead' && vague ? .4 : 1));
+      rows.forEach((r, i) => { r.score += by[i]; });
+    }
+    for (const w of words) {
+      const by = rows.map(({ b }) => Math.max(3 * alike(w, b.near), alike(w, b.far))), n = by.filter(Boolean).length, rare = Math.log((list.length + 1) / (n + 1)) / Math.log(list.length + 1);
+      rows.forEach((r, i) => { r.score += by[i] * rare; });
+    }
+    const top = rows.filter(r => r.score >= .6).map(r => ({ e: r.e, score: r.score + (part && r.e.parts.includes(part) ? 1 : 0) })).sort((a, b) => b.score - a.score);
+    return top.filter(h => h.score >= top[0].score * .35).slice(0, 5);
+  }
   // A part name and nothing else.
   const onlyPart = q => { const r = read(q); return !r.rest && r.set.size && [...r.set].every(isPart); };
-  const api = { WORDS, read, tidy, meaning, onlyPart, hurt };
+  const api = { WORDS, read, tidy, meaning, guess, onlyPart, hurt };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasMatch = api;
 })(typeof self !== 'undefined' ? self : this);

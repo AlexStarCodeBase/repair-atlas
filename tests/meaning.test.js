@@ -216,10 +216,55 @@ car: [
 const NONE = ["多少钱","哪里买配件","保修几年","怎么连手机","推荐一款豆子","今天天气","what is the price","warranty length","best coffee beans","how do I connect bluetooth","你好","asdf","这个颜色好看吗","who made this","播放音乐","油耗多少","how many seats","可以改色吗","尺寸多大","我想退货"];
 for (const k in WORDING) for (const [q, want] of WORDING[k]) { n++; const r = S[k](q, null), ids = r.hits.map(h => h.e.id); if (r.danger || !ids.some(x => want.includes(x))) no(k, q, 'want', want.join('/'), 'got', r.danger ? 'DANGER' : ids.join() || 'nothing'); }
 for (const k in S) for (const q of NONE) { n++; const r = S[k](q, null); if (r.danger || r.hits.length) no(k, q, 'must not answer, got', r.hits.map(h => h.e.id).join()); }
+// When nothing fits, the closest entries come back as guesses. [question, section, acceptable entries among the first five]
+const GUESS = [
+  ["head broken", "coffee", ["noflow", "groupdrip", "screen", "gasketleak"]],
+  ["head broken", "car", ["headlight"]],
+  ["handle broken", "coffee", ["lock", "gasketleak"]],
+  ["pump broken", "coffee", ["airlock", "noise", "noflow"]],
+  ["steam broken", "coffee", ["steam", "wanddrip"]],
+  ["switch broken", "coffee", ["nopower", "buttons"]],
+  ["machine broken", "coffee", ["nopower"]],
+  ["tank cracked", "coffee", ["under", "sensor"]],
+  ["valve stuck", "coffee", ["groupdrip", "wanddrip", "wetpuck"]],
+  ["boiler issue", "coffee", ["noheat", "lukewarm", "descale"]],
+  ["basket problem", "coffee", ["fast", "slow", "lock", "channel", "taste"]],
+  ["水泵坏了", "coffee", ["airlock", "noise", "noflow"]],
+  ["冲煮头坏了", "coffee", ["noflow", "groupdrip", "screen", "gasketleak"]],
+  ["锅炉有问题", "coffee", ["noheat", "lukewarm", "descale"]],
+  ["蒸汽棒断了", "coffee", ["steam", "wanddrip"]],
+  ["电路板坏了", "coffee", ["buttons", "sensor", "noheat", "nopower"]],
+  ["接水盘裂了", "coffee", ["traywater", "under"]],
+  ["压力表坏了", "coffee", ["lowp", "fast", "slow"]],
+  ["粉碗变形", "coffee", ["gasketleak", "lock", "channel"]],
+  ["咖啡出问题了", "coffee", ["taste", "noflow", "fast", "slow", "lukewarm"]],
+  ["水不对劲", "coffee", ["noflow", "traywater", "under", "noheat", "sensor"]],
+  ["light broken", "car", ["headlight", "taillight", "mil"]],
+  ["window broken", "car", ["fuse", "foggy"]],
+  ["mirror fog", "car", ["foggy"]],
+  ["door problem", "car", ["key", "hoodopen"]],
+  ["engine broken", "car", ["enginenoise", "nostart", "mil", "overheat"]],
+  ["battery problem", "car", ["nostart", "battlight", "jump", "key"]],
+  ["brake stuck", "car", ["brakelight", "brakenoise"]],
+  ["radiator broken", "car", ["overheat", "coolantlow", "leaks"]],
+  ["灯坏了", "car", ["headlight", "taillight"]],
+  ["雨刮坏了", "car", ["wipers", "washer"]],
+  ["空调坏了", "car", ["acwarm", "cabinfilter"]],
+  ["轮子有问题", "car", ["flat", "tpms", "vibration", "tread", "pull"]],
+  ["车门打不开", "car", ["key"]],
+  ["座椅不动", "car", ["fuse"]],
+  ["喇叭坏了", "car", ["fuse"]],
+  ["变速箱坏了", "car", ["shift", "leaks"]],
+  ["排气管坏了", "car", ["enginenoise", "leaks"]],
+  ["仪表盘不亮", "car", ["fuse", "mil", "battlight", "nostart"]],
+  ["屏幕坏了", "car", ["fuse", "nostart"]],
+  ["车坏了", "car", ["nostart", "mil"]]
+];
+for (const [q, k, want] of GUESS) { n++; const r = S[k](q, null), ids = [...r.hits, ...(r.guess || [])].slice(0, 5).map(h => h.e.id); if (r.danger || !ids.some(x => want.includes(x))) no(k, q, 'want one of', want.join('/'), 'got', ids.join() || 'nothing'); if (!r.hits.length && r.ask) no(k, q, 'a guess must not look like an answer'); }
 // Vague questions offer a choice; a selected part, or a part in the question, settles them.
 for (const q of ['被车卡住', '被车卡住了', '人卡在车下', '有人被卡在车底', '我的腿被车夹住了', 'someone is trapped under the car']) { n++; const r = S.car(q, null); if (r.kind !== 'crush') no('car', q, 'want crush, got', r.kind || r.hits.map(h => h.e.id).join()); }
 // A person caught in something gets no list of ordinary faults, in either section.
-for (const k in S) for (const q of ['手指卡住了', '手卡住了', '手被卡住', '手被夹住了', '人被卡住了', '卡住了我的手指', '孩子的手指卡在里面', 'my finger is stuck', 'my hand got caught', 'I pinched my finger']) { n++; const r = S[k](q, null); if (r.hits.length) no(k, q, 'must not list faults, got', r.hits.map(h => h.e.id).join()); }
+for (const k in S) for (const q of ['手指卡住了', '手卡住了', '手被卡住', '手被夹住了', '人被卡住了', '卡住了我的手指', '孩子的手指卡在里面', 'my finger is stuck', 'my hand got caught', 'I pinched my finger']) { n++; const r = S[k](q, null); if (r.hits.length || (r.guess || []).length || !r.hurt) no(k, q, 'must not list faults, got', r.hits.map(h => h.e.id).join()); }
 // Brakes stuck on: our sources do not cover it, so no answer and no advice meant for failed brakes.
 for (const q of ['手被车门夹了', '车窗夹到手']) { n++; const r = S.car(q, null); if (r.kind || r.hits.length) no('car', q, 'got', r.kind || r.hits.map(h => h.e.id).join()); }
 for (const q of ['刹车卡住', '刹车卡死了', 'brakes are stuck']) { n++; const r = S.car(q, null); if (r.danger || r.hits.length) no('car', q, 'must not answer, got', r.kind || r.hits.map(h => h.e.id).join()); }

@@ -46,8 +46,9 @@
       common: '这个零件的常见问题', all: '常见问题', also: '也可能是', step: '第', stepx: '步', ok: '解决了', next: '没解决，下一步', back: '上一步', last: '都试过了，还没解决',
       hot: '机器和蒸汽可能很烫。拆零件前先关机、拔电，等它完全放凉并释放压力。', elec: '不要打开通电的机器。', pro: '如果需要打开机身，请交给维修人员。',
       solved: '已解决', solvedt: '记下有效的一步，下次可以先试它。', hand: '转给维修人员', handt: '已有的检查没有解决问题。把下面的记录发给厂家或维修人员。', copy: '复制记录', copied: '已复制', copyno: '无法自动复制，请选中文字复制。', again: '重新查找',
-      which: '你说的是哪一种？', maybe: '你是不是想问这个？', whicht: '这个说法对应好几种情况，选最像的一个。', whichl: '没有找到完全一样的说法，下面的意思最接近。都不像的话，换个说法或联网查找。', cross: { coffee: '到“咖啡机”里查找', car: '到“汽车”里查找' }, crosst: { coffee: '这像是咖啡机的问题', car: '这像是汽车的问题' },
-      none: '资料库里没有可靠的答案', nonet: '我不会猜。可以换个说法、换一个零件，或联网查找。',
+      which: '你说的是哪一种？', maybe: '你是不是想问这个？', whicht: '这个说法对应好几种情况，选最像的一个。', whichl: '没有找到完全一样的说法，下面的意思最接近。都不像的话，换个说法或联网查找。', crosst: { coffee: '这像是咖啡机的问题', car: '这像是汽车的问题' },
+      guess: '猜你想问的是这些', guesst: '没有找到完全对得上的答案，下面是最接近的猜测。先看看哪个像，再动手。', nothing: '没有找到相关的内容', nothingt: '可以加上零件和现象，例如“水泵不响”。也可以先看看这些常见问题，或联网查找。', crossg: { coffee: '“咖啡机”里也有接近的', car: '“汽车”里也有接近的' },
+      none: '资料库里没有可靠的答案', nonet: '如果有人的身体被卡住或夹住，先关掉机器或车辆，马上找人帮忙。有危险或受伤时，拨打当地急救电话。',
       danger: '立即停用并拔掉电源', dangert: '有冒烟、焦味、火花或触电时，不要继续排查，也不要再通电。如果插头发烫或无法安全靠近，先在配电箱断开这一路电源。起火或有人受伤，请立即拨打当地急救电话。之后联系专业人员检修。如果白雾只从蒸汽棒出来，也没有焦味，那是正常蒸汽。',
       src: '来源', chk: '查阅于', srcn: '步骤由我们根据来源重新整理，还没有经过维修技师审核。不同机型可能不一样，以你的机型手册为准。', bad: '这条不对', badok: '谢谢提醒。这个版本还不能保存反馈，请先以手册为准。',
       searching: '正在联网查找…', webt: '联网结果', webn: '由 Claude 联网整理，未经核实。涉及拆机、用电或高压时，请先问维修人员。', nosrc: '这次没有返回来源，请不要只凭这段内容动手。', webno: '这里不能直接联网查找，可以打开搜索结果：', weberr: '联网查找没有成功，可以稍后再试，或打开搜索结果：', open: '网页搜索', openb: '用 Google 搜索', need: '请先写下问题，或选一个零件。',
@@ -60,8 +61,9 @@
       common: 'Common problems with this part', all: 'Common problems', also: 'It could also be', step: 'Step ', stepx: '', ok: 'That fixed it', next: 'Not fixed, next step', back: 'Previous step', last: 'Tried everything, not fixed',
       hot: 'The machine and steam can be very hot. Before removing parts, switch off, unplug, let it cool fully and release any pressure.', elec: 'Never open the machine while it is plugged in.', pro: 'If the housing has to come off, leave it to a technician.',
       solved: 'Fixed', solvedt: 'Note which step worked so you can try it first next time.', hand: 'Hand over to a technician', handt: 'The checks here did not solve it. Send this record to the manufacturer or a technician.', copy: 'Copy record', copied: 'Copied', copyno: 'Could not copy automatically. Select the text and copy it.', again: 'Start over',
-      which: 'Which one sounds right?', maybe: 'Is this what you mean?', whicht: 'That can mean several things. Pick the closest one.', whichl: 'We found no exact match. These are the closest in meaning. If none fits, try other words or search the web.', cross: { coffee: 'Look in Coffee machines', car: 'Look in Cars' }, crosst: { coffee: 'This sounds like a coffee machine problem', car: 'This sounds like a car problem' },
-      none: 'No reliable answer in the library', nonet: 'We will not guess. Try other words, another part, or search the web.',
+      which: 'Which one sounds right?', maybe: 'Is this what you mean?', whicht: 'That can mean several things. Pick the closest one.', whichl: 'We found no exact match. These are the closest in meaning. If none fits, try other words or search the web.', crosst: { coffee: 'This sounds like a coffee machine problem', car: 'This sounds like a car problem' },
+      guess: 'Our best guesses', guesst: 'Nothing matches exactly. These are the closest guesses, so check that one fits before you act on it.', nothing: 'Nothing related found', nothingt: 'Try naming the part and what it does, such as "pump makes no sound". You can also look at these common problems, or search the web.', crossg: { coffee: 'Close matches in Coffee machines', car: 'Close matches in Cars' },
+      none: 'No reliable answer in the library', nonet: 'If someone is caught or pinched, switch the machine or car off and get help right away. If there is danger or an injury, call your local emergency number.',
       danger: 'Stop using it and unplug it now', dangert: 'With smoke, a burning smell, sparks or a shock, do not troubleshoot and do not power it on again. If the plug is hot or you cannot reach it safely, cut that circuit at the breaker panel first. For a fire or an injury, call your local emergency number. Then have it checked by a professional. White mist that comes only from the steam wand, with no burning smell, is normal steam.',
       src: 'Sources', chk: 'checked', srcn: 'Steps are rewritten in our own words from these sources and have not been reviewed by a technician. Models differ, so your own manual comes first.', bad: 'This is wrong', badok: 'Thanks. This version cannot save feedback yet, so go by your manual for now.',
       searching: 'Searching the web…', webt: 'From the web', webn: 'Put together by Claude from the web and not verified. Ask a technician before opening the machine or working near power or pressure.', nosrc: 'No sources came back this time, so do not act on this text alone.', webno: 'Web answers are not available here. You can open a search instead:', weberr: 'The web search did not work. Try again later, or open a search:', open: 'web search', openb: 'Search Google', need: 'Describe the problem or choose a part first.',
@@ -82,12 +84,12 @@
   function setCat(c) {
     if (c === st.cat || !PACKS[c]) return;
     stopWeb(); kept[st.cat] = [st.brand, st.model]; st.cat = c; [st.brand, st.model] = kept[c] || ['', ''];
-    Object.assign(st, { part: null, q: '', view: 'list', hits: [], id: null, step: 0, ex: 0, xray: false }); $('q').value = '';
+    Object.assign(st, { part: null, auto: false, q: '', view: 'list', hits: [], id: null, step: 0, ex: 0, xray: false }); $('q').value = '';
     try { localStorage.setItem('atlas-cat', c); } catch (x) { }
     scene3 && scene3.build(true); draw(); scene3 && scene3.focus(null);
   }
   function setPart(id, keep) {
-    st.part = id;
+    st.part = id; st.auto = false;
     if (!keep) { stopWeb(); if (st.q.trim()) lookup(); else Object.assign(st, { view: 'list', hits: [], id: null, step: 0 }); }
     draw(); scene3 && scene3.focus(id);
   }
@@ -116,27 +118,33 @@
   }
   function stopWeb() { run++; if (ctl) { ctl.abort(); ctl = null; } }
   function lookup() {
-    let r = search(st.q, st.part, KB()); st.cross = ''; st.from = st.cat; st.loose = !!r.loose;
+    // A part the app picked while showing an earlier answer says nothing about this question.
+    if (st.auto) { st.part = null; st.auto = false; }
+    let r = search(st.q, st.part, KB()); st.alt = null; st.from = st.cat; st.loose = !!r.loose;
     // Nothing solid here: the question may belong to the other section.
     const open = !r.hits.length || r.loose;
     if (!r.danger) for (const c in PACKS) if (c !== st.cat) {
       const o = PACKS[c].api.search(st.q, null, PACKS[c].api.kbFor(''));
       // A named emergency, such as failed brakes, stops everything even when this section found an answer.
       if (o.danger && (open || o.kind)) { r = o; st.from = c; break; }
-      if (open && o.hits.length && !o.loose) st.cross = c;
+      const solid = o.hits.length && !o.loose, near = solid ? o.hits : o.guess && o.guess.length ? o.guess : o.hits, mine = (r.hits[0] || (r.guess || [])[0] || { score: 0 }).score;
+      if (open && !r.hurt && near.length && (solid || near[0].score >= Math.max(1.2, mine * .6))) st.alt = { cat: c, solid: !!solid, ids: near.filter(h => solid || h.score >= near[0].score * .5).slice(0, 3).map(h => h.e.id) };
     }
     // Only a part was named: show what usually goes wrong with it.
-    if (!r.danger && !r.hits.length && !st.cross && M.onlyPart(st.q)) {
+    if (!r.danger && !r.hits.length && !(st.alt && st.alt.solid) && M.onlyPart(st.q)) {
       const w = M.read(st.q).set, id = partsOf(mod()).find(p => [...M.read(A().PARTS[p].join(' ')).set].some(x => w.has(x)));
       if (id) { Object.assign(st, { step: 0, id: null, hits: [], view: 'list', part: id }); scene3 && scene3.focus(id); return; }
     }
-    st.step = 0; st.id = null; st.kind = r.kind; st.hits = r.hits.map(h => h.e.id);
-    st.view = r.danger ? 'danger' : !st.hits.length ? 'none' : !st.q.trim() ? 'list' : r.ask ? 'choose' : 'entry';
-    if (st.view === 'entry') { st.id = st.hits[0]; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; scene3 && scene3.focus(p[0]); } }
+    st.step = 0; st.id = null; st.kind = r.kind; st.hurt = !!r.hurt; st.hits = r.hits.map(h => h.e.id);
+    st.view = r.danger ? 'danger' : !st.hits.length ? 'guess' : !st.q.trim() ? 'list' : r.ask ? 'choose' : 'entry';
+    if (st.view === 'guess') { st.hits = (r.guess || []).map(h => h.e.id); if (st.hurt) st.view = 'none'; }
+    if (st.view === 'entry') { st.id = st.hits[0]; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } }
   }
-  function goCross() { const q = st.q, c = st.cross; setCat(c); $('q').value = st.q = q; lookup(); draw(); }
-  const crossBox = () => st.cross ? el('div', { className: 'chips' }, btn(t('cross')[st.cross], goCross, 'go')) : null;
-  function openEntry(id) { stopWeb(); st.id = id; st.step = 0; st.view = 'entry'; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; scene3 && scene3.focus(p[0]); } draw(); }
+  function openAlt(c, id) { const q = st.q; setCat(c); $('q').value = st.q = q; lookup(); st.alt = null; openEntry(id); }
+  // Results from the other section. Opening one switches to that section.
+  const altBox = () => { if (!st.alt) return null; const { cat: c, ids } = st.alt, api = PACKS[c].api, kb = api.kbFor((kept[c] || [])[1] || '');
+    return el('div', {}, el('h3', { textContent: t(st.alt.solid ? 'crosst' : 'crossg')[c] }), el('div', { className: 'pick' }, ...ids.map(id => kb.find(e => e.id === id)).filter(Boolean).map(e => el('button', { type: 'button', onclick: () => openAlt(c, e.id) }, e[st.lang][0], el('span', { textContent: api.PARTS[e.parts[0]][li()] }))))); };
+  function openEntry(id) { stopWeb(); st.id = id; st.step = 0; st.view = 'entry'; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } draw(); }
 
   const listOf = (ids) => el('div', { className: 'pick' }, ...ids.map(id => { const e = KB().find(x => x.id === id); return el('button', { type: 'button', onclick: () => openEntry(id) }, e[st.lang][0], el('span', { textContent: pn(e.parts[0]) })); }));
   const searchLink = () => el('a', { href: 'https://www.google.com/search?q=' + encodeURIComponent((mod() ? mod().full + ' ' : '') + P().query[li()] + (st.part ? pn(st.part) + ' ' : '') + st.q), target: '_blank', rel: 'noopener', textContent: t('open') });
@@ -144,17 +152,25 @@
     const e = entry(), r = t('rec'), c = st.lang === 'zh' ? '：' : ': ';
     return [r[0], t('model') + c + (mod() ? mod().full : t('any')), r[1] + c + pn(st.part || e.parts[0]), r[2] + c + (st.q.trim() || e[st.lang][0]), r[3] + c + e[st.lang][0], r[4] + c, ...e[st.lang][2].map((s, i) => (i + 1) + '. ' + s)].join('\n');
   }
+  const common = () => mod() && st.cat === 'coffee' ? mod().kb.map(e => e.id) : P().first.filter(id => KB().some(e => e.id === id)).concat(mod() && mod().ev ? ['charging', 'screen'] : []);
   function drawOut() {
     const o = $('out'); o.textContent = '';
     if (st.view === 'danger') {
       const own = PACKS[st.from || st.cat].text[st.lang], w = k => own[k] ?? T[st.lang][k], al = w('alarm'), [head, text, from] = al && al[st.kind] || [w('danger'), w('dangert')];
       return o.append(el('div', { className: 'warn', role: 'alert' }, el('h3', { textContent: head }), el('p', { textContent: text }), from ? el('p', {}, t('src') + (st.lang === 'zh' ? '：' : ': '), el('a', { href: from[1], target: '_blank', rel: 'noopener', textContent: from[0] })) : null));
     }
-    if (st.view === 'none') return o.append(...(st.cross ? [el('h3', { textContent: t('crosst')[st.cross] }), crossBox()] : [el('h3', { textContent: t('none') }), el('p', { textContent: t('nonet') })]));
-    if (st.view === 'choose') return o.append(...[el('h3', { textContent: t(st.hits.length > 1 ? 'which' : 'maybe') }), el('p', { textContent: t(st.loose ? 'whichl' : 'whicht') }), listOf(st.hits), crossBox()].filter(Boolean));
+    if (st.view === 'none') return o.append(el('h3', { textContent: t('none') }), el('p', { textContent: t('nonet') }));
+    if (st.view === 'choose') return o.append(...[el('h3', { textContent: t(st.hits.length > 1 ? 'which' : 'maybe') }), el('p', { textContent: t(st.loose ? 'whichl' : 'whicht') }), listOf(st.hits), altBox()].filter(Boolean));
+    if (st.view === 'guess') {
+      const alt = altBox();
+      if (alt && st.alt.solid) return o.append(alt);
+      if (st.hits.length) return o.append(...[el('h3', { textContent: t('guess') }), el('p', { textContent: t('guesst') }), listOf(st.hits), alt].filter(Boolean));
+      if (alt) return o.append(el('p', { textContent: t('guesst') }), alt);
+      return o.append(el('h3', { textContent: t('nothing') }), el('p', { textContent: t('nothingt') }), listOf(common()));
+    }
     if (st.view === 'need') return o.append(el('p', { textContent: t('need') }));
     if (st.view === 'list') {
-      const ids = st.part ? search('', st.part, KB()).hits.map(h => h.e.id) : (mod() && st.cat === 'coffee' ? mod().kb.map(e => e.id) : P().first.filter(id => KB().some(e => e.id === id)).concat(mod() && mod().ev ? ['charging', 'screen'] : []));
+      const ids = st.part ? search('', st.part, KB()).hits.map(h => h.e.id) : common();
       return o.append(el('h3', { textContent: t(st.part ? 'common' : 'all') }), listOf(ids));
     }
     if (st.view === 'entry' || st.view === 'solved' || st.view === 'hand') {

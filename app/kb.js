@@ -385,12 +385,13 @@
 
   const M = typeof module !== 'undefined' ? require('./match.js') : root.AtlasMatch;
   // Returns {danger} or {hits:[{e,score}], ask}. An empty list means "no basis", and the app must not guess.
+  // guess = with no hits, the closest entries. They are never an answer, only a list the app labels as guesses.
   // ask = the words fit more than one answer, or only fit by meaning, so the reader picks instead of being sent to the first one.
   function search(question, part, list, names) {
     const KB = list || api.KB;
     const q = norm(question);
     if (danger(q)) return { danger: true, hits: [] };
-    if (M.hurt(q)) return { hits: [] };
+    if (M.hurt(q)) return { hits: [], hurt: true };
     if (!q) return { hits: part ? KB.filter(e => e.parts.includes(part)).sort((a, b) => a.parts.indexOf(part) - b.parts.indexOf(part)).map(e => ({ e, score: 0 })) : [] };
     const near = e => { const at = part ? e.parts.indexOf(part) : -1; return at === 0 ? 4 : at > 0 ? 2 : 0; };
     const exact = text => {
@@ -415,7 +416,13 @@
       return { hits: all, ask: all.length > 1 };
     }
     const top = part && m.broad && rank.some(h => h.e.parts.includes(part)) ? rank.filter(h => h.e.parts.includes(part)) : rank;
-    return { hits: top.slice(0, m.broad ? 6 : 4), ask: top.length > 0, loose: top.length > 0 };
+    const guess = M.guess(q, KB, names || PARTS, part);
+    if (!top.length) return { hits: [], guess };
+    // Words the meaning match does not know, such as "horn" in "horn broken", still decide the order.
+    for (const g of guess) { const h = top.find(x => x.e === g.e); if (h) h.near = g.score; }
+    top.forEach(h => { h.score = h.score * .3 + (h.near || 0); });
+    top.sort((a, b) => b.score - a.score);
+    return { hits: top.slice(0, m.broad ? 6 : 4), ask: true, loose: true };
   }
   const api = { KB, PARTS, S, CHECKED, search };
   if (typeof module !== 'undefined') module.exports = api; else root.Atlas = api;
