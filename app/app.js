@@ -84,7 +84,7 @@
   const t = k => P().text[st.lang][k] ?? T[st.lang][k], li = () => st.lang === 'zh' ? 0 : 1, pn = id => A().PARTS[id][li()], KB = () => A().kbFor(st.model), mod = () => A().modelOf(st.model), entry = () => KB().find(e => e.id === st.id);
   const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props || {}); n.append(...kids.filter(k => k != null)); return n; };
   const no = id => partsOf(mod()).indexOf(id) + 1, circle = n => el('span', { className: 'no', textContent: n || '–', ariaHidden: 'true' }), inStep = () => ['entry', 'solved', 'hand'].includes(st.view), narrow = matchMedia('(max-width:980px)');
-  const G = window.AtlasSteps, showing = () => st.view === 'entry' && st.show || st.part;
+  const G = window.AtlasSteps, X = window.AtlasPics, showing = () => st.view === 'entry' && st.show || st.part;
   const btn = (text, fn, cls) => el('button', { type: 'button', textContent: text, onclick: fn, className: cls || '' });
 
   function setCat(c) {
@@ -179,6 +179,8 @@
     for (const m of s.matchAll(G.VALUE)) { n.append(s.slice(i, m.index), el('mark', { textContent: m[0].trim() }), m[0].endsWith(' ') ? ' ' : ''); i = m.index + m[0].length; }
     n.append(s.slice(i)); return n;
   }
+  // A simple drawing for one step. It is picked from the Chinese words, so both languages show the same one.
+  const draws = (s, id) => el('template', { innerHTML: X.draw(X.pick(s, id, st.cat) || 'look', s) }).content.firstChild;
   const rows = list => el('ul', { className: 'rows' }, ...list.map(r => el('li', { className: r.kind === 'care' ? 'care1' : r.kind }, pic(r.kind || 'dot', 20), marked('span', '', r.all))));
   // Jobs done in order from start to finish, rather than things to try one after another.
   const SEQ = ['jump', 'flat', 'airfilter', 'cabinfilter', 'oilcheck', 'hoodopen', 'descale', 'clean', 'refill', 'coolflush'];
@@ -205,7 +207,8 @@
     if (st.view === 'entry' || st.view === 'solved' || st.view === 'hand') {
       const e = entry(), d = e[st.lang], n = d[2].length;
       const back = btn(t('other2'), leave, 'text'); back.id = 'back'; back.prepend(svg('M10 3L5 8l5 5', 16));
-      o.append(...[back, el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' && st.step ? null : el('p', { className: 'basis' + (e.own ? ' own' : ''), textContent: t(e.own ? 'own' : !st.model ? 'gen0' : e.filled ? 'genf' : 'gen') }), st.view === 'entry' && st.step ? null : el('div', { className: 'why' }, pic('note', 22), marked('span', '', d[1]))].filter(Boolean));
+      const why = el('div', { className: 'why' }, pic('note', 22), marked('span', '', d[1]));
+      o.append(...[back, el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' && st.step ? null : el('p', { className: 'basis' + (e.own ? ' own' : ''), textContent: t(e.own ? 'own' : !st.model ? 'gen0' : e.filled ? 'genf' : 'gen') }), st.view === 'entry' ? null : why].filter(Boolean));
       if (st.view === 'solved') { o.append(el('div', { className: 'ans' }, el('b', { textContent: t('solved') }), '\n' + d[2][st.step] + '\n' + t('solvedt')), btn(t('again'), restart)); }
       else if (st.view === 'hand') {
         const pre = el('div', { className: 'ans', textContent: record() }), say = el('span', { className: 'soft', role: 'status' });
@@ -215,13 +218,13 @@
         if (w) o.append(el('div', { className: 'care' }, pic('care', 24), el('ul', { className: 'rows' }, ...G.cut(w).map(r => el('li', {}, marked('span', '', r.all))))));
         const go = f => () => { f(); draw(); const s = document.querySelector('.step-card, #back'); s && s.focus({ preventScroll: true }); if (s && s.id !== 'back' && (narrow.matches || s.getBoundingClientRect().bottom > innerHeight - 160)) s.scrollIntoView({ block: 'center' }); };
         const zh = e.zh[2], [first, ...more] = G.cut(d[2][st.step]), kind = G.icon(zh[st.step]), on = showing();
-        const all = el('details', { className: 'all rest', open: st.all, ontoggle: x => { st.all = x.target.open; } }, el('summary', { textContent: t('allst') }), el('ol', {}, ...d[2].map((s, i) => el('li', { className: i === st.step ? 'at' : '' }, el('b', { textContent: i + 1 }), el('span', { textContent: s })))));
+        const all = el('details', { className: 'all rest', open: st.all, ontoggle: x => { st.all = x.target.open; } }, el('summary', { textContent: t('allst') }), el('ol', {}, ...d[2].map((s, i) => el('li', { className: i === st.step ? 'at' : '' }, el('b', { textContent: i + 1 }), draws(zh[i], e.id), el('span', { textContent: s })))));
         const doing = st.step + 1 < n && SEQ.includes(e.id), next = btn(st.step + 1 < n ? t(doing ? 'nextdo' : 'next') : t('last'), go(() => { if (st.step + 1 < n) st.step++; else st.view = 'hand'; }), doing ? 'next go' : 'next');
         o.append(...[el('ol', { id: 'rail' }, ...zh.map((s, i) => { const b = btn('', go(() => { st.step = i; })); b.append(pic(i < st.step ? 'done' : G.icon(s), 20)); b.setAttribute('aria-label', t('stepn')(i + 1, n)); if (i === st.step) b.setAttribute('aria-current', 'step'); return el('li', { className: i < st.step ? 'was' : i === st.step ? 'now' : '' }, b); })),
-          el('div', { className: 'step-card', tabIndex: -1 }, el('div', { className: 'pic ' + kind, ariaHidden: 'true' }, pic(kind, 40)),
+          el('div', { className: 'step-card', tabIndex: -1 }, el('div', { className: 'pic ' + kind, ariaHidden: 'true' }, draws(zh[st.step], e.id)),
             el('div', {}, el('p', { className: 'count' }, t('stepn')(st.step + 1, n), on ? el('span', { className: 'at-part' }, circle(no(on)), pn(on)) : null), first.tag ? el('span', { className: 'when', textContent: first.tag }) : null, marked('p', 'head', first.text), more.length ? rows(more) : null)),
           el('div', { className: 'chips act' }, btn(t('ok'), go(() => { st.view = 'solved'; }), doing ? 'fixed' : 'go'), next, st.step ? btn(t('back'), go(() => { st.step--; }), 'text') : null, el('p', { className: 'short', textContent: t('legal2') })),
-          all].filter(Boolean));
+          st.step ? null : why, all].filter(Boolean));
       }
       const rest = st.hits.filter(x => x !== st.id);
       if (st.view === 'entry' && rest.length) o.append(el('div', { className: 'rest' }, el('h2', { textContent: t('also') }), listOf(rest)));
