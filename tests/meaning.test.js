@@ -4,6 +4,8 @@ let bad = 0, n = 0; const no = (...x) => { bad++; console.log('FAIL', ...x); };
 const S = { coffee: (q, p) => c.search(q, p), car: (q, p) => a.search(q, p, a.kbFor(null)) };
 // [question, acceptable entries]. One of them must be offered.
 const WORDING = { coffee: [
+  ["手柄卡住",["lock"]],
+  ["卡住了",["lock"]],
   ["漏水",["gasketleak","under","groupdrip","wanddrip","traywater"]],
   ["手柄漏水",["gasketleak"]],
   ["把手旁边渗水",["gasketleak"]],
@@ -215,6 +217,15 @@ const NONE = ["多少钱","哪里买配件","保修几年","怎么连手机","�
 for (const k in WORDING) for (const [q, want] of WORDING[k]) { n++; const r = S[k](q, null), ids = r.hits.map(h => h.e.id); if (r.danger || !ids.some(x => want.includes(x))) no(k, q, 'want', want.join('/'), 'got', r.danger ? 'DANGER' : ids.join() || 'nothing'); }
 for (const k in S) for (const q of NONE) { n++; const r = S[k](q, null); if (r.danger || r.hits.length) no(k, q, 'must not answer, got', r.hits.map(h => h.e.id).join()); }
 // Vague questions offer a choice; a selected part, or a part in the question, settles them.
+for (const q of ['被车卡住', '被车卡住了', '人卡在车下', '有人被卡在车底', '我的腿被车夹住了', 'someone is trapped under the car']) { n++; const r = S.car(q, null); if (r.kind !== 'crush') no('car', q, 'want crush, got', r.kind || r.hits.map(h => h.e.id).join()); }
+// A person caught in something gets no list of ordinary faults, in either section.
+for (const k in S) for (const q of ['手指卡住了', '手卡住了', '手被卡住', '手被夹住了', '人被卡住了', '卡住了我的手指', '孩子的手指卡在里面', 'my finger is stuck', 'my hand got caught', 'I pinched my finger']) { n++; const r = S[k](q, null); if (r.hits.length) no(k, q, 'must not list faults, got', r.hits.map(h => h.e.id).join()); }
+// Brakes stuck on: our sources do not cover it, so no answer and no advice meant for failed brakes.
+for (const q of ['手被车门夹了', '车窗夹到手']) { n++; const r = S.car(q, null); if (r.kind || r.hits.length) no('car', q, 'got', r.kind || r.hits.map(h => h.e.id).join()); }
+for (const q of ['刹车卡住', '刹车卡死了', 'brakes are stuck']) { n++; const r = S.car(q, null); if (r.danger || r.hits.length) no('car', q, 'must not answer, got', r.kind || r.hits.map(h => h.e.id).join()); }
+// Parts whose names contain "hand" are still parts.
+for (const q of ['把手卡住了', '手柄卡住了', '手把卡住', 'handle is stuck']) { n++; if (!S.coffee(q, null).hits.some(h => h.e.id === 'lock')) no('coffee', q, 'want lock'); }
+for (const q of ['油门卡住', '油门卡住了', '方向盘卡住']) { n++; if (!S.car(q, null).kind) no('car', q, 'must stop'); }
 const ASK = [['coffee', '漏水', null, true], ['coffee', 'leaking', null, true], ['coffee', '没反应', null, true], ['coffee', '漏水', 'gasket', false, 'gasketleak'], ['coffee', '漏水', 'wand', false, 'wanddrip'], ['coffee', '漏水', 'pump', true], ['coffee', '手柄漏水', null, false, 'gasketleak'], ['coffee', '蒸汽很小', null, false, 'steam'],
   ['car', '不亮', null, true], ['car', '响', null, true], ['car', '刹车响', null, false, 'brakenoise'], ['car', '胎压灯亮了', null, false, 'tpms']];
 for (const [k, q, p, ask, id] of ASK) { n++; const r = S[k](q, p); if (!!r.ask !== ask || (ask && r.hits.length < 2) || (id && r.hits[0].e.id !== id)) no(k, q, p, 'ask', r.ask, r.hits.map(h => h.e.id).join()); }

@@ -390,6 +390,7 @@
     const KB = list || api.KB;
     const q = norm(question);
     if (danger(q)) return { danger: true, hits: [] };
+    if (M.hurt(q)) return { hits: [] };
     if (!q) return { hits: part ? KB.filter(e => e.parts.includes(part)).sort((a, b) => a.parts.indexOf(part) - b.parts.indexOf(part)).map(e => ({ e, score: 0 })) : [] };
     const near = e => { const at = part ? e.parts.indexOf(part) : -1; return at === 0 ? 4 : at > 0 ? 2 : 0; };
     const exact = text => {

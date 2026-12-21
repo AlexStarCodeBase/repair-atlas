@@ -12,7 +12,7 @@
     after: /停了|关了|关掉|冲完|做完|不用的时候|闲着|\bafter\b|\bwhen (off|idle)\b|\bstill\b|\bkeeps?\b|还在|还一?直|一直/,
     shut: /关不(紧|严|上|住|掉|了)|合不上|盖不上|\b(won't|doesn't|can't|not) (close|shut)( off)?\b/,
     open: /打不开|怎么(打)?开|开不开|\bopen(ing)?\b|\bpop\b|\bunlock\b/,
-    seat: /装不上|锁不\S?|卡不进去?|拧不\S?|扣不\S?|转不动|(放|插|塞)不进去?|很紧|太紧|\bstuck\b|\bjammed\b|\b(can't|won't|doesn't|hard to|not) (lock|fit|turn)( in)?\b|\btoo tight\b/,
+    seat: /卡住了?|卡死了?|装不上|锁不\S?|卡不进去?|拧不\S?|扣不\S?|转不动|(放|插|塞)不进去?|很紧|太紧|\bstuck\b|\bjammed\b|\b(can't|won't|doesn't|hard to|not) (lock|fit|turn)( in)?\b|\btoo tight\b/,
     noflow: /不吸水|吸不[上到]水?|(没有?|不|无)(出|流|来)?(水|咖啡)(出来|流出来)?|(水|咖啡)?(流|出)不(出|下)?(来|了)|出不了水|没有?(流)?出来|\bno (water|coffee|flow)\b|\bnothing\b( comes?)?( out)?|\b(not|won't|doesn't|isn't) (coming|come)( out)?\b|\b(not|won't|doesn't) brew\w*/,
     little: /很小|太小|小了|变小|很少|太少|有点小|很弱|太弱|变弱|不足|不够|没劲|没力|无力|\bweak\b|\blow\b|\blittle\b|\bnot enough\b|\bbarely\b/,
     dead: /没有?(一?点)?反应|没有?动静|不工作|不能用|用不了|不管用|不起作用|失灵|坏了|坏掉|不动|不亮|不闪|没电|没通电|不通电|开不了机|不开机|启动不了|无法启动|开不起来|\b(not|isn't|aren't|won't|doesn't|don't|stopped) (work|respond|turn on|start|power)\w*( on)?|\bdead\b|\bunresponsive\b|\bbroken\b|\bno power\b/,
@@ -112,6 +112,9 @@
       return near.length ? near.sort((a, b) => apart(w, a) - apart(w, b))[0] : w;
     });
   }
+  // A person's hand or finger caught in something is not a fault of the machine. Parts such as 手柄, 把手 and 手刹 do not count.
+  const HURT = /(手指|手掌|手臂|手腕|胳膊|手肘|脚|腿|头发|衣服|袖子|(?<![把扶])手(?![柄把刹动])|(?<!机器)人|孩子|小孩|宝宝)(都|也|还|就|又)?(被|给)?[^，。,.]{0,6}?(卡|夹|压|绞|困)(住|在|到|进|伤|着|了)|(卡|夹|压|绞|困)(住|到|伤)了?(我的?|他的?|她的?|孩子的?)?(手(?![柄把刹动])|脚|腿|胳膊|头发|人)|\b(fingers?|hands?|arms?|foot|feet|legs?|hair|sleeve|child|kid|person|someone)( (is|are|was|got|gets|has|have|been|just))* (stuck|caught|trapped|pinched|jammed|pinned)\b|\b(stuck|caught|trapped|pinched|jammed) (my|his|her|a|their) (\w+ )?(fingers?|hand|arm|foot|leg|hair)\b/;
+  const hurt = q => HURT.test(q);
   const cache = new WeakMap();
   // Each keyword phrase as a set of names, kept only if the names explain the whole phrase.
   function sets(e) {
@@ -145,6 +148,6 @@
   }
   // A part name and nothing else.
   const onlyPart = q => { const r = read(q); return !r.rest && r.set.size && [...r.set].every(isPart); };
-  const api = { WORDS, read, tidy, meaning, onlyPart };
+  const api = { WORDS, read, tidy, meaning, onlyPart, hurt };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasMatch = api;
 })(typeof self !== 'undefined' ? self : this);
