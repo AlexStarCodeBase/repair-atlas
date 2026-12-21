@@ -28,6 +28,7 @@ for f in tests/*.test.js; do node "$f"; done
 - `app/app.js`: page logic. Each category is one entry in `PACKS`
 - `app/kb.js`, `app/models.js`, `app/model.js`: coffee machine answers, models and 3D drawing
 - `app/cars-kb.js`, `app/cars-models.js`, `app/cars-model.js`: the same for cars
+- `app/match.js`: finds answers by meaning when the exact words do not match; the reader always picks
 - `tests/`: search, danger wording and data checks
 
 ## Contributing

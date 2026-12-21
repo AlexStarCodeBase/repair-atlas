@@ -49,7 +49,7 @@
   // kw: symptom phrases, split by |. "a+b" means both must appear, in any order.
   const KB = [
     { id: 'noflow', parts: ['group', 'valve', 'pump', 'gasket'], src: ['flow', 'bflow'], hot: 1,
-      kw: '不出水|水+没有出来|水+没出来|水+不出来|没有水出来|没水出来|出不了水|不出咖啡|出水很小|出水小|水流很小|水+出不来|no water|not brewing|won\'t brew|doesn\'t brew|little water|no coffee+come|nothing+come+out|water+won\'t come|weak flow|water+barely',
+      kw: '不出水|水+没有出来|水+没出来|水+不出来|没有水出来|没水出来|出不了水|不出咖啡|出水很小|出水小|出水+少|水流很小|水+出不来|no water|not brewing|won\'t brew|doesn\'t brew|little water|no coffee+come|nothing+come+out|water+won\'t come|weak flow|water+barely',
       zh: ['冲煮头不出水', '常见原因是水箱没装好、管路里有空气，或水路被水垢、咖啡渣堵住。', [
         '把水箱加满，用力装到位。带滤芯的，先取下滤芯试一次。',
         '打开蒸汽棒或热水。它有水而冲煮头没水，问题在冲煮水路；两边都没水，先看水泵和空气堵塞。',
@@ -129,7 +129,7 @@
         'Level the grounds and tamp flat. Tamping harder does not replace a finer grind.',
         'Check the roast date. Beans more than 3–4 weeks old tend to run fast and taste dull.']] },
     { id: 'slow', parts: ['porta', 'gauge'], src: ['shots', 'high', 'bflow'], hot: 1,
-      kw: '流得太慢|流太慢|太慢|一滴一滴|滴得很慢|压力太高|压力过高|压力爆表|粉太细|too slow|drips slowly|dripping slowly|only drips|choking|choked|pressure too high|too much pressure|over-extract|takes forever',
+      kw: '流得太慢|流太慢|太慢|一滴一滴|滴几滴|滴得很慢|压力太高|压力过高|压力爆表|粉太细|too slow|drips slowly|dripping slowly|only drips|choking|choked|pressure too high|too much pressure|over-extract|takes forever',
       zh: ['咖啡流得太慢或压力过高', '粉太细、太多，或粉碗堵住，水很难通过。', [
         '取下手柄空放水。水流正常，问题就在咖啡粉或粉碗。',
         '把研磨调粗一点，再计时。目标是 25–35 秒。',
@@ -347,7 +347,7 @@
         'Note which lights flash and how often, or the error code, and look it up in your manual. Meanings differ by brand, so do not guess.',
         'Still nothing: ask the manufacturer or a technician to check the buttons and control board.']] },
     { id: 'screen', parts: ['gasket', 'group'], src: ['gasket', 'leak'], hot: 1,
-      kw: '分水网|花洒|滤网脏|怎么清洁冲煮头|清洁冲煮头|清洗冲煮头|shower screen|clean+group|dirty screen|dispersion',
+      kw: '分水网|花洒|滤网脏|水流+歪|水流偏|冲煮头+堵|group+clog|怎么清洁冲煮头|清洁冲煮头|清洗冲煮头|shower screen|clean+group|dirty screen|dispersion',
       zh: ['分水网脏了或水流偏向一边', '咖啡油脂和细粉会堵住小孔。一般每月清洁一次。', [
         '不装手柄放水，看水流是否均匀，有没有不出水的区域。',
         '关机、拔电并放凉，再拆下分水网。记住零件顺序。',
@@ -383,23 +383,38 @@
   const has = (q, k) => /^[\x00-\x7f]+$/.test(k) ? new RegExp('(^|[^a-z0-9])' + esc(k)).test(q) : q.includes(k);
   KB.forEach(e => { e.keys = e.kw.split('|'); });
 
-  // Returns {danger} or {hits:[{e,score}]}. An empty list means "no basis", and the app must not guess.
-  function search(question, part, list) {
+  const M = typeof module !== 'undefined' ? require('./match.js') : root.AtlasMatch;
+  // Returns {danger} or {hits:[{e,score}], ask}. An empty list means "no basis", and the app must not guess.
+  // ask = the words fit more than one answer, or only fit by meaning, so the reader picks instead of being sent to the first one.
+  function search(question, part, list, names) {
     const KB = list || api.KB;
     const q = norm(question);
     if (danger(q)) return { danger: true, hits: [] };
     if (!q) return { hits: part ? KB.filter(e => e.parts.includes(part)).sort((a, b) => a.parts.indexOf(part) - b.parts.indexOf(part)).map(e => ({ e, score: 0 })) : [] };
-    const hits = [];
-    for (const e of KB) {
-      let s = 0;
-      for (const k of e.keys) if (k.split('+').every(p => has(q, p))) s += /[^\x00-\x7f]/.test(k) ? k.length * 2 : Math.max(3, k.length * .8);
-      if (!s) continue;
-      const at = part ? e.parts.indexOf(part) : -1;
-      if (at === 0) s += 4; else if (at > 0) s += 2;
-      hits.push({ e, score: s });
+    const near = e => { const at = part ? e.parts.indexOf(part) : -1; return at === 0 ? 4 : at > 0 ? 2 : 0; };
+    const exact = text => {
+      const hits = [];
+      for (const e of KB) {
+        let s = 0;
+        for (const k of e.keys) if (k.split('+').every(p => has(text, p))) s += /[^\x00-\x7f]/.test(k) ? k.length * 2 : Math.max(3, k.length * .8);
+        if (s) hits.push({ e, score: s + near(e) });
+      }
+      hits.sort((a, b) => b.score - a.score);
+      return hits.filter(h => h.score >= hits[0].score * .4).slice(0, 3);
+    };
+    const fixed = M.tidy(q); let hits = exact(q); if (!hits.length && fixed !== q) hits = exact(fixed);
+    const m = M.meaning(fixed, KB, names || PARTS), rank = m.hits.map(h => ({ e: h.e, score: h.score + near(h.e) })).sort((a, b) => b.score - a.score);
+    if (hits.length) {
+      if (!m.broad) return { hits, ask: false };
+      // Only a symptom was named. A selected part settles it; otherwise offer every answer that fits.
+      if (part && hits[0].e.parts.includes(part)) return { hits, ask: false };
+      const here = part ? rank.filter(h => h.e.parts.includes(part)) : [];
+      if (here.length) return { hits: here.slice(0, 3), ask: here.length > 1 };
+      const all = [...hits, ...rank.filter(r => !hits.some(h => h.e === r.e))].slice(0, 6);
+      return { hits: all, ask: all.length > 1 };
     }
-    hits.sort((a, b) => b.score - a.score);
-    return { hits: hits.filter(h => h.score >= hits[0].score * .4).slice(0, 3) };
+    const top = part && m.broad && rank.some(h => h.e.parts.includes(part)) ? rank.filter(h => h.e.parts.includes(part)) : rank;
+    return { hits: top.slice(0, m.broad ? 6 : 4), ask: top.length > 0, loose: top.length > 0 };
   }
   const api = { KB, PARTS, S, CHECKED, search };
   if (typeof module !== 'undefined') module.exports = api; else root.Atlas = api;

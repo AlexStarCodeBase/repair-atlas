@@ -1,0 +1,150 @@
+// Search by meaning, used by both sections after the exact keywords in kb.js and cars-kb.js.
+// Words with the same meaning share one name below. Each keyword phrase of an entry is turned into a set of names, so
+// "手柄+漏" also answers "把手旁边渗水" and "portafilter+leak" also answers "seeping from the handle".
+// To teach the search a new way of saying something, add the words here. Nothing in here decides what is dangerous.
+(function (root) {
+  // Order matters: a word is used once, by the first name that claims it. Upper case = a part or place, lower case = what is wrong.
+  const WORDS = {
+    // what is wrong
+    few: /一滴一滴|滴几滴|几滴|半天|慢|\bslow(ly)?\b|\bforever\b|\bchok(e|es|ed|ing)\b/,
+    many: /太快|快就|很快|\btoo fast\b|\bfast\b|\bgush\w*/,
+    thin: /稀|淡|水水的|像水|没有?味道|没有?油脂|没有? ?crema|\bwatery\b|\bweak coffee\b|\bthin\b|\bno crema\b/,
+    after: /停了|关了|关掉|冲完|做完|不用的时候|闲着|\bafter\b|\bwhen (off|idle)\b|\bstill\b|\bkeeps?\b|还在|还一?直|一直/,
+    shut: /关不(紧|严|上|住|掉|了)|合不上|盖不上|\b(won't|doesn't|can't|not) (close|shut)( off)?\b/,
+    open: /打不开|怎么(打)?开|开不开|\bopen(ing)?\b|\bpop\b|\bunlock\b/,
+    seat: /装不上|锁不\S?|卡不进去?|拧不\S?|扣不\S?|转不动|(放|插|塞)不进去?|很紧|太紧|\bstuck\b|\bjammed\b|\b(can't|won't|doesn't|hard to|not) (lock|fit|turn)( in)?\b|\btoo tight\b/,
+    noflow: /不吸水|吸不[上到]水?|(没有?|不|无)(出|流|来)?(水|咖啡)(出来|流出来)?|(水|咖啡)?(流|出)不(出|下)?(来|了)|出不了水|没有?(流)?出来|\bno (water|coffee|flow)\b|\bnothing\b( comes?)?( out)?|\b(not|won't|doesn't|isn't) (coming|come)( out)?\b|\b(not|won't|doesn't) brew\w*/,
+    little: /很小|太小|小了|变小|很少|太少|有点小|很弱|太弱|变弱|不足|不够|没劲|没力|无力|\bweak\b|\blow\b|\blittle\b|\bnot enough\b|\bbarely\b/,
+    dead: /没有?(一?点)?反应|没有?动静|不工作|不能用|用不了|不管用|不起作用|失灵|坏了|坏掉|不动|不亮|不闪|没电|没通电|不通电|开不了机|不开机|启动不了|无法启动|开不起来|\b(not|isn't|aren't|won't|doesn't|don't|stopped) (work|respond|turn on|start|power)\w*( on)?|\bdead\b|\bunresponsive\b|\bbroken\b|\bno power\b/,
+    cold: /不热|不烫|不加热|加热不了|冷水|是?[冷凉]的|冰的|(有点|偏|太)[冷凉]|温度(太|很)?低|\b(not|won't|doesn't|isn't|no) (\w+ )?(heat|hot)\w*( up)?|\bcold\b|\blukewarm\b/,
+    hot: /过热|太热|很热|太烫|高温|红线|\boverheat\w*|\btoo hot\b|\brunning hot\b|\bin the red\b/,
+    clog: /堵住?了?|塞住了?|\bclog\w*|\bblock(ed|age)\b/,
+    spray: /喷|飞溅|溅|\bspray\w*|\bsquirt\w*|\bsplatter\w*/,
+    crooked: /歪|偏(?!磨)|斜|不正|开不直|一边|\bone side\b|\bcrooked\b|\buneven\w*|\bdrift\w*|\bpull(s|ing)?\b/,
+    noise: /异响|怪声|怪音|噪音|噪声|吵|响|嗡嗡|吱吱|尖叫|咔\S?|声音|\bnois(e|y|es)\b|\bloud\b|\bsqueal\w*|\bsqueak\w*|\bgrind(s|ing)\b|\brattl\w*|\bknock\w*|\bsounds?\b|\bbuzz\w*/,
+    shake: /抖|震动|振动|晃|\bshak\w*|\bvibrat\w*|\bwobbl\w*|\bshudder\w*/,
+    smell: /有?股?(怪|异|臭|霉)味|味道?|发臭|\bsmell\w*|\bmusty\b|\bstinks?\b|\bodou?r\b/,
+    fog: /雾|\bfog\w*|\bmist\w*/,
+    wet: /湿|泥|不成形|\bwet\b|\bsoggy\b|\bmuddy\b|\bsoupy\b/,
+    flat: /瘪|扎|破了?|爆|没气|\bflat\b|\bpuncture\w*|\bburst\b/,
+    worn: /偏磨|磨损|磨平|浅了?|老化|\bworn\b|\bbald\b|\bwear\b/,
+    soft: /软|\bsoft\b|\bspongy\b|\bmushy\b/,
+    trip: /跳闸|跳电|跳了|\btrip\w*/,
+    leak: /漏|渗|淌|滴|流出来|\bleak\w*|\bdrip\w*|\bseep\w*|\bpuddle\b/,
+    alarm: /报警|警告|报错|提示|提醒|故障|闪|灯?(一直)?亮了?|\bwarning\b|\bflash\w*|\bblink\w*|\bstays on\b|\bis on\b|\bcame on\b|\bstay on\b/,
+    clean: /清洁|清洗|清理|洗|脏|\bdirty\b|\bclean\w*|\bwash\b/,
+    change: /更换|换|\breplac\w*|\bchang\w*/,
+    check: /检查|怎么看|\bcheck\w*/,
+    add: /补充|加|\badd\b|\btop up\b|\brefill\w*/,
+    // parts and places
+    SENSE: /缺水/,
+    SCALE: /水垢|结垢|除垢|\blimescale\b|\bdescal\w*|\bscale\b/,
+    PUCK: /粉饼|咖啡渣|粉渣|咖啡饼|\bpucks?\b|\b(coffee )?grounds\b/,
+    SCREEN: /分水网|花洒|滤网|\bshower screen\b|\bscreen\b/,
+    BREAKER: /总闸|空开|断路器|电闸|\bbreaker\b|\bgfci\b|\bgfi\b/,
+    HANDLE: /手柄|把手|手把|冲煮把|\bportafilter\b|\bhandle\b/,
+    GROUP: /冲煮头|冲泡头|出水口|酿造头|\bgroup ?heads?\b|\bbrew head\b|\bgroup\b/,
+    TRAY: /接水盘|水盘|托盘|滴水盘|\b(drip )?tray\b/,
+    WAND: /蒸汽(棒|管|杆|头|嘴)|奶棒|奶管|\bsteam (wand|pipe|arm|tip)\b|\bwand\b/,
+    STEAM: /蒸汽|\bsteam\w*/,
+    FOAM: /奶泡|打奶|拉花|\bfroth\w*|\bfoam\w*/,
+    PUMP: /水泵|泵|\bpumps?\b/,
+    TANK: /水箱|水罐|\b(water )?tank\b|\breservoir\b/,
+    GAUGE: /压力表|指针|\bgauge\b|\bneedle\b/,
+    PRESS: /压力|气压|\bpressure\b/,
+    BUTTON: /按键|按钮|\bbuttons?\b/,
+    POWER: /电源|启动键|启动按钮|开机|通电|插电|开关/,
+    TIRE: /胎压|轮胎气?|车胎|胎纹|胎|\btpms\b|\bt[iy]re pressure\b|\bt[iy]res?\b/,
+    BRAKE: /刹车|制动|\bbrak(e|es|ing)\b/,
+    WIPER: /雨刮器?|雨刷器?|\bwipers?\b/,
+    WASHER: /玻璃水|喷水壶|喷水|\bwasher\b/,
+    HEADLIGHT: /大灯|前灯|车头灯|\bheadl(ight|amp)s?\b/,
+    SIGNAL: /转向灯|尾灯|\bblinkers?\b|\bturn signals?\b|\btail ?lights?\b/,
+    KEY: /车?钥匙|遥控器?|\bkey( ?fob)?\b|\bremote\b/,
+    GEAR: /换挡杆?|换档杆?|挡位|档位|挂[不上了]*[挡档]|挡|\bshift(er|ing)?\b|\bgear\b/,
+    AC: /空调|冷气|\ba\/?c\b|\bair con\w*/,
+    VENT: /出风口?|风量|风|\bvents?\b|\bair ?flow\b/,
+    WINDOW: /挡风玻璃|车窗|玻璃|\bwindshield\b|\bwindows?\b/,
+    OILWORD: /机油|\bengine oil\b|\boil\b/,
+    COOLANT: /冷却液|防冻液|\bcoolant\b|\bantifreeze\b/,
+    HOOD: /引擎盖|机盖|前盖|发动机盖|\bhood\b|\bbonnet\b/,
+    FUELCAP: /油箱盖|加油盖|\b(gas|fuel) cap\b/,
+    ENGINE: /发动机|引擎|马达|\bengine\b|\bmotor\b/,
+    BATTERY: /电瓶|蓄电池|电池|\bbattery\b/,
+    AIRBAG: /安全气囊|气囊|\bair ?bags?\b/,
+    WHEEL: /方向盘?|\bsteering( wheel)?\b/,
+    TEMP: /水温|温度|\btemp(erature)?\b/,
+    FUSE: /保险丝|\bfuses?\b/,
+    SIDE: /旁边|周围|边上|边缘|侧面|两边|\baround\b|\bsides?\b|\bedge\b/,
+    UNDER: /底部|底座|底下|底盘|下面|下边|机底|车底|\bunder(neath)?\b|\bbottom\b|\bbelow\b/,
+    TABLE: /台面|桌上|地上|地面|\bcounter\b|\bfloor\b|\bground\b/,
+    LIGHT: /指示灯|灯|\blights?\b|\bbulb\b|\blamps?\b/,
+    COFFEE: /咖啡|萃取|出液|\bcoffee\b|\bespresso\b|\bshots?\b|\bbrew\w*/,
+    CAR: /汽车|车子|车辆|车身|车|\bcar\b|\btruck\b/,
+    MACHINE: /咖啡机|机器|机子|\bmachine\b/,
+    WATER: /水|\bwater\b/
+  };
+  // Words that carry no meaning for the match.
+  const FILLER = /[的了吗呢吧啊呀嘛哦着地得个这那它我你有是在会就都也又很太好老总再和与从到把被让给时候上下里外出来去一点些怎么为什么办突然最近总是直接还但而且不没做变多大后才]|\b(the|a|an|my|it|its|it's|is|are|was|on|in|at|of|to|and|but|or|from|with|when|while|i|you|out|up|off|very|so|too|really|just|has|have|get|gets|getting|how|do|does|did|what|why|there|this|that|some|for|not|be|been|all|any|no|full|empty|now)\b|[^a-z0-9\u4e00-\u9fff]+/g;
+  // Vague places and things: they help to choose between answers but are not enough to be one.
+  // Everyday actions and amounts. Alone they do not describe a fault, so "how fast can it go" gets no answer.
+  const PLAIN = new Set(['clean', 'change', 'check', 'add', 'open', 'many', 'few', 'little', 'after']);
+  const LOOSE = new Set(['WATER', 'COFFEE', 'MACHINE', 'CAR', 'SIDE', 'LIGHT', 'after', 'POWER']);
+
+  function read(text) {
+    let rest = ' ' + text.toLowerCase().replace(/[’‘]/g, "'") + ' '; const set = new Set();
+    for (const w in WORDS) { const re = new RegExp(WORDS[w].source, 'g'); if (re.test(rest)) { set.add(w); rest = rest.replace(new RegExp(WORDS[w].source, 'g'), ' '); } }
+    return { set, rest: rest.replace(FILLER, ' ').replace(/ +/g, ' ').trim() };
+  }
+  // Letters by which two English words differ, a swap counting once. Stops at 3.
+  function apart(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 3;
+    let p = [], c = [...Array(b.length + 1).keys()];
+    for (let i = 1; i <= a.length; i++) { const n = [i]; for (let j = 1; j <= b.length; j++) { n[j] = Math.min(c[j] + 1, n[j - 1] + 1, c[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) n[j] = Math.min(n[j], p[j - 2] + 1); } p = c; c = n; }
+    return Math.min(3, c[b.length]);
+  }
+  const SPELL = 'portafilter espresso machine leaking leaks pressure steam descale limescale breaker button buttons flashing blinking pump grinder gasket coffee watery bitter dripping puddle clogged brakes brake squeaky squeal grinding battery engine overheating coolant antifreeze headlight blinker windshield wiper wipers washer vibration shaking alignment steering temperature warning puncture airbag filter noise knocking'.split(' ');
+  // Everyday spelling: missing apostrophes, then one wrong letter (two in long words).
+  function tidy(q) {
+    return q.toLowerCase().replace(/[’‘]/g, "'").replace(/档/g, '挡').replace(/\b(wo|ca|do|does|did|is|are|was|has|have|could)nt\b/g, "$1n't").replace(/\bwont\b/g, "won't").replace(/[a-z]{5,}/g, w => {
+      if (SPELL.includes(w)) return w;
+      const near = SPELL.filter(s => s[0] === w[0] && !(s.startsWith(w) || w.startsWith(s)) && apart(w, s) <= (s.length >= 8 ? 2 : 1));
+      return near.length ? near.sort((a, b) => apart(w, a) - apart(w, b))[0] : w;
+    });
+  }
+  const cache = new WeakMap();
+  // Each keyword phrase as a set of names, kept only if the names explain the whole phrase.
+  function sets(e) {
+    if (cache.has(e) && cache.get(e).kw === e.kw) return cache.get(e).list;
+    const list = [], seen = new Set();
+    for (const k of [...e.kw.split('|'), e.zh[0], e.en[0]]) { const r = read(k.replace(/\+/g, ' ')), id = [...r.set].sort().join(); if (r.rest || !r.set.size || seen.has(id)) continue; seen.add(id); list.push(r.set); }
+    cache.set(e, { kw: e.kw, list }); return list;
+  }
+  const isPart = w => w === w.toUpperCase();
+  // Entries whose meaning fits the question. broad = the question names a symptom but not where, so several answers are possible.
+  function meaning(question, list, parts) {
+    const q = read(question), firm = [...q.set].filter(w => !LOOSE.has(w)), wrong = [...q.set].filter(w => !isPart(w) && w !== 'after');
+    const named = firm.filter(isPart), broad = wrong.some(w => !PLAIN.has(w)) && !named.length;
+    if (!firm.length || (!broad && !named.length) || q.rest.replace(/ /g, '').length > Math.max(2, question.replace(/\s/g, '').length * .34)) return { broad: false, hits: [] };
+    const hits = [];
+    for (const e of list) {
+      let best = 0; const all = sets(e), own = read(e.parts.map(p => parts[p].join(' ')).join(' ')).set, knows = named.length && named.every(w => own.has(w) || all.some(s => s.has(w)));
+      for (const s of all) {
+        const a = [...s]; if (!a.some(w => !LOOSE.has(w))) continue;
+        // "weak" on its own must not carry a question about tires to an entry that never mentions them.
+        if (named.length && !a.some(isPart) && !knows) continue;
+        const both = a.filter(w => q.set.has(w)), strong = both.filter(w => !LOOSE.has(w)).length;
+        if (both.length === a.length && (a.length > 1 || !isPart(a[0]))) best = Math.max(best, 2 * strong + (both.length - strong) * .5);
+        // The question is a shorter way of saying the phrase: "漏水" for "手柄漏水".
+        else if (broad && wrong.every(w => s.has(w)) && a.every(w => isPart(w) || w === 'after' || q.set.has(w))) best = Math.max(best, 1);
+      }
+      if (best) hits.push({ e, score: best });
+    }
+    hits.sort((a, b) => b.score - a.score);
+    return { broad, hits: broad ? hits : hits.filter(h => h.score >= hits[0].score * .7) };
+  }
+  // A part name and nothing else.
+  const onlyPart = q => { const r = read(q); return !r.rest && r.set.size && [...r.set].every(isPart); };
+  const api = { WORDS, read, tidy, meaning, onlyPart };
+  if (typeof module !== 'undefined') module.exports = api; else root.AtlasMatch = api;
+})(typeof self !== 'undefined' ? self : this);
