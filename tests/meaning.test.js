@@ -239,6 +239,8 @@ const GUESS = [
   ["粉碗变形", "coffee", ["gasketleak", "lock", "channel"]],
   ["咖啡出问题了", "coffee", ["taste", "noflow", "fast", "slow", "lukewarm"]],
   ["水不对劲", "coffee", ["noflow", "traywater", "under", "noheat", "sensor"]],
+  ["wheel broken", "car", ["flat", "tpms"]],
+  ["steering wheel broken", "car", ["vibration", "pull"]],
   ["light broken", "car", ["headlight", "taillight", "mil"]],
   ["window broken", "car", ["fuse", "foggy"]],
   ["mirror fog", "car", ["foggy"]],
@@ -268,6 +270,8 @@ for (const k in S) for (const q of ['手指卡住了', '手卡住了', '手被�
 // Brakes stuck on: our sources do not cover it, so no answer and no advice meant for failed brakes.
 for (const q of ['手被车门夹了', '车窗夹到手']) { n++; const r = S.car(q, null); if (r.kind || r.hits.length) no('car', q, 'got', r.kind || r.hits.map(h => h.e.id).join()); }
 for (const q of ['刹车卡住', '刹车卡死了', 'brakes are stuck']) { n++; const r = S.car(q, null); if (r.danger || r.hits.length) no('car', q, 'must not answer, got', r.kind || r.hits.map(h => h.e.id).join()); }
+// Fuel smells and leaks stop the reader in the coffee section too; oily-tasting coffee does not.
+for (const [q, stop] of [['汽油味', 1], ['油味', 1], ['汽油在漏', 1], ['漏燃油', 1], ['gas is leaking', 1], ['fuel leak', 1], ['尾气味', 1], ['咖啡有油味', 0]]) { n++; const r = S.coffee(q, null), o = S.car(q, null); if (!!(r.danger || o.danger && (!r.hits.length || r.loose || o.kind)) !== !!stop) no('coffee', q, stop ? 'must stop' : 'must not stop'); }
 // Parts whose names contain "hand" are still parts.
 for (const q of ['把手卡住了', '手柄卡住了', '手把卡住', 'handle is stuck']) { n++; if (!S.coffee(q, null).hits.some(h => h.e.id === 'lock')) no('coffee', q, 'want lock'); }
 for (const q of ['油门卡住', '油门卡住了', '方向盘卡住']) { n++; if (!S.car(q, null).kind) no('car', q, 'must stop'); }

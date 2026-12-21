@@ -61,7 +61,7 @@
     PRESS: /压力|气压|\bpressure\b/,
     BUTTON: /按键|按钮|\bbuttons?\b/,
     POWER: /电源|启动键|启动按钮|开机|通电|插电|开关/,
-    TIRE: /车轮|轮子|胎压|轮胎气?|车胎|胎纹|胎|\btpms\b|\bt[iy]re pressure\b|\bt[iy]res?\b/,
+    TIRE: /车轮|轮子|胎压|轮胎气?|车胎|胎纹|胎|\btpms\b|\bt[iy]re pressure\b|\bt[iy]res?\b|(?<!steering )\bwheels?\b/,
     BRAKE: /刹车|制动|\bbrak(e|es|ing)\b/,
     WIPER: /雨刮器?|雨刷器?|\bwipers?\b/,
     WASHER: /玻璃水|喷水壶|喷水|\bwasher\b/,
