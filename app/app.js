@@ -46,7 +46,7 @@
       common: '这个零件的常见问题', all: '常见问题', also: '也可能是', step: '第', stepx: '步', ok: '解决了', next: '没解决，下一步', back: '上一步', last: '都试过了，还没解决',
       hot: '机器和蒸汽可能很烫。拆零件前先关机、拔电，等它完全放凉并释放压力。', elec: '不要打开通电的机器。', pro: '如果需要打开机身，请交给维修人员。',
       solved: '已解决', solvedt: '记下有效的一步，下次可以先试它。', hand: '转给维修人员', handt: '已有的检查没有解决问题。把下面的记录发给厂家或维修人员。', copy: '复制记录', copied: '已复制', copyno: '无法自动复制，请选中文字复制。', again: '重新查找',
-      swap: '换型号', anyt: '通用机型', specst: '常用规格', other2: '换一个问题', later: '接下来', tried: '已试过', stepn: (i, n) => `第 ${i} 步，共 ${n} 步`,
+      swap: '换型号', anyt: '通用机型', specst: '常用规格', other2: '换一个问题', nextdo: '做好了，下一步', tagl: '标注', tagv: ['引线', '编号', '隐藏'], likely: '最可能的原因', allst: '看全部步骤', stepn: (i, n) => `第 ${i} 步，共 ${n} 步`,
       which: '你说的是哪一种？', maybe: '你是不是想问这个？', whicht: '这个说法对应好几种情况，选最像的一个。', whichl: '没有找到完全一样的说法，下面的意思最接近。都不像的话，换个说法或联网查找。', crosst: { coffee: '这像是咖啡机的问题', car: '这像是汽车的问题' },
       guess: '猜你想问的是这些', guesst: '没有找到完全对得上的答案，下面是最接近的猜测。先看看哪个像，再动手。', nothing: '没有找到相关的内容', nothingt: '可以加上零件和现象，例如“水泵不响”。也可以先看看这些常见问题，或联网查找。', crossg: { coffee: '“咖啡机”里也有接近的', car: '“汽车”里也有接近的' },
       none: '资料库里没有可靠的答案', nonet: '如果有人的身体被卡住或夹住，先关掉机器或车辆，马上找人帮忙。有危险或受伤时，拨打当地急救电话。',
@@ -62,7 +62,7 @@
       common: 'Common problems with this part', all: 'Common problems', also: 'It could also be', step: 'Step ', stepx: '', ok: 'That fixed it', next: 'Not fixed, next step', back: 'Previous step', last: 'Tried everything, not fixed',
       hot: 'The machine and steam can be very hot. Before removing parts, switch off, unplug, let it cool fully and release any pressure.', elec: 'Never open the machine while it is plugged in.', pro: 'If the housing has to come off, leave it to a technician.',
       solved: 'Fixed', solvedt: 'Note which step worked so you can try it first next time.', hand: 'Hand over to a technician', handt: 'The checks here did not solve it. Send this record to the manufacturer or a technician.', copy: 'Copy record', copied: 'Copied', copyno: 'Could not copy automatically. Select the text and copy it.', again: 'Start over',
-      swap: 'Change model', anyt: 'Any model', specst: 'Common specs', other2: 'Different problem', later: 'Next', tried: 'Already tried', stepn: (i, n) => `Step ${i} of ${n}`,
+      swap: 'Change model', anyt: 'Any model', specst: 'Common specs', other2: 'Different problem', nextdo: 'Done, next step', tagl: 'Labels', tagv: ['Lines', 'Numbers', 'Off'], likely: 'Most likely cause', allst: 'See all steps', stepn: (i, n) => `Step ${i} of ${n}`,
       which: 'Which one sounds right?', maybe: 'Is this what you mean?', whicht: 'That can mean several things. Pick the closest one.', whichl: 'We found no exact match. These are the closest in meaning. If none fits, try other words or search the web.', crosst: { coffee: 'This sounds like a coffee machine problem', car: 'This sounds like a car problem' },
       guess: 'Our best guesses', guesst: 'Nothing matches exactly. These are the closest guesses, so check that one fits before you act on it.', nothing: 'Nothing related found', nothingt: 'Try naming the part and what it does, such as "pump makes no sound". You can also look at these common problems, or search the web.', crossg: { coffee: 'Close matches in Coffee machines', car: 'Close matches in Cars' },
       none: 'No reliable answer in the library', nonet: 'If someone is caught or pinched, switch the machine or car off and get help right away. If there is danger or an injury, call your local emergency number.',
@@ -84,6 +84,7 @@
   const t = k => P().text[st.lang][k] ?? T[st.lang][k], li = () => st.lang === 'zh' ? 0 : 1, pn = id => A().PARTS[id][li()], KB = () => A().kbFor(st.model), mod = () => A().modelOf(st.model), entry = () => KB().find(e => e.id === st.id);
   const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props || {}); n.append(...kids.filter(k => k != null)); return n; };
   const no = id => partsOf(mod()).indexOf(id) + 1, circle = n => el('span', { className: 'no', textContent: n || '–', ariaHidden: 'true' }), inStep = () => ['entry', 'solved', 'hand'].includes(st.view), narrow = matchMedia('(max-width:980px)');
+  const G = window.AtlasSteps, showing = () => st.view === 'entry' && st.show || st.part;
   const btn = (text, fn, cls) => el('button', { type: 'button', textContent: text, onclick: fn, className: cls || '' });
 
   function setCat(c) {
@@ -96,13 +97,13 @@
   function setPart(id, keep) {
     st.part = id; st.auto = false;
     if (!keep) { stopWeb(); if (st.q.trim()) lookup(); else Object.assign(st, { view: 'list', hits: [], id: null, step: 0 }); }
-    draw(); scene3 && scene3.focus(id);
+    draw(); scene3 && scene3.focus(showing());
   }
   function setModel(id) {
     stopWeb(); st.model = id; const m = mod(); st.brand = m ? m.brand : '';
     if (st.part && !partsOf(m).includes(st.part)) st.part = null;
     if (st.q.trim()) lookup(); else Object.assign(st, { view: 'list', hits: [], id: null, step: 0 });
-    scene3 && scene3.build(); draw(); scene3 && scene3.focus(st.part);
+    scene3 && scene3.build(); draw(); scene3 && scene3.focus(showing());
   }
   function specLine() {
     const m = mod(), o = $('spec'), zh = st.lang === 'zh', f = t('spec'), unk = [], S = A().S, cl = zh ? '：' : ': ', and = zh ? '、' : ', ';
@@ -171,11 +172,21 @@
     return [r[0], t('model') + c + (mod() ? mod().full : t('any')), r[1] + c + pn(st.part || e.parts[0]), r[2] + c + (st.q.trim() || e[st.lang][0]), r[3] + c + e[st.lang][0], r[4] + c, ...e[st.lang][2].map((s, i) => (i + 1) + '. ' + s)].join('\n');
   }
   const common = () => mod() && st.cat === 'coffee' ? mod().kb.map(e => e.id) : P().first.filter(id => KB().some(e => e.id === id)).concat(mod() && mod().ev ? ['charging', 'screen'] : []);
+  const pic = (k, n) => { const s = svg(G.ICON[k], 24); s.setAttribute('width', n); s.setAttribute('height', n); s.setAttribute('stroke-width', n > 30 ? 1.6 : 1.9); return s; };
+  // Amounts stand out so they can be found at a glance.
+  function marked(tag, cls, s) {
+    const n = el(tag, { className: cls }); let i = 0;
+    for (const m of s.matchAll(G.VALUE)) { n.append(s.slice(i, m.index), el('mark', { textContent: m[0].trim() }), m[0].endsWith(' ') ? ' ' : ''); i = m.index + m[0].length; }
+    n.append(s.slice(i)); return n;
+  }
+  const rows = list => el('ul', { className: 'rows' }, ...list.map(r => el('li', { className: r.kind === 'care' ? 'care1' : r.kind }, pic(r.kind || 'dot', 20), marked('span', '', r.all))));
+  // Jobs done in order from start to finish, rather than things to try one after another.
+  const SEQ = ['jump', 'flat', 'airfilter', 'cabinfilter', 'oilcheck', 'hoodopen', 'descale', 'clean', 'refill', 'coolflush'];
   function drawOut() {
     const o = $('out'); o.textContent = '';
     if (st.view === 'danger') {
       const own = PACKS[st.from || st.cat].text[st.lang], w = k => own[k] ?? T[st.lang][k], al = w('alarm'), [head, text, from] = al && al[st.kind] || [w('danger'), w('dangert')];
-      return o.append(el('div', { className: 'warn', role: 'alert' }, el('h2', { textContent: head }), el('p', { textContent: text }), from ? el('p', {}, t('src') + (st.lang === 'zh' ? '：' : ': '), el('a', { href: from[1], target: '_blank', rel: 'noopener', textContent: from[0] })) : null));
+      return o.append(el('div', { className: 'warn', role: 'alert' }, el('h2', { textContent: head }), rows(G.cut(text).map(r => ({ ...r, kind: r.kind || 'care' }))), from ? el('p', {}, t('src') + (st.lang === 'zh' ? '：' : ': '), el('a', { href: from[1], target: '_blank', rel: 'noopener', textContent: from[0] })) : null));
     }
     if (st.view === 'none') return o.append(el('h2', { textContent: t('none') }), el('p', { textContent: t('nonet') }));
     if (st.view === 'choose') return o.append(...[el('h2', { textContent: t(st.hits.length > 1 ? 'which' : 'maybe') }), el('p', { textContent: t(st.loose ? 'whichl' : 'whicht') }), listOf(st.hits), altBox()].filter(Boolean));
@@ -194,21 +205,23 @@
     if (st.view === 'entry' || st.view === 'solved' || st.view === 'hand') {
       const e = entry(), d = e[st.lang], n = d[2].length;
       const back = btn(t('other2'), leave, 'text'); back.id = 'back'; back.prepend(svg('M10 3L5 8l5 5', 16));
-      o.append(back, el('h2', { className: 'big', textContent: d[0] }), el('p', { className: 'basis' + (e.own ? ' own' : ''), textContent: t(e.own ? 'own' : !st.model ? 'gen0' : e.filled ? 'genf' : 'gen') }), el('p', { textContent: d[1] }));
+      o.append(...[back, el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' && st.step ? null : el('p', { className: 'basis' + (e.own ? ' own' : ''), textContent: t(e.own ? 'own' : !st.model ? 'gen0' : e.filled ? 'genf' : 'gen') }), st.view === 'entry' && st.step ? null : el('div', { className: 'why' }, pic('note', 22), marked('span', '', d[1]))].filter(Boolean));
       if (st.view === 'solved') { o.append(el('div', { className: 'ans' }, el('b', { textContent: t('solved') }), '\n' + d[2][st.step] + '\n' + t('solvedt')), btn(t('again'), restart)); }
       else if (st.view === 'hand') {
         const pre = el('div', { className: 'ans', textContent: record() }), say = el('span', { className: 'soft', role: 'status' });
         o.append(el('p', {}, el('b', { textContent: t('hand') })), el('p', { textContent: t('handt') }), pre, el('div', { className: 'chips' }, btn(t('copy'), () => { const no = () => say.textContent = t('copyno'); try { navigator.clipboard.writeText(record()).then(() => say.textContent = t('copied'), no); } catch (x) { no(); } }, 'go'), btn(t('again'), restart), say));
       } else {
         const w = [e.pro && t('pro'), e.hot && t('hot'), e.elec && t('elec'), ...['burn', 'jack', 'jump', 'coin'].map(k => e[k] && t(k))].filter(Boolean).join(st.lang === 'zh' ? '' : ' ');
-        if (w) o.append(el('div', { className: 'care' }, svg('M12 3L2 21h20L12 3zM12 10v5M12 18v.01', 24), el('span', { textContent: w })));
-        const go = f => () => { f(); draw(); const s = document.querySelector('.now-step, #back'); s && s.focus({ preventScroll: true }); };
-        const list = (k, from, to) => to > from ? el('div', { className: 'rest' }, el('h2', { textContent: t(k) }), el('ol', {}, ...d[2].slice(from, to).map((s, i) => el('li', {}, el('b', { textContent: from + i + 1 }), el('span', { textContent: s }))))) : null;
-        const next = btn(st.step + 1 < n ? t('next') : t('last'), go(() => { if (st.step + 1 < n) st.step++; else st.view = 'hand'; }), 'next');
-        o.append(...[el('div', { className: 'prog', ariaHidden: 'true' }, ...d[2].map((s, i) => el('i', { className: i < st.step ? 'was' : i === st.step ? 'now' : '' }))),
-          el('p', { className: 'count', textContent: t('stepn')(st.step + 1, n) }), el('p', { className: 'now-step', tabIndex: -1, textContent: d[2][st.step] }),
-          el('div', { className: 'chips act' }, btn(t('ok'), go(() => { st.view = 'solved'; }), 'go'), next, st.step ? btn(t('back'), go(() => { st.step--; }), 'text') : null, el('p', { className: 'short', textContent: t('legal2') })),
-          list('later', st.step + 1, n), list('tried', 0, st.step)].filter(Boolean));
+        if (w) o.append(el('div', { className: 'care' }, pic('care', 24), el('ul', { className: 'rows' }, ...G.cut(w).map(r => el('li', {}, marked('span', '', r.all))))));
+        const go = f => () => { f(); draw(); const s = document.querySelector('.step-card, #back'); s && s.focus({ preventScroll: true }); if (s && s.id !== 'back' && (narrow.matches || s.getBoundingClientRect().bottom > innerHeight - 160)) s.scrollIntoView({ block: 'center' }); };
+        const zh = e.zh[2], [first, ...more] = G.cut(d[2][st.step]), kind = G.icon(zh[st.step]), on = showing();
+        const all = el('details', { className: 'all rest', open: st.all, ontoggle: x => { st.all = x.target.open; } }, el('summary', { textContent: t('allst') }), el('ol', {}, ...d[2].map((s, i) => el('li', { className: i === st.step ? 'at' : '' }, el('b', { textContent: i + 1 }), el('span', { textContent: s })))));
+        const doing = st.step + 1 < n && SEQ.includes(e.id), next = btn(st.step + 1 < n ? t(doing ? 'nextdo' : 'next') : t('last'), go(() => { if (st.step + 1 < n) st.step++; else st.view = 'hand'; }), doing ? 'next go' : 'next');
+        o.append(...[el('ol', { id: 'rail' }, ...zh.map((s, i) => { const b = btn('', go(() => { st.step = i; })); b.append(pic(i < st.step ? 'done' : G.icon(s), 20)); b.setAttribute('aria-label', t('stepn')(i + 1, n)); if (i === st.step) b.setAttribute('aria-current', 'step'); return el('li', { className: i < st.step ? 'was' : i === st.step ? 'now' : '' }, b); })),
+          el('div', { className: 'step-card', tabIndex: -1 }, el('div', { className: 'pic ' + kind, ariaHidden: 'true' }, pic(kind, 40)),
+            el('div', {}, el('p', { className: 'count' }, t('stepn')(st.step + 1, n), on ? el('span', { className: 'at-part' }, circle(no(on)), pn(on)) : null), first.tag ? el('span', { className: 'when', textContent: first.tag }) : null, marked('p', 'head', first.text), more.length ? rows(more) : null)),
+          el('div', { className: 'chips act' }, btn(t('ok'), go(() => { st.view = 'solved'; }), doing ? 'fixed' : 'go'), next, st.step ? btn(t('back'), go(() => { st.step--; }), 'text') : null, el('p', { className: 'short', textContent: t('legal2') })),
+          all].filter(Boolean));
       }
       const rest = st.hits.filter(x => x !== st.id);
       if (st.view === 'entry' && rest.length) o.append(el('div', { className: 'rest' }, el('h2', { textContent: t('also') }), listOf(rest)));
@@ -263,12 +276,15 @@
     $('xray').setAttribute('aria-pressed', st.xray); $('explode').value = st.ex;
     document.querySelectorAll('#cats button').forEach(b => { b.textContent = t('kinds')[b.dataset.cat]; b.setAttribute('aria-pressed', b.dataset.cat === st.cat); }); $('cats').setAttribute('aria-label', t('kindl'));
     menu();
+    tagUI();
     specLine();
     $('part').replaceChildren(new Option(t('pick'), ''), ...partsOf(mod()).map(id => new Option(no(id) + ' ' + pn(id), id))); $('part').value = st.part || ''; $('part').ariaLabel = t('pick');
+    // While steps are shown, the drawing follows the part the current step talks about.
+    st.show = st.view === 'entry' ? G.part(entry().zh[2][st.step], st.cat, partsOf(mod()), entry().parts) : null;
     if (st.view === 'web') $('out').textContent = ''; else drawOut();
     const step = inStep(), was = document.body.classList.contains('step'); document.body.classList.toggle('step', step); $('ask').hidden = step;
     if (step !== was) { $('scroll').scrollTop = 0; if (narrow.matches && step) scrollTo(0, 0); }
-    const aim = st.cat + st.part + step; if (scene3 && aim !== aimed) { aimed = aim; scene3.focus(st.part); }
+    const aim = st.cat + showing() + step; if (scene3 && aim !== aimed) { aimed = aim; scene3.focus(showing()); }
     if (scene3) scene3.sync(); else if (failed) $('msg').textContent = t('noload');
     try { localStorage.setItem('atlas-lang', st.lang); } catch (x) { }
   }
@@ -286,6 +302,11 @@
   $('lang').onclick = () => { stopWeb(); if (st.view === 'web') st.view = 'list'; st.lang = st.lang === 'zh' ? 'en' : 'zh'; draw(); };
   $('explode').oninput = e => { st.ex = +e.target.value; scene3 && scene3.sync(); };
   $('xray').onclick = () => { st.xray = !st.xray; draw(); };
+  // How parts are named on the drawing: lines to names, numbers on the parts, or nothing until one is picked.
+  let tags = 'line'; try { const v = localStorage.getItem('atlas-tags'); if (['line', 'num', 'off'].includes(v)) tags = v; } catch (x) { }
+  function tagUI() { document.querySelectorAll('[data-tags]').forEach((b, i) => { b.textContent = t('tagv')[i]; b.hidden = !i && narrow.matches; b.setAttribute('aria-pressed', b.dataset.tags === tags || tags === 'line' && i === 1 && narrow.matches); }); $('tagl').textContent = t('tagl'); }
+  document.querySelectorAll('[data-tags]').forEach(b => { b.onclick = () => { tags = b.dataset.tags; try { localStorage.setItem('atlas-tags', tags); } catch (x) { } tagUI(); scene3 && scene3.sync(); }; });
+  narrow.addEventListener('change', () => { tagUI(); });
   $('reset').onclick = () => { st.ex = EX; st.xray = false; st.part = null; stopWeb(); Object.assign(st, { view: 'list', hits: [], id: null, step: 0 }); draw(); scene3 && scene3.focus(null); };
 
   function start3D() {
@@ -362,45 +383,52 @@
         labs[id] = { b, nm, line, dot, side: 0 };
       }
     }
+    let pins = false;
     function labels() {
-      const one = inStep(), shown = []; let cx = W / 2;
+      const one = inStep(), shown = [], cx = W / 2, cur = showing();
+      // Names stand in the margins only while the drawing leaves them free. Zoomed in, numbers sit on the parts instead.
+      let lo = 1e9, hi = -1e9; corners(p => { p.project(cam); if (p.z < 1) { const x = (p.x + 1) / 2 * W; lo = Math.min(lo, x); hi = Math.max(hi, x); } });
+      const slack = pins ? 12 : -14; pins = narrow.matches || tags !== 'line' || lo < gutter - 16 + slack || hi > W - gutter + 16 - slack;
+      $('view').classList.toggle('pins', pins); wires.classList.toggle('hov', !!hover && hover !== cur);
       for (const id in labs) {
-        const L = labs[id], on = id === st.part, inside = P().hidden.includes(id) && ex < .35 && !st.xray;
-        const show = one ? on : on || id === hover || !inside;
-        L.b.hidden = L.line.style.display = ''; if (!show) { L.b.hidden = true; L.line.style.display = L.dot.style.display = 'none'; continue; }
-        L.dot.style.display = narrow.matches && !on ? 'none' : ''; if (L.text !== pn(id)) { L.text = L.nm.textContent = pn(id); L.b.setAttribute('aria-label', pn(id)); L.w = 0; }
-        L.b.setAttribute('aria-pressed', on); L.b.classList.toggle('hot', id === hover && !on); L.line.setAttribute('class', on ? 'on' : '');
-        v.copy(anchors[id].c).applyMatrix4(anchors[id].m.matrixWorld).project(cam);
-        L.x = Math.max(4, Math.min(W - 4, (v.x + 1) / 2 * W)); L.y = Math.max(4, Math.min(Hh - 4, (1 - v.y) / 2 * Hh)); shown.push(L);
+        const L = labs[id], on = id === cur, hot = id === hover && !on, inside = P().hidden.includes(id) && ex < .35 && !st.xray;
+        v.copy(anchors[id].c).applyMatrix4(anchors[id].m.matrixWorld).project(cam); L.x = (v.x + 1) / 2 * W; L.y = (1 - v.y) / 2 * Hh;
+        const inView = v.z < 1 && L.x > 0 && L.x < W && L.y > 0 && L.y < Hh, show = inView && (on || hot || !one && !inside && tags !== 'off');
+        L.b.hidden = !show; L.line.style.display = L.dot.style.display = show ? '' : 'none'; if (!show) { L.side = 0; continue; }
+        L.dot.style.display = pins && !on && !hot ? 'none' : ''; if (L.text !== pn(id)) { L.text = L.nm.textContent = pn(id); L.b.setAttribute('aria-label', pn(id)); L.w = 0; }
+        L.b.setAttribute('aria-pressed', on); L.b.classList.toggle('hot', hot); L.line.setAttribute('class', on ? 'on' : hot ? 'hot' : '');
+        L.big = on || hot; shown.push(L);
       }
-      for (const L of shown) if (!L.w || L.on !== L.b.getAttribute('aria-pressed') + narrow.matches) { L.w = L.b.offsetWidth; L.on = L.b.getAttribute('aria-pressed') + narrow.matches; }
+      for (const L of shown) { const key = [L.big, pins].join(); if (!L.w || L.key !== key) { L.w = L.b.offsetWidth; L.key = key; } }
       const put = (L, x, y) => { L.b.style.transform = `translate(${x.toFixed(1)}px,${(y - L.b.offsetHeight / 2).toFixed(1)}px)`; L.dot.setAttribute('cx', L.x); L.dot.setAttribute('cy', L.y); };
-      if (narrow.matches) {
-        // Small screens: numbers sit on the parts and are pushed apart until none overlap.
-        const pill = shown.find(L => L.b.getAttribute('aria-pressed') === 'true'); if (pill) shown.splice(shown.indexOf(pill), 1);
-        shown.forEach(L => { L.u = L.x; L.v = L.y; });
-        for (let k = 0; k < 24; k++) for (let i = 0; i < shown.length; i++) for (let j = 0; j < i; j++) { const a = shown[i], b = shown[j], dx = a.u - b.u || .1, dy = a.v - b.v, d = Math.hypot(dx, dy); if (d < 33) { const p = (33 - d) / 2 / d; a.u += dx * p; a.v += dy * p; b.u -= dx * p; b.v -= dy * p; } }
-        if (pill) { const L = pill, y = L.y > 76 ? L.y - 52 : L.y + 52, x = Math.max(8, Math.min(W - L.w - 8, L.x - L.w / 2)); put(L, x, y); L.line.setAttribute('d', `M${Math.max(x + 18, Math.min(x + L.w - 18, L.x))} ${y}L${L.x} ${L.y}`); }
-        shown.forEach(L => { const x = Math.max(4, Math.min(W - L.w - 4, L.u - 16)), y = Math.max(18, Math.min(Hh - 18, L.v)); put(L, x, y); L.line.setAttribute('d', `M${x + 16} ${y}L${L.x} ${L.y}`); });
+      if (pins) {
+        // Numbers sit on the parts and are pushed apart until none overlap. The picked part's name stands just beside it.
+        const big = shown.filter(L => L.big), small = shown.filter(L => !L.big);
+        small.forEach(L => { L.u = L.x; L.v = L.y; });
+        for (let k = 0; k < 24; k++) for (let i = 0; i < small.length; i++) for (let j = 0; j < i; j++) { const a = small[i], b = small[j], dx = a.u - b.u || .1, dy = a.v - b.v, d = Math.hypot(dx, dy); if (d < 33) { const p = (33 - d) / 2 / d; a.u += dx * p; a.v += dy * p; b.u -= dx * p; b.v -= dy * p; } }
+        big.forEach(L => { const y = L.y > 76 ? L.y - 52 : L.y + 52, x = Math.max(8, Math.min(W - L.w - 8, L.x - L.w / 2)); put(L, x, y); L.line.setAttribute('d', `M${Math.max(x + 18, Math.min(x + L.w - 18, L.x))} ${y}L${L.x} ${L.y}`); });
+        small.forEach(L => { const x = Math.max(4, Math.min(W - L.w - 4, L.u - 16)), y = Math.max(18, Math.min(Hh - 18, L.v)); put(L, x, y); L.line.setAttribute('d', `M${x + 16} ${y}L${L.x} ${L.y}`); });
         return;
       }
-      // Wide screens: names stand in two columns, in the same order as their parts, so the lines do not cross.
       const room = Math.ceil(Math.max(120, ...shown.map(L => L.w)) + 40); if (!one && Math.abs(room - gutter) > 6) { gutter = room; if (!moved) { frameAll(); kick(); } }
       const cap = Math.max(1, Math.floor((Hh - 16) / 34));
       for (const L of shown) if (!L.side || Math.abs(L.x - cx) > 24) L.side = L.x < cx ? -1 : 1;
-      for (const s of [-1, 1]) { const col = shown.filter(L => L.side === s).sort((a, b) => Math.abs(a.x - cx) - Math.abs(b.x - cx)); while (col.length > Math.max(cap, 0) || col.length > shown.length * .62 + 1) { col.shift().side = -s; if (shown.filter(L => L.side === -s).length >= cap) break; } }
+      for (const s of [-1, 1]) { const col = shown.filter(L => L.side === s).sort((a, b) => Math.abs(a.x - cx) - Math.abs(b.x - cx)); while (col.length > cap || col.length > shown.length * .62 + 1) { col.shift().side = -s; if (shown.filter(L => L.side === -s).length >= cap) break; } }
       for (const s of [-1, 1]) {
         const col = shown.filter(L => L.side === s).sort((a, b) => a.y - b.y); if (!col.length) continue;
-        const gap = Math.min(42, (Hh - 40) / Math.max(1, col.length - 1)); let y = 20;
-        col.forEach(L => { L.v = Math.max(y, L.y); y = L.v + gap; }); y = Hh - 20; for (const L of col.slice().reverse()) { L.v = Math.min(L.v, y); y = L.v - gap; }
-        const wide = Math.max(...col.map(L => L.w));
-        for (const L of col) { const x = s < 0 ? 24 : W - 24 - wide, from = s < 0 ? x + L.w + 2 : x - 2, bend = L.x + s * Math.min(40, Math.abs(L.x - from) / 2); put(L, x, L.v); L.line.setAttribute('d', `M${from} ${L.v}L${bend} ${L.v}L${L.x} ${L.y}`); }
+        const gap = Math.min(42, (Hh - 40) / Math.max(1, col.length - 1)), ys = []; let y = 20;
+        for (const L of col) { ys.push(Math.max(y, L.y)); y = ys[ys.length - 1] + gap; } y = Hh - 20; for (let i = ys.length; i--;) { ys[i] = Math.min(ys[i], y); y = ys[i] - gap; }
+        const wide = Math.max(...col.map(L => L.w)), x = L => s < 0 ? 24 : W - 24 - wide, from = L => s < 0 ? x(L) + L.w + 2 : x(L) - 2, elbow = s < 0 ? 24 + wide + 12 : W - 24 - wide - 12;
+        // Every line leaves its name level, then runs straight to the part. Two neighbours that would cross trade places.
+        const cross = (a, ya, b, yb) => { const o = (px, py, qx, qy, rx, ry) => Math.sign((qx - px) * (ry - py) - (qy - py) * (rx - px)); return o(elbow, ya, a.x, a.y, elbow, yb) !== o(elbow, ya, a.x, a.y, b.x, b.y) && o(elbow, yb, b.x, b.y, elbow, ya) !== o(elbow, yb, b.x, b.y, a.x, a.y); };
+        for (let k = 0; k < col.length; k++) { let same = true; for (let i = 1; i < col.length; i++) if (cross(col[i - 1], ys[i - 1], col[i], ys[i])) { [col[i - 1], col[i]] = [col[i], col[i - 1]]; same = false; } if (same) break; }
+        col.forEach((L, i) => { put(L, x(L), ys[i]); L.line.setAttribute('d', `M${from(L)} ${ys[i]}L${elbow} ${ys[i]}L${L.x} ${L.y}`); });
       }
     }
     function sync() {
       for (const m of meshes) {
-        const id = m.userData.part, u = m.material.userData, sel = id === st.part, ghost = st.xray && (st.part ? !sel : P().ghost.includes(id));
-        const op = ghost ? Math.min(u.o, st.part ? .14 : .16) : u.o;
+        const id = m.userData.part, u = m.material.userData, sel = id === showing(), ghost = st.xray && (showing() ? !sel : P().ghost.includes(id));
+        const op = ghost ? Math.min(u.o, showing() ? .14 : .16) : u.o;
         if (m.material.transparent !== (ghost || u.t)) { m.material.transparent = ghost || u.t; m.material.needsUpdate = true; }
         m.material.opacity = op; m.material.depthWrite = !ghost; m.castShadow = !ghost;
         const lit = sel || id === hover; m.material.emissive.setHex(lit ? 0x0c7f92 : u.e); m.material.emissiveIntensity = lit ? (sel ? .75 : .4) : u.ei;
@@ -421,7 +449,7 @@
     orbit.addEventListener('change', kick);
     // Until the reader turns or zooms the drawing, it is re-framed whenever the space for it changes.
     let moved = false, autoX = false;
-    const frameAll = () => { const near = st.part && inStep(); want = { id: near ? st.part : null, dist: () => fit() * (near ? .8 : 1), dir: null }; };
+    const frameAll = () => { const near = showing() && inStep(); want = { id: near ? showing() : null, dist: () => fit() * (near ? .8 : 1), dir: null }; };
     const size = () => { W = box.clientWidth; Hh = box.clientHeight; if (!W || !Hh) return; renderer.setSize(W, Hh, false); cam.aspect = W / Hh; cam.updateProjectionMatrix(); if (!moved) frameAll(); kick(); };
     const ro = new ResizeObserver(size); size(); ro.observe(box);
     function focus(id) {
@@ -437,14 +465,14 @@
     $('msg').hidden = true;
     // Slider moves also re-frame the whole machine unless a part is in focus.
     $('explode').addEventListener('input', () => { frameAll(); kick(); });
-    return { build(fresh) { load(); hover = null; anchor(); if (fresh) { ex = 0; autoX = false; orbit.target.copy(mid()); cam.position.copy(orbit.target).addScaledVector(dir, fit()); } place(); if (fresh) focus(st.part); else sync(); }, sync, focus, screen: id => { const c = centre(id).project(cam), r = renderer.domElement.getBoundingClientRect(); return [r.left + (c.x + 1) / 2 * W, r.top + (1 - c.y) / 2 * Hh]; }, pickAt: (x, y) => pick({ clientX: x, clientY: y }), idle: () => !pending };
+    return { build(fresh) { load(); hover = null; anchor(); if (fresh) { ex = 0; autoX = false; orbit.target.copy(mid()); cam.position.copy(orbit.target).addScaledVector(dir, fit()); } place(); if (fresh) focus(showing()); else sync(); }, sync, focus, screen: id => { const c = centre(id).project(cam), r = renderer.domElement.getBoundingClientRect(); return [r.left + (c.x + 1) / 2 * W, r.top + (1 - c.y) / 2 * Hh]; }, pickAt: (x, y) => pick({ clientX: x, clientY: y }), idle: () => !pending };
   }
 
   function boot(d) {
     try { st.lang = localStorage.getItem('atlas-lang') === 'en' ? 'en' : 'zh'; const c = location.hash === '#cars' ? 'car' : localStorage.getItem('atlas-cat'); if (PACKS[c]) st.cat = c; } catch (x) { }
     if (d && d.st) { Object.assign(st, d.st); if (!PACKS[st.cat]) st.cat = 'coffee'; if (st.view === 'web') st.view = 'list'; if (!mod()) st.model = st.brand = ''; if ((st.id && !entry()) || (st.part && !partsOf(mod()).includes(st.part))) Object.assign(st, { id: null, part: null, view: 'list' }); $('q').value = st.q; }
     try { scene3 = start3D(); window.atlas3d = scene3; } catch (x) { failed = true; console.error(x); $('tools').hidden = true; }
-    draw(); if (scene3 && st.part) scene3.focus(st.part);
+    draw(); if (scene3 && showing()) scene3.focus(showing());
   }
   const hot = window.claude && window.claude.hot;
   if (hot && hot.snapshot) hot.snapshot(() => ({ st }));
