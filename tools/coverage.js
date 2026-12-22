@@ -1,0 +1,31 @@
+// What each model is covered for, how far each check can be relied on, and what changed since the last count.
+// node tools/coverage.js           compare with tests/coverage.json and list what was added, removed or changed
+// node tools/coverage.js --write   accept the present state as the new count
+const fs = require('fs'), path = require('path'), FILE = path.join(__dirname, '../tests/coverage.json');
+const T = require('../app/trace.js'), W = require('../app/works.js'), CW = require('../app/cars-works.js'), D = require('../app/cases.js');
+const SECTIONS = { coffee: [require('../app/models.js'), W], car: [require('../app/cars-models.js'), CW] };
+// combos: "model/problem" -> how it is answered. "model", "mixed" and "general" are guided checks (see basis() in app/trace.js); "steps" is
+// a plain list of steps written for this model and "common" one that is the same for every model; "none" = this model does not have that part.
+function count() {
+  const combos = {}, sources = {}, demos = {}, noPicture = [], faults = [], models = {};
+  for (const [cat, [api, works]] of Object.entries(SECTIONS)) {
+    const all = [...new Set(api.MODELS.flatMap(m => api.kbFor(m.id).map(e => e.id)))]; models[cat] = api.MODELS.map(m => m.id);
+    for (const m of api.MODELS) {
+      const kb = api.kbFor(m.id), guided = T.flowsOf(m.id);
+      for (const id of all) { const e = kb.find(x => x.id === id); combos[m.id + '/' + id] = !e ? 'none' : guided.includes(id) ? T.basis(m.id, id) : e.own ? 'steps' : 'common'; }
+      for (const id of guided) { const c = T.check(m.id, id), w = c.steps.flatMap(s => s.why); sources[m.id + '/' + id] = { questions: c.steps.length, reasons: w.length, general: w.filter(x => x.general).length, withPage: w.filter(x => x.page).length }; faults.push(...T.faults(api, m.id, id)); c.steps.forEach(s => { if (!s.picture) noPicture.push(m.id + '/' + id + '/' + s.id); }); }
+      demos[m.id] = Object.fromEntries(works.modesOf(m.id).map(k => [k, works.faultsOf(m.id, k).length]));
+    }
+  }
+  const total = o => ['fixed', 'later', 'gave', 'unknown'].reduce((n, k) => n + o[k], 0), tally = {}; for (const v of Object.values(combos)) tally[v] = (tally[v] || 0) + 1;
+  return { totals: { coffee: models.coffee.length, car: models.car.length, guided: Object.keys(sources).length, combos: tally, records: total(D.read), examples: D.cases.length }, combos, guided: sources, demos, noPicture, faults, circles: T.circles() };
+}
+function compare(old, now) {
+  const a = old.combos, b = now.combos; return { added: Object.keys(b).filter(k => !(k in a) || a[k] === 'none' && b[k] !== 'none'), removed: Object.keys(a).filter(k => !(k in b) || b[k] === 'none' && a[k] !== 'none'), changed: Object.keys(b).filter(k => k in a && a[k] !== b[k] && a[k] !== 'none' && b[k] !== 'none').map(k => `${k}: ${a[k]} -> ${b[k]}`), demos: Object.keys({ ...old.demos, ...now.demos }).filter(k => JSON.stringify(old.demos[k]) !== JSON.stringify(now.demos[k])), examples: now.totals.examples - old.totals.examples, records: now.totals.records - old.totals.records };
+}
+module.exports = { count, compare, FILE };
+if (require.main === module) {
+  const now = count(), had = fs.existsSync(FILE); console.log(JSON.stringify(now.totals)); console.log('faults: ' + now.faults.length + ', parts fitted in a circle: ' + now.circles.length + ', questions without a picture: ' + now.noPicture.length);
+  if (had) for (const [k, v] of Object.entries(compare(JSON.parse(fs.readFileSync(FILE)), now))) if (Array.isArray(v) ? v.length : v) console.log(k + ': ' + (Array.isArray(v) ? v.length + '\n  ' + v.join('\n  ') : v));
+  if (process.argv.includes('--write')) { fs.writeFileSync(FILE, JSON.stringify(now, null, 1) + '\n'); console.log('written'); }
+}

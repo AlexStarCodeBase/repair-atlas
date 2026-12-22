@@ -435,26 +435,30 @@
   };
   const FLOWS = {}, add = list => { for (const [key, [manual, f]] of Object.entries(list)) FLOWS[key] = Object.assign(f, { manual }); };
   add(MACHINES);   // cars-flows.js adds the cars
-  const flowOf = (model, id) => FLOWS[model + '/' + id] || null;
+  // A check with a reason that no longer has a source is not offered at all; the reader gets the ordinary steps instead.
+  const flowOf = (model, id) => { const f = FLOWS[model + '/' + id]; return f && (!R.WITHDRAWN.size || Object.keys(f.nodes).every(k => whyOf(f, k).every(Boolean))) ? f : null; };
   // The links behind one check, and every source a whole guided check rests on.
   const whyOf = (f, id) => f.nodes[id].why.map(w => R.link4(w, f.manual));
   const sourcesOf = f => [...new Set(Object.keys(f.nodes).flatMap(id => whyOf(f, id).map(w => w.src)))];
   // Where the trail leads: a node name, 'solved', 'hand', a warning ('stop' = wet plug, 'trip', 'danger') or 'goto:id'. A trail that no longer fits is cut at the first answer that does not.
+  // 'skip' = the reader did not or could not do it. It leads where "did not help" leads, but is recorded as not done.
+  const SKIP = ['skip', '没做，或做不了', 'Not done, or cannot do it'];
+  const answer = (n, a) => a === 'skip' && n.kind === 'do' ? [...SKIP, n.to.find(o => o[3] !== 'solved')[3]] : n.to.find(o => o[0] === a);
   function walk(f, trail) {
     let at = f.start; const good = [];
-    for (const [id, a] of trail || []) { const o = id === at && f.nodes[id] && f.nodes[id].to.find(o => o[0] === a); if (!o) break; good.push([id, a]); at = o[3]; }
+    for (const [id, a] of trail || []) { const o = id === at && f.nodes[id] && answer(f.nodes[id], a); if (!o) break; good.push([id, a]); at = o[3]; }
     return { at, trail: good };
   }
   // What the person saw, what they tried, and what it may point to. L: 0 = 中文, 1 = English.
   function facts(f, trail, L) {
-    const out = { seen: [], tried: [], maybe: null };
+    const out = { seen: [], tried: [], skipped: [], maybe: null };
     for (const [id, a] of walk(f, trail).trail) {
-      const n = f.nodes[id], o = n.to.find(o => o[0] === a);
+      const n = f.nodes[id], o = answer(n, a); if (a === 'skip') { out.skipped.push((L ? n.en : n.zh)[0]); continue; }
       (n.kind === 'ask' ? out.seen : out.tried).push([(L ? n.en : n.zh)[0], o[1 + L]]);
       if (o.length > 4) out.maybe = o[4] && o[4][L];
     }
     return out;
   }
-  const api = { FLOWS, add, flowOf, whyOf, sourcesOf, walk, facts };
+  const api = { FLOWS, SKIP, add, flowOf, whyOf, sourcesOf, walk, facts };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasFlows = api;
 })(typeof self !== 'undefined' ? self : this);

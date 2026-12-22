@@ -1,7 +1,7 @@
 // "Real repairs": what happened when machines with this problem were taken to repair events. Data and its licence are in cases.js.
 // Only counts are shown, never percentages or brand rankings: the records are too few and too uneven for that.
 (function (root) {
-  const D = root.AtlasCases;
+  const D = typeof module !== 'undefined' ? require('./cases.js') : root.AtlasCases;
   // Which record group belongs to which answer. Answers that no group fits show nothing.
   const GROUP = { noflow: 'water', airlock: 'water', slow: 'water', gasketleak: 'leak', under: 'leak', steam: 'steam', noheat: 'heat', nopower: 'power', trip: 'power', lowp: 'pressure' };
   const ORDER = ['fixed', 'later', 'gave', 'unknown'], FEW = 20;
@@ -14,7 +14,7 @@
       d: { clean: 'Cleaned or descaled', none: 'Nothing broken: refilled, restarted or explained', pump: 'New pump', seal: 'Seal replaced or cleaned', part: 'Another part repaired or replaced', hose: 'Hose or pipe joint refitted', wire: 'Wire, plug or switch repaired', fuse: 'Thermal fuse replaced', np: 'A part was needed', nf: 'Cause not found, or no time left' },
       ex: 'Examples', open: 'See real repairs', opent: n => `What happened to ${n} home espresso machines at repair events`, back: 'Back',
       intro: (n, a, b, c) => `We read ${n} records of home espresso machines taken to community repair events from ${a} to ${b}, and sorted them by problem. The failures are included. The numbers cover all of them; ${c} are written out below as examples.`,
-      which: 'Problem', result: 'Result', every: 'All', shown: n => n === 1 ? '1 example' : `${n} examples`, nothing: 'We have no written example for this choice. The counts above still include it.',
+      which: 'Problem', result: 'Result', every: 'All', shown: n => `${n} of ${D.cases.length} written examples`, nothing: 'We have no written example for this choice. The counts above still include it.',
       all: 'All kinds of coffee maker', allt: n => `The same data holds ${n} coffee maker records of every kind, including pod and filter machines.`, why: 'Why machines were given up', whyn: (k, n) => `${k} of the ${n} given-up records state a reason`,
       w: { nopart: 'Part not available', price: 'Part too expensive', open: 'No way to open it', info: 'No repair information', tools: 'Missing tools', worn: 'Too worn out' },
       care: 'These are records, not instructions. Some repairers opened the machine. For what you can safely do yourself, follow the steps on this site.',
@@ -29,7 +29,7 @@
       d: { clean: '清洗或除垢', none: '没有坏：加水、重启或讲解用法就好了', pump: '换水泵', seal: '更换或清洁密封圈', part: '修理或更换其他零件', hose: '重新接好水管或接头', wire: '修好电线、插头或开关', fuse: '换温度保险丝', np: '需要零件', nf: '没找到原因，或时间不够' },
       ex: '例子', open: '看真实维修记录', opent: n => `${n} 台家用意式咖啡机送去维修活动后，结果怎么样`, back: '返回',
       intro: (n, a, b, c) => `我们读了 ${n} 条家用意式咖啡机的记录，按问题分好类。这些机器在 ${a} 到 ${b} 年间被送到社区维修活动。没修好的也都算在内。数量按全部记录统计，下面写出其中 ${c} 条作例子。`,
-      which: '问题', result: '结果', every: '全部', shown: n => `${n} 个例子`, nothing: '这个选择下没有写好的例子，上面的数量仍然包含它们。',
+      which: '问题', result: '结果', every: '全部', shown: n => `写出的 ${D.cases.length} 个例子中的 ${n} 个`, nothing: '这个选择下没有写好的例子，上面的数量仍然包含它们。',
       all: '所有种类的咖啡机', allt: n => `同一份数据里共有 ${n} 条各类咖啡机的记录，包括胶囊机和滴滤机。`, why: '为什么放弃维修', whyn: (k, n) => `放弃维修的 ${n} 条里，${k} 条写了原因`,
       w: { nopart: '买不到零件', price: '零件太贵', open: '机器拆不开', info: '找不到维修资料', tools: '缺少工具', worn: '磨损太严重' },
       care: '这些是记录，不是操作步骤。有些维修的人打开了机器。你自己能安全做什么，请按本站的步骤来。',

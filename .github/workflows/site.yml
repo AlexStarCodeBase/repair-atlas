@@ -4,7 +4,13 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Going back: Actions > Test and publish site > Run workflow, with the commit to publish again.
   workflow_dispatch:
+    inputs:
+      ref:
+        description: Commit to publish instead of the newest one (to go back to an earlier version)
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -14,6 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -28,10 +36,23 @@ jobs:
             exit 1
           fi
 
+  browser:
+    # The page itself, in a real browser. The groups that need the 3D drawing are slow without a graphics card, so those run by hand.
+    if: ${{ !inputs.ref }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-audit --no-fund playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: node tests/browser/run.js risk web match replay works layout
+
   deploy:
-    needs: test
+    needs: [test, browser]
     # GitHub Pages is turned on only once the repository is public.
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !github.event.repository.private
+    if: ${{ !cancelled() && needs.test.result == 'success' && needs.browser.result != 'failure' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !github.event.repository.private }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -44,8 +65,13 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          path: publish
+      - run: node tools/stamp.js publish/app "$(git -C publish log -1 --format=%cd-%h --date=format:%Y%m%d)"
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: app
+          path: publish/app
       - id: deployment
         uses: actions/deploy-pages@v4
