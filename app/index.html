@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Repair Atlas</title>
 <meta name="claude:search" content="Interactive 3D repair guide with two sections: home espresso machines (19 models) and cars (38 models from 30 makers, such as Ford F-150, Honda CR-V, Toyota Camry, Tesla Model Y, BMW X3). Pick a model, rotate or take apart the 3D drawing, click a part, describe the problem in Chinese or English, and follow sourced checks one step at a time. Information only. Grey-blue stage with numbered part labels and a white answer panel. Also known as an exploded-view troubleshooting tool or repair assistant.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -143,7 +143,7 @@ details.all li.at{color:var(--ink);font-weight:700}
 .short{display:none}
 @media(max-height:780px) and (min-width:981px){.step-card .pic{height:98px;margin-bottom:10px}.step-card .pic svg{height:92px}#rail{margin:12px 0 10px}.care{margin:10px 0;padding:8px 14px}.care .rows{display:block;line-height:1.5}.care .rows li{display:inline}}
 @media(max-width:980px){html,body{height:auto}body{display:flex;flex-direction:column;overflow:visible;overflow-x:clip}
-#top{padding:6px 8px 0 16px;gap:0 8px;border:0}#mark{font-size:22px}#cats{margin-left:auto}#cats button{padding:8px 10px}#lang{margin:0;border:0;padding:8px}
+#top{padding:6px 8px 0 16px;gap:0 4px;border:0;flex-wrap:nowrap}#mark{font-size:clamp(16px,5vw,22px);white-space:nowrap}#cats{margin-left:auto;gap:0}#cats button{padding:8px clamp(4px,1.6vw,10px);font-size:clamp(13px,3.8vw,16px);white-space:nowrap}#lang{flex:none;margin:0;border:0;padding:8px;font-size:clamp(13px,3.8vw,16px)}
 #stage,main{display:contents}#head,#view,#tools{background:var(--stage)}#head{padding:8px 16px 0;flex-wrap:nowrap}#head>div:first-child{flex:1 1 auto}h1{font-size:21px}#sub{font-size:14px}
 #view{flex:none;height:min(38vh,310px);touch-action:pan-y}
 #tools{padding:4px 16px 12px;gap:8px}#tools label{flex:1 1 130px}#part{flex:1 1 130px;max-width:none}#spec,#spec.line{order:1;margin:0 16px 18px;padding:14px 16px;background:var(--fill)}#legal{order:2}
@@ -151,15 +151,15 @@ details.all li.at{color:var(--ink);font-weight:700}
 .step #view{height:160px}.care{margin:12px 0;padding:10px 14px}.care .rows{display:block;line-height:1.5}.care .rows li{display:inline}.step-card .pic{height:112px;margin-bottom:10px}.step-card .pic svg{height:104px}details.all li{gap:10px}details.all li svg{width:92px;height:44px}#rail{margin:16px 0 14px}.step #tools,.step #spec,.step #sub,.step #pop{display:none!important}.step #scroll{padding-bottom:24px}.step{padding-bottom:120px}
 .act{position:fixed;z-index:5;left:0;right:0;bottom:0;margin:0;padding:10px 16px max(10px,env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);gap:8px}.act .go,.act .fixed{flex:1 1 0}.act .next{flex:1.4 1 0;padding-inline:8px}.act .short{display:block;flex:1 0 100%;margin:0;font-size:12.5px;line-height:1.4;color:var(--soft)}}
 </style></head><body>
-<header id="top"><div id="mark">Repair Atlas</div><div id="cats" role="group"><button type="button" data-cat="coffee">咖啡机</button><button type="button" data-cat="car">汽车</button></div><button type="button" id="lang">English</button></header>
+<header id="top"><div id="mark">Repair Atlas</div><div id="cats" role="group"><button type="button" data-cat="coffee">Coffee machines</button><button type="button" data-cat="car">Cars</button></div><button type="button" id="lang">中文</button></header>
 <section id="stage">
-<div id="head"><div><h1 id="name"></h1><p id="sub"></p></div><div id="pop"><button type="button" id="swap" aria-expanded="false" aria-controls="menu"><span id="swapt">换型号</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5l4 4 4-4"/></svg></button><div id="menu" hidden></div></div></div>
-<div id="view"><div id="msg">正在加载 3D 模型…</div><svg id="wires" aria-hidden="true"></svg><div id="labs"></div></div>
-<div id="tools"><label><span id="exl">拆开</span><input id="explode" type="range" min="0" max="100" value="60"></label><button type="button" id="xray" aria-pressed="false">透视</button><button type="button" id="reset">复位</button><div class="seg" role="group" aria-labelledby="tagl"><span id="tagl"></span><span><button type="button" data-tags="line"></button><button type="button" data-tags="num"></button><button type="button" data-tags="off"></button></span></div><select id="part" aria-label="零件"></select></div>
+<div id="head"><div><h1 id="name"></h1><p id="sub"></p></div><div id="pop"><button type="button" id="swap" aria-expanded="false" aria-controls="menu"><span id="swapt">Change model</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5l4 4 4-4"/></svg></button><div id="menu" hidden></div></div></div>
+<div id="view"><div id="msg">Loading the 3D model…</div><svg id="wires" aria-hidden="true"></svg><div id="labs"></div></div>
+<div id="tools"><label><span id="exl">Take apart</span><input id="explode" type="range" min="0" max="100" value="60"></label><button type="button" id="xray" aria-pressed="false">See through</button><button type="button" id="reset">Reset</button><div class="seg" role="group" aria-labelledby="tagl"><span id="tagl"></span><span><button type="button" data-tags="line"></button><button type="button" data-tags="num"></button><button type="button" data-tags="off"></button></span></div><select id="part" aria-label="Choose a part"></select></div>
 <div id="spec" hidden></div>
 </section>
 <main><div id="scroll">
-<form id="ask"><label class="q" for="q" id="ql">遇到了什么问题？</label><textarea id="q" maxlength="400"></textarea><div class="chips"><button class="go" id="find">查找解决方案</button><button type="button" id="web">联网查找</button></div></form>
+<form id="ask"><label class="q" for="q" id="ql">What is going wrong?</label><textarea id="q" maxlength="400"></textarea><div class="chips"><button class="go" id="find">Find a fix</button><button type="button" id="web">Search the web</button></div></form>
 <div id="out" aria-live="polite"></div>
 <p class="soft" id="note"></p>
 </div><p id="legal"></p></main>

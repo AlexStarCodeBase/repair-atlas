@@ -54,13 +54,13 @@
         '把水箱加满，用力装到位。带滤芯的，先取下滤芯试一次。',
         '打开蒸汽棒或热水。它有水而冲煮头没水，问题在冲煮水路；两边都没水，先看水泵和空气堵塞。',
         '取下手柄空放一次水。水流正常，说明是粉太细、太多或粉碗堵了。',
-        '拆下分水网，用咖啡机清洁粉泡 15–20 分钟，刷净后装回。',
+        '用湿布或软刷清洁分水网，再空放热水冲洗。手册写明可以自己拆，才放凉、拔电后拆下来洗。',
         '仍然没水，可能是电磁阀或内部管路堵塞。请按机型手册处理，或送修。']],
       en: ['No water from the group head', 'Usually a badly seated tank, trapped air, or a water path blocked by scale or coffee.', [
         'Fill the tank and seat it firmly. If it has a filter, try once without it.',
         'Open the steam wand or hot water. If that flows but the group does not, the brew path is blocked. If neither flows, look at the pump and trapped air.',
         'Run water with no portafilter. Normal flow means the grind is too fine, the dose too big or the basket clogged.',
-        'Remove the shower screen, soak it in espresso machine cleaner for 15–20 minutes, scrub and refit.',
+        'Clean the shower screen with a damp cloth or soft brush, then flush with hot water. Take it out only if your manual says owners can, with the machine cool and unplugged.',
         'Still dry: the solenoid valve or an internal passage may be blocked. Follow your model\'s service manual or have it repaired.']] },
     { id: 'airlock', parts: ['pump', 'tank'], src: ['prime', 'flow'], hot: 1,
       kw: '气堵|空气堵|有空气|进了空气|抽不上水|抽不到水|吸不上水|不抽水|空转|水箱的水不减少|水箱+没少|airlock|air lock|air in|prime|priming|pump+no water|pump+not pulling|pump+dry|ran dry|run dry|not drawing water',
@@ -350,16 +350,16 @@
       kw: '分水网|花洒|滤网脏|水流+歪|水流偏|冲煮头+堵|group+clog|怎么清洁冲煮头|清洁冲煮头|清洗冲煮头|shower screen|clean+group|dirty screen|dispersion',
       zh: ['分水网脏了或水流偏向一边', '咖啡油脂和细粉会堵住小孔。一般每月清洁一次。', [
         '不装手柄放水，看水流是否均匀，有没有不出水的区域。',
-        '关机、拔电并放凉，再拆下分水网。记住零件顺序。',
-        '用咖啡机清洁粉泡 15–20 分钟，刷净并彻底冲洗。',
-        '泡过仍然堵、网面破损或弯曲，就更换。',
-        '按原顺序装回，螺丝拧到贴合即可，不要过紧。']],
+        '用湿布或软刷清掉分水网上的咖啡渣，再空放热水冲洗。',
+        '手册写明可以自己拆，才关机、拔电、放凉后拆下。记住零件的顺序和朝向。',
+        '按手册的方法清洗，冲净后按原顺序装回，螺丝拧到贴合即可，不要过紧。',
+        '仍然堵、网面破损或手册没写怎么拆，联系厂家或送修。']],
       en: ['Dirty shower screen or lopsided flow', 'Coffee oils and fines block the holes. Cleaning it about once a month is typical.', [
         'Run water without the portafilter and look for dry patches or an angled stream.',
-        'Switch off, unplug and let it cool, then remove the screen. Note the order of the parts.',
-        'Soak it in espresso machine cleaner for 15–20 minutes, scrub and rinse well.',
-        'Replace it if it stays blocked, is torn or is bent.',
-        'Refit the parts in order and tighten the screw until snug, not hard.']] }
+        'Clear coffee off the screen with a damp cloth or soft brush, then flush with hot water.',
+        'Take it out only if your manual says owners can. Switch off, unplug and let it cool first, and note the order and facing of the parts.',
+        'Clean it the way your manual describes, rinse, refit in the same order and tighten the screw until snug, not hard.',
+        'Still blocked, torn, or no removal steps in the manual: contact the maker or have it serviced.']] }
   ];
 
   // Words that mean "stop and unplug". A false alarm costs little and a miss can hurt someone, so white smoke counts too.

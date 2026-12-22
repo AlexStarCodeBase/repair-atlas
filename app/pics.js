@@ -267,7 +267,7 @@
     // --- coffee: danger and people first
     ['coffee', 'vinegar', /不要用醋/], ['coffee', 'nodescale', /不要自己(除垢|把除垢剂)|^不要把除垢剂/], ['coffee', 'strip', /插线板|延长线|不要换到没有/], ['coffee', 'off', /焦味|不要再通电|立即停用|拔掉同一线路/], ['coffee', 'stone', /石子|异物/], ['coffee', 'off', /马上停止研磨/],
     ['coffee', 'breaker', /断路器/], ['coffee', 'water', /蒸馏水|纯水|过滤水|经过过滤|硬度/], ['coffee', 'call', /^(仍|还不|都试|4|除垢后|换了|声音继续|按键没反应，拔电等一分钟再开。仍)[^。]*(送修|联系|客服|更换|维修)|^(还没到|联系|告诉|具体步骤|每年|先请)|联系维修人员|就绪灯状态仍/],
-    ['coffee', 'gasket', /拆下分水网。|拆下分水网$/], ['coffee', 'soak', /泡 ?15/, /noflow|screen/], ['coffee', 'nozzle', /喷嘴/], ['coffee', 'milk', /奶温|奶缸|牛奶太烫/], ['coffee', 'worn', /检查密封圈|密封圈(平整|可能)|网面破损|磨损了/], ['coffee', 'pry', /撬出|旧碎屑/], ['coffee', 'gasket', /密封圈时|按原顺序装回/], ['coffee', 'off', /拔(掉)?电/, null, 1],
+    ['coffee', 'gasket', /，取下分水网|按原来的朝向装回/, /screen/], ['coffee', 'soapwash', /肥皂水/, /screen/], ['coffee', 'blind', /盲碗/, /screen/], ['coffee', 'groupwipe', /湿布擦净冲煮头|湿布或软刷/], ['coffee', 'brush', /用刷子刷/, /screen/], ['coffee', 'flush', /热水冲洗/, /screen/], ['coffee', 'nozzle', /喷嘴/], ['coffee', 'milk', /奶温|奶缸|牛奶太烫/], ['coffee', 'worn', /检查密封圈|密封圈(平整|可能)|网面破损|磨损了/], ['coffee', 'pry', /撬出|旧碎屑/], ['coffee', 'gasket', /密封圈时|按原顺序装回/], ['coffee', 'off', /拔(掉)?电/, null, 1],
     ['coffee', 'scale', /称重/], ['coffee', 'finer', /调细/], ['coffee', 'coarser', /调粗/], ['coffee', 'tamp', /铺平|压粉|压平/], ['coffee', 'dose', /粉量|取下粉/], ['coffee', 'beans', /豆子|豆仓里/, /fast|taste/], ['coffee', 'holes', /对着光|小孔/], ['coffee', 'basket', /粉碗(有没有|边缘|对比|和粉量|：|不能|用对)|换一个粉碗/, /gasketleak|lock|channel|lowp/],
     ['coffee', 'burr', /刀盘/], ['coffee', 'stone', /硬物|卡住/, /grind|nogr|stops/], ['coffee', 'hopper', /豆仓|磨豆|研磨/],
     ['coffee', 'pressure', /\bbar\b|压力表|指针/], ['coffee', 'cycle', /秒[^。]*重复|重复 ?\d|至少 ?\d+ ?次|再做 ?\d|反复开关|再关。重复|用同样方法|再只用清水|重复到/, /clean/], ['coffee', 'blind', /盲碗|清洁垫|清洁片|清洁粉|清洁剂/, /clean/],
@@ -278,6 +278,8 @@
     ['coffee', 'descale', /除垢|水垢/], ['coffee', 'brush', /清洁(分水网|冲煮头)|清洗|冲净|刷/], ['coffee', 'valve', /电磁阀|泄压|三通阀|阀/], ['coffee', 'normal', /正常/], ['coffee', 'lock', /锁紧|手柄/], ['coffee', 'steamlow', /蒸汽/], ['coffee', 'call', /联系|送修|客服|维修/], ['coffee', 'hold', /按/], ['coffee', 'book', /手册/]
   ];
   D.normal2 = () => c(76, 50, 32, 'mid') + c(76, 50, 10) + drop(124, 30, 1) + drop(140, 48, 1) + drop(122, 62, 1) + c(190, 50, 22, 'ok') + p('M179 50l8 9 14-18', 'w3');
+  D.groupwipe = () => group(82, 14) + cloth(116, 52) + p('M112 48q26-14 54 0', 'go') + drop(196, 60, 1);
+  D.soapwash = () => bowl(88, 54, 100) + wave(46, 62, 84, 6, 'water') + r(62, 64, 52, 7, 3, 'mid') + c(72, 40, 4, 'glass') + c(92, 32, 6, 'glass') + c(108, 42, 3, 'glass') + cloth(168, 50);
   D.nodescale = () => bottle(54, 30) + tankBox(130, 20, 26) + ban(94, 52, 36);
   D.steamlow = () => p('M92 8V24Q92 40 78 58L70 72', 'thick') + p('M60 96q-3-5 0-10', 'th') + gauge(166, 48, 26, -60);
   D.nospill = () => bottle(40, 26, 'water') + arrow(70, 34, 104, 48) + r(118, 58, 74, 32, 5, 'mid') + steam(140, 50) + ban(154, 58, 40);
