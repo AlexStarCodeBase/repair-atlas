@@ -11,9 +11,12 @@
   src('BES920', 'Breville: BES920 manual', ab + 'BES920/BES920_USCM_IB_X23_LR.pdf');
   src('brevspec', 'Breville model comparison (2024)', 'https://www.crateandbarrel.com/assets/vendorbonus/Breville_Espresso_Aug24.pdf');
   src('dedica', 'De\'Longhi: Dedica descaling', 'https://www.delonghi.com/en-us/faqs/Dedica-and-Dedica-Arte:-Descaling-and-Cleaning/a/570258');
+  src('dedicags', 'De\'Longhi: EC685 quick guide', 'https://www.williams-sonoma.com/netstorage/pdf/101064-DeLonghi-Dedica-DeLuxe-Stainless-Steel-Manual.pdf');
+  src('dlfroth', 'De\'Longhi: steam wand not frothing', 'https://www.delonghi.com/en-us/faqs/Why-is-my-steam-wand-not-frothing-the-milk/a/17006');
   src('dedicaspec', 'De\'Longhi: EC685', 'https://delonghi.com/en-us/dedica-deluxe-espresso-machine/p/EC685M');
   src('dedicarev', 'Coffeeness: Dedica review', 'https://coffeeness.de/en/delonghi-dedica-review');
   src('stilosa', 'De\'Longhi: EC260BK', 'https://www.delonghi.com/en-us/stilosa-espresso-machine/p/EC260BK');
+  src('stilosaman', 'De\'Longhi: EC260 manual', 'https://m.media-amazon.com/images/I/D1obreWCzPL.pdf');
   src('stilosarev', 'Coffeeness: Stilosa review', 'https://www.coffeeness.de/en/delonghi-stilosa-review/');
   src('arte', 'EC9155 manual (manuals.plus copy)', 'https://manuals.plus/m/bd338e4f6fbaa2e717f3b3afb65bf951280785a899fd11d3cd751f8046c2e34c');
   src('artespec', 'De\'Longhi: EC9155', 'https://delonghi.com/en/p/EC9155.W');
@@ -26,8 +29,10 @@
   src('annaspec', 'Seattle Coffee Gear: Anna', scg + 'collections/lelit/products/lelit-anna-espresso-machine');
   src('marax', 'Lelit: MaraX manual', ws + 'LELIT_MARAX_Manual_Espresso_Machine_Instruction_Manual.pdf');
   src('maraxspec', 'Lelit: MaraX data sheet', 'https://www.lelit.com/wp-content/uploads/2024/09/EN-MaraX.pdf');
+  src('maraxext', 'Lelit: MaraX extended manual', 'https://cdn.shopify.com/s/files/1/0076/9064/9652/files/Lelit_PL62X_User_Manual_all_pages.pdf');
   src('bianca', 'Lelit: Bianca manual', ws + 'lelit-bianca-instruction-manual.pdf');
   src('biancaspec', 'Lelit: Bianca data sheet', 'https://lelit.com/wp-content/uploads/2024/09/EN-Bianca.pdf');
+  src('biancaext', 'Lelit: Bianca extended manual', 'https://cdn.shopify.com/s/files/1/0654/9015/7800/files/Bianca.PDF');
   src('go', 'Profitec: GO manual', 'https://cdn.shopify.com/s/files/1/0487/2015/0691/files/ba_go.pdf');
   src('gospec', 'Whole Latte Love: Profitec GO', 'https://www.wholelattelove.com/collections/single-boiler-espresso-machines/products/profitec-go-espresso-machine-black');
   src('rocket', 'Rocket: manual covering Appartamento', 'https://support.wholelattelove.com/hc/en-us/article_attachments/360102439874');
@@ -72,11 +77,11 @@
 
   // Breville: what each manual lists for "water does not flow", and how it says to clean the shower screen.
   // o: seat = how the tank locks, warm = the manual says to wait for heat-up, descale = the manual lists scale as a cause, tool = the screen may come out, with this tool.
-  const flowB = (s, o) => [E('noflow', [s, 'flow'], ['冲煮头不出水', '手册列出的常见原因是水箱没水或没装到位' + (o.descale ? '、该除垢了' : '') + '，或咖啡粉和粉碗堵住了水。', [
+  const flowB = (s, o) => [E('noflow', [s, 'flow'], ['不出水，也不出咖啡', '手册列出的常见原因是水箱没水或没装到位' + (o.descale ? '、该除垢了' : '') + '，或咖啡粉和粉碗堵住了水。', [
       '把水箱加满，' + (o.seat || ['向下用力压到底，锁到位。'])[0], o.warm && '等机器预热好，电源键的灯不再闪，再试一次。',
       '取下手柄空放一次水。水流正常，就把研磨调粗一点、少放粉，并用清洁工具上的针通开粉碗小孔。', o.descale && o.descale[0],
       '放凉后用湿布擦净冲煮头和分水网，再装上空粉碗和手柄，放热水冲洗。', '仍然没水，联系 Breville 客服。不要自己打开机器。'].filter(Boolean)],
-    ['No water from the group head', 'The manual points to an empty or badly seated tank' + (o.descale ? ', overdue descaling' : '') + ', or coffee blocking the way.', [
+    ['No water or coffee comes out', 'The manual points to an empty or badly seated tank' + (o.descale ? ', overdue descaling' : '') + ', or coffee blocking the way.', [
       'Fill the tank, then ' + (o.seat || [0, 'push it down until it locks.'])[1], o.warm && 'Let the machine heat up until the power light stops flashing, then try again.',
       'Run water with no portafilter. If that flows, grind coarser, use less coffee and clear the basket holes with the pin on the cleaning tool.', o.descale && o.descale[1],
       'Let the group head cool, wipe it and the shower screen with a damp cloth, then flush hot water through an empty basket and portafilter.', 'Still dry: contact Breville support. Do not open the machine.'].filter(Boolean)], { hot: 1 }),
@@ -158,8 +163,8 @@
         ['Stops working, or steam comes from the group', 'It may be too hot and need to cool.', ['Switch off, wait 60 minutes, then switch on.', 'If it happens again, contact Breville support.']], { hot: 1 })] },
 
     { id: 'ec260', brand: 'De\'Longhi', name: 'Stilosa', code: 'EC260', heat: 'single', pf: '51 mm', tank: '1 L', grinder: 0, gauge: 0, steam: 'knob', valve: null, ctl: 'dial', specs: ['stilosa', 'stilosarev'], home: 1, kb: [
-      E('descale', ['stilosarev', 'scale'], ['Stilosa 多久除垢一次', '据评测转述，厂家建议约每 200 杯除垢一次；水硬就更勤。我们没有读到这个型号的官方分步说明，下面是通用做法。', ['用厂家的除垢剂，按瓶身比例兑水，倒进水箱。不要用醋。', '取下手柄，冲煮头和蒸汽棒下面放容器。', '分几次让溶液流过冲煮头和蒸汽棒，中间停几分钟。', '洗净水箱，再用清水冲洗两到三箱。具体顺序以随机手册为准。']],
-        ['How often to descale the Stilosa', 'A review quotes the maker as advising about every 200 cups, or sooner with hard water. We did not find official step-by-step text for this model, so these are general steps.', ['Mix the maker\'s descaler as the bottle says and pour it into the tank. Do not use vinegar.', 'Remove the portafilter and place containers under the group and wand.', 'Run the solution through the group and wand in stages, pausing a few minutes between.', 'Rinse the tank and run two or three tanks of fresh water. The booklet with your machine comes first.']], { hot: 1 })] },
+      E('descale', 'stilosaman', ['Stilosa 怎么除垢', '约每 200 杯做一次。水很烫，过程中不要走开。', ['水箱倒入除垢剂，加水到 MAX。取下手柄，蒸汽棒下面放一个至少 1 升的容器。', '旋钮转到 ON，等 READY 灯亮。', '旋钮转到冲煮，放掉约四分之一的溶液。中间开几次蒸汽旋钮，让蒸汽棒也冲到。', '蒸汽旋钮转回 0，旋钮转回 ON。同样再做三次，直到水箱空了。', '洗净水箱，加满清水，全部放完，中间也开几次蒸汽旋钮。再用一箱清水重复一次。']],
+        ['Descale the Stilosa', 'Do this about every 200 cups. The water is very hot, so stay with it.', ['Put descaler in the tank and add water to MAX. Take the portafilter off and stand a container of at least 1 L under the wand.', 'Turn the dial to ON and wait for the READY light.', 'Turn the dial to brew and run off about a quarter of the solution. Open the steam dial now and then so the wand is flushed too.', 'Set the steam dial to 0 and the main dial to ON. Do the same three more times, until the tank is empty.', 'Rinse the tank, fill it with fresh water and run it all through, opening the steam dial now and then. Repeat with a second tank.']], { hot: 1 })] },
     { id: 'ec685', brand: 'De\'Longhi', name: 'Dedica', code: 'EC685', heat: 'block', pf: '51 mm', tank: '1.1 L', grinder: 0, gauge: 0, steam: 'dial', valve: null, ctl: 'buttons', specs: ['dedica', 'dedicaspec', 'dedicarev'], home: 1, kb: [
       E('buttons', ['dedica'], ['指示灯怎么看', 'Dedica 用咖啡键的灯和除垢灯提示状态。', ['两个咖啡键的灯常亮：可以冲煮。', '除垢灯亮：该除垢了。除垢灯一直闪：程序还没完，要做完清水冲洗。', '除垢后灯不灭，再加满一箱清水，完整冲洗一次。', '按键没反应，拔电等一分钟再开。仍然不行，联系 De\'Longhi 客服。']],
         ['What the lights mean', 'The Dedica uses the coffee button lights and a descale light.', ['Both coffee lights steady: ready to brew.', 'Descale light on: descaling is due. Still flashing: the cycle is not finished and needs its rinse.', 'Light stays on after descaling: fill the tank again and complete a full rinse.', 'No response: unplug for a minute. If that fails, contact De\'Longhi support.']]),
@@ -249,6 +254,8 @@
       E('stops', 'kes6403', ['用着用着停了，灯在闪', '多半是过热保护。', ['所有模式和杯量灯闪：关机等 7.5 分钟。', '蒸汽灯和所有杯量灯闪：关机等 10 分钟。', '再次开机仍然这样，联系 KitchenAid 客服。']],
         ['Stops with lights flashing', 'This is usually overheat protection.', ['All mode and dose lights flash: switch off for 7.5 minutes.', 'Steam and all dose lights flash: switch off for 10 minutes.', 'If it happens again after that, contact KitchenAid.']])] },
     { id: 'kes6551', brand: 'KitchenAid', name: 'Semi-Automatic + Burr Grinder', code: 'KES6551', heat: null, pf: '58 mm', tank: null, grinder: 1, gauge: 1, steam: 'button', valve: null, ctl: 'buttons', specs: ['kes6551'], home: 1, kb: [
+      E('airlock', 'kes6551', ['给水泵灌水', '“没有水流”灯亮，或水箱有水却抽不上来时做。需要随机附带的透明引水瓶。', ['插着电，但先关机。冲煮头下面放一个容器。', '引水瓶装满水，瓶口朝上拿着。取下水箱，把引水瓶插进水箱的接口。', '按住温度键 3 秒，直到灯亮。', '按冲煮键，同时挤引水瓶，直到冲煮头流出水。', '没出水就再装满，重复一次。最后装回水箱。']],
+        ['Prime the pump', 'For the "No water flowing" light, or when the tank is full but no water is drawn. You need the clear priming bottle that came with the machine.', ['Leave it plugged in but switched off. Stand a container under the group head.', 'Fill the priming bottle and keep it upright. Lift the tank off and push the bottle into the tank connector.', 'Press and hold the Temperature button for 3 seconds, until the lights come on.', 'Press the brew button and squeeze the bottle until water runs from the group head.', 'Nothing yet? Refill the bottle and do it again. Then put the tank back.']], { hot: 1 }),
       E('buttons', 'kes6551', ['指示灯怎么看', '先看是哪些灯在闪。', ['电源灯或磨豆灯慢闪：豆仓没锁好。顺时针转到锁紧。', '磨豆灯快闪：磨豆电机保护，停 10 分钟。', '清洁灯闪：该除垢。热水灯闪：检查水箱，按手册给水泵排气。', '所有灯常亮：电机过热，不用拔电，停 5 分钟。所有灯都闪：加热器过热，拔电放凉 10 分钟。', '反复出现，联系 KitchenAid 客服。']],
         ['What the lights mean', 'Start with which lights are flashing.', ['Power or grinder light flashes slowly: the hopper is not locked. Turn it clockwise until it locks.', 'Grinder light flashes fast: motor protection. Stop for 10 minutes.', 'Clean light flashes: descaling is due. Hot water light flashes: check the tank and prime the pump as the manual shows.', 'All lights on: motor overheated, leave it plugged in and wait 5 minutes. All lights flashing: heater overheated, unplug and cool for 10 minutes.', 'If it keeps happening, contact KitchenAid.']]),
       E('descale', 'kes6551', ['KES6551 怎么除垢', '清洁键的灯闪时做，分清洗和冲洗两段。中断要重来。', ['取出滤芯，水箱加水到 2.5 L 线，按比例加除垢剂。', '电源灯和加热灯亮着时，按住清洁键 3 秒。', '冲煮头和蒸汽棒下面各放一个容器，按冲煮键开始第一段。', '洗净水箱，加清水到 2.5 L 线，装回滤芯，再做第二段冲洗。', '两个键一起闪时，按任意键退出。']],
