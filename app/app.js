@@ -77,7 +77,7 @@
   };
   // How far the drawing is taken apart to begin with: enough to see and label the inner parts.
   const EX = 60;
-  let st = { cat: 'coffee', lang: 'zh', brand: '', model: '', part: null, q: '', view: 'list', hits: [], id: null, step: 0, ex: EX, xray: false }, scene3 = null, ctl = null, run = 0, specOpen = false;
+  let st = { cat: 'coffee', lang: 'en', brand: '', model: '', part: null, q: '', view: 'list', hits: [], id: null, step: 0, ex: EX, xray: false }, scene3 = null, ctl = null, run = 0, specOpen = false;
   // Web answers need Claude. Elsewhere the button is a plain search link. Feedback goes to the public repo, so only the public site links to it.
   const REPORT = location.hostname.endsWith('.github.io') ? 'https://github.com/AlexStarCodeBase/repair-atlas/issues/new' : '', canAsk = () => !!(window.claude && window.claude.use);
   const kept = {}, M = window.AtlasMatch, P = () => PACKS[st.cat], A = () => P().api, partsOf = m => A().partsOf(m), search = (...a) => A().search(...a);
@@ -299,7 +299,6 @@
     if (step !== was) { $('scroll').scrollTop = 0; if (narrow.matches && step) scrollTo(0, 0); }
     const aim = st.cat + showing() + step; if (scene3 && aim !== aimed) { aimed = aim; scene3.focus(showing()); }
     if (scene3) scene3.sync(); else if (failed) $('msg').textContent = t('noload');
-    try { localStorage.setItem('atlas-lang', st.lang); } catch (x) { }
   }
   let failed = false, aimed = '';
 
@@ -312,7 +311,7 @@
   $('swap').onclick = () => { if (!$('menu').hidden) return shut(); $('menu').hidden = false; $('swap').setAttribute('aria-expanded', 'true'); const b = $('menu').querySelector('[aria-pressed=true]'); b && b.focus(); };
   document.addEventListener('pointerdown', e => { if (!$('pop').contains(e.target)) shut(); });
   $('pop').addEventListener('keydown', e => { if (e.key === 'Escape') shut(true); });
-  $('lang').onclick = () => { stopWeb(); if (st.view === 'web') st.view = 'list'; st.lang = st.lang === 'zh' ? 'en' : 'zh'; draw(); };
+  $('lang').onclick = () => { stopWeb(); if (st.view === 'web') st.view = 'list'; st.lang = st.lang === 'zh' ? 'en' : 'zh'; try { localStorage.setItem('atlas-language', st.lang); } catch (x) { } draw(); };
   $('explode').oninput = e => { st.ex = +e.target.value; scene3 && scene3.sync(); };
   $('xray').onclick = () => { st.xray = !st.xray; draw(); };
   // How parts are named on the drawing: lines to names, numbers on the parts, or nothing until one is picked.
@@ -482,7 +481,8 @@
   }
 
   function boot(d) {
-    try { st.lang = localStorage.getItem('atlas-lang') === 'en' ? 'en' : 'zh'; const c = location.hash === '#cars' ? 'car' : localStorage.getItem('atlas-cat'); if (PACKS[c]) st.cat = c; } catch (x) { }
+    // English unless the reader has switched. The older 'atlas-lang' key was saved without a choice, so it is ignored.
+    try { st.lang = localStorage.getItem('atlas-language') === 'zh' ? 'zh' : 'en'; const c = location.hash === '#cars' ? 'car' : localStorage.getItem('atlas-cat'); if (PACKS[c]) st.cat = c; } catch (x) { }
     if (d && d.st) { Object.assign(st, d.st); if (!PACKS[st.cat]) st.cat = 'coffee'; if (st.view === 'web') st.view = 'list'; if (!mod()) st.model = st.brand = ''; if ((st.id && !entry()) || (st.part && !partsOf(mod()).includes(st.part))) Object.assign(st, { id: null, part: null, view: 'list' }); $('q').value = st.q; }
     try { scene3 = start3D(); window.atlas3d = scene3; } catch (x) { failed = true; console.error(x); $('tools').hidden = true; }
     draw(); if (scene3 && showing()) scene3.focus(showing());
