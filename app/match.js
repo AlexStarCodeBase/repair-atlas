@@ -158,6 +158,17 @@
     new RegExp("(?<!not |n't )(?:\\b(?:there(?:'s| is| are) )?(?:no|not|without)|n't)(?: (?:any|a|have|see|smell|get|getting|visible|actually))* " + EN + "\\b(?:(?:,? (?:or|nor)(?: any| a)? )" + EN + "\\b)*(?! (?:anymore|any more|now|alarm|detector|enough|only)|\\?)", 'g')
   ];
   const undenied = q => DENIED.reduce((s, re) => s.replace(re, ' '), q);
+  // Words, with a Chinese character counted as half of one.
+  const size = q => (q.match(/[a-z0-9']+/gi) || []).length + (q.match(/[\u4e00-\u9fff]/g) || []).length / 2;
+  // The question tells more than the answers it matched can explain: a long one, or one with several words they do not use. What was left
+  // out may be the dangerous part ("tire light is on and I see wires in the tire"), so the page shows the dangers above the answer.
+  // This looks at how much was not understood, never at particular danger words.
+  function untold(question, entries) {
+    let q = plain(question).replace(/[^a-z0-9\u4e00-\u9fff ]/g, ' '); if (size(q) >= 6) return true;
+    const known = entries.flatMap(e => e.kw.toLowerCase().split(/[|+]/)).filter(Boolean).sort((a, b) => b.length - a.length);
+    for (const k of known) q = q.split(k).join(' ');
+    return size(read(q).rest) >= 2;
+  }
   const cache = new WeakMap();
   // Each keyword phrase as a set of names, kept only if the names explain the whole phrase.
   function sets(e) {
@@ -254,6 +265,6 @@
   }
   // A part name and nothing else.
   const onlyPart = q => { const r = read(q); return !r.rest && r.set.size && [...r.set].every(isPart); };
-  const api = { WORDS, read, tidy, meaning, guess, shared, mentions, onlyPart, hurt, uneasy, plain, undenied };
+  const api = { WORDS, read, tidy, meaning, guess, shared, mentions, onlyPart, hurt, uneasy, untold, plain, undenied };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasMatch = api;
 })(typeof self !== 'undefined' ? self : this);

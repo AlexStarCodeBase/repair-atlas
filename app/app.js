@@ -223,6 +223,7 @@
     if (st.view === 'guess') { st.hits = (r.guess || []).map(h => h.e.id); if (st.hurt) st.view = 'none'; }
     // A match by meaning only, or a guess: three at most, so there is one short choice to make.
     if (st.view === 'guess' || st.view === 'choose' && st.loose) st.hits = st.hits.slice(0, 3);
+    st.untold = ['entry', 'choose'].includes(st.view) && !!st.q.trim() && M.untold(st.q, r.hits.slice(0, 3).map(h => h.e));
     // A pedal and the car's speed in one question, or the words of an accident: close to a danger, so rule that out before opening an answer.
     if (['entry', 'choose', 'guess'].includes(st.view) && (M.uneasy(st.q) || A().unsure && A().unsure(st.q))) { st.wary = true; if (st.view === 'entry') { st.view = 'choose'; st.hits = st.hits.slice(0, 3); } }
     if (st.view === 'entry') { st.id = st.hits[0]; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } }
@@ -231,12 +232,12 @@
   // Results from the other section. Opening one switches to that section.
   const altBox = () => { if (!st.alt) return null; const { cat: c, ids } = st.alt, api = PACKS[c].api, kb = api.kbFor((kept[c] || [])[1] || '');
     return el('div', {}, el('h2', { textContent: t(st.alt.solid ? 'crosst' : 'crossg')[c] }), el('div', { className: 'pick' }, ...ids.map(id => kb.find(e => e.id === id)).filter(Boolean).map(e => el('button', { type: 'button', onclick: () => openAlt(c, e.id) }, shot(c, e.id), el('span', { className: 'name', textContent: e[st.lang][0] }), el('span', { className: 'where', textContent: api.PARTS[e.parts[0]][li()] }))))); };
-  function openEntry(id) { stopWeb(); if (guided() && take()) return showStop(); if (stopped()) return draw(); if (!inStep()) keepView(0); st.id = id; Object.assign(st, fresh()); st.view = 'entry'; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } draw(); }
+  function openEntry(id) { stopWeb(); if (guided() && take()) return showStop(); if (stopped()) return draw(); st.untold = false; if (!inStep()) keepView(0); st.id = id; Object.assign(st, fresh()); st.view = 'entry'; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } draw(); }
 
   // How a machine works, and what would change if something failed (works.js). What is simulated stays in st.work and never reaches a check or its record.
   const KS = { coffee: window.AtlasWorks, car: window.CarWorks }, V = window.AtlasWorksView, modes = () => KS[st.cat].modesOf(st.model), modeName = m => ((KS[st.cat].T || V.T)[st.lang]).modes[m];
   // Opened from inside a check, the check is put aside untouched and comes back exactly as it was: nothing tried here can change an answer.
-  const HELD = ['view', 'id', 'step', 'trail', 'notes', 'draft', 'skipped', 'outcome', 'spot', 'part', 'auto', 'q', 'hits', 'loose', 'wary', 'misfit', 'alt'];
+  const HELD = ['view', 'id', 'step', 'trail', 'notes', 'draft', 'skipped', 'outcome', 'spot', 'part', 'auto', 'q', 'hits', 'loose', 'wary', 'untold', 'misfit', 'alt'];
   const hold = () => structuredClone(Object.fromEntries(HELD.map(k => [k, st[k] ?? null])));
   const modeFor = id => st.model ? modes().find(m => KS[st.cat].faultsOf(st.model, m).some(f => KS[st.cat].FAULTS[f].entry === id)) : null;
   function openWorks(mode) { if (guided() && take()) return showStop(); stopWeb(); const held = inStep() ? hold() : null, n = st.trail.length + 1; if (!held && stopped()) return draw(); endSolo(); if (held) { keepView('held'); Object.assign(st, { view: 'works', held, work: { mode, at: 0, fault: null } }); draw(); $('back').focus({ preventScroll: true }); $('scroll').scrollTop = 0; if (narrow.matches) reveal(); return; } st.held = null; const at = st.part ? KS[st.cat].modeOf(st.model, mode).steps.findIndex(s => s.part === st.part) : 0; keepView(0); st.view = 'works'; st.work = { mode, at: Math.max(0, at), fault: null }; draw(); $('back').focus({ preventScroll: true }); $('scroll').scrollTop = 0; if (narrow.matches) reveal(); }
@@ -422,7 +423,7 @@
   function openReal(g) { if (guided() && take()) return showStop(); stopWeb(); const { view, id, step, trail, hits, part, auto, spot } = st; Object.assign(st, { view: 'real', real: { g, r: '' }, id: null, was: { view, id, step, trail, hits, part, auto, spot } }); draw(); const h = $('out').querySelector('h2'); h.focus({ preventScroll: true }); if (narrow.matches) h.scrollIntoView({ block: 'start' }); else $('out').scrollIntoView({ block: 'start' }); }
   function closeReal() { Object.assign(st, st.was); draw(); const b = $('back') || $('q'); b.focus({ preventScroll: true }); $('scroll').scrollTop = 0; }
   // No list of words catches every way of describing a danger, so whenever the app is not sure what was meant, the dangers are one click away.
-  const firstBox = () => el('div', { className: 'first' }, el('p', { textContent: t('firstq') }), el('div', { className: 'chips' }, ...t('first').map(([name, kind]) => btn(name, () => { halt(st.cat, kind); showStop(); }))));
+  const firstBox = small => el('div', { className: small ? 'first small' : 'first' }, el('p', { textContent: t('firstq') }), el('div', { className: 'chips' }, ...t('first').map(([name, kind]) => btn(name, () => { halt(st.cat, kind); showStop(); }))));
   function drawOut() {
     const o = $('out'); o.textContent = '';
     if (st.view === 'danger') {
@@ -433,7 +434,7 @@
     if (st.view === 'none') return o.append(el('h2', { textContent: t('none') }), el('p', { textContent: t('nonet') }));
     if (['choose', 'guess'].includes(st.view)) { const n = modelNote(); if (n) o.append(n); }
     if (['choose', 'guess'].includes(st.view) && st.wary && st.hits.length) return o.append(...[el('h2', { textContent: t('x').first }), el('p', { textContent: t('x').firstt }), firstBox(), el('h2', { textContent: t(st.hits.length > 1 ? 'which' : 'maybe') }), listOf(st.hits, openEntry, '', true), altBox()].filter(Boolean));
-    if (st.view === 'choose') return o.append(...[el('h2', { textContent: t(st.hits.length > 1 ? 'which' : 'maybe') }), el('p', { textContent: t(st.loose ? 'whichl' : 'whicht') }), st.loose && firstBox(), listOf(st.hits, openEntry, '', true), altBox()].filter(Boolean));
+    if (st.view === 'choose') return o.append(...[el('h2', { textContent: t(st.hits.length > 1 ? 'which' : 'maybe') }), el('p', { textContent: t(st.loose ? 'whichl' : 'whicht') }), (st.loose || st.untold) && firstBox(), listOf(st.hits, openEntry, '', true), altBox()].filter(Boolean));
     if (st.view === 'guess') {
       const alt = altBox();
       if (st.misfit) return o.append(...[el('h2', { textContent: st.misfit[li()] }), el('p', { textContent: st.misfit[2 + li()] }), firstBox(), st.hits.length && el('h2', { textContent: t('maybe') }), st.hits.length && listOf(st.hits), btn(t('swap'), () => $('swap').click())].filter(Boolean));
@@ -458,8 +459,10 @@
       const back = btn(t('other2'), leave, 'text'); back.id = 'back'; back.prepend(svg('M10 3L5 8l5 5', 16));
       const why = el('div', { className: 'why' }, pic('note', 22), marked('span', '', d[1]));
       // Every step keeps the reader's own words in view, a way to change them, and the way out for danger.
-      const alarm = btn(t('guide').danger, () => { if (guided() && take()) return showStop(); halt(st.cat, null); showStop(); }, 'alarm'), bar = el('div', { className: 'bar top' }, back, st.view === 'entry' ? alarm : null), mine = st.q.trim() ? el('p', { className: 'said' }, el('span', { className: 'soft', textContent: t('x').said + (st.lang === 'zh' ? '：' : ': ') }), el('q', { textContent: st.q.trim() }), ' ', btn(t('x').edit, leave, 'text')) : null;
-      o.append(...[bar, mine, modelNote(), el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' && (st.step || st.trail.length) ? null : el('p', { className: 'basis' + (e.own || flow() ? ' own' : ''), textContent: t(flow() && Object.keys(flow().nodes).some(k => F.whyOf(flow(), k).some(x => x.general)) ? 'mixed' : e.own || flow() ? 'own' : !st.model ? 'gen0' : e.filled ? 'genf' : 'gen') }), flow() || st.view === 'entry' && (st.step || low.matches) ? null : why].filter(Boolean));
+      // On the first step only: once a check has begun, the single button at the top is enough.
+      const told = st.view === 'entry' && st.untold && !st.step && !st.trail.length;
+      const alarm = btn(t('guide').danger, () => { if (guided() && take()) return showStop(); halt(st.cat, null); showStop(); }, 'alarm'), bar = el('div', { className: 'bar top' }, back, st.view === 'entry' && !told ? alarm : null), mine = st.q.trim() ? el('p', { className: 'said' }, el('span', { className: 'soft', textContent: t('x').said + (st.lang === 'zh' ? '：' : ': ') }), el('q', { textContent: st.q.trim() }), ' ', btn(t('x').edit, leave, 'text')) : null;
+      o.append(...[bar, mine, told && firstBox(true), modelNote(), el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' && (st.step || st.trail.length) ? null : el('p', { className: 'basis' + (e.own || flow() ? ' own' : ''), textContent: t(flow() && Object.keys(flow().nodes).some(k => F.whyOf(flow(), k).some(x => x.general)) ? 'mixed' : e.own || flow() ? 'own' : !st.model ? 'gen0' : e.filled ? 'genf' : 'gen') }), flow() || st.view === 'entry' && (st.step || low.matches) ? null : why].filter(Boolean));
       const f = flow(), go = f => () => { if (guided() && take()) return showStop(); f(); draw(); const s = document.querySelector('.step-card') || $('back'); s && s.focus({ preventScroll: true }); if (narrow.matches) { if (s && s.id !== 'back') s.scrollIntoView({ block: 'center' }); return; }
         // On a computer the answers stay at the bottom of the panel. Start at the top, and move on only if they would cover the question.
         $('scroll').scrollTop = 0; fitStep(); const bar = $('out').querySelector('.act'); if (bar && s.getBoundingClientRect().bottom > bar.getBoundingClientRect().top) s.scrollIntoView({ block: 'start' }); };
