@@ -9,6 +9,15 @@ const Q = [ // [model, question, part, expected entry id, text the first answer 
   ['marax', '怎么除垢', 'boiler', 'descale', '每年除垢一次，由技术人员做'], ['bianca', 'how do I descale', 'boiler', 'descale', 'every year, by a technician'], ['go', '屏幕显示字母，灯闪', 'panel', 'buttons', 'CLn'], ['go', '冲煮头太烫', 'group', 'coolflush', '蒸汽开关'],
   ['appartamento', '放了一会儿第一杯太烫', 'group', 'coolflush', '热交换'], ['appartamento', 'the light is flashing', 'panel', 'buttons', 'tank'], ['mini', '蓝灯闪', 'panel', 'buttons', '水箱'], ['kes6403', '灯都在闪', 'panel', 'buttons', '7.5'], ['kes6551', "grinder won't run", 'grinder', 'nogrounds', 'hopper']];
 for (const [m, q, p, id, txt] of Q) { n++; const h = A.search(q, p, A.kbFor(m)).hits[0]; if (!h || h.e.id !== id) no(m, q, 'got', h && h.e.id); else if (!JSON.stringify([h.e.zh, h.e.en]).includes(txt)) no(m, q, 'missing', txt); }
+// Taking the shower screen out: only where that maker's manual shows owners how, and never as a plain instruction elsewhere.
+const OUT = ['bes870', 'bes880'], step = (m, id) => { const e = A.kbFor(m).find(e => e.id === id); return e.zh[2].concat(e.en[2]).join('\n'); };
+for (const m of ['', ...A.MODELS.map(m => m.id)]) {
+  const all = step(m, 'noflow') + step(m, 'screen'); n++;
+  if (/拆下分水网，用|泡 ?15|[Ss]oak it in/.test(all)) no(m, 'tells owners to soak the screen');
+  if (OUT.includes(m) !== /取下分水网|take the screen out\. Note/.test(all)) no(m, 'screen removal does not match the manual');
+  const M = A.modelOf(m); if (M && !M.valve && /电磁阀|solenoid/.test(all + step(m, 'groupdrip'))) no(m, 'names a solenoid valve the sources do not list');
+}
+n++; if (!/清洁除垢程序/.test(step('bes450', 'noflow')) || !/clean and descale cycle/.test(step('bes450', 'noflow'))) no('bes450', 'noflow misses the clean and descale cycle');
 for (const m of A.MODELS) {
   const kb = A.kbFor(m.id), parts = A.partsOf(m); m.specs.forEach(k => A.S[k] || no(m.id, 'spec source', k));
   for (const e of kb) {
