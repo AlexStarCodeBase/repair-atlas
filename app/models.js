@@ -49,6 +49,8 @@
   src('dlstileak', "De'Longhi: Stilosa, coffee drips from the edges", 'https://support.delonghi.com/en/stilosa/The-espresso-coffee-drips-from-the-edges-of-the-filter-holder-rather-than-the-holes-572f');
   src('dldedleak', "De'Longhi: Dedica, coffee drips from the edges", 'https://support.delonghi.com/en/dedica/The-espresso-coffee-drips-from-the-edges-of-the-filter-holder-rather-than-the-holes-04af');
   src('dlarteleak', "De'Longhi: La Specialista Arte, coffee drips from the edges", 'https://support.delonghi.com/en/la-specialista-arte/The-espresso-coffee-drips-from-the-edges-of-the-portafilter-rather-than-the-holes-71c0');
+  src('dlstioff', "De'Longhi: Stilosa, the appliance switches off", 'https://support.delonghi.com/en/stilosa/The-appliance-switches-off-f6c0');
+  src('dlarteoff', "De'Longhi: La Specialista Arte, turns off by itself", 'https://support.delonghi.com/en/la-specialista-arte/Machine-turns-off-by-itself-f9ba');
   src('profcare', 'Profitec: cleaning and care', 'https://www.profitec-espresso.com/en/blog/cleaning-and-care-of-your-espresso-machine');
   src('kes6551', 'KitchenAid: KES6551 manual', 'https://www.kitchenaid.com/content/dam/global/documents/202409/owners-manual-w11556263-revc.pdf');
 
