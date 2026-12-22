@@ -1,0 +1,85 @@
+// Repair it, send it in, claim on the warranty, or replace it: the facts and the rules, with no page code. See decide-view.js for the drawing.
+// Order of the rules: danger, then warranty, then the free checks, then money. An amount nobody filled in is unknown, never zero.
+(function (root) {
+  const CHECKED = '2026-12-21';
+  const S = {
+    breville: ['Breville: US warranty', 'https://www.breville.com/en-us/support/warranty'],
+    dlfaq: ['De\'Longhi: warranty length', 'https://www.delonghi.com/en-us/faqs/How-long-my-warranty-is-on-my-De-Longhi-product/a/26390'],
+    dl260: ['De\'Longhi: EC260BK', 'https://www.delonghi.com/en-us/p/stilosa-stilosa-espresso-machine/EC260BK.html?pid=0132104209'],
+    ka6403: ['KitchenAid: KES6403 manual, p. 16', 'https://www.kitchenaid.com/content/dam/global/documents/202102/owners-manual-w11312156-revD.pdf'],
+    ka6551: ['KitchenAid: KES6551 manual, p. 19', 'https://www.kitchenaid.com/content/dam/global/documents/202409/owners-manual-w11556263-revc.pdf'],
+    gaggia: ['Gaggia: warranty booklet', 'https://www.gaggia.com/app/uploads/2023/11/4219-466-00221-WARRANTY-ASSIST.-CENTERS-GAGGIA-V5-Rev-00.pdf'],
+    lelit: ['Lelit: US warranty', 'https://lelit.com/en-us/support/warranty'],
+    rocket: ['Rocket: dealers', 'https://rocket-espresso.com/dealers'],
+    lm: ['La Marzocco Home: US warranty', 'https://home.lamarzoccousa.com/warranty/'],
+    nhtsa: ['NHTSA: recalls', 'https://www.nhtsa.gov/recalls'], cpsc: ['CPSC: recalls', 'https://www.cpsc.gov/Recalls'],
+    ftc: ['FTC: auto warranties', 'https://www.ftc.gov/news-events/news/press-releases/2011/01/ftc-offers-tips-making-most-your-auto-warranty'],
+    epa: ['EPA: electronics recycling', 'https://www.epa.gov/recycle/electronics-donation-and-recycling']
+  };
+  // US terms, in our own words. months: null = the maker's page we read does not give a length. more = extra months some buyers have.
+  // call = who to contact first. open = the maker says repairs by others are not covered; alter = damage from changing it is not. receipt = it asks for one.
+  const MAKER = ['厂家', 'the maker'], SELLER = ['卖家', 'the seller'];
+  const BRAND = {
+    Breville: { src: 'breville', months: null, call: MAKER, phone: '1-866-273-8455', open: 1, receipt: 1 },
+    "De'Longhi": { src: 'dlfaq', months: 12, call: MAKER },
+    KitchenAid: { src: 'ka6403', months: 12, call: MAKER, phone: '1-800-541-6390', alter: 1 },
+    Gaggia: { src: 'gaggia', months: 12, call: MAKER, phone: '1-888-389-4123', alter: 1, receipt: 1 },
+    Lelit: { src: 'lelit', months: 12, call: MAKER, open: 1, receipt: 1 },
+    Rocket: { src: 'rocket', months: null, call: SELLER },
+    'La Marzocco': { src: 'lm', months: 24, call: SELLER, open: 1 }
+  };
+  const MODEL = {
+    ec260: { src: 'dl260', more: [12, '在厂家网站登记过，会再多 1 年。', 'Registering it with the maker adds 1 year.'] },
+    kes6551: { src: 'ka6551', months: 24, from: 1 }
+  };
+  // Every machine gets an answer. With nothing read for its maker, only the seller is named and no length is claimed.
+  function warrantyOf(cat, m) {
+    if (cat === 'car') return { months: null, call: ['经销商', 'the dealer'], src: null };
+    return { months: null, call: SELLER, src: null, ...(m && BRAND[m.brand]), ...(m && MODEL[m.id]) };
+  }
+  // bought and now: 'YYYY-MM'. Only the month is known, so the last month counts as "check the receipt".
+  const num = s => { const [y, m] = s.split('-').map(Number); return y * 12 + m - 1; }, ym = n => Math.floor(n / 12) + '-' + String(n % 12 + 1).padStart(2, '0');
+  function covered(w, bought, now) {
+    if (!w.months || !/^\d{4}-\d{2}$/.test(bought || '')) return null;
+    const a = num(bought), n = num(now), end = a + w.months, late = w.more ? end + w.more[0] : end;
+    return { end: ym(end), late: w.more ? ym(late) : null, cover: n < end ? 'yes' : n <= late ? 'unsure' : 'no', part: Math.max(0, Math.min(1, (n - a) / (late - a))) };
+  }
+
+  // '' or anything that is not an amount = null. 0 is an amount.
+  function amount(s) {
+    let v = String(s ?? '').trim().replace(/\s/g, ''); if (/^\d{1,3}(,\d{3})+(\.\d{1,2})?$/.test(v)) v = v.replace(/,/g, ''); else v = v.replace(',', '.');
+    return /^\d{1,7}(\.\d{1,2})?$/.test(v) ? +v : null;
+  }
+  const FIELDS = { self: ['part'], send: ['fix', 'ship'], fresh: ['price'] };
+  function total(cost, opt) {
+    const v = FIELDS[opt].map(f => amount((cost[opt] || {})[f])), known = v.filter(x => x !== null);
+    return { sum: known.length ? Math.round(known.reduce((a, b) => a + b, 0) * 100) / 100 : null, missing: FIELDS[opt].filter((f, i) => v[i] === null) };
+  }
+  const blank = () => ({ danger: null, alarm: null, cover: null, bought: '', cur: '$', cost: { self: {}, send: {}, fresh: {} }, quote: {}, who: {}, over: {}, gone: [], status: '', why: '' });
+  // Which of the ways are open, and why one is not.
+  const shut = (d, f) => d.danger === 'yes' ? 'danger' : f.pro ? 'pro' : f.done ? 'done' : null;
+  // d = the answers, f = { pro: needs a professional, done: every check is finished, entry: a problem was picked }. Returns the one next step.
+  function advise(d, f) {
+    if (!d.danger) return { key: 'start' };
+    if (d.danger === 'yes') return { key: d.cover === 'yes' ? 'stopcover' : 'stop' };
+    if (!d.cover) return { key: 'start2' };
+    if (d.cover === 'yes') return { key: 'cover' };
+    if (d.cover === 'unsure') return { key: 'find' };
+    if (!f.entry) return { key: 'pick' };
+    if (!f.pro && !f.done) return { key: 'steps' };
+    const a = total(d.cost, 'send'), b = total(d.cost, 'fresh'), firm = !!(d.quote.send && d.quote.fresh);
+    if (a.missing.includes('fix')) return { key: 'quote' };
+    if (b.sum === null) return { key: 'price' };
+    if (a.sum >= b.sum) return { key: 'replace', gap: Math.round((a.sum - b.sum) * 100) / 100, firm };
+    if (a.missing.length) return { key: 'ship' };
+    return { key: 'repair', gap: Math.round((b.sum - a.sum) * 100) / 100, firm };
+  }
+
+  // Things that should not travel with a shared record: e-mail addresses, phone numbers, long numbers and codes such as serial numbers or a VIN.
+  const PRIVATE = /[\w.+-]+@[\w-]+\.[\w.]+|\+?\(?\d[\d ().-]{7,}\d|\b(?=[A-Z0-9-]*\d)(?=[A-Z0-9-]*[A-Z])[A-Z0-9][A-Z0-9-]{8,}[A-Z0-9]\b/gi;
+  const notDate = s => !/^\d{4}[-./ ]\d{1,2}[-./ ]\d{1,2}$/.test(s.trim());
+  const personal = s => (String(s).match(PRIVATE) || []).filter(notDate), clean = (s, w) => String(s).replace(PRIVATE, m => notDate(m) ? w : m);
+
+  const api = { CHECKED, S, BRAND, MODEL, FIELDS, warrantyOf, covered, amount, total, blank, shut, advise, personal, clean };
+  if (typeof module !== 'undefined') module.exports = api; else root.AtlasDecide = api;
+})(typeof self !== 'undefined' ? self : this);
