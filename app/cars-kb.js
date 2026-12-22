@@ -3,6 +3,7 @@
 (function (root) {
   const base = typeof module !== 'undefined' ? require('./kb.js') : root.Atlas;
   const HO = 'https://techinfo.honda.com/rjanisis/pubs/OM/AH/A3A02424IOM/enu/details/131240047-', TD = 'https://service.tesla.com/docs/Public/diy/modely/en_us/GUID-', ML = 'https://www.manualslib.com/manual/', TY = 'https://assets.sia.toyota.com/publications/en/om-s/';
+  const CI = 'https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT202424IOM/enu/details/131229047-', AC = 'https://techinfo.honda.com/rjanisis/pubs/OM/AH/A30A2323IOM/enu/details/131244047-', MO = 'https://vehicleinfo.mopar.com/assets/publications/en-us/', KI = 'https://ownersmanual.kia.com/full_webhelp/NQ5/2024/en_US/topics/', VO = 'https://www.volvocars.com/en-ca/support/car/xc60/';
   const S = {
     nhtsa: ['NHTSA: Tires', 'https://www.nhtsa.gov/vehicle-safety/tires'],
     cel: ['AAA: Check engine light', 'https://www.aaa.com/autorepair/articles/the-check-engine-light-common-causes-and-how-to-fix-it'],
@@ -35,7 +36,51 @@
     twipe: ['Tesla: Model Y wipers', TD + '949BFDA4-8D73-43A6-AAA5-98AE1129AC25.html'], tscreen: ['Tesla: Restart the touchscreen', TD + 'C6EE3503-1D68-455C-8AA3-2D6FF9ADCF5E.html'],
     tcycle: ['Tesla: Power cycle', TD + '76C3CAB5-8F3F-4F0A-93F4-966DB3E67FEA.html'], tcharge: ['Tesla: Charge port lights', TD + '07FBA723-779F-4CF0-B9A7-AA8076335CE4.html'],
     tflat: ['Tesla: Temporary tire repair', TD + '3A420F3F-D897-4A26-BFEE-B13742D06865.html'], tpress: ['Tesla: Tire pressure', TD + 'DD35EB95-B06A-4F72-8C40-EE98E95A8A8D.html'],
-    tint: ['Tesla: Maintenance intervals', TD + 'A84FDD77-7A8C-42F6-9385-E3F9CEE245A4.html'], tman: ['Tesla: Model Y owner\'s manual', 'https://www.tesla.com/ownersmanual/modely/en_ca/']
+    tint: ['Tesla: Maintenance intervals', TD + 'A84FDD77-7A8C-42F6-9385-E3F9CEE245A4.html'], tman: ['Tesla: Model Y owner\'s manual', 'https://www.tesla.com/ownersmanual/modely/en_ca/'],
+    // Added with the wider brand coverage.
+    corolla: ['Toyota: Corolla Hatchback 2023 manual', TY + 'OM12S00U/pdf/OM12S00U.pdf'],
+    lexrx: ['Lexus: RX 350 manual OM0E093U', 'https://s3.amazonaws.com/lexus.site.tci-prod/lexus/manuals/OM0E093U/OM0E093U.pdf'],
+    civflat: ['Honda Civic 2024 manual: Flat tire', CI + '15363.html'], civdead: ['Honda Civic 2024 manual: Dead battery', CI + '15743.html'], civheat: ['Honda Civic 2024 manual: Overheating', CI + '15886.html'],
+    civoil: ['Honda Civic 2024 manual: Oil check', CI + '13475.html'], civspec: ['Honda Civic 2024 manual: Specifications', CI + '16992.html'],
+    accflat: ['Honda Accord 2023 manual: Flat tire', AC + '15363.html'], accdead: ['Honda Accord 2023 manual: Dead battery', AC + '15743.html'], accheat: ['Honda Accord 2023 manual: Overheating', AC + '15886.html'],
+    accoil: ['Honda Accord 2023 manual: Oil check', AC + '13475.html'], accspec: ['Honda Accord 2023 manual: Specifications', AC + '16992.html'],
+    mdx: ['Acura: MDX 2023 manual', 'https://techinfo.honda.com/rjanisis//pubs/OM/AH/BTYA2323OM/enu/BTYA2323OM.PDF'],
+    sentra: ['Nissan: Sentra 2024 manual', 'https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/sentra/2024/2024-nissan-sentra-owner-manual.pdf'],
+    qx60: ['Infiniti: QX60 2023 manual', 'https://www.infinitiusa.com/content/dam/Infiniti/US/manuals_guides/qx60/2023/2023-infiniti-qx60-owner-manual.pdf'],
+    outlander: ['Mitsubishi: Outlander 2025 manual', 'https://www.mitsubishi-motors.ca/content/dam/mitsubishi-motors-ca/en/manuals/outlander/25_Outlander_English.pdf'],
+    explorer: ['Ford: Explorer 2027 manual', 'https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2027-Explorer-OM-enUSA-V1.pdf'],
+    nautilus: ['Lincoln: Nautilus 2026 manual', 'https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2026-Nautilus-OM-enUSA-V1.pdf'],
+    jeepl: ['Jeep: Grand Cherokee L 2024 manual', MO + 'Jeep/2024/Grand_Cherokee_L/106033_24_WL_OM_EN_USC_DIGITAL_E2.pdf'],
+    durango: ['Dodge: Durango 2024 manual', MO + 'Dodge/2024/Durango/101410_24_WD_OM_EN_USC_DIGITAL_E1_v1.pdf'],
+    pacifica: ['Chrysler: Pacifica 2024 manual', MO + 'Chrysler/2024/Pacifica/5538911_24_RUP_OM_EN_USC_DIGITAL_E1.pdf'],
+    xt5jump: ['Cadillac XT5 2023 manual: Jump starting (ManualsLib)', ML + '2597807/Gmc-Xt5-2023.html?page=413'], xt5heat: ['Cadillac XT5 2023 manual: Overheating (ManualsLib)', ML + '2597807/Gmc-Xt5-2023.html?page=358'],
+    xt5oil: ['Cadillac XT5 2023 manual: Engine oil (ManualsLib)', ML + '2597807/Gmc-Xt5-2023.html?page=348'], xt5spec: ['Cadillac XT5 2023 manual: Capacities (ManualsLib)', ML + '2597807/Gmc-Xt5-2023.html?page=440'],
+    encore: ['Buick Encore GX 2023 manual: Vehicle care (Auto User Guide copy)', 'https://www.autouserguide.com/buick/encore-gx/buick-encore-gx-2023-vehicle-care-user-manual/'],
+    encspec: ['Buick Encore GX 2023 manual: Technical data (Auto User Guide copy)', 'https://www.autouserguide.com/buick/buick-encore-gx-2023-technical-data-user-manual/'],
+    enckey: ['Buick Encore GX 2024 manual (ManualMachine copy)', 'https://manualmachine.com/buick/encoregx2024/26967372-owner-manual'],
+    tucson: ['Hyundai: Tucson 2025 manual', 'https://ownersmanual.hyundai.com/full_pdf/NX4a/2025/en_US'],
+    elantra: ['Hyundai: Elantra 2026 manual', 'https://ownersmanual.hyundai.com/full_pdf/CN7/2026/en_US'],
+    kspec: ['Kia Sportage 2024 manual: Capacities', KI + 't00740.html'], klug: ['Kia Sportage 2024 manual: Wheel torque', KI + 't00739.html'], kjump: ['Kia Sportage 2024 manual: Jump starting', KI + 't00606.html'],
+    kheat: ['Kia Sportage 2024 manual: Overheating', KI + 't00609.html'], koil: ['Kia Sportage 2024 manual: Oil check', KI + 't00664.html'], kcab: ['Kia Sportage 2024 manual: Cabin filter', KI + 't00678.html'],
+    kwipe: ['Kia Sportage 2024 manual: Wiper blades', KI + 't00682.html'], kkey: ['Kia Sportage 2024 manual: Smart key', KI + 't00080.html'],
+    gv70: ['Genesis: GV70 2026 manual', 'https://ownersmanual.genesis.com/full_pdf/JK/2026/en_US'],
+    cx5: ['Mazda: CX-5 2024 manual', 'https://www.mazdausa.com/siteassets/pdf/owners-optimized/2024/cx-5/2024-cx-5-owners-manual.pdf'],
+    outback: ['Subaru: Outback 2026 manual', 'https://s3.amazonaws.com/cd-content.subaru-1.prod.tweddle.com/38f5fa7d-03fd-453c-a4ea-27ffcd41744f/pdf/fa15f8ff_eb68_4f45_9401_1b47c5a527a0.pdf'],
+    glc: ['Mercedes-Benz: GLC SUV 2024 manual', 'https://www.mbusa.com/content/dam/mb-nafta/us/owners/manuals/2024/2024-owners-manuals/MY24_GLC%20SUV%20Owners%20Manual.pdf'],
+    mini: ['MINI: Countryman (F60) 2024 manual', 'https://minipub-prod.bmwgroup.com/content/dam/mini/PDF/archiveownermanuals/2024/MY24_MINI_F60.pdf'],
+    x3jump: ['BMW X3 2021 manual: Jump-starting (ManualsLib)', ML + '2549622/Bmw-X3.html?page=341'], x3oil: ['BMW X3 2021 manual: Engine oil (ManualsLib)', ML + '2549622/Bmw-X3.html?page=322'],
+    x3cool: ['BMW X3 2021 manual: Coolant (ManualsLib)', ML + '2549622/Bmw-X3.html?page=325'], x3key: ['BMW X3 2021 manual: Key battery (ManualsLib)', ML + '2549622/Bmw-X3.html?page=75'],
+    vwjump: ['Volkswagen Tiguan 2023 manual: Jump-starting (ManualsLib)', ML + '3795351/Volkswagen-Tiguan-2023.html?page=434'], vwoil: ['Volkswagen Tiguan 2023 manual: Engine oil (ManualsLib)', ML + '3795351/Volkswagen-Tiguan-2023.html?page=452'],
+    vwcool: ['Volkswagen Tiguan 2023 manual: Coolant (ManualsLib)', ML + '3795351/Volkswagen-Tiguan-2023.html?page=457'], vwwipe: ['Volkswagen Tiguan 2023 manual: Wiper blades (ManualsLib)', ML + '3795351/Volkswagen-Tiguan-2023.html?page=416'],
+    vwkey: ['Volkswagen Tiguan 2023 manual: Vehicle key (ManualsLib)', ML + '3795351/Volkswagen-Tiguan-2023.html?page=104'],
+    vojump: ['Volvo XC60 2021 manual: Jump starting', VO + '20w17/article/a99990538a54818ac0a801512a5a5c53/'], vooil: ['Volvo XC60 2021 manual: Checking engine oil', VO + '20w17/article/b14387177026a34ac0a801515dd998cb/'],
+    vospec: ['Volvo XC60 2021 manual: Engine oil specifications', VO + '20w17/article/7fb6d49c716ec36fc0a801516fb09741/'], vowipe: ['Volvo XC60 2021 manual: Wiper blades', VO + '20w17/article/f78904d78e38d2b8c0a801517f28705f/'],
+    voheat: ['Volvo XC60 2021 manual: Overheating', 'https://www.volvocars.com/is/support/car/xc60/20w17/article/c71ccdbc88ebfe30c0a80151177dd9f0/'], volug: ['Volvo XC60 2018 manual: Wheel bolts', VO + '17w46/article/73e14f8cc7f8d151c0a81f6f7932e5d8/45dffbb5c7f91239c0a81f6f36dce48d/424aad9a93768ffbc0a801510e1547e0/'],
+    vokey: ['Volvo XC60 2019 manual: Key battery', VO + '18w46/article/0d1de0f98ec52053c0a801510c6f5e5c/'],
+    rivian: ['Rivian: R1S owner\'s guide (July 2024)', 'https://assets.rivian.com/2md5qhoeajym/7Ao7NIFkLxOZtvdc7Fqh70/c8c4a585ae141effce63b41ead2b8ce0/r1s-og-en-us-20240722.pdf'],
+    lrjump: ['Land Rover Defender 2023 manual: Vehicle battery (third-party copy)', 'https://manual.dot.report/land-rover/defender/2023-land-rover-defender-vehicle-battery-owners-manual'],
+    lrwipe: ['Land Rover Defender 2023 manual: Maintenance (third-party copy)', 'https://blownfuse.co/land-rover/defender/2023-land-rover-defender-maintenance-owners-manual/'],
+    lroil: ['Land Rover Defender 2023 manual: Fluid checks (third-party copy)', 'https://manual.dot.report/land-rover/defender/2023-land-rover-defender-fluid-level-checks-owners-manual/']
   };
 
   const PARTS = {

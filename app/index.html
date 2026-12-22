@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Repair Atlas</title>
-<meta name="claude:search" content="Interactive 3D repair guide with two sections: home espresso machines (19 models) and cars (10 best-selling US models, such as Ford F-150, Honda CR-V, Toyota Camry, Tesla Model Y). Pick a model, rotate or take apart the 3D drawing, click a part, describe the problem in Chinese or English, and follow sourced checks one step at a time. Information only. Grey-blue stage with numbered part labels and a white answer panel. Also known as an exploded-view troubleshooting tool or repair assistant.">
+<meta name="claude:search" content="Interactive 3D repair guide with two sections: home espresso machines (19 models) and cars (38 models from 30 makers, such as Ford F-150, Honda CR-V, Toyota Camry, Tesla Model Y, BMW X3). Pick a model, rotate or take apart the 3D drawing, click a part, describe the problem in Chinese or English, and follow sourced checks one step at a time. Information only. Grey-blue stage with numbered part labels and a white answer panel. Also known as an exploded-view troubleshooting tool or repair assistant.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--stage:light-dark(#dfe6ea,#1f2c33);--bg:light-dark(#fff,#12191d);--ink:light-dark(#14232b,#e8eff2);--soft:light-dark(#4a5c66,#a9bac3);--line:light-dark(#cbd5da,#35454e);--edge:light-dark(#7b8c96,#7d909b);--fill:light-dark(#eef3f5,#1b262c);--act:light-dark(#0b5c6b,#7fd3df);--actink:light-dark(#fff,#06262c);--warn:light-dark(#a3170d,#ffb1a5);--warnbg:light-dark(#ffe7e2,#4a1610);--care:#ffc93c;--careink:#14232b;--num:"Barlow Semi Condensed","Noto Sans SC",sans-serif}
@@ -32,9 +32,11 @@ h1{margin:0;font-size:clamp(24px,2.4vw,34px);line-height:1.2;font-weight:900}
 #sub{margin:4px 0 0;font-size:15px}
 #pop{position:relative;flex:none}
 #swap{display:flex;align-items:center;gap:10px;border-color:var(--ink);font-weight:700;white-space:nowrap}
-#menu{position:absolute;right:0;top:52px;width:min(340px,calc(100vw - 32px));max-height:min(480px,60vh);overflow-y:auto;padding:8px;background:var(--bg);border:1px solid var(--ink);border-radius:6px}
+#menu{position:absolute;right:0;top:52px;width:min(340px,calc(100vw - 32px));max-height:min(480px,60vh);overflow-y:auto;padding:0 8px 8px;background:var(--bg);border:1px solid var(--ink);border-radius:6px}
 #menu button{width:100%;border:0;border-radius:4px;background:none;text-align:start;padding:6px 12px}
 #menu button[aria-pressed=true]{background:var(--fill);font-weight:700}
+#menu input{position:sticky;top:0;z-index:1;width:100%;min-height:44px;margin:0 0 6px;padding:8px 12px;border:1px solid var(--edge);border-radius:4px;background:var(--bg);box-shadow:0 -10px 0 10px var(--bg);margin-top:10px}
+#menu .brand{display:grid;grid-template-columns:112px 1fr;border-top:1px solid var(--line);padding:2px 0}#menu .brand b{padding:10px 0 0 12px;font-size:14px;line-height:1.5;color:var(--soft)}
 #view{position:relative;flex:1 0 360px;overflow:hidden;touch-action:none}
 #view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
 #wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:var(--ink);stroke-width:1.25}

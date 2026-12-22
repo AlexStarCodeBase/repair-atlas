@@ -98,11 +98,11 @@
     fobstart: () => key(50, 28) + p('M94 40q10 14 0 28M104 34q14 20 0 40', 'go') + c(164, 54, 28, 'dark') + t(164, 52, 'START', 11, 'inv') + t(164, 65, 'STOP', 11, 'inv'),
     fuelgauge: () => dash(gauge(120, 66, 26, -62) + t(86, 84, 'E', 14) + t(154, 84, 'F', 14)),
     twocars: () => car(10, 40, 1.050) + car(122, 40, 1.050) + p('M114 34v44', 'warnl') + t(56, 24, 'P', 16, 'v') + t(172, 24, 'P', 16, 'v') + ground(83),
-    jumpred: () => batt(24, 56) + batt(160, 56) + p('M36 46C50 8 158 8 172 46', 'redl') + num(36, 28, 1) + num(172, 28, 2) + t(52, 104, '12V', 11) + t(188, 104, '12V', 11),
+    jumpred: s => batt(24, 56) + batt(160, 56) + p('M36 46C50 8 158 8 172 46', 'redl') + num(36, 28, /先接救援|一头接救援电瓶的正极（\+），另一头接你/.test(s) ? 2 : 1) + num(172, 28, /先接救援|一头接救援电瓶的正极（\+），另一头接你/.test(s) ? 1 : 2) + t(52, 104, '12V', 11) + t(188, 104, '12V', 11),
     jumpblack: () => batt(160, 56) + p('M200 46C188 8 70 8 52 60', 'cable') + num(204, 28, 1) + num(44, 42, 2) + p('M26 74h44v18H26z', 'mid') + c(48, 72, 6, 'dark') + batt(92, 60) + bad(120, 44),
     jumpother: () => batt(36, 54) + p('M48 44C60 14 130 20 150 40', 'redl') + p('M80 44C96 30 130 40 150 56', 'cable') + r(150, 26, 52, 46, 6) + t(176, 54, '12V', 15) + num(48, 26, 1) + num(92, 26, 2),
     jumprun: s => car(8, 44, 1.050) + car(124, 44, 1.050) + p('M104 58q10-10 20 0', 'redl') + p('M104 66q10-10 20 0', 'cable') + num(172, 26, 1) + (amount(s) ? t(120, 30, amount(s), 13, 'v') : '') + num(58, 26, 2) + ground(86),
-    jumpoff: s => /先拆黑线/.test(s) ? batt(70, 54) + arrow(114, 44, 134, 14) + arrow(82, 44, 62, 14) + num(152, 18, 1) + num(44, 18, 2) : p('M12 74h36v18H12z', 'mid') + c(30, 72, 6, 'dark') + batt(76, 58) + batt(168, 58) + [[30, 60, 1], [212, 46, 2], [179, 46, 3], [87, 46, 4]].map(q => arrow(q[0], q[1], q[0], q[1] - 16, q[2] < 3 ? 'l' : 'redl') + num(q[0], q[1] - 28, q[2])).join(''),
+    jumpoff: s => /^拆线时先拆黑线/.test(s) ? batt(70, 54) + arrow(114, 44, 134, 14) + arrow(82, 44, 62, 14) + num(152, 18, 1) + num(44, 18, 2) : p('M12 74h36v18H12z', 'mid') + c(30, 72, 6, 'dark') + batt(76, 58) + batt(168, 58) + [[30, 60, 1], [212, 46, 2], [179, 46, 3], [87, 46, 4]].map(q => arrow(q[0], q[1], q[0], q[1] - 16, q[2] < 3 ? 'l' : 'redl') + num(q[0], q[1] - 28, q[2])).join(''),
     batttest: () => batt(48, 52) + r(140, 34, 56, 52, 6, 'dark') + t(168, 66, '12V', 15, 'inv') + p('M60 44C70 14 140 14 152 34', 'redl') + p('M92 44C100 28 130 26 168 34', 'cable'),
     acoff: () => c(62, 50, 26) + t(62, 56, 'A/C', 15) + ban(62, 50, 32) + p('M126 78q22 6 40-2l6-46q-22-6-34 4z') + p('M190 34q8 6 0 12t0 12M204 34q8 6 0 12t0 12', 'th') + bad(150, 98),
     roadside: () => p('M0 92H240', 'th') + p('M14 102h26M60 102h26M106 102h26M152 102h26M198 102h26', 'th') + car(62, 48, 1.200) + p('M56 58l-10-5M56 66H44M176 58l10-5M176 66h12', 'litl') + p('M22 88l10-18 10 18z', 'red') + t(118, 34, 'P', 18, 'v'),
@@ -175,7 +175,11 @@
     grille: () => r(40, 16, 116, 76, 6) + p(Array.from({ length: 8 }, (_, i) => `M${54 + i * 13} 24v60`).join(''), 'th') + p('M68 40q16-14 26 2-12 14-26-2zM108 62q16-14 26 2-12 14-26-2z', 'leaf') + arrow(166, 54, 208, 54),
     glove: () => p('M30 20H210V48H30z') + p('M60 48H180L170 88H70z') + r(112, 56, 16, 6, 2, 'dark') + arrow(198, 58, 198, 94),
     glovefilter: () => r(38, 16, 90, 76, 4) + r(50, 30, 66, 34, 3, 'dark') + filter(136, 28) + arrow(166, 82, 122, 82),
-    up: () => filter(66, 40) + p('M97 34V8M87 17L97 7l10 10', 'go') + t(150, 26, 'UP', 18, 'v') + p('M150 40v40M141 71l9 10 9-10', 'th'),
+    up: s => {
+      const way = /朝下/.test(s) ? 'down' : /朝车厢/.test(s) ? 'in' : /UP/.test(s) ? 'up' : 'same';
+      if (way === 'same') return [30, 148].map(x => filter(x, 44) + p(`M${x + 31} 38V12M${x + 21} 21l10-10 10 10`, 'go')).join('') + p('M110 58h20M110 68h20', 'go');
+      return filter(60, 35) + (way === 'up' ? p('M91 29V6M81 15L91 5l10 10', 'go') + t(158, 62, 'UP', 24, 'v') : way === 'down' ? p('M91 80v24M81 95l10 10 10-10', 'go') + p('M160 22v60M144 66l16 17 16-17', 'thick') : p('M130 55h34M154 45l10 10-10 10', 'go') + r(176, 30, 20, 34, 7, 'mid') + r(172, 64, 42, 14, 6, 'mid'));
+    },
     filters: () => filter(32, 28) + yes(63, 88) + filter(146, 28, 'mid') + c(160, 40, 4, 'dark') + c(180, 54, 5, 'dark') + c(196, 38, 3, 'dark') + p('M168 60q8-8 14 1', 'leaf') + bad(177, 88),
     airbox: () => r(54, 50, 96, 42, 5, 'dark') + p('M54 50L62 20H150L150 50', 'b') + filter(74, 40) + p('M150 70h30q14 0 14-16V30', 'thick') + arrow(104, 34, 104, 8),
     boxwipe: () => r(40, 44, 110, 48, 5, 'dark') + r(48, 52, 94, 34, 3, 'mid') + cloth(74, 56) + p('M166 40q18 24 0 46', 'go'),
@@ -211,7 +215,13 @@
   const R = [
     // --- never show the thing the words forbid
     ['coffee', 'badsocket', /不要换到没有漏电/], ['car', 'tow', /^漏水、风扇不转/], ['car', 'nocold', /不要用最冷/], ['car', 'fumes', /持续有汽油味/], ['coffee', 'attach', /必须配专用的喷嘴配件/],
-    ['car', 'stalk', /MIST/], ['car', 'brakeoff', /驻车制动已完全松开/],
+    ['car', 'hotcap', /不要打开副水箱盖/], ['car', 'nospill', /不要把玻璃水洒到/], ['car', 'chargelook', /有异物就不要充电/], ['car', 'nodrive', /不要继续赶路/], ['car', 'tow', /^再次过热/],
+    // --- pre-heated or screen-only models, outside power, and wiper service positions
+    ['car', 'supply', /^准备 12V 外接电源/], ['car', 'towport', /拖车钩盖板/], ['car', 'leads', /红线到红线/], ['car', 'charge', /^通电后仍不能挂挡|插上充电枪，充到/], ['car', 'replug', /从墙上插座拔下/],
+    ['car', 'jumprun', /^(救援车怠速|启动你的车)/, /jump/], ['car', 'jumpoff', /先拆你车的黑线/], ['car', 'batttest', /12V 系统(可能|没电)|12V 系统没电/],
+    ['car', 'oiladd', /屏幕提示加|只加屏幕写的量|^到下限就加/], ['car', 'oilscreen', /油位.{0,14}读数|(屏|页面).*看油位|^没有加油提示|^再测一次/, /oilcheck/],
+    ['car', 'grille', /散热器前面/], ['car', 'chock', /垫木/], ['car', 'wheels', /方向盘最外侧/], ['car', 'filters', /^脏了或破了/], ['car', 'glove', /箱门右侧/], ['car', 'glovefilter', /里面的盖板|进气口盖板/], ['car', 'keyopen', /撬开外壳/], ['car', 'twokeys', /备用钥匙试/], ['car', 'keyblade', /^取出机械钥匙/], ['car', 'tempgauge', /^几分钟后还不下降|水温警告灯熄灭后/], ['car', 'allout', /提示关闭发动机，|^关闭点火，雨刮|把点火关掉再打开/],
+    ['car', 'armdown', /先把(两支)?雨刮臂放回/], ['car', 'book', /^更换前看手册/], ['car', 'screen', /在中控屏的功能页打开雨刮/], ['car', 'stalk', /MIST|(开关|按钮).*(停到|停在|回到原位)|开一下雨刮/, /wipers/], ['car', 'wiperswap', /^按住雨刮片顶部|^稍微转动旧片/], ['car', 'app', /拍下(屏幕上的)?提示/], ['car', 'brakeoff', /驻车制动已完全松开/],
     // --- words that a broader rule below would read wrongly
     ['car', 'loosen', /拧松约/], ['car', 'swap', /装上备胎/], ['car', 'hole', /洞大于/], ['car', 'grille', /散热网/], ['car', 'wheels', /滚轮/], ['car', 'softpedal', /踩踏板/], ['car', 'behind', /^(请人看|看)刹车灯/], ['car', 'reset', /重置保养/], ['car', 'fluid', /制动液壶液位/],
     ['car', 'level', /停在平地/, /oillight/], ['car', 'book', /是否先怠速|^更换前看手册/], ['car', 'handbrake', /应急解锁，操作前/], ['car', 'tow', /^需要拖车/], ['car', 'call', /^(仍然不冷|仍不行，请|即使应急解锁)/], ['car', 'refill', /低就补|低了就?补|低于下限/, /overheat|coolantlow/], ['car', 'batttest', /低压电瓶可能没电|多半是电瓶没电/], ['car', 'posts', /接点，负极/], ['car', 'wiperdown', /^先放下/], ['car', 'hoodcool', /发动机放凉再加/], 
@@ -237,7 +247,7 @@
     ['car', 'warnlamp', /^灯(在闪|仍|还)|ABS|开几天灯才|就绪灯/], ['car', 'gascap', /拧到听见|拧紧/, /mil|gascap/], ['car', 'obd', /故障码|读码器|OBD/], ['car', 'capseal', /密封圈/], ['car', 'gascap', /油箱盖/],
     ['car', 'handbrake', /驻车制动/, /brakelight|shift/], ['car', 'softpedal', /踩踏板/], ['car', 'fluid', /制动液/, /brakelight/], ['car', 'belt', /安全带/], ['car', 'recall', /召回/], ['car', 'ignition', /重新启动/],
     // brakes, noise
-    ['car', 'normal2', /雨后/], ['car', 'ear', /送修时说明/], ['car', 'fan', /皮带|散热网/, /enginenoise/], ['car', 'cv', /转弯/], ['car', 'exhaust', /排气/], ['car', 'record', /录下/], ['car', 'shake', /嗡嗡/],
+    ['car', 'normal2', /雨后/], ['car', 'ear', /送修时说明/], ['car', 'fan', /皮带|散热网/, /enginenoise/], ['car', 'cv', /转弯/], ['car', 'exhaust', /排气/, /enginenoise/], ['car', 'record', /录下/], ['car', 'shake', /嗡嗡/],
     // wipers and washer
     ['car', 'wiperban', /弹回玻璃，会|时不要开雨刮/], ['car', 'screen', /屏幕|控制 >|MIST|维修模式/, /wipers|cabinfilter|nostart|headlight|hvinfo|charging|screen/, 1], ['car', 'wiperfit', /装上|换上/, /wipers/], ['car', 'wiperclean', /湿布|胶条/, /wipers/], ['car', 'wiperswap', /卡扣|锁扣|滑/, /wipers/], ['car', 'spray', /试刮|放回/, /wipers/], ['car', 'wiperup', /雨刮/, /wipers/], ['car', 'allout', /通电|关闭/, /wipers/],
     ['car', 'cold', /防冻型/], ['car', 'ear', /水泵声/], ['car', 'washerfill', /加满玻璃水|玻璃水|喷水标志/, /washer/],
@@ -252,7 +262,7 @@
     ['car', 'sheet', /纸板/], ['car', 'puddle', /清水|液体|油液/, /leaks/], ['car', 'gear', /挂 P/, /hoodopen/], ['car', 'lever', /引擎盖开关/], ['car', 'latch', /第二道锁扣/], ['car', 'shut', /再放下引擎盖/], ['car', 'lift', /向上提/],
     // electric
     ['car', 'charge', /插头没插到底/], ['car', 'chargelamp', /^(看灯|红色|蓝色常亮|橙色)/], ['car', 'screen', /关闭电源/], ['car', 'wheels', /滚轮/], ['car', 'wait', /松手等/], ['car', 'range', /续航/], ['car', 'gear', /挂 P/], ['car', 'frunk', /接线点/],
-    ['car', 'roadside', /停到|停车|减速/], ['car', 'tow', /拖车/], ['car', 'call', /经销商|维修|救援|送修|送检|客服/], ['car', 'fluid', /制动液/],
+    ['car', 'roadside', /停到|停车|减速/], ['car', 'tow', /拖车/], ['car', 'call', /经销商|维修|救援|送修|送检|客服|联系/], ['car', 'fluid', /制动液/],
 
     // --- coffee: danger and people first
     ['coffee', 'vinegar', /不要用醋/], ['coffee', 'nodescale', /不要自己(除垢|把除垢剂)|^不要把除垢剂/], ['coffee', 'strip', /插线板|延长线|不要换到没有/], ['coffee', 'off', /焦味|不要再通电|立即停用|拔掉同一线路/], ['coffee', 'stone', /石子|异物/], ['coffee', 'off', /马上停止研磨/],
@@ -270,10 +280,19 @@
   D.normal2 = () => c(76, 50, 32, 'mid') + c(76, 50, 10) + drop(124, 30, 1) + drop(140, 48, 1) + drop(122, 62, 1) + c(190, 50, 22, 'ok') + p('M179 50l8 9 14-18', 'w3');
   D.nodescale = () => bottle(54, 30) + tankBox(130, 20, 26) + ban(94, 52, 36);
   D.steamlow = () => p('M92 8V24Q92 40 78 58L70 72', 'thick') + p('M60 96q-3-5 0-10', 'th') + gauge(166, 48, 26, -60);
+  D.nospill = () => bottle(40, 26, 'water') + arrow(70, 34, 104, 48) + r(118, 58, 74, 32, 5, 'mid') + steam(140, 50) + ban(154, 58, 40);
+  D.chargelook = () => r(36, 26, 60, 58, 12, 'dark') + c(56, 48, 6) + c(76, 48, 6) + c(66, 66, 6) + p('M72 60l8-5 5 6', 'red') + c(70, 56, 21, 'ringo') + p('M86 71L104 92', 'thick') + r(150, 34, 34, 40, 9) + p('M184 54h26', 'thick') + ban(172, 54, 34);
+  D.supply = () => r(40, 26, 84, 58, 8, 'dark') + t(82, 64, '12V', 26, 'inv') + r(54, 18, 12, 8, 2, 'red') + r(98, 18, 12, 8, 2, 'dark') + p('M60 18C60 2 170 2 176 40', 'redl') + p('M104 18C108 8 150 10 156 48', 'cable') + yes(206, 54);
+  D.towport = () => r(20, 24, 120, 50, 12) + r(30, 34, 16, 12, 2, 'red') + r(114, 34, 16, 12, 2, 'red') + r(66, 58, 30, 24, 3, 'dark') + c(108, 66, 7, 'mid') + p('M112 68C130 92 150 62 178 60', 'redl') + p('M112 72C130 102 154 78 178 76', 'cable') + arrow(186, 40, 218, 40);
+  D.leads = () => r(160, 30, 56, 50, 6) + t(188, 61, '12V', 17) + p('M20 40H70', 'redl') + p('M98 40H160', 'redl') + p('M20 72H70', 'cable') + p('M98 72H160', 'cable') + r(68, 33, 32, 14, 4, 'red') + r(68, 65, 32, 14, 4, 'dark') + num(84, 18, 1) + num(84, 96, 2) + t(130, 32, '+', 18) + t(130, 64, '−', 18);
+  D.replug = () => wall(160, 28) + plug(74, 42) + arrow(146, 34, 116, 34) + arrow(116, 78, 146, 78) + num(132, 20, 1) + num(132, 94, 2);
+  D.oilscreen = () => r(36, 16, 128, 68, 8, 'dark') + r(45, 24, 110, 52, 3, 'glass') + p('M62 34v32', 'thick') + r(56, 46, 12, 20, 2, 'oil') + p('M80 34h12M80 66h12', 'th') + t(118, 40, 'MAX', 11) + t(118, 70, 'MIN', 11) + drop(196, 50, 2, 'oil');
+  D.twokeys = () => key(52, 26) + bad(69, 98) + arrow(104, 54, 134, 54) + key(154, 26) + yes(171, 98);
+  D.armdown = () => p('M20 96Q120 76 220 96', 'thick') + p('M80 86L96 20', 'th') + p('M80 86L156 80', 'thick') + arrow(112, 26, 146, 66) + yes(196, 60);
   D.badsocket = () => wall(100, 26) + ban(120, 50, 40) + p('M22 50h40', 'thick') + r(58, 41, 20, 18, 4, 'dark') + man(200, 34) + wrench(222, 46, 20, .5);
   D.nocold = () => p('M42 88Q48 30 106 26T170 88z', 'glass') + p('M70 86V50M100 86V44M130 86V50M62 58l8-9 8 9M92 52l8-9 8 9M122 58l8-9 8 9', 'flow') + ban(104, 58, 44) + p('M204 28v48M184 40l40 24M224 40l-40 24', 'flow');
   D.attach = () => porta(66, 34) + r(50, 78, 32, 14, 4, 'act') + p('M62 92v8M70 92v8') + arrow(100, 88, 100, 60) + yes(180, 54);
-  D.stalk = () => c(62, 54, 34) + c(62, 54, 9, 'dark') + p('M96 50L166 34', 'thick') + r(160, 24, 26, 14, 4, 'dark') + t(150, 78, 'MIST', 16, 'v');
+  D.stalk = s => c(62, 54, 34) + c(62, 54, 9, 'dark') + p('M96 50L166 34', 'thick') + r(160, 24, 26, 14, 4, 'dark') + t(150, 78, /MIST/.test(s) ? 'MIST' : amount(s), 16, 'v');
   D.brakeoff = () => c(62, 54, 28) + t(62, 63, 'P', 25) + p('M110 88h84') + p('M122 86L186 72', 'thick') + p('M122 86L168 32', 'th') + arrow(192, 28, 206, 64) + yes(62, 98);
   D.nolock = () => group(92, 14) + porta(92, 42) + p('M58 60l-12 10M62 72l-6 14M128 72l6 14', 'warnl') + steam(146, 40) + ban(92, 54, 44);
   D.switch = () => machine(40, 12) + r(150, 24, 44, 62, 8, 'dark') + r(157, 31, 30, 24, 4, 'act') + p('M172 37v12', 'w') + c(172, 70, 6, 'ring') + arrow(222, 43, 198, 43);

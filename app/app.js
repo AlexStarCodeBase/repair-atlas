@@ -21,7 +21,7 @@
             wheel: ['握稳方向盘，慢慢减速停下', '不要急刹，也不要猛打方向。松开油门，让车自己慢下来，停到远离车流的地方，打双闪。所有人下车到安全处，叫拖车。车轮松动时也不要再开。', ['密苏里州驾驶手册第 9 章（爆胎部分）', 'https://dor.mo.gov/pdf/Chapter9.pdf']]
           },
           srcn: '步骤由我们根据来源重新整理，还没有经过维修技师审核。不同年份、配置和市场可能不一样，以你这台车的手册为准。', webn: '由 Claude 联网整理，未经核实。涉及刹车、转向、气囊、燃油或高压电时，请交给专业人员。', 
-          note: '3D 图由我们自行绘制，只按轿车、SUV、皮卡和电动车的大致结构示意，不代表真实外观、尺寸或零件位置。车型按 2026 年前三季度美国销量挑选。品牌和型号名称归各自权利人所有，这里只用来说明适用的车辆。我们与这些品牌没有合作或授权关系。',
+          note: '3D 图由我们自行绘制，只按轿车、SUV、皮卡和电动车的大致结构示意，不代表真实外观、尺寸或零件位置。每个主要厂家收录了有代表性的车型。品牌和型号名称归各自权利人所有，这里只用来说明适用的车辆。我们与这些品牌没有合作或授权关系。',
           gen: '通用步骤，车型和年份不同会有差别', genf: '通用步骤，数值已按这个车型填写', gen0: '通用步骤。选择品牌和车型，可以看到更准确的答案。', own: '按这个车型的厂家资料整理', model: '车型',
           legal: '测试版，仅供参考，不是专业维修建议。按这里的内容操作，风险由你自行承担，我们不承担法律责任。请以车辆手册为准。涉及刹车、转向、气囊、燃油和高压电，请交给专业人员。', recall: '查这台车有没有召回（NHTSA）' },
         en: { ph: 'For example: it will not start in the morning', hot: 'The engine bay can be very hot. Park, switch off and let it cool. The fan can start without warning, so keep hands and clothing clear.', pro: 'This one needs a professional. The steps only help you judge urgency and what to do next.', handt: 'The checks here did not solve it. Send this record to a dealer or technician.',
@@ -36,7 +36,7 @@
             wheel: ['Hold the wheel steady and slow down gently', 'Do not brake hard or steer sharply. Lift off the gas, let the car slow and stop away from traffic with the hazards on. Get everyone to a safe spot and call a tow. Do not drive on a loose wheel either.', ['Missouri Driver Guide, chapter 9 (tire blowout)', 'https://dor.mo.gov/pdf/Chapter9.pdf']]
           },
           srcn: 'Steps are rewritten in our own words and have not been reviewed by a mechanic. Years, trims and markets differ, so your own manual comes first.', webn: 'Put together by Claude from the web and not verified. Leave brakes, steering, airbags, fuel and high voltage to a professional.',
-          note: 'The 3D drawing is our own. It shows the general layout of a sedan, SUV, pickup or electric car, not the real look, size or part positions. Models were chosen by US sales in the first three quarters of 2026. Brand and model names belong to their owners and are used only to say which vehicle the steps are for. We are not affiliated with or endorsed by these brands.',
+          note: 'The 3D drawing is our own. It shows the general layout of a sedan, SUV, pickup or electric car, not the real look, size or part positions. Each major maker is covered by representative models. Brand and model names belong to their owners and are used only to say which vehicle the steps are for. We are not affiliated with or endorsed by these brands.',
           gen: 'General steps. Details vary by model and year', genf: 'General steps with this model\'s numbers filled in', gen0: 'General steps. Choose a brand and model for a closer answer.', own: 'Based on the maker\'s material for this model',
           legal: 'Beta. For information only, not professional repair advice. You act on it at your own risk and we accept no legal liability. Your owner\'s manual comes first. Leave brakes, steering, airbags, fuel and high voltage to a professional.', recall: 'Check this vehicle for recalls (NHTSA)' }
       } }
@@ -55,7 +55,7 @@
       searching: '正在联网查找…', webt: '联网结果', webn: '由 Claude 联网整理，未经核实。涉及拆机、用电或高压时，请先问维修人员。', nosrc: '这次没有返回来源，请不要只凭这段内容动手。', webno: '这里不能直接联网查找，可以打开搜索结果：', weberr: '联网查找没有成功，可以稍后再试，或打开搜索结果：', open: '网页搜索', openb: '用 Google 搜索', need: '请先写下问题，或选一个零件。',
       note: '3D 图由我们自行绘制，只按机型的内部结构示意，不代表真实外观、尺寸或零件位置。品牌和型号名称归各自权利人所有，这里只用来说明适用的机器。我们与这些品牌没有合作或授权关系。',
       kinds: { coffee: '咖啡机', car: '汽车' }, kindl: '种类', jack: '千斤顶只能在平整坚硬的地面上用。不要钻到车下，车里不要留人。', jump: '接错线会产生火花、损坏车辆或伤人。不要在电瓶旁抽烟。', burn: '发动机热的时候，绝对不要打开水箱盖或副水箱盖。', coin: '纽扣电池被误吞会致命，请远离儿童。', oilw: '机油', lugw: '车轮螺母扭矩', coolw: '冷却液', brakew: '制动液', keyw: '钥匙电池', pressw: ['胎压', '看驾驶座门框标签'], basis: '数据来自哪一年的手册', other: '其他年份请以自己的手册为准',
-      brand: '品牌', model: '型号', any: '通用（不限型号）', own: '按这个型号的资料整理', gen: '通用步骤，已按这台机器的结构调整', gen0: '通用步骤。选择品牌和型号，可以看到更准确的答案。', specs: '规格来源', unk: '资料未写明',
+      brand: '品牌', model: '型号', any: '通用（不限型号）', findm: '找品牌或型号', findno: '没有收录这个型号。可以选“通用”。', own: '按这个型号的资料整理', gen: '通用步骤，已按这台机器的结构调整', gen0: '通用步骤。选择品牌和型号，可以看到更准确的答案。', specs: '规格来源', unk: '资料未写明',
       legal: '测试版，仅供参考，不是专业维修建议。按这里的内容操作，风险由你自行承担，我们不承担法律责任。请以厂家手册为准，没有把握就找专业人员。', legal2: '仅供参考，我们不承担法律责任。',
       heat: { jet: 'ThermoJet 快速加热', coil: '盘管加热', block: '加热块', single: '单锅炉', hx: '热交换锅炉', dual: '双锅炉' }, spec: { pf: '手柄', tank: '水箱', heat: '加热方式', valve: '三通阀' }, grinder: '内置磨豆机', gauges: ['', '压力表', '两个压力表'], autom: '自动奶泡', noload: '3D 模型没能加载。仍然可以在旁边选择零件并查找。', rec: ['Repair Atlas 检查记录', '零件', '问题', '可能原因', '已检查'] },
     en: { sub: 'Click the part that is acting up and say what is wrong.', ex: 'Take apart', xr: 'See through', rs: 'Reset', pick: 'Choose a part', ql: 'What is going wrong?', ph: 'For example: water leaks around the handle', find: 'Find a fix', web: 'Search the web', lang: '中文',
@@ -71,7 +71,7 @@
       searching: 'Searching the web…', webt: 'From the web', webn: 'Put together by Claude from the web and not verified. Ask a technician before opening the machine or working near power or pressure.', nosrc: 'No sources came back this time, so do not act on this text alone.', webno: 'Web answers are not available here. You can open a search instead:', weberr: 'The web search did not work. Try again later, or open a search:', open: 'web search', openb: 'Search Google', need: 'Describe the problem or choose a part first.',
       note: 'The 3D drawing is our own. It shows the internal structure only, not the real look, size or part positions. Brand and model names belong to their owners and are used only to say which machine the steps are for. We are not affiliated with or endorsed by these brands.',
       kinds: { coffee: 'Coffee machines', car: 'Cars' }, kindl: 'Category', jack: 'Use a jack only on firm, level ground. Never get under the car, and leave nobody inside.', jump: 'A wrong connection can cause sparks, damage or injury. No smoking near the battery.', burn: 'Never open a radiator or reservoir cap while the engine is hot.', coin: 'Swallowed coin batteries can kill. Keep them away from children.', oilw: 'Oil', lugw: 'Wheel nut torque', coolw: 'Coolant', brakew: 'Brake fluid', keyw: 'Key battery', pressw: ['Tire pressure', 'see the driver\'s door label'], basis: 'Which manual and year this comes from', other: 'For other years, follow your own manual',
-      brand: 'Brand', model: 'Model', any: 'Generic (any model)', own: 'Based on material for this model', gen: 'General steps, adjusted to this machine\'s structure', gen0: 'General steps. Choose a brand and model for a closer answer.', specs: 'Spec sources', unk: 'Not stated in our sources',
+      brand: 'Brand', model: 'Model', any: 'Generic (any model)', findm: 'Find a brand or model', findno: 'This model is not covered yet. You can use Generic.', own: 'Based on material for this model', gen: 'General steps, adjusted to this machine\'s structure', gen0: 'General steps. Choose a brand and model for a closer answer.', specs: 'Spec sources', unk: 'Not stated in our sources',
       legal: 'Beta. For information only, not professional repair advice. You act on it at your own risk and we accept no legal liability. Your maker\'s manual comes first. If unsure, use a professional.', legal2: 'For information only. We accept no legal liability.',
       heat: { jet: 'ThermoJet fast heater', coil: 'thermocoil', block: 'thermoblock', single: 'single boiler', hx: 'heat exchanger', dual: 'dual boiler' }, spec: { pf: 'portafilter', tank: 'tank', heat: 'heater', valve: 'three-way valve' }, grinder: 'built-in grinder', gauges: ['', 'pressure gauge', 'two pressure gauges'], autom: 'automatic milk frothing', noload: 'The 3D model could not load. You can still choose a part here and search.', rec: ['Repair Atlas check record', 'Part', 'Problem', 'Possible cause', 'Checked'] }
   };
@@ -114,7 +114,7 @@
     if (st.cat === 'car') {
       $('sub').textContent = m.basis[li()];
       const dl = el('dl'), row = (k, v) => dl.append(el('div', {}, el('dt', { textContent: k }), el('dd', { textContent: v })));
-      if (!m.ev) row(t('oilw'), m.oil[li()]);
+      if (m.oil) row(t('oilw'), m.oil[li()]); else if (!m.ev) unk.push(t('oilw'));
       for (const [k, w] of [['lug', 'lugw'], ['cool', 'coolw'], ['brake', 'brakew'], ['key', 'keyw']]) if (m[k]) row(t(w), m[k][li()]); else if (!(m.ev && k === 'cool')) unk.push(t(w));
       row(...t('pressw')); if (unk.length) row(t('unk'), unk.join(and));
       from.append(m.basis[li()] + (zh ? '。' : '. ') + t('other') + (zh ? '。' : '.'), el('br'), t('specs') + cl); links();
@@ -124,9 +124,19 @@
     if (m.valve === null) unk.push(f.valve);
     $('sub').textContent = have.join(zh ? '，' : ', '); if (unk.length) from.append(t('unk') + cl + unk.join(and), el('br')); links(); o.append(from);
   }
+  // Brands down the left, their models on the right, and a box to narrow a long list. Chinese brand names work too.
+  const ALIAS = { Ford: '福特', Chevrolet: '雪佛兰', Honda: '本田', Ram: '公羊 道奇', Tesla: '特斯拉', Toyota: '丰田', GMC: '吉姆西', Nissan: '日产 尼桑', Lincoln: '林肯', Jeep: '吉普', Dodge: '道奇', Chrysler: '克莱斯勒', Cadillac: '凯迪拉克', Buick: '别克', Hyundai: '现代', Kia: '起亚', Genesis: '捷尼赛思', Lexus: '雷克萨斯 凌志', Acura: '讴歌', Infiniti: '英菲尼迪', Mitsubishi: '三菱', Mazda: '马自达', Subaru: '斯巴鲁', 'Mercedes-Benz': '奔驰 梅赛德斯', BMW: '宝马', MINI: '迷你', Volkswagen: '大众', Volvo: '沃尔沃', 'Land Rover': '路虎', Rivian: '里维安', Breville: '铂富', "De'Longhi": '德龙', Gaggia: '佳吉亚', Rancilio: '兰奇里奥', 'La Marzocco': '辣妈', KitchenAid: '凯膳怡' };
   function menu() {
-    const row = (id, name) => { const b = btn(name, () => { shut(true); setModel(id); }); b.setAttribute('aria-pressed', id === st.model); return b; };
-    $('menu').replaceChildren(row('', t('any')), ...A().MODELS.slice().sort((a, b) => a.full.localeCompare(b.full)).map(m => row(m.id, m.full)));
+    const row = (id, name, full) => { const b = btn(name, () => { shut(true); setModel(id); }); b.setAttribute('aria-pressed', id === st.model); if (full) b.setAttribute('aria-label', full); return b; };
+    const by = new Map(); for (const m of A().MODELS.slice().sort((a, b) => a.full.localeCompare(b.full))) by.set(m.brand, [...by.get(m.brand) || [], m]);
+    const none = el('p', { className: 'soft', textContent: t('findno'), hidden: true }), any = row('', t('any'));
+    const groups = [...by].map(([brand, list]) => { const g = el('div', { className: 'brand', role: 'group', ariaLabel: brand }, el('b', { textContent: brand }), el('div', {}, ...list.map(m => row(m.id, m.full.slice(brand.length).trim(), m.full)))); g.find = [...g.querySelectorAll('button')].map((b, i) => [b, (list[i].full + ' ' + (ALIAS[brand] || '')).toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')]); return g; });
+    const box = el('input', { type: 'search', placeholder: t('findm'), autocomplete: 'off', oninput: () => {
+      const q = box.value.toLowerCase().split(/\s+/).map(w => w.replace(/[^\p{L}\p{N}]/gu, '')).filter(Boolean); let n = 0;
+      for (const g of groups) { let k = 0; for (const [b, w] of g.find) { b.hidden = !q.every(x => w.includes(x)); k += !b.hidden; } g.hidden = !k; n += k; }
+      any.hidden = !!q.length; none.hidden = !!n;
+    }, onkeydown: e => { if (e.key === 'Enter' && !e.isComposing && box.value.trim()) { e.preventDefault(); const b = groups.flatMap(g => g.find).find(([b]) => !b.hidden); if (b) b[0].click(); } } });
+    box.setAttribute('aria-label', t('findm')); $('menu').replaceChildren(box, any, ...groups, none);
   }
   function shut(back) { if ($('menu').hidden) return; $('menu').hidden = true; $('swap').setAttribute('aria-expanded', 'false'); if (back) $('swap').focus(); }
   function stopWeb() { run++; if (ctl) { ctl.abort(); ctl = null; } }

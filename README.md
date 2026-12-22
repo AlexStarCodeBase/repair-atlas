@@ -9,7 +9,7 @@ An interactive 3D repair guide for coffee machines and cars. Pick a model, click
 ## What it covers
 
 - **Coffee machines:** 19 semi-automatic espresso machines from 9 brands
-- **Cars:** 10 popular US models, with the manual year shown for each
+- **Cars:** 38 models from 30 brands sold in the US, with the manual year shown for each. Where we could not find a figure, the page says so
 
 When the library has no reliable answer, it lists the closest entries and labels them as guesses. Dangerous situations such as smoke, shock or brake failure show a stop warning instead of repair steps.
 
