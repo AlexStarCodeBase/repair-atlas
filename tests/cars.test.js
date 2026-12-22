@@ -63,6 +63,8 @@ for (const m of [null, ...A.MODELS]) {
 { const F = require('../app/cars-flows.js'); for (const m of A.MODELS) for (const id of ['nostart', 'tpms', 'mil', 'charging']) { const f = F.flowOf(m.id, id); if (f) F.sourcesOf(f).forEach(k => used.add(k)); } }
 { const K = require('../app/cars-works.js'); for (const m of A.MODELS) for (const mode of K.modesOf(m.id)) { K.modeOf(m.id, mode).steps.forEach(s => used.add(s.src)); K.faultsOf(m.id, mode).forEach(f => used.add(K.simulate(m.id, f).why.src)); } }
 for (const k in A.S) if (!used.has(k)) console.log('unused source', k);
+// Brakes and tires: a red light that stays on means stop, and every tire change starts by looking for a spare and never oils the threads.
+for (const m of A.MODELS) { n++; const g = id => A.kbFor(m.id).find(e => e.id === id), b = g('brakelight').en[2].join(' '), f = g('flat'); if (!/red light stays on[^.]*do not drive/.test(b)) no(m.id, 'brakelight'); if (!f.own && (!/for a spare/.test(f.en[2][1]) || !/No oil or grease/.test(f.en[2].join(' ')))) no(m.id, 'flat'); if (m.lugnote && /螺栓/.test(m.lugnote[0]) && /每颗螺母|\bnuts? half|each nut/.test(f.zh[2].join('') + f.en[2].join(' '))) no(m.id, 'flat says nuts on a car with bolts'); }
 // Systems for the zoomed-out drawing: every part of the car in exactly one group, both names there, nothing the car does not have.
 for (const m of [null, ...A.MODELS]) { n++; const a = SEEN(m), b = A.partsOf(m); if (a.length !== b.length || new Set(a).size !== a.length || b.some(p => !a.includes(p)) || A.systemsOf(m).some(s => !s.zh || !s.en)) no(m && m.id, 'systems', a); }
 console.log(A.MODELS.length + ' models, ' + n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);
