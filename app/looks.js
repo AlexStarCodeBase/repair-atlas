@@ -65,6 +65,7 @@
     },
     car: {
       nostart: [auto + p('M34 22l8 10M60 16v12M86 22l-8 10', 'warnl'), auto + arrow(38, 26, 84, 26), '发动机能启动并保持运转', 'The engine starts and keeps running'],
+      evstart: [auto + r(44, 2, 32, 20, 3, 'dark') + bad(84, 12), auto + r(44, 2, 32, 20, 3, 'glass') + t(60, 17, 'D', 14) + arrow(38, 26, 84, 26), '屏幕亮了，能挂 D 开走', 'The screen is on and it shifts to Drive'],
       jump: [battery + bad(60, 18), battery + yes(60, 18), '没电的车启动了，线也拆好了', 'The car runs and the cables are off'],
       battlight: [sign('battery', 'redl'), sign('battery', 'th'), '修好后，开车时灯不再亮', 'After repair the light stays off while driving'],
       mil: [sign('engine', 'litl'), sign('engine', 'th'), '灯灭了，而且不再亮', 'The light goes off and stays off'],
