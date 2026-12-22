@@ -2,13 +2,14 @@
  "totals": {
   "coffee": 19,
   "car": 40,
-  "guided": 274,
+  "guided": 314,
   "combos": {
-   "mixed": 222,
-   "common": 1217,
+   "mixed": 258,
+   "common": 1177,
    "model": 52,
    "steps": 228,
-   "none": 289
+   "none": 289,
+   "general": 4
   },
   "records": 378,
   "examples": 45
@@ -645,7 +646,7 @@
   "f150/fuse": "common",
   "f150/key": "common",
   "f150/shift": "common",
-  "f150/acwarm": "common",
+  "f150/acwarm": "mixed",
   "f150/cabinfilter": "common",
   "f150/foggy": "common",
   "f150/leaks": "common",
@@ -680,7 +681,7 @@
   "silverado/fuse": "common",
   "silverado/key": "common",
   "silverado/shift": "common",
-  "silverado/acwarm": "common",
+  "silverado/acwarm": "mixed",
   "silverado/cabinfilter": "common",
   "silverado/foggy": "common",
   "silverado/leaks": "common",
@@ -715,7 +716,7 @@
   "crv/fuse": "common",
   "crv/key": "common",
   "crv/shift": "steps",
-  "crv/acwarm": "common",
+  "crv/acwarm": "general",
   "crv/cabinfilter": "steps",
   "crv/foggy": "common",
   "crv/leaks": "common",
@@ -750,7 +751,7 @@
   "ram1500/fuse": "common",
   "ram1500/key": "common",
   "ram1500/shift": "steps",
-  "ram1500/acwarm": "common",
+  "ram1500/acwarm": "mixed",
   "ram1500/cabinfilter": "common",
   "ram1500/foggy": "common",
   "ram1500/leaks": "common",
@@ -785,7 +786,7 @@
   "modely/fuse": "none",
   "modely/key": "steps",
   "modely/shift": "none",
-  "modely/acwarm": "common",
+  "modely/acwarm": "mixed",
   "modely/cabinfilter": "steps",
   "modely/foggy": "common",
   "modely/leaks": "steps",
@@ -820,7 +821,7 @@
   "camry/fuse": "common",
   "camry/key": "common",
   "camry/shift": "steps",
-  "camry/acwarm": "common",
+  "camry/acwarm": "mixed",
   "camry/cabinfilter": "steps",
   "camry/foggy": "common",
   "camry/leaks": "common",
@@ -855,7 +856,7 @@
   "sierra/fuse": "common",
   "sierra/key": "common",
   "sierra/shift": "common",
-  "sierra/acwarm": "common",
+  "sierra/acwarm": "mixed",
   "sierra/cabinfilter": "common",
   "sierra/foggy": "common",
   "sierra/leaks": "common",
@@ -890,7 +891,7 @@
   "rav4/fuse": "common",
   "rav4/key": "common",
   "rav4/shift": "steps",
-  "rav4/acwarm": "common",
+  "rav4/acwarm": "mixed",
   "rav4/cabinfilter": "steps",
   "rav4/foggy": "common",
   "rav4/leaks": "common",
@@ -925,7 +926,7 @@
   "tacoma/fuse": "common",
   "tacoma/key": "common",
   "tacoma/shift": "steps",
-  "tacoma/acwarm": "common",
+  "tacoma/acwarm": "mixed",
   "tacoma/cabinfilter": "steps",
   "tacoma/foggy": "common",
   "tacoma/leaks": "common",
@@ -960,7 +961,7 @@
   "rogue/fuse": "common",
   "rogue/key": "common",
   "rogue/shift": "common",
-  "rogue/acwarm": "common",
+  "rogue/acwarm": "mixed",
   "rogue/cabinfilter": "steps",
   "rogue/foggy": "common",
   "rogue/leaks": "common",
@@ -995,7 +996,7 @@
   "corolla/fuse": "common",
   "corolla/key": "common",
   "corolla/shift": "steps",
-  "corolla/acwarm": "common",
+  "corolla/acwarm": "mixed",
   "corolla/cabinfilter": "steps",
   "corolla/foggy": "common",
   "corolla/leaks": "common",
@@ -1030,7 +1031,7 @@
   "civic/fuse": "common",
   "civic/key": "common",
   "civic/shift": "common",
-  "civic/acwarm": "common",
+  "civic/acwarm": "mixed",
   "civic/cabinfilter": "common",
   "civic/foggy": "common",
   "civic/leaks": "common",
@@ -1065,7 +1066,7 @@
   "accord/fuse": "common",
   "accord/key": "common",
   "accord/shift": "common",
-  "accord/acwarm": "common",
+  "accord/acwarm": "mixed",
   "accord/cabinfilter": "common",
   "accord/foggy": "common",
   "accord/leaks": "common",
@@ -1100,7 +1101,7 @@
   "sentra/fuse": "common",
   "sentra/key": "common",
   "sentra/shift": "common",
-  "sentra/acwarm": "common",
+  "sentra/acwarm": "mixed",
   "sentra/cabinfilter": "steps",
   "sentra/foggy": "common",
   "sentra/leaks": "common",
@@ -1135,7 +1136,7 @@
   "explorer/fuse": "common",
   "explorer/key": "common",
   "explorer/shift": "common",
-  "explorer/acwarm": "common",
+  "explorer/acwarm": "mixed",
   "explorer/cabinfilter": "common",
   "explorer/foggy": "common",
   "explorer/leaks": "common",
@@ -1170,7 +1171,7 @@
   "nautilus/fuse": "common",
   "nautilus/key": "common",
   "nautilus/shift": "common",
-  "nautilus/acwarm": "common",
+  "nautilus/acwarm": "mixed",
   "nautilus/cabinfilter": "steps",
   "nautilus/foggy": "common",
   "nautilus/leaks": "common",
@@ -1205,7 +1206,7 @@
   "grandcherokee/fuse": "common",
   "grandcherokee/key": "common",
   "grandcherokee/shift": "common",
-  "grandcherokee/acwarm": "common",
+  "grandcherokee/acwarm": "mixed",
   "grandcherokee/cabinfilter": "steps",
   "grandcherokee/foggy": "common",
   "grandcherokee/leaks": "common",
@@ -1240,7 +1241,7 @@
   "durango/fuse": "common",
   "durango/key": "common",
   "durango/shift": "common",
-  "durango/acwarm": "common",
+  "durango/acwarm": "mixed",
   "durango/cabinfilter": "steps",
   "durango/foggy": "common",
   "durango/leaks": "common",
@@ -1275,7 +1276,7 @@
   "pacifica/fuse": "common",
   "pacifica/key": "common",
   "pacifica/shift": "common",
-  "pacifica/acwarm": "common",
+  "pacifica/acwarm": "mixed",
   "pacifica/cabinfilter": "steps",
   "pacifica/foggy": "common",
   "pacifica/leaks": "common",
@@ -1310,7 +1311,7 @@
   "xt5/fuse": "common",
   "xt5/key": "common",
   "xt5/shift": "common",
-  "xt5/acwarm": "common",
+  "xt5/acwarm": "mixed",
   "xt5/cabinfilter": "common",
   "xt5/foggy": "common",
   "xt5/leaks": "common",
@@ -1345,7 +1346,7 @@
   "encoregx/fuse": "common",
   "encoregx/key": "common",
   "encoregx/shift": "common",
-  "encoregx/acwarm": "common",
+  "encoregx/acwarm": "mixed",
   "encoregx/cabinfilter": "common",
   "encoregx/foggy": "common",
   "encoregx/leaks": "common",
@@ -1380,7 +1381,7 @@
   "tucson/fuse": "common",
   "tucson/key": "common",
   "tucson/shift": "common",
-  "tucson/acwarm": "common",
+  "tucson/acwarm": "mixed",
   "tucson/cabinfilter": "steps",
   "tucson/foggy": "common",
   "tucson/leaks": "common",
@@ -1415,7 +1416,7 @@
   "elantra/fuse": "common",
   "elantra/key": "common",
   "elantra/shift": "common",
-  "elantra/acwarm": "common",
+  "elantra/acwarm": "mixed",
   "elantra/cabinfilter": "steps",
   "elantra/foggy": "common",
   "elantra/leaks": "common",
@@ -1450,7 +1451,7 @@
   "sportage/fuse": "common",
   "sportage/key": "common",
   "sportage/shift": "common",
-  "sportage/acwarm": "common",
+  "sportage/acwarm": "mixed",
   "sportage/cabinfilter": "steps",
   "sportage/foggy": "common",
   "sportage/leaks": "common",
@@ -1485,7 +1486,7 @@
   "gv70/fuse": "common",
   "gv70/key": "common",
   "gv70/shift": "common",
-  "gv70/acwarm": "common",
+  "gv70/acwarm": "mixed",
   "gv70/cabinfilter": "steps",
   "gv70/foggy": "common",
   "gv70/leaks": "common",
@@ -1520,7 +1521,7 @@
   "rx350/fuse": "common",
   "rx350/key": "common",
   "rx350/shift": "common",
-  "rx350/acwarm": "common",
+  "rx350/acwarm": "mixed",
   "rx350/cabinfilter": "steps",
   "rx350/foggy": "common",
   "rx350/leaks": "common",
@@ -1555,7 +1556,7 @@
   "mdx/fuse": "common",
   "mdx/key": "common",
   "mdx/shift": "common",
-  "mdx/acwarm": "common",
+  "mdx/acwarm": "mixed",
   "mdx/cabinfilter": "steps",
   "mdx/foggy": "common",
   "mdx/leaks": "common",
@@ -1590,7 +1591,7 @@
   "qx60/fuse": "common",
   "qx60/key": "common",
   "qx60/shift": "common",
-  "qx60/acwarm": "common",
+  "qx60/acwarm": "mixed",
   "qx60/cabinfilter": "steps",
   "qx60/foggy": "common",
   "qx60/leaks": "common",
@@ -1625,7 +1626,7 @@
   "outlander/fuse": "common",
   "outlander/key": "common",
   "outlander/shift": "common",
-  "outlander/acwarm": "common",
+  "outlander/acwarm": "mixed",
   "outlander/cabinfilter": "common",
   "outlander/foggy": "common",
   "outlander/leaks": "common",
@@ -1660,7 +1661,7 @@
   "cx5/fuse": "common",
   "cx5/key": "common",
   "cx5/shift": "common",
-  "cx5/acwarm": "common",
+  "cx5/acwarm": "mixed",
   "cx5/cabinfilter": "common",
   "cx5/foggy": "common",
   "cx5/leaks": "common",
@@ -1695,7 +1696,7 @@
   "outback/fuse": "common",
   "outback/key": "common",
   "outback/shift": "common",
-  "outback/acwarm": "common",
+  "outback/acwarm": "mixed",
   "outback/cabinfilter": "steps",
   "outback/foggy": "common",
   "outback/leaks": "common",
@@ -1730,7 +1731,7 @@
   "glc/fuse": "common",
   "glc/key": "common",
   "glc/shift": "common",
-  "glc/acwarm": "common",
+  "glc/acwarm": "mixed",
   "glc/cabinfilter": "common",
   "glc/foggy": "common",
   "glc/leaks": "common",
@@ -1765,7 +1766,7 @@
   "x3/fuse": "common",
   "x3/key": "common",
   "x3/shift": "common",
-  "x3/acwarm": "common",
+  "x3/acwarm": "mixed",
   "x3/cabinfilter": "common",
   "x3/foggy": "common",
   "x3/leaks": "common",
@@ -1800,7 +1801,7 @@
   "countryman/fuse": "common",
   "countryman/key": "common",
   "countryman/shift": "common",
-  "countryman/acwarm": "common",
+  "countryman/acwarm": "mixed",
   "countryman/cabinfilter": "steps",
   "countryman/foggy": "common",
   "countryman/leaks": "common",
@@ -1835,7 +1836,7 @@
   "tiguan/fuse": "common",
   "tiguan/key": "steps",
   "tiguan/shift": "common",
-  "tiguan/acwarm": "common",
+  "tiguan/acwarm": "mixed",
   "tiguan/cabinfilter": "common",
   "tiguan/foggy": "common",
   "tiguan/leaks": "common",
@@ -1870,7 +1871,7 @@
   "q5/fuse": "common",
   "q5/key": "steps",
   "q5/shift": "common",
-  "q5/acwarm": "common",
+  "q5/acwarm": "general",
   "q5/cabinfilter": "common",
   "q5/foggy": "common",
   "q5/leaks": "common",
@@ -1905,7 +1906,7 @@
   "cayenne/fuse": "common",
   "cayenne/key": "steps",
   "cayenne/shift": "common",
-  "cayenne/acwarm": "common",
+  "cayenne/acwarm": "general",
   "cayenne/cabinfilter": "common",
   "cayenne/foggy": "common",
   "cayenne/leaks": "common",
@@ -1940,7 +1941,7 @@
   "xc60/fuse": "common",
   "xc60/key": "common",
   "xc60/shift": "common",
-  "xc60/acwarm": "common",
+  "xc60/acwarm": "mixed",
   "xc60/cabinfilter": "common",
   "xc60/foggy": "common",
   "xc60/leaks": "common",
@@ -1975,7 +1976,7 @@
   "defender/fuse": "common",
   "defender/key": "common",
   "defender/shift": "common",
-  "defender/acwarm": "common",
+  "defender/acwarm": "general",
   "defender/cabinfilter": "common",
   "defender/foggy": "common",
   "defender/leaks": "common",
@@ -2010,7 +2011,7 @@
   "r1s/fuse": "none",
   "r1s/key": "steps",
   "r1s/shift": "none",
-  "r1s/acwarm": "common",
+  "r1s/acwarm": "mixed",
   "r1s/cabinfilter": "steps",
   "r1s/foggy": "common",
   "r1s/leaks": "steps",
@@ -2732,6 +2733,12 @@
    "general": 7,
    "withPage": 7
   },
+  "f150/acwarm": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
   "silverado/nostart": {
    "questions": 8,
    "reasons": 9,
@@ -2756,6 +2763,12 @@
    "general": 2,
    "withPage": 16
   },
+  "silverado/acwarm": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 4,
+   "withPage": 4
+  },
   "crv/nostart": {
    "questions": 8,
    "reasons": 9,
@@ -2778,6 +2791,12 @@
    "questions": 10,
    "reasons": 15,
    "general": 2,
+   "withPage": 0
+  },
+  "crv/acwarm": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
    "withPage": 0
   },
   "ram1500/nostart": {
@@ -2804,6 +2823,12 @@
    "general": 3,
    "withPage": 8
   },
+  "ram1500/acwarm": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 4,
+   "withPage": 3
+  },
   "modely/nostart": {
    "questions": 7,
    "reasons": 8,
@@ -2826,6 +2851,12 @@
    "questions": 7,
    "reasons": 8,
    "general": 0,
+   "withPage": 0
+  },
+  "modely/acwarm": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 5,
    "withPage": 0
   },
   "camry/nostart": {
@@ -2852,6 +2883,12 @@
    "general": 3,
    "withPage": 10
   },
+  "camry/acwarm": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 6
+  },
   "sierra/nostart": {
    "questions": 8,
    "reasons": 9,
@@ -2875,6 +2912,12 @@
    "reasons": 18,
    "general": 2,
    "withPage": 16
+  },
+  "sierra/acwarm": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 4,
+   "withPage": 4
   },
   "rav4/nostart": {
    "questions": 9,
@@ -2900,6 +2943,12 @@
    "general": 2,
    "withPage": 11
   },
+  "rav4/acwarm": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 4,
+   "withPage": 4
+  },
   "tacoma/nostart": {
    "questions": 9,
    "reasons": 10,
@@ -2923,6 +2972,12 @@
    "reasons": 13,
    "general": 2,
    "withPage": 11
+  },
+  "tacoma/acwarm": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 4,
+   "withPage": 4
   },
   "rogue/nostart": {
    "questions": 8,
@@ -2948,6 +3003,12 @@
    "general": 4,
    "withPage": 12
   },
+  "rogue/acwarm": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 6
+  },
   "corolla/nostart": {
    "questions": 9,
    "reasons": 10,
@@ -2972,6 +3033,12 @@
    "general": 3,
    "withPage": 10
   },
+  "corolla/acwarm": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 4,
+   "withPage": 3
+  },
   "civic/nostart": {
    "questions": 9,
    "reasons": 10,
@@ -2994,6 +3061,12 @@
    "questions": 10,
    "reasons": 15,
    "general": 2,
+   "withPage": 0
+  },
+  "civic/acwarm": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
    "withPage": 0
   },
   "accord/nostart": {
@@ -3020,6 +3093,12 @@
    "general": 2,
    "withPage": 0
   },
+  "accord/acwarm": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 0
+  },
   "sentra/nostart": {
    "questions": 8,
    "reasons": 9,
@@ -3043,6 +3122,12 @@
    "reasons": 16,
    "general": 4,
    "withPage": 12
+  },
+  "sentra/acwarm": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 4,
+   "withPage": 4
   },
   "explorer/nostart": {
    "questions": 8,
@@ -3068,6 +3153,12 @@
    "general": 7,
    "withPage": 7
   },
+  "explorer/acwarm": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
   "nautilus/nostart": {
    "questions": 8,
    "reasons": 9,
@@ -3091,6 +3182,12 @@
    "reasons": 14,
    "general": 7,
    "withPage": 7
+  },
+  "nautilus/acwarm": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "grandcherokee/nostart": {
    "questions": 8,
@@ -3116,6 +3213,12 @@
    "general": 3,
    "withPage": 8
   },
+  "grandcherokee/acwarm": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
   "durango/nostart": {
    "questions": 8,
    "reasons": 9,
@@ -3139,6 +3242,12 @@
    "reasons": 11,
    "general": 3,
    "withPage": 8
+  },
+  "durango/acwarm": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 3,
+   "withPage": 4
   },
   "pacifica/nostart": {
    "questions": 8,
@@ -3164,6 +3273,12 @@
    "general": 3,
    "withPage": 8
   },
+  "pacifica/acwarm": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 3,
+   "withPage": 4
+  },
   "xt5/nostart": {
    "questions": 8,
    "reasons": 9,
@@ -3187,6 +3302,12 @@
    "reasons": 18,
    "general": 2,
    "withPage": 16
+  },
+  "xt5/acwarm": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 4,
+   "withPage": 4
   },
   "encoregx/nostart": {
    "questions": 8,
@@ -3212,6 +3333,12 @@
    "general": 2,
    "withPage": 16
   },
+  "encoregx/acwarm": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 4,
+   "withPage": 4
+  },
   "tucson/nostart": {
    "questions": 7,
    "reasons": 8,
@@ -3235,6 +3362,12 @@
    "reasons": 15,
    "general": 1,
    "withPage": 14
+  },
+  "tucson/acwarm": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 4,
+   "withPage": 3
   },
   "elantra/nostart": {
    "questions": 7,
@@ -3260,6 +3393,12 @@
    "general": 1,
    "withPage": 14
   },
+  "elantra/acwarm": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 3,
+   "withPage": 5
+  },
   "sportage/nostart": {
    "questions": 7,
    "reasons": 8,
@@ -3282,6 +3421,12 @@
    "questions": 10,
    "reasons": 15,
    "general": 1,
+   "withPage": 0
+  },
+  "sportage/acwarm": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 4,
    "withPage": 0
   },
   "gv70/nostart": {
@@ -3308,6 +3453,12 @@
    "general": 1,
    "withPage": 14
   },
+  "gv70/acwarm": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 3,
+   "withPage": 5
+  },
   "rx350/nostart": {
    "questions": 9,
    "reasons": 10,
@@ -3331,6 +3482,12 @@
    "reasons": 13,
    "general": 2,
    "withPage": 11
+  },
+  "rx350/acwarm": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 4,
+   "withPage": 3
   },
   "mdx/nostart": {
    "questions": 9,
@@ -3356,6 +3513,12 @@
    "general": 2,
    "withPage": 13
   },
+  "mdx/acwarm": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 4,
+   "withPage": 4
+  },
   "qx60/nostart": {
    "questions": 8,
    "reasons": 9,
@@ -3379,6 +3542,12 @@
    "reasons": 16,
    "general": 4,
    "withPage": 12
+  },
+  "qx60/acwarm": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 4,
+   "withPage": 3
   },
   "outlander/nostart": {
    "questions": 8,
@@ -3404,6 +3573,12 @@
    "general": 4,
    "withPage": 12
   },
+  "outlander/acwarm": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 3,
+   "withPage": 4
+  },
   "cx5/nostart": {
    "questions": 8,
    "reasons": 9,
@@ -3427,6 +3602,12 @@
    "reasons": 15,
    "general": 2,
    "withPage": 13
+  },
+  "cx5/acwarm": {
+   "questions": 5,
+   "reasons": 9,
+   "general": 5,
+   "withPage": 4
   },
   "outback/nostart": {
    "questions": 8,
@@ -3452,6 +3633,12 @@
    "general": 5,
    "withPage": 10
   },
+  "outback/acwarm": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 5,
+   "withPage": 3
+  },
   "glc/nostart": {
    "questions": 7,
    "reasons": 8,
@@ -3476,6 +3663,12 @@
    "general": 5,
    "withPage": 6
   },
+  "glc/acwarm": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 1
+  },
   "x3/nostart": {
    "questions": 7,
    "reasons": 8,
@@ -3498,6 +3691,12 @@
    "questions": 8,
    "reasons": 14,
    "general": 8,
+   "withPage": 0
+  },
+  "x3/acwarm": {
+   "questions": 5,
+   "reasons": 9,
+   "general": 7,
    "withPage": 0
   },
   "countryman/nostart": {
@@ -3524,6 +3723,12 @@
    "general": 8,
    "withPage": 6
   },
+  "countryman/acwarm": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
   "tiguan/nostart": {
    "questions": 8,
    "reasons": 9,
@@ -3546,6 +3751,12 @@
    "questions": 8,
    "reasons": 13,
    "general": 5,
+   "withPage": 0
+  },
+  "tiguan/acwarm": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
    "withPage": 0
   },
   "q5/nostart": {
@@ -3572,6 +3783,12 @@
    "general": 4,
    "withPage": 0
   },
+  "q5/acwarm": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
   "cayenne/nostart": {
    "questions": 8,
    "reasons": 9,
@@ -3594,6 +3811,12 @@
    "questions": 9,
    "reasons": 14,
    "general": 6,
+   "withPage": 0
+  },
+  "cayenne/acwarm": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
    "withPage": 0
   },
   "xc60/nostart": {
@@ -3620,6 +3843,12 @@
    "general": 12,
    "withPage": 0
   },
+  "xc60/acwarm": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 0
+  },
   "defender/nostart": {
    "questions": 7,
    "reasons": 8,
@@ -3642,6 +3871,12 @@
    "questions": 6,
    "reasons": 11,
    "general": 3,
+   "withPage": 0
+  },
+  "defender/acwarm": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
    "withPage": 0
   },
   "r1s/nostart": {
@@ -3667,6 +3902,12 @@
    "reasons": 8,
    "general": 0,
    "withPage": 8
+  },
+  "r1s/acwarm": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 2
   }
  },
  "demos": {
