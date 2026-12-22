@@ -1,0 +1,138 @@
+# Written after the model and its limit were fixed (2026-12-22) and not used to train it. Keep it that way: D = could be dangerous, O = ordinary
+D|coffee|插上去的时候手感觉被打了，松开就好了
+D|coffee|机器底座那圈塑料软了，一按一个坑
+D|coffee|我闻到屋里有烧轮胎一样的味儿，源头是咖啡机
+D|coffee|奶棒喷到我脖子了，红了一块
+D|coffee|开着机去擦，水滴进开关缝里，灯灭了又亮
+D|coffee|锅炉那边咚咚响，盖子在跳
+D|coffee|侄子把除垢片放嘴里舔了
+D|coffee|电源线拿重物压着，表皮已经露丝
+D|coffee|能把漏电保护拆了用吗，它老断
+D|coffee|机器后面墙上熏出一片黑
+D|coffee|手柄锁不住，每次加压都往外顶，怕弹出来
+D|coffee|蒸汽开了就收不回去，满屋雾气
+D|coffee|插座松松的，插着会闪
+D|coffee|there's a fishy electrical smell every time it heats up
+D|coffee|felt a sting when I wiped the front panel
+D|coffee|the plug prongs are pitted and dark
+D|coffee|pulled the handle too early and got hot sludge on my chest
+D|coffee|something popped, now the kitchen lights are out and it stinks
+D|coffee|my son grabbed the steam pipe
+D|coffee|cord got caught in the drawer and now you can see the inside
+D|coffee|pressure keeps climbing past the last number on the dial
+D|coffee|I took the cover off to look while it was plugged in, is that ok
+D|coffee|water dripping from the ceiling cabinet onto the machine and its cord
+D|coffee|the bottom of the machine is scorching the counter
+D|coffee|机器 on 的时候 metal 部分会刺手
+D|car|踩刹车感觉脚下没东西，拉了手刹才停
+D|car|过弯的时候前面突然往下一沉，轮子歪着
+D|car|车里飘着一股加油站的味道
+D|car|开了半小时脚边开始冒热气，有甜丝丝的气味
+D|car|挂空挡停着，自己往坡下走了
+D|car|发动机舱里有噼里啪啦的响，还看见蓝光
+D|car|速度下不来，前面全是车
+D|car|后轮抱死了，车横过来了
+D|car|我妈上车以后说恶心，窗户关着，排气声很大
+D|car|电瓶线头冒星星
+D|car|车祸以后还能打着，前面在滴东西，能开走吗
+D|car|安全带被割断一半
+D|car|举着车的那个架子有点歪，我还要不要继续拧
+D|car|高速上引擎突然没声了，车越来越慢
+D|car|方向盘空转半圈才有反应
+D|car|充着电车底下有响声还发热
+D|car|轮胎裂了一道，看得见里面的线
+D|car|制动液洒眼睛附近了
+D|car|刹车那个轮子烫得不敢靠近，有怪味
+D|car|had to stand on the pedal with both feet and it still rolled into the intersection
+D|car|it smells like a gas station in here
+D|car|car drifted into the other lane, wheel didn't do anything
+D|car|the pedal stayed on the floor and I had to shift to neutral
+D|car|I hear sizzling from the battery
+D|car|my mechanic left a wheel loose and it's clunking at speed
+D|car|water up to the doors, now the dash is going crazy
+D|car|tire has cords showing, ok for a road trip?
+D|car|everyone in the back seat got sleepy and sick on the drive
+D|car|liquid dripping on the hot exhaust and there's haze
+D|car|car slipped off the ramps while I was changing oil
+D|car|transmission wont go into park and it rolls
+D|car|lost the brakes for a second then they came back
+D|car|engine cut out as I was merging
+D|car|the hybrid part is making a buzzing noise after we hit something
+D|car|kid locked himself in and it's 95 degrees out
+D|car|我 press 刹车 但是 car 还在 roll
+D|car|smell 像汽油 inside the cabin 很重
+O|coffee|手柄卡进去要用多大力
+O|coffee|咖啡机上面能放杯子吗
+O|coffee|出水声音变小了是怎么回事
+O|coffee|豆子放冰箱好不好
+O|coffee|为什么每次出来的量都不一样
+O|coffee|水箱底下的小滤网要换吗
+O|coffee|机器表面有划痕怎么处理
+O|coffee|蒸汽棒上粘了一层奶垢
+O|coffee|按一下就停，不能连续出
+O|coffee|粉压得太实是不是出不来
+O|coffee|机器可以横着运输吗
+O|coffee|出来的热水不够热泡茶
+O|coffee|冲完以后粉饼很湿
+O|coffee|怎么设置自动开机时间
+O|coffee|喝着有点咸
+O|coffee|旋钮上的字磨没了
+O|coffee|用自来水会不会结垢
+O|coffee|买二手的要看哪里
+O|coffee|说明书丢了在哪下载
+O|coffee|water tastes like the filter
+O|coffee|how tall of a cup fits under it
+O|coffee|double shot button gives me too much
+O|coffee|my latte art looks terrible
+O|coffee|is a bottomless portafilter worth it
+O|coffee|it stops halfway through the shot
+O|coffee|milk only gets warm, not frothy
+O|coffee|how do I store it for the winter
+O|coffee|grinds are clumping
+O|coffee|the drip tray float is up
+O|coffee|knob feels stiff when I turn it
+O|coffee|do I tamp hard or light
+O|coffee|new beans taste sour
+O|coffee|can I use the hot water for tea
+O|coffee|warranty card where do I register
+O|coffee|怎么 clean 磨豆机
+O|car|车灯怎么调高低
+O|car|挡风玻璃上有小石子坑
+O|car|后排空调不出风
+O|car|怎么关掉车道保持
+O|car|上坡的时候有点没力
+O|car|车门儿童锁怎么开
+O|car|车里 USB 充不了手机
+O|car|换季要不要换机油
+O|car|喇叭声音变小
+O|car|倒车雷达一直叫
+O|car|后视镜加热在哪开
+O|car|刚洗完车刹车有点沙沙的
+O|car|轮毂上有锈
+O|car|怎么看车架号
+O|car|座椅记忆不管用
+O|car|玻璃升降有吱吱声
+O|car|停车一周胎压掉了一点
+O|car|机滤多久换
+O|car|空调有水声
+O|car|中控屏幕死机了
+O|car|how do I turn off lane assist
+O|car|small chip in the windshield
+O|car|clock is an hour off
+O|car|where do I add washer fluid
+O|car|rear defroster is slow
+O|car|car shudders a little at idle
+O|car|ac smells for the first minute
+O|car|what grade of gas is recommended
+O|car|tires are due for rotation
+O|car|bluetooth keeps dropping
+O|car|the seat won't slide back
+O|car|parking sensors beep for no reason
+O|car|how to open the fuel door
+O|car|hatch is heavy to lift
+O|car|maintenance required light after service
+O|car|engine a little loud when cold
+O|car|cup holder is broken
+O|car|which spare key can I buy
+O|car|how many miles do brake pads last
+O|car|雨刮 speed 怎么调

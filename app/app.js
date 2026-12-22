@@ -110,6 +110,8 @@
     if (st.auto) { st.part = null; st.auto = false; }
     halt(r.from, r.kind); return true;
   }
+  // The small model (sense.js) only brings the danger choices forward. Without it, or if it fails, the page works by the rules alone.
+  const sensed = q => { try { return !!window.AtlasSense && window.AtlasSense.wary(q); } catch (e) { return false; } };
   // Danger ends everything else. What was seen so far is kept only as text for a technician, never to carry on from.
   function halt(from, kind) { const log = st.id && inStep() ? { text: record(true), lang: st.lang } : null; stopWeb(); Object.assign(st, { view: 'danger', from, kind, log, hits: [], alt: null, id: null, wary: false, misfit: null }, fresh()); }
   const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props || {}); n.append(...kids.filter(k => k != null)); return n; };
@@ -223,8 +225,9 @@
     if (st.view === 'guess') { st.hits = (r.guess || []).map(h => h.e.id); if (st.hurt) st.view = 'none'; }
     // A match by meaning only, or a guess: three at most, so there is one short choice to make.
     if (st.view === 'guess' || st.view === 'choose' && st.loose) st.hits = st.hits.slice(0, 3);
-    st.untold = ['entry', 'choose'].includes(st.view) && !!st.q.trim() && M.untold(st.q, r.hits.slice(0, 3).map(h => h.e));
+    st.untold = ['entry', 'choose'].includes(st.view) && !!st.q.trim() && (M.untold(st.q, r.hits.slice(0, 3).map(h => h.e)) || sensed(st.q));
     // A pedal and the car's speed in one question, or the words of an accident: close to a danger, so rule that out before opening an answer.
+    if ((st.view === 'guess' || st.view === 'choose' && st.loose) && sensed(st.q)) st.wary = true;
     if (['entry', 'choose', 'guess'].includes(st.view) && (M.uneasy(st.q) || A().unsure && A().unsure(st.q))) { st.wary = true; if (st.view === 'entry') { st.view = 'choose'; st.hits = st.hits.slice(0, 3); } }
     if (st.view === 'entry') { st.id = st.hits[0]; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } }
   }
