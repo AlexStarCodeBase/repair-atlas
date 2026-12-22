@@ -88,11 +88,11 @@
   // o: seat = how the tank locks, warm = the manual says to wait for heat-up, descale = the manual lists scale as a cause, tool = the screen may come out, with this tool.
   const flowB = (s, o) => [E('noflow', [s, 'flow'], ['不出水，也不出咖啡', '手册列出的常见原因是水箱没水或没装到位' + (o.descale ? '、该除垢了' : '') + '，或咖啡粉和粉碗堵住了水。', [
       '把水箱加满，' + (o.seat || ['向下用力压到底，锁到位。'])[0], o.warm && '等机器预热好，电源键的灯不再闪，再试一次。',
-      '取下手柄空放一次水。水流正常，就把研磨调粗一点、少放粉，并用清洁工具上的针通开粉碗小孔。', o.descale && o.descale[0],
+      '先停止出水，等 1–2 分钟让压力放掉，再慢慢取下手柄，空放一次水。水流正常，就把研磨调粗一点、少放粉，并用清洁工具上的针通开粉碗小孔。', o.descale && o.descale[0],
       '放凉后用湿布擦净冲煮头和分水网，再装上空粉碗和手柄，放热水冲洗。', '仍然没水，联系 Breville 客服。不要自己打开机器。'].filter(Boolean)],
     ['No water or coffee comes out', 'The manual points to an empty or badly seated tank' + (o.descale ? ', overdue descaling' : '') + ', or coffee blocking the way.', [
       'Fill the tank, then ' + (o.seat || [0, 'push it down until it locks.'])[1], o.warm && 'Let the machine heat up until the power light stops flashing, then try again.',
-      'Run water with no portafilter. If that flows, grind coarser, use less coffee and clear the basket holes with the pin on the cleaning tool.', o.descale && o.descale[1],
+      'Stop the water, wait 1–2 minutes for the pressure to drop, ease the portafilter off and run water. If that flows, grind coarser, use less coffee and clear the basket holes with the pin on the cleaning tool.', o.descale && o.descale[1],
       'Let the group head cool, wipe it and the shower screen with a damp cloth, then flush hot water through an empty basket and portafilter.', 'Still dry: contact Breville support. Do not open the machine.'].filter(Boolean)], { hot: 1 }),
     E('screen', s, ['分水网脏了或水流偏向一边', o.tool ? '平时擦净和冲洗就够。洗不干净，再按手册拆下来洗。' : '手册只要求擦净和冲洗，没有写用户怎么拆分水网。', [
       '等冲煮头放凉，用湿布擦净冲煮头和分水网。', '装上空粉碗和手柄，放一小段热水冲洗。', ...(o.tool ? [
@@ -310,6 +310,8 @@
       .replace('A constant drip can mean the solenoid valve is stuck open. A burst when you remove the portafilter can mean it is stuck closed.', 'A constant drip can mean a valve inside the lever group is not sealing. A burst when you remove the portafilter usually means the lever was not fully lowered to release pressure.').replace('the solenoid valve needs professional', 'the valves in the group need professional').replace('the solenoid may be clogged', 'the drain path in the group may be clogged').replace('the solenoid valve or an internal passage', 'the group or an internal passage').replace('Check your manual for a three-way valve. Without one, a wet puck is expected.', 'Lower the lever fully after the shot so leftover water can drain.').replace('If you have one, clean', 'Clean');
     return t;
   }
+  // Manuals that say not to take the portafilter off while coffee is being made.
+  const HOLD = { bes450: 'BES450', bes500: 'BES500', bes870: 'BES870', bes878: 'BES878', bes880: 'BES880', bes920: 'BES920', ec685: 'ec685man', e24: 'e24', anna: 'anna', marax: 'maraxext', bianca: 'biancaext', appartamento: 'rockettca', mini: 'mini', kes6403: 'kes6403', kes6551: 'kes6551' };
   const cache = {};
   function kbFor(id) {
     const m = M.find(x => x.id === id); if (!m) return KB;
@@ -319,7 +321,8 @@
       const o = own.get(e.id);
       if (o) { own.delete(e.id); out.push(Object.assign({}, e, { hot: 0, elec: e.elec, pro: 0 }, o, { kw: e.kw + (o.kw ? '|' + o.kw : ''), own: 1 })); continue; }
       const f = L => { const d = e[L ? 'en' : 'zh'], list = d[2].map(s => fit(s, m, L)).filter(Boolean); return [fit(d[0], m, L) && d[0], fit(d[1], m, L), list.filter((s, i) => list.indexOf(s) === i)]; };
-      out.push(Object.assign({}, e, { zh: f(0), en: f(1) }));
+      const lever = e.id === 'slip' && m.valve === 'lever', add = (d, s) => [d[0], d[1], d[2].map((x, i) => i ? x : s)];   // on these the pressure only drops once the lever is down
+      out.push(Object.assign({}, e, { zh: lever ? add(f(0), '不要伸手去扶或拧手柄。脸和手离远，马上关机，够不到开关就拔电。能安全够到拨杆，就把它完全放到底，压力才会放掉。') : f(0), en: lever ? add(f(1), 'Do not hold or tighten the handle. Keep your face and hands away and switch off at once, or unplug if you cannot reach the switch. If you can reach the lever safely, lower it fully so the pressure can drop.') : f(1) }, e.id === 'slip' && HOLD[id] ? { src: [HOLD[id], ...e.src] } : {}));
     }
     own.forEach(e => out.push(Object.assign({}, e, { own: 1 })));
     const light = out.find(e => e.id === 'buttons'); if (light.own) light.kw += '|指示灯|灯+闪|灯+意思|灯+亮|屏幕|light+mean|light+flash|lights+on|message+screen';

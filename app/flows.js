@@ -29,7 +29,7 @@
     }
     if (o.warm) n.warm = { kind: 'do', part: 'boiler', pic: 'wait', why: ['noflow.heat'], zh: [`${o.warm[0]}，再${o.run[0]}。`, '不装手柄，下面放一个杯子。'], en: [`${o.warm[1]}, then ${o.run[1]}.`, 'Leave the portafilter off and put a cup underneath.'],
       to: [[...WORKS, 'solved'], [...STILL, 'bare']] };
-    n.bare = { kind: 'ask', part: 'group', pic: 'flush', why: ['noflow.coffee'], zh: [`取下手柄，${o.run[0]}。冲煮头出水正常吗？`, '下面放一个杯子。水很烫，手不要靠近。'], en: [`Take the portafilter off and ${o.run[1]}. Does water flow normally from the group head?`, 'Put a cup underneath. The water is very hot, so keep your hands clear.'],
+    n.bare = { kind: 'ask', part: 'group', pic: 'flush', why: ['noflow.coffee', 'noflow.vent'], zh: [`取下手柄，${o.run[0]}。冲煮头出水正常吗？`, '先停止出水，等 1–2 分钟再慢慢取下。下面放一个杯子，水很烫。'], en: [`Take the portafilter off and ${o.run[1]}. Does water flow normally from the group head?`, 'Stop the water and wait 1–2 minutes before easing it off. Put a cup underneath. The water is very hot.'],
       to: [['yes', '正常', 'Yes, normally', 'coffee', ['咖啡粉太细、太多，或粉碗堵了', 'coffee too fine, too much of it, or a blocked basket']], ['no', '很少或没有', 'Little or none', part], [...DUNNO, part]] };
     n.coffee = { kind: 'do', part: 'porta', pic: 'coarser', why: ['noflow.coffee'], zh: ['研磨调粗一点，少放粉，再做一杯。', '先用清洁工具上的针通开粉碗小孔。'], en: ['Grind a little coarser, use less coffee and make another cup.', 'First clear the basket holes with the pin on the cleaning tool.'],
       to: [['yes', '出咖啡了', 'Coffee flows now', 'solved'], ['no', '还是不出', 'Still nothing', last, null]] };
@@ -46,8 +46,8 @@
   // No water, for manuals whose causes do not follow the list above: the checks are written out one by one.
   const dry = (start, nodes) => ({ start, seen: ['group', '不出水的位置', 'No water here'], nodes });
   const look = (part, pic, why, zh, en, to) => ({ kind: 'ask', part, pic, why, zh, en, to }), attempt = (part, pic, why, zh, en, next, list, still = STILL) => ({ kind: 'do', part, pic, why, list, zh, en, to: [[...WORKS, 'solved'], [...still, ...[].concat(next)]] });
-  const SPLASH = ['不装手柄，下面放一个杯子。出来的水很烫。', 'Leave the portafilter off and put a cup underneath. The water is very hot.'];
-  const bare = (none, run = ['按咖啡键', 'press the coffee button'], why = 'noflow.grind') => look('group', 'flush', [].concat(why), [`取下手柄，${run[0]}。冲煮头出水正常吗？`, '下面放一个杯子。水很烫，手不要靠近。'], [`Take the portafilter off and ${run[1]}. Does water flow normally from the group head?`, 'Put a cup underneath. The water is very hot, so keep your hands clear.'],
+  const SPLASH = ['不装手柄，下面放一个杯子。手柄还装着，就等 1–2 分钟再慢慢取下，水很烫。', 'Leave the portafilter off and put a cup underneath. If it is still on, wait 1–2 minutes and ease it off. The water is very hot.'];
+  const bare = (none, run = ['按咖啡键', 'press the coffee button'], why = 'noflow.grind') => look('group', 'flush', [].concat(why, 'noflow.vent'), [`取下手柄，${run[0]}。冲煮头出水正常吗？`, '先停止出水，等 1–2 分钟再慢慢取下。下面放一个杯子，水很烫。'], [`Take the portafilter off and ${run[1]}. Does water flow normally from the group head?`, 'Stop the water and wait 1–2 minutes before easing it off. Put a cup underneath. The water is very hot.'],
     [['yes', '正常', 'Yes, normally', 'coffee', ['咖啡粉太细，或压得太紧', 'coffee ground too fine or pressed too hard']], ['no', '很少或没有', 'Little or none', none], [...DUNNO, none]]);
 
   // The same tests in the order most of these manuals give them. next = where to go if the coffee change does not help.
@@ -98,7 +98,7 @@
   // An answer may also lead to 'stop' (the wet plug warning) or to 'goto:id' (another answer).
   const DRY = ['yes', '不漏了', 'No more leak'], LEAKS = ['no', '还是漏', 'Still leaking'], AGED = ['密封圈老化，要换新的', 'a worn gasket that needs replacing'];
   const mend = (part, pic, why, zh, en, next, list) => ({ kind: 'do', part, pic, why: [].concat(why), list, zh, en, to: [[...DRY, 'solved'], [...LEAKS, next]] });
-  const EASE = ['水很烫。等水完全停了，再慢慢取下手柄。', 'The water is very hot. Wait until it has stopped, then ease the portafilter off.'];
+  const EASE = ['水很烫。先停止出水，等 1–2 分钟，再慢慢取下手柄。', 'The water is very hot. Stop it, wait 1–2 minutes, then ease the portafilter off.'];
   const RIM = {
     seat: ['porta', 'lock', 'leak.seat', ['取下手柄，重新装上，向右拧到拧不动为止，再做一杯。', EASE[0]], ['Take the portafilter off, refit it, turn it right until it will not go further and make another cup.', EASE[1]]],
     rim: ['porta', 'rimwipe', 'leak.rim', ['擦掉粉碗边上的咖啡粉，再装上手柄做一杯。', '每次压完粉，都用手指把边上抹干净。'], ['Wipe the coffee off the rim of the basket, refit the portafilter and make another cup.', 'Run a finger around the rim every time after tamping.']],

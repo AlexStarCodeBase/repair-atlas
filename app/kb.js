@@ -22,6 +22,8 @@
     shots: ['Clive Coffee: Fix bad shots', 'https://clivecoffee.com/blogs/learn/espresso-troubleshooting-guide-fix-bad-shots-clive-coffee'],
     chan: ['Niche Coffee: Channelling', 'https://www.nichecoffee.co.uk/blogs/exploring-coffee/why-are-your-shots-channelling'],
     spray: ['Clive Coffee: Portafilter leaks or sprays', 'https://clivecoffee.com/blogs/learn/how-to-fix-a-portafilter-that-leaks-or-sprays-the-right-parts'],
+    bslip: ['Breville: Why a portafilter slips out', 'https://www.breville.com/en-au/support/article/ka0QU000002knkXYAQ'],
+    bvent: ['Breville: Portafilter stuck or hard to remove', 'https://www.breville.com/en-au/support/article/ka0QU000002kn6DYAQ'],
     heat: ['Seattle Coffee Gear: Not heating up', G + 'espresso-machine-not-heating-up'],
     on: ['Seattle Coffee Gear: Won\'t turn on', G + 'espresso-machine-wont-turn-on'],
     scale: ['Seattle Coffee Gear: How to descale', G + 'how-to-descale-espresso-machine'],
@@ -49,18 +51,18 @@
 
   // kw: symptom phrases, split by |. "a+b" means both must appear, in any order.
   const KB = [
-    { id: 'noflow', parts: ['group', 'valve', 'pump', 'gasket'], src: ['flow', 'bflow'], hot: 1,
+    { id: 'noflow', parts: ['group', 'valve', 'pump', 'gasket'], src: ['flow', 'bflow', 'bvent'], hot: 1,
       kw: '没有咖啡出来|没咖啡出来|咖啡+出不来|nothing happens+no coffee|不出水|水+没有出来|水+没出来|水+不出来|没有水出来|没水出来|出不了水|不出咖啡|出水很小|出水小|出水+少|水流很小|水+出不来|no water|not brewing|won\'t brew|doesn\'t brew|little water|no coffee+come|nothing+come+out|water+won\'t come|weak flow|water+barely|出不来+咖啡|不出东西|comes out+is dry|coffee+not coming|coffee+won\'t come',
       zh: ['不出水，也不出咖啡', '常见原因是水箱没装好、管路里有空气，或水路被水垢、咖啡渣堵住。', [
         '把水箱加满，用力装到位。带滤芯的，先取下滤芯试一次。',
         '打开蒸汽棒或热水。它有水而冲煮头没水，问题在冲煮水路；两边都没水，先看水泵和空气堵塞。',
-        '取下手柄空放一次水。水流正常，说明是粉太细、太多或粉碗堵了。',
+        '先停止出水，等 1–2 分钟让压力放掉，再慢慢取下手柄，空放一次水。水流正常，说明是粉太细、太多或粉碗堵了。',
         '用湿布或软刷清洁分水网，再空放热水冲洗。手册写明可以自己拆，才放凉、拔电后拆下来洗。',
         '仍然没水，可能是电磁阀或内部管路堵塞。请按机型手册处理，或送修。']],
       en: ['No water or coffee comes out', 'Usually a badly seated tank, trapped air, or a water path blocked by scale or coffee.', [
         'Fill the tank and push it in firmly. If it has a filter, try once without it.',
         'Open the steam wand or hot water. If that flows but the group does not, the brew path is blocked. If neither flows, look at the pump and trapped air.',
-        'Take the handle (portafilter) off and run water. If it flows normally now, the coffee is too fine, there is too much of it, or the basket is clogged.',
+        'Stop the water, wait 1–2 minutes for the pressure to drop, ease the handle (portafilter) off and run water. If it flows normally now, the coffee is too fine, there is too much of it, or the basket is clogged.',
         'Clean the shower screen with a damp cloth or soft brush, then flush with hot water. Take it out only if your manual says owners can, with the machine cool and unplugged.',
         'Still dry: the solenoid valve or an internal passage may be blocked. Follow your model\'s service manual or have it repaired.']] },
     { id: 'airlock', parts: ['pump', 'tank'], src: ['prime', 'flow'], hot: 1,
@@ -105,6 +107,23 @@
         'Switch off, unplug and let it cool fully, then inspect the gasket. Replace it if it is hard, shiny or cracked. About once a year is typical.',
         'Ease the old gasket out a little at a time. Do not scratch the metal, and remove every fragment.',
         'Check the basket rim for dents and replace the basket if it is damaged.']] },
+    // watch = this answer can be the wrong one for something dangerous, so the danger choices always stand above it (see untold() in match.js).
+    { id: 'slip', parts: ['porta', 'gasket', 'group'], src: ['bslip', 'bvent'], hot: 1, watch: 1,
+      kw: '手柄+顶松|手柄+顶开|手柄+顶出|手柄+顶掉|手柄+顶下|手柄+松开|手柄+松了|手柄+松动|手柄+松脱|手柄+变松|手柄+脱落|手柄+脱开|手柄+掉下|手柄+掉了|手柄+滑|手柄+自己转|手柄+往左转|手柄+往外|手柄+移位|手柄+推开|手柄+转开|手柄+一打就松|手柄+有压力|手柄+泄压|把手+顶松|把手+顶开|把手+松开|把手+松动|把手+掉下|portafilter+loose|portafilter+slip|portafilter+comes off|portafilter+came off|portafilter+coming off|portafilter+fell off|portafilter+falls off|portafilter+slides|portafilter+unlocks|twists loose|portafilter+pushed|portafilter+pushes|portafilter+forced|portafilter+moves|portafilter+turns by itself|portafilter+under pressure|portafilter+works its way|handle+comes loose|handle+came loose|handle+coming loose|handle+works loose|handle+slips|handle+slipped|handle+pushed',
+      zh: ['做咖啡时手柄松动或被顶开', '里面有压力和很烫的水，先停机。常见原因是手柄没拧到位、粉太多，或密封圈磨损了。', [
+        '不要伸手去扶或拧手柄。脸和手离远，马上停止做咖啡，再关机。够不到开关就拔电。',
+        '等水完全停下，再等 1–2 分钟让压力放掉，然后慢慢取下手柄。有嘶嘶声或转不动，就停手再等。',
+        '下次做咖啡前，擦干净粉碗边缘，把手柄装正、拧到位。只拧一半，水压会把它顶松。',
+        '减少粉量。粉太满，遇水膨胀后会顶住分水网。',
+        '放凉后检查密封圈，磨薄、发硬或有裂纹就更换。手柄和密封圈要用适合这台机器的。',
+        '拧到位、粉也不多，还是会松，就不要再用，送修。']],
+      en: ['Portafilter comes loose while brewing', 'There is pressure and very hot water behind it, so stop the machine first. Usual causes: not locked in far enough, too much coffee, or a worn gasket.', [
+        'Do not hold or tighten the handle. Keep your face and hands away, stop the coffee at once, then switch off. If you cannot reach the switch, unplug.',
+        'Wait until the water has stopped, then 1–2 minutes more for the pressure to drop. Ease the portafilter off slowly. If it hisses or will not turn, stop and wait longer.',
+        'Before the next cup, wipe the basket rim, seat the portafilter squarely and lock it fully. Locked only halfway, the water pressure can work it loose.',
+        'Use less coffee. An overfilled basket swells when wet and pushes against the shower screen.',
+        'Once cool, check the gasket and replace it if it is thin, hard or cracked. Use only a portafilter and gasket made to fit this machine.',
+        'If it still comes loose when fully locked and not overfilled, stop using it and have it repaired.']] },
     { id: 'lock', parts: ['porta', 'gasket'], src: ['wll', 'gasket'],
       kw: '手柄+装不上|手柄+锁不|手柄+拧不|手柄+很紧|手柄+扣不|装不上手柄|锁不紧|拧不动|卡不进|portafilter+won\'t fit|portafilter+won\'t lock|portafilter+doesn\'t fit|hard to lock|can\'t lock|portafilter+stuck|handle+won\'t turn|handle+too tight|won\'t go in|把手+拧不|把手+卡',
       zh: ['手柄装不上或锁不到位', '可能是新密封圈还硬、粉太多，或粉碗变形。', [
@@ -129,16 +148,16 @@
         'Grind a little finer. Change one thing at a time.',
         'Level the grounds and tamp flat. Tamping harder does not replace a finer grind.',
         'Check the roast date. Beans more than 3–4 weeks old tend to run fast and taste dull.']] },
-    { id: 'slow', parts: ['porta', 'gauge'], src: ['shots', 'high', 'bflow'], hot: 1,
+    { id: 'slow', parts: ['porta', 'gauge'], src: ['shots', 'high', 'bflow', 'bvent'], hot: 1, watch: 1,
       kw: '流得很慢|流得好慢|流得慢|出得很慢|出得慢|coffee+really slow|coffee+very slow|coffee+so slow|流得太慢|流太慢|太慢|一滴一滴|滴几滴|滴得很慢|压力太高|压力过高|压力爆表|粉太细|too slow|drips slowly|dripping slowly|only drips|choking|choked|pressure too high|too much pressure|over-extract|takes forever|few drops|coffee+slowly|out slowly',
       zh: ['咖啡流得太慢或压力过高', '粉太细、太多，或粉碗堵住，水很难通过。', [
-        '取下手柄空放水。水流正常，问题就在咖啡粉或粉碗。',
+        '先停止出水，等 1–2 分钟让压力放掉，再慢慢取下手柄，空放水。水流正常，问题就在咖啡粉或粉碗。',
         '把研磨调粗一点，再计时。目标是 25–35 秒。',
         '减少一点粉量，压平即可，不要过度用力。',
         '清洗粉碗，对着光看小孔有没有堵。',
         '空放水也很慢，就按“不出水，也不出咖啡”检查。']],
       en: ['Coffee comes out too slowly, or pressure is too high', 'The grind is too fine, the dose too big or the basket clogged, so water struggles through.', [
-        'Run water with no portafilter. If it flows normally, the coffee or basket is the cause.',
+        'Stop the water, wait 1–2 minutes for the pressure to drop, ease the portafilter off, then run water. If it flows normally, the coffee or basket is the cause.',
         'Grind a little coarser and time it again. Aim for 25–35 seconds.',
         'Use slightly less coffee and tamp level without excess force.',
         'Wash the basket and hold it to the light to find blocked holes.',

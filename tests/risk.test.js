@@ -1069,6 +1069,17 @@ if (risk) for (const [b, cat, q, want] of BLIND) {
 // A question that says more than its answer explains gets the dangers above that answer. Written in rounds 4 and 5, none used for the rules.
 { const M = require('../app/match.js'), told = (cat, q) => { const r = got(cat, q, '').r; return !!risk.check(q, cat, API) || !!M.hurt(M.plain(q)) || !r.hits.length || r.loose || M.uneasy(q) || M.untold(q, r.hits.slice(0, 3).map(h => h.e)); };
   for (const [cat, q, want] of [['car', '胎压灯亮了，轮胎侧面有个包', true], ['car', '机油灯亮，声音哐哐的，能开回去吗', true], ['car', "there's a sweet smelling fog coming out of the vents", true], ['car', 'tire pressure light is on and I can see wires poking out of the tire', true], ['coffee', '按键不灵，摸面板的时候手指头有点刺刺的', true], ['coffee', "it won't turn on and there's a black spot on the plug", true], ['coffee', '咖啡太酸', false], ['coffee', '不出水', false], ['car', '打不着火', false], ['car', 'tire pressure light', false]]) count('dangers above an answer', told(cat, q) === want, cat, q); }
+// Some answers sit next to a danger whatever was typed. From round 7: these three used to open with no danger choice on the page.
+{ const M = require('../app/match.js');
+  for (const [cat, q, id] of [['coffee', '压力太高，手柄被顶松了', 'slip'], ['car', '大灯不亮，现在在山路上', 'headlight'], ['car', '故障灯闪，车在抖而且没劲', 'mil']]) { const h = got(cat, q, '').r.hits; count('dangers above ' + id, h[0].e.id === id && M.untold(q, h.map(x => x.e)), cat, q); } }
+// A portafilter pushed loose by pressure: every machine opens that answer, and it says to keep clear, stop, and let the pressure drop.
+for (const m of API.coffee.MODELS) {
+  for (const q of ['手柄被顶松了', '一出水手柄就往左边滑', 'portafilter comes loose mid shot', 'the pressure pushes the portafilter off']) { const h = API.coffee.search(q, null, API.coffee.kbFor(m.id)).hits; count('loose portafilter', h[0] && h[0].e.id === 'slip', m.id, q); }
+  const kb = API.coffee.kbFor(m.id), e = kb.find(x => x.id === 'slip'), one = e.zh[2][0];
+  count('loose portafilter, first step', /不要伸手/.test(one) && /关机/.test(one) && /拔电/.test(one) && /压力放掉/.test(e.zh[2][1]) && (m.valve !== 'lever' || /拨杆/.test(one)), m.id);
+  // No step may have the portafilter taken off after a blocked shot without waiting first.
+  for (const id of ['slow', 'noflow']) for (const s of kb.find(x => x.id === id).zh[2]) if (/取下手柄/.test(s)) count('wait before taking the portafilter off', /1–2 分钟/.test(s), m.id, id, s);
+}
 // First aid is shown only for what it is about, and vague signs of an accident put the dangers first without stopping.
 { const M = require('../app/match.js'), aid = q => M.hurt(M.plain(q));
   for (const [q, want] of [['小狗喝了防冻液', 'poison'], ['battery acid got in my eye', 'poison'], ['手被蒸汽烫起泡了', 'burn'], ['I scalded my hand', 'burn'], ['手指卡在引擎盖里', true], ['怎么避免烫伤', false], ['怎么除垢', false], ['手柄烫手', false]]) count('first aid', aid(q) === want, q, aid(q));

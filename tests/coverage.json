@@ -4,9 +4,9 @@
   "car": 40,
   "guided": 354,
   "combos": {
-   "mixed": 296,
-   "common": 1142,
-   "model": 54,
+   "mixed": 299,
+   "common": 1161,
+   "model": 51,
    "steps": 223,
    "none": 289,
    "general": 4
@@ -19,6 +19,7 @@
   "bes450/airlock": "common",
   "bes450/noise": "common",
   "bes450/gasketleak": "mixed",
+  "bes450/slip": "common",
   "bes450/lock": "common",
   "bes450/fast": "common",
   "bes450/slow": "common",
@@ -51,6 +52,7 @@
   "bes500/airlock": "common",
   "bes500/noise": "common",
   "bes500/gasketleak": "mixed",
+  "bes500/slip": "common",
   "bes500/lock": "common",
   "bes500/fast": "common",
   "bes500/slow": "common",
@@ -83,6 +85,7 @@
   "bes870/airlock": "common",
   "bes870/noise": "common",
   "bes870/gasketleak": "model",
+  "bes870/slip": "common",
   "bes870/lock": "common",
   "bes870/fast": "common",
   "bes870/slow": "common",
@@ -115,6 +118,7 @@
   "bes878/airlock": "common",
   "bes878/noise": "common",
   "bes878/gasketleak": "mixed",
+  "bes878/slip": "common",
   "bes878/lock": "common",
   "bes878/fast": "common",
   "bes878/slow": "common",
@@ -147,6 +151,7 @@
   "bes880/airlock": "common",
   "bes880/noise": "common",
   "bes880/gasketleak": "model",
+  "bes880/slip": "common",
   "bes880/lock": "common",
   "bes880/fast": "common",
   "bes880/slow": "common",
@@ -179,6 +184,7 @@
   "bes920/airlock": "common",
   "bes920/noise": "common",
   "bes920/gasketleak": "mixed",
+  "bes920/slip": "common",
   "bes920/lock": "common",
   "bes920/fast": "common",
   "bes920/slow": "common",
@@ -207,10 +213,11 @@
   "bes920/grindnoise": "none",
   "bes920/refill": "none",
   "bes920/coolflush": "none",
-  "ec260/noflow": "model",
+  "ec260/noflow": "mixed",
   "ec260/airlock": "common",
   "ec260/noise": "common",
   "ec260/gasketleak": "model",
+  "ec260/slip": "common",
   "ec260/lock": "common",
   "ec260/fast": "common",
   "ec260/slow": "common",
@@ -243,6 +250,7 @@
   "ec685/airlock": "common",
   "ec685/noise": "common",
   "ec685/gasketleak": "model",
+  "ec685/slip": "common",
   "ec685/lock": "common",
   "ec685/fast": "common",
   "ec685/slow": "common",
@@ -271,10 +279,11 @@
   "ec685/grindnoise": "none",
   "ec685/refill": "none",
   "ec685/coolflush": "none",
-  "ec9155/noflow": "model",
+  "ec9155/noflow": "mixed",
   "ec9155/airlock": "common",
   "ec9155/noise": "common",
   "ec9155/gasketleak": "model",
+  "ec9155/slip": "common",
   "ec9155/lock": "common",
   "ec9155/fast": "common",
   "ec9155/slow": "common",
@@ -307,6 +316,7 @@
   "e24/airlock": "common",
   "e24/noise": "common",
   "e24/gasketleak": "mixed",
+  "e24/slip": "common",
   "e24/lock": "common",
   "e24/fast": "common",
   "e24/slow": "common",
@@ -339,6 +349,7 @@
   "silvia/airlock": "common",
   "silvia/noise": "common",
   "silvia/gasketleak": "mixed",
+  "silvia/slip": "common",
   "silvia/lock": "common",
   "silvia/fast": "common",
   "silvia/slow": "common",
@@ -371,6 +382,7 @@
   "anna/airlock": "common",
   "anna/noise": "common",
   "anna/gasketleak": "model",
+  "anna/slip": "common",
   "anna/lock": "common",
   "anna/fast": "common",
   "anna/slow": "common",
@@ -403,6 +415,7 @@
   "marax/airlock": "common",
   "marax/noise": "common",
   "marax/gasketleak": "mixed",
+  "marax/slip": "common",
   "marax/lock": "common",
   "marax/fast": "common",
   "marax/slow": "common",
@@ -435,6 +448,7 @@
   "bianca/airlock": "common",
   "bianca/noise": "common",
   "bianca/gasketleak": "mixed",
+  "bianca/slip": "common",
   "bianca/lock": "common",
   "bianca/fast": "common",
   "bianca/slow": "common",
@@ -463,10 +477,11 @@
   "bianca/grindnoise": "none",
   "bianca/refill": "none",
   "bianca/coolflush": "none",
-  "go/noflow": "model",
+  "go/noflow": "mixed",
   "go/airlock": "common",
   "go/noise": "common",
   "go/gasketleak": "model",
+  "go/slip": "common",
   "go/lock": "common",
   "go/fast": "common",
   "go/slow": "common",
@@ -499,6 +514,7 @@
   "appartamento/airlock": "common",
   "appartamento/noise": "common",
   "appartamento/gasketleak": "model",
+  "appartamento/slip": "common",
   "appartamento/lock": "common",
   "appartamento/fast": "common",
   "appartamento/slow": "common",
@@ -531,6 +547,7 @@
   "mini/airlock": "common",
   "mini/noise": "common",
   "mini/gasketleak": "model",
+  "mini/slip": "common",
   "mini/lock": "common",
   "mini/fast": "common",
   "mini/slow": "common",
@@ -563,6 +580,7 @@
   "kes6403/airlock": "common",
   "kes6403/noise": "common",
   "kes6403/gasketleak": "mixed",
+  "kes6403/slip": "common",
   "kes6403/lock": "common",
   "kes6403/fast": "common",
   "kes6403/slow": "common",
@@ -595,6 +613,7 @@
   "kes6551/airlock": "steps",
   "kes6551/noise": "common",
   "kes6551/gasketleak": "mixed",
+  "kes6551/slip": "common",
   "kes6551/lock": "common",
   "kes6551/fast": "common",
   "kes6551/slow": "common",
@@ -2051,9 +2070,9 @@
   },
   "bes450/noflow": {
    "questions": 9,
-   "reasons": 9,
+   "reasons": 10,
    "general": 1,
-   "withPage": 8
+   "withPage": 9
   },
   "bes450/steam": {
    "questions": 8,
@@ -2087,9 +2106,9 @@
   },
   "bes500/noflow": {
    "questions": 6,
-   "reasons": 6,
+   "reasons": 7,
    "general": 0,
-   "withPage": 6
+   "withPage": 7
   },
   "bes500/steam": {
    "questions": 8,
@@ -2123,9 +2142,9 @@
   },
   "bes870/noflow": {
    "questions": 8,
-   "reasons": 8,
+   "reasons": 9,
    "general": 1,
-   "withPage": 7
+   "withPage": 8
   },
   "bes870/steam": {
    "questions": 8,
@@ -2159,9 +2178,9 @@
   },
   "bes878/noflow": {
    "questions": 7,
-   "reasons": 7,
+   "reasons": 8,
    "general": 1,
-   "withPage": 6
+   "withPage": 7
   },
   "bes878/steam": {
    "questions": 8,
@@ -2195,9 +2214,9 @@
   },
   "bes880/noflow": {
    "questions": 6,
-   "reasons": 6,
+   "reasons": 7,
    "general": 1,
-   "withPage": 5
+   "withPage": 6
   },
   "bes880/steam": {
    "questions": 7,
@@ -2231,9 +2250,9 @@
   },
   "bes920/noflow": {
    "questions": 6,
-   "reasons": 6,
+   "reasons": 7,
    "general": 0,
-   "withPage": 6
+   "withPage": 7
   },
   "bes920/steam": {
    "questions": 5,
@@ -2267,8 +2286,8 @@
   },
   "ec260/noflow": {
    "questions": 6,
-   "reasons": 6,
-   "general": 0,
+   "reasons": 7,
+   "general": 1,
    "withPage": 6
   },
   "ec260/steam": {
@@ -2303,9 +2322,9 @@
   },
   "ec685/noflow": {
    "questions": 8,
-   "reasons": 8,
+   "reasons": 9,
    "general": 0,
-   "withPage": 8
+   "withPage": 9
   },
   "ec685/steam": {
    "questions": 6,
@@ -2339,8 +2358,8 @@
   },
   "ec9155/noflow": {
    "questions": 7,
-   "reasons": 7,
-   "general": 0,
+   "reasons": 8,
+   "general": 1,
    "withPage": 7
   },
   "ec9155/steam": {
@@ -2375,9 +2394,9 @@
   },
   "e24/noflow": {
    "questions": 6,
-   "reasons": 6,
+   "reasons": 7,
    "general": 0,
-   "withPage": 6
+   "withPage": 7
   },
   "e24/steam": {
    "questions": 5,
@@ -2417,8 +2436,8 @@
   },
   "silvia/noflow": {
    "questions": 6,
-   "reasons": 9,
-   "general": 1,
+   "reasons": 10,
+   "general": 2,
    "withPage": 8
   },
   "anna/nopower": {
@@ -2483,9 +2502,9 @@
   },
   "marax/noflow": {
    "questions": 6,
-   "reasons": 6,
+   "reasons": 7,
    "general": 0,
-   "withPage": 6
+   "withPage": 7
   },
   "marax/steam": {
    "questions": 3,
@@ -2519,9 +2538,9 @@
   },
   "bianca/noflow": {
    "questions": 5,
-   "reasons": 6,
+   "reasons": 7,
    "general": 0,
-   "withPage": 6
+   "withPage": 7
   },
   "bianca/steam": {
    "questions": 3,
@@ -2555,8 +2574,8 @@
   },
   "go/noflow": {
    "questions": 5,
-   "reasons": 5,
-   "general": 0,
+   "reasons": 6,
+   "general": 1,
    "withPage": 5
   },
   "go/steam": {
@@ -2597,9 +2616,9 @@
   },
   "appartamento/noflow": {
    "questions": 6,
-   "reasons": 8,
+   "reasons": 9,
    "general": 0,
-   "withPage": 8
+   "withPage": 9
   },
   "mini/nopower": {
    "questions": 6,
@@ -2627,9 +2646,9 @@
   },
   "mini/noflow": {
    "questions": 4,
-   "reasons": 4,
+   "reasons": 5,
    "general": 0,
-   "withPage": 4
+   "withPage": 5
   },
   "mini/steam": {
    "questions": 3,
@@ -2663,9 +2682,9 @@
   },
   "kes6403/noflow": {
    "questions": 7,
-   "reasons": 7,
+   "reasons": 8,
    "general": 0,
-   "withPage": 7
+   "withPage": 8
   },
   "kes6403/steam": {
    "questions": 5,
@@ -2699,9 +2718,9 @@
   },
   "kes6551/noflow": {
    "questions": 6,
-   "reasons": 6,
+   "reasons": 7,
    "general": 0,
-   "withPage": 6
+   "withPage": 7
   },
   "kes6551/steam": {
    "questions": 7,
