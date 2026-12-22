@@ -287,6 +287,10 @@
       list ? el('details', { className: 'all rest', open: true }, el('summary', { textContent: list[st.lang][0] }), risks(list, entry()), el('ol', {}, ...list[st.lang][2].map((s, i) => el('li', {}, el('b', { textContent: i + 1 }), draws(list.zh[2][i], list.id), el('span', { textContent: s }))))) : null,
       glossary(L.words(st.cat, [...d, ...(list ? list[st.lang][2] : [])].join(' '), li()))].filter(Boolean));
   }
+  // Records from repair events (real.js). They are read only and never change the answer. Back returns to where the reader was.
+  const Real = window.AtlasReal;
+  function openReal(g) { if (guided() && take()) return showStop(); stopWeb(); const { view, id, step, trail, hits, part, auto, spot } = st; Object.assign(st, { view: 'real', real: { g, r: '' }, id: null, was: { view, id, step, trail, hits, part, auto, spot } }); draw(); const h = $('out').querySelector('h2'); h.focus({ preventScroll: true }); if (narrow.matches) h.scrollIntoView({ block: 'start' }); else $('out').scrollIntoView({ block: 'start' }); }
+  function closeReal() { Object.assign(st, st.was); draw(); const b = $('back') || $('q'); b.focus({ preventScroll: true }); $('scroll').scrollTop = 0; }
   function drawOut() {
     const o = $('out'); o.textContent = '';
     if (st.view === 'danger') {
@@ -302,6 +306,7 @@
       if (alt) return o.append(el('p', { textContent: t('guesst') }), alt);
       return o.append(el('h2', { textContent: t('nothing') }), el('p', { textContent: t('nothingt') }), listOf(common()));
     }
+    if (st.view === 'real') return o.append(Real.page(st.lang, st.real, closeReal));
     if (st.view === 'works') return drawWorks(o);
     if (st.view === 'need') return o.append(el('p', { textContent: t('need') }));
     if (st.view === 'list') {
@@ -310,7 +315,7 @@
       // Warning lights are picked by their symbol. Everything else is one tap further, so nothing depends on finding the right words.
       const has = id => KB().some(e => e.id === id), lamps = st.cat === 'car' ? L.LAMPS.filter(has) : [], top = ids.filter(id => !lamps.includes(id)), rest = KB().map(e => e.id).filter(id => !lamps.includes(id) && !top.includes(id));
       return o.append(...[worksBox(), lamps.length && el('h2', { textContent: t('lampq') }), lamps.length && listOf(lamps, openEntry, 'lamps'), el('h2', { textContent: t('all') }), listOf(top),
-        rest.length && el('details', { className: 'every', open: !!st.every, ontoggle: x => { st.every = x.target.open; } }, el('summary', { textContent: t('every') + (st.lang === 'zh' ? '（还有 ' + rest.length + ' 个）' : ' (' + rest.length + ' more)') }), listOf(rest))].filter(Boolean));
+        rest.length && el('details', { className: 'every', open: !!st.every, ontoggle: x => { st.every = x.target.open; } }, el('summary', { textContent: t('every') + (st.lang === 'zh' ? '（还有 ' + rest.length + ' 个）' : ' (' + rest.length + ' more)') }), listOf(rest)), st.cat === 'coffee' && Real.entry(st.lang, openReal)].filter(Boolean));
     }
     if (st.view === 'entry' || st.view === 'solved' || st.view === 'hand') {
       const e = entry(), d = e[st.lang], n = d[2].length;
@@ -344,6 +349,7 @@
       }
       const rest = st.hits.filter(x => x !== st.id);
       if (st.view === 'entry' && rest.length) o.append(el('div', { className: 'rest' }, el('h2', { textContent: t('also') }), listOf(rest)));
+      const real = st.view === 'entry' && st.cat === 'coffee' && Real.brief(e.id, st.lang, openReal); if (real) o.append(real);
       const flag = el('span', { className: 'soft', role: 'status' }), S = A().S, CHECKED = A().CHECKED, links = el('p', {}, el('b', { textContent: t('src') + (st.lang === 'zh' ? '：' : ': ') }));
       (f ? F.sourcesOf(f) : e.src).forEach((k, i) => links.append(i ? ' · ' : '', el('a', { href: S[k][1], target: '_blank', rel: 'noopener', textContent: S[k][0] })));
       links.append(st.lang === 'zh' ? '（' + t('chk') + ' ' + CHECKED + '）' : ' (' + t('chk') + ' ' + CHECKED + ')');
