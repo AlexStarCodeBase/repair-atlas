@@ -309,7 +309,7 @@
   }
   // Parts grouped by what they do for the user, for the zoomed-out drawing. The first part is the one the line points at.
   // This says nothing about how water or wiring runs inside a machine: the manuals do not show that.
-  // A section that offers systemsOf(model) gets names by distance and "show only this"; one without it (cars, for now) works as before.
+  // A section that offers systemsOf(model) gets names by distance and "show only this"; one without it keeps the plain part names.
   const SYSTEMS = [
     { id: 'water', zh: '供水', en: 'Water supply', parts: ['tank', 'pump'] },
     { id: 'heat', zh: '加热', en: 'Heating', parts: ['boiler'] },

@@ -240,8 +240,8 @@
       tip: puff('wand', 'soak', ['steam.tip'], ['关上蒸汽，把喷嘴泡在一杯热水里，等奶渍变软。', '用湿布擦净，对着接水盘短放一下蒸汽，再试。小心烫伤。'], ['Close the steam and stand the tip in a cup of hot water until the dried milk softens.', 'Wipe it with a damp cloth, give a short burst into the drip tray and try again. Mind the heat.'], [[...WEAK, 'hand']])
     })]
   };
-  const FLOWS = {};
-  for (const [key, [manual, f]] of Object.entries(MACHINES)) FLOWS[key] = Object.assign(f, { manual });
+  const FLOWS = {}, add = list => { for (const [key, [manual, f]] of Object.entries(list)) FLOWS[key] = Object.assign(f, { manual }); };
+  add(MACHINES);   // cars-flows.js adds the cars
   const flowOf = (model, id) => FLOWS[model + '/' + id] || null;
   // The links behind one check, and every source a whole guided check rests on.
   const whyOf = (f, id) => f.nodes[id].why.map(w => R.link4(w, f.manual));
@@ -262,6 +262,6 @@
     }
     return out;
   }
-  const api = { FLOWS, flowOf, whyOf, sourcesOf, walk, facts };
+  const api = { FLOWS, add, flowOf, whyOf, sourcesOf, walk, facts };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasFlows = api;
 })(typeof self !== 'undefined' ? self : this);
