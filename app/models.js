@@ -31,6 +31,7 @@
   src('go', 'Profitec: GO manual', 'https://cdn.shopify.com/s/files/1/0487/2015/0691/files/ba_go.pdf');
   src('gospec', 'Whole Latte Love: Profitec GO', 'https://www.wholelattelove.com/collections/single-boiler-espresso-machines/products/profitec-go-espresso-machine-black');
   src('rocket', 'Rocket: manual covering Appartamento', 'https://support.wholelattelove.com/hc/en-us/article_attachments/360102439874');
+  src('rockettca', 'Rocket: Appartamento and Appartamento TCA manual', 'https://cdn.shopify.com/s/files/1/0079/0665/6292/files/Appartamento-TCA-Manual.pdf');
   src('rocketspec', 'Whole Latte Love: Appartamento', 'https://wholelattelove.com/products/rocket-espresso-appartamento');
   src('rocketscg', 'Seattle Coffee Gear: Appartamento guide', scg + 'pages/product-resources/rocket-espresso-appartamento-espresso-machine-product-guide');
   src('mini', 'La Marzocco: Linea Mini manual', 'https://lamarzocco.com/ie/en/wp-content/uploads/2023/06/MAN.12.0.1_LINEAMINI.pdf');

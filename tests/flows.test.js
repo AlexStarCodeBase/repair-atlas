@@ -1,12 +1,12 @@
 // node tests/flows.test.js — guided checks: every path ends, nothing stale survives a changed answer, and each check has a source.
-const F = require('../app/flows.js'), A = require('../app/models.js'), X = require('../app/pics.js');
+const F = require('../app/flows.js'), A = require('../app/models.js'), X = require('../app/pics.js'), R = require('../app/relations.js');
 let n = 0, bad = 0, paths = 0; const ok = (c, ...x) => { n++; if (!c) { bad++; console.log('FAIL', ...x); } };
 for (const [key, f] of Object.entries(F.FLOWS)) {
   const [model, id] = key.split('/'), m = A.modelOf(model), kb = A.kbFor(model), parts = A.partsOf(m), used = new Set();
   ok(m && kb.find(e => e.id === id), key, 'no such model or entry');
   ok(parts.includes(f.seen[0]) && f.seen[1] && f.seen[2], key, 'place where the symptom shows');
   for (const [k, x] of Object.entries(f.nodes)) {
-    ok(parts.includes(x.part), k, 'part not on machine'); ok(X.D[x.pic], k, 'no drawing'); ok(A.S[x.from], k, 'no source'); ok(!x.list || kb.find(e => e.id === x.list), k, 'list');
+    ok(parts.includes(x.part), k, 'part not on machine'); ok(X.D[x.pic], k, 'no drawing'); ok(!x.from && x.why.length && F.whyOf(f, k).every(w => w && A.S[w.src] && parts.includes(w.from) && parts.includes(w.to)), key, k, 'no checked link for this manual'); ok(!x.list || kb.find(e => e.id === x.list), k, 'list');
     ok(x.zh.length === 2 && x.en.length === 2, k, 'text'); ok(new Set(x.to.map(o => o[0])).size === x.to.length && x.to.length <= 3, k, 'answers');
     ok(x.to.every(o => o[1] && o[2] && (f.nodes[o[3]] || ['solved', 'hand'].includes(o[3]))), k, 'answer leads nowhere');
     ok(x.to.every(o => !o[4] || o[4].length === 2), k, 'note text');
@@ -25,5 +25,16 @@ for (const [key, f] of Object.entries(F.FLOWS)) {
 const f = F.flowOf('bes450', 'noflow'), long = [['tank', 'yes'], ['blink', 'yes'], ['reseat', 'flash']];
 ok(F.walk(f, long).at === 'hand' && /没检测到/.test(F.facts(f, long, 0).maybe), 'no water detected');
 const cut = F.walk(f, [['tank', 'yes'], ['blink', 'no'], ['reseat', 'flash']]); ok(cut.at === 'bare' && cut.trail.length === 2 && F.facts(f, cut.trail, 0).maybe === null, 'stale answer kept');
-ok(F.flowOf('bes500', 'noflow') === null && F.flowOf('', 'noflow') === null, 'flow used for another machine');
+ok(F.flowOf('ec260', 'noflow') === null && F.flowOf('', 'noflow') === null, 'flow used for a machine whose manual does not cover it');
+// Links: known kinds, both languages, a source for each manual named, and nothing unchecked gets out.
+for (const [id, r] of Object.entries(R.LINKS)) {
+  ok(R.TYPES.includes(r.type) && A.PARTS[r.from] && A.PARTS[r.to] && r.zh && r.en && !r.tech, id, 'link'); ok(Object.keys(r.at).length || A.S[r.general], id, 'no source'); ok(Object.entries(r.at).every(([k, p]) => A.S[k] && p > 0), id, 'source or page');
+  ok(Object.values(F.FLOWS).some(f => Object.values(f.nodes).some(n => n.why.includes(id))), id, 'link not used by any check');
+}
+ok(R.link4('steam.tank', 'BES920') === null && R.link4('noflow.flash', 'BES500') === null, 'link shown for a manual that does not say it');
+ok(R.link4('x', 'BES450', { x: { ...R.LINKS['noflow.tank'], checked: null } }) === null, 'unchecked link shown');
+// Steam: strong steam with poor foam is not sent to the tank, and only machines with a listed cause are sent to descale.
+const s = F.flowOf('bes450', 'steam'); ok(F.walk(s, [['look', 'strong'], ['milk', 'no']]).at === 'purge' && F.walk(s, [['look', 'weak'], ['tank', 'yes']]).at === 'ready', 'steam order');
+ok(!F.flowOf('bes920', 'steam').nodes.scale && !F.flowOf('bes920', 'noflow').nodes.clean && !F.flowOf('e24', 'steam').nodes.scale, 'descale sent where the manual does not list it');
+ok(['ec260', 'ec685', 'ec9155', 'bianca', 'marax', 'mini', 'kes6403', 'kes6551'].every(m => !F.flowOf(m, 'steam')), 'steam check without a manual that covers it');
 console.log(paths + ' paths, ' + n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);
