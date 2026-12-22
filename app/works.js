@@ -95,20 +95,11 @@
   // [step, facts to choose from, box, flows that run]
   const MODES = {
     brew: { steps: [['brew.tank'], ['heat.jet', 'heat.coil', 'heat.dual', 'heat.off', 'heat.on', 'heat.pid', 'heat.auto', 'heat.lights', 'heat.bar', 'heat.ready', 'heat.blink'], ['start.cup', 'start.touch', 'start.button', 'start.pump', 'start.lever', 'start.paddle', 'start.dial', 'start.ok', 'start.press'], ['pump.hum', 'pump.two', 'pump.wait', 'pump.lamp', 'pump.fill', 'pump.switch', 'pump.heater', 'pump.has'], ['soft'], ['gauge'], ['out.grind', 'out.cup'], ['stop.auto', 'stop.button', 'stop.pump', 'stop.lever', 'stop.paddle', 'stop.dial', 'stop.dose']],
-      box: ['tank', 'boiler', 'control', 'pump', 'group', 'group', 'porta', 'control'], lit: [[], [], ['signal'], ['signal', 'in'], ['signal', 'in', 'out'], ['signal', 'in', 'out'], ['signal', 'in', 'out', 'end'], []], end: 'group' },
+      box: ['tank', 'boiler', 'control', 'pump', 'group', 'group', 'porta', 'control'], lit: [[], [], ['signal'], ['signal', 'in'], ['signal', 'in', 'out'], ['signal', 'in', 'out'], ['signal', 'in', 'out', 'end'], []], end: 'group', order: ['control', 'tank', 'pump', 'boiler', 'group', 'porta'], always: ['group'], flows: { in: ['tank', 'pump'] } },
     steam: { steps: [['steam.water'], ['switch.button', 'switch.dial', 'switch.turn', 'switch.blink'], ['hot.wait', 'hot.steady', 'hot.light', 'hot.off', 'hot.over', 'hot.own', 'hot.bar', 'hot.lights', 'hot.ready', 'hot.moment'], ['open.button', 'open.dial', 'open.touch', 'open.lever', 'open.knob', 'open.turn', 'open.dial2', 'open.start'], ['steam.hum'], ['steam.wet'], ['milk.hot'], ['after.auto', 'after.wipe', 'after.drip', 'after.refill', 'after.cool', 'after.water', 'after.cloth', 'after.blink', 'after.wait']],
-      box: ['tank', 'control', 'boiler', 'control', 'pump', 'wand', 'milk', 'wand'], lit: [[], ['signal'], ['signal'], ['signal'], ['signal', 'in'], ['signal', 'in', 'out'], ['signal', 'in', 'out', 'end'], []], end: 'wand' }
+      box: ['tank', 'control', 'boiler', 'control', 'pump', 'wand', 'milk', 'wand'], lit: [[], ['signal'], ['signal'], ['signal'], ['signal', 'in'], ['signal', 'in', 'out'], ['signal', 'in', 'out', 'end'], []], end: 'wand', order: ['control', 'tank', 'pump', 'boiler', 'wand', 'milk'], always: ['wand'], flows: { in: ['tank', 'pump'] } }
   };
-  // General advice that is not from this model's manual stays out: the drawing claims only what the manual says.
-  const say = (id, manual) => R.link4(id, manual, FACTS) || [R.link4(id, manual)].find(x => x && !x.general);
 
-  // The normal steps for one model, or null when no manual covers it.
-  function modeOf(model, mode) {
-    const manual = MANUAL[model], m = MODES[mode]; if (!manual || !m) return null;
-    const steps = m.steps.map((ids, i) => { const id = ids.find(x => say(x, manual)); return id ? Object.assign({ head: FACTS[id].head, part: FACTS[id].part, box: m.box[i], lit: m.lit[i] }, say(id, manual)) : null; }).filter(Boolean);
-    const boxes = ['control', 'tank', 'pump', 'boiler', m.end, mode === 'brew' ? 'porta' : 'milk'].filter(b => b === m.end || steps.some(s => s.box === b)), has = f => f !== 'in' || boxes.includes('tank') && boxes.includes('pump');
-    return { manual, mode, boxes, end: m.end, steps: steps.map(s => Object.assign(s, { lit: s.lit.filter(has) })) };
-  }
 
   // What if one thing went wrong. The key is the link that says it can cause the symptom; without that link for this manual it is not offered.
   // box = where it is assumed; then = [box, what happens there]; signs = links that say what else you would notice; entry = the answers to open for a real problem.
@@ -133,15 +124,32 @@
     'steam.tank': weak('tank', '水箱空了或没装好', 'Tank empty or not seated'), 'steam.empty': weak('tank', '水箱空了', 'Tank empty'), 'steam.boiler': weak('boiler', '锅炉里的水用完了', 'Boiler has run dry'),
     'steam.heat': weak('boiler', '还没热好', 'Not hot yet'), 'steam.rest': weak('boiler', '刚用了很多蒸汽', 'Steam just used heavily'), 'steam.tip': weak('wand', '喷嘴堵了', 'Blocked tip'), 'steam.scale': weak('boiler', '水垢太多', 'Too much scale'), 'steam.dirty': foam('奶泡器脏了', 'Dirty frother'), 'steam.cold': foam('牛奶不够凉', 'Milk not cold enough', 'milk'), 'steam.setting': foam('旋钮停在 HOT MILK', 'Dial left on HOT MILK'), 'steam.off': weak('control', '蒸汽锅炉被关掉了', 'Steam boiler switched off')
   };
-  const faultsOf = (model, mode) => Object.keys(FAULTS).filter(id => FAULTS[id].mode === mode && modeOf(model, mode) && say(id, MANUAL[model]));
-  // One fault followed through the drawing. It goes only as far as the manual says; every other box is 'unknown', never 'fine'.
-  function simulate(model, id) {
-    const f = FAULTS[id], manual = MANUAL[model], why = f && manual && say(id, manual), m = f && modeOf(model, f.mode); if (!why || !m) return null;
-    const state = {}; for (const b of m.boxes) state[b] = f.then[b] ? { kind: 'effect', text: f.then[b] } : { kind: 'unknown' };
-    state[f.box] = Object.assign({ kind: 'assumed' }, f.then[f.box] ? { text: f.then[f.box] } : {});
-    const result = x => FAULTS[x].see || FAULTS[x].entry;
-    return { id, mode: f.mode, box: f.box, name: f.name, why, state, signs: f.signs.map(s => say(s, manual)).filter(Boolean), see: result(id), same: faultsOf(model, f.mode).filter(x => x !== id && result(x) === result(id)), entry: f.entry };
+
+  // Turns one set of tables into the functions the page uses. cars-works.js brings its own tables.
+  // general = links from a general source may be used, because the page marks them; without it the drawing claims only what the manual says.
+  // A fact's label renames its box for the cars it covers.
+  // MODES[x].order = the boxes of its drawing, .always = those shown even without a step, .flows = { flow: [from box, to box] }.
+  function make({ FACTS, MODES, FAULTS, MANUAL, general = false, ...more }) {
+    const say = (id, manual) => R.link4(id, manual, FACTS) || [R.link4(id, manual)].find(x => x && (general || !x.general));
+    // The normal steps for one model, or null when no manual covers it.
+    function modeOf(model, mode) {
+      const manual = MANUAL[model], m = MODES[mode]; if (!manual || !m || m.only && !m.only(model)) return null;
+      const steps = m.steps.map((ids, i) => { const id = ids.find(x => say(x, manual)); return id ? Object.assign({ head: FACTS[id].head, part: FACTS[id].part, box: m.box[i], lit: m.lit[i] }, say(id, manual)) : null; }).filter(Boolean);
+      const boxes = m.order.filter(b => m.always.includes(b) || steps.some(s => s.box === b)), has = f => !m.flows[f] || m.flows[f].every(b => boxes.includes(b));
+      const names = {}; for (const s of steps) if (FACTS[s.id] && FACTS[s.id].label) names[s.box] = FACTS[s.id].label;
+      return { manual, mode, boxes, names, end: m.end, steps: steps.map(s => Object.assign(s, { lit: s.lit.filter(has) })) };
+    }
+    const faultsOf = (model, mode) => Object.keys(FAULTS).filter(id => FAULTS[id].mode === mode && modeOf(model, mode) && say(id, MANUAL[model]));
+    // One fault followed through the drawing. It goes only as far as the manual says; every other box is 'unknown', never 'fine'.
+    function simulate(model, id) {
+      const f = FAULTS[id], manual = MANUAL[model], why = f && manual && say(id, manual), m = f && modeOf(model, f.mode); if (!why || !m) return null;
+      const state = {}; for (const b of m.boxes) state[b] = f.then[b] ? { kind: 'effect', text: f.then[b] } : { kind: 'unknown' };
+      state[f.box] = Object.assign({ kind: 'assumed' }, f.then[f.box] ? { text: f.then[f.box] } : {});
+      const result = x => FAULTS[x].see || FAULTS[x].entry;
+      return { id, mode: f.mode, box: f.box, name: f.name, why, state, signs: f.signs.map(s => say(s, manual)).filter(Boolean), same: faultsOf(model, f.mode).filter(x => x !== id && result(x) === result(id)), entry: f.entry, see: result(id) };
+    }
+    return { FACTS, MODES, FAULTS, MANUAL, ...more, modeOf, faultsOf, simulate, modesOf: model => Object.keys(MODES).filter(k => modeOf(model, k)) };
   }
-  const api = { FACTS, MODES, FAULTS, MANUAL, modeOf, faultsOf, simulate, modesOf: model => Object.keys(MODES).filter(k => modeOf(model, k)) };
+  const api = Object.assign(make({ FACTS, MODES, FAULTS, MANUAL }), { make });
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasWorks = api;
 })(typeof self !== 'undefined' ? self : this);

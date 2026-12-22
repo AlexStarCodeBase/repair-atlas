@@ -206,12 +206,12 @@
   function openEntry(id) { stopWeb(); if (guided() && take()) return showStop(); if (stopped()) return draw(); if (!inStep()) keepView(0); st.id = id; st.step = 0; st.trail = []; st.notes = []; st.draft = ''; st.view = 'entry'; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } draw(); }
 
   // How a machine works, and what would change if something failed (works.js). What is simulated stays in st.work and never reaches a check or its record.
-  const K = window.AtlasWorks, V = window.AtlasWorksView, modes = () => st.cat === 'coffee' ? K.modesOf(st.model) : [];
-  function openWorks(mode) { stopWeb(); if (stopped()) return draw(); endSolo(); const at = st.part ? K.modeOf(st.model, mode).steps.findIndex(s => s.part === st.part) : 0; keepView(0); st.view = 'works'; st.work = { mode, at: Math.max(0, at), fault: null }; draw(); $('back').focus({ preventScroll: true }); $('scroll').scrollTop = 0; if (narrow.matches) reveal(); }
+  const KS = { coffee: window.AtlasWorks, car: window.CarWorks }, V = window.AtlasWorksView, modes = () => KS[st.cat].modesOf(st.model), modeName = m => ((KS[st.cat].T || V.T)[st.lang]).modes[m];
+  function openWorks(mode) { stopWeb(); if (stopped()) return draw(); endSolo(); const at = st.part ? KS[st.cat].modeOf(st.model, mode).steps.findIndex(s => s.part === st.part) : 0; keepView(0); st.view = 'works'; st.work = { mode, at: Math.max(0, at), fault: null }; draw(); $('back').focus({ preventScroll: true }); $('scroll').scrollTop = 0; if (narrow.matches) reveal(); }
   function closeWorks() { V.stop(); Object.assign(st, { view: 'list', work: null, show: null }); draw(); backView(0); const b = $('out').querySelector('.wk-open button'); b && b.focus({ preventScroll: true }); }
-  const worksBox = () => { if (st.cat !== 'coffee') return null; const w = V.T[st.lang], list = st.model ? modes().map(m => { const b = btn(w.modes[m], () => openWorks(m)); b.dataset.works = m; return b; }) : [btn(w.pick, () => $('swap').click())]; return list.length ? el('div', { className: 'chips wk-open' }, ...list) : null; };
+  const worksBox = () => { const w = V.T[st.lang], list = st.model ? modes().map(m => { const b = btn(modeName(m), () => openWorks(m)); b.dataset.works = m; return b; }) : [btn(w.pick, () => $('swap').click())]; return list.length ? el('div', { className: 'chips wk-open' }, ...list) : null; };
   function drawWorks(o) {
-    V.draw(o, { ...st.work, lang: st.lang, model: st.model, el, svg, sources: A().S, back: closeWorks, has: id => KB().some(e => e.id === id), open: id => { st.work = null; openEntry(id); },
+    V.draw(o, { ...st.work, works: KS[st.cat], lang: st.lang, model: st.model, el, svg, sources: A().S, back: closeWorks, has: id => KB().some(e => e.id === id), open: id => { st.work = null; openEntry(id); },
       save: (w, again) => { st.work = w; if (again) { draw(); const b = $('out').querySelector('[data-mode=' + w.mode + ']'); b && b.focus({ preventScroll: true }); } },
       show: id => { const p = partsOf(mod()).includes(id) ? id : null; if (p === st.show) return; st.show = p; aimed = st.cat + showing() + false; if (scene3) { scene3.focus(showing()); scene3.sync(); } } });
   }
@@ -219,7 +219,7 @@
   // A drawing of the problem as the reader sees it, so it can be found without knowing any names.
   const drawn = (html, cls) => { const s = html && el('template', { innerHTML: html }).content.firstChild; return s ? el('span', { className: cls, ariaHidden: 'true' }, s) : null; }, shot = (c, id, right) => drawn(L.look(c, seen(c, id), right), 'shot');
   // A machine with no pressure gauge is shown thin, fast coffee instead of a needle.
-  const seen = (c, id) => c === 'coffee' && id === 'lowp' && c === st.cat && mod() && !partsOf(mod()).includes('gauge') ? 'fast' : id;
+  const seen = (c, id) => c === 'coffee' && id === 'lowp' && c === st.cat && mod() && !partsOf(mod()).includes('gauge') ? 'fast' : c === 'car' && id === 'nostart' && c === st.cat && mod() && mod().ev ? 'evstart' : id;
   const listOf = (ids, open = openEntry, cls = '') => el('div', { className: 'pick ' + cls }, ...ids.map(id => { const e = KB().find(x => x.id === id); return el('button', { type: 'button', onclick: () => open(id) }, ...[shot(st.cat, id), el('span', { className: 'name', textContent: e[st.lang][0] }), el('span', { className: 'where' }, circle(no(e.parts[0])), pn(e.parts[0]))].filter(Boolean)); }));
   const searchLink = () => el('a', { href: 'https://www.google.com/search?q=' + encodeURIComponent((mod() ? mod().full + ' ' : '') + P().query[li()] + (st.part ? pn(st.part) + ' ' : '') + st.q), target: '_blank', rel: 'noopener', textContent: t('open') });
   function record() {
@@ -278,12 +278,12 @@
     const n = f.nodes[w.at], d = n[st.lang], g = t('guide'), S = A().S, why = F.whyOf(f, w.at), list = n.list && KB().find(e => e.id === n.list);
     const wet = () => { stopWeb(); Object.assign(st, { view: 'danger', kind: 'wet', from: st.cat }); showStop(); };
     const pick = a => a[3] === 'stop' ? () => { if (take()) showStop(); else wet(); } : a[3].startsWith('goto:') ? () => { openEntry(a[3].slice(5)); const s = document.querySelector('.step-card'); s && s.focus({ preventScroll: true }); } : go(() => { keepView(st.trail.length + 1); st.trail = [...st.trail, [w.at, a[0]]]; if (['solved', 'hand'].includes(a[3])) st.view = a[3]; });
-    const goal = n.kind === 'do' && L.look(st.cat, st.id, true);
+    const goal = n.kind === 'do' && L.look(st.cat, seen(st.cat, st.id), true);
     o.append(...[el('div', { className: 'step-card', tabIndex: -1 }, n.shots ? null : el('div', { className: 'show' + (goal ? ' two' : '') }, el('div', { className: 'pic', ariaHidden: 'true' }, el('template', { innerHTML: X.draw(n.pic, d[0]) }).content.firstChild), goal ? el('div', { className: 'pic goal', ariaHidden: 'true' }, shot(st.cat, st.id, true), el('b', { textContent: t('done') })) : null),
         el('div', {}, el('p', { className: 'count' }, g[n.kind](st.trail.length + 1)), el('ul', { className: 'spots' }, el('li', { className: 'saw' }, seenAs(), el('b', {}, circle(no(shownAt())), pn(shownAt()))), el('li', {}, g.now, el('b', {}, circle(no(n.part)), pn(n.part)))), marked('p', 'head', d[0]), rows(G.cut(d[1])))),
       el('div', { className: 'chips act pickone' + (n.shots ? ' shots' : '') }, ...n.to.map(a => { const b = btn(a[1 + li()], pick(a)); if (n.shots) b.prepend(drawn(X.draw(n.shots[a[0]], ''), 'shot')); return b; }), el('p', { className: 'short', textContent: t('legal2') })),
       // Why this part, though the problem shows somewhere else.
-      el('p', { className: 'soft why-here' }, el('b', { textContent: g.why }), ...why.flatMap(x => [x.text[li()] + (st.lang === 'zh' ? '（' : ' ('), el('a', { href: S[x.src][1], target: '_blank', rel: 'noopener', textContent: S[x.src][0] + (x.page ? g.page(x.page) : '') }), st.lang === 'zh' ? '）' : ') '])),
+      el('p', { className: 'soft why-here' }, el('b', { textContent: g.why }), ...why.flatMap(x => [x.text[li()] + (st.lang === 'zh' ? '（' : ' ('), el('a', { href: S[x.src][1], target: '_blank', rel: 'noopener', textContent: S[x.src][0] + (x.page ? g.page(x.page) : '') }), x.general && st.cat === 'car' ? V.T[st.lang].general : '', st.lang === 'zh' ? '）' : ') '])),
       // Say so when the reason does not come from this model's own maker.
       st.cat === 'coffee' && why.some(x => x.general) ? el('p', { className: 'soft general', textContent: g[why.every(x => x.general) ? 'all' : 'some'] }) : null,
       el('div', { className: 'chips' }, st.trail.length ? btn(g.back, back, 'text') : null, st.trail.length ? btn(g.over, go(() => { st.trail = []; }), 'text') : null,
@@ -370,7 +370,7 @@
       const e = entry(), d = e[st.lang], n = d[2].length;
       const back = btn(t('other2'), leave, 'text'); back.id = 'back'; back.prepend(svg('M10 3L5 8l5 5', 16));
       const why = el('div', { className: 'why' }, pic('note', 22), marked('span', '', d[1]));
-      o.append(...[back, el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' && (st.step || st.trail.length) ? null : el('p', { className: 'basis' + (e.own || flow() ? ' own' : ''), textContent: t(flow() && st.cat === 'coffee' && Object.keys(flow().nodes).some(k => F.whyOf(flow(), k).some(x => x.general)) ? 'mixed' : e.own || flow() ? 'own' : !st.model ? 'gen0' : e.filled ? 'genf' : 'gen') }), flow() || st.view === 'entry' && (st.step || low.matches) ? null : why].filter(Boolean));
+      o.append(...[back, el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' && (st.step || st.trail.length) ? null : el('p', { className: 'basis' + (e.own || flow() ? ' own' : ''), textContent: t(flow() && Object.keys(flow().nodes).some(k => F.whyOf(flow(), k).some(x => x.general)) ? 'mixed' : e.own || flow() ? 'own' : !st.model ? 'gen0' : e.filled ? 'genf' : 'gen') }), flow() || st.view === 'entry' && (st.step || low.matches) ? null : why].filter(Boolean));
       const f = flow(), go = f => () => { if (guided() && take()) return showStop(); f(); draw(); const s = document.querySelector('.step-card') || $('back'); s && s.focus({ preventScroll: true }); if (narrow.matches) { if (s && s.id !== 'back') s.scrollIntoView({ block: 'center' }); return; }
         // On a computer the answers stay at the bottom of the panel. Start at the top, and move on only if they would cover the question.
         $('scroll').scrollTop = 0; fitStep(); const bar = $('out').querySelector('.act'); if (bar && s.getBoundingClientRect().bottom > bar.getBoundingClientRect().top) s.scrollIntoView({ block: 'start' }); };

@@ -33,9 +33,10 @@ for f in tests/*.test.js; do node "$f"; done
 - `app/match.js`: finds answers by meaning when the exact words do not match; the reader always picks
 - `app/steps.js`: turns each step into a picture, short lines and the part to light up, without changing the words
 - `app/flows.js`: guided checks that ask one question at a time: no water, weak steam, a leaking handle and water underneath, on all 19 coffee machines. Steps rest on the model's own manual or its maker's help pages first. Where those say nothing, a general source is used and the page marks the step as general
-- `app/cars-flows.js`: the guided checks for cars: will not start (34 of the 40 cars; gas or 12 V battery only) and tire pressure light (all 40 cars, electric ones too); anything beyond owner steps goes to a shop
+- `app/cars-flows.js`: the guided checks for cars: will not start (all 40 cars; the two electric ones have their own version, "dead or will not shift to Drive"; gas or 12 V battery only) and tire pressure light (all 40 cars, electric ones too); anything beyond owner steps goes to a shop
 - `app/relations.js`: why a check looks at a part, with the manual page that says so
 - `app/works.js`, `app/works-view.js`, `app/works.css`: how a machine works, step by step, and a "what if" simulation next to it, for all 19 coffee machines. Pipes inside are never drawn, and a simulation stops where the manual says nothing
+- `app/cars-works.js`: the same for all 40 cars: how a gasoline car starts (38), how an electric car drives off (2), and how the car knows a tire is low (40). A sentence from a general source says that it is not from the model's manual
 - `app/decide.js`, `app/decide-view.js`, `app/decide.css`: "Repair or replace?" for every machine and car. Danger comes first, then the warranty, then the free checks, then the costs the reader fills in. It also makes a repair record the reader can edit, copy, download or keep in the browser. Nothing is uploaded
 - `app/pics.js`: our own simple drawing for every step
 - `app/cases.js`, `app/real.js`: real repair records for coffee machines, and the page that shows them
@@ -48,7 +49,7 @@ Found a wrong step? [Open an issue](https://github.com/AlexStarCodeBase/repair-a
 
 ## 中文说明
 
-Repair Atlas 是一个 3D 维修自查工具，目前有咖啡机和汽车两个版块。选择型号，点击出问题的零件，用中文或英文描述问题，再按步骤排查。也可以直接看图找问题，包括汽车仪表盘上的警告灯；步骤里的生词旁边有配图解释。每个答案都附来源链接。40 款车里有 34 款可以逐步排查“打不着火”，40 款都可以逐步排查“胎压灯亮”。在电脑上，图上先显示各个系统，拉近后显示零件，也可以单独看一个零件或系统。页面默认显示英文，点右上角的“中文”即可切换，下次打开会记住。
+Repair Atlas 是一个 3D 维修自查工具，目前有咖啡机和汽车两个版块。选择型号，点击出问题的零件，用中文或英文描述问题，再按步骤排查。也可以直接看图找问题，包括汽车仪表盘上的警告灯；步骤里的生词旁边有配图解释。每个答案都附来源链接。40 款车都可以逐步排查“打不着火”（纯电车是“没反应或挂不了挡”）和“胎压灯亮”，也都有工作原理演示和故障模拟。在电脑上，图上先显示各个系统，拉近后显示零件，也可以单独看一个零件或系统。页面默认显示英文，点右上角的“中文”即可切换，下次打开会记住。
 
 **[打开 Repair Atlas](https://alexstarcodebase.github.io/repair-atlas/)**
 
