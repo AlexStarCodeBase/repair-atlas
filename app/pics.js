@@ -163,6 +163,8 @@
     fluid: s => tank2(86, 28, 30, 'lit') + t(44, 62, find(s, /DOT \d/) || 'DOT', 15, 'v'),
     belt: () => man(80, 28) + p('M70 46L96 82M66 66h32', 'redl') + c(168, 50, 28, 'red') + c(161, 42, 6) + p('M157 50q14 2 10 16h14', 'w') + p('M200 50h10', 'litl'),
     recall: () => car(28, 30, 1.200) + r(152, 18, 56, 74, 5) + p('M162 36h36M162 50h36M162 64h22', 'th') + c(196, 82, 13, 'act') + t(196, 88, '!', 16, 'inv'),
+    keycup: () => p('M36 40h64l-8 58H44z') + g(46, 12, key(0, 0), .8) + arrow(20, 14, 44, 34) + c(180, 56, 30, 'mid') + r(174, 32, 12, 48, 6, 'dark') + t(140, 52, '0', 14) + t(222, 52, '2', 14),
+    startdial: () => c(120, 60, 34, 'mid') + r(112, 34, 16, 52, 8, 'dark') + t(62, 60, '0', 16) + t(178, 60, '2', 16) + p('M84 26a50 50 0 0 1 72 0M156 10v16h-16', 'go'),
     ignition: () => c(120, 52, 34, 'dark') + t(120, 50, 'START', 13, 'inv') + t(120, 65, 'STOP', 13, 'inv') + p('M172 52a52 52 0 1 0-16 38M172 38v15h-15', 'go'),
     wiperclean: () => p('M20 90Q120 50 220 90', 'thick') + p('M44 74L150 30', 'thick') + cloth(130, 28) + p('M58 48l22-10', 'go'),
     wiperup: () => p('M20 96Q120 76 220 96', 'thick') + p('M60 88L92 18', 'thick') + p('M80 14L132 34', 'thick') + p('M150 88Q168 60 158 32M148 40l10-9 8 11', 'go'),
@@ -237,6 +239,9 @@
     ['coffee', 'badsocket', /不要换到没有漏电/], ['car', 'tow', /^漏水、风扇不转/], ['car', 'nocold', /不要用最冷/], ['car', 'fumes', /持续有汽油味/], ['coffee', 'attach', /必须配专用的喷嘴配件/],
     ['car', 'hotcap', /不要打开副水箱盖/], ['car', 'nospill', /不要把玻璃水洒到/], ['car', 'chargelook', /有异物就不要充电/], ['car', 'nodrive', /不要继续赶路/], ['car', 'tow', /^再次过热/],
     ['car', 'dimlights', /^看车内灯和大灯/], ['coffee', 'groupbrush', /^清洁(冲煮头和)?分水网|^清洁冲煮头/],
+    // --- Audi and Porsche: oil on a screen, a key spot, and a start switch to turn
+    ['car', 'oiladd', /油位条低于|按屏幕显示的量|按显示的量补/, /oilcheck|oillight/], ['car', 'screen', /“Wiper change”/], ['car', 'oilscreen', /“Oil level”|不要为了看油位|重新看油位|仪表屏幕上打开机油油位|再查一次机油油位/, /oilcheck|oillight|overheat/], ['car', 'drip', /车底有没有漏油/, /oillight/],
+    ['car', 'keyslot', /钥匙感应处/], ['car', 'keycup', /杯架/], ['car', 'keyblade', /往上推出机械钥匙/], ['car', 'keyopen', /拉出电池架|撬开钥匙外壳/], ['car', 'coin', /把电池架推回去/],
     // --- pre-heated or screen-only models, outside power, and wiper service positions
     ['car', 'supply', /^准备 12V 外接电源/], ['car', 'towport', /拖车钩盖板/], ['car', 'leads', /红线到红线/], ['car', 'charge', /^通电后仍不能挂挡|插上充电枪，充到/], ['car', 'replug', /从墙上插座拔下/],
     ['car', 'jumprun', /^(救援车怠速|启动你的车)/, /jump/], ['car', 'jumpoff', /先拆你车的黑线/], ['car', 'batttest', /12V 系统(可能|没电)|12V 系统没电/],
