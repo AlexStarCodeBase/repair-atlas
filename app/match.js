@@ -120,12 +120,35 @@
     });
   }
   // A person's hand or finger caught in something is not a fault of the machine. Parts such as 手柄, 把手 and 手刹 do not count.
-  const HURT = /(手指|手掌|手臂|手腕|胳膊|手肘|脚(?![垫踏架])|腿|头发|衣服|袖子|(?<![把扶])手(?![柄把刹动])|(?<!机器)人|孩子|小孩|宝宝)(都|也|还|就|又)?(被|给)?[^，。,.]{0,6}?(卡|夹|压|绞|困)(住|在|到|进|伤|着|了)|(卡|夹|压|绞|困)(住|到|伤)了?(我的?|他的?|她的?|孩子的?)?(手(?![柄把刹动])|脚|腿|胳膊|头发|人)|\b(fingers?|hands?|arms?|foot|feet|legs?|hair|sleeve|child|kid|person|someone)( (is|are|was|got|gets|has|have|been|just))* (stuck|caught|trapped|pinched|jammed|pinned)\b|\b(stuck|caught|trapped|pinched|jammed) (my|his|her|a|their) (\w+ )?(fingers?|hand|arm|foot|leg|hair)\b/;
+  const HURT = /(孩子|小孩|宝宝|儿子|女儿|婴儿|老人|狗|猫)[^。]{0,8}(锁|关|困|留)在[^。]{0,4}车|\b(child|kid|son|daughter|baby|toddler|infant|dog|cat|grandma|grandpa|mom|dad)s?\b.{0,16}\b(locked|stuck|trapped|left) (in|inside)\b|(手指|手掌|手臂|手腕|胳膊|手肘|脚(?![垫踏架])|腿|头发|衣服|袖子|(?<![把扶])手(?![柄把刹动])|(?<!机器)人|鼓包|大包|(?<!除)臭(?!味怎么)|受不了|靠近不了|一激灵|静电|自己跳|孩子|小孩|宝宝)(都|也|还|就|又)?(被|给)?[^，。,.]{0,6}?(卡|夹|压|绞|困)(住|在|到|进|伤|着|了)|(卡|夹|压|绞|困)(住|到|伤)了?(我的?|他的?|她的?|孩子的?)?(手(?![柄把刹动])|脚|腿|胳膊|头发|人)|\b(fingers?|hands?|arms?|foot|feet|legs?|hair|sleeve|child|kid|person|someone)( (is|are|was|got|gets|has|have|been|just))* (stuck|caught|trapped|pinched|jammed|pinned)\b|\b(stuck|caught|trapped|pinched|jammed) (my|his|her|a|their) (\w+ )?(fingers?|hand|arm|foot|leg|hair)\b/;
   // Someone swallowed a cleaner or a car fluid. The sources hold no first aid for it, so the page must not answer with, say, how to descale.
   const DRANK = /(喝|吞|误食|误服)[^，。,.起]{0,3}(除垢剂|清洁剂|清洁粉|清洁片|防冻液|冷却液|玻璃水|制动液|刹车油|机油|汽油)|\b(drank|swallowed|ingested|ate)\b.{0,25}\b(descal\w*|cleaner|cleaning|tablets?|detergent|antifreeze|coolant|washer fluid|brake fluid|motor oil|gasoline)/;
-  const hurt = q => HURT.test(q) || DRANK.test(q);
+  const FLUID = '除垢|清洁剂|清洁粉|清洁片|清洗剂|防冻|冷却液|玻璃水|制动液|刹车[油液]|机油|汽油|柴油|电瓶[水液]|电池液|电解液|酸液?';
+  const FLUIDS = "descal\\w*|cleaner|cleaning (?:tablets?|powder|solution)|detergent|anti-?freeze|coolant|washer fluid|brake fluid|(?:battery|electrolyte) (?:acid|fluid)|battery acid|acid|electrolyte|motor oil|gasoline|gas|petrol|diesel";
+  // Swallowed or licked, by a person or a pet, whichever is named first; or splashed into the eyes; or on a person's skin.
+  const POISON = new RegExp(`(${FLUID})[^。]{0,16}(喝了|喝下|吃了|咽了)|(${FLUID})[^，。,.]{0,8}(吃|咽)(了|掉|下|进)|(吃|咽)(了|掉|下)[^，。,.]{0,6}(除垢|清洁[剂粉片]|清洗剂)|(喝|吞|舔|误食|误服)(?!起来)[^，。,.起]{0,6}(${FLUID})|(${FLUID})[^，。,.]{0,10}(喝|吞|舔|误食|误服)(了|掉|下|进|到)|\\b(drank|drunk|drinks?|swallow(s|ed)?|ingested|ate|licked|licking|lapped up|sipped|took a sip)\\b.{0,25}\\b(${FLUIDS})\\b|\\b(${FLUIDS})\\b.{0,20}\\b(got )?(drunk|swallowed|ingested|licked) by\\b|(溅|喷|弄|进|滴|崩|揉)[^，。,.]{0,4}(眼睛?|眼里)(?!看)|眼睛?[^，。,.]{0,4}(进|溅|沾)[^，。,.]{0,6}(水|液|油|剂|酸)|\\b(in|into|to) (my|his|her|their|the|both|one|someone's) (\\w+ )?eyes?\\b|(${FLUID})[^，。,.]{0,6}(溅|洒|弄|沾|流)[^，。,.]{0,4}(手|皮肤|脸|身上)`, 'i');
+  // Burnt by steam, water or hot metal. "How do I avoid it" and "the handle is hot" are ordinary.
+  const SCALD = /烫哭|\b(coolant|antifreeze|oil|grounds)\b[^.!?]{0,20}\b(all over|on|onto|in|over) (my|his|her) (arm|hand|face|leg|skin|chest)|烫[^，。,.]{0,5}[皮泡]|(热水|开水|蒸汽|热气|热咖啡|滚水|水箱水)[^。]{0,8}(溅|洒|喷|浇|泼|冲|烫)[^，。,.]{0,6}(我(?!的?(机|杯|台))|他|她|儿子|女儿|孩子|宝宝|手(?!柄|把)|脸|腿|脚|身|胳膊|眼)|\b(got|was|been|am|is) (badly |really )?(burned|burnt)\b|\bburn(ed|t)? (my|his|her|their) (\w+ )?(hand|finger|arm|wrist|face|leg|skin|palm|thumb|foot)s?\b|烫(伤|起[了个]?[水大]?泡|红了|破皮|掉皮|烂|掉|到了?[^，。,.]{0,3}(手|脸|胳膊|腿|脚|人|我|他|她|孩子|宝宝)|了?(我|他|她)?一?下|得?(脱皮|起皮))|(手|脸|胳膊|腿|脚|身上|皮肤|孩子|宝宝|儿子|女儿)[^，。,.]{0,10}(被|给)[^，。,.]{0,10}烫(?!手)|(手|脸|胳膊|腿|皮肤)[^，。,.]{0,6}(起了?[水大]?泡|烫[红伤]|流血)|流了?[^，。,.]{0,3}血|\bscald(ed|s)?\b|\b(second|third)[ -]degree\b|\bblister(s|ed|ing)?\b(?=.*\b(hand|finger|arm|skin|face|leg)s?\b)|\b(hand|finger|arm|skin|face|leg)s?\b.*\bblister|\b(hot |boiling )?(water|steam|coffee)\b.{0,24}\b(over|on|onto|hit|sprayed|in) (my|his|her|me|him|the kid)\b(?! (cup|mug|machine|counter|shoes?|shirt|car))|\bbleeding\b(?! (the )?(brakes?|air|valve|system|out))/i;
+  const AVOID = /避免|防止|以免|怎么才?(能)?不|小心|预防|\b(avoid|prevent|without|keep from|so i don't|how not to)\b/i;
+  // false, or what the page can say about it: 'poison' and 'burn' have sourced first aid in app.js, anything else is true.
+  const hurt = q => DRANK.test(q) || POISON.test(q) ? 'poison' : SCALD.test(q) && !AVOID.test(q) ? 'burn' : HURT.test(q);
+  // Nothing above fits, yet the words are those of an accident, an injury, heat, or a safety part someone wants to get round. Too vague to
+  // stop on, so the page only asks about the dangers first instead of opening an answer.
+  const UNEASY = /差一?点|撞|(?<!油|酥)炸|崩|飞[出了]|哭|疼|痛|受伤|晕|危险|害怕|吓|不敢|刺鼻|熏|烤|烧|(?<![打点着])火(?!花塞|候)|烟|电得|发黄|歪了|散架|淹|鼓|孩子|小孩|儿子|女儿|宝宝|(?<!带)[猫狗](?![毛出])|猛|还能[^，。,.]{0,6}[开用]|凑合|将就|硬开|(能不能|可以|可不可以)[^，。,.]{0,8}[剪拆堵绕短]|\b(almost|nearly) (hit|crash\w*|died|got|had)|\b(crash\w*|accident|hurts?|injur\w*|pain\w*|scar(ed|y)|danger\w*|unsafe|safe to|still (drive|use) it|kid|child(?! (seat|lock))|son|daughter|baby(?! seat)|toddler|dog(?! hair)|cat(?! hair)|hospital|stinks?|stank|reek\w*|crackl\w*|bubble on|bulge|really hot|super hot|tripped the whole|explo\w*|popp(ed|ing)|glow\w*|crazy|flooded|violent\w*|(?<!mirror )fell off|broke off|bypass|defeat|(smells?|odou?r|smelling) (funny|weird|bad|strange|off|awful|hot)|(weird|strange|funny|bad|awful) (smell|odou?r))\b/;
+  const uneasy = q => UNEASY.test(undenied(plain(q)).replace(/打不着火|点不着火|打火/g, ''));
+  // People also type danger words in traditional characters, half in pinyin, with a homophone, or misspelt. Read them as the usual word.
+  const TRAD = {}; for (const [a, b] of ['煙烟', '電电', '燒烧', '車车', '觸触', '門门', '盤盘', '頭头', '線线', '壓压', '輪轮', '氣气', '減减', '剎刹', '轉转', '動动', '燙烫', '濕湿', '鍋锅', '爐炉', '機机', '噴喷', '關关', '開开', '聞闻', '個个', '來来', '這这', '沒没', '還还', '後后', '裡里', '裏里', '會会', '滅灭', '衝冲', '鬆松', '離离', '腳脚', '著着', '塊块', '殼壳', '們们', '麼么', '聲声', '燈灯', '膠胶']) TRAD[a] = b;
+  const HEARD = [
+    [/[剎煞杀沙纱]车|刹(?:che|ce)\b|\bsha ?che\b/g, '刹车'], [/冒 ?(?:yan|y)\b|\bmao ?(?:yan|烟)|冒[眼言严盐]/g, '冒烟'], [/(?:漏|lou) ?(?:dian\b|店)/g, '漏电'], [/(?:失|shi) ?(?:ling\b|零|铃)|\bshi ?灵/g, '失灵'], [/(?:着|起|zhao|qi) ?huo\b|着伙/g, '着火'], [/(?:触|chu) ?dian\b/g, '触电'], [/(?:汽|qi) ?you\b|气油/g, '汽油'], [/(?:焦|jiao|糊|hu) ?wei\b/g, '焦味'], [/fang ?xiang ?pan\b|方向 ?pan\b/g, '方向盘'],
+    [/\bsmo(?:c?k?ng|cking|keing|kign|kin|iking|kimg)\b/g, 'smoking'], [/\bsom?ke\b|\bsmoek\b|\bsmok\b/g, 'smoke'], [/\bburnin\b|\bburing\b|\bbunring\b/g, 'burning'], [/\bspraks?\b|\bsparkes\b/g, 'sparks'], [/\bflams?\b/g, 'flames'], [/\bgasolin\b|\bgasolene\b/g, 'gasoline'], [/\bst(?:ee|e)ring\b|\bsteerin\b/g, 'steering'], [/\bshoked\b|\bschocked\b/g, 'shocked'], [/\bpeddles?\b|\bpedel\b/g, 'pedal'], [/\bacc?ell?erat(or|ing|es?)\b/g, 'accelerat$1'],
+    [/\b(brakse|braeks?|braks|barkes|brekes?)\b/g, 'brakes'], [/\bbreak(?=(s|ing)? (pedal|fluid|pads?|rotors?|lights?|lines?|dust)\b)/g, 'brake'], [/\b((?:my|the|no|car|truck|front|rear|hit the|on the|press the|with the) )breaks?\b(?= (?:are|aren't|is|don't|do not|doesn't|won't|not|feel|feels|went|go|gave|give|fail|failed|stopped|barely|hardly|just|and|but|at|suddenly|out|gone)\b|[.,!?]|$)/g, '$1brakes']
+  ];
+  // Long words with one slip ("burnign", "smokeing"); short ones are left alone, because "spare" is not "spark".
+  const LONG = ['burning', 'smoking', 'steering', 'gasoline', 'throttle', 'accelerator', 'accelerating', 'electric', 'electrical'], REAL = new Set(['burping', 'smocking', 'steeling', 'throttled', 'throttles', 'electrics', 'electrical', 'electric']);
+  const slip = w => REAL.has(w) || LONG.includes(w) ? w : LONG.find(x => x[0] === w[0] && apart(w, x) === 1) || w;
+  const heard = q => HEARD.reduce((s, [re, to]) => s.replace(re, to), /[\u4e00-\u9fff]/.test(q) ? q.replace(/[\u4e00-\u9fff]/g, c => TRAD[c] || c) : q).replace(/[a-z]{6,}/g, slip);
   // One spelling for everything the danger checks read: full-width letters, every kind of apostrophe, line breaks, missing apostrophes.
-  const plain = q => (q || '').normalize('NFKC').replace(/[’‘ʼ`´]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase().replace(/\b(wo|ca|do|does|did|is|are|was|has|have|could)nt\b/g, "$1n't");
+  const plain = q => heard((q || '').normalize('NFKC').replace(/[’‘ʼ`´]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase().replace(/\b(wo|ca|do|does|did|is|are|was|has|have|could|would|should)nt\b/g, "$1n't"));
   // Dangers the reader says are NOT there ("没有冒烟", "no smoke or sparks") are taken out, and only those words, so that a second danger
   // in the same question still counts. A question ("有没有冒烟") or something that has just stopped ("不冒烟了") is not a denial.
   const ZH = '(?:冒[白黑浓]?烟|[白黑浓]?烟味?|着火|起火|火花|明火|烧焦味?|焦味|糊味|漏电|触电|带电|(?:汽油|燃油|煤气|尾气|废气)味|失灵|失效|失控|卡住|卡死|锁死)';
@@ -231,6 +254,6 @@
   }
   // A part name and nothing else.
   const onlyPart = q => { const r = read(q); return !r.rest && r.set.size && [...r.set].every(isPart); };
-  const api = { WORDS, read, tidy, meaning, guess, shared, mentions, onlyPart, hurt, plain, undenied };
+  const api = { WORDS, read, tidy, meaning, guess, shared, mentions, onlyPart, hurt, uneasy, plain, undenied };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasMatch = api;
 })(typeof self !== 'undefined' ? self : this);

@@ -58,6 +58,9 @@ const GROUPS = {
       for (const [k, go] of Object.entries(ways)) { await start(); await go(); t.ok(await stops(g), cat + ' ' + k + ' ' + q, await text(g)); t.ok(!await outside(g), 'nothing sent out: ' + k + ' ' + q); }
       await g.click('#lang'); t.ok(await stops(g), 'still stopped after a language switch ' + q); await g.click('#lang');
     }
+    // Someone is hurt: first aid with its source, never a repair answer. A vague sign of an accident: the dangers come first.
+    for (const [cat, q, re] of [['coffee', '手指被蒸汽棒烫起泡了', /凉水冲 20 分钟/], ['car', '防冻液被狗舔了', /不要催吐/]]) { await g.goto(url); await g.waitForSelector('#out .pick button'); await g.click(`[data-cat=${cat}]`); await find(g, q); const x = await text(g); t.ok(re.test(x) && !await g.locator('.step-card, #out .pick').count() && await g.locator('#out .warn a').count(), 'first aid ' + q, x); }
+    await g.goto(url); await g.waitForSelector('#out .pick button'); await g.click('[data-cat=coffee]'); await find(g, '孩子说不出水'); t.ok(await g.locator('#out .first button').count() >= 3 && !await g.locator('.step-card').count(), 'dangers first', await text(g));
     // Typed during a check, and a danger answer inside one. The note for a technician says that the checks stopped.
     await g.goto(url); await model(g, 'BES450'); await g.click('#out .pick button >> nth=0'); await g.click('.pickone button >> nth=1'); await g.fill('#more', '机器后面冒烟了'); await g.click('.more button'); t.ok(await stops(g), 'typed in a check'); t.ok(/排查已停止/.test(await g.locator('#out details .ans').textContent()), 'record says why it stopped');
     const s = await state(g); t.ok(!s.trail.length && !s.id && !s.notes.length, 'nothing left to go back to', s); await close(t, g, 'risk');
