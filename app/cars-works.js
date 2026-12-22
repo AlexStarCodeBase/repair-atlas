@@ -1,4 +1,4 @@
-// How a car starts, watches its tires and (electric ones) drives off, and what changes when one thing goes wrong. The logic is in works.js,
+// How a car starts (gasoline and hybrid versions), watches its tires and (electric ones) drives off, and what changes when one thing goes wrong. The logic is in works.js,
 // the drawing in works-view.js. Most sentences rest on the same manual pages as the links in relations.js, so the pages are taken from there.
 // The drawings show what each part does for the next one. They are not wiring diagrams and give nothing to do on brakes, fuel lines or high voltage.
 // A fact with a general source is only used when the car's own manual says nothing about it, and the page then says so.
@@ -8,6 +8,9 @@
   const at = id => L[id].at, cause = (part, zh, en, pages, more) => fact(part, ['', zh], ['', en], pages, Object.assign({ type: 'causes' }, more));
   const MANUAL = {}; for (const m of A.MODELS) MANUAL[m.id] = F.flowOf(m.id, 'tpms').manual;
   const ev = id => A.modelOf(id).ev;
+
+  // Cars in the list that are also sold with a hybrid engine: hev = charges itself, phev = has a charging port, both = either kind. Mild hybrids do not count.
+  const HYBRID = { f150: 'hev', explorer: 'hev', nautilus: 'hev', crv: 'hev', accord: 'hev', camry: 'hev', tacoma: 'hev', elantra: 'hev', rav4: 'both', tucson: 'both', sportage: 'both', rx350: 'both', grandcherokee: 'phev', pacifica: 'phev', outlander: 'phev', glc: 'phev', countryman: 'phev', q5: 'phev', cayenne: 'phev', xc60: 'phev', x3: 'phev' };
 
   const FACTS = {
     // Starting a gasoline car
@@ -42,8 +45,18 @@
     'ev.regen': fact('motor', ['松开油门，电收回来', '松开加速踏板，车会慢下来，同时把一部分电送回电池。'], ['Lift your foot and power flows back', 'When you lift off the accelerator the car slows down and sends some power back to the battery.'], { rivian: 149, modely: ['tregen'] }),
     'ev.topup': fact('hv', ['高压电池给 12V 系统补电', '停着的时候，高压电池也会拿出一点电，保持 12V 系统有电。'], ['The main battery tops up the 12 V system', 'Even when parked, the main battery gives a little power to keep the 12 V system charged.'], { rivian: 147, modely: ['thv'] }),
     'ev.plug': fact('charge', ['插上充电枪充电', '外面的电从充电口进来，存进高压电池。'], ['Plug in to charge', 'Power from outside comes in through the charge port and is stored in the main battery.'], {}, { general: 'afdc' }),
+    // Hybrid versions. Only some of the manuals cover them, so most sentences come from general sources and say so.
+    'hy.wake': fact('battery', ['12V 电瓶先把车叫醒', '和汽油版一样，要先有 12V 电瓶的电，车才启动得了。'], ['The 12 V battery wakes the car', 'As in the gasoline version, the car needs power from the 12 V battery before it can start.'], {}, { general: 'hevhow' }),
+    'hy.ready': fact('dash', ['你踩刹车，按启动键', '仪表出现 READY 就能开了。这时发动机可能没有声音，不是坏了。'], ['You press the brake and the button', 'Once the dash shows READY you can drive. The engine may be silent at this point, and that is not a fault.'], { explorer: 174, f150om: 247, nautilus: 189, pacifica: 123, jeepl: 136 }, { general: 'tyhv' }),
+    'hy.motor': fact('motor', ['高压电池推动电机', '起步和慢速时，电机用高压电池的电带动车轮。'], ['The main battery drives the motor', 'When pulling away and at low speed, the motor turns the wheels with power from the main battery.'], {}, { general: 'tyhv' }),
+    'hy.engine': fact('engine', ['需要时，发动机才加入', '急加速，或高压电池的电不多时，发动机会自己启动，过后又会自己停下。'], ['The engine joins in when needed', 'With hard acceleration, or when the main battery is low, the engine starts by itself. Later it stops again.'], { explorer: 174, f150om: 247, nautilus: 189 }, { general: 'tyhv' }),
+    'hy.store': fact('hv', ['发动机和刹车给高压电池充电', '发动机转着的时候，还有减速的时候，都会把电存回高压电池。'], ['The engine and braking recharge the main battery', 'Power goes back into the main battery while the engine runs and while the car slows down.'], {}, { general: 'hevhow' }),
+    'hy.topup': fact('hv', ['高压电池给 12V 电瓶补电', '高压电先变成低压电，再给 12V 电瓶充电。'], ['The main battery tops up the 12 V battery', 'High voltage is turned into low voltage, which charges the 12 V battery.'], {}, { general: 'hevhow' }),
+    'hy.plug': fact('charge', ['插电混动还能插上充电', '从充电口充的电也存进高压电池。电快用完时，主要靠发动机。'], ['Plug-in hybrids can also be charged from outside', 'That power goes into the main battery as well. When it is nearly used up, the engine does most of the work.'], {}, { general: 'phevhow', only: id => /phev|both/.test(HYBRID[id]) }),
     // Used only in "what if"
     'if.fuel': cause('fuel', '油箱里油不够，车也会打不着。', 'Too little fuel in the tank can also keep the car from starting.', Object.assign({}, at('nostart.least'), at('nostart.fuel')), { general: 'aaa' }),
+    'if.wake': cause('battery', '启动要先用 12V 电瓶的电。高压电池有电，也代替不了它。', 'Starting needs power from the 12 V battery first, even when the main battery is charged.', {}, { general: 'hevhow' }),
+    'if.early': cause('hv', '高压电池需要充电时，发动机会自己启动。', 'When the main battery needs charging, the engine starts by itself.', { explorer: 175, nautilus: 190 }, { general: 'hevstart' }),
     'if.low': cause('tire', '至少一个轮胎的气不够，胎压灯就会一直亮。', 'When at least one tire is low on air, the tire light comes on and stays on.', at('tpms.low'))
   };
 
@@ -52,6 +65,9 @@
     start: { only: gas, steps: [['go.key'], ['go.button', 'go.dial', 'go.knob'], ['go.power'], ['go.crank', 'go.hold', 'go.starter'], ['go.fuel'], ['go.charge', 'go.recharge']],
       box: ['key', 'dash', 'battery', 'starter', 'fuel', 'engine'], lit: [['id'], ['id', 'ctl'], ['ctl', 'power'], ['power', 'turn'], ['turn', 'fuel'], ['fuel', 'back']], end: 'engine',
       order: ['key', 'dash', 'battery', 'starter', 'fuel', 'engine'], always: ['engine'], flows: { id: ['key', 'dash'], ctl: ['dash', 'starter'], power: ['battery', 'starter'], turn: ['starter', 'engine'], fuel: ['fuel', 'engine'], back: ['engine', 'battery'] } },
+    hybrid: { only: id => id in HYBRID, steps: [['hy.wake'], ['hy.ready'], ['hy.motor'], ['hy.engine'], ['hy.store'], ['hy.topup'], ['hy.plug']],
+      box: ['battery', 'dash', 'motor', 'engine', 'hv', 'hv', 'charge'], lit: [['low'], ['low', 'ctl'], ['power', 'turn'], ['power', 'turn', 'help'], ['gen', 'regen'], ['topup'], ['plug']], end: 'wheels',
+      order: ['battery', 'dash', 'motor', 'wheels', 'charge', 'hv', 'engine'], always: ['wheels'], flows: { low: ['battery', 'dash'], ctl: ['dash', 'motor'], power: ['hv', 'motor'], turn: ['motor', 'wheels'], help: ['engine', 'wheels'], gen: ['engine', 'hv'], regen: ['motor', 'hv'], topup: ['hv', 'battery'], plug: ['charge', 'hv'] } },
     drive: { only: ev, steps: [['ev.low'], ['ev.key'], ['ev.cable'], ['ev.gear'], ['ev.drive'], ['ev.regen'], ['ev.topup'], ['ev.plug']],
       box: ['battery', 'key', 'charge', 'dash', 'motor', 'motor', 'hv', 'charge'], lit: [['low'], ['low', 'id'], ['low', 'id'], ['low', 'id', 'ctl'], ['ctl', 'power', 'turn'], ['regen'], ['topup'], ['plug']], end: 'wheels',
       order: ['key', 'dash', 'battery', 'motor', 'hv', 'charge', 'wheels'], always: ['wheels'], flows: { low: ['battery', 'dash'], id: ['key', 'dash'], ctl: ['dash', 'motor'], power: ['hv', 'motor'], turn: ['motor', 'wheels'], regen: ['motor', 'hv'], topup: ['hv', 'battery'], plug: ['charge', 'hv'] } },
@@ -67,6 +83,7 @@
     'if.fuel': spins('fuel', '油箱里油不够', 'Not enough fuel', { engine: SPINS }, ['nostart.turn']), 'nostart.flood': spins('engine', '发动机里汽油太多', 'Flooded engine', { engine: SPINS }),
     'evstart.low': f('drive', 'dark', 'nostart')('battery', '12V 低压系统没电', 'Flat 12 V system', { dash: OFF }), 'evstart.key': park('key', '车没认出钥匙', 'Key not recognized', { dash: PARK }),
     'evstart.cable': park('charge', '充电枪没拔', 'Cable still plugged in', { dash: PARK }), 'evstart.hv': park('hv', '高压电池快没电', 'Main battery nearly empty', { dash: PARK }),
+    'if.wake': f('hybrid', 'noready', '')('battery', '12V 电瓶没电', 'Flat 12 V battery', { dash: ['没有 READY', 'No READY'] }), 'if.early': f('hybrid', 'early', '')('hv', '高压电池的电不多', 'Main battery is low', { engine: ['自己启动', 'Starts itself'] }),
     'if.low': lit('tire', '一个轮胎缺气', 'One tire low on air', { lamp: ON }), 'tpms.temp': lit('tire', '天气突然变冷', 'Sudden cold weather', { lamp: ON }),
     'tpms.leak': lit('tire', '一个轮胎慢慢漏气', 'A slow leak', { lamp: ['灭了又亮', 'Comes back'] }), 'tpms.spare': f('tires', 'blind', 'tpms')('watch', '换上了备胎或别的轮圈', 'Spare or other wheels', { lamp: ['靠不住', 'Unreliable'] }, ['tpms.flash'])
   };
@@ -76,21 +93,23 @@
   const SCENES = {
     start: { box: { key: [C[0], T1], dash: [C[1], T1], starter: [C[2], T1], engine: [C[3], T1], battery: [C[2], T2], fuel: [C[3], T2] },
       flow: { id: ['signal', 'M76 33H127'], ctl: ['signal', 'M204 33H255'], power: ['power', 'M294 90V61'], turn: ['turn', 'M332 33H383'], fuel: ['fuel', 'M430 90V61'], back: ['power', 'M400 60C400 86 372 112 333 114'] } },
+    hybrid: { box: { battery: [C[0], T1], dash: [C[1], T1], motor: [C[2], T1], wheels: [C[3], T1], charge: [C[1], T2], hv: [C[2], T2], engine: [C[3], T2] },
+      flow: { low: ['power', 'M76 33H127'], ctl: ['signal', 'M204 33H255'], power: ['power', 'M280 90V61'], turn: ['turn', 'M332 33H383'], help: ['turn', 'M422 90V61'], gen: ['power', 'M384 117H333'], regen: ['power', 'M308 60V89'], topup: ['power', 'M258 98C246 75 232 75 214 75H54Q38 75 38 61'], plug: ['power', 'M204 117H255'] } },
     drive: { box: { key: [C[0], T1], dash: [C[1], T1], motor: [C[2], T1], wheels: [C[3], T1], battery: [C[1], T2], hv: [C[2], T2], charge: [C[3], T2] },
       flow: { id: ['signal', 'M76 33H127'], low: ['power', 'M166 90V61'], ctl: ['signal', 'M204 33H255'], power: ['power', 'M280 90V61'], turn: ['turn', 'M332 33H383'], regen: ['power', 'M308 60V89'], topup: ['power', 'M256 117H205'], plug: ['power', 'M384 117H333'] } },
     tires: { box: { tire: [C[0], T1], watch: [194, T1], lamp: [C[3], T1], gauge: [C[0], T2], store: [194, T2] },
       flow: { feel: ['signal', 'M76 33H191'], cmp: ['signal', 'M230 90V61'], warn: ['signal', 'M268 33H383'], air: ['air', 'M38 90V61'] } }
   };
   const SHOW = { key: 'key', dash: 'dash', battery: 'battery', starter: 'engine', engine: 'engine', fuel: 'fuel', motor: 'motor', hv: 'hv', charge: 'charge', wheels: 'tire', tire: 'tire', watch: 'tire', gauge: 'tire', lamp: 'dash', store: 'dash' };
-  const NOTE = { zh: { tires: '灯和提示的样子每款车不同，以仪表为准。', start: '这里画的是汽油版。混合动力版的启动方式不一样。', drive: '高压部件和橙色线缆绝对不要碰。' }, en: { tires: 'The light and messages look different from car to car.', start: 'This shows the gasoline version. Hybrids start differently.', drive: 'Never touch high-voltage parts or orange cables.' } };
+  const NOTE = { zh: { tires: '灯和提示的样子每款车不同，以仪表为准。', start: '这里画的是汽油版。', hybrid: '这里画的是混合动力版；旁边的 3D 模型是汽油版，没有画电机和高压电池。高压部件和橙色线缆绝对不要碰。', drive: '高压部件和橙色线缆绝对不要碰。' }, en: { tires: 'The light and messages look different from car to car.', start: 'This shows the gasoline version.', hybrid: 'This shows the hybrid version. The 3D model beside it is the gasoline one, without the motor and main battery. Never touch high-voltage parts or orange cables.', drive: 'Never touch high-voltage parts or orange cables.' } };
   const T = {
-    zh: { modes: { start: '车是怎么启动的', drive: '电动车怎么开动', tires: '车怎么知道轮胎缺气' }, flows: { signal: '信号', power: '电', turn: '带动', fuel: '汽油', air: '充气' }, box: { key: '钥匙', dash: '启动键', battery: '12V 电瓶', starter: '启动机', engine: '发动机', fuel: '油箱', motor: '电机', hv: '高压电池', charge: '充电口', wheels: '车轮', tire: '轮胎', watch: '监测系统', lamp: '胎压灯', gauge: '你来充气', store: '存下的胎压' }, boxes: { drive: { dash: '屏幕和挡位' } },
+    zh: { modes: { start: '车是怎么启动的', hybrid: '混动版是怎么启动的', drive: '电动车怎么开动', tires: '车怎么知道轮胎缺气' }, flows: { signal: '信号', power: '电', turn: '带动', fuel: '汽油', air: '充气' }, box: { key: '钥匙', dash: '启动键', battery: '12V 电瓶', starter: '启动机', engine: '发动机', fuel: '油箱', motor: '电机', hv: '高压电池', charge: '充电口', wheels: '车轮', tire: '轮胎', watch: '监测系统', lamp: '胎压灯', gauge: '你来充气', store: '存下的胎压' }, boxes: { drive: { dash: '屏幕和挡位' } },
       note: m => '这是简化示意图，只说明每个部分做什么，不是接线图。' + NOTE.zh[m], simt: '这是假设，不是在检测你的车。', real: '我的车就是这样，开始检查',
-      result: { dead: '按了启动键，发动机不转，车没有启动。', spins: '听得到发动机在转，但就是启动不起来。', lit: '仪表上的胎压灯亮了。', blind: '胎压灯可能先闪再常亮，也不能再提醒你胎压低。', dark: '车门、灯和屏幕都没反应。', park: '屏幕可能亮着，但车不肯离开 P 挡。' } },
-    en: { modes: { start: 'How the car starts', drive: 'How an electric car drives off', tires: 'How it knows a tire is low' }, flows: { signal: 'Signal', power: 'Power', turn: 'Turns', fuel: 'Gasoline', air: 'Air' }, box: { key: 'Key', dash: 'Start button', battery: '12 V battery', starter: 'Starter', engine: 'Engine', fuel: 'Fuel tank', motor: 'Motor', hv: 'Main battery', charge: 'Charge port', wheels: 'Wheels', tire: 'Tire', watch: 'Monitor', lamp: 'Tire light', gauge: 'You add air', store: 'Stored pressure' }, boxes: { drive: { dash: 'Screen and gear' } },
+      result: { dead: '按了启动键，发动机不转，车没有启动。', spins: '听得到发动机在转，但就是启动不起来。', lit: '仪表上的胎压灯亮了。', blind: '胎压灯可能先闪再常亮，也不能再提醒你胎压低。', noready: '按了启动键，仪表不出现 READY，车开不走。', early: '还没开走，发动机就自己响起来。这是正常的，不用修。', dark: '车门、灯和屏幕都没反应。', park: '屏幕可能亮着，但车不肯离开 P 挡。' } },
+    en: { modes: { start: 'How the car starts', hybrid: 'How the hybrid version starts', drive: 'How an electric car drives off', tires: 'How it knows a tire is low' }, flows: { signal: 'Signal', power: 'Power', turn: 'Turns', fuel: 'Gasoline', air: 'Air' }, box: { key: 'Key', dash: 'Start button', battery: '12 V battery', starter: 'Starter', engine: 'Engine', fuel: 'Fuel tank', motor: 'Motor', hv: 'Main battery', charge: 'Charge port', wheels: 'Wheels', tire: 'Tire', watch: 'Monitor', lamp: 'Tire light', gauge: 'You add air', store: 'Stored pressure' }, boxes: { drive: { dash: 'Screen and gear' } },
       note: m => 'A simplified drawing of what each part does, not a wiring diagram. ' + NOTE.en[m], simt: 'This is a made-up case. It is not checking your car.', real: 'My car does this. Start checking',
-      result: { dead: 'You press start, but the engine does not turn and the car does not start.', spins: 'You hear the engine turning, but it never starts.', lit: 'The tire light on the dash comes on.', blind: 'The tire light may flash and then stay on, and it can no longer warn you about low pressure.', dark: 'The doors, lights and screens do not respond.', park: 'The screen may be on, but the car will not leave Park.' } }
+      result: { dead: 'You press start, but the engine does not turn and the car does not start.', spins: 'You hear the engine turning, but it never starts.', lit: 'The tire light on the dash comes on.', blind: 'The tire light may flash and then stay on, and it can no longer warn you about low pressure.', noready: 'You press start, but the dash never shows READY and the car will not drive.', early: 'The engine starts by itself before you drive off. That is normal and needs no repair.', dark: 'The doors, lights and screens do not respond.', park: 'The screen may be on, but the car will not leave Park.' } }
   };
-  const api = K.make({ FACTS, MODES, FAULTS, MANUAL, general: true, SCENES, SHOW, T });
+  const api = K.make({ HYBRID, FACTS, MODES, FAULTS, MANUAL, general: true, SCENES, SHOW, T });
   if (node) module.exports = api; else root.CarWorks = api;
 })(typeof self !== 'undefined' ? self : this);
