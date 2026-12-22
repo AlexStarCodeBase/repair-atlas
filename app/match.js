@@ -121,7 +121,20 @@
   }
   // A person's hand or finger caught in something is not a fault of the machine. Parts such as 手柄, 把手 and 手刹 do not count.
   const HURT = /(手指|手掌|手臂|手腕|胳膊|手肘|脚|腿|头发|衣服|袖子|(?<![把扶])手(?![柄把刹动])|(?<!机器)人|孩子|小孩|宝宝)(都|也|还|就|又)?(被|给)?[^，。,.]{0,6}?(卡|夹|压|绞|困)(住|在|到|进|伤|着|了)|(卡|夹|压|绞|困)(住|到|伤)了?(我的?|他的?|她的?|孩子的?)?(手(?![柄把刹动])|脚|腿|胳膊|头发|人)|\b(fingers?|hands?|arms?|foot|feet|legs?|hair|sleeve|child|kid|person|someone)( (is|are|was|got|gets|has|have|been|just))* (stuck|caught|trapped|pinched|jammed|pinned)\b|\b(stuck|caught|trapped|pinched|jammed) (my|his|her|a|their) (\w+ )?(fingers?|hand|arm|foot|leg|hair)\b/;
-  const hurt = q => HURT.test(q);
+  // Someone swallowed a cleaner or a car fluid. The sources hold no first aid for it, so the page must not answer with, say, how to descale.
+  const DRANK = /(喝|吞|误食|误服)[^，。,.起]{0,3}(除垢剂|清洁剂|清洁粉|清洁片|防冻液|冷却液|玻璃水|制动液|刹车油|机油|汽油)|\b(drank|swallowed|ingested|ate)\b.{0,25}\b(descal\w*|cleaner|cleaning|tablets?|detergent|antifreeze|coolant|washer fluid|brake fluid|motor oil|gasoline)/;
+  const hurt = q => HURT.test(q) || DRANK.test(q);
+  // One spelling for everything the danger checks read: full-width letters, every kind of apostrophe, line breaks, missing apostrophes.
+  const plain = q => (q || '').normalize('NFKC').replace(/[’‘ʼ`´]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase().replace(/\b(wo|ca|do|does|did|is|are|was|has|have|could)nt\b/g, "$1n't");
+  // Dangers the reader says are NOT there ("没有冒烟", "no smoke or sparks") are taken out, and only those words, so that a second danger
+  // in the same question still counts. A question ("有没有冒烟") or something that has just stopped ("不冒烟了") is not a denial.
+  const ZH = '(?:冒[白黑浓]?烟|[白黑浓]?烟味?|着火|起火|火花|明火|烧焦味?|焦味|糊味|漏电|触电|带电|(?:汽油|燃油|煤气|尾气|废气)味|失灵|失效|失控|卡住|卡死|锁死)';
+  const EN = "(?:(?:burn(?:ing|t)|electrical|gas|gasoline|petrol|fuel|exhaust) (?:smells?|odou?rs?|fumes)|(?:smells?|odou?rs?|fumes) (?:of|like) (?:any )?(?:gas|gasoline|petrol|fuel|exhaust|burning|smoke)|smok(?:e|es|ing)|sparks?|sparking|flames?|fire|shocks?|burning|stuck|fail(?:ed|ing|ure)?)";
+  const DENIED = [
+    new RegExp('(?<!有|不是|并非|是|仅|只|知道|确定)(?:并没有|没有|没|并不|不是|不|无)(?:闻到|看到|看见|发现|任何|明显的?|被)?' + ZH + '(?:(?:、|和|或者?|也没有?|也不)' + ZH + ')*(?!了|过|吗|么|吧|\\?)', 'g'),
+    new RegExp("(?<!not |n't )(?:\\b(?:there(?:'s| is| are) )?(?:no|not|without)|n't)(?: (?:any|a|have|see|smell|get|getting|visible|actually))* " + EN + "\\b(?:(?:,? (?:or|nor)(?: any| a)? )" + EN + "\\b)*(?! (?:anymore|any more|now|alarm|detector|enough|only)|\\?)", 'g')
+  ];
+  const undenied = q => DENIED.reduce((s, re) => s.replace(re, ' '), q);
   const cache = new WeakMap();
   // Each keyword phrase as a set of names, kept only if the names explain the whole phrase.
   function sets(e) {
@@ -194,6 +207,6 @@
   }
   // A part name and nothing else.
   const onlyPart = q => { const r = read(q); return !r.rest && r.set.size && [...r.set].every(isPart); };
-  const api = { WORDS, read, tidy, meaning, guess, onlyPart, hurt };
+  const api = { WORDS, read, tidy, meaning, guess, onlyPart, hurt, plain, undenied };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasMatch = api;
 })(typeof self !== 'undefined' ? self : this);

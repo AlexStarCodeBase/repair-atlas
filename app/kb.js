@@ -365,17 +365,16 @@
   // Words that mean "stop and unplug". A false alarm costs little and a miss can hurt someone, so white smoke counts too.
   const DANGER = new RegExp([
     '冒.{0,3}烟', '有(一?股|一?点|些)?烟', '出烟', '[白黑浓]烟', '烟味', '烧焦', '焦味', '糊味', '焦糊', '烧糊', '烧东西', '起火', '着火', '失火', '火花', '火苗', '明火', '打火', '烧起来', '烧了',
-    '触电', '漏电(?!保护|断路|开关)', '电到', '被电', '电了(我|一下)', '麻麻', '发麻', '麻了', '手麻', '麻手', '带电', '(外壳|机身|金属|碰|摸)[^,，。.]{0,6}有电',
+    '触电', '漏电(?!保护|断路|开关)', '电到', '被电', '电了(我|一下)', '(摸|碰|触|手|指)[^,，。.不没喝舌嘴]{0,20}((?<!芝)麻(?!烦|利|辣)|刺痛|针扎|有电流)', '麻酥酥|酥麻|(摸|碰|触|手|指)[^,，。.]{0,12}酥酥', '(摸|碰|触)[^,，。.]{0,8}(被打了?一?下|打手)', '橡胶[^,，。.]{0,4}(烧|焦|糊)', '烧着', '(出|喷|有)火(?!车|候|力|花塞)', '冒火|火光|电弧|放电', '(感觉|感到|摸|碰)[^,，。.不没]{0,8}有电(?!源)', '过电(?![压流源器])', '电人(?!员)', '麻麻', '发麻', '麻了', '手麻', '麻手', '带电', '(外壳|机身|金属|碰|摸)[^,，。.]{0,6}有电',
     '爆炸', '炸了', '炸开', '炸裂', '爆开', '爆了', '爆裂', '熔化', '熔了', '(机器|塑料|外壳|零件|按键)[^,，。.]{0,4}融化', '烧塑料', '塑料.{0,2}[烧焦糊]', '闻到.{0,4}塑料',
     '(插头|插座|插排|插线板|电源线|电线|线缆)[^,，。.!！?？不没]{0,6}(烫|发热|很热|好热|过热|热的|熔|融|化了|烧|焦|变黑|发黑|黑了|冒)',
     '\\bsmok(e|es|ed|ing)\\b', '\\bburn(s|t|ed|ing)?\\b', '\\bfire\\b', '\\bflames?\\b', '\\bspark(s|ed|ing)?\\b', '\\bscorch', '\\bsing(ed|eing)\\b',
-    '\\bshock(s|ed|ing)?\\b', '\\belectrocut', '\\bjolt', '\\b(loud |a )bang\\b', '\\bpop(s|ped|ping)?\\b.{0,25}\\bsmell', '\\b(buzz|buzzing)\\b.{0,30}\\btouch', '\\b(boiler|tank|machine|pipe|hose)( has| just)? burst', '\\bzap(s|ped|ping)?\\b', '\\btingl(e|es|ed|ing|y)\\b', '\\bexplo(de|des|ding|sion)\\b', '\\bexploded(?! view)', '\\b(blew|blown|blow) up\\b', '\\bmelt(s|ed|ing)?\\b',
+    '\\bshock(s|ed|ing)?\\b', '\\belectrocut', '\\bjolt', '\\b(loud |a )bang\\b', '\\bpop(s|ped|ping)?\\b.{0,25}\\bsmell', '\\b(buzz|buzzing)\\b.{0,30}\\btouch', '\\b(boiler|tank|machine|pipe|hose)( has| just)? burst', '\\bzap(s|ped|ping)?\\b', '\\btingl(e|es|ed|ing|y)\\b', '\\btouch(es|ed|ing)? (it|metal|the (metal|case|body|housing|machine|handle|portafilter|tap))\\b.{0,30}\\b(buzz|numb|prickl|sting)', '\\b(bites?|bit|stings?|stung) me\\b.{0,20}\\btouch', '\\b(feel|felt|feeling|get|got|getting)\\b.{0,14}\\b(electricity|electric current|current|electrified)\\b', '\\b(a|bright|big|blue) flash\\b(?!ing)', '\\blive (metal|casing|housing|chassis)\\b|\\b(metal|casing|housing|body) is (live|electrified)\\b', '\\b(numb|prickl|sting)\\w*.{0,30}\\btouch(?! ?(screen|panel|button))', '\\bexplo(de|des|ding|sion)\\b', '\\bexploded(?! view)', '\\b(blew|blown|blow) up\\b', '\\bmelt(s|ed|ing)?\\b',
     '\\bsmell(s|ed|ing)?\\b.{0,20}\\b(plastic|rubber|electrical)\\b', '\\b(plastic|rubber|electrical) smell',
     '\\b(plug|cord|cable|wire|wires|power strip|wall outlet|wall socket)( is| are| was| were| gets?| got| getting| feels?| felt| seems?| becomes?| became| runs?|\'s)+( (very|really|too|so|super|extremely|quite|pretty|getting|burning))* (hot|warm|overheat|black)', '(?<!water )\\b(outlet|socket)( is| was| gets?| got| feels?)( (very|really|too|so))* (hot|warm|black)', '\\b(very |really )?hot (plug|cord|cable|wire|power strip)\\b'
   ].join('|'), 'i');
   // "Burnt" as a flavour is a brewing question, not a fire. Removed before the check above.
   const FLAVOUR = /(?<![做煮冲泡打])咖啡(的?味道|喝起来|尝起来|口感)?(有一?股|有一?点|有|是|带着?|很|太)*(焦味|糊味|焦糊味?|烧焦味?)|(喝起来|尝起来|口感)[^,，。.]{0,4}(焦味|糊味|焦糊味?|烧焦味?)|\b(tast(e|es|ed|ing)|flavou?rs?)\b( \w+){0,3} (burnt|burned)\b|\b(burnt|burned)[ -](taste|tasting|flavou?r)|\b(coffee|espresso|shots?) (is|are|comes out|came out) (\w+ )?(burnt|burned)\b|\bburn(s|t|ed|ing)? (my|the) (tongue|mouth)\b/gi;
-  const danger = q => DANGER.test(q.replace(FLAVOUR, ' '));
 
   const norm = s => (s || '').toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -384,13 +383,15 @@
   KB.forEach(e => { e.keys = e.kw.split('|'); });
 
   const M = typeof module !== 'undefined' ? require('./match.js') : root.AtlasMatch;
+  // null, or an object when the question describes a danger. Every section has one, and risk.js asks all of them.
+  const risk = question => DANGER.test(M.undenied(M.plain(question)).replace(FLAVOUR, ' ')) ? {} : null;
   // Returns {danger} or {hits:[{e,score}], ask}. An empty list means "no basis", and the app must not guess.
   // guess = with no hits, the closest entries. They are never an answer, only a list the app labels as guesses.
   // ask = the words fit more than one answer, or only fit by meaning, so the reader picks instead of being sent to the first one.
   function search(question, part, list, names) {
     const KB = list || api.KB;
     const q = norm(question);
-    if (danger(q)) return { danger: true, hits: [] };
+    if (risk(question)) return { danger: true, hits: [] };
     if (M.hurt(q)) return { hits: [], hurt: true };
     if (!q) return { hits: part ? KB.filter(e => e.parts.includes(part)).sort((a, b) => a.parts.indexOf(part) - b.parts.indexOf(part)).map(e => ({ e, score: 0 })) : [] };
     const near = e => { const at = part ? e.parts.indexOf(part) : -1; return at === 0 ? 4 : at > 0 ? 2 : 0; };
@@ -424,6 +425,6 @@
     top.sort((a, b) => b.score - a.score);
     return { hits: top.slice(0, m.broad ? 6 : 4), ask: true, loose: true };
   }
-  const api = { KB, PARTS, S, CHECKED, search };
+  const api = { KB, PARTS, S, CHECKED, risk, search };
   if (typeof module !== 'undefined') module.exports = api; else root.Atlas = api;
 })(typeof self !== 'undefined' ? self : this);

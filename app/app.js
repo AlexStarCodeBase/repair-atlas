@@ -82,6 +82,13 @@
   const REPORT = location.hostname.endsWith('.github.io') ? 'https://github.com/AlexStarCodeBase/repair-atlas/issues/new' : '', canAsk = () => !!(window.claude && window.claude.use);
   const kept = {}, M = window.AtlasMatch, P = () => PACKS[st.cat], A = () => P().api, partsOf = m => A().partsOf(m), search = (...a) => A().search(...a);
   const t = k => P().text[st.lang][k] ?? T[st.lang][k], li = () => st.lang === 'zh' ? 0 : 1, pn = id => A().PARTS[id][li()], KB = () => A().kbFor(st.model), mod = () => A().modelOf(st.model), entry = () => KB().find(e => e.id === st.id);
+  // Every way to an answer asks this first: search, parts, lists, back and the web lookup. True = the warning is on screen instead.
+  const APIS = Object.fromEntries(Object.entries(PACKS).map(([c, p]) => [c, p.api]));
+  function stopped() {
+    const r = window.AtlasRisk.check(st.q, st.cat, APIS); if (!r) return false;
+    if (st.auto) { st.part = null; st.auto = false; }
+    Object.assign(st, { view: 'danger', from: r.from, kind: r.kind, hits: [], alt: null, id: null, step: 0 }); return true;
+  }
   const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props || {}); n.append(...kids.filter(k => k != null)); return n; };
   const no = id => partsOf(mod()).indexOf(id) + 1, circle = n => el('span', { className: 'no', textContent: n || '–', ariaHidden: 'true' }), inStep = () => ['entry', 'solved', 'hand'].includes(st.view), narrow = matchMedia('(max-width:980px)');
   const G = window.AtlasSteps, X = window.AtlasPics, showing = () => st.view === 'entry' && st.show || st.part;
@@ -143,16 +150,15 @@
   function lookup() {
     // A part the app picked while showing an earlier answer says nothing about this question.
     if (st.auto) { st.part = null; st.auto = false; }
-    let r = search(st.q, st.part, KB()); st.alt = null; st.from = st.cat; st.loose = !!r.loose;
+    if (stopped()) return;
+    let r = search(st.q, st.part, KB()); st.alt = null; st.loose = !!r.loose;
     // Nothing solid here: the question may belong to the other section.
     const open = !r.hits.length || r.loose;
     // The question names a part that only this section has, such as the engine: stay here.
     const named = M.read(st.q).set, has = p => Object.values(p.api.PARTS).some(n => [...M.read(n.join(' ')).set].some(x => /[A-Z]/.test(x) && named.has(x)));
     const ours = has(PACKS[st.cat]) && !Object.keys(PACKS).some(c => c !== st.cat && has(PACKS[c]));
-    if (!r.danger) for (const c in PACKS) if (c !== st.cat) {
+    for (const c in PACKS) if (c !== st.cat) {
       const o = PACKS[c].api.search(st.q, null, PACKS[c].api.kbFor(''));
-      // A named emergency, such as failed brakes, stops everything even when this section found an answer.
-      if (o.danger && (open || o.kind)) { r = o; st.from = c; break; }
       const solid = o.hits.length && !o.loose;
       // Both sections answer, but the other one fits far better (a headlight asked about in the coffee section).
       if (!open && solid && !ours && o.hits[0].score >= 2 * r.hits[0].score) { st.alt = { cat: c, solid: true, ids: o.hits.slice(0, 3).map(h => h.e.id) }; r = { hits: [] }; break; }
@@ -160,20 +166,20 @@
       if (open && !r.hurt && near.length && (solid || near[0].score >= Math.max(1.2, mine * .6))) st.alt = { cat: c, solid: !!solid, ids: near.filter(h => solid || h.score >= near[0].score * .5).slice(0, 3).map(h => h.e.id) };
     }
     // Only a part was named: show what usually goes wrong with it.
-    if (!r.danger && !r.hits.length && !(st.alt && st.alt.solid) && M.onlyPart(st.q)) {
+    if (!r.hits.length && !(st.alt && st.alt.solid) && M.onlyPart(st.q)) {
       const w = M.read(st.q).set, id = partsOf(mod()).find(p => [...M.read(A().PARTS[p].join(' ')).set].some(x => w.has(x)));
       if (id) { Object.assign(st, { step: 0, id: null, hits: [], view: 'list', part: id }); scene3 && scene3.focus(id); return; }
     }
-    st.step = 0; st.id = null; st.kind = r.kind; st.hurt = !!r.hurt; st.hits = r.hits.map(h => h.e.id);
-    st.view = r.danger ? 'danger' : !st.hits.length ? 'guess' : !st.q.trim() ? 'list' : r.ask ? 'choose' : 'entry';
+    st.step = 0; st.id = null; st.hurt = !!r.hurt; st.hits = r.hits.map(h => h.e.id);
+    st.view = !st.hits.length ? 'guess' : !st.q.trim() ? 'list' : r.ask ? 'choose' : 'entry';
     if (st.view === 'guess') { st.hits = (r.guess || []).map(h => h.e.id); if (st.hurt) st.view = 'none'; }
     if (st.view === 'entry') { st.id = st.hits[0]; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } }
   }
-  function openAlt(c, id) { const q = st.q; setCat(c); $('q').value = st.q = q; lookup(); st.alt = null; openEntry(id); }
+  function openAlt(c, id) { const q = st.q; setCat(c); $('q').value = st.q = q; lookup(); st.alt = null; if (st.view === 'danger') draw(); else openEntry(id); }
   // Results from the other section. Opening one switches to that section.
   const altBox = () => { if (!st.alt) return null; const { cat: c, ids } = st.alt, api = PACKS[c].api, kb = api.kbFor((kept[c] || [])[1] || '');
     return el('div', {}, el('h2', { textContent: t(st.alt.solid ? 'crosst' : 'crossg')[c] }), el('div', { className: 'pick' }, ...ids.map(id => kb.find(e => e.id === id)).filter(Boolean).map(e => el('button', { type: 'button', onclick: () => openAlt(c, e.id) }, el('span', { className: 'name', textContent: e[st.lang][0] }), el('span', { className: 'where', textContent: api.PARTS[e.parts[0]][li()] }))))); };
-  function openEntry(id) { stopWeb(); st.id = id; st.step = 0; st.view = 'entry'; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } draw(); }
+  function openEntry(id) { stopWeb(); if (stopped()) return draw(); st.id = id; st.step = 0; st.view = 'entry'; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } draw(); }
 
   const listOf = (ids) => el('div', { className: 'pick' }, ...ids.map(id => { const e = KB().find(x => x.id === id); return el('button', { type: 'button', onclick: () => openEntry(id) }, circle(no(e.parts[0])), el('span', { className: 'name', textContent: e[st.lang][0] }), el('span', { className: 'where', textContent: pn(e.parts[0]) })); }));
   const searchLink = () => el('a', { href: 'https://www.google.com/search?q=' + encodeURIComponent((mod() ? mod().full + ' ' : '') + P().query[li()] + (st.part ? pn(st.part) + ' ' : '') + st.q), target: '_blank', rel: 'noopener', textContent: t('open') });
@@ -253,9 +259,12 @@
   const svg = (d, n) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS(s.namespaceURI, 'path'); for (const [k, v] of Object.entries({ viewBox: `0 0 ${n} ${n}`, width: n === 24 ? 22 : n, height: n === 24 ? 22 : n, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'aria-hidden': 'true' })) s.setAttribute(k, v); p.setAttribute('d', d); s.append(p); return s; };
   function restart() { stopWeb(); Object.assign(st, { q: '', view: 'list', hits: [], id: null, step: 0 }); $('q').value = ''; draw(); $('q').focus(); }
 
+  const reveal = () => $('out').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   async function web() {
     st.q = $('q').value; stopWeb();
-    const risk = search(st.q, st.part, KB()); if (risk.danger) { st.view = 'danger'; st.kind = risk.kind; return draw(); }
+    if (stopped()) { draw(); return reveal(); }
+    // Someone is caught or hurt: no web search either.
+    if (M.hurt(M.plain(st.q))) { lookup(); draw(); return reveal(); }
     if (!st.q.trim() && !st.part) { st.view = 'need'; return draw(); }
     if (!canAsk()) { window.open(searchLink().href, '_blank', 'noopener'); return; }
     const me = run, o = $('out'), head = el('h2', { textContent: t('webt') }), body = el('div', { className: 'ans', textContent: t('searching') }), foot = el('div');
@@ -303,7 +312,7 @@
   }
   let failed = false, aimed = '';
 
-  $('ask').onsubmit = e => { e.preventDefault(); stopWeb(); st.q = $('q').value; if (!st.q.trim() && !st.part) st.view = 'need'; else lookup(); draw(); if (!inStep()) $('out').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  $('ask').onsubmit = e => { e.preventDefault(); stopWeb(); st.q = $('q').value; if (!st.q.trim() && !st.part) st.view = 'need'; else lookup(); draw(); if (!inStep()) reveal(); };
   $('q').oninput = () => { st.q = $('q').value; };
   $('q').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('ask').requestSubmit(); } };
   $('web').onclick = web;
@@ -320,7 +329,7 @@
   function tagUI() { document.querySelectorAll('[data-tags]').forEach((b, i) => { b.textContent = t('tagv')[i]; b.hidden = !i && narrow.matches; b.setAttribute('aria-pressed', b.dataset.tags === tags || tags === 'line' && i === 1 && narrow.matches); }); $('tagl').textContent = t('tagl'); }
   document.querySelectorAll('[data-tags]').forEach(b => { b.onclick = () => { tags = b.dataset.tags; try { localStorage.setItem('atlas-tags', tags); } catch (x) { } tagUI(); scene3 && scene3.sync(); }; });
   narrow.addEventListener('change', () => { tagUI(); });
-  $('reset').onclick = () => { st.ex = EX; st.xray = false; st.part = null; stopWeb(); Object.assign(st, { view: 'list', hits: [], id: null, step: 0 }); draw(); scene3 && scene3.focus(null); };
+  $('reset').onclick = () => { st.ex = EX; st.xray = false; st.part = null; stopWeb(); if (!stopped()) Object.assign(st, { view: 'list', hits: [], id: null, step: 0 }); draw(); scene3 && scene3.focus(null); };
 
   function start3D() {
     const THREE = window.THREE; THREE.ColorManagement.legacyMode = false;
