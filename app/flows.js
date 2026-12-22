@@ -94,8 +94,68 @@
   const outlet = (part, zh, en) => [part, [`${zh}，热水口出热水吗？`, '热水口下面放一个杯子，小心烫伤。'], [`${en}. Does hot water come out of the hot water outlet?`, 'Put a cup under the outlet and mind the heat.']];
   const tank = ['tank', 'tank', ['steam.empty'], ['水箱里有水吗？', '看一眼水位，不够就算“不是”。'], ['Is there water in the tank?', 'Check the level. If it is low, answer "No".']];
 
+  // Leaks. rim = the checks for a leak around the portafilter, in the manual's order; it is used on its own and as one branch of `leak`.
+  // An answer may also lead to 'stop' (the wet plug warning) or to 'goto:id' (another answer).
+  const DRY = ['yes', '不漏了', 'No more leak'], LEAKS = ['no', '还是漏', 'Still leaking'], AGED = ['密封圈老化，要换新的', 'a worn gasket that needs replacing'];
+  const mend = (part, pic, why, zh, en, next, list) => ({ kind: 'do', part, pic, why: [why], list, zh, en, to: [[...DRY, 'solved'], [...LEAKS, next]] });
+  const EASE = ['水很烫。等水完全停了，再慢慢取下手柄。', 'The water is very hot. Wait until it has stopped, then ease the portafilter off.'];
+  const RIM = {
+    seat: ['porta', 'lock', 'leak.seat', ['取下手柄，重新装上，向右拧到拧不动为止，再做一杯。', EASE[0]], ['Take the portafilter off, refit it, turn it right until it will not go further and make another cup.', EASE[1]]],
+    rim: ['porta', 'rimwipe', 'leak.rim', ['擦掉粉碗边上的咖啡粉，再装上手柄做一杯。', '每次压完粉，都用手指把边上抹干净。'], ['Wipe the coffee off the rim of the basket, refit the portafilter and make another cup.', 'Run a finger around the rim every time after tamping.']],
+    dose: ['porta', 'dose', 'leak.dose', ['少放一点咖啡粉，再做一杯。', '压好以后，粉要比粉碗的边低一些。'], ['Use a little less coffee and make another cup.', 'Once tamped, the coffee should sit below the rim of the basket.']],
+    fine: ['porta', 'coarser', 'leak.fine', ['把咖啡粉磨粗一点，再做一杯。', '每次只调一格，再看还漏不漏。'], ['Grind the coffee a little coarser and make another cup.', 'Change one notch at a time and check again.']],
+    damp: ['porta', 'cloth', 'leak.damp', ['把粉碗和手柄两边的卡脚擦干，再装粉做一杯。', '湿的时候会打滑，手柄容易松。'], ['Dry the basket and the two lugs on the portafilter, then add coffee and make another cup.', 'When they are wet they slip, and the portafilter works loose.']],
+    dirty: ['gasket', 'brush', 'leak.dirty', ['关机、拔电并放凉。用刷子刷净冲煮头里的密封圈，再用湿布擦一遍。', '密封圈是手柄顶住的那一圈橡胶。擦好后插电再试。'], ['Switch off, unplug and let it cool. Brush the gasket inside the group head clean, then wipe it with a damp cloth.', 'The gasket is the rubber ring the portafilter presses against. Then plug in and try again.']]
+  };
+  // own = the entry with the steps, when the manual shows owners how to change the gasket; without it a worn one goes to a service centre.
+  function rims(ids, own) {
+    const n = {}; ids.filter(id => RIM[id]).forEach((id, i) => { n[id] = mend(...RIM[id], ids[i + 1] || 'worn'); });
+    n.worn = { kind: 'ask', part: 'gasket', pic: 'worn', why: ['leak.worn'], zh: ['关机、拔电并放凉。冲煮头里的密封圈发硬、发亮或有裂纹吗？', '好的橡胶圈是软的。手柄要比以前拧得更靠右才不漏，也算“是”。'], en: ['Switch off, unplug and let it cool. Is the gasket in the group head hard, shiny or cracked?', 'A good rubber ring is soft. If the handle has to go further right than before to stop the leak, answer "Yes".'],
+      to: [[...YES, own ? 'renew' : 'hand', AGED], [...NO, 'hand'], [...DUNNO, 'hand']] };
+    if (own) n.renew = mend('gasket', 'gasket', 'leak.worn', ['换一个新的密封圈，再做一杯。', '下面有完整步骤。要买这个型号专用的，没把握就请维修点换。'], ['Fit a new gasket, then make another cup.', 'The full steps are below. Buy the one made for this model, or ask a service centre if you are unsure.'], 'hand', own);
+    return n;
+  }
+  const rim = (ids, own) => ({ start: ids[0], seen: ['gasket', '漏水的位置', 'Leaking here'], nodes: rims(ids, own) });
+  // Water under or around the machine: first whether it has reached the electricity, then where it comes from.
+  // base = the checks for water underneath, in the manual's order; wand = this manual also names flushing the wand.
+  const TRAY = ['把接水盘倒空，推到底，擦干台面，再用一次。', 'Empty the drip tray, push it fully in, dry the counter and use the machine again.'];
+  const BASE = {
+    tank: ['tank', 'seat', 'leak.tank', ['取下水箱，擦干外面，重新装上并压到底。擦干台面，再用一次。', '压到底后，水箱和机身之间没有缝。'], ['Take the tank off, dry the outside, refit it and push it all the way down. Dry the counter and use the machine again.', 'When it is fully in, there is no gap between the tank and the machine.']],
+    own: ['tray', 'tray', 'leak.own', [TRAY[0], '接水盘上的满水提示浮起来，就该倒了。用完后等机器排完水，再拿出接水盘。'], [TRAY[1], 'When the tray full sign floats up, it is time to empty it. Let the machine finish draining before you pull the tray out.']],
+    full: ['tray', 'tray', 'leak.full', [TRAY[0], '做咖啡和冲洗的水都流到这里，每天至少倒一次。'], [TRAY[1], 'Water from brewing and rinsing ends up here. Empty it at least once a day.']],
+    hook: ['tray', 'tray', 'leak.tray', [TRAY[0], '平着推到头，听到磁铁“咔”一声才算装好。只是搁在上面会漏。'], [TRAY[1], 'Slide it in level until the magnet clicks. If it is only resting there, water gets out.']]
+  };
+  function leak(base, ids, own, wand) {
+    const n = {
+      wet: { kind: 'ask', part: 'power', pic: 'wetplug', why: ['leak.power'], zh: ['插头、插座或电源线沾到水了吗？', '只看，不要用手摸。'], en: ['Has water reached the plug, the outlet or the power cord?', 'Only look. Do not touch.'], to: [['yes', '沾到了', 'Yes, it is wet', 'stop'], ['no', '没有，都是干的', 'No, all dry', 'where'], ['unsure', '看不清', 'Cannot tell', 'stop']] },
+      // shots = a drawing for each answer, shown on its button in place of the one above the question.
+      where: { kind: 'ask', part: 'shell', pic: 'dryoff', why: ['leak.inside'], shots: { rim: 'atrim', wand: 'atwand', base: 'atbase', unsure: 'look' }, zh: ['先关机、拔电，擦干机器和台面。水是从哪里漏出来的？', '点最像的一张图。凭记忆回答就行。'], en: ['Switch off, unplug, and dry the machine and the counter. Where did the water come from?', 'Pick the closest picture. Answering from memory is fine.'],
+        to: [['rim', '做咖啡时，从手柄边上', 'Around the handle, while brewing', ids[0]], ['wand', '从蒸汽棒', 'From the steam wand', wand ? 'purge' : 'goto:wanddrip'], ['base', '机器下面或水箱旁边', 'Under the machine or by the tank', base[0]], ['unsure', '不确定', 'Not sure', base[0]]] }
+    };
+    if (wand) n.purge = { kind: 'do', part: 'wand', pic: 'purge', why: ['leak.purge'], zh: ['先把蒸汽棒对准接水盘，再冲洗它。', '冲洗时喷出水是正常的，对准就不会弄湿台面。小心烫伤。'], en: ['Point the wand into the drip tray before you flush it.', 'Water coming out as you flush is normal, and this keeps it off the counter. Mind the heat.'], to: [[...DRY, 'solved'], ['no', '没用的时候也在滴', 'It drips when not in use', 'goto:wanddrip']] };
+    base.forEach((id, i) => { n[id] = mend(...BASE[id], base[i + 1] || 'paper'); });
+    n.paper = { kind: 'ask', part: 'tank', pic: 'tankleak', why: ['leak.inside'], zh: ['关机、拔电。水箱装上水，单独放在干纸巾上等 10 分钟。纸湿了吗？', '纸是干的，就是机器里面在漏：不要再插电，也不要自己拆开。'], en: ['Switch off and unplug. Stand the filled tank on a dry paper towel for 10 minutes. Is the paper wet?', 'If it stays dry, the leak is inside the machine. Do not plug it in again or open it up.'],
+      to: [['yes', '湿了', 'Yes, wet', 'hand', ['水箱本身在漏', 'the tank itself leaking']], ['no', '是干的', 'No, dry', 'hand', ['机器里面漏水。不要再插电', 'a leak inside the machine. Do not plug it in again']], [...DUNNO, 'hand', ['还没找到漏水的位置。查清前不要再插电', 'the source has not been found. Do not plug it in until it is']]] };
+    return { start: 'wet', seen: ['shell', '有水的位置', 'Water here'], nodes: Object.assign(n, rims(ids, own)) };
+  }
+  const THREE = ['seat', 'rim', 'dose'];
+
   // model/problem: [manual, check]. Two sources: the machine's manual first, then the maker's own help page. A machine is listed only when its own manual gives the causes; the rest keep the fixed list of steps.
   const MACHINES = {
+    'bes450/gasketleak': ['BES450', rim(THREE)], 'bes450/under': ['BES450', leak(['tank', 'full'], THREE, null, 1)],
+    'bes500/gasketleak': ['BES500', rim(THREE)], 'bes500/under': ['BES500', leak(['own', 'tank'], THREE)],
+    'bes870/gasketleak': ['BES870', rim(THREE, 'seal')], 'bes870/under': ['BES870', leak(['own', 'tank'], THREE, 'seal')],
+    'bes878/gasketleak': ['BES878', rim(THREE)], 'bes878/under': ['BES878', leak(['tank', 'full'], THREE)],
+    'bes880/gasketleak': ['BES880', rim(THREE, 'seal')], 'bes880/under': ['BES880', leak(['own', 'tank'], THREE, 'seal')],
+    'bes920/gasketleak': ['BES920', rim(['seat', 'rim', 'damp', 'dose'])],
+    'e24/gasketleak': ['e24', rim(['seat', 'dirty', 'rim'])],
+    'anna/gasketleak': ['anna', rim(['seat', 'dose', 'rim', 'dirty'])],
+    'mini/gasketleak': ['mini', rim(['rim', 'seat', 'dirty'], 'gasketleak')],
+    'go/gasketleak': [['go', 'profcare'], rim(['seat'])],
+    'appartamento/under': ['rockettca', leak(['hook'], ['worn'])],
+    'ec260/gasketleak': [['stilosaman', 'dlstileak'], rim(['dose'])], 'ec685/gasketleak': [['dedicags', 'dldedleak'], rim(['dose'])], 'ec9155/gasketleak': [['arte', 'dlarteleak'], rim(['seat'])],
+    'kes6403/gasketleak': ['kes6403', rim(THREE)],
+    'kes6551/gasketleak': ['kes6551', rim(['fine', 'dose', 'seat'])], 'kes6551/under': ['kes6551', leak(['own', 'tank'], ['fine', 'dose', 'seat'])],
     'bes450/noflow': ['BES450', noflow({ run: cup, flash: 1, scale: ['清洁除垢程序', 'clean and descale cycle'], hot: ['wand', ['按“热水”键，蒸汽棒出热水吗？', '蒸汽棒对着接水盘或杯子，小心烫伤。'], ['Press HOT WATER. Does hot water come out of the steam wand?', 'Point the wand into the drip tray or a cup and mind the heat.']] })],
     'bes500/noflow': ['BES500', noflow({ run: cup, scale: cycle })],
     'bes870/noflow': ['BES870', noflow({ run: cup, scale: cycle, screen: 1, warm: ['等电源键的灯不再闪', 'Wait until the POWER light stops flashing'], hot: outlet('knob', '把蒸汽旋钮转到热水', 'Turn the steam dial to hot water') })],
@@ -246,7 +306,7 @@
   // The links behind one check, and every source a whole guided check rests on.
   const whyOf = (f, id) => f.nodes[id].why.map(w => R.link4(w, f.manual));
   const sourcesOf = f => [...new Set(Object.keys(f.nodes).flatMap(id => whyOf(f, id).map(w => w.src)))];
-  // Where the trail leads: a node name, 'solved' or 'hand'. A trail that no longer fits is cut at the first answer that does not.
+  // Where the trail leads: a node name, 'solved', 'hand', 'stop' or 'goto:id'. A trail that no longer fits is cut at the first answer that does not.
   function walk(f, trail) {
     let at = f.start; const good = [];
     for (const [id, a] of trail || []) { const o = id === at && f.nodes[id] && f.nodes[id].to.find(o => o[0] === a); if (!o) break; good.push([id, a]); at = o[3]; }
