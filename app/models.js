@@ -338,6 +338,11 @@
   ];
   // Only the parts this machine has. A model with its own grouping can carry it as `systems`.
   function systemsOf(m) { const has = partsOf(m); return (m && m.systems || SYSTEMS).map(s => Object.assign({}, s, { parts: s.parts.filter(p => has.includes(p)) })).filter(s => s.parts.length); }
-  Object.assign(A, { MODELS: M, systemsOf, partsOf, kbFor, modelOf: id => M.find(m => m.id === id) || null });
+  // Something this machine does not have: [title zh, title en, text zh, text en, answers that fit the rest], or null. See cars-models.js.
+  function misfit(q, id) {
+    const m = M.find(x => x.id === id); if (!m || m.grinder || !/磨豆机|磨豆器|刀盘|\bgrinders?\b|\bburrs?\b/i.test(q)) return null;
+    return [m.full + ' 没有内置磨豆机', 'The ' + m.full + ' has no built-in grinder', '单独的磨豆机请看它自己的说明书。如果是另一台咖啡机，请换型号。', 'For a separate grinder, follow its own manual. If you mean another coffee machine, change the model.', []];
+  }
+  Object.assign(A, { misfit, MODELS: M, systemsOf, partsOf, kbFor, modelOf: id => M.find(m => m.id === id) || null });
   if (typeof module !== 'undefined') module.exports = A;
 })(typeof self !== 'undefined' ? self : this);

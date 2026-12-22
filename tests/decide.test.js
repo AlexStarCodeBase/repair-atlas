@@ -28,8 +28,8 @@ for (const b in D.BRAND) is(A.MODELS.some(m => m.brand === b), true, b + ' is a 
 for (const k in D.S) is(/^https:\/\//.test(D.S[k][1]), true, k);
 
 // Private details are pointed out; ordinary text is not.
-for (const s of ['call 415-555-0100', 'me@example.com', '+1 (415) 555 0100', 'serial 1FTFW1E50NFA00001', '电话13800138000', 'SN: BR2024-0099812']) is(D.personal(s).length, 1, 'private: ' + s);
-for (const s of ['BES450 leaks after 30 seconds', 'KES6551', '2026-12-21', 'about 1-1.2 bar at 93°C', 'cost 1200, bought 2024', '第 3 步，共 5 步', 'comfortable temperature', 'PL41TEM', 'refrigerator']) is(D.personal(s).length, 0, 'ordinary: ' + s);
+for (const s of ['call 415-555-0100', 'me@example.com', '+1 (415) 555 0100', 'serial 1FTFW1E50NFA00001', '电话13800138000', 'SN: BR2024-0099812', 'serial: AB123456', 'Serial number AB123456', '序列号 AB123456', 'S/N 12345678', 'license plate 7ABC123', '车牌 粤B12345']) is(D.personal(s).length, 1, 'private: ' + s);
+for (const s of ['BES450 leaks after 30 seconds', 'KES6551', '2026-12-21', 'about 1-1.2 bar at 93°C', 'cost 1200, bought 2024', '第 3 步，共 5 步', 'comfortable temperature', 'PL41TEM', 'refrigerator', 'serial number is on the base', '序列号在底部', 'plate 5 cm', 'fits BES450 and 2 cups']) is(D.personal(s).length, 0, 'ordinary: ' + s);
 is(D.clean('call 415-555-0100 now', '[x]'), 'call [x] now', 'taking it out');
 
 // Both languages say the same set of things.
