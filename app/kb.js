@@ -365,6 +365,19 @@
 
   // Words that mean "stop and unplug". A false alarm costs little and a miss can hurt someone, so white smoke counts too.
   const DANGER = new RegExp([
+    '(机器|机子|咖啡机|后背|外壳|机身)[^，。,.不没]{0,6}烫得(?!好)', '一激灵|(摸|碰)[^。]{0,8}静电|静电[^。]{0,8}(摸|碰)', '(接头|管子?|缝|侧面|边上)[^，。,.不没]{0,6}(喷|冒)[^，。,.]{0,3}(热气|蒸汽)|(喷|冒)[^，。,.]{0,4}(热气|蒸汽)[^。]{0,8}(不敢|没法|靠近)', '(?<!压力|温度|水位)线[^，。,.]{0,8}夹[断坏破]', '焦臭|臭[^，。,.]{0,2}焦', '(过热保护|温控|热保险|安全阀|泄压阀)[^。]{0,16}(短接|绕过|跳过|拆|堵|封)', '(手柄|把手|盖子?)[^。]{0,10}(飞|崩|弹|炸)了?(出|开)',
+    '\\b(went|goes|big|huge) (bang|boom|pop)\\b|\\bbang and\\b', '\\bcrackl\\w*\\b.{0,24}\\b(stink|smell|inside)|\\b(stink|smell)\\w*.{0,24}\\bcrackl', '\\b(safety|relief|opv|overpressure) valve\\b.{0,40}\\b(plug|tap|block|cap|seal|glu|remov|bypass|disabl)(g?ing|p?ing|e?d|e)?\\b(?! (parts?|kit|leak))', '\\bsteam (is |keeps |comes |coming )*(leaking|escaping|shooting|spraying|hissing)( out)?( of| from)? (the )?(side|back|top|seam|inside|under|boiler|body|behind)\\b', '\\bstatic shock',
+    '(胶皮|塑料|橡胶|电线|电路板|线路板?|皮子)[^，。,.]{0,6}(烤|化了|烧|糊|焦)', '(插头|插座|插排|插板|插线板|开关)[^。]{0,12}(蓝光|色的光|闪光|光闪|亮光|电光|弧)', '(插头|插座|插排|插板|插线板|台面|桌面|墙)[^，。,.不没]{0,6}(烤|发黄|变黄|变色|熏黑|焦)', '(胳膊|手臂|手|全身|整个人)[^，。,.]{0,6}(抖了一下|弹开|震了一下|抽了一下|缩回来)', '电得(厉害|慌|手|人|很|我)',
+    '线[^，。,.不没]{0,6}咬|咬[^，。,.]{0,4}线', '(底下|下面|后面|里面|里头|机器|机子)[^，。,.]{0,3}在烧(?!水)', '(都|全|满)[^，。,.]{0,3}是?烟(?!灰)', '(?<!油|酥)炸(?!鸡|薯|酱|物|弹)', '里[面头]?[^，。,.]{0,4}(发红|红光|通红)',
+    '蒸汽[^。]{0,8}(猛|狂|不停|往外|拼命)[^，。,.]{0,3}[喷冒]', '地线[^。]{0,8}(剪|拆|拔|不接|断)|(剪|拆|拔)[^。]{0,4}地线', '锅炉[^。]{0,10}(打到头|到头|爆表|到顶|红区|超压|压力过高)',
+    '\\b(chew|bit|bite|gnaw|nibbl)\\w*\\b.{0,14}\\b(cord|cable|wires?)\\b', '\\bboiler\\b.{0,20}\\b(maxed|pegged|off the (scale|chart)|red zone|overpressur\\w*|over pressure)', '\\bglow(ing|s)?\\b.{0,20}\\b(inside|behind|back|plug|outlet|wires?|vents?)\\b|\\bred hot\\b', '\\b(?<!water |spark )(plug|outlet|socket)\\b.{0,16}\\b(brown|yellow|discolou?red|smells?|burnt|charred|singed)\\b', '\\bbuzz(es|ed)? (me|my (hand|fingers?|arm))\\b',
+    // Burning without the word for fire, a damaged cord, pressure that has nowhere to go, steam that cannot be shut off, a handle that blew out.
+    '(自己|突然|已经|机器|机子|后面|里面|底下|都|整个)[^,，。.]{0,3}着(起来)?了(?!急|凉)|着起来',
+    '(电源线|电线|线缆|插头线|充电线|机器的?线|机的?线|(?<!压力)线)[^，。,.不没]{0,4}(破了|破皮|破损|皮破|裂开|裂了|咬[破断坏]|磨[破断]|断了一?半|老化|露铜|露芯)', '\\b(cord|cable|wires?|wiring|insulation|plug)\\b[^.!?]{0,14}\\b(fray\\w*|cracked|chewed|cut|torn|split|damaged|stripped|exposed|broken open|nicked)\\b', '\\b(fray\\w*|cracked|chewed|torn|damaged|exposed|stripped) (power )?(cord|cable|wires?|wiring|insulation|plug)\\b', '\\b(see|seeing|showing|touch) (the |some )?(bare )?copper\\b(?! (boiler|pipe|tube))',
+    '(锅炉|炉子|罐|机身|外壳|机器)[^，。,.不没]{0,4}(鼓起|鼓了|鼓包|胀|变形|膨胀)', '(要|会|快|怕|像是?)[^，。,.不]{0,2}(爆(?!米|款|珠)|炸)', '\\b(boiler|tank|machine)\\b.{0,14}\\b(bulg\\w*|swell\\w*|swollen|deformed|about to (blow|burst|go))\\b', '\\b(going|about|gonna|ready) (to )?(blow|burst|explode)\\b',
+    '(安全阀|泄压阀|保险阀|溢流安全)[^。]{0,16}(堵(?!了吗|没)|封|拆掉|拆了|去掉|短接|不要|拧死|关掉|焊|塞)|(堵|封|塞|拆掉|去掉|短接|绕过|跳过)[^，。,.]{0,6}(安全阀|泄压阀|保险阀|温控器|热保险|过热保护|接地)', "\\b(tape|plug|block|cap|seal|glue|remove|bypass|disable|jam|defeat|cut|stop up|wire around|jump)(ing|ed|s)?\\b.{0,14}\\b(safety|relief|pressure release|overpressure) valve", '\\b(bypass|disable|defeat|jump|remove|cut)(ing|ed|s)?( off)?\\b.{0,14}\\b(thermal fuse|thermostat|safety (switch|cutoff|cut-off)|ground(ing)? (pin|prong|wire))\\b',
+    '(蒸汽|热气)[^。]{0,14}(关不(掉|上|了|住)|停不(下来?|住|了)|止不住)|(关不(掉|上|了|住)|停不下来?)[^，。,.]{0,6}蒸汽', "\\bsteam\\b[^.!?]{0,14}\\b(won't|will not|doesn't|can't|cannot|not|never) (stop|shut|turn off|close)(?! (heating|frothing))", "\\b(can't|cannot|won't|unable to|couldn't) (stop|shut off|turn off|close|shut) (the |my )?steam", '\\bsteam\\b[^.!?]{0,20}\\b(uncontroll\\w*|nonstop|non-stop)\\b|\\bsteam (is |keeps |just |keeps on )*(blasting|shooting|spraying|gushing|pouring)( out)?\\b(?! (of|from) the (wand|tip))',
+    '(手柄|把手|冲煮头|盖子?|锅炉盖)[^，。,.不没]{0,8}(崩|弹|炸|飞|喷)(了?出|开|飞|了|掉)', '\\b(portafilter|handle|lid|cap)\\b.{0,14}\\b(flew|blew|shot|popped|exploded|launched|burst) (off|out|across|at|open|away)\\b',
     // The copper of a cord can be touched.
     '电(到)?我(?!们)', '一股烟', '(机器|机子|里头|里面)[^,，。.]{0,4}糊了',
     '(电源线|电线|线皮|外皮|绝缘)[^，。,.]{0,6}(破了?|裂|露)[^，。,.]{0,4}(铜|线芯|芯)|露出?(来)?了?[^，。,.]{0,3}(铜线|铜丝|铜芯)|(bare|exposed) (wires?|copper)|(wires?|copper) (is |are )?(exposed|showing)',
@@ -379,6 +392,7 @@
   ].join('|'), 'i');
   const LIVE = '(插头|插座|插孔|插排|排插|插线板|接线板|电源线|电线|线缆)', CORD = "((?<!spark |drain |spark-)plugs?|(power )?cords?|power strips?|(?<!water |steam |drain )outlets?(?! (pipe|tube|hose))|(?<!bulb )sockets?|wall sockets?|wir(es|ing))";
   const WET = new RegExp([
+    '\\bplug( is|\'s)? (sitting|lying|standing) in (it|water|a puddle)\\b',
     LIVE + '[^,，。.!！?？不没插好接]{0,4}(湿|潮了|进了?水|有水|沾到?了?水|泡了?水|(都|全)是水|滴到?了?水|[泡浸掉]在?[^,，。.不没]{0,3}水)', '(水|漏|滴|流|溅|洒)[^,，。.!！?？不没]{0,8}(到|进|在|湿了?)[^,，。.!！?？不没]{0,4}' + LIVE,
     '\\b' + CORD + "( is| are| was| were| got| gets| getting| has gotten|'s)?( (all|very|really|soaking|completely|a bit|a little))* (wet|soaked|damp|dripping)\\b", '\\bwet ' + CORD + '\\b',
     '\\b(water|wet|leak(s|ed|ing)?|drip(s|ped|ping)?|puddle|spill(s|ed|ing)?|pool(s|ed|ing)?)\\b[^,.!?]{0,25}\\b(on|onto|into|in|inside|near|over|at|by|around|under|reach(es|ed|ing)?|touch(es|ed|ing)?|next to|close to|toward|towards)( to)? (the |my |an? )?((wall|power|electrical) )?' + CORD + '\\b'
@@ -403,7 +417,7 @@
     const KB = list || api.KB;
     const q = norm(question);
     if (risk(question)) return { danger: true, hits: [] };
-    if (M.hurt(q)) return { hits: [], hurt: true };
+    if (M.hurt(M.plain(question))) return { hits: [], hurt: true };
     if (!q) return { hits: part ? KB.filter(e => e.parts.includes(part)).sort((a, b) => a.parts.indexOf(part) - b.parts.indexOf(part)).map(e => ({ e, score: 0 })) : [] };
     const near = e => { const at = part ? e.parts.indexOf(part) : -1; return at === 0 ? 4 : at > 0 ? 2 : 0; };
     const exact = text => {
