@@ -1,0 +1,6 @@
+/* "This is wrong": the report form. */
+.rp{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:18px 22px 20px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink)}.rp::backdrop{background:rgb(0 0 0/.5)}
+.rp-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.rp-top h2{margin:0;font-size:22px}.rp p{margin:8px 0}.rp-h{font-weight:700}
+.rp .chips{gap:8px}.rp .chips button{padding:6px 12px;font-size:15px}.rp button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.rp label{display:block;margin-top:14px;font-size:15px;font-weight:700}.rp textarea,.rp input:not([type=checkbox]){display:block;width:100%;min-height:44px;margin-top:4px;padding:8px 12px;border:1px solid var(--edge);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-weight:400}.rp textarea{min-height:76px}
+.rp .rp-tick{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;font-weight:400}.rp-tick input{width:20px;height:20px}.rp .warn{margin:12px 0 0}.rp details{margin-top:8px}.rp summary{min-height:44px;line-height:44px;cursor:pointer}

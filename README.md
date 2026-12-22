@@ -40,12 +40,13 @@ for f in tests/*.test.js; do node "$f"; done
 - `app/decide.js`, `app/decide-view.js`, `app/decide.css`: "Repair or replace?" for every machine and car. Danger comes first, then the warranty, then the free checks, then the costs the reader fills in. It also makes a repair record the reader can edit, copy, download or keep in the browser. Nothing is uploaded
 - `app/pics.js`: our own simple drawing for every step
 - `app/cases.js`, `app/real.js`: real repair records for coffee machines, and the page that shows them
+- `app/report.js`, `app/report.css`: the "This is wrong" form. It fills in the machine, answer and step, takes out personal details, and opens the report ready to submit
 - `app/looks.js`: for readers who know no part names: what each problem looks like now and once fixed, plain words for parts and terms, and the warning-light picker
 - `tests/`: search, danger wording and data checks
 
 ## Contributing
 
-Found a wrong step? [Open an issue](https://github.com/AlexStarCodeBase/repair-atlas/issues/new) with the model and a link to the maker's page. Write steps in your own words. Do not add manual PDFs, copied passages, photos or brand logos. Do not turn anything the maker reserves for technicians into an owner step.
+Found a wrong step? Use "This is wrong" under the answer, or [open an issue](https://github.com/AlexStarCodeBase/repair-atlas/issues/new) with the model and a link to the maker's page. Write steps in your own words. Do not add manual PDFs, copied passages, photos or brand logos. Do not turn anything the maker reserves for technicians into an owner step.
 
 ## 中文说明
 
