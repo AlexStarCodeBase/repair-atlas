@@ -95,5 +95,8 @@ const ROUTE = [
 ];
 for (const [cat, q, from, kind] of ROUTE) { const r = risk && risk.check(q, cat, API); count('page routing', risk && (from ? r && r.from === from && family(r) === kind : !r), cat, JSON.stringify(q), 'got', risk ? JSON.stringify(r) : 'no shared check'); }
 
+// app.js runs only in a browser, so at least make sure it still parses.
+for (const f of fs.readdirSync(path.join(__dirname, '../app')).filter(f => f.endsWith('.js'))) { let e = ''; try { new (require('vm').Script)(fs.readFileSync(path.join(__dirname, '../app', f), 'utf8')); } catch (x) { e = x.message; } count('files parse', !e, f, e); }
+
 for (const g in sum) console.log(g + ': ' + sum[g][0] + '/' + sum[g][1]);
 console.log(n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);
