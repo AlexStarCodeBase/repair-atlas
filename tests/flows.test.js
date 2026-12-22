@@ -96,4 +96,20 @@ ok(['crv', 'civic', 'accord', 'mdx', 'rogue', 'qx60', 'outlander', 'xc60', 'ram1
 ok(MIL.filter(m => !F.flowOf(m, 'mil').nodes.code).sort().join() === list('ram1500 grandcherokee durango pacifica silverado sierra xt5 encoregx'), 'code reader where the maker does not want one');
 const e = F.flowOf('camry', 'mil'); ok(F.walk(e, [['light', 'steady'], ['other', 'none'], ['cap', 'tight'], ['level', 'no']]).at === 'code' && F.walk(e, [['light', 'steady'], ['other', 'none'], ['cap', 'loose'], ['trips', 'on']]).at === 'code', 'Camry engine light order');
 for (const m of PLUG) { const f = F.flowOf(m, 'charging'), s = JSON.stringify(f.nodes); ok(!/发动机|汽油|机油|engine|gasoline/.test(s), m, 'engine advice on an electric car'); ok(f.start === 'heat' && ['yes', 'unsure'].every(a => F.walk(f, [['heat', a]]).at === 'leave') && f.nodes.leave.to.every(a => a[3] === 'hand') && F.walk(f, [['heat', 'no'], ['port', 'yes']]).at === 'hand', m, 'heat and dirt stop the check'); }
+// Cars: engine overheating, or for electric cars, range that drops fast.
+const HEAT = CAR.MODELS.filter(m => F.flowOf(m.id, 'overheat')).map(m => m.id), RANGE = CAR.MODELS.filter(m => F.flowOf(m.id, 'range')).map(m => m.id);
+ok(HEAT.length === 38 && RANGE.join() === PLUG.join() && CAR.MODELS.every(m => HEAT.includes(m.id) !== RANGE.includes(m.id)), 'which cars have the fourth check', HEAT.length, RANGE);
+for (const m of HEAT) {
+  const f = F.flowOf(m, 'overheat'), s = JSON.stringify(f.nodes), to = (k, a) => f.nodes[k].to.find(x => x[0] === a)[3];
+  ok(f.start === 'steam' && to('steam', 'yes') === 'steamoff' && to('steam', 'unsure') === 'steamoff' && to('steamoff', 'leak') === 'hand', m, 'steam means switch off first');
+  ok(/绝对不要打开水箱盖/.test(f.nodes.off.zh[1]) && to('off', 'cannot') === 'hand' && to('leak', 'yes') === 'hand' && (!f.nodes.level || to('level', 'empty') === 'hand' && to('level', 'unsure') === 'hand'), m, 'hot cap, leak or an empty tank');
+  ok(!f.nodes.fan || to('fan', 'no') === 'hand' && /已经熄火/.test(f.nodes.fan.to.find(x => x[0] === 'unsure')[1]), m, 'a dead fan means switch off');
+  ok(!/加清水|浇水|节温器|水泵|undefined|thermostat|water pump/.test(s) && (!f.nodes.fill || f.nodes.fill.list === 'coolantlow'), m, 'asks for something owners should not do');
+}
+const hot = k => HEAT.filter(m => F.flowOf(m, 'overheat').nodes[k]).sort().join(), without = k => HEAT.filter(m => !F.flowOf(m, 'overheat').nodes[k]).sort().join();
+ok(without('watch') === list('camry rav4 corolla tacoma rx350 glc countryman x3 tiguan cayenne defender'), 'idling to cool where the manual says switch off', without('watch'));
+ok(without('fill') === list('ram1500 grandcherokee durango pacifica glc') && hot('front') === list('cayenne glc') && without('drive') === list('ram1500 grandcherokee durango pacifica glc defender'), 'coolant or driving on where the manual says service', without('drive'));
+const o = F.flowOf('camry', 'overheat'); ok(F.walk(o, [['steam', 'no'], ['off', 'cold'], ['leak', 'no'], ['level', 'low'], ['fill', 'done'], ['restart', 'yes'], ['drive', 'ok']]).at === 'solved' && F.walk(o, [['steam', 'no'], ['off', 'cold'], ['leak', 'no'], ['level', 'ok'], ['restart', 'no']]).at === 'hand', 'Camry overheating order');
+ok(F.walk(F.flowOf('crv', 'overheat'), [['steam', 'no']]).at === 'fan' && F.walk(F.flowOf('f150', 'overheat'), [['steam', 'no']]).at === 'watch', 'keep it running first');
+for (const m of RANGE) { const f = F.flowOf(m, 'range'), s = JSON.stringify(f.nodes); ok(!/发动机|汽油|机油|engine|gasoline/.test(s), m, 'engine advice on an electric car'); ok(F.walk(f, [['warn', 'yes']]).at === 'hand' && F.walk(f, [['warn', 'no'], ['when', 'park']]).at === 'parked' && F.walk(f, [['warn', 'no'], ['when', 'drive']]).at === 'tires', m, 'range order'); }
 console.log(paths + ' paths, ' + n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);

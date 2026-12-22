@@ -20,7 +20,7 @@
   const cloth = (x, y) => p(`M${x} ${y}q10-9 22-3t20 1q4 10-4 17t-22 3-18-3q-4-8 2-15z`, 'act') + p(`M${x + 8} ${y + 4}q8 3 6 10M${x + 24} ${y + 3}q-2 8 4 11`, 'w'), wrench = (x, y, a = 0, z = 1) => g(x, y, p('M-4 0V44H4V0Q12-4 11-14L4-8H-4L-11-14Q-12-4-4 0z', 'mid'), z, a);
   const lamp = (x, y, on) => c(x, y, 9, on ? 'lit' : 'b') + (on ? p(`M${x - 15} ${y}h-5M${x + 15} ${y}h5M${x} ${y - 15}v-5M${x - 11} ${y - 11}l-3-3M${x + 11} ${y - 11}l3-3`, 'litl') : ''), plug = (x, y) => r(x, y, 26, 18, 5, 'dark') + p(`M${x + 26} ${y + 5}h9M${x + 26} ${y + 13}h9`) + p(`M${x} ${y + 9}h-14q-14 0-14 14t-16 14`), wall = (x, y) => r(x, y, 40, 48, 6) + p(`M${x + 14} ${y + 18}v10M${x + 26} ${y + 18}v10`);
   const phone = (x, y) => r(x, y, 32, 58, 6) + r(x + 4, y + 7, 24, 40, 2, 'glass') + c(x + 16, y + 52, 1.800, 'dark'), man = (x, y, k = 'b') => c(x, y, 9, k) + p(`M${x - 16} ${y + 38}q0-24 16-24t16 24z`, k), gauge = (x, y, q, a, s) => c(x, y, q) + p(`M${x - q * .62} ${y + q * .42}A${q * .75} ${q * .75} 0 1 1 ${x + q * .62} ${y + q * .42}`, 'th') + g(x, y, p(`M0 0V${-q * .66}`, 'needle'), 1, a) + c(x, y, 3, 'dark') + (s ? t(x, y + q + 15, s, 13, 'v') : '');
-  const tank2 = (x, y, lvl, k = 'cool') => r(x + 18, y - 9, 22, 10, 3, 'dark') + r(x, y, 58, 62, 8) + wave(x + 3, y + lvl, 52, 59 - lvl, k) + p(`M${x + 40} ${y + 16}h18M${x + 40} ${y + 42}h18`) + t(x + 80, y + 21, 'MAX', 11) + t(x + 80, y + 47, 'MIN', 11), hood = (x, y, up) => (up ? p(`M${x} ${y}L${x - 52} ${y - 34}`, 'thick') + p(`M${x - 34} ${y - 4}L${x - 38} ${y - 25}`) : p(`M${x} ${y}Q${x - 40} ${y - 6} ${x - 58} ${y + 6}`, 'thick')) + p(`M${x} ${y}l18-18h40M${x} ${y}v34h52M${x - 58} ${y + 8}v26h20`) + wheel(x - 20, y + 34, 14);
+  const tank2 = (x, y, lvl, k = 'cool') => r(x + 18, y - 9, 22, 10, 3, 'dark') + r(x, y, 58, 62, 8) + wave(x + 3, y + lvl, 52, 59 - lvl, k) + p(`M${x + 40} ${y + 16}h18M${x + 40} ${y + 42}h18`) + t(x + 80, y + 21, 'MAX', 11) + t(x + 80, y + 47, 'MIN', 11), tank1 = lvl => r(92, 17, 22, 10, 3, 'dark') + r(74, 26, 58, 62, 8) + wave(77, 26 + lvl, 52, 59 - lvl, 'cool') + p('M112 58h20', 'thick'), hood = (x, y, up) => (up ? p(`M${x} ${y}L${x - 52} ${y - 34}`, 'thick') + p(`M${x - 34} ${y - 4}L${x - 38} ${y - 25}`) : p(`M${x} ${y}Q${x - 40} ${y - 6} ${x - 58} ${y + 6}`, 'thick')) + p(`M${x} ${y}l18-18h40M${x} ${y}v34h52M${x - 58} ${y + 8}v26h20`) + wheel(x - 20, y + 34, 14);
   const lights = (n, on) => Array.from({ length: n }, (_, i) => lamp(60 + i * 40, 52, on(i))).join(''), key = (x, y) => r(x, y, 34, 56, 12, 'dark') + r(x + 8, y + 12, 18, 8, 3) + r(x + 8, y + 26, 18, 8, 3), filter = (x, y, k = 'b') => r(x, y, 62, 40, 3, k) + p(Array.from({ length: 7 }, (_, i) => `M${x + 8 + i * 7.700} ${y + 5}v30`).join(''), 'th'), dash = s => p('M20 94Q24 34 78 30H162Q216 34 220 94z') + s, person = (x, y) => man(x, y) + wrench(x + 27, y + 14, 20, .55);
   const amount = s => { const m = /(\d+(?:\.\d+)?(?:\s?[–-]\s?\d+)?)\s*(分钟|秒|小时)/.exec(s); return m ? m[1].replace(/\s/g, '') + { 分钟: ' min', 秒: ' s', 小时: ' h' }[m[2]] : ''; }, find = (s, re) => (re.exec(s) || [''])[0];
 
@@ -144,6 +144,11 @@
     steamhood: () => hood(120, 52, 0) + steam(70, 38) + arrow(178, 92, 216, 92) + bad(82, 14),
     fan: () => r(56, 12, 86, 82, 6) + [0, 90, 180, 270].map(a => g(99, 53, p('M0 0Q-14-14-4-32Q14-24 0 0z', 'mid'), 1, a)).join('') + c(99, 53, 6, 'dark') + turn(180, 54, 20),
     reserve: () => tank2(74, 26, 26),
+    reservelow: () => tank2(74, 26, 50) + p('M54 62v18M47 73l7 9 7-9', 'redl'),
+    reserveempty: () => tank2(74, 26, 58) + bad(103, 54),
+    markok: () => tank1(26), marklow: () => tank1(44) + p('M54 56v18M47 67l7 9 7-9', 'redl'), markempty: () => tank1(58) + bad(103, 54),
+    standback: () => hood(100, 52, 0) + steam(50, 38) + arrow(152, 60, 184, 60) + person(208, 40),
+    rangedrop: () => dash(r(66, 44, 100, 34, 6) + r(166, 54, 6, 14, 2, 'dark') + r(70, 48, 30, 26, 3, 'lit') + arrow(156, 61, 112, 61)),
     refill: () => tank2(100, 38, 20) + bottle(36, 14, 'cool') + arrow(66, 32, 104, 24),
     hotcap: () => c(100, 60, 30, 'dark') + p('M78 60h44M100 38v44', 'w') + steam(88, 28) + ban(100, 56, 44) + r(176, 24, 12, 48, 6) + c(182, 80, 11, 'red') + r(179, 34, 6, 44, 3, 'red'),
     mix: () => bottle(48, 28, 'cool') + bottle(154, 28, 'red') + p('M112 50h16M120 42v16', 'go') + ban(120, 52, 22),
@@ -282,6 +287,8 @@
     ['car', 'penny', /硬币/], ['car', 'treadbar', /指示条/], ['car', 'sidewall', /胎侧有没有|鼓包/], ['car', 'dot', /DOT 后/], ['car', 'rotate', /换位/], ['car', 'align', /四轮定位/, /tread/], ['car', 'flat', /瘪掉/], ['car', 'nail', /补胎店|掉气/], ['car', 'tgauge', /胎压计|冷胎|四个轮胎/], ['car', 'doorlabel', /门框/], ['car', 'warnlamp', /再常亮/, /tpms/], ['car', 'drive', /开一(小)?段/, /tpms/],
     ['car', 'align', /平直/], ['car', 'disc', /踩刹车才抖|刹车时跑偏|刹车片|刹车盘/], ['car', 'sidewall', /左右轮胎/], ['car', 'shake', /才抖|抖动/],
     // stopping and calling for help
+    ['car', 'screen', /打开屏幕上的 Energy|Sentry Mode|Gear Guard/, /range/], ['car', 'acoff', /空调调小/, /range/], ['car', 'charge', /停一晚/, /range/],
+    ['car', 'markok', /加 .*到标记处为止/, /coolantlow/], ['car', 'reserve', /加水口里/, /coolantlow/], ['car', 'hotcap', /热就不要开盖/, /coolantlow/], ['car', 'refill', /盖紧盖子/, /coolantlow/],
     ['car', 'steamhood', /^(看到蒸汽|有蒸汽|安全停车。看到蒸汽)/], ['car', 'heater', /暖风/], ['car', 'hotcap', /^(不要打开热|等发动机完全放凉。不要打开热|完全放凉。不要)/], ['car', 'fan', /风扇/], ['car', 'tempgauge', /指针|水温表|过热提示|提示再出现|警告还在/], ['car', 'tow', /叫拖车|需要拖车/, /oillight|overheat|brakelight/], ['car', 'refill', /低就补|低了就?补|加入|补 |补[A-Z]|补.{0,12}冷却液/, /overheat|coolantlow/], ['car', 'reserve', /副水箱/], ['car', 'drip', /漏水|液体滴落/, /overheat|coolantlow/], ['car', 'hotcap', /不要打开热/], ['car', 'wait', /怠速/, /overheat/], ['car', 'ignition', /重新启动/, /overheat/],
     ['car', 'roadside', /停到|停车|停在|减速|打双闪/, /flat|overheat|battlight|vibration|mil|oillight$|brakelight|pull/, 1],
     // oil
