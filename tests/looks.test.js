@@ -11,7 +11,7 @@ for (const c in K) {
   const used = new Set(), titles = new Set();
   for (const m of [null, ...K[c].MODELS]) for (const e of K[c].kbFor(m && m.id)) {
     titles.add(e.zh[0]);
-    e.zh[2].forEach((s, i) => { for (const [k, x] of [[0, s], [1, e.en[2][i]]]) for (const w of L.words(c, x, k)) { used.add(L.WORD.find(q => q[3 + k] === w.name)[3]); ok(w.text && !/undefined|NaN/.test(w.pic), c, w.name); }
+    e.zh[2].forEach((s, i) => { const more = k => i ? '' : ' ' + (k ? e.en : e.zh)[1]; for (const [k, x] of [[0, s + more(0)], [1, e.en[2][i] + more(1)]]) for (const w of L.words(c, x, k)) { used.add(L.WORD.find(q => q[3 + k] === w.name)[3]); ok(w.text && !/undefined|NaN/.test(w.pic), c, w.name); }
       const to = L.next(c, s, e.id); if (to) ok(K[c].kbFor(m && m.id).some(x => x.id === to) && to !== e.id, c, e.id, 'opens a missing answer', to); });
   }
   for (const w of L.WORD) if (w[0] === c) ok(used.has(w[3]), c, w[3], 'never appears in a step');
