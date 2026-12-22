@@ -10,7 +10,7 @@
     const named = Object.keys(apis).filter(c => NAMES[c].test(question)), covers = c => apis[c].covers || [];
     const own = apis[cat].risk(question);
     if (own && own.kind) return { from: cat, kind: own.kind };
-    const others = Object.keys(apis).filter(c => c !== cat).map(c => ({ c, r: apis[c].risk(question) })).filter(o => o.r && !(o.r.kind === 'wet' && !NAMES[o.c].test(question)));   // a wet cord typed among the cars is about the car
+    const others = Object.keys(apis).filter(c => c !== cat).map(c => ({ c, r: apis[c].risk(question) })).filter(o => o.r && !((o.r.kind === 'wet' || o.r.vague) && !NAMES[o.c].test(question)));   // a wet cord typed among the cars is about the car, and "it won't stop" typed among the coffee machines is not
     // A named emergency, such as failed brakes, comes first wherever it was typed.
     const urgent = others.find(o => o.r.kind); if (urgent) return { from: urgent.c, kind: urgent.r.kind };
     // A section that also reads another one's list knows its own harmless phrases ("burning oil"), so its word is final when it is the

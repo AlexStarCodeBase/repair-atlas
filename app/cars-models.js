@@ -370,6 +370,17 @@
     { id: 'body', zh: '车身', en: 'Bodywork', parts: ['body', 'hood'] }
   ];
   const systemsOf = m => { const has = partsOf(m); return (m && m.systems || SYSTEMS).map(s => Object.assign({}, s, { parts: s.parts.filter(p => has.includes(p)) })).filter(s => s.parts.length); };
-  Object.assign(A, { MODELS: M, systemsOf, partsOf, kbFor, modelOf: id => M.find(m => m.id === id) || null });
+  // What this kind of car does not have: [title zh, title en, text zh, text en, answers that fit the rest of the question], or null.
+  const GASONLY = /机油|火花塞|汽油|加油(?!门)|油箱|油耗|排气管|尾气管|消[音声]器?|正时皮带|三元催化|\b(engine|motor) oil|\boil (change|filter|light|level|cap|pressure|dipstick)|\b(change|changing|check|add|top up) (the |my )?(engine )?oil\b|\bspark ?plugs?\b|\bexhaust\b|\bmuffler\b|\btail ?pipe\b|\btiming belt\b|\bcatalytic\b|\b(gas|fuel) (cap|tank|door|filter|pump|gauge|mileage)\b|\b(gasoline|petrol)\b/gi;
+  const PLUGONLY = /充电(桩|枪|口|站)|(高压|动力)电池|超充|\b(charge|charging) (port|station|cable|door)|\bwall connector\b|\bev charg\w*|\btraction battery\b/gi;
+  const NOTPLUG = /手机|无线|usb|点烟|phone|wireless/i;
+  function misfit(q, id) {
+    const m = M.find(x => x.id === id); if (!m || NOTPLUG.test(q)) return null;
+    const re = m.ev ? GASONLY : PLUGONLY, rest = q.replace(re, ' '); if (rest === q) return null;
+    const near = A.search(rest, null, kbFor(id)), ids = near.danger ? [] : near.hits.map(h => h.e.id);
+    return m.ev ? [m.full + ' 是纯电车，没有这一项', m.full + ' is fully electric and does not have this', '纯电车没有机油、火花塞、油箱和排气管，不用检查或更换它们。如果是另一辆车，请换型号。', 'An electric car has no engine oil, spark plugs, fuel tank or exhaust, so there is nothing to check or change. If you mean another car, change the model.', ids]
+      : ['这里收录的 ' + m.full + ' 不用插电充电', 'The ' + m.full + ' covered here does not plug in', '所以这里没有充电口或高压电池的答案。如果你的车是插电版或纯电版，请看它自己的手册。', 'So there are no answers here about a charge port or high-voltage battery. If yours is a plug-in or electric version, follow its own manual.', ids];
+  }
+  Object.assign(A, { misfit, MODELS: M, systemsOf, partsOf, kbFor, modelOf: id => M.find(m => m.id === id) || null });
   if (typeof module !== 'undefined') module.exports = A;
 })(typeof self !== 'undefined' ? self : this);
