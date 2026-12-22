@@ -50,7 +50,7 @@
   // kw: symptom phrases, split by |. "a+b" means both must appear, in any order.
   const KB = [
     { id: 'noflow', parts: ['group', 'valve', 'pump', 'gasket'], src: ['flow', 'bflow'], hot: 1,
-      kw: '不出水|水+没有出来|水+没出来|水+不出来|没有水出来|没水出来|出不了水|不出咖啡|出水很小|出水小|出水+少|水流很小|水+出不来|no water|not brewing|won\'t brew|doesn\'t brew|little water|no coffee+come|nothing+come+out|water+won\'t come|weak flow|water+barely|出不来+咖啡|不出东西|comes out+is dry|coffee+not coming|coffee+won\'t come',
+      kw: '没有咖啡出来|没咖啡出来|咖啡+出不来|nothing happens+no coffee|不出水|水+没有出来|水+没出来|水+不出来|没有水出来|没水出来|出不了水|不出咖啡|出水很小|出水小|出水+少|水流很小|水+出不来|no water|not brewing|won\'t brew|doesn\'t brew|little water|no coffee+come|nothing+come+out|water+won\'t come|weak flow|water+barely|出不来+咖啡|不出东西|comes out+is dry|coffee+not coming|coffee+won\'t come',
       zh: ['不出水，也不出咖啡', '常见原因是水箱没装好、管路里有空气，或水路被水垢、咖啡渣堵住。', [
         '把水箱加满，用力装到位。带滤芯的，先取下滤芯试一次。',
         '打开蒸汽棒或热水。它有水而冲煮头没水，问题在冲煮水路；两边都没水，先看水泵和空气堵塞。',
@@ -130,7 +130,7 @@
         'Level the grounds and tamp flat. Tamping harder does not replace a finer grind.',
         'Check the roast date. Beans more than 3–4 weeks old tend to run fast and taste dull.']] },
     { id: 'slow', parts: ['porta', 'gauge'], src: ['shots', 'high', 'bflow'], hot: 1,
-      kw: '流得太慢|流太慢|太慢|一滴一滴|滴几滴|滴得很慢|压力太高|压力过高|压力爆表|粉太细|too slow|drips slowly|dripping slowly|only drips|choking|choked|pressure too high|too much pressure|over-extract|takes forever|few drops|coffee+slowly|out slowly',
+      kw: '流得很慢|流得好慢|流得慢|出得很慢|出得慢|coffee+really slow|coffee+very slow|coffee+so slow|流得太慢|流太慢|太慢|一滴一滴|滴几滴|滴得很慢|压力太高|压力过高|压力爆表|粉太细|too slow|drips slowly|dripping slowly|only drips|choking|choked|pressure too high|too much pressure|over-extract|takes forever|few drops|coffee+slowly|out slowly',
       zh: ['咖啡流得太慢或压力过高', '粉太细、太多，或粉碗堵住，水很难通过。', [
         '取下手柄空放水。水流正常，问题就在咖啡粉或粉碗。',
         '把研磨调粗一点，再计时。目标是 25–35 秒。',
@@ -184,7 +184,7 @@
         'If descaling is overdue, descale as your manual describes.',
         'Still no pressure with a fine grind: the pump or an internal valve may be faulty. Have it serviced.']] },
     { id: 'steam', parts: ['wand', 'knob', 'boiler'], src: ['steam', 'kwand'], hot: 1,
-      kw: '蒸汽+弱|蒸汽+小|蒸汽小|蒸汽很小|蒸汽弱|没蒸汽|没有蒸汽|不出蒸汽|蒸汽不足|蒸汽+堵|蒸汽棒堵|打不出奶泡|奶泡|weak steam|no steam|steam+weak|steam+clog|steam+block|won\'t steam|doesn\'t steam|can\'t froth|won\'t froth|milk+froth|not enough steam|没有泡|打不出泡|出不了泡|不起泡|no foam|foamy|won\'t foam|milk+foam|stick+milk',
+      kw: 'steam+won\'t turn on|steam+doesn\'t turn on|steam+won\'t come on|蒸汽+弱|蒸汽+小|蒸汽小|蒸汽很小|蒸汽弱|没蒸汽|没有蒸汽|不出蒸汽|蒸汽不足|蒸汽+堵|蒸汽棒堵|打不出奶泡|奶泡|weak steam|no steam|steam+weak|steam+clog|steam+block|won\'t steam|doesn\'t steam|can\'t froth|won\'t froth|milk+froth|not enough steam|没有泡|打不出泡|出不了泡|不起泡|no foam|foamy|won\'t foam|milk+foam|stick+milk',
       zh: ['蒸汽很小或没有蒸汽', '多数是干掉的牛奶堵住喷嘴，或锅炉还没到蒸汽温度。', [
         '等蒸汽指示灯显示就绪。单锅炉机器从冲煮温度升到蒸汽温度需要时间。',
         '对着接水盘放 1–2 秒蒸汽，排掉冷凝水。小心烫伤。',
@@ -198,7 +198,7 @@
         'If steam faded gradually and descaling is overdue, descale as your manual describes.',
         'Still weak: the steam valve or temperature control may be faulty. Have it serviced.']] },
     { id: 'wanddrip', parts: ['knob', 'wand'], src: ['wll'], hot: 1,
-      kw: '蒸汽棒滴水|蒸汽棒漏|蒸汽棒+滴|蒸汽棒+漏|蒸汽关不|旋钮+漏|关不紧|wand+drip|wand+leak|steam+leak|won\'t shut off|doesn\'t close|knob+leak',
+      kw: '蒸汽棒+一直滴|蒸汽棒+还在滴|wand+keeps dripping|wand+still drip|wand+won\'t stop dripping|蒸汽棒滴水|蒸汽棒漏|蒸汽棒+滴|蒸汽棒+漏|蒸汽关不|旋钮+漏|关不紧|wand+drip|wand+leak|steam+leak|won\'t shut off|doesn\'t close|knob+leak',
       zh: ['蒸汽棒一直滴水', '关掉蒸汽后还在滴，通常是蒸汽阀关不严。', [
         '确认旋钮已完全关紧，但不要用力过猛。',
         '用完后放一下蒸汽，再用湿布擦净。观察是残留的冷凝水，还是一直滴。',
@@ -233,7 +233,7 @@
         'Flush some hot water through before brewing.',
         'Froth the milk first, or shorten the wait between steps.',
         'If the water is only lukewarm, descale. If that does not help, the thermostat or heater may be faulty and needs service.']] },
-    { id: 'nopower', parts: ['power', 'panel', 'board'], src: ['on', 'brev'], elec: 1, pro: 1,
+    { id: 'nopower', sure: /开不了机|不开机|无法开机|(电源|开关)[^，。,.]{0,3}没(有)?反应|\b(won't|doesn't|does not|will not|not|can't) (turn|turning|power|powering|switch|switching) (it )?on\b/, parts: ['power', 'panel', 'board'], src: ['on', 'brev'], elec: 1, pro: 1,
       kw: '开不了机|不开机|无法开机|没反应|没电|不通电|灯不亮|打不开|won\'t turn on|doesn\'t turn on|not turning on|no power|dead|won\'t start|doesn\'t power|no lights',
       zh: ['咖啡机开不了机', '先查插座和水箱这些简单原因。不要为了找保险丝自己拆机。', [
         '插头插紧，直接插墙上的插座，不用插线板。再用别的电器确认插座有电。',
@@ -434,6 +434,8 @@
     const m = M.meaning(fixed, KB, names || PARTS), rank = m.hits.map(h => ({ e: h.e, score: h.score + near(h.e) })).sort((a, b) => b.score - a.score);
     if (hits.length) {
       if (!m.broad) return { hits, ask: false };
+      // The words name one problem outright ("won't turn on"): no list to choose from.
+      if (hits[0].e.sure && hits[0].e.sure.test(fixed)) return { hits: [hits[0]], ask: false };
       // Only a symptom was named. A selected part settles it; otherwise offer every answer that fits.
       if (part && hits[0].e.parts.includes(part)) return { hits, ask: false };
       const here = part ? rank.filter(h => h.e.parts.includes(part)) : [];

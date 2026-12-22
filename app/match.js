@@ -165,7 +165,7 @@
   // This looks at how much was not understood, never at particular danger words.
   function untold(question, entries) {
     let q = plain(question).replace(/[^a-z0-9\u4e00-\u9fff ]/g, ' '); if (size(q) >= 6) return true;
-    const known = entries.flatMap(e => e.kw.toLowerCase().split(/[|+]/)).filter(Boolean).sort((a, b) => b.length - a.length);
+    const known = entries.flatMap(e => e.kw.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff |+]/g, ' ').split(/[|+]/)).filter(Boolean).sort((a, b) => b.length - a.length);
     for (const k of known) q = q.split(k).join(' ');
     return size(read(q).rest) >= 2;
   }

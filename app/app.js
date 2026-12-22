@@ -212,7 +212,7 @@
       // Both sections answer, but the other one fits far better (a headlight asked about in the coffee section).
       if (!open && solid && !ours && o.hits[0].score >= 2 * r.hits[0].score) { st.alt = { cat: c, solid: true, ids: o.hits.slice(0, 3).map(h => h.e.id) }; r = { hits: [] }; break; }
       const near = solid ? o.hits : o.guess && o.guess.length ? o.guess : o.hits, mine = (r.hits[0] || (r.guess || [])[0] || { score: 0 }).score;
-      if (open && !r.hurt && near.length && (solid || near[0].score >= Math.max(1.2, mine * .6))) st.alt = { cat: c, solid: !!solid, ids: near.filter(h => solid || h.score >= near[0].score * .5).slice(0, 3).map(h => h.e.id) };
+      if (open && !ours && !r.hurt && near.length && (solid || near[0].score >= Math.max(1.2, mine * .6))) st.alt = { cat: c, solid: !!solid, ids: near.filter(h => solid || h.score >= near[0].score * .5).slice(0, 3).map(h => h.e.id) };
     }
     // Only a part was named: show what usually goes wrong with it.
     if (!r.hits.length && !(st.alt && st.alt.solid) && M.onlyPart(st.q)) {
@@ -426,7 +426,7 @@
   function openReal(g) { if (guided() && take()) return showStop(); stopWeb(); const { view, id, step, trail, hits, part, auto, spot } = st; Object.assign(st, { view: 'real', real: { g, r: '' }, id: null, was: { view, id, step, trail, hits, part, auto, spot } }); draw(); const h = $('out').querySelector('h2'); h.focus({ preventScroll: true }); if (narrow.matches) h.scrollIntoView({ block: 'start' }); else $('out').scrollIntoView({ block: 'start' }); }
   function closeReal() { Object.assign(st, st.was); draw(); const b = $('back') || $('q'); b.focus({ preventScroll: true }); $('scroll').scrollTop = 0; }
   // No list of words catches every way of describing a danger, so whenever the app is not sure what was meant, the dangers are one click away.
-  const firstBox = small => el('div', { className: small ? 'first small' : 'first' }, el('p', { textContent: t('firstq') }), el('div', { className: 'chips' }, ...t('first').map(([name, kind]) => btn(name, () => { halt(st.cat, kind); showStop(); }))));
+  const firstBox = small => el('div', { className: small ? 'first small' + (sensed(st.q) ? '' : ' line') : 'first' }, el('p', { textContent: t('firstq') }), el('div', { className: 'chips' }, ...t('first').map(([name, kind]) => btn(name, () => { halt(st.cat, kind); showStop(); }))));
   function drawOut() {
     const o = $('out'); o.textContent = '';
     if (st.view === 'danger') {
@@ -653,7 +653,7 @@
     const kick = () => { if (!pending) { pending = true; requestAnimationFrame(frame); } };
     function place() { for (const id in parts) parts[id].position.copy(parts[id].userData.off).multiplyScalar(ex); if (slide) slide(ex); root.updateMatrixWorld(true); }
     function frame() {
-      pending = false; let busy = false;
+      pending = false; if (renderer.getContext().isContextLost()) return; let busy = false; // the graphics card dropped the drawing; the list takes over (webglcontextlost)
       const target = st.ex / 100, d = target - ex;
       if (Math.abs(d) > .001) { ex = calm.matches ? target : ex + d * .16; place(); busy = true; } else if (d) { ex = target; place(); }
       if (want) {
@@ -711,14 +711,14 @@
       // Names stand in the margins only while the drawing leaves them free. Zoomed in, numbers sit on the parts instead.
       let lo = 1e9, hi = -1e9; corners(p => { p.project(cam); if (p.z < 1) { const x = (p.x + 1) / 2 * W; lo = Math.min(lo, x); hi = Math.max(hi, x); } });
       const slack = pins ? 12 : -14; pins = !layered && (narrow.matches || tags !== 'line' || lo < gutter - 16 + slack || hi > W - gutter + 16 - slack); $('view').classList.toggle('near', !!layered && level === 2);
-      const two = apart(); $('view').classList.toggle('two', two && W < 560); $('view').classList.toggle('pins', pins); wires.classList.toggle('hov', !!hoverSys && layered && level === 1 || !!hover && hover !== cur);
+      const two = apart(); const stack = two && W >= 560 && W < 1150; $('view').classList.toggle('two', two && W < 560); $('view').classList.toggle('stack', stack); $('view').classList.toggle('pins', pins); wires.classList.toggle('hov', !!hoverSys && layered && level === 1 || !!hover && hover !== cur);
       for (const id in labs) {
         const L = labs[id], on = id === cur, saw = !on && id === shownAt(), hot = id === hover && !on, inside = P().hidden.includes(id) && ex < .35 && !st.xray;
         v.copy(anchors[id].c).applyMatrix4(anchors[id].m.matrixWorld).project(cam); L.x = (v.x + 1) / 2 * W; L.y = (1 - v.y) / 2 * Hh;
         const inView = v.z < 1 && L.x > 0 && L.x < W && L.y > 0 && L.y < Hh, show = inView && (!alone || alone.ids.includes(id)) && (on || saw || hot || !one && (!inside || !!alone) && tags !== 'off' && (!layered || level === 2));
         L.b.hidden = !show; L.line.style.display = L.dot.style.display = show ? '' : 'none'; if (!show) { L.side = 0; continue; }
         L.dot.style.display = pins && !on && !saw && !hot ? 'none' : ''; const text = tagOf(id); if (L.text !== text) { const cut = text === pn(id) ? 0 : text.length - pn(id).length - 3; // the part's name, with the dot before it, is dropped where space is short
-          L.text = text; L.nm.replaceChildren(text.slice(0, cut), el('span', { className: cut ? 'pt' : '', textContent: text.slice(cut) })); L.b.setAttribute('aria-label', text); L.w = 0; }
+          L.text = text; L.nm.replaceChildren(text.slice(0, cut), el('span', { className: cut ? 'pt' : '' }, cut ? el('span', { className: 'sep', textContent: ' · ' }) : '', cut ? text.slice(cut + 3) : text)); L.b.setAttribute('aria-label', text); L.w = 0; }
         L.b.setAttribute('aria-pressed', on); L.b.classList.toggle('hot', hot); L.b.classList.toggle('saw', saw); L.line.setAttribute('class', on ? 'on' : saw || hot ? 'hot' : ''); { const now = guided() && on; L.dot.setAttribute('class', 'dot' + (now && id !== shownAt() ? ' now' : saw || now ? ' saw' : '')); L.dot.setAttribute('r', now || saw ? 7 : 4); }
         L.big = on || saw || hot; shown.push(L);
       }
@@ -730,7 +730,7 @@
         const text = L.s[st.lang]; if (L.text !== text) { const list = L.s.parts.map(pn).join(st.lang === 'zh' ? '、' : ', '); L.text = text; L.nm.textContent = text; L.sub.textContent = list; L.b.setAttribute('aria-label', t('solo') + (st.lang === 'zh' ? '：' : ': ') + text + (st.lang === 'zh' ? '（' + list + '）' : ' (' + list + ')')); L.w = 0; }
         L.b.classList.toggle('hot', hot); L.line.setAttribute('class', hot ? 'hot' : ''); byName.push(L);
       }
-      for (const L of [...shown, ...byName]) { const key = [L.big, pins, two, W < 560].join(); if (!L.w || L.key !== key) { L.w = L.b.offsetWidth; L.key = key; } }
+      for (const L of [...shown, ...byName]) { const key = [L.big, pins, two, stack, W < 560].join(); if (!L.w || L.key !== key) { L.w = L.b.offsetWidth; L.key = key; } }
       const put = (L, x, y) => { L.px = x; L.py = y; L.b.style.transform = `translate(${x.toFixed(1)}px,${(y - L.b.offsetHeight / 2).toFixed(1)}px)`; L.dot.setAttribute('cx', L.x); L.dot.setAttribute('cy', L.y); };
       if (pins) {
         // Numbers sit on the parts and are pushed apart until none overlap. The picked part's name stands just beside it.
@@ -755,7 +755,7 @@
     }
     // Names in two columns, left and right, each with a line to its part.
     function margins(shown, one, cx, put) {
-      const sys = !!shown.length && !!shown[0].s, tall = sys ? Math.max(...shown.map(L => L.b.offsetHeight)) + 10 : 34, set = sys || !alone && level === 1;
+      const sys = !!shown.length && !!shown[0].s, tall = sys || shown.length && one ? Math.max(24, ...shown.map(L => L.b.offsetHeight)) + 10 : 34, set = sys || !alone && level === 1;
       const room = Math.ceil(Math.max(120, ...shown.map(L => L.w)) + 40); if (shown.length && set && (!one || apart()) && Math.abs(room - gutter) > 6) { gutter = room; if (!moved) { frameAll(); kick(); } }
       if (sys) home = gutter;
       const cap = Math.max(1, Math.floor((Hh - 16) / tall));

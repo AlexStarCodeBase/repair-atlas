@@ -280,6 +280,15 @@ const ASK = [['coffee', '漏水', null, true], ['coffee', 'leaking', null, true]
 for (const [k, q, p, ask, id] of ASK) { n++; const r = S[k](q, p); if (!!r.ask !== ask || (ask && r.hits.length < 2) || (id && r.hits[0].e.id !== id)) no(k, q, p, 'ask', r.ask, r.hits.map(h => h.e.id).join()); }
 // A match by meaning is always confirmed by the reader, never opened directly.
 for (const k in WORDING) for (const [q] of WORDING[k]) { n++; const r = S[k](q, null); if (r.loose && !r.ask) no(k, q, 'loose but not asked'); }
+// Ordinary wording that once opened the wrong answer, a needless list, or an answer about the other section. Opened directly, no list.
+for (const [k, m, q, id] of [
+  ['coffee', '', 'steam wand keeps dripping', 'wanddrip'], ['coffee', '', '蒸汽棒一直滴水', 'wanddrip'], ['coffee', '', '按了按钮没有咖啡出来', 'noflow'], ['coffee', '', 'I press the button and nothing happens, no coffee', 'noflow'],
+  ['coffee', '', '咖啡流得很慢', 'slow'], ['coffee', '', 'coffee comes out really slow', 'slow'], ['coffee', '', '开不了机', 'nopower'], ['coffee', '', "won't turn on", 'nopower'], ['coffee', '', '按开关没反应', 'nopower'],
+  ['car', 'camry', "car doesn't detect my key", 'key'], ['car', 'camry', '轮胎扎了', 'flat']]) { n++; const r = S[k](q, null); if (r.ask || !r.hits.length || r.hits[0].e.id !== id) no(k, q, 'should open', id, r.ask, r.hits.map(h => h.e.id).join()); }
+{ n++; const r = c.search("the steam won't turn on", null); if (r.hits.length && r.hits[0].e.id === 'nopower' && !r.ask) no('steam that will not come on is not a dead machine'); }
+{ n++; const r = S.car('按启动键没反应', null); if (!r.hits.length || r.hits[0].e.id !== 'nostart') no('start button', r.hits.map(h => h.e.id).join()); }
+// An electric car has no engine. Say so, on every electric model, and keep quiet about it on the others.
+for (const m of a.MODELS) for (const q of ['水温过高', '发动机故障灯亮了', '机油灯亮了', 'check engine light is on', 'engine is overheating']) { n++; if (!!a.misfit(q, m.id) !== !!m.ev) no('engine question', m.id, q); }
 // The coffee section also stops for car emergencies, so no coffee question may look like one.
 for (const [q, p] of [...require('./search.test.js').cases, ...WORDING.coffee.map(r => [r[0]])]) { n++; const r = S.car(q, null); if (r.kind) no('coffee question looks like a car emergency', q, r.kind); }
 console.log(n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);
