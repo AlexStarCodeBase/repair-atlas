@@ -57,7 +57,7 @@
       kinds: { coffee: '咖啡机', car: '汽车' }, kindl: '种类', jack: '千斤顶只能在平整坚硬的地面上用。不要钻到车下，车里不要留人。', jump: '接错线会产生火花、损坏车辆或伤人。不要在电瓶旁抽烟。', burn: '发动机热的时候，绝对不要打开水箱盖或副水箱盖。', coin: '纽扣电池被误吞会致命，请远离儿童。', oilw: '机油', lugw: '车轮螺母扭矩', coolw: '冷却液', brakew: '制动液', keyw: '钥匙电池', pressw: ['胎压', '看驾驶座门框标签'], basis: '数据来自哪一年的手册', other: '其他年份请以自己的手册为准',
       brand: '品牌', model: '型号', any: '通用（不限型号）', findm: '找品牌或型号', findno: '没有收录这个型号。可以选“通用”。', own: '按这个型号的资料整理', gen: '通用步骤，已按这台机器的结构调整', gen0: '通用步骤。选择品牌和型号，可以看到更准确的答案。', specs: '规格来源', unk: '资料未写明',
       legal: '测试版，仅供参考，不是专业维修建议。按这里的内容操作，风险由你自行承担，我们不承担法律责任。请以厂家手册为准，没有把握就找专业人员。', legal2: '仅供参考，我们不承担法律责任。',
-      heat: { jet: 'ThermoJet 快速加热', coil: '盘管加热', block: '加热块', single: '单锅炉', hx: '热交换锅炉', dual: '双锅炉' }, spec: { pf: '手柄', tank: '水箱', heat: '加热方式', valve: '三通阀' }, grinder: '内置磨豆机', gauges: ['', '压力表', '两个压力表'], autom: '自动奶泡', noload: '3D 模型没能加载。仍然可以在旁边选择零件并查找。', rec: ['Repair Atlas 检查记录', '零件', '问题', '可能原因', '已检查'] },
+      heat: { jet: 'ThermoJet 快速加热', coil: '盘管加热', block: '加热块', single: '单锅炉', hx: '热交换锅炉', dual: '双锅炉' }, spec: { pf: '手柄', tank: '水箱', heat: '加热方式', valve: '三通阀' }, grinder: '内置磨豆机', gauges: ['', '压力表', '两个压力表'], autom: '自动奶泡', grec: ['看到的情况（用户自己观察）', '试过的处理', '可能的方向（未确认）', '停下的原因', '用户能做的检查都做完了，仍未解决，需要维修人员检查。'], guide: { ask: n => `第 ${n} 项 · 看一看`, do: n => `第 ${n} 项 · 试一试`, back: '返回上一项', over: '从头开始', danger: '冒烟、焦味或触电？点这里', from: '依据：' }, noload: '3D 模型没能加载。仍然可以在旁边选择零件并查找。', rec: ['Repair Atlas 检查记录', '零件', '问题', '可能原因', '已检查'] },
     en: { sub: 'Click the part that is acting up and say what is wrong.', ex: 'Take apart', xr: 'See through', rs: 'Reset', pick: 'Choose a part', ql: 'What is going wrong?', ph: 'For example: water leaks around the handle', find: 'Find a fix', web: 'Search the web', lang: '中文',
       common: 'Common problems with this part', all: 'Common problems', also: 'It could also be', step: 'Step ', stepx: '', ok: 'That fixed it', next: 'Not fixed, next step', back: 'Previous step', last: 'Tried everything, not fixed',
       hot: 'The machine and steam can be very hot. Before removing parts, switch off, unplug, let it cool fully and release any pressure.', elec: 'Never open the machine while it is plugged in.', pro: 'If the housing has to come off, leave it to a technician.',
@@ -73,18 +73,18 @@
       kinds: { coffee: 'Coffee machines', car: 'Cars' }, kindl: 'Category', jack: 'Use a jack only on firm, level ground. Never get under the car, and leave nobody inside.', jump: 'A wrong connection can cause sparks, damage or injury. No smoking near the battery.', burn: 'Never open a radiator or reservoir cap while the engine is hot.', coin: 'Swallowed coin batteries can kill. Keep them away from children.', oilw: 'Oil', lugw: 'Wheel nut torque', coolw: 'Coolant', brakew: 'Brake fluid', keyw: 'Key battery', pressw: ['Tire pressure', 'see the driver\'s door label'], basis: 'Which manual and year this comes from', other: 'For other years, follow your own manual',
       brand: 'Brand', model: 'Model', any: 'Generic (any model)', findm: 'Find a brand or model', findno: 'This model is not covered yet. You can use Generic.', own: 'Based on material for this model', gen: 'General steps, adjusted to this machine\'s structure', gen0: 'General steps. Choose a brand and model for a closer answer.', specs: 'Spec sources', unk: 'Not stated in our sources',
       legal: 'Beta. For information only, not professional repair advice. You act on it at your own risk and we accept no legal liability. Your maker\'s manual comes first. If unsure, use a professional.', legal2: 'For information only. We accept no legal liability.',
-      heat: { jet: 'ThermoJet fast heater', coil: 'thermocoil', block: 'thermoblock', single: 'single boiler', hx: 'heat exchanger', dual: 'dual boiler' }, spec: { pf: 'portafilter', tank: 'tank', heat: 'heater', valve: 'three-way valve' }, grinder: 'built-in grinder', gauges: ['', 'pressure gauge', 'two pressure gauges'], autom: 'automatic milk frothing', noload: 'The 3D model could not load. You can still choose a part here and search.', rec: ['Repair Atlas check record', 'Part', 'Problem', 'Possible cause', 'Checked'] }
+      heat: { jet: 'ThermoJet fast heater', coil: 'thermocoil', block: 'thermoblock', single: 'single boiler', hx: 'heat exchanger', dual: 'dual boiler' }, spec: { pf: 'portafilter', tank: 'tank', heat: 'heater', valve: 'three-way valve' }, grinder: 'built-in grinder', gauges: ['', 'pressure gauge', 'two pressure gauges'], autom: 'automatic milk frothing', grec: ['Seen by the user', 'Tried', 'May point to (not confirmed)', 'Why it stopped', 'Every check an owner can do is finished and it is not fixed. It needs a technician.'], guide: { ask: n => `Check ${n} · Look`, do: n => `Check ${n} · Try`, back: 'Go back one', over: 'Start over', danger: 'Smoke, burning smell or shock? Tap here', from: 'Based on: ' }, noload: 'The 3D model could not load. You can still choose a part here and search.', rec: ['Repair Atlas check record', 'Part', 'Problem', 'Possible cause', 'Checked'] }
   };
   // How far the drawing is taken apart to begin with: enough to see and label the inner parts.
   const EX = 60;
-  let st = { cat: 'coffee', lang: 'en', brand: '', model: '', part: null, q: '', view: 'list', hits: [], id: null, step: 0, ex: EX, xray: false }, scene3 = null, ctl = null, run = 0, specOpen = false;
+  let st = { cat: 'coffee', lang: 'en', brand: '', model: '', part: null, q: '', view: 'list', hits: [], id: null, step: 0, trail: [], ex: EX, xray: false }, scene3 = null, ctl = null, run = 0, specOpen = false;
   // Web answers need Claude. Elsewhere the button is a plain search link. Feedback goes to the public repo, so only the public site links to it.
   const REPORT = location.hostname.endsWith('.github.io') ? 'https://github.com/AlexStarCodeBase/repair-atlas/issues/new' : '', canAsk = () => !!(window.claude && window.claude.use);
   const kept = {}, M = window.AtlasMatch, P = () => PACKS[st.cat], A = () => P().api, partsOf = m => A().partsOf(m), search = (...a) => A().search(...a);
   const t = k => P().text[st.lang][k] ?? T[st.lang][k], li = () => st.lang === 'zh' ? 0 : 1, pn = id => A().PARTS[id][li()], KB = () => A().kbFor(st.model), mod = () => A().modelOf(st.model), entry = () => KB().find(e => e.id === st.id);
   const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props || {}); n.append(...kids.filter(k => k != null)); return n; };
   const no = id => partsOf(mod()).indexOf(id) + 1, circle = n => el('span', { className: 'no', textContent: n || '–', ariaHidden: 'true' }), inStep = () => ['entry', 'solved', 'hand'].includes(st.view), narrow = matchMedia('(max-width:980px)');
-  const G = window.AtlasSteps, X = window.AtlasPics, showing = () => st.view === 'entry' && st.show || st.part;
+  const G = window.AtlasSteps, X = window.AtlasPics, F = window.AtlasFlows, flow = () => st.cat === 'coffee' && st.id ? F.flowOf(st.model, st.id) : null, showing = () => st.view === 'entry' && st.show || st.part;
   const btn = (text, fn, cls) => el('button', { type: 'button', textContent: text, onclick: fn, className: cls || '' });
 
   function setCat(c) {
@@ -164,7 +164,7 @@
       const w = M.read(st.q).set, id = partsOf(mod()).find(p => [...M.read(A().PARTS[p].join(' ')).set].some(x => w.has(x)));
       if (id) { Object.assign(st, { step: 0, id: null, hits: [], view: 'list', part: id }); scene3 && scene3.focus(id); return; }
     }
-    st.step = 0; st.id = null; st.kind = r.kind; st.hurt = !!r.hurt; st.hits = r.hits.map(h => h.e.id);
+    st.step = 0; st.trail = []; st.id = null; st.kind = r.kind; st.hurt = !!r.hurt; st.hits = r.hits.map(h => h.e.id);
     st.view = r.danger ? 'danger' : !st.hits.length ? 'guess' : !st.q.trim() ? 'list' : r.ask ? 'choose' : 'entry';
     if (st.view === 'guess') { st.hits = (r.guess || []).map(h => h.e.id); if (st.hurt) st.view = 'none'; }
     if (st.view === 'entry') { st.id = st.hits[0]; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } }
@@ -173,12 +173,16 @@
   // Results from the other section. Opening one switches to that section.
   const altBox = () => { if (!st.alt) return null; const { cat: c, ids } = st.alt, api = PACKS[c].api, kb = api.kbFor((kept[c] || [])[1] || '');
     return el('div', {}, el('h2', { textContent: t(st.alt.solid ? 'crosst' : 'crossg')[c] }), el('div', { className: 'pick' }, ...ids.map(id => kb.find(e => e.id === id)).filter(Boolean).map(e => el('button', { type: 'button', onclick: () => openAlt(c, e.id) }, el('span', { className: 'name', textContent: e[st.lang][0] }), el('span', { className: 'where', textContent: api.PARTS[e.parts[0]][li()] }))))); };
-  function openEntry(id) { stopWeb(); st.id = id; st.step = 0; st.view = 'entry'; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } draw(); }
+  function openEntry(id) { stopWeb(); st.id = id; st.step = 0; st.trail = []; st.view = 'entry'; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } draw(); }
 
   const listOf = (ids) => el('div', { className: 'pick' }, ...ids.map(id => { const e = KB().find(x => x.id === id); return el('button', { type: 'button', onclick: () => openEntry(id) }, circle(no(e.parts[0])), el('span', { className: 'name', textContent: e[st.lang][0] }), el('span', { className: 'where', textContent: pn(e.parts[0]) })); }));
   const searchLink = () => el('a', { href: 'https://www.google.com/search?q=' + encodeURIComponent((mod() ? mod().full + ' ' : '') + P().query[li()] + (st.part ? pn(st.part) + ' ' : '') + st.q), target: '_blank', rel: 'noopener', textContent: t('open') });
   function record() {
-    const e = entry(), r = t('rec'), c = st.lang === 'zh' ? '：' : ': ';
+    const e = entry(), r = t('rec'), c = st.lang === 'zh' ? '：' : ': ', f = flow();
+    if (f) {
+      const g = t('grec'), x = F.facts(f, st.trail, li()), line = ([q, a]) => '- ' + q + ' ' + a;
+      return [r[0], t('model') + c + mod().full, r[2] + c + (st.q.trim() || e[st.lang][0]), '', ...(x.seen.length ? [g[0] + c, ...x.seen.map(line)] : []), ...(x.tried.length ? [g[1] + c, ...x.tried.map(line)] : []), ...(x.maybe ? [g[2] + c + x.maybe] : []), g[3] + c + g[4]].join('\n');
+    }
     return [r[0], t('model') + c + (mod() ? mod().full : t('any')), r[1] + c + pn(st.part || e.parts[0]), r[2] + c + (st.q.trim() || e[st.lang][0]), r[3] + c + e[st.lang][0], r[4] + c, ...e[st.lang][2].map((s, i) => (i + 1) + '. ' + s)].join('\n');
   }
   const common = () => mod() && st.cat === 'coffee' ? mod().kb.map(e => e.id) : P().first.filter(id => KB().some(e => e.id === id)).concat(mod() && mod().ev ? ['charging', 'screen'] : []);
@@ -194,6 +198,19 @@
   const rows = list => el('ul', { className: 'rows' }, ...list.map(r => el('li', { className: r.kind === 'care' ? 'care1' : r.kind }, pic(r.kind || 'dot', 20), marked('span', '', r.all))));
   // Jobs done in order from start to finish, rather than things to try one after another.
   const SEQ = ['jump', 'flat', 'airfilter', 'cabinfilter', 'oilcheck', 'hoodopen', 'descale', 'clean', 'refill', 'coolflush'];
+  // One question or one thing to try, with the answers as buttons. See flows.js.
+  function guided(o, f, go) {
+    const w = F.walk(f, st.trail); st.trail = w.trail;
+    const n = f.nodes[w.at], d = n[st.lang], g = t('guide'), S = A().S[n.from], list = n.list && KB().find(e => e.id === n.list);
+    const pick = a => go(() => { st.trail = [...st.trail, [w.at, a[0]]]; if (['solved', 'hand'].includes(a[3])) st.view = a[3]; });
+    o.append(...[el('div', { className: 'step-card', tabIndex: -1 }, el('div', { className: 'pic', ariaHidden: 'true' }, el('template', { innerHTML: X.draw(n.pic, d[0]) }).content.firstChild),
+        el('div', {}, el('p', { className: 'count' }, g[n.kind](st.trail.length + 1), el('span', { className: 'at-part' }, circle(no(n.part)), pn(n.part))), marked('p', 'head', d[0]), rows(G.cut(d[1])))),
+      el('div', { className: 'chips act pickone' }, ...n.to.map(a => btn(a[1 + li()], pick(a))), el('p', { className: 'short', textContent: t('legal2') })),
+      el('div', { className: 'chips' }, st.trail.length ? btn(g.back, go(() => { st.trail = st.trail.slice(0, -1); }), 'text') : null, st.trail.length ? btn(g.over, go(() => { st.trail = []; }), 'text') : null,
+        btn(g.danger, () => { stopWeb(); Object.assign(st, { view: 'danger', kind: null, from: st.cat }); draw(); const h = $('out').querySelector('.warn'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'center' }); } }, 'text')),
+      list ? el('details', { className: 'all rest', open: true }, el('summary', { textContent: list[st.lang][0] }), el('ol', {}, ...list[st.lang][2].map((s, i) => el('li', {}, el('b', { textContent: i + 1 }), draws(list.zh[2][i], list.id), el('span', { textContent: s }))))) : null,
+      el('p', { className: 'soft' }, g.from, el('a', { href: S[1], target: '_blank', rel: 'noopener', textContent: S[0] }))].filter(Boolean));
+  }
   function drawOut() {
     const o = $('out'); o.textContent = '';
     if (st.view === 'danger') {
@@ -218,15 +235,18 @@
       const e = entry(), d = e[st.lang], n = d[2].length;
       const back = btn(t('other2'), leave, 'text'); back.id = 'back'; back.prepend(svg('M10 3L5 8l5 5', 16));
       const why = el('div', { className: 'why' }, pic('note', 22), marked('span', '', d[1]));
-      o.append(...[back, el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' && st.step ? null : el('p', { className: 'basis' + (e.own ? ' own' : ''), textContent: t(e.own ? 'own' : !st.model ? 'gen0' : e.filled ? 'genf' : 'gen') }), st.view === 'entry' ? null : why].filter(Boolean));
-      if (st.view === 'solved') { o.append(el('div', { className: 'ans' }, el('b', { textContent: t('solved') }), '\n' + d[2][st.step] + '\n' + t('solvedt')), btn(t('again'), restart)); }
+      o.append(...[back, el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' && (st.step || st.trail.length) ? null : el('p', { className: 'basis' + (e.own ? ' own' : ''), textContent: t(e.own ? 'own' : !st.model ? 'gen0' : e.filled ? 'genf' : 'gen') }), st.view === 'entry' || flow() ? null : why].filter(Boolean));
+      const f = flow(), go = f => () => { f(); draw(); const s = document.querySelector('.step-card') || $('back'); s && s.focus({ preventScroll: true }); if (s && s.id !== 'back' && (narrow.matches || s.getBoundingClientRect().bottom > innerHeight - 160)) s.scrollIntoView({ block: 'center' }); };
+      const undo = () => f ? btn(t('guide').back, go(() => { st.trail = st.trail.slice(0, -1); st.view = 'entry'; }), 'text') : null;
+      if (st.view === 'solved' && f) o.append(el('div', { className: 'ans' }, el('b', { textContent: t('solved') }), '\n' + F.facts(f, st.trail, li()).tried.slice(-1)[0][0] + '\n' + t('solvedt')), el('div', { className: 'chips' }, btn(t('again'), restart), undo()));
+      else if (st.view === 'solved') { o.append(el('div', { className: 'ans' }, el('b', { textContent: t('solved') }), '\n' + d[2][st.step] + '\n' + t('solvedt')), btn(t('again'), restart)); }
       else if (st.view === 'hand') {
         const pre = el('div', { className: 'ans', textContent: record() }), say = el('span', { className: 'soft', role: 'status' });
-        o.append(el('p', {}, el('b', { textContent: t('hand') })), el('p', { textContent: t('handt') }), pre, el('div', { className: 'chips' }, btn(t('copy'), () => { const no = () => say.textContent = t('copyno'); try { navigator.clipboard.writeText(record()).then(() => say.textContent = t('copied'), no); } catch (x) { no(); } }, 'go'), btn(t('again'), restart), say));
+        o.append(el('p', {}, el('b', { textContent: t('hand') })), el('p', { textContent: t('handt') }), pre, el('div', { className: 'chips' }, btn(t('copy'), () => { const no = () => say.textContent = t('copyno'); try { navigator.clipboard.writeText(record()).then(() => say.textContent = t('copied'), no); } catch (x) { no(); } }, 'go'), btn(t('again'), restart), undo() || '', say));
       } else {
         const w = [e.pro && t('pro'), e.hot && t('hot'), e.elec && t('elec'), ...['burn', 'jack', 'jump', 'coin'].map(k => e[k] && t(k))].filter(Boolean).join(st.lang === 'zh' ? '' : ' ');
         if (w) o.append(el('div', { className: 'care' }, pic('care', 24), el('ul', { className: 'rows' }, ...G.cut(w).map(r => el('li', {}, marked('span', '', r.all))))));
-        const go = f => () => { f(); draw(); const s = document.querySelector('.step-card, #back'); s && s.focus({ preventScroll: true }); if (s && s.id !== 'back' && (narrow.matches || s.getBoundingClientRect().bottom > innerHeight - 160)) s.scrollIntoView({ block: 'center' }); };
+        if (f) guided(o, f, go); else {
         const zh = e.zh[2], [first, ...more] = G.cut(d[2][st.step]), kind = G.icon(zh[st.step]), on = showing();
         const all = el('details', { className: 'all rest', open: st.all, ontoggle: x => { st.all = x.target.open; } }, el('summary', { textContent: t('allst') }), el('ol', {}, ...d[2].map((s, i) => el('li', { className: i === st.step ? 'at' : '' }, el('b', { textContent: i + 1 }), draws(zh[i], e.id), el('span', { textContent: s })))));
         const doing = st.step + 1 < n && SEQ.includes(e.id), next = btn(st.step + 1 < n ? t(doing ? 'nextdo' : 'next') : t('last'), go(() => { if (st.step + 1 < n) st.step++; else st.view = 'hand'; }), doing ? 'next go' : 'next');
@@ -235,6 +255,7 @@
             el('div', {}, el('p', { className: 'count' }, t('stepn')(st.step + 1, n), on ? el('span', { className: 'at-part' }, circle(no(on)), pn(on)) : null), first.tag ? el('span', { className: 'when', textContent: first.tag }) : null, marked('p', 'head', first.text), more.length ? rows(more) : null)),
           el('div', { className: 'chips act' }, btn(t('ok'), go(() => { st.view = 'solved'; }), doing ? 'fixed' : 'go'), next, st.step ? btn(t('back'), go(() => { st.step--; }), 'text') : null, el('p', { className: 'short', textContent: t('legal2') })),
           st.step ? null : why, all].filter(Boolean));
+        }
       }
       const rest = st.hits.filter(x => x !== st.id);
       if (st.view === 'entry' && rest.length) o.append(el('div', { className: 'rest' }, el('h2', { textContent: t('also') }), listOf(rest)));
@@ -293,7 +314,7 @@
     specLine();
     $('part').replaceChildren(new Option(t('pick'), ''), ...partsOf(mod()).map(id => new Option(no(id) + ' ' + pn(id), id))); $('part').value = st.part || ''; $('part').ariaLabel = t('pick');
     // While steps are shown, the drawing follows the part the current step talks about.
-    st.show = st.view === 'entry' ? G.part(entry().zh[2][st.step], st.cat, partsOf(mod()), entry().parts) : null;
+    const fl = st.view === 'entry' && flow(); st.show = fl ? fl.nodes[F.walk(fl, st.trail).at].part : st.view === 'entry' ? G.part(entry().zh[2][st.step], st.cat, partsOf(mod()), entry().parts) : null;
     if (st.view === 'web') $('out').textContent = ''; else drawOut();
     const step = inStep(), was = document.body.classList.contains('step'); document.body.classList.toggle('step', step); $('ask').hidden = step;
     if (step !== was) { $('scroll').scrollTop = 0; if (narrow.matches && step) scrollTo(0, 0); }

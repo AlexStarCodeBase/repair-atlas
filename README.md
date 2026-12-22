@@ -30,6 +30,7 @@ for f in tests/*.test.js; do node "$f"; done
 - `app/cars-kb.js`, `app/cars-models.js`, `app/cars-model.js`: the same for cars
 - `app/match.js`: finds answers by meaning when the exact words do not match; the reader always picks
 - `app/steps.js`: turns each step into a picture, short lines and the part to light up, without changing the words
+- `app/flows.js`: guided checks that ask one question at a time (so far: Breville Bambino BES450, no water)
 - `app/pics.js`: our own simple drawing for every step
 - `tests/`: search, danger wording and data checks
 
