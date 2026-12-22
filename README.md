@@ -4,7 +4,7 @@ An interactive 3D repair guide for coffee machines and cars. Pick a model, click
 
 **[Open Repair Atlas](https://alexstarcodebase.github.io/repair-atlas/)**
 
-> **Beta.** For information only, not professional repair advice. The steps have not been reviewed by a technician. You act on them at your own risk, and your maker's manual comes first.
+> **Disclaimer.** Repair Atlas is a knowledge base we put together from the sources shown. It may contain mistakes. It is for information only and is not professional repair advice. You act on it at your own risk and, as far as the law allows, we accept no liability for any loss, damage or injury. The manual for your model comes first. If unsure, use a professional.
 
 ## What it covers
 
@@ -45,7 +45,7 @@ Repair Atlas 是一个 3D 维修自查工具，目前有咖啡机和汽车两个
 
 **[打开 Repair Atlas](https://alexstarcodebase.github.io/repair-atlas/)**
 
-目前是测试版，步骤未经维修人员审核。内容仅供参考，不是专业维修建议，操作风险由使用者自行承担，请以厂家手册为准。
+**免责声明：**Repair Atlas 是一个维修知识库，内容由我们根据注明的来源整理，可能有错漏，仅供参考，不是专业维修建议。按这里的内容操作，风险由你自行承担；在法律允许的范围内，我们不对由此造成的损失、损坏或人身伤害承担责任。请以你的机型手册为准，没有把握就找专业人员。
 
 ## License
 
