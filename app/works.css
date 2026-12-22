@@ -1,0 +1,27 @@
+/* "How it works" and "What if". Each flow has its own colour, dash pattern and written name, so colour is never the only sign. */
+.wk{display:block;width:100%;height:auto;--cold:light-dark(#1f7fb8,#6fc0ec);--hot:light-dark(#c55a00,#ffab66);--steam:light-dark(#5d6f79,#fff);--signal:light-dark(#7a3fb0,#cda2f5)}
+.wk-key{--cold:light-dark(#1f7fb8,#6fc0ec);--hot:light-dark(#c55a00,#ffab66);--steam:light-dark(#5d6f79,#fff);--signal:light-dark(#7a3fb0,#cda2f5)}
+.wk-pic{background:var(--fill);border-radius:10px;padding:10px 8px;margin:8px 0 12px}
+.wk text{font:700 12px/1 "Noto Sans SC","PingFang SC",system-ui,sans-serif;text-anchor:middle;fill:var(--ink)}
+.wk text.wk-s{font-size:11px;font-weight:500}
+.wk-in{fill:none;stroke:var(--edge);stroke-width:1.5;stroke-dasharray:3 5}
+.wk-b rect{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.wk-b.now rect{fill:var(--act);stroke:var(--act)}.wk-b.now text{fill:var(--actink)}
+.wk-b.assumed rect{fill:var(--care);stroke:var(--careink);stroke-width:3}.wk-b.assumed text{fill:var(--careink)}
+.wk-b.effect rect{stroke-width:3;stroke-dasharray:6 4}
+.wk-b.unknown rect{fill:none;stroke:var(--edge)}.wk-b.unknown text{fill:var(--soft)}
+.wk-f{fill:none;stroke-width:4}.wk-f.idle{stroke:var(--edge)!important;stroke-width:1.5;stroke-dasharray:none;opacity:.6}
+.wk-cold{stroke:var(--cold)}.wk-hot{stroke:var(--hot);stroke-dasharray:8 3}.wk-steam{stroke:var(--steam);stroke-dasharray:2 3}.wk-signal{stroke:var(--signal);stroke-width:2.5;stroke-dasharray:5 2 1 2}
+.wk-m-cold{fill:var(--cold)}.wk-m-hot{fill:var(--hot)}.wk-m-steam{fill:var(--steam)}.wk-m-signal{fill:var(--signal)}.wk-m-idle{fill:var(--edge)}
+.playing .wk-f.run{animation:wk 1s linear infinite}.playing .wk-cold.run{stroke-dasharray:14 2}
+@keyframes wk{from{stroke-dashoffset:32}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.playing .wk-f.run{animation:none}}
+.wk-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;margin-top:16px}
+.wk-key{list-style:none;display:flex;flex-wrap:wrap;gap:2px 14px;margin:0;padding:0;font-size:14px}.wk-key li{display:flex;align-items:center;gap:6px}
+.wk-word{min-height:122px;margin-top:10px}.wk-word p{margin:4px 0}
+.wk-tabs button[aria-pressed=true],.wk-faults button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.wk-ctl button{min-width:96px}.wk-ctl button:disabled{opacity:.5;cursor:default}
+.wk-h{margin-top:22px!important;padding-top:18px;border-top:1px solid var(--line)}
+.wk-simbox{margin:14px 0;padding:14px 16px;border:2px dashed var(--ink);border-radius:10px}.wk-badge{margin:0}.wk-cap{margin:12px 0 0;font-weight:700}.wk-cap+.wk-pic{margin:4px 0}.wk-badge b{background:var(--care);color:var(--careink);border-radius:4px;padding:2px 8px;margin-inline-end:4px}
+.wk-open{margin:0 0 20px}.wk-open button{flex:1 1 auto}
+.wk-t{display:block;flex:none!important;width:auto!important;font:inherit!important;font-weight:700!important;color:var(--ink)}

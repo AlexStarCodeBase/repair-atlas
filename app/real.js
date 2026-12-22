@@ -74,7 +74,7 @@
   // The way in from the list of common problems.
   function entry(lang, open) {
     const t = T[lang], b = el('button', '', el('span', 'name', el('b', '', t.open), el('span', 'soft', t.opent(total(D.read))))); b.type = 'button'; b.onclick = () => open('');
-    return el('div', 'pick rr-in', b);
+    return el('div', 'rr-in', b);
   }
   // The full page. at = { g, r }, kept by the caller so that a language switch keeps the choice.
   function page(lang, at, back) {

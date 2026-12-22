@@ -77,11 +77,11 @@
 
   // Breville: what each manual lists for "water does not flow", and how it says to clean the shower screen.
   // o: seat = how the tank locks, warm = the manual says to wait for heat-up, descale = the manual lists scale as a cause, tool = the screen may come out, with this tool.
-  const flowB = (s, o) => [E('noflow', [s, 'flow'], ['冲煮头不出水', '手册列出的常见原因是水箱没水或没装到位' + (o.descale ? '、该除垢了' : '') + '，或咖啡粉和粉碗堵住了水。', [
+  const flowB = (s, o) => [E('noflow', [s, 'flow'], ['不出水，也不出咖啡', '手册列出的常见原因是水箱没水或没装到位' + (o.descale ? '、该除垢了' : '') + '，或咖啡粉和粉碗堵住了水。', [
       '把水箱加满，' + (o.seat || ['向下用力压到底，锁到位。'])[0], o.warm && '等机器预热好，电源键的灯不再闪，再试一次。',
       '取下手柄空放一次水。水流正常，就把研磨调粗一点、少放粉，并用清洁工具上的针通开粉碗小孔。', o.descale && o.descale[0],
       '放凉后用湿布擦净冲煮头和分水网，再装上空粉碗和手柄，放热水冲洗。', '仍然没水，联系 Breville 客服。不要自己打开机器。'].filter(Boolean)],
-    ['No water from the group head', 'The manual points to an empty or badly seated tank' + (o.descale ? ', overdue descaling' : '') + ', or coffee blocking the way.', [
+    ['No water or coffee comes out', 'The manual points to an empty or badly seated tank' + (o.descale ? ', overdue descaling' : '') + ', or coffee blocking the way.', [
       'Fill the tank, then ' + (o.seat || [0, 'push it down until it locks.'])[1], o.warm && 'Let the machine heat up until the power light stops flashing, then try again.',
       'Run water with no portafilter. If that flows, grind coarser, use less coffee and clear the basket holes with the pin on the cleaning tool.', o.descale && o.descale[1],
       'Let the group head cool, wipe it and the shower screen with a damp cloth, then flush hot water through an empty basket and portafilter.', 'Still dry: contact Breville support. Do not open the machine.'].filter(Boolean)], { hot: 1 }),
