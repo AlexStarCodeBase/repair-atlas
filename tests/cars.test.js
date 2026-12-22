@@ -60,7 +60,7 @@ for (const m of [null, ...A.MODELS]) {
   for (const p of parts) { n++; if (!kb.some(e => e.parts.includes(p))) no(id, p, 'part with no entry'); }
   if (m) { m.specs.forEach(k => A.S[k] || no(id, 'spec source', k)); if (!A.S[m.man]) no(id, 'manual'); if (!m.ev && !(m.oil && m.oil[0] && m.oil[1])) no(id, 'the spec table needs oil text'); m.specs.forEach(k => used.add(k)); m.kb.forEach(o => { if (!kb.find(e => e.id === o.id && e.own)) no(id, o.id, 'own entry lost'); }); }
 }
-{ const F = require('../app/cars-flows.js'); for (const m of A.MODELS) { const f = F.flowOf(m.id, 'nostart'); if (f) F.sourcesOf(f).forEach(k => used.add(k)); } }
+{ const F = require('../app/cars-flows.js'); for (const m of A.MODELS) for (const id of ['nostart', 'tpms']) { const f = F.flowOf(m.id, id); if (f) F.sourcesOf(f).forEach(k => used.add(k)); } }
 for (const k in A.S) if (!used.has(k)) console.log('unused source', k);
 // Systems for the zoomed-out drawing: every part of the car in exactly one group, both names there, nothing the car does not have.
 for (const m of [null, ...A.MODELS]) { n++; const a = SEEN(m), b = A.partsOf(m); if (a.length !== b.length || new Set(a).size !== a.length || b.some(p => !a.includes(p)) || A.systemsOf(m).some(s => !s.zh || !s.en)) no(m && m.id, 'systems', a); }

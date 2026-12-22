@@ -137,6 +137,13 @@
     flat: () => c(66, 48, 34, 'dark') + c(66, 48, 17) + ground(83) + p('M140 78Q138 14 172 14T206 78Q224 84 200 83H146Q122 84 140 78z', 'dark') + c(172, 54, 17) + yes(20, 24) + bad(222, 24),
     tgauge: s => c(76, 52, 36, 'dark') + c(76, 52, 18) + p('M112 52h20', 'thick') + gauge(164, 48, 26, 10, find(s, /\d+(?= ?psi)/) ? find(s, /\d+(?= ?psi)/) + ' psi' : 'psi') + (amount(s) ? t(76, 104, amount(s), 13, 'v') : ''),
     doorlabel: () => p('M36 8H112V98H36z') + p('M46 18h56v30H46z', 'glass') + r(122, 26, 88, 54, 4) + t(166, 46, 'PSI / kPa', 13) + p('M134 58h64M134 68h44', 'th') + p('M112 60h10', 'go'),
+    // The tire light: steady on the left, flashing first on the right.
+    tirelamp: () => { const l = (x, k) => g(x, 40, p('M-13-20Q-28 0-14 14H14Q28 0 13-20M0-14V4M0 10v.01', k)); return r(12, 10, 98, 72, 10, 'dark') + l(61, 'litl') + r(130, 10, 98, 72, 10, 'dark') + l(179, 'litl') + p('M146 24l-6-6M142 40h-8M212 24l6-6M216 40h8M146 58l-6 6M212 58l6 6', 'litl') + p('M34 98H88', 'litl') + p('M140 98h10M158 98h10M176 98h10M194 98h24', 'litl'); },
+    // Measure, then compare with the label in the door opening.
+    tirecheck: () => c(44, 54, 30, 'dark') + c(44, 54, 15) + p('M74 54h12', 'thick') + gauge(104, 48, 19, 10) + t(104, 86, 'psi', 12, 'v') + t(136, 60, '=', 20) + p('M156 98V40Q160 8 186 8H226V98z') + p('M166 44Q168 18 188 18H216V44z', 'glass') + p('M164 58h12', 'thick') + r(186, 56, 36, 26, 3, 'lit') + t(204, 74, 'psi', 14),
+    inflate: () => c(60, 54, 38, 'dark') + c(60, 54, 19) + p('M97 62h18q14 0 14 14t16 14', 'thick') + r(146, 60, 60, 34, 6) + gauge(176, 34, 22, 20) + p('M176 56v5') + arrow(136, 48, 108, 48),
+    tpmsset: () => r(28, 12, 128, 80, 8, 'dark') + r(36, 20, 112, 64, 3, 'glass') + car(56, 38, .8) + p('M52 32v8M122 32v8M52 66v8M122 66v8', 'thick') + r(172, 34, 48, 28, 8, 'act') + p('M188 48l6 6 11-12', 'w') + p('M196 98V74M188 82l8-8 8 8', 'go'),
+    tireshop: () => c(56, 54, 36, 'dark') + c(56, 54, 18) + p('M80 22l10-10M86 26l10-8', 'thick') + arrow(104, 54, 136, 54) + person(182, 30),
     drive: () => p('M0 92H240', 'th') + car(46, 46, 1.300) + arrow(180, 60, 222, 60),
     nail: () => c(90, 52, 38, 'dark') + c(90, 52, 19) + g(132, 34, p('M0 0L-18 9', 'needle') + p('M3-6l5 11', 'thick')) + p('M150 24q8 4 6 12M160 18q12 8 9 20', 'th'),
     chock: () => ground(90) + car(46, 40, 1.450) + p('M58 90l12-16v16zM98 90L86 76v14z', 'act') + man(212, 48) + arrow(184, 26, 224, 26),
