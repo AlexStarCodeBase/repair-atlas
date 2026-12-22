@@ -2262,15 +2262,15 @@
   },
   "ec260/nopower": {
    "questions": 6,
-   "reasons": 8,
+   "reasons": 10,
    "general": 5,
-   "withPage": 2
+   "withPage": 4
   },
   "ec260/noheat": {
    "questions": 5,
-   "reasons": 7,
+   "reasons": 8,
    "general": 2,
-   "withPage": 5
+   "withPage": 6
   },
   "ec260/gasketleak": {
    "questions": 4,
@@ -2316,9 +2316,9 @@
   },
   "ec685/under": {
    "questions": 8,
-   "reasons": 8,
+   "reasons": 9,
    "general": 4,
-   "withPage": 3
+   "withPage": 4
   },
   "ec685/noflow": {
    "questions": 8,
@@ -2336,7 +2336,7 @@
    "questions": 6,
    "reasons": 7,
    "general": 5,
-   "withPage": 1
+   "withPage": 2
   },
   "ec9155/noheat": {
    "questions": 7,
@@ -2352,9 +2352,9 @@
   },
   "ec9155/under": {
    "questions": 7,
-   "reasons": 8,
+   "reasons": 9,
    "general": 5,
-   "withPage": 3
+   "withPage": 4
   },
   "ec9155/noflow": {
    "questions": 7,
@@ -2364,9 +2364,9 @@
   },
   "ec9155/steam": {
    "questions": 2,
-   "reasons": 2,
+   "reasons": 3,
    "general": 0,
-   "withPage": 0
+   "withPage": 1
   },
   "e24/nopower": {
    "questions": 6,
@@ -3893,9 +3893,9 @@
    "withPage": 0
   },
   "x3/mil": {
-   "questions": 7,
-   "reasons": 8,
-   "general": 7,
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
    "withPage": 0
   },
   "x3/overheat": {
@@ -3906,7 +3906,7 @@
   },
   "x3/acwarm": {
    "questions": 5,
-   "reasons": 9,
+   "reasons": 10,
    "general": 7,
    "withPage": 0
   },
@@ -3978,7 +3978,7 @@
   },
   "tiguan/acwarm": {
    "questions": 5,
-   "reasons": 8,
+   "reasons": 10,
    "general": 6,
    "withPage": 0
   },
@@ -4002,13 +4002,13 @@
   },
   "q5/mil": {
    "questions": 7,
-   "reasons": 8,
+   "reasons": 10,
    "general": 4,
    "withPage": 0
   },
   "q5/overheat": {
    "questions": 9,
-   "reasons": 13,
+   "reasons": 17,
    "general": 4,
    "withPage": 0
   },
@@ -4098,7 +4098,7 @@
   },
   "defender/nostart": {
    "questions": 7,
-   "reasons": 9,
+   "reasons": 11,
    "general": 4,
    "withPage": 0
   },
@@ -4110,7 +4110,7 @@
   },
   "defender/mil": {
    "questions": 7,
-   "reasons": 8,
+   "reasons": 10,
    "general": 5,
    "withPage": 0
   },
