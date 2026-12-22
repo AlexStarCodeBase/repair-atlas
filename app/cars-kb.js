@@ -292,7 +292,7 @@
   const deadBulb = q => q.replace(/((?:灯泡?|灯丝|保险丝)(?:又|都|也|已经|全|老是?|总是?|经常|容易|被|给|一直)*)烧(?:坏|断|掉|没)?了?(?![焦糊化着熔融黑起])/g, '$1坏')
     .replace(/\b(lights?|lamps?|bulbs?|headlights?|taillights?|blinkers?|leds?|fuses?)((?: (?:is|are|was|were|has|have|had|just|got|gets?|keeps?|may|might|be|been|both|all|already|probably))*) (?:burn(?:t|ed|s|ing)?|blown|blew)(?:[ -]out)?(?! (?:smell|plastic|wir|rubber|odou?r))\b/gi, '$1$2 out')
     .replace(/\b(?:burn(?:t|ed)|blown)(?:[ -]out)? ((?:\w+ ){0,2}(?:lights?|lamps?|bulbs?|headlights?|taillights?|blinkers?|leds?|fuses?))\b(?! (?:socket|holder|wir|housing|connector))/gi, 'dead $1');
-  const calm = q => deadBulb(q).replace(/[’‘]/g, "'").replace(/\b(wo|ca|do|does|did|is|are|was|has|have|could)nt\b/gi, "$1n't").replace(/([打点])不着火/g, '$1不着').replace(/火花塞/g, '点火塞').replace(/(电瓶|电池)漏电/g, '电瓶亏电').replace(/spark ?plugs?/gi, 'ignition plug').replace(/(burning|burns) oil/gi, 'using oil').replace(/shock absorbers?|\bshocks\b(?! (me|you|us|my|when|if))/gi, 'dampers');
+  const calm = q => deadBulb(q).replace(/方向盘上[^，。,.]{0,8}(键|按钮|开关|拨片)/g, '按键').replace(/[’‘]/g, "'").replace(/\b(wo|ca|do|does|did|is|are|was|has|have|could)nt\b/gi, "$1n't").replace(/([打点])不着火/g, '$1不着').replace(/火花塞/g, '点火塞').replace(/(电瓶|电池)漏电/g, '电瓶亏电').replace(/spark ?plugs?/gi, 'ignition plug').replace(/(burning|burns) oil/gi, 'using oil').replace(/shock absorbers?|\bshocks\b(?! (me|you|us|my|when|if))/gi, 'dampers');
 
   KB.forEach(e => { e.keys = e.kw.split('|'); });
   // Brakes are too important to depend on a list of complaints. A question that mentions them stops the reader unless it is plainly about
