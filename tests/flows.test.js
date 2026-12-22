@@ -53,4 +53,10 @@ const c = F.flowOf('camry', 'nostart'); ok(F.walk(c, [['turns', 'turns'], ['fuel
 ok(!F.facts(c, [['turns', 'no'], ['park', 'no'], ['look', 'dim'], ['jump', 'no']], 0).maybe, 'a flat battery is still suspected after a jump start did not help');
 ok(!F.flowOf('elantra', 'nostart').nodes.flood && !F.flowOf('crv', 'nostart').nodes.hold && !F.flowOf('f150', 'nostart').nodes.hold, 'a step the manual does not give');
 for (const m of NOSTART) { const s = JSON.stringify(F.flowOf(m, 'nostart').nodes); ok(!/制动液|气囊|橙色|油管|喷油|化油器清洁|推车启动|undefined/.test(s), m, 'asks for something owners should not do'); ok(/"list":"jump"/.test(s), m, 'jump steps'); }
+// Cars: tire pressure light. Every car but the Defender, electric ones too, each with what its own manual says clears the light.
+const TPMS = CAR.MODELS.filter(m => F.flowOf(m.id, 'tpms')).map(m => m.id); ok(TPMS.length === 37 && !TPMS.includes('defender'), 'which cars have the tire light check', TPMS.length);
+const w = F.flowOf('camry', 'tpms'); ok(F.walk(w, [['light', 'flash'], ['wheels', 'no']]).at === 'hand' && F.walk(w, [['light', 'steady'], ['look', 'yes']]).at === 'flat' && F.walk(w, [['light', 'steady'], ['look', 'no'], ['gauge', 'no'], ['drive', 'no']]).at === 'reset', 'Camry tire order');
+ok(F.walk(F.flowOf('crv', 'tpms'), [['light', 'steady'], ['look', 'no'], ['gauge', 'yes'], ['fill', 'done']]).at === 'reset' && !F.flowOf('crv', 'tpms').nodes.drive, 'CR-V stores the pressures first');
+ok(['camry', 'rav4', 'corolla', 'tacoma', 'rx350', 'crv', 'civic', 'accord', 'nautilus', 'glc', 'countryman', 'x3', 'tiguan', 'xc60'].sort().join() === TPMS.filter(m => F.flowOf(m, 'tpms').nodes.reset).sort().join(), 'reset only where the manual gives one');
+for (const m of TPMS) { const f = F.flowOf(m, 'tpms'), s = JSON.stringify(f.nodes); ok(!/制动液|气囊|橙色|油管|undefined|放气到/.test(s), m, 'asks for something owners should not do'); ok(f.nodes.flat.list === 'flat' && f.nodes.flat.to.every(o => o[3] === 'hand'), m, 'a flat tire ends as fixed'); }
 console.log(paths + ' paths, ' + n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);

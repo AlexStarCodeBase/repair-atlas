@@ -1,4 +1,4 @@
-// Guided checks for cars, added to those in flows.js. "Will not start" is the only one so far. A car is listed only when its own
+// Guided checks for cars, added to those in flows.js. There are two: "will not start" and "tire pressure light". A car is listed only when its own
 // owner's manual covers the steps; the links with the pages are in relations.js. The order is the same for all of them, and only
 // what the manual says differently is written per car. Nothing here touches brakes, steering, airbags, fuel lines or high voltage.
 (function (root) {
@@ -31,6 +31,37 @@
     if (o.flood) n.flood = { kind: 'do', part: 'engine', pic: o.flood[5] || 'gaspedal', why: [o.flood[4]], zh: [o.flood[0], o.flood[1] + '闻到汽油味就停下，不要再试。'], en: [o.flood[2], o.flood[3] + ' If you smell gasoline, stop and do not try again.'],
       to: [[...WORKS, 'solved'], [...STILL, 'hand', null]] };
     return { start: 'turns', seen: ['engine', '打不着火的位置', 'Will not start here'], nodes: n };
+  }
+
+  // Tire pressure light. Works for electric cars as well. drive = what clears the light once the tires are right. reset = [中文, 中文, English, English]: how to
+  // store the new pressures. first = the manual wants them stored after every change, so that comes before the drive. again = the manual names leaks.
+  // cold = it says cold weather lowers the pressure. spare = it says other wheels can upset the system. beep = the car signals when a tire is full.
+  function tpms(o) {
+    const n = {}, OUT = ['yes', '灯灭了', 'The light is off'], ON = ['no', '灯还亮着', 'The light is still on'], END = ['某个轮胎在漏气，或胎压监测系统有故障', 'a leaking tire, or a fault in the monitoring system'];
+    const FAULT = ['胎压监测系统可能有故障', 'a fault in the tire pressure monitoring system'], next = o.first ? 'reset' : 'drive';
+    n.light = { kind: 'ask', part: 'dash', pic: 'tirelamp', why: ['tpms.low', 'tpms.flash'], zh: ['启动后看胎压灯：一直亮着，还是先闪一分钟左右？', '一直亮：有轮胎缺气。先闪再常亮：监测系统有问题。'], en: ['Start the car and watch the tire light. Does it stay on, or flash for about a minute first?', 'Steady means a tire is low. Flashing first means the monitoring system has a problem.'],
+      to: [['steady', '一直亮着', 'It stays on', 'look'], ['flash', '先闪，再常亮', 'It flashes, then stays on', o.spare === 0 ? 'hand' : 'wheels', FAULT], [...DUNNO, 'look']] };
+    if (o.spare !== 0) n.wheels = { kind: 'ask', part: 'tire', pic: 'spare', why: ['tpms.spare'], zh: ['最近换过轮胎、轮圈，或装着备胎吗？', '这时灯不能提醒你胎压低，要自己用胎压计量。'], en: ['Were the tires or wheels changed lately, or is the spare on?', 'For now the light cannot warn you about low pressure, so check the tires with a gauge.'],
+      to: [['yes', '是', 'Yes', 'hand', ['换上的车轮没有传感器，或没有和车配对', 'a wheel without a sensor, or one the car does not know yet']], ['no', '没有', 'No', 'hand', FAULT], [...DUNNO, 'hand', FAULT]] };
+    n.look = { kind: 'ask', part: 'tire', pic: 'flat', why: ['tpms.low'], zh: ['停在安全的地方，绕车看一圈。有轮胎瘪了、裂了或扎了东西吗？', '看着不瘪也可能缺气，下一步会用胎压计量。'], en: ['Park somewhere safe and walk around the car. Is a tire flat, cut or pierced?', 'A tire can be low without looking flat. The next step measures it.'],
+      to: [['yes', '有', 'Yes', 'flat', ['轮胎扎了或破了', 'a punctured or damaged tire']], ['no', '没有', 'No', 'gauge'], [...DUNNO, 'gauge']] };
+    n.flat = { kind: 'do', part: 'tire', pic: 'swap', why: ['tpms.low'], list: 'flat', zh: ['不要继续开。按下面的步骤处理，或叫道路救援。', '处理好也要尽快去轮胎店修好原来的轮胎。'], en: ['Do not drive on it. Use the steps below, or call roadside help.', 'Even then, have a tire shop repair the original tire soon.'],
+      to: [['done', '处理好了，还要去修胎', 'Done, now to the tire shop', 'hand'], ['cannot', '做不了，或没把握', 'Cannot do it, or not sure', 'hand']] };
+    n.gauge = { kind: 'ask', part: 'tire', pic: 'tirecheck', why: ['tpms.label', 'tpms.cold', ...(o.cold === 0 ? [] : ['tpms.temp'])], zh: ['停车 3 小时后，用胎压计量四个轮胎。有低于门框标签的吗？', '标签在驾驶座门框上。不要照轮胎侧面的数字充气。'], en: ['After 3 hours parked, measure all four tires with a gauge. Is any below the door label?', 'The label is in the driver\'s door opening. Do not go by the number on the side of the tire.'],
+      to: [['yes', '有，偏低', 'Yes, at least one', o.again === 0 ? 'fill' : 'again'], ['no', '四个都够', 'No, all four are right', next], ['unsure', '没有胎压计，或不确定', 'No gauge, or not sure', 'fill']] };
+    if (o.again !== 0) {
+      n.again = { kind: 'ask', part: 'tire', pic: 'nail', why: ['tpms.leak'], zh: ['这个轮胎最近充过气，又低了吗？', '只有一个轮胎反复变低，多半在漏气。'], en: ['Was this same tire filled lately, and is it low again?', 'One tire that keeps going low is probably leaking.'],
+        to: [['yes', '是，又低了', 'Yes, low again', 'leak', ['这个轮胎在慢慢漏气', 'a slow leak in that tire']], ['no', '不是', 'No', 'fill'], [...DUNNO, 'fill']] };
+      n.leak = { kind: 'do', part: 'tire', pic: 'tireshop', why: ['tpms.leak'], zh: ['先充到门框标签的数字，再去轮胎店查漏气。', '充不进气，或很快又瘪，就不要开，叫道路救援。'], en: ['Fill it to the number on the door label, then have a tire shop look for the leak.', 'If it will not hold air, do not drive. Call roadside help.'],
+        to: [['yes', '修好了，灯灭了', 'Repaired, light off', 'solved'], ['no', '还没修，或查不出', 'Not yet, or nothing found', 'hand']] };
+    }
+    n.fill = { kind: 'do', part: 'tire', pic: 'inflate', why: ['tpms.label'], zh: ['把四个轮胎都充到门框标签的数字，拧回气门帽。', o.beep ? '用胎压计核对。有充气提示的车，充够时喇叭会响一声。' : '充多了，就按一下气门中间的小针放掉一点，再量一次。'], en: ['Fill all four tires to the number on the door label and put the valve caps back.', o.beep ? 'Check with a gauge. On cars with a fill alert, the horn sounds once when a tire is full.' : 'If a tire is too full, press the small pin in the middle of the valve to let air out, then measure again.'],
+      to: [...(o.first ? [['done', '都充好了', 'All filled', 'reset']] : [[...OUT, 'solved', ['轮胎气不够', 'low tire pressure']], ['no', '充好了，灯还亮', 'Filled, light still on', 'drive']]), ['cannot', '充不进，或很快又瘪', 'Will not hold air', 'flat', ['轮胎扎了或破了', 'a punctured or damaged tire']]] };
+    if (!o.first) n.drive = { kind: 'do', part: 'dash', pic: o.restart ? 'startpress' : 'drive', why: ['tpms.drive'], zh: [o.drive[0], '车发飘、跑偏或抖动，就马上找安全的地方停下。'], en: [o.drive[1], 'If the car wanders, pulls or shakes, stop somewhere safe at once.'],
+      to: [[...OUT, 'solved', ['轮胎气不够', 'low tire pressure']], [...ON, o.reset ? 'reset' : 'hand', o.reset ? null : END]] };
+    if (o.reset) n.reset = { kind: 'do', part: 'dash', pic: 'tpmsset', why: ['tpms.reset'], zh: o.reset.slice(0, 2), en: o.reset.slice(2),
+      to: [[...OUT, 'solved', ['轮胎气不够，或胎压没有重新存入', 'low tire pressure, or pressures that were not stored again']], [...ON, 'hand', END]] };
+    return { start: 'light', seen: ['dash', '灯在这里', 'Light is here'], nodes: n };
   }
 
   // Ways to start with a key the car does not find.
@@ -87,6 +118,54 @@
     'outback/nostart': ['outback', car({ key: ['拉驻车制动，挂 P，踩住刹车，用钥匙碰启动键，钥匙按键朝向自己。', '听到提示音后，踩着刹车按启动键。', 'Set the parking brake, shift to P, hold the brake and touch the start button with the key, key buttons facing you.', 'After the chime, keep the brake down and press the button.'], flood: ['松开刹车按一下启动键，关掉电源，等 10 秒。再用力踩住刹车启动一次。', '每次按启动键不要超过 10 秒。', 'Press the button with your foot off the brake to switch the power off and wait 10 seconds. Then press the brake hard and start again.', 'Never hold the button for more than 10 seconds.', 'nostart.wait', 'startpress'] })],
     'glc/nostart': ['glc', car({ slot: 1, prep: ['先关掉空调、音响等用电的东西。', 'Switch off the climate control, radio and other things that use power. '], key: slot('中控台前部的钥匙标记处', 'the spot with the key symbol, low at the front of the console', '先从钥匙圈上取下来。以后每次启动和行驶，钥匙都要放在那里，直到修好。', 'Take it off the key ring first. Until it is fixed, leave the key there for every start and the whole trip.') })],
     'countryman/nostart': ['mini', car({ parkmore: STICK, key: ['把钥匙贴在转向柱上的标记处，看仪表提示。', '认到钥匙后，10 秒内踩住刹车启动。没认到就稍微挪一下再试。', 'Find the key mark on the steering column, hold the key against it and watch the dash.', 'Once the key is recognized, hold the brake and start within 10 seconds. If not, move the key slightly and try again.'] })]
+  });
+
+  // What clears the light, as each manual has it.
+  const at = (zh, en) => ({ drive: [`${zh}，看灯灭没灭。`, `${en}, then see if the light is off.`] }), READY = '四个轮胎的胎压都对了，才能做这一步。';
+  const FEW = at('开几分钟', 'Drive for a few minutes'), ONCE = { restart: 1, drive: ['熄火，再启动一次，看灯还亮不亮。', 'Switch off, start again and see if the light is still on.'] };
+  const MOP = at('以 24 km/h 以上的速度开一会儿，最多约 20 分钟', 'Drive faster than 15 mph (24 km/h) for up to 20 minutes'), FORD = at('以 32 km/h 以上的速度开至少 2 分钟', 'Drive faster than 20 mph (32 km/h) for at least 2 minutes'), NIS = at('以 25 km/h 以上的速度开一小段路', 'Drive a short way faster than 16 mph (25 km/h)');
+  const stored = (zh, en, zh2 = READY, en2 = 'Only do this once all four tires are at the right pressure.') => ({ reset: [zh, zh2, en, en2] });
+  const blink = (zh, en) => stored(zh, en, '先停车熄火 20 分钟，四个轮胎都要是凉的、胎压正确。之后以 40 km/h 以上开 10–30 分钟。', 'First park with the engine off for 20 minutes, with all four tires cold and at the right pressure. Afterwards drive at 25 mph (40 km/h) or more for 10–30 minutes.');
+  const HCAL = { first: 1, again: 0 }, hcal = (zh, en, mph = '31–62 mph (50–100 km/h)', kmh = '50–100 km/h') => ({ ...HCAL, ...stored(`停稳挂 P，电源打开。在${zh}里选“TPMS Calibration”，再选“Calibrate”。`, `Stop, shift to P with the power on. In ${en}, choose "TPMS Calibration", then "Calibrate".`, `之后以 ${kmh} 累计开约 30 分钟，车会自己完成校准。装着小备胎时不能校准。`, `Then drive about 30 minutes in total at ${mph} and the car finishes by itself. It does not work with the compact spare on.`) });
+  const mini = o => ({ first: 1, again: 0, cold: 0, ...o }), tire = (...o) => tpms(Object.assign({}, ...o));
+  F.add({
+    'camry/tpms': ['camry', tire(FEW, blink('在仪表菜单里依次选“Vehicle Settings”“TPWS”“Set Pressure”，按住确认键，直到胎压灯闪 3 下。', 'In the dash menu choose "Vehicle Settings", "TPWS", "Set Pressure", and hold the OK button until the tire light blinks 3 times.'))],
+    'rav4/tpms': ['rav4', tire(FEW, blink('在仪表菜单里依次选“Vehicle Settings”“TPWS”“Set Pressure”，按住确认键，直到胎压灯闪 3 下。', 'In the dash menu choose "Vehicle Settings", "TPWS", "Set Pressure", and hold the OK button until the tire light blinks 3 times.'))],
+    'corolla/tpms': ['corolla', tire(FEW, stored('停稳并启动。在仪表菜单里依次选“Vehicle Settings”“TPWS setting”“Tire Pressure Setting”“Setting by Specified Pressure”，再选标签上的胎压。', 'Stop with the engine running. In the dash menu choose "Vehicle Settings", "TPWS setting", "Tire Pressure Setting", "Setting by Specified Pressure", then the pressures on the label.', '胎压灯慢闪 3 下，表示开始存入。', 'The tire light blinks slowly 3 times when it starts storing them.'))],
+    'tacoma/tpms': ['tacoma', tire(FEW, blink('在仪表菜单里依次选“Vehicle Settings”“TPWS setting”“Setting Pressure”，按住确认键，直到胎压灯闪 3 下。', 'In the dash menu choose "Vehicle Settings", "TPWS setting", "Setting Pressure", and hold the OK button until the tire light blinks 3 times.'))],
+    'rx350/tpms': ['lexrx', tire(FEW, stored('停稳并启动。在中间的屏幕上依次选“Vehicle customize”“Tire pressure”“Set indicated air pressure”，再选标签上的胎压。', 'Stop with the engine running. On the center screen choose "Vehicle customize", "Tire pressure", "Set indicated air pressure", then the pressures on the label.', '胎压灯慢闪 3 下，表示开始存入。', 'The tire light blinks slowly 3 times when it starts storing them.'))],
+    'crv/tpms': ['crv', tire(hcal('车辆设置“Vehicle Settings”', 'the "Vehicle Settings" menu'))],
+    'civic/tpms': ['civic', tire(hcal('车辆设置“Vehicle Settings”', 'the "Vehicle Settings" menu'))],
+    'accord/tpms': ['accord', tire(hcal('仪表的“Vehicle settings”', 'the "Vehicle settings" menu on the dash', '30–60 mph (48–97 km/h)', '48–97 km/h'))],
+    'mdx/tpms': ['mdx', tire(at('开几公里', 'Drive a few miles'))],
+    'elantra/tpms': ['elantra', tire(FEW)],
+    'tucson/tpms': ['tucson', tire(FEW)],
+    'gv70/tpms': ['gv70', tire(FEW)],
+    'sportage/tpms': ['sportage', tire(FEW)],
+    'f150/tpms': ['f150om', tire(FORD)],
+    'explorer/tpms': ['explorer', tire(FORD)],
+    'nautilus/tpms': ['nautilus', tire(FORD, stored('打开电源，在屏幕的车辆设置里选胎压，按住重置键。', 'Switch the ignition on, open tire pressure in the vehicle settings on the screen, and hold the reset button.', '有的车没有这一项，就选“灯还亮着”。四个轮胎的胎压都对了才能做。', 'If your car does not have it, choose "The light is still on". Only do this once all four tires are right.'))],
+    'ram1500/tpms': ['ramom', tire(MOP)],
+    'grandcherokee/tpms': ['jeepl', tire(MOP)],
+    'durango/tpms': ['durango', tire(MOP)],
+    'pacifica/tpms': ['pacifica', tire(MOP)],
+    'silverado/tpms': ['silvom', tire(ONCE, { beep: 1, again: 0 })],
+    'sierra/tpms': ['sierraom', tire(ONCE, { beep: 1, again: 0 })],
+    'xt5/tpms': ['xt5om', tire(ONCE, { beep: 1, again: 0 })],
+    'encoregx/tpms': ['encom', tire(ONCE, { beep: 1, again: 0 })],
+    'rogue/tpms': ['rogue', tire(NIS, { beep: 1 })],
+    'sentra/tpms': ['sentra', tire(NIS, { beep: 1 })],
+    'qx60/tpms': ['qx60', tire(NIS)],
+    'outlander/tpms': ['outlander', tire(NIS, { beep: 1, cold: 0 })],
+    'cx5/tpms': ['cx5', tire(at('以 25 km/h 以上的速度开 10 分钟', 'Drive faster than 16 mph (25 km/h) for 10 minutes'))],
+    'outback/tpms': ['outback', tire(at('以 40 km/h 以上的速度开几分钟', 'Drive faster than 25 mph (40 km/h) for a few minutes'))],
+    'glc/tpms': ['glc', tire(FEW, { cold: 0 }, stored('车辆通电，在仪表的“Service”里选“Tire Pressure”，出现“Use current pressures as new reference values?”时选“Yes”。', 'With the car switched on, open "Service" on the dash and choose "Tire Pressure". When it asks "Use current pressures as new reference values?", choose "Yes".'))],
+    'countryman/tpms': ['mini', tire(mini(stored('启动，先不要开走。在中间的屏幕上依次选“My MINI”“Vehicle status”“Tire Pressure Monitor”“Perform reset”，然后开几分钟。', 'Start the engine but stay parked. On the center screen choose "My MINI", "Vehicle status", "Tire Pressure Monitor", "Perform reset", then drive for a few minutes.', '有的车这一项叫“Flat Tire Monitor”。四个轮胎的胎压都对了才能做。', 'On some cars it is called "Flat Tire Monitor". Only do this once all four tires are right.')))],
+    'x3/tpms': ['x3', tire(mini({ spare: 0 }), stored('启动，先不要开走。在中间屏幕的轮胎页面选“Perform reset”，然后开车，车会自己完成。', 'Start the engine but stay parked. On the tire page of the center screen choose "Perform reset", then drive and the car finishes by itself.'))],
+    'tiguan/tpms': ['tiguan', tire(mini(stored('先熄火，再打开电源。在屏幕的“Vehicle”菜单里选“Tires”，按“SET”，再按“Confirm”。', 'Switch the ignition off and on again. In the "Vehicle" menu on the screen choose "Tires", tap "SET", then "Confirm".', '之后用不同的速度至少开 20 分钟。四个轮胎的胎压都对了才能做。', 'Then drive at least 20 minutes at different speeds. Only do this once all four tires are right.')))],
+    'xc60/tpms': ['xc60', tire({ first: 1, cold: 0 }, stored('在室外启动，停稳。在屏幕上打开“Car Status”，选“TPMS”“Store Pressure”，再按“OK”，然后以 35 km/h 以上的速度开。', 'Start the engine outdoors and stay parked. On the screen open "Car Status", choose "TPMS", "Store Pressure" and "OK", then drive faster than 22 mph (35 km/h).', '存好以前不要熄火。四个轮胎的胎压都对了才能做。', 'Do not switch off before it is stored. Only do this once all four tires are right.'))],
+    'modely/tpms': ['modely', tire(at('以 25 km/h 以上的速度开一小段路', 'Drive a short way faster than 15 mph (25 km/h)'), { spare: 0 })],
+    'r1s/tpms': ['rivian', tire(at('开 10 分钟左右', 'Drive for about 10 minutes'), { again: 0, cold: 0 })]
   });
   if (typeof module !== 'undefined') module.exports = F;
 })(typeof self !== 'undefined' ? self : this);
