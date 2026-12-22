@@ -1,6 +1,6 @@
 // node tests/cars.test.js — car section: search, stop words, data integrity, and per-model answers.
 const A = require('../app/cars-models.js');
-let bad = 0, n = 0; const no = (...x) => { bad++; console.log('FAIL', ...x); };
+let bad = 0, n = 0; const SEEN = m => A.systemsOf(m).flatMap(s => s.parts); const no = (...x) => { bad++; console.log('FAIL', ...x); };
 const T = [ // [question, part, expected entry | null = must not answer | 'DANGER']
   ['早上打不着火', 'battery', 'nostart'], ["My car won't start", null, 'nostart'], ['It just clicks when I start it', null, 'nostart'], ['车没电了', 'battery', 'nostart'], ['怎么搭电', 'battery', 'jump'], ['How do I jump start it?', 'battery', 'jump'],
   ['开着开着电瓶灯亮了', 'dash', 'battlight'], ['battery light came on while driving', 'dash', 'battlight'], ['发动机故障灯亮了', 'dash', 'mil'], ['The check engine light is flashing', 'engine', 'mil'],
@@ -60,5 +60,8 @@ for (const m of [null, ...A.MODELS]) {
   for (const p of parts) { n++; if (!kb.some(e => e.parts.includes(p))) no(id, p, 'part with no entry'); }
   if (m) { m.specs.forEach(k => A.S[k] || no(id, 'spec source', k)); if (!A.S[m.man]) no(id, 'manual'); if (!m.ev && !(m.oil && m.oil[0] && m.oil[1])) no(id, 'the spec table needs oil text'); m.specs.forEach(k => used.add(k)); m.kb.forEach(o => { if (!kb.find(e => e.id === o.id && e.own)) no(id, o.id, 'own entry lost'); }); }
 }
+{ const F = require('../app/cars-flows.js'); for (const m of A.MODELS) { const f = F.flowOf(m.id, 'nostart'); if (f) F.sourcesOf(f).forEach(k => used.add(k)); } }
 for (const k in A.S) if (!used.has(k)) console.log('unused source', k);
+// Systems for the zoomed-out drawing: every part of the car in exactly one group, both names there, nothing the car does not have.
+for (const m of [null, ...A.MODELS]) { n++; const a = SEEN(m), b = A.partsOf(m); if (a.length !== b.length || new Set(a).size !== a.length || b.some(p => !a.includes(p)) || A.systemsOf(m).some(s => !s.zh || !s.en)) no(m && m.id, 'systems', a); }
 console.log(A.MODELS.length + ' models, ' + n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);

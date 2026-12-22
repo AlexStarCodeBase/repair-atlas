@@ -5,6 +5,7 @@
   const M = typeof module !== 'undefined' ? require('./match.js') : root.AtlasMatch;
   const HO = 'https://techinfo.honda.com/rjanisis/pubs/OM/AH/A3A02424IOM/enu/details/131240047-', TD = 'https://service.tesla.com/docs/Public/diy/modely/en_us/GUID-', ML = 'https://www.manualslib.com/manual/', TY = 'https://assets.sia.toyota.com/publications/en/om-s/';
   const CI = 'https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT202424IOM/enu/details/131229047-', AC = 'https://techinfo.honda.com/rjanisis/pubs/OM/AH/A30A2323IOM/enu/details/131244047-', MO = 'https://vehicleinfo.mopar.com/assets/publications/en-us/', KI = 'https://ownersmanual.kia.com/full_webhelp/NQ5/2024/en_US/topics/', VO = 'https://www.volvocars.com/en-ca/support/car/xc60/';
+  const GM = 'https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2023/', CR = HO.replace('131240047-', '');
   const S = {
     nhtsa: ['NHTSA: Tires', 'https://www.nhtsa.gov/vehicle-safety/tires'],
     cel: ['AAA: Check engine light', 'https://www.aaa.com/autorepair/articles/the-check-engine-light-common-causes-and-how-to-fix-it'],
@@ -79,6 +80,15 @@
     voheat: ['Volvo XC60 2021 manual: Overheating', 'https://www.volvocars.com/is/support/car/xc60/20w17/article/c71ccdbc88ebfe30c0a80151177dd9f0/'], volug: ['Volvo XC60 2018 manual: Wheel bolts', VO + '17w46/article/73e14f8cc7f8d151c0a81f6f7932e5d8/45dffbb5c7f91239c0a81f6f36dce48d/424aad9a93768ffbc0a801510e1547e0/'],
     vokey: ['Volvo XC60 2019 manual: Key battery', VO + '18w46/article/0d1de0f98ec52053c0a801510c6f5e5c/'],
     rivian: ['Rivian: R1S owner\'s guide (July 2024)', 'https://assets.rivian.com/2md5qhoeajym/7Ao7NIFkLxOZtvdc7Fqh70/c8c4a585ae141effce63b41ead2b8ce0/r1s-og-en-us-20240722.pdf'],
+    // Added for the guided "will not start" check.
+    f150om: ['Ford: F-150 2024 manual', 'https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2024_Ford_F-150_Owners_Manual_version_1_om_EN-US.pdf'],
+    ramom: ['Ram: 1500 2024 manual', MO + 'Ram/2024/1500_DT/5538888_24_DT_OM_EN_USC_DIGITAL_E1.pdf'],
+    silvom: ['Chevrolet: Silverado 1500 2023 manual', GM + '23_CHEV_Silverado_1500_OM_en_US_U_84883873C_2025JUN26_3P.pdf'], sierraom: ['GMC: Sierra 1500 2023 manual', GM + '23_GMC_Sierra_Sierra_Denali_1500_OM_en_US_U_84883874C_2025MAY20_3P.pdf'],
+    xt5om: ['Cadillac: XT5 2023 manual', GM + '23_CAD_XT5_OM_en_US_U_85116241B_2022AUG08_2P.pdf'], encom: ['Buick: Encore GX 2023 manual', GM + '23_BUI_Encore_GX_OM_en_US_U_84883538C_2023MAR06_3P.pdf'],
+    hcheck: ['Honda CR-V 2024 manual: Engine does not start', CR + '131229047-15661.html'], hweak: ['Honda CR-V 2024 manual: Weak key battery', HO + '46120.html'], hstart: ['Honda CR-V 2024 manual: Starting', HO + '386505.html'],
+    civcheck: ['Honda Civic 2024 manual: Engine does not start', CI + '15661.html'], civweak: ['Honda Civic 2024 manual: Weak key battery', CI + '44377.html'], civstart: ['Honda Civic 2024 manual: Starting', CI + '43405.html'], civforce: ['Honda Civic 2024 manual: Emergency start', CI + '328106.html'],
+    acccheck: ['Honda Accord 2023 manual: Engine does not start', AC + '15661.html'], accweak: ['Honda Accord 2023 manual: Weak key battery', AC + '32434.html'], accstart: ['Honda Accord 2023 manual: Starting', AC + '29956.html'], accforce: ['Honda Accord 2023 manual: Emergency start', AC.replace('131244047-', '131236047-') + '328106.html'],
+    kturn: ['Kia Sportage 2024 manual: Engine turns slowly or not at all', KI + 't00603.html'], kfuel: ['Kia Sportage 2024 manual: Engine turns but does not start', KI + 't00604.html'], ksmart: ['Kia Sportage 2024 manual: Starting with the smart key', KI + 't00299.html'], kstart: ['Kia Sportage 2024 manual: Starting the engine', KI + 't00300.html'],
     lrjump: ['Land Rover Defender 2023 manual: Vehicle battery (third-party copy)', 'https://manual.dot.report/land-rover/defender/2023-land-rover-defender-vehicle-battery-owners-manual'],
     lrwipe: ['Land Rover Defender 2023 manual: Maintenance (third-party copy)', 'https://blownfuse.co/land-rover/defender/2023-land-rover-defender-maintenance-owners-manual/'],
     lroil: ['Land Rover Defender 2023 manual: Fluid checks (third-party copy)', 'https://manual.dot.report/land-rover/defender/2023-land-rover-defender-fluid-level-checks-owners-manual/']

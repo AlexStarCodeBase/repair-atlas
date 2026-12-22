@@ -1,8 +1,8 @@
 // node tests/flows.test.js — guided checks: every path ends, nothing stale survives a changed answer, and each check has a source.
-const F = require('../app/flows.js'), A = require('../app/models.js'), X = require('../app/pics.js'), R = require('../app/relations.js');
+const F = require('../app/cars-flows.js'), COFFEE = require('../app/models.js'), CAR = require('../app/cars-models.js'), X = require('../app/pics.js'), R = require('../app/relations.js');
 let n = 0, bad = 0, paths = 0; const ok = (c, ...x) => { n++; if (!c) { bad++; console.log('FAIL', ...x); } };
 for (const [key, f] of Object.entries(F.FLOWS)) {
-  const [model, id] = key.split('/'), m = A.modelOf(model), kb = A.kbFor(model), parts = A.partsOf(m), used = new Set();
+  const [model, id] = key.split('/'), A = CAR.modelOf(model) ? CAR : COFFEE, m = A.modelOf(model), kb = A.kbFor(model), parts = A.partsOf(m), used = new Set();
   ok(m && kb.find(e => e.id === id), key, 'no such model or entry');
   ok(parts.includes(f.seen[0]) && f.seen[1] && f.seen[2], key, 'place where the symptom shows');
   for (const [k, x] of Object.entries(f.nodes)) {
@@ -27,8 +27,10 @@ ok(F.walk(f, long).at === 'hand' && /没检测到/.test(F.facts(f, long, 0).mayb
 const cut = F.walk(f, [['tank', 'yes'], ['blink', 'no'], ['reseat', 'flash']]); ok(cut.at === 'bare' && cut.trail.length === 2 && F.facts(f, cut.trail, 0).maybe === null, 'stale answer kept');
 ok(F.flowOf('ec260', 'noflow') === null && F.flowOf('', 'noflow') === null, 'flow used for a machine whose manual does not cover it');
 // Links: known kinds, both languages, a source for each manual named, and nothing unchecked gets out.
+ok(!COFFEE.MODELS.some(m => CAR.modelOf(m.id)), 'a coffee machine and a car share an id');
 for (const [id, r] of Object.entries(R.LINKS)) {
-  ok(R.TYPES.includes(r.type) && A.PARTS[r.from] && A.PARTS[r.to] && r.zh && r.en && !r.tech, id, 'link'); ok(Object.keys(r.at).length || A.S[r.general], id, 'no source'); ok(Object.entries(r.at).every(([k, p]) => A.S[k] && p > 0), id, 'source or page');
+  const A = CAR.PARTS[r.from] && CAR.PARTS[r.to] ? CAR : COFFEE;
+  ok(R.TYPES.includes(r.type) && A.PARTS[r.from] && A.PARTS[r.to] && r.zh && r.en && !r.tech, id, 'link'); ok(Object.keys(r.at).length || A.S[r.general], id, 'no source'); ok(Object.entries(r.at).every(([k, p]) => Array.isArray(p) ? p.length === 1 && A.S[p[0]] : A.S[k] && (p > 0 || /^\d+-\d+$/.test(p))), id, 'source or page');
   ok(Object.values(F.FLOWS).some(f => Object.values(f.nodes).some(n => n.why.includes(id))), id, 'link not used by any check');
 }
 ok(R.link4('steam.tank', 'BES920') === null && R.link4('noflow.flash', 'BES500') === null, 'link shown for a manual that does not say it');
@@ -40,4 +42,11 @@ ok(['ec260', 'ec685', 'ec9155', 'bianca', 'marax', 'mini', 'kes6403', 'kes6551']
 // No water: a high gauge on the Anna points to the coffee, not the tank; the Silvia manual gives too little to go on.
 const a = F.flowOf('anna', 'noflow'); ok(F.walk(a, [['gauge', 'high']]).at === 'coffee' && F.walk(a, [['gauge', 'unsure']]).at === 'tank' && /service centre/.test(F.facts(a, [['gauge', 'high'], ['coffee', 'no']], 1).maybe), 'Anna gauge');
 ok(['silvia', 'marax', 'bianca', 'mini', 'appartamento', 'ec260', 'ec685', 'ec9155', 'kes6403', 'kes6551'].every(m => !F.flowOf(m, 'noflow')), 'no-water check without a manual that covers it');
+// Cars: starting trouble. Every branch ends within the manual's own steps, and cars without a manual that covers it keep the fixed list.
+const NOSTART = CAR.MODELS.filter(m => F.flowOf(m.id, 'nostart')).map(m => m.id);
+ok(NOSTART.length === 32 && ['x3', 'tiguan', 'xc60', 'defender', 'modely', 'r1s'].every(m => !NOSTART.includes(m)), 'which cars have the starting check', NOSTART.length);
+const c = F.flowOf('camry', 'nostart'); ok(F.walk(c, [['turns', 'turns'], ['fuel', 'yes']]).at === 'flood' && F.walk(c, [['turns', 'no'], ['park', 'no'], ['look', 'dim']]).at === 'jump', 'Camry order');
+ok(!F.facts(c, [['turns', 'no'], ['park', 'no'], ['look', 'dim'], ['jump', 'no']], 0).maybe, 'a flat battery is still suspected after a jump start did not help');
+ok(!F.flowOf('elantra', 'nostart').nodes.flood && !F.flowOf('crv', 'nostart').nodes.hold && !F.flowOf('f150', 'nostart').nodes.hold, 'a step the manual does not give');
+for (const m of NOSTART) { const s = JSON.stringify(F.flowOf(m, 'nostart').nodes); ok(!/制动液|气囊|橙色|油管|喷油|化油器清洁|推车启动|undefined/.test(s), m, 'asks for something owners should not do'); ok(/"list":"jump"/.test(s), m, 'jump steps'); }
 console.log(paths + ' paths, ' + n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);

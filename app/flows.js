@@ -146,8 +146,8 @@
     'appartamento/steam': ['rockettca', steam({ steps: { ready: ['boiler', 'pressure', ['steam.rest'], ['让机器歇一会儿，等锅炉压力表回到约 1 bar，再试蒸汽。', '先对着接水盘放 5 秒蒸汽。'], ['Let the machine rest until the boiler gauge is back to about 1 bar, then try the steam.', 'Start with 5 seconds of steam into the drip tray.']],
       tip: tip(['steam.tip'], ['关机、拔电并放凉。拧下喷嘴，用回形针通开小孔。', '装回去，插电，等压力回来再试。'], ['Switch off, unplug and let it cool. Unscrew the tip and clear the holes with a paper clip.', 'Refit it, plug in and wait for the pressure to return before you try.']) } })]
   };
-  const FLOWS = {};
-  for (const [key, [manual, f]] of Object.entries(MACHINES)) FLOWS[key] = Object.assign(f, { manual });
+  const FLOWS = {}, add = list => { for (const [key, [manual, f]] of Object.entries(list)) FLOWS[key] = Object.assign(f, { manual }); };
+  add(MACHINES);   // cars-flows.js adds the cars
   const flowOf = (model, id) => FLOWS[model + '/' + id] || null;
   // The links behind one check, and every source a whole guided check rests on.
   const whyOf = (f, id) => f.nodes[id].why.map(w => R.link4(w, f.manual));
@@ -168,6 +168,6 @@
     }
     return out;
   }
-  const api = { FLOWS, flowOf, whyOf, sourcesOf, walk, facts };
+  const api = { FLOWS, add, flowOf, whyOf, sourcesOf, walk, facts };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasFlows = api;
 })(typeof self !== 'undefined' ? self : this);

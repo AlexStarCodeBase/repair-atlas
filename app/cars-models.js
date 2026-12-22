@@ -222,9 +222,10 @@
       oil: ['换机滤：2.0L 用 0W-20，5.3 qt；3.6L 用 5W-30，6.0 qt', 'With filter: 2.0L 0W-20, 5.3 qt; 3.6L 5W-30, 6.0 qt'], oilgrade: ['0W-20（2.0L）或 5W-30（3.6L）', '0W-20 (2.0L) or 5W-30 (3.6L)'], wait: null, lug: nm(190, 140), key: null, cool: null, brake: null, specs: ['xt5spec', 'xt5oil'],
       kb: [jump('xt5jump', ['正极在护盖下面，专用搭铁点也在发动机舱驾驶侧。', 'The positive post is under a cover, and the ground point is on the driver side of the engine bay too.'], ['你车驾驶侧的专用搭铁点', 'the ground point on your driver side'], { red: ['红线：打开护盖，先接你车的正极（+），再接救援电瓶的正极（+）。', 'Red cable: lift the cover and clamp your positive (+) first, then the helper\'s positive (+).'], run: ['启动救援车，怠速至少 4 分钟，再启动你的车。', 'Let the helping car idle for at least 4 minutes, then start yours.'], off: ['启动后按相反顺序拆线，夹子不要碰到其他金属，再怠速几分钟。', 'Take the cables off in the opposite order, keep the clamps off other metal, and let it idle a few minutes.'], last: ['试几次都打不着，就叫救援送修。', 'If it does not start after a few tries, have it towed for service.'] }),
         gmHeat('xt5heat', ['挂 P 或 N，让发动机怠速 3 分钟。', 'In Park or Neutral, let the engine idle for 3 minutes.'])] },
-    { id: 'encoregx', brand: 'Buick', name: 'Encore GX', body: 'suv', man: 'encore', basis: ['2023 款用户手册（第三方网站收录的副本），钥匙电池按 2024 款手册。搭电接点没有查到，请看自己的手册', '2023 owner\'s manual (copy on a third-party site), key battery from the 2024 manual. We could not read the jump points, so check your own manual'],
+    { id: 'encoregx', brand: 'Buick', name: 'Encore GX', body: 'suv', man: 'encore', basis: ['2023 款用户手册（第三方网站收录的副本），钥匙电池按 2024 款手册，搭电接点按厂家 2023 款手册', '2023 owner\'s manual (copy on a third-party site), key battery from the 2024 manual, jump points from the maker\'s 2023 manual'],
       oil: ['5W-30，需符合 dexos1，换机滤：1.2L 4.2 qt，1.3L 4.8 qt', '5W-30 meeting dexos1, with filter: 1.2L 4.2 qt, 1.3L 4.8 qt'], oilgrade: ['5W-30（需符合 dexos1）', '5W-30 (must meet dexos1)'], wait: min(15, '至少', 'at least'), lug: nm(140, 100), key: both('CR2032'), cool: ['DEX-COOL 冷却液', 'DEX-COOL coolant'], brake: both('DOT 4'), specs: ['encspec', 'encore', 'enckey'],
-      kb: [gmHeat('encore', ['挂 P 或 N，让发动机怠速 3 分钟。', 'In Park or Neutral, let the engine idle for 3 minutes.']),
+      kb: [jump('encom', ['正极在发动机舱驾驶侧的护盖下面。黑线最后夹在发动机的金属上。', 'The positive post is under a cover on the driver side of the engine bay. The last black clamp goes on engine metal.'], ['你车发动机缸体或发动机固定螺栓，离电瓶越远越好', 'your engine block or an engine mounting bolt, well away from the battery'], { red: ['红线：打开护盖，先接你车的正极（+），再接救援电瓶的正极（+）。', 'Red cable: lift the cover and clamp your positive (+) first, then the helper\'s positive (+).'] }),
+        gmHeat('encore', ['挂 P 或 N，让发动机怠速 3 分钟。', 'In Park or Neutral, let the engine idle for 3 minutes.']),
         wipe('encore', ['按住顶部的按钮就能把旧片拉出来。', 'Press the button on top and the old blade pulls out.'], ['关闭雨刮和车辆电源。', '把雨刮臂抬离玻璃。', '按住雨刮片顶部的按钮，把旧片拉出来。空摇臂不要弹回玻璃。', '装上同长度的新片，直到听见咔哒声。', '轻轻放回，喷玻璃水试刮。'], ['Switch the wipers and the car off.', 'Lift the arm off the glass.', 'Press the button on top of the blade and pull the old one out. Do not let a bare arm snap back.', 'Slide on a new blade of the same length until it clicks.', 'Lower it gently, spray and test.'])] },
     { id: 'tucson', brand: 'Hyundai', name: 'Tucson', body: 'suv', man: 'tucson', basis: ['2025 款 2.5L 燃油版用户手册（美国）。混动和插混版不适用', '2025 2.5 L gasoline manual (US). Not for the hybrid or plug-in'],
       oil: ['0W-20，换机滤 6.13 qt', '0W-20, 6.13 qt with filter'], oilgrade: both('0W-20'), wait: min(15), lug: KLUG, key: both('CR2450'), cool: ['乙二醇型冷却液（适用铝散热器）', 'ethylene glycol coolant for aluminium radiators'], brake: both('DOT 4'), specs: ['tucson'], kb: [koreaJump('tucson'), koreaHeat('tucson', 'Hyundai'), koreaWipe('tucson'), koreaCabin('tucson', PINS, RIGHT)] },
@@ -326,6 +327,20 @@
     own.forEach(o => out.push(make(o, o)));
     return cache[key] = out;
   }
-  Object.assign(A, { MODELS: M, partsOf, kbFor, modelOf: id => M.find(m => m.id === id) || null });
+  // Parts grouped by what they do for the driver, for the zoomed-out drawing and "show only this" (see models.js for the coffee section).
+  // The first part of a group is the one its line points at. This says nothing about how pipes or wiring run.
+  const SYSTEMS = [
+    { id: 'engine', zh: '发动机与供油', en: 'Engine and fuel', parts: ['engine', 'oil', 'airfilter', 'fuel', 'exhaust'] },
+    { id: 'drive', zh: '电驱与充电', en: 'Electric drive and charging', parts: ['hv', 'motor', 'charge'] },
+    { id: 'cool', zh: '冷却', en: 'Cooling', parts: ['coolant'] },
+    { id: 'power', zh: '12V 供电', en: '12 V power', parts: ['battery', 'fuse'] },
+    { id: 'wheels', zh: '轮胎与刹车', en: 'Tires and brakes', parts: ['tire', 'brake'] },
+    { id: 'lights', zh: '车灯', en: 'Lights', parts: ['headlight', 'taillight'] },
+    { id: 'view', zh: '雨刮与玻璃水', en: 'Wipers and washer', parts: ['wiper', 'washer'] },
+    { id: 'cabin', zh: '车内与钥匙', en: 'Cabin and key', parts: ['dash', 'key', 'cabin'] },
+    { id: 'body', zh: '车身', en: 'Bodywork', parts: ['body', 'hood'] }
+  ];
+  const systemsOf = m => { const has = partsOf(m); return (m && m.systems || SYSTEMS).map(s => Object.assign({}, s, { parts: s.parts.filter(p => has.includes(p)) })).filter(s => s.parts.length); };
+  Object.assign(A, { MODELS: M, systemsOf, partsOf, kbFor, modelOf: id => M.find(m => m.id === id) || null });
   if (typeof module !== 'undefined') module.exports = A;
 })(typeof self !== 'undefined' ? self : this);

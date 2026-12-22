@@ -9,7 +9,7 @@
       query: ['汽车 ', 'car '],
       ask: { who: 'You help car owners with simple checks and basic maintenance.', thing: 'Vehicle (US market)', stop: 'Say when to stop driving and get professional help. Never give do-it-yourself steps for brakes, steering, airbags, fuel lines, AC refrigerant or high-voltage parts, never suggest getting under a car held by a jack, and never suggest opening a hot radiator cap.', off: 'If the problem is not about a car, say this tool cannot help with it.' },
       text: {
-        zh: { ph: '例如：早上打不着火', hot: '发动机舱可能很烫。先停稳熄火，等它放凉。风扇可能突然转动，手和衣物要远离。', pro: '这一项需要专业维修。下面只帮你判断有多急、下一步怎么做。', hand: '转给维修人员', handt: '已有的检查没有解决问题。把下面的记录发给经销商或维修人员。',
+        zh: { ph: '例如：早上打不着火', sysn: '系统按零件的用途分组，不代表管路或线路的走向。', guide: { addph: '例如：仪表上有红灯', danger: '冒烟、焦味或汽油味？点这里' }, hot: '发动机舱可能很烫。先停稳熄火，等它放凉。风扇可能突然转动，手和衣物要远离。', pro: '这一项需要专业维修。下面只帮你判断有多急、下一步怎么做。', hand: '转给维修人员', handt: '已有的检查没有解决问题。把下面的记录发给经销商或维修人员。',
           danger: '先停到安全的地方，不要继续开', dangert: '关闭车辆，所有人下车，远离车辆和车流。有明火、烟雾、浓汽油味，或高压电池受损时，不要打开引擎盖，也不要回车里取东西，立即拨打 911 或当地急救电话。不要再启动，也不要自己修。',
           alarm: {
             swallow: ['误吞纽扣电池：马上去急诊', '不要等症状出现，两小时内就可能严重烧伤食道。立即拨打 911 或赶往急诊。在美国可以同时拨打全国电池误吞热线 1-800-498-8666，按对方指示处理。不要催吐，不要自己决定喂食喂水。带上电池包装或同型号电池。', ['National Capital Poison Center', 'https://www.poison.org/battery']],
@@ -24,7 +24,7 @@
           note: '3D 图由我们自行绘制，只按轿车、SUV、皮卡和电动车的大致结构示意，不代表真实外观、尺寸或零件位置。每个主要厂家收录了有代表性的车型。品牌和型号名称归各自权利人所有，这里只用来说明适用的车辆。我们与这些品牌没有合作或授权关系。',
           gen: '通用步骤，车型和年份不同会有差别', genf: '通用步骤，数值已按这个车型填写', gen0: '通用步骤。选择品牌和车型，可以看到更准确的答案。', own: '按这个车型的厂家资料整理', model: '车型',
           legal: '这是一个维修知识库，由我们根据注明的来源整理，可能有错漏。仅供参考，不是专业维修建议。风险由你自行承担，在法律允许的范围内我们不承担责任。以你自己的手册为准，没有把握就找专业人员；刹车、转向、气囊、燃油和高压电一律交给专业人员。', recall: '查这台车有没有召回（NHTSA）' },
-        en: { ph: 'For example: it will not start in the morning', hot: 'The engine bay can be very hot. Park, switch off and let it cool. The fan can start without warning, so keep hands and clothing clear.', pro: 'This one needs a professional. The steps only help you judge urgency and what to do next.', handt: 'The checks here did not solve it. Send this record to a dealer or technician.',
+        en: { ph: 'For example: it will not start in the morning', sysn: 'Systems group parts by what they do. They do not show how pipes or wiring run.', guide: { addph: 'For example: a red light on the dash', danger: 'Smoke, burning or gasoline smell? Click here' }, hot: 'The engine bay can be very hot. Park, switch off and let it cool. The fan can start without warning, so keep hands and clothing clear.', pro: 'This one needs a professional. The steps only help you judge urgency and what to do next.', handt: 'The checks here did not solve it. Send this record to a dealer or technician.',
           danger: 'Stop somewhere safe and do not keep driving', dangert: 'Switch the car off, get everyone out, and move away from the car and traffic. With flames, smoke, a strong gasoline smell or a damaged high-voltage battery, do not open the hood or go back for belongings. Call 911 or your local emergency number. Do not restart it or repair it yourself.',
           alarm: {
             swallow: ['Swallowed battery: go to an emergency room now', 'Do not wait for symptoms. It can badly burn the throat within two hours. Call 911 or go straight to an ER. In the US you can also call the National Battery Ingestion Hotline, 1-800-498-8666, and follow their directions. Do not cause vomiting, and do not decide on food or drink yourself. Bring the packaging or a matching battery.', ['National Capital Poison Center', 'https://www.poison.org/battery']],
@@ -81,7 +81,8 @@
   // Web answers need Claude. Elsewhere the button is a plain search link. Feedback goes to the public repo, so only the public site links to it.
   const REPORT = location.hostname.endsWith('.github.io') ? 'https://github.com/AlexStarCodeBase/repair-atlas/issues/new' : '', canAsk = () => !!(window.claude && window.claude.use);
   const kept = {}, M = window.AtlasMatch, P = () => PACKS[st.cat], A = () => P().api, partsOf = m => A().partsOf(m), search = (...a) => A().search(...a);
-  const t = k => P().text[st.lang][k] ?? T[st.lang][k], li = () => st.lang === 'zh' ? 0 : 1, pn = id => A().PARTS[id][li()], KB = () => A().kbFor(st.model), mod = () => A().modelOf(st.model), entry = () => KB().find(e => e.id === st.id);
+  // A section may reword only some lines of a group such as `guide`; the rest stay as they are.
+  const t = k => { const own = P().text[st.lang][k], all = T[st.lang][k]; return own && all && own.constructor === Object ? { ...all, ...own } : own ?? all; }, li = () => st.lang === 'zh' ? 0 : 1, pn = id => A().PARTS[id][li()], KB = () => A().kbFor(st.model), mod = () => A().modelOf(st.model), entry = () => KB().find(e => e.id === st.id);
   // Every way to an answer asks this first: search, parts, lists, back and the web lookup. True = the warning is on screen instead.
   const APIS = Object.fromEntries(Object.entries(PACKS).map(([c, p]) => [c, p.api]));
   function stopped() {
@@ -91,7 +92,7 @@
   }
   const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props || {}); n.append(...kids.filter(k => k != null)); return n; };
   const no = id => partsOf(mod()).indexOf(id) + 1, circle = n => el('span', { className: 'no', textContent: n || '–', ariaHidden: 'true' }), inStep = () => ['entry', 'solved', 'hand'].includes(st.view), narrow = matchMedia('(max-width:980px)');
-  const G = window.AtlasSteps, X = window.AtlasPics, F = window.AtlasFlows, flow = () => st.cat === 'coffee' && st.id ? F.flowOf(st.model, st.id) : null, guided = () => inStep() && flow();
+  const G = window.AtlasSteps, X = window.AtlasPics, F = window.AtlasFlows, flow = () => st.id ? F.flowOf(st.model, st.id) : null, guided = () => inStep() && flow();
   // In a guided check two places matter: where the problem shows (what the reader picked, or else the place the symptom is about) and
   // the part being checked now. They are kept apart because the first is seldom the cause.
   const shownAt = () => { const f = guided(); return f ? st.spot || f.seen[0] : null; }, seenAs = () => st.spot ? t('guide').seen : flow().seen[1 + li()];
@@ -245,6 +246,11 @@
       st.notes.length ? el('ul', { ariaLabel: g.added }, ...st.notes.map((s, i) => { const x = btn('×', () => { st.notes.splice(i, 1); again(); }, 'text'); x.setAttribute('aria-label', g.drop); return el('li', {}, el('span', {}, el('b', { textContent: g.added + (st.lang === 'zh' ? '：' : ': ') }), s), x); })) : null,
       ids.length ? el('div', {}, el('p', { textContent: g.other }), listOf(ids, id => { st.q = $('q').value = last; openEntry(id); })) : null);
   }
+  // The warnings an entry carries. shown = an entry whose warnings are on screen already.
+  function risks(e, shown = {}) {
+    const w = ['pro', 'hot', 'elec', 'burn', 'jack', 'jump', 'coin'].filter(k => e[k] && !shown[k]).map(k => t(k)).join(st.lang === 'zh' ? '' : ' ');
+    return w ? el('div', { className: 'care' }, pic('care', 24), el('ul', { className: 'rows' }, ...G.cut(w).map(r => el('li', {}, marked('span', '', r.all))))) : null;
+  }
   // One question or one thing to try, with the answers as buttons. See flows.js.
   function drawGuide(o, f, go, back) {
     const w = F.walk(f, st.trail); st.trail = w.trail;
@@ -258,7 +264,7 @@
       el('div', { className: 'chips' }, st.trail.length ? btn(g.back, back, 'text') : null, st.trail.length ? btn(g.over, go(() => { st.trail = []; }), 'text') : null,
         btn(g.danger, () => { stopWeb(); Object.assign(st, { view: 'danger', kind: null, from: st.cat }); showStop(); }, 'text')),
       addBox(),
-      list ? el('details', { className: 'all rest', open: true }, el('summary', { textContent: list[st.lang][0] }), el('ol', {}, ...list[st.lang][2].map((s, i) => el('li', {}, el('b', { textContent: i + 1 }), draws(list.zh[2][i], list.id), el('span', { textContent: s }))))) : null].filter(Boolean));
+      list ? el('details', { className: 'all rest', open: true }, el('summary', { textContent: list[st.lang][0] }), risks(list, entry()), el('ol', {}, ...list[st.lang][2].map((s, i) => el('li', {}, el('b', { textContent: i + 1 }), draws(list.zh[2][i], list.id), el('span', { textContent: s }))))) : null].filter(Boolean));
   }
   function drawOut() {
     const o = $('out'); o.textContent = '';
@@ -294,8 +300,7 @@
         const pre = el('div', { className: 'ans', textContent: record() }), say = el('span', { className: 'soft', role: 'status' });
         o.append(el('p', {}, el('b', { textContent: t('hand') })), el('p', { textContent: t('handt') }), pre, el('div', { className: 'chips' }, btn(t('copy'), () => { const no = () => say.textContent = t('copyno'); try { navigator.clipboard.writeText(record()).then(() => say.textContent = t('copied'), no); } catch (x) { no(); } }, 'go'), btn(t('again'), restart), undo() || '', say));
       } else {
-        const w = [e.pro && t('pro'), e.hot && t('hot'), e.elec && t('elec'), ...['burn', 'jack', 'jump', 'coin'].map(k => e[k] && t(k))].filter(Boolean).join(st.lang === 'zh' ? '' : ' ');
-        if (w) o.append(el('div', { className: 'care' }, pic('care', 24), el('ul', { className: 'rows' }, ...G.cut(w).map(r => el('li', {}, marked('span', '', r.all))))));
+        const w = risks(e); if (w) o.append(w);
         if (f) drawGuide(o, f, go, stepBack); else {
         const zh = e.zh[2], [first, ...more] = G.cut(d[2][st.step]), kind = G.icon(zh[st.step]), on = showing();
         const all = el('details', { className: 'all rest', open: st.all, ontoggle: x => { st.all = x.target.open; } }, el('summary', { textContent: t('allst') }), el('ol', {}, ...d[2].map((s, i) => el('li', { className: i === st.step ? 'at' : '' }, el('b', { textContent: i + 1 }), draws(zh[i], e.id), el('span', { textContent: s })))));
@@ -548,7 +553,7 @@
       for (const s of [-1, 1]) { const col = shown.filter(L => L.side === s).sort((a, b) => Math.abs(a.x - cx) - Math.abs(b.x - cx)); while (col.length > cap || col.length > shown.length * .62 + 1) { col.shift().side = -s; if (shown.filter(L => L.side === -s).length >= cap) break; } }
       for (const s of [-1, 1]) {
         const col = shown.filter(L => L.side === s).sort((a, b) => a.y - b.y); if (!col.length) continue;
-        const gap = Math.min(tall + 8, (Hh - 40) / Math.max(1, col.length - 1)), edge = tall / 2 + 3, ys = []; let y = edge;
+        const edge = tall / 2 + 3, gap = Math.min(tall + 8, (Hh - 2 * edge) / Math.max(1, col.length - 1)), ys = []; let y = edge;
         for (const L of col) { ys.push(Math.max(y, L.y)); y = ys[ys.length - 1] + gap; } y = Hh - edge; for (let i = ys.length; i--;) { ys[i] = Math.min(ys[i], y); y = ys[i] - gap; }
         const wide = Math.max(...col.map(L => L.w)), x = L => s < 0 ? 24 : W - 24 - wide, from = L => s < 0 ? x(L) + L.w + 2 : x(L) - 2, elbow = s < 0 ? 24 + wide + 12 : W - 24 - wide - 12;
         // Every line leaves its name level, then runs straight to the part. Two neighbours that would cross trade places.

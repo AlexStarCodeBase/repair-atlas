@@ -1,9 +1,10 @@
 // How parts, signals and symptoms are linked. A guided check may only look at a part if a link here says why, and the page shows
 // that sentence with its source. This file states facts about machines; what the reader answers never changes it.
 (function (root) {
-  // type: causes = can lead to the symptom (never the reverse: the symptom does not prove the cause), signals = what a light or
-  // reading means, supplies = what feeds what, part_of = what is fitted to what, near = where to find something.
-  // from / to are part ids. at = the manual page for each source that says so. general = a source about machines in general, no page.
+  // type: causes = can lead to the symptom (never the reverse: the symptom does not prove the cause), signals = what a light, sound or
+  // reading means, operates = what makes what work, supplies = what feeds what, part_of = what is fitted to what, near = where to find something.
+  // from / to are part ids. at = the manual page for each source that says so. A manual that exists only as web pages has no page
+  // numbers: ['key'] names the source that is that web page. general = a source about machines in general, no page.
   // checked = the day the sentence was compared with those pages. Without it the link is not shown and no check can use it.
   // tech = the day a technician confirmed it. None so far.
   const D = '2026-12-22', link = (type, from, to, zh, en, at, more) => Object.assign({ type, from, to, zh, en, at, checked: D, tech: null }, more);
@@ -32,14 +33,28 @@
     'steam.rest': link('causes', 'boiler', 'wand', '连续冲煮或打奶后，蒸汽压力会暂时变低。', 'After a lot of brewing or steaming, steam pressure drops for a while.', { rockettca: 68 }),
     'steam.tip': link('causes', 'wand', 'wand', '喷嘴的小孔堵了，蒸汽就会变弱。', 'Blocked holes in the tip make the steam weak.', { BES450: 16, BES500: 16, BES870: 26, BES878: 22, BES880: 25, BES920: 24, e24: 24, silvia: 15, anna: 14, go: 34, rockettca: 68 }),
     'steam.tool': link('near', 'tank', 'wand', '清洁工具放在水箱下面。', 'The cleaning tool is kept under the water tank.', { BES450: 16, BES500: 16 }),
-    'steam.scale': link('causes', 'boiler', 'wand', '该除垢却没除，蒸汽也会变弱。', 'Overdue descaling can also weaken the steam.', { BES450: 19, BES500: 19, BES870: 30, BES878: 24, BES880: 28 })
+    'steam.scale': link('causes', 'boiler', 'wand', '该除垢却没除，蒸汽也会变弱。', 'Overdue descaling can also weaken the steam.', { BES450: 19, BES500: 19, BES870: 30, BES878: 24, BES880: 28 }),
+    // Cars that will not start. See cars-flows.js.
+    'nostart.turn': link('signals', 'engine', 'battery', '发动机不转或转得很慢，先查钥匙和电瓶。转得动却着不了，先查燃油。', 'If the engine does not turn, or turns slowly, look at the key and the battery first. If it turns but does not start, look at the fuel.', { camry: 557, rav4: 470, corolla: 354, lexrx: 508, tacoma: 602, mdx: 696, crv: ['hcheck'], civic: ['civcheck'], accord: ['acccheck'], sportage: ['kturn'] }),
+    'nostart.click': link('signals', 'battery', 'engine', '启动时快速咔哒响，多半是电瓶电量不足。', 'Rapid clicking usually means the battery is low on charge.', {}, { general: 'aaa' }),
+    'nostart.park': link('operates', 'dash', 'engine', '挂好挡、踩住刹车，按启动键才会启动。', 'The start button only starts the engine with the right gear selected and the brake pressed.', { camry: 211, rav4: 204, corolla: 133, lexrx: 194, tacoma: 210, elantra: 297, tucson: '4-25', gv70: 312, mdx: 443, crv: ['hstart'], civic: ['civstart'], accord: ['accstart'], sportage: ['kstart'], jeepl: 133, durango: 88, pacifica: 121, ramom: 117, explorer: 172, nautilus: 185, f150om: 246, rogue: '5-17', sentra: '5-14', qx60: '5-16', outlander: '6-12', cx5: '4-9', outback: 311, glc: 170, mini: 105, silvom: 217, sierraom: 221, xt5om: 194, encom: 195 }),
+    'nostart.key': link('causes', 'key', 'engine', '车没认出钥匙，发动机就不会启动。这时有备用的启动办法。', 'If the car does not detect the key, the engine will not start. There is a backup way to start it.', { camry: 560, rav4: 473, corolla: 357, lexrx: 511, tacoma: 605, elantra: 155, tucson: '5-12', gv70: 155, mdx: 697, crv: ['hweak'], civic: ['civweak'], accord: ['accweak'], sportage: ['ksmart'], jeepl: 40, durango: 17, pacifica: 23, ramom: 22, explorer: 170, nautilus: 183, f150om: 243, rogue: '5-16', sentra: '5-13', qx60: '5-15', outlander: '6-12', cx5: '4-8', outback: 452, glc: 171, mini: 64, silvom: 15, sierraom: 18, xt5om: 12, encom: 13 }),
+    'nostart.lights': link('signals', 'dash', 'battery', '灯很暗，或一启动就变暗，说明 12V 电瓶可能没电。', 'Lights that are dim, or that fade as you try to start, point to a flat 12 V battery.', { camry: 557, rav4: 470, corolla: 354, lexrx: 508, tacoma: 602, elantra: 537, tucson: '8-3', gv70: 595, sportage: ['kturn'] }),
+    'nostart.jump': link('causes', 'battery', 'engine', '12V 电瓶没电，车就启动不了，可以用外接电源搭电。', 'With a flat 12 V battery the car will not start, but it can be jump-started from another source.', { camry: 562, rav4: 474, corolla: 359, lexrx: 514, tacoma: 606, elantra: 539, tucson: '8-4', gv70: 597, mdx: 700, crv: ['hdead'], civic: ['civdead'], accord: ['accdead'], sportage: ['kjump'], jeepl: 308, durango: 266, pacifica: 254, ramom: 327, explorer: 330, nautilus: 347, f150om: 481, rogue: '6-11', sentra: '6-9', qx60: '6-12', outlander: '7-10', cx5: '7-13', outback: 443, glc: 399, mini: 298, silvom: 409, sierraom: 411, xt5om: 312, encom: 309 }),
+    'nostart.hold': link('operates', 'dash', 'engine', '平时的办法启动不了时，手册给了这个应急步骤。', 'The manual gives this emergency step for when the normal way does not work.', { camry: 558, rav4: 471, corolla: 355, lexrx: 509, tacoma: 603, mdx: 698, civic: ['civforce'], accord: ['accforce'] }),
+    'nostart.fuel': link('causes', 'fuel', 'engine', '油箱里油不够，车也会打不着。', 'Too little fuel in the tank can also keep the car from starting.', { camry: 557, rav4: 470, corolla: 354, lexrx: 508, tacoma: 602, elantra: 537, tucson: '8-3', gv70: 595, mdx: 696, crv: ['hcheck'], civic: ['civcheck'], accord: ['acccheck'], sportage: ['kfuel'] }, { general: 'aaa' }),
+    'nostart.least': link('causes', 'fuel', 'engine', '油用光以后，要加够最低油量才能再启动。', 'After running dry, the tank needs a minimum amount before the engine starts again.', { f150om: 254, explorer: 182, nautilus: 198 }),
+    'nostart.flood': link('causes', 'fuel', 'engine', '发动机里汽油太多（俗称“淹缸”），也会着不了。', 'Too much gasoline in the engine (a "flooded" engine) can also keep it from starting.', { camry: 557, rav4: 470, corolla: 354, lexrx: 508, tacoma: 602, jeepl: 135, durango: 90, pacifica: 121, ramom: 118, rogue: '5-17', sentra: '5-14', qx60: '5-16', outlander: '6-13', cx5: '7-16', silvom: 218, sierraom: 222, xt5om: 195, encom: 195 }),
+    'nostart.three': link('operates', 'dash', 'engine', '连试三次都没启动，手册要求换成这套步骤。', 'After three failed tries, the manual switches to this procedure.', { explorer: 172, nautilus: 185, f150om: 246 }),
+    'nostart.wait': link('operates', 'dash', 'engine', '没启动时，手册要求先停一会儿，再重新启动。', 'If it does not start, the manual asks you to pause before trying again.', { mdx: 444, crv: ['hstart'], civic: ['civstart'], accord: ['accstart'], outback: 311 })
   };
   // What a link says for one manual: the sentence, the source key and the page. Null = not checked, or that manual does not say it.
   function link4(id, manual, links = LINKS) {
     const r = links[id]; if (!r || !r.checked) return null;
-    if (r.at[manual]) return { id, type: r.type, from: r.from, to: r.to, text: [r.zh, r.en], src: manual, page: r.at[manual] };
+    const at = r.at[manual], web = Array.isArray(at);
+    if (at) return { id, type: r.type, from: r.from, to: r.to, text: [r.zh, r.en], src: web ? at[0] : manual, page: web ? null : at };
     return r.general ? { id, type: r.type, from: r.from, to: r.to, text: [r.zh, r.en], src: r.general, page: null } : null;
   }
-  const api = { LINKS, TYPES: ['causes', 'signals', 'supplies', 'part_of', 'near'], link4 };
+  const api = { LINKS, TYPES: ['causes', 'signals', 'supplies', 'part_of', 'near', 'operates'], link4 };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasLinks = api;
 })(typeof self !== 'undefined' ? self : this);
