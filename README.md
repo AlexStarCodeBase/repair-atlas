@@ -11,6 +11,8 @@ An interactive 3D repair guide for coffee machines and cars. Pick a model, click
 - **Coffee machines:** 19 semi-automatic espresso machines from 9 brands
 - **Cars:** 38 models from 30 brands sold in the US, with the manual year shown for each. Where we could not find a figure, the page says so
 
+Coffee machine answers also show **real repairs**: what happened to 378 home espresso machines taken to community repair events, including the ones that could not be fixed. The records rarely name a model, so they are shown by problem, as plain counts, and never as a brand ranking.
+
 When the library has no reliable answer, it lists the closest entries and labels them as guesses. Dangerous situations such as smoke, shock or brake failure show a stop warning instead of repair steps.
 
 ## Run it
@@ -33,6 +35,7 @@ for f in tests/*.test.js; do node "$f"; done
 - `app/flows.js`: guided checks that ask one question at a time: weak steam on all 19 coffee machines, no water on 16. A machine is added only when its own manual or its maker's help pages list the causes
 - `app/relations.js`: why a check looks at a part, with the manual page that says so
 - `app/pics.js`: our own simple drawing for every step
+- `app/cases.js`, `app/real.js`: real repair records for coffee machines, and the page that shows them
 - `tests/`: search, danger wording and data checks
 
 ## Contributing
@@ -49,4 +52,4 @@ Repair Atlas 是一个 3D 维修自查工具，目前有咖啡机和汽车两个
 
 ## License
 
-[MIT](LICENSE). 3D rendering uses [three.js](https://threejs.org/) 0.147.0 (MIT, see `app/vendor/three-LICENSE.txt`). The 3D drawings are original and schematic. Brand and model names belong to their owners and only identify which product the steps are for. This project is not affiliated with or endorsed by them.
+[MIT](LICENSE), except `app/cases.js`. That file is adapted from [Open Repair Data](https://openrepair.org/open-data/) by the Open Repair Alliance and its partner organisations (July 2025 edition) and is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). We kept the coffee machine records, sorted them by problem and summarised cases in our own words. 3D rendering uses [three.js](https://threejs.org/) 0.147.0 (MIT, see `app/vendor/three-LICENSE.txt`). The 3D drawings are original and schematic. Brand and model names belong to their owners and only identify which product the steps are for. This project is not affiliated with or endorsed by them.
