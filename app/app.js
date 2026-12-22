@@ -5,7 +5,7 @@
     coffee: { api: window.Atlas, build: (THREE, m) => window.buildMachine(THREE, m), first: ['noflow', 'gasketleak', 'steam', 'fast', 'nopower'], ghost: ['shell'], hidden: ['pump', 'boiler', 'valve', 'board', 'tank'], far: ['shell', 'tank', 'power', 'tray'], rear: ['power'],
       query: ['咖啡机 ', 'espresso machine '],
       ask: { who: 'You help people troubleshoot a home semi-automatic espresso machine.', thing: 'Machine', stop: 'Say when to stop and call a technician. Never tell the user to open a plugged-in machine or bypass a safety device.', off: 'If the problem is not about a coffee machine, say this tool cannot help with it.' }, text: { zh: {}, en: {} } },
-    car: { api: window.CarAtlas, build: (THREE, m) => window.buildCar(THREE, m || { body: 'suv' }), first: ['nostart', 'mil', 'overheat', 'tpms', 'flat', 'brakenoise'], ghost: ['body', 'hood'], hidden: ['battery', 'fuse', 'coolant', 'engine', 'oil', 'airfilter', 'washer', 'dash', 'cabin', 'brake', 'exhaust', 'motor', 'hv'], far: ['body', 'hood', 'hv', 'exhaust', 'tire'], rear: ['taillight'],
+    car: { api: window.CarAtlas, build: (THREE, m) => window.buildCar(THREE, m || { body: 'suv' }), first: ['nostart', 'mil', 'overheat', 'tpms', 'flat', 'brakenoise', 'acwarm'], ghost: ['body', 'hood'], hidden: ['battery', 'fuse', 'coolant', 'engine', 'oil', 'airfilter', 'washer', 'dash', 'cabin', 'brake', 'exhaust', 'motor', 'hv'], far: ['body', 'hood', 'hv', 'exhaust', 'tire'], rear: ['taillight'],
       query: ['汽车 ', 'car '],
       ask: { who: 'You help car owners with simple checks and basic maintenance.', thing: 'Vehicle (US market)', stop: 'Say when to stop driving and get professional help. Never give do-it-yourself steps for brakes, steering, airbags, fuel lines, AC refrigerant or high-voltage parts, never suggest getting under a car held by a jack, and never suggest opening a hot radiator cap.', off: 'If the problem is not about a car, say this tool cannot help with it.' },
       text: {
@@ -90,7 +90,7 @@
     Object.assign(st, { view: 'danger', from: r.from, kind: r.kind, hits: [], alt: null, id: null, step: 0, trail: [], notes: [], draft: '' }); return true;
   }
   const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props || {}); n.append(...kids.filter(k => k != null)); return n; };
-  const no = id => partsOf(mod()).indexOf(id) + 1, circle = n => el('span', { className: 'no', textContent: n || '–', ariaHidden: 'true' }), inStep = () => ['entry', 'solved', 'hand'].includes(st.view), narrow = matchMedia('(max-width:980px)');
+  const no = id => partsOf(mod()).indexOf(id) + 1, circle = n => el('span', { className: 'no', textContent: n || '–', ariaHidden: 'true' }), inStep = () => ['entry', 'solved', 'hand'].includes(st.view), narrow = matchMedia('(max-width:980px)'), low = matchMedia('(max-width:980px),(max-height:780px)'); // low: the cause goes below the step, so the step itself is in sight
   const G = window.AtlasSteps, X = window.AtlasPics, F = window.AtlasFlows, L = window.AtlasLooks, flow = () => st.cat === 'coffee' && st.id ? F.flowOf(st.model, st.id) : null, guided = () => inStep() && flow();
   // In a guided check two places matter: where the problem shows (what the reader picked, or else the place the symptom is about) and
   // the part being checked now. They are kept apart because the first is seldom the cause.
@@ -295,7 +295,7 @@
       const e = entry(), d = e[st.lang], n = d[2].length;
       const back = btn(t('other2'), leave, 'text'); back.id = 'back'; back.prepend(svg('M10 3L5 8l5 5', 16));
       const why = el('div', { className: 'why' }, pic('note', 22), marked('span', '', d[1]));
-      o.append(...[back, el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' && (st.step || st.trail.length) ? null : el('p', { className: 'basis' + (e.own || flow() ? ' own' : ''), textContent: t(e.own || flow() ? 'own' : !st.model ? 'gen0' : e.filled ? 'genf' : 'gen') }), flow() || st.view === 'entry' && (st.step || narrow.matches) ? null : why].filter(Boolean));
+      o.append(...[back, el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' && (st.step || st.trail.length) ? null : el('p', { className: 'basis' + (e.own || flow() ? ' own' : ''), textContent: t(e.own || flow() ? 'own' : !st.model ? 'gen0' : e.filled ? 'genf' : 'gen') }), flow() || st.view === 'entry' && (st.step || low.matches) ? null : why].filter(Boolean));
       const f = flow(), go = f => () => { if (guided() && take()) return showStop(); f(); draw(); const s = document.querySelector('.step-card') || $('back'); s && s.focus({ preventScroll: true }); if (s && s.id !== 'back' && (narrow.matches || s.getBoundingClientRect().bottom > innerHeight - 160)) s.scrollIntoView({ block: 'center' }); };
       const stepBack = () => { const n = st.trail.length; go(() => { st.trail = st.trail.slice(0, -1); st.view = 'entry'; })(); if (guided()) backView(n); };
       const undo = () => f ? btn(t('guide').back, stepBack, 'text') : null;
@@ -319,7 +319,7 @@
           el('div', { className: 'chips act' }, btn(t('ok'), go(() => { st.view = 'solved'; }), doing ? 'fixed' : 'go'), next, st.step ? btn(t('back'), go(() => { st.step--; }), 'text') : null, el('p', { className: 'short', textContent: t('legal2') })),
           st.step + 1 < n && !doing ? el('p', { className: 'soft upnext', textContent: t('upnext') + G.cut(d[2][st.step + 1])[0].all }) : null,
           terms.length ? el('div', { className: 'words' }, el('h2', { textContent: t('wordsh') }), ...terms.map(w => el('div', {}, drawn(w.pic, 'pic'), el('p', {}, el('b', { textContent: w.name }), w.text)))) : null,
-          st.step || !narrow.matches ? null : why, all].filter(Boolean));
+          st.step || !low.matches ? null : why, all].filter(Boolean));
         }
       }
       const rest = st.hits.filter(x => x !== st.id);

@@ -20,4 +20,8 @@ for (const id of L.LAMPS) ok(K.car.KB.some(e => e.id === id), id, 'lamp without 
 // A step that names another answer must offer it.
 ok(L.next('coffee', K.coffee.KB.find(e => e.id === 'slow').zh[2][4], 'slow') === 'noflow', 'slow to noflow'); ok(L.next('car', K.car.KB.find(e => e.id === 'nostart').zh[2][1], 'nostart') === 'jump', 'nostart to jump');
 ok(L.next('car', K.car.KB.find(e => e.id === 'tpms').zh[2][0], 'tpms') === 'flat', 'tpms to flat');
+// How people say it without knowing any part names.
+const SAY = { coffee: { noflow: ['the thing where coffee comes out is dry'], steam: ['no foam', 'milk doesnt get foamy', '打不出泡', '奶没有泡'], slow: ['coffee comes out slowly', '咖啡只滴几滴'], under: ['puddle under machine', '桌子上都是水'], lock: ['the round metal thing wont go in'], descale: ['there is white crust inside', '里面有白色的东西'], nopower: ['wont start'] },
+  car: { mil: ['yellow light looks like an engine', '黄灯像发动机'], tpms: ['light shaped like horseshoe'], acwarm: ['空调不凉'], flat: ['tire looks flat'], nostart: ['wont start', '没法启动', 'nothing happens when i turn the key'] } };
+for (const c in SAY) for (const id in SAY[c]) for (const q of SAY[c][id]) { const r = K[c].search(q, null, K[c].KB); ok(r.hits[0] && r.hits[0].e.id === id, c, q, 'got', r.hits.map(h => h.e.id)); }
 console.log(n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);

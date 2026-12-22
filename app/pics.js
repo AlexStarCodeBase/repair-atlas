@@ -216,6 +216,7 @@
     // --- never show the thing the words forbid
     ['coffee', 'badsocket', /不要换到没有漏电/], ['car', 'tow', /^漏水、风扇不转/], ['car', 'nocold', /不要用最冷/], ['car', 'fumes', /持续有汽油味/], ['coffee', 'attach', /必须配专用的喷嘴配件/],
     ['car', 'hotcap', /不要打开副水箱盖/], ['car', 'nospill', /不要把玻璃水洒到/], ['car', 'chargelook', /有异物就不要充电/], ['car', 'nodrive', /不要继续赶路/], ['car', 'tow', /^再次过热/],
+    ['car', 'dimlights', /^看车内灯和大灯/], ['coffee', 'groupbrush', /^清洁(冲煮头和)?分水网|^清洁冲煮头/],
     // --- pre-heated or screen-only models, outside power, and wiper service positions
     ['car', 'supply', /^准备 12V 外接电源/], ['car', 'towport', /拖车钩盖板/], ['car', 'leads', /红线到红线/], ['car', 'charge', /^通电后仍不能挂挡|插上充电枪，充到/], ['car', 'replug', /从墙上插座拔下/],
     ['car', 'jumprun', /^(救援车怠速|启动你的车)/, /jump/], ['car', 'jumpoff', /先拆你车的黑线/], ['car', 'batttest', /12V 系统(可能|没电)|12V 系统没电/],
@@ -277,6 +278,8 @@
     ['coffee', 'dryoff', /擦干台面|擦干面板|擦干屏幕/], ['coffee', 'leak', /底部|机器闲着|接水盘外|水量突然/], ['coffee', 'purge', /对着接水盘|放一下蒸汽|排一次蒸汽|\d 秒蒸汽/], ['coffee', 'knoboff', /完全关紧|完全关闭|关掉蒸汽|关上(它|旋钮)|关紧/], ['coffee', 'knob', /打开蒸汽|蒸汽旋钮|热水出口|拨杆转/], ['coffee', 'warm', /预热|先打奶/], ['coffee', 'flush', /空放|放水|放一些水|放热水|出水/],
     ['coffee', 'descale', /除垢|水垢/], ['coffee', 'brush', /清洁(分水网|冲煮头)|清洗|冲净|刷/], ['coffee', 'valve', /电磁阀|泄压|三通阀|阀/], ['coffee', 'normal', /正常/], ['coffee', 'lock', /锁紧|手柄/], ['coffee', 'steamlow', /蒸汽/], ['coffee', 'call', /联系|送修|客服|维修/], ['coffee', 'hold', /按/], ['coffee', 'book', /手册/]
   ];
+  D.groupbrush = () => r(40, 6, 96, 18, 5) + r(58, 24, 60, 12, 3, 'mid') + p('M66 36v3M76 36v3M86 36v3M96 36v3M106 36v3', 'cof') + g(88, 42, r(-14, 0, 28, 12, 3, 'act') + p('M-9 0v-5M-3 0v-5M3 0v-5M9 0v-5') + p('M0 12V50', 'thick'), 1, -18) + p('M52 58q34 16 72 0M116 55l9 2-5 8', 'go') + drop(166, 44, 1.200) + drop(188, 60, 1);
+  D.dimlights = () => r(16, 28, 36, 44, 16) + c(34, 50, 10, 'lit') + p('M58 40L92 32M58 50H94M58 60L92 68', 'litl') + yes(34, 90) + r(118, 28, 36, 44, 16) + c(136, 50, 10, 'mid') + p('M160 44l8-2M160 50h8M160 56l8 2', 'th') + bad(136, 90) + p('M174 50h10', 'go') + r(188, 38, 42, 28) + r(193, 32, 8, 6, 1, 'red') + r(217, 32, 8, 6, 1, 'dark') + r(192, 57, 7, 6, 1, 'red');
   D.normal2 = () => c(76, 50, 32, 'mid') + c(76, 50, 10) + drop(124, 30, 1) + drop(140, 48, 1) + drop(122, 62, 1) + c(190, 50, 22, 'ok') + p('M179 50l8 9 14-18', 'w3');
   D.groupwipe = () => group(82, 14) + cloth(116, 52) + p('M112 48q26-14 54 0', 'go') + drop(196, 60, 1);
   D.soapwash = () => bowl(88, 54, 100) + wave(46, 62, 84, 6, 'water') + r(62, 64, 52, 7, 3, 'mid') + c(72, 40, 4, 'glass') + c(92, 32, 6, 'glass') + c(108, 42, 3, 'glass') + cloth(168, 50);
