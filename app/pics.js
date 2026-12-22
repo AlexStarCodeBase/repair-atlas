@@ -24,6 +24,9 @@
   const lights = (n, on) => Array.from({ length: n }, (_, i) => lamp(60 + i * 40, 52, on(i))).join(''), key = (x, y) => r(x, y, 34, 56, 12, 'dark') + r(x + 8, y + 12, 18, 8, 3) + r(x + 8, y + 26, 18, 8, 3), filter = (x, y, k = 'b') => r(x, y, 62, 40, 3, k) + p(Array.from({ length: 7 }, (_, i) => `M${x + 8 + i * 7.700} ${y + 5}v30`).join(''), 'th'), dash = s => p('M20 94Q24 34 78 30H162Q216 34 220 94z') + s, person = (x, y) => man(x, y) + wrench(x + 27, y + 14, 20, .55);
   const amount = s => { const m = /(\d+(?:\.\d+)?(?:\s?[–-]\s?\d+)?)\s*(分钟|秒|小时)/.exec(s); return m ? m[1].replace(/\s/g, '') + { 分钟: ' min', 秒: ' s', 小时: ' h' }[m[2]] : ''; }, find = (s, re) => (re.exec(s) || [''])[0];
 
+  const milsign = (x, y, z = 1) => g(x, y, p('M-22 9V-9H-14V-15H6V-9H12L20-1V13H14L10 17H-12L-16 9zM-30-7V7M-30 0H-22M-5-15V-21M-13-21H3M20 4H27M28-3V12', 'litl'), z);
+  const port = k => r(48, 14, 66, 78, 12, 'dark') + c(81, 40, 13) + c(75, 40, 2.500, 'dark') + c(87, 40, 2.500, 'dark') + r(66, 66, 30, 12, 4, k) + (k === 'b' ? '' : p('M132 60l16-8M132 72h18M132 84l16 8', k === 'red' ? 'redl' : 'go'));
+
   const D = {
     // Shared
     call: () => person(74, 30) + phone(142, 24) + p('M182 38q8 14 0 28M190 32q12 20 0 40', 'go'),
@@ -100,6 +103,19 @@
     softpedal: () => p('M60 10L74 40', 'thick') + r(52, 40, 46, 18, 4, 'dark') + yes(74, 92) + p('M150 10L176 72', 'thick') + r(158, 72, 46, 18, 4, 'dark') + arrow(214, 30, 214, 70, 'warnl') + p('M134 94h92', 'th'),
     handbrake: () => c(62, 54, 28, 'red') + t(62, 63, 'P', 25, 'inv') + p('M110 88h84') + p('M122 86L168 32', 'thick') + p('M122 86L186 72', 'th') + arrow(206, 68, 192, 30),
     warnlamp: () => dash(c(120, 62, 22, 'lit') + t(120, 71, '!', 26, 'on') + p('M84 62h-12M156 62h12', 'litl')),
+    // Engine light. The outline is our own, the same one looks.js uses.
+    millamp: () => r(12, 10, 98, 72, 10, 'dark') + milsign(61, 48) + r(130, 10, 98, 72, 10, 'dark') + milsign(179, 48) + p('M140 24l-6-6M218 24l6-6M140 68l-6 6M218 68l6 6', 'litl') + p('M34 98H88', 'litl') + p('M140 98h10M158 98h10M176 98h10M194 98h24', 'litl'),
+    milonly: () => dash(milsign(120, 60, 1.3)) + yes(206, 32),
+    milred: () => dash(milsign(88, 60) + p('M152 36V62M152 40h9M152 48h9M152 56h9M152 62a5 5 0 1 0 .01 0', 'redl')),
+    milshake: () => r(30, 16, 74, 62, 10, 'dark') + milsign(67, 47, .9) + car(136, 44, .9) + p('M130 40q-7 14 0 28M122 36q-8 18 0 36M226 40q7 14 0 28', 'go'),
+    redheat: () => dash(p('M120 32V66M120 36h11M120 45h11M120 54h11M120 66a6 6 0 1 0 .01 0M90 86q7-7 15 0t15 0 15 0 15 0', 'redl')),
+    redoil: () => dash(p('M84 52L96 60H126L154 45L132 76H98V58M112 58V48M105 48H121M160 60q6 9 0 11-6-2 0-11', 'redl')),
+    fueldoor: () => p('M20 20H150V92H20z') + r(62, 34, 44, 44, 8, 'dark') + p('M106 34l34 6v44l-34-6z', 'act') + arrow(176, 30, 144, 54) + yes(196, 74),
+    funnel: () => r(30, 16, 92, 78, 10) + c(76, 55, 26, 'dark') + p('M58 40h36l-12 16v18H70V56z', 'act') + arrow(76, 34, 154, 20) + bad(180, 24),
+    portlook: () => r(44, 18, 74, 76, 12, 'dark') + c(70, 42, 6) + c(92, 42, 6) + c(81, 60, 8) + p('M66 78l5-5 4 6M88 76l7 3', 'litl') + c(164, 46, 24, 'glass') + p('M181 64L206 90', 'thick'),
+    portred: () => port('red'), portblue: () => port('water'), portoff: () => port('b'),
+    unlockcar: () => r(34, 24, 34, 56, 12, 'dark') + r(42, 36, 18, 8, 3) + r(42, 50, 18, 8, 3) + p('M78 44q8 8 0 18M88 38q12 14 0 30', 'go') + car(118, 44, 1.100),
+    hotplugs: () => wall(70, 28) + p('M124 30q8 8 0 16t0 16M138 30q8 8 0 16t0 16', 'redl') + bad(196, 46),
     battlamp: () => dash(r(94, 50, 52, 30, 3, 'red') + r(101, 44, 9, 6, 1, 'red') + r(130, 44, 9, 6, 1, 'red') + t(106, 71, '−', 18, 'inv') + t(134, 71, '+', 18, 'inv')),
     fobstart: () => key(50, 28) + p('M94 40q10 14 0 28M104 34q14 20 0 40', 'go') + c(164, 54, 28, 'dark') + t(164, 52, 'START', 11, 'inv') + t(164, 65, 'STOP', 11, 'inv'),
     startpress: () => p('M44 10L62 44', 'thick') + r(38, 44, 52, 18, 4, 'dark') + arrow(104, 16, 80, 38) + p('M30 78h70', 'th') + c(170, 50, 32, 'dark') + t(170, 48, 'START', 12, 'inv') + t(170, 63, 'STOP', 12, 'inv') + num(64, 92, 1) + num(170, 98, 2),
