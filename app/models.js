@@ -299,6 +299,20 @@
     out.forEach(e => { e.parts = e.parts.filter(p => has.includes(p)); if (!e.parts.length) e.parts = ['group']; e.keys = e.kw.split('|'); });
     return cache[id] = out;
   }
-  Object.assign(A, { MODELS: M, partsOf, kbFor, modelOf: id => M.find(m => m.id === id) || null });
+  // Parts grouped by what they do for the user, for the zoomed-out drawing. The first part is the one the line points at.
+  // This says nothing about how water or wiring runs inside a machine: the manuals do not show that.
+  // A section that offers systemsOf(model) gets names by distance and "show only this"; one without it (cars, for now) works as before.
+  const SYSTEMS = [
+    { id: 'water', zh: '供水', en: 'Water supply', parts: ['tank', 'pump'] },
+    { id: 'heat', zh: '加热', en: 'Heating', parts: ['boiler'] },
+    { id: 'grind', zh: '磨豆', en: 'Grinding', parts: ['grinder'] },
+    { id: 'brew', zh: '冲煮', en: 'Brewing', parts: ['group', 'gasket', 'porta', 'valve'] },
+    { id: 'steam', zh: '蒸汽与热水', en: 'Steam and hot water', parts: ['wand', 'knob'] },
+    { id: 'control', zh: '控制与供电', en: 'Controls and power', parts: ['panel', 'gauge', 'board', 'power'] },
+    { id: 'body', zh: '机身与接水', en: 'Housing and drip tray', parts: ['shell', 'tray'] }
+  ];
+  // Only the parts this machine has. A model with its own grouping can carry it as `systems`.
+  function systemsOf(m) { const has = partsOf(m); return (m && m.systems || SYSTEMS).map(s => Object.assign({}, s, { parts: s.parts.filter(p => has.includes(p)) })).filter(s => s.parts.length); }
+  Object.assign(A, { MODELS: M, systemsOf, partsOf, kbFor, modelOf: id => M.find(m => m.id === id) || null });
   if (typeof module !== 'undefined') module.exports = A;
 })(typeof self !== 'undefined' ? self : this);
