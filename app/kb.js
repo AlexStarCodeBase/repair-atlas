@@ -8,6 +8,7 @@
     prime: ['Clive Coffee: Vibratory pump re-priming', 'https://support.clivecoffee.com/en/articles/16427374-espresso-tech-101-vibratory-pump-re-priming?hsLang=en'],
     noise: ['Seattle Coffee Gear: Loud pump', G + 'espresso-machine-pump-loud-noisy'],
     leak: ['Seattle Coffee Gear: Group head leaks', G + 'espresso-machine-leaking-from-group-head'],
+    bottom: ['Seattle Coffee Gear: Leaks from the bottom', G + 'espresso-machine-leaking-from-bottom'],
     gasket: ['Seattle Coffee Gear: Gasket and shower screen', G + 'replacing-group-gasket-shower-screen'],
     steam: ['Seattle Coffee Gear: Poor steam', G + 'why-is-my-espresso-machine-steaming-poorly'],
     kwand: ['KitchenAid: Steam wand concerns', 'https://producthelp.kitchenaid.com/Countertop_Appliances/Coffee_Products/Espresso/After_2021/Steam_Wand/Steam_Wand_Concerns_-_Espresso_Machine'],
