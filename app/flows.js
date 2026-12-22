@@ -47,17 +47,24 @@
   const dry = (start, nodes) => ({ start, seen: ['group', '不出水的位置', 'No water here'], nodes });
   const look = (part, pic, why, zh, en, to) => ({ kind: 'ask', part, pic, why, zh, en, to }), attempt = (part, pic, why, zh, en, next, list, still = STILL) => ({ kind: 'do', part, pic, why, list, zh, en, to: [[...WORKS, 'solved'], [...still, ...[].concat(next)]] });
   const SPLASH = ['不装手柄，下面放一个杯子。出来的水很烫。', 'Leave the portafilter off and put a cup underneath. The water is very hot.'];
-  const bare = (none) => look('group', 'flush', ['noflow.grind'], ['取下手柄，按咖啡键。冲煮头出水正常吗？', '下面放一个杯子。水很烫，手不要靠近。'], ['Take the portafilter off and press the coffee button. Does water flow normally from the group head?', 'Put a cup underneath. The water is very hot, so keep your hands clear.'],
+  const bare = (none, run = ['按咖啡键', 'press the coffee button'], why = 'noflow.grind') => look('group', 'flush', [].concat(why), [`取下手柄，${run[0]}。冲煮头出水正常吗？`, '下面放一个杯子。水很烫，手不要靠近。'], [`Take the portafilter off and ${run[1]}. Does water flow normally from the group head?`, 'Put a cup underneath. The water is very hot, so keep your hands clear.'],
     [['yes', '正常', 'Yes, normally', 'coffee', ['咖啡粉太细，或压得太紧', 'coffee ground too fine or pressed too hard']], ['no', '很少或没有', 'Little or none', none], [...DUNNO, none]]);
 
+  // The same tests in the order most of these manuals give them. next = where to go if the coffee change does not help.
+  const alarm = (part, why, zh, en, no) => look(part, 'lamps', why, zh, en, [[...YES, 'fill'], [...NO, no], [...DUNNO, 'fill']]);
+  const coarser = (why, zh, en, next) => ({ kind: 'do', part: 'porta', pic: 'coarser', why: [why], zh, en, to: [['yes', '出咖啡了', 'Coffee flows now', 'solved'], ['no', '还是不出', 'Still nothing', next, null]] });
+  const pin = next => attempt('porta', 'holes', ['noflow.basket'], ['等粉碗放凉，取出来冲净，用细针通开堵住的小孔，再做一杯。', '对着光看，每个小孔都透光才算通了。'], ['Let the basket cool, take it out, rinse it and clear blocked holes with a pin. Then make another cup.', 'Hold it up to the light. Light should show through every hole.'], next, undefined, ['no', '还是不出', 'Still nothing']);
+  const unscale = next => attempt('boiler', 'descale', ['noflow.scale'], ['很久没除垢，就除垢一次，再试。', '下面有完整步骤。最近刚做过，或水完全流不动，就选“还是不出水”。'], ['If descaling is overdue, descale once and try again.', 'The full steps are below. If you did it recently, or no water moves at all, choose "Still nothing".'], next, 'descale');
+  const lift = ['抬起拨杆', 'lift the lever'], backflush = (zh, en) => attempt('group', 'blind', ['noflow.oils'], [zh, '下面有完整步骤。水很烫，先把拨杆放到底，再慢慢取手柄。'], [en, 'The full steps are below. The water is very hot. Put the lever fully down before you ease the portafilter off.'], 'hand', 'clean');
+
   // Weak or no steam. Each step is [part, drawing, links, [中文, 中文], [English, English], list], tried in the order given.
-  // milk = what to change when the steam itself is strong. The first question is answered from memory, so nobody has to run steam for it.
+  // milk = what to change when the steam itself is strong: 中文, English, list, link. The first question is answered from memory, so nobody has to run steam for it.
   function steam(o) {
     const n = {}, ids = Object.keys(o.steps), after = id => ids[ids.indexOf(id) + 1] || 'hand', tip = ids.find(i => ['purge', 'tip'].includes(i));
     if (o.milk) {
-      n.look = { kind: 'ask', part: 'wand', pic: 'steamlow', why: ['steam.milk'], zh: ['平时打奶时，蒸汽有力吗？', '凭记忆回答就行，不用为了回答再打一次蒸汽。'], en: ['When you froth milk, is the steam strong?', 'Answer from memory. You do not need to run steam again for this.'],
+      n.look = { kind: 'ask', part: 'wand', pic: 'steamlow', why: [o.milk[3] || 'steam.milk'], zh: ['平时打奶时，蒸汽有力吗？', '凭记忆回答就行，不用为了回答再打一次蒸汽。'], en: ['When you froth milk, is the steam strong?', 'Answer from memory. You do not need to run steam again for this.'],
         to: [['strong', '有力，但奶泡打不好', 'Strong, but the milk will not foam', 'milk'], ['weak', '很弱或没有', 'Weak or none', ids[0]], [...DUNNO, ids[0]]] };
-      n.milk = { kind: 'do', part: 'wand', pic: 'milk', why: ['steam.milk'], list: o.milk[2], zh: o.milk[0], en: o.milk[1], to: [['yes', '奶泡正常了', 'The milk foams now', 'solved'], ['no', '还是打不好', 'Still will not foam', tip]] };
+      n.milk = { kind: 'do', part: 'wand', pic: 'milk', why: [o.milk[3] || 'steam.milk'], list: o.milk[2], zh: o.milk[0], en: o.milk[1], to: [['yes', '奶泡正常了', 'The milk foams now', 'solved'], ['no', '还是打不好', 'Still will not foam', tip]] };
     }
     for (const id of ids) {
       const [part, pic, why, zh, en, list] = o.steps[id];
@@ -77,11 +84,17 @@
   const heat = (go, zh, en) => ['boiler', 'wait', ['steam.heat'], [`${zh}，再${go[0]}。`, '蒸汽棒对着接水盘。刚开始出一点水是正常的。'], [`${en}, then ${go[1]}.`, 'Point the wand into the drip tray. A little water at first is normal.']];
   const scale = (zh, en) => ['boiler', 'descale', ['steam.scale'], [`很久没除垢，就运行一次${zh}，再试蒸汽。`, '下面有完整步骤。最近刚做过，就选“还是弱或没有”。'], [`If descaling is overdue, run the ${en} once and try the steam again.`, 'The full steps are below. If you did it recently, choose "Still weak or none".'], 'descale'];
   const tip = (why, zh, en) => ['wand', 'nozzle', why, zh, en], purge = (zh, en) => ['wand', 'purge', ['steam.tip'], [zh, HOT[0]], [en, HOT[1]]];
+  const puffs = (start, nodes) => ({ start, seen: ['wand', '蒸汽弱的位置', 'Weak steam here'], nodes }), puff = (part, pic, why, zh, en, to, list) => ({ kind: 'do', part, pic, why, list, zh, en, to: [[...STEAMS, 'solved'], ...to] });
+  const REPAIR = ['机器没有产生蒸汽压力，需要维修点检查', 'no steam pressure building up, which a service centre should check'];
+  const unclog = (why, zh, en) => tip(why, [zh, '通好后装回去，插电，等机器热好再试蒸汽。'], [en, 'Then refit it, plug in, let it heat up and try the steam.']);
+  // The Stilosa and the Dedica have the same kind of frother, and De'Longhi gives one list of checks for it.
+  const OPEN = ['knob', 'knob', ['steam.open'], ['把蒸汽旋钮开到最大，再试一次。', HOT[0]], ['Turn the steam dial as far open as it goes and try again.', HOT[1]]];
+  const COLD = (zh, en) => [[zh, '奶缸要够大，牛奶打发后会涨到两三倍。'], [en, 'Use a big enough jug. The milk grows to two or three times its volume.'], undefined, 'steam.cold'];
   const cup = ['按“单杯”键', 'press 1 CUP'], cycle = ['除垢程序', 'descale cycle'], dial = ['把蒸汽旋钮转到蒸汽', 'turn the steam dial to steam'];
   const outlet = (part, zh, en) => [part, [`${zh}，热水口出热水吗？`, '热水口下面放一个杯子，小心烫伤。'], [`${en}. Does hot water come out of the hot water outlet?`, 'Put a cup under the outlet and mind the heat.']];
   const tank = ['tank', 'tank', ['steam.empty'], ['水箱里有水吗？', '看一眼水位，不够就算“不是”。'], ['Is there water in the tank?', 'Check the level. If it is low, answer "No".']];
 
-  // model/problem: [manual, check]. A machine is listed only when its own manual gives the causes; the rest keep the fixed list of steps.
+  // model/problem: [manual, check]. Two sources: the machine's manual first, then the maker's own help page. A machine is listed only when its own manual gives the causes; the rest keep the fixed list of steps.
   const MACHINES = {
     'bes450/noflow': ['BES450', noflow({ run: cup, flash: 1, scale: ['清洁除垢程序', 'clean and descale cycle'], hot: ['wand', ['按“热水”键，蒸汽棒出热水吗？', '蒸汽棒对着接水盘或杯子，小心烫伤。'], ['Press HOT WATER. Does hot water come out of the steam wand?', 'Point the wand into the drip tray or a cup and mind the heat.']] })],
     'bes500/noflow': ['BES500', noflow({ run: cup, scale: cycle })],
@@ -144,7 +157,88 @@
       ready: ['boiler', 'wait', ['steam.ready'], ['打开蒸汽开关，等机器热好，再开蒸汽阀约 5 秒。', '隔约 10 秒，再重复两次，蒸汽会更足。下面放一个杯子。'], ['Switch steam on, let it heat up, then open the steam valve for about 5 seconds.', 'Do it twice more, about 10 seconds apart, for fuller steam. Put a cup underneath.']],
       tip: tip(['steam.tip'], ['关机、拔电，放凉至少 30 分钟，用细针通开喷嘴小孔。', '也可以把喷嘴拧下来通。装回去再试蒸汽。'], ['Switch off, unplug and let it cool for at least 30 minutes, then clear the tip holes with a needle.', 'You can also unscrew the tip to do this. Refit it and try the steam.']) } })],
     'appartamento/steam': ['rockettca', steam({ steps: { ready: ['boiler', 'pressure', ['steam.rest'], ['让机器歇一会儿，等锅炉压力表回到约 1 bar，再试蒸汽。', '先对着接水盘放 5 秒蒸汽。'], ['Let the machine rest until the boiler gauge is back to about 1 bar, then try the steam.', 'Start with 5 seconds of steam into the drip tray.']],
-      tip: tip(['steam.tip'], ['关机、拔电并放凉。拧下喷嘴，用回形针通开小孔。', '装回去，插电，等压力回来再试。'], ['Switch off, unplug and let it cool. Unscrew the tip and clear the holes with a paper clip.', 'Refit it, plug in and wait for the pressure to return before you try.']) } })]
+      tip: tip(['steam.tip'], ['关机、拔电并放凉。拧下喷嘴，用回形针通开小孔。', '装回去，插电，等压力回来再试。'], ['Switch off, unplug and let it cool. Unscrew the tip and clear the holes with a paper clip.', 'Refit it, plug in and wait for the pressure to return before you try.']) } })],
+    'ec260/noflow': ['stilosaman', dry('tank', {
+      tank: look('tank', 'tank', ['noflow.empty'], ['水箱里有水吗？', '看一眼水位，不够就算“不是”。'], ['Is there water in the tank?', 'Check the level. If it is low, answer "No".'], [[...YES, 'bare'], [...NO, 'fill'], [...DUNNO, 'fill']]),
+      fill: attempt('tank', 'seat', ['noflow.empty'], ['把水箱加满，向下压到底，等 READY 灯亮，再把旋钮转到冲煮。', SPLASH[0]], ['Fill the tank, press it all the way down, wait for the READY light, then turn the dial to brew.', SPLASH[1]], 'bare'),
+      bare: bare('scale', ['等 READY 灯亮，把旋钮转到冲煮', 'wait for the READY light and turn the dial to brew'], 'noflow.coffee'),
+      coffee: coarser('noflow.coffee', ['咖啡粉换粗一点，少放一点，压轻一点，再做一杯。', '受潮结块的粉不要用。'], ['Use slightly coarser coffee, a little less of it, press more lightly and make another cup.', 'Do not use coffee that is damp or lumpy.'], 'basket'),
+      basket: pin('scale'), scale: unscale('hand')
+    })],
+    'ec9155/noflow': ['arte', dry('light', {
+      light: alarm('panel', ['noflow.light'], ['缺水灯亮着吗？', '也看一眼水箱：没水或没放稳，就选“是”。'], ['Is the no-water light on?', 'Look at the tank too. If it is empty or loose, answer "Yes".'], 'circuit'),
+      fill: attempt('tank', 'seat', ['noflow.tank'], ['取下水箱，加满，装回去，再轻轻往下压。然后冲煮一次。', '压下去，水箱底部的阀门才会打开。' + SPLASH[0]], ['Take the tank off, fill it, put it back and press it down lightly. Then run a coffee.', 'Pressing down opens the valve under the tank. ' + SPLASH[1]], 'circuit'),
+      circuit: attempt('panel', 'lamps', ['noflow.circuit'], ['如果只有 OK 灯亮着，按一下 OK 灯下面的键，等机器补好水。', '其他灯也亮着，就选“还是不出水”。'], ['If OK is the only light on, press the button under it and let the machine fill itself.', 'If other lights are on too, choose "Still nothing".'], 'bare'),
+      bare: bare('scale', ['冲煮一次', 'run a coffee'], 'noflow.coffee'),
+      coffee: coarser('noflow.coffee', ['研磨调粗一档，少放一点粉，再做一杯。', '水能正常流出，说明问题多半在咖啡粉或粉碗。'], ['Grind one step coarser, use a little less coffee and make another cup.', 'Water flowed without coffee, so the coffee or the basket is the likely reason.'], 'basket'),
+      basket: pin('scale'), scale: unscale('hand')
+    })],
+    'kes6403/noflow': ['kes6403', dry('light', {
+      light: alarm('panel', ['noflow.light'], ['水箱灯一直在闪吗？', '也看一眼水箱：没水或没放稳，就选“是”。'], ['Does the water light keep blinking?', 'Look at the tank too. If it is empty or loose, answer "Yes".'], 'bare'),
+      fill: attempt('tank', 'seat', ['noflow.light'], ['取下水箱，加满，重新装到位，再按 Start。', SPLASH[0]], ['Take the tank off, fill it, fit it properly and press Start.', SPLASH[1]], 'wand'),
+      wand: attempt('wand', 'nozzle', ['noflow.wand'], ['关机、拔电并放凉。按释放键取下蒸汽棒，用细针通开小孔，冲净后装回，再试。', '蒸汽棒堵了，水箱灯也会一直闪。'], ['Switch off, unplug and let it cool. Press the release button, take the wand off, clear its hole with a pin, rinse, refit and try again.', 'The water light can blink because of the wand, not only the tank.'], 'bare'),
+      bare: bare('scale', ['按 Start 冲煮', 'press Start to brew']),
+      coffee: coarser('noflow.grind', ['研磨调粗一点，压轻一点，再做一杯。', '水能正常流出，说明问题多半在咖啡粉或粉碗。'], ['Grind a little coarser, tamp more lightly and make another cup.', 'Water flowed without coffee, so the coffee or the basket is the likely reason.'], 'basket'),
+      basket: pin('scale'), scale: unscale('hand')
+    })],
+    'kes6551/noflow': ['kes6551', dry('light', {
+      light: alarm('panel', ['noflow.light'], ['“没有水”灯亮着吗？', '也看一眼水箱：没水或没放稳，就选“是”。亮的是“没有水流”灯，就选“不是”。'], ['Is the "No water" light on?', 'Look at the tank too. If it is empty or loose, answer "Yes". If it is the "No water flowing" light, answer "No".'], 'bare'),
+      fill: attempt('tank', 'seat', ['noflow.light'], ['取下水箱，加满，对准接口装到位，再冲煮一次。', SPLASH[0]], ['Take the tank off, fill it, line it up with the connector, push it home and run a coffee.', SPLASH[1]], 'bare'),
+      bare: bare('prime', ['按冲煮键', 'press the brew button'], 'noflow.coffee'),
+      prime: attempt('pump', 'pump', ['noflow.dry'], ['用随机附带的引水瓶给水泵灌水，再试一次。', '下面有完整步骤。找不到引水瓶，就选“还是不出水”。'], ['Prime the pump with the bottle that came with the machine, then try again.', 'The full steps are below. If you cannot find the bottle, choose "Still nothing".'], 'scale', 'airlock'),
+      coffee: coarser('noflow.coffee', ['研磨调粗一点，少放一点粉，洗净粉碗，再做一杯。', '水能正常流出，说明问题多半在咖啡粉或粉碗。'], ['Grind a little coarser, use less coffee, wash the basket and make another cup.', 'Water flowed without coffee, so the coffee or the basket is the likely reason.'], 'scale'),
+      scale: unscale('hand')
+    })],
+    'marax/noflow': ['maraxext', dry('light', {
+      light: look('panel', 'lamps', ['noflow.light'], ['水箱灯一直稳定亮着吗？', '稳定亮着表示机器知道水箱里有水。'], ['Is the water tank light on and steady?', 'Steady means the machine can tell there is water in the tank.'], [[...YES, 'bare'], [...NO, 'fill'], [...DUNNO, 'fill']]),
+      fill: attempt('tank', 'seat', ['noflow.light'], ['取下水箱，加满，重新装到位，等水箱灯稳定亮起，再抬起拨杆。', SPLASH[0]], ['Take the tank out, fill it, fit it properly and wait for a steady tank light. Then lift the lever.', SPLASH[1]], 'bare'),
+      bare: bare('clean', lift),
+      coffee: coarser('noflow.grind', ['研磨调粗一点，少放一点粉，压轻一点，再做一杯。', '水能正常流出，说明问题多半在咖啡粉。'], ['Grind a little coarser, use less coffee, tamp more lightly and make another cup.', 'Water flowed without coffee, so the coffee is the likely reason.'], 'blind'),
+      blind: look('gauge', 'pressure', ['noflow.blind'], ['手柄装上盲碗（没有孔的粉碗），抬起拨杆。水泵压力表能到 9 bar 吗？', '看完把拨杆放到底，再慢慢取下手柄。'], ['Fit the blind basket, the one without holes, and lift the lever. Does the pump gauge reach 9 bar?', 'Then put the lever fully down before you ease the portafilter off.'], [['yes', '能到 9 bar', 'Yes, 9 bar or more', 'clean', ['机器压力正常，更可能是咖啡粉或冲煮头脏了', 'normal machine pressure, so the coffee or a dirty group head is more likely']], ['no', '到不了', 'No, it stays lower', 'clean', ['盲碗测试压力不够，需要维修点检查', 'low pressure in the blind basket test, which a service centre should check']], [...DUNNO, 'clean']]),
+      clean: backflush('反冲清洁一次冲煮头，再试。', 'Backflush the group head once, then try again.')
+    })],
+    'bianca/noflow': ['biancaext', dry('light', {
+      light: alarm('panel', ['noflow.low'], ['屏幕上有缺水提示吗？', '也看一眼水箱：没水就选“是”。'], ['Does the display show the no-water warning?', 'Look at the tank too. If it is empty, answer "Yes".'], 'bare'),
+      fill: attempt('tank', 'seat', ['noflow.low'], ['取下水箱，加满常温水，装回原位，再抬起拨杆。', SPLASH[0]], ['Take the tank out, fill it with water at room temperature, put it back and lift the lever.', SPLASH[1]], 'bare'),
+      bare: bare('clean', ['把冲煮头上的木拨片推到最右，再抬起拨杆', 'push the paddle on the group fully to the right, then lift the lever'], ['noflow.paddle', 'noflow.grind']),
+      coffee: coarser('noflow.grind', ['研磨调粗一点，少放一点粉，压轻一点，再做一杯。', '木拨片保持在最右。'], ['Grind a little coarser, use less coffee, tamp more lightly and make another cup.', 'Keep the paddle fully to the right.'], 'clean'),
+      clean: backflush('反冲清洁一次冲煮头，再试。木拨片要在最右。', 'Backflush the group head once, with the paddle fully to the right, then try again.')
+    })],
+    'mini/noflow': ['mini', dry('light', {
+      light: alarm('panel', ['noflow.low'], ['水箱的蓝灯在闪吗？', '闪表示没水，一直亮表示有水。'], ['Is the blue tank light flashing?', 'Flashing means the tank is empty. Steady means it has water.'], 'bare'),
+      fill: attempt('tank', 'seat', ['noflow.low'], ['水箱加满过滤水，推回到位，等蓝灯不再闪，再打开冲煮拨杆。', '不要用气泡水或热水。' + SPLASH[0]], ['Fill the tank with filtered water and slide it fully back. Once the blue light stops flashing, open the brew lever.', 'Do not use sparkling or hot water. ' + SPLASH[1]], 'bare'),
+      bare: bare('hand', ['打开冲煮拨杆', 'open the brew lever']),
+      coffee: coarser('noflow.grind', ['研磨调粗一点，少放一点粉，压轻一点，再做一杯。', '水能正常流出，说明问题多半在咖啡粉。'], ['Grind a little coarser, use less coffee, tamp more lightly and make another cup.', 'Water flowed without coffee, so the coffee is the likely reason.'], 'hand')
+    })],
+    'ec260/steam': [['stilosaman', 'dlfroth'], steam({ milk: COLD('换刚从冰箱拿出来的低脂牛奶，再打一次。', 'Use low-fat milk straight from the fridge and try again.'), steps: {
+      ready: ['boiler', 'wait', ['steam.ready'], ['把旋钮转到蒸汽，等 READY 灯亮，再打开蒸汽旋钮。', HOT[0]], ['Turn the main dial to steam, wait for the READY light, then open the steam dial.', HOT[1]]], open: OPEN,
+      tip: unclog(['steam.dirty'], '关机、拔电并放凉。拧下奶泡器，再把喷嘴往下拉出来，用温水冲洗，用细针通开小孔。', 'Switch off, unplug and let it cool. Unscrew the frother, pull the nozzle down and off, rinse both in warm water and clear the holes with a pin.') } })],
+    'ec685/steam': [['dedicags', 'dlfroth'], steam({ milk: COLD('换刚从冰箱拿出来的脱脂或低脂牛奶，再打一次。', 'Use skimmed or low-fat milk straight from the fridge and try again.'), steps: {
+      ready: ['boiler', 'wait', ['steam.ready'], ['等咖啡键的灯不再闪，再把蒸汽旋钮转到蒸汽。', '刚开始出一点水是正常的，先放进空杯子里。'], ['Wait until the coffee buttons stop blinking, then turn the steam dial to steam.', 'A little water at first is normal. Let it run into an empty cup.']], open: OPEN,
+      tip: unclog(['steam.dirty'], '关机、拔电并放凉。拧下奶泡器，再把喷嘴往下拉出来，用温水冲洗，用细针通开小孔。', 'Switch off, unplug and let it cool. Unscrew the frother, pull the nozzle down and off, rinse both in warm water and clear the holes with a needle.') } })],
+    'ec9155/steam': [['arte', 'dlfroth'], steam({ steps: {
+      ready: ['panel', 'lamps', ['steam.pick'], ['在面板上选蒸汽，看到蒸汽灯闪，再等几秒。', '灯闪表示正在出蒸汽。' + HOT[0]], ['Select steam on the panel, look for the flashing steam light and give it a few seconds.', 'Flashing means steam is on its way. ' + HOT[1]]],
+      tip: tip(['steam.dirty'], ['关机、拔电并放凉。用湿布擦净蒸汽棒，用随机的清洁工具通开喷嘴小孔。', '通好后插电，等机器热好再试蒸汽。'], ['Switch off, unplug and let it cool. Wipe the wand with a damp cloth and clear the hole in the nozzle with the cleaning tool supplied.', 'Then plug in, let it heat up and try the steam.']) } })],
+    'kes6403/steam': ['kes6403', steam({ milk: [['用冷牛奶，倒到奶缸壶嘴的下沿。喷嘴放在奶面下一点点。', '蒸汽完全停了，再把蒸汽棒拿出来。'], ['Use cold milk, up to the bottom of the spout on the jug. Hold the tip only slightly below the surface.', 'Wait until the steam has stopped before you lift the wand out.']], steps: {
+      ready: ['boiler', 'wait', ['steam.heat'], ['把模式旋钮转到 Steam，等蒸汽灯从闪变成一直亮，再按 Start。', '蒸汽棒对着接水盘。先出一点水是正常的。'], ['Turn the mode button to Steam, wait until the steam light stops flashing and stays on, then press Start.', 'Point the wand into the drip tray. A little water at first is normal.']],
+      tip: unclog(['steam.tip'], '关机、拔电并放凉。按释放键取下蒸汽棒，泡在清洁液里，用细针通开小孔，再冲净。', 'Switch off, unplug and let it cool. Press the release button, take the wand off, soak it in cleaning solution, clear the hole with a pin and rinse.'), scale: scale('除垢程序', 'descale cycle') } })],
+    'kes6551/steam': ['kes6551', steam({ milk: COLD('换刚从冰箱拿出来的牛奶（约 4°C），倒进随机的钢奶缸，再打一次。', 'Use milk straight from the fridge, about 4°C (39°F), in the steel jug supplied, and try again.'), steps: { tank, fill: ['tank', 'tank', ['steam.empty'], ['把水箱加满并装到位，再试蒸汽。', HOT[0]], ['Fill the tank, fit it properly and try the steam again.', HOT[1]]],
+      ready: ['boiler', 'wait', ['steam.ready'], ['选蒸汽模式，等加热灯从闪变成一直亮，再开蒸汽。', '蒸汽棒对着接水盘。先出一点水是正常的。'], ['Choose steam, wait until the heating light stops flashing and stays on, then start the steam.', 'Point the wand into the drip tray. A little water at first is normal.']],
+      tip: tip(['steam.tip'], ['关机、拔电并放凉，用细针通开喷嘴的小孔。', '通好后插电，等机器热好再试蒸汽。'], ['Switch off, unplug and let it cool, then clear the hole in the tip with a pin.', 'Then plug in, let it heat up and try the steam.']), scale: scale('除垢程序', 'descale cycle') } })],
+    'marax/steam': ['maraxext', puffs('gauge', {
+      gauge: look('gauge', 'pressure', ['steam.gauge'], ['蒸汽压力表有压力吗？', '热好后一般在 0.9 bar 以上。指在 0 附近就选“不是”。'], ['Does the steam gauge show pressure?', 'Once hot it is usually above 0.9 bar. If it sits near 0, answer "No".'], [[...YES, 'tip', ['喷嘴堵了', 'a blocked tip']], [...NO, 'restart'], [...DUNNO, 'restart']]),
+      restart: puff('power', 'wait', ['steam.gauge'], ['确认水箱有水，关机再开机，等 10 分钟，再试蒸汽。', '等的时候留意蒸汽压力表有没有升上来。'], ['Check there is water in the tank, switch off and on again, wait 10 minutes and try the steam.', 'While you wait, watch whether the steam gauge climbs.'], [['up', '有压力，但蒸汽还是弱', 'Pressure, but weak steam', 'tip', ['喷嘴堵了', 'a blocked tip']], ['no', '10 分钟后还是没压力', 'No pressure after 10 minutes', 'hand', REPAIR]]),
+      tip: puff('wand', 'nozzle', ['steam.tip'], ['关机、拔电并放凉。拧下喷嘴，通开每个小孔，冲净。', '装回去，插电，等压力回来再试蒸汽。'], ['Switch off, unplug and let it cool. Unscrew the tip, clear every hole and rinse it.', 'Refit it, plug in, wait for the pressure to return and try the steam.'], [[...WEAK, 'hand']])
+    })],
+    'bianca/steam': ['biancaext', steam({ steps: {
+      ready: ['boiler', 'pressure', ['steam.warm'], ['开机后等约 25 分钟，屏幕显示“Ok”、压力表约 1–1.2 bar，再打开蒸汽旋钮。', '蒸汽棒对着接水盘。先出一点水是正常的。'], ['Give it about 25 minutes from switching on. When the display says "Ok" and the gauge reads about 1–1.2 bar, open the steam knob.', 'Point the wand into the drip tray. A little water at first is normal.']],
+      off: ['panel', 'screen', ['steam.off'], ['在屏幕设置里找到蒸汽锅炉，确认是“ON”，等它热好再试。', '为了省电，它可能被关掉了。'], ['Find the steam boiler in the display settings, check that it is ON, let it heat up and try again.', 'It may have been switched off to save energy.']],
+      tip: unclog(['steam.tip'], '关机、拔电并放凉，用细针通开蒸汽棒末端的小孔。', 'Switch off, unplug and let it cool, then clear the hole in the tip with a needle.') } })],
+    'mini/steam': ['mini', puffs('gauge', {
+      gauge: look('gauge', 'pressure', ['steam.press'], ['左边的压力表在 1.3–2 bar 之间吗？', '明显低于 1.3 bar 就选“不是”。'], ['Is the left gauge between 1.3 and 2 bar?', 'If it is clearly below 1.3 bar, answer "No".'], [[...YES, 'tip', ['喷嘴堵了', 'a blocked tip']], [...NO, 'ready'], [...DUNNO, 'ready']]),
+      ready: puff('boiler', 'wait', ['steam.lamp'], ['等红灯一直亮、不再闪，左边的压力表也升上来，再试蒸汽。', '蒸汽棒对着接水盘。先出一点水是正常的。'], ['Wait until the red light is steady and the left gauge has climbed, then try the steam.', 'Point the wand into the drip tray. A little water at first is normal.'], [['up', '有压力，但蒸汽还是弱', 'Pressure, but weak steam', 'tip', ['喷嘴堵了', 'a blocked tip']], ['no', '压力一直升不上来', 'The pressure never climbs', 'hand', REPAIR]]),
+      tip: puff('wand', 'soak', ['steam.tip'], ['关上蒸汽，把喷嘴泡在一杯热水里，等奶渍变软。', '用湿布擦净，对着接水盘短放一下蒸汽，再试。小心烫伤。'], ['Close the steam and stand the tip in a cup of hot water until the dried milk softens.', 'Wipe it with a damp cloth, give a short burst into the drip tray and try again. Mind the heat.'], [[...WEAK, 'hand']])
+    })]
   };
   const FLOWS = {};
   for (const [key, [manual, f]] of Object.entries(MACHINES)) FLOWS[key] = Object.assign(f, { manual });
