@@ -120,4 +120,14 @@ for (const { id: m } of CAR.MODELS) {
   ok(f.nodes.front.why.includes('cool.service') && f.nodes.front.to[1][3] === 'hand' && !/加注|补充制冷剂|recharge|undefined/i.test(s), m, 'refrigerant is for a technician');
 }
 ok(CAR.MODELS.filter(m => /0°C/.test(F.flowOf(m.id, 'acwarm').nodes.set.zh[1])).map(m => m.id).sort().join() === list('cx5 outback tiguan x3'), 'near freezing only where the manual says so');
+// Cars: the key fob does nothing.
+const PRO = [];
+for (const { id: m } of CAR.MODELS) {
+  const f = F.flowOf(m, 'key'), b = f && f.nodes.battery, e = CAR.kbFor(m).find(x => x.id === 'key'); if (!f) { ok(false, m, 'no key check'); continue; }
+  ok(e.coin && !/undefined/.test(JSON.stringify(f.nodes)), m, 'coin battery warning'); if (!b.list) PRO.push(m);
+  ok(!b.list || b.steps.every(i => e.zh[2][i] && e.en[2][i]) && /电池/.test(e.zh[2][b.steps[0]]) && b.steps.some(i => /误吞/.test(e.zh[2][i])), m, 'the steps shown change the battery and warn about children');
+  if (PLUG.includes(m)) ok(F.walk(f, [['card', 'no']].map(() => ['card', 'yes'])).at === 'which' && f.nodes.card.to[1][3] === 'goto:nostart', m, 'electric: card first');
+  else ok(F.walk(f, [['near', 'no'], ['spare', 'no']]).at === 'door' && f.nodes.door.to[1][3] === 'goto:nostart' && F.walk(f, [['near', 'no'], ['spare', 'yes'], ['battery', 'cannot']]).at === 'start' && f.nodes.start.zh[0] === F.flowOf(m, 'nostart').nodes.key.zh[0], m, 'key order');
+}
+ok(PRO.sort().join() === list('ram1500 tiguan'), 'who leaves the key battery to a professional', PRO);
 console.log(paths + ' paths, ' + n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);

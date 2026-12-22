@@ -60,7 +60,7 @@ for (const m of [null, ...A.MODELS]) {
   for (const p of parts) { n++; if (!kb.some(e => e.parts.includes(p))) no(id, p, 'part with no entry'); }
   if (m) { m.specs.forEach(k => A.S[k] || no(id, 'spec source', k)); if (!A.S[m.man]) no(id, 'manual'); if (!m.ev && !(m.oil && m.oil[0] && m.oil[1])) no(id, 'the spec table needs oil text'); m.specs.forEach(k => used.add(k)); m.kb.forEach(o => { if (!kb.find(e => e.id === o.id && e.own)) no(id, o.id, 'own entry lost'); }); }
 }
-{ const F = require('../app/cars-flows.js'); for (const m of A.MODELS) for (const id of ['nostart', 'tpms', 'mil', 'charging', 'overheat', 'range', 'acwarm']) { const f = F.flowOf(m.id, id); if (f) F.sourcesOf(f).forEach(k => used.add(k)); } }
+{ const F = require('../app/cars-flows.js'); for (const m of A.MODELS) for (const id of ['nostart', 'tpms', 'mil', 'charging', 'overheat', 'range', 'acwarm', 'key']) { const f = F.flowOf(m.id, id); if (f) F.sourcesOf(f).forEach(k => used.add(k)); } }
 { const K = require('../app/cars-works.js'); for (const m of A.MODELS) for (const mode of K.modesOf(m.id)) { K.modeOf(m.id, mode).steps.forEach(s => used.add(s.src)); K.faultsOf(m.id, mode).forEach(f => used.add(K.simulate(m.id, f).why.src)); } }
 for (const k in A.S) if (!used.has(k)) console.log('unused source', k);
 // Brakes and tires: a red light that stays on means stop, and every tire change starts by looking for a spare and never oils the threads.
