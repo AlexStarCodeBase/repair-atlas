@@ -8,7 +8,7 @@ for (const [key, f] of Object.entries(F.FLOWS)) {
   for (const [k, x] of Object.entries(f.nodes)) {
     ok(parts.includes(x.part), k, 'part not on machine'); ok(X.D[x.pic], k, 'no drawing'); ok(!x.from && x.why.length && F.whyOf(f, k).every(w => w && A.S[w.src] && parts.includes(w.from) && parts.includes(w.to)), key, k, 'no checked link for this manual'); ok(!x.list || kb.find(e => e.id === x.list), k, 'list');
     ok(x.zh.length === 2 && x.en.length === 2, k, 'text'); ok(new Set(x.to.map(o => o[0])).size === x.to.length && x.to.length <= (x.shots ? 4 : 3) && (!x.shots || x.to.every(o => X.D[x.shots[o[0]]])), k, 'answers');
-    ok(x.to.every(o => o[1] && o[2] && (f.nodes[o[3]] || ['solved', 'hand', 'stop', 'trip', 'danger'].includes(o[3]) || o[3].startsWith('goto:') && kb.some(e => 'goto:' + e.id === o[3]))), k, 'answer leads nowhere');
+    ok(x.to.every(o => o[1] && o[2] && (f.nodes[o[3]] || ['solved', 'hand', 'stop', 'trip', 'tow', 'danger'].includes(o[3]) || o[3].startsWith('goto:') && kb.some(e => 'goto:' + e.id === o[3]))), k, 'answer leads nowhere');
     ok(x.to.every(o => !o[4] || o[4].length === 2), k, 'note text');
     // Every question can be answered "not sure", and only something that was tried can be the fix.
     if (x.kind === 'ask') ok(x.to.some(o => o[0] === 'unsure') && x.to.every(o => o[3] !== 'solved'), k, 'question needs "not sure" and cannot end as fixed');
@@ -64,6 +64,25 @@ for (const { id: m } of COFFEE.MODELS) for (const p of ['nopower', 'noheat']) {
 }
 const cold = F.flowOf('bes450', 'noheat'); ok(F.walk(cold, [['safe', 'fine'], ['lamp', 'yes'], ['wait', 'no'], ['water', 'yes']]).at === 'goto:lukewarm' && F.walk(cold, [['safe', 'fine'], ['lamp', 'yes'], ['wait', 'no'], ['water', 'no'], ['rest', 'no'], ['scale', 'no']]).at === 'hand', 'BES450 heat order');
 ok(F.walk(F.flowOf('ec685', 'noheat'), [['safe', 'fine'], ['lamp', 'yes'], ['blink', 'yes']]).at === 'hand', 'the EC685 manual says to stop when all lights flash');
+// The coffee itself: too fast, too slow, tastes wrong. All 19 machines. A poor flow without coffee is the "no water" check, and a bitter cup that ran fast needs a finer grind.
+for (const { id: m } of COFFEE.MODELS) {
+  const [q, s, t] = ['fast', 'slow', 'taste'].map(p => F.flowOf(m, p)); ok(q && s && t, m, 'no check for the coffee itself'); if (!q || !s || !t) continue;
+  ok(F.walk(q, [['time', 'short']]).at === 'finer' && F.walk(q, [['time', 'right']]).at === 'fresh', m, 'fast order');
+  ok(s.start === 'bare' && /1–2 分钟/.test(s.nodes.bare.zh[1]) && ['no', 'unsure'].every(a => F.walk(s, [['bare', a]]).at === 'goto:noflow') && F.walk(s, [['bare', 'yes']]).at === 'coarser', m, 'slow must wait before the portafilter comes off');
+  ok(F.walk(t, [['taste', 'unsure'], ['time', 'short']]).at === 'finer' && F.walk(t, [['taste', 'unsure'], ['time', 'long']]).at === 'coarser' && F.walk(t, [['taste', 'odd']]).at === 'wash', m, 'taste order');
+}
+const own = (m, p, k) => F.flowOf(m, p).nodes[k]; ok(own('bes870', 'fast', 'wall') && !own('bes450', 'fast', 'wall') && own('marax', 'fast', 'test') && !own('silvia', 'fast', 'test') && !own('silvia', 'taste', 'hotter') && !own('mini', 'taste', 'hotter') && own('ec260', 'taste', 'rinse') && !own('ec685', 'taste', 'rinse'), 'a step another machine gives');
+ok(why('silvia', 'fast', 'more')[0].general && !why('bes870', 'fast', 'more')[0].general && why('bes870', 'fast', 'more')[0].page === 29, 'general advice about the coffee not marked');
+// Cars: brakes, shaking, pulling. All 40. Danger comes first, "not sure" is never waved through, and nobody is sent out to test the brakes.
+for (const { id: m } of CAR.MODELS) {
+  const [b, v, p] = ['brakenoise', 'vibration', 'pull'].map(x => F.flowOf(m, x)); ok(b && v && p, m, 'no check for brakes, shaking or pulling'); if (!b || !v || !p) continue;
+  ok(['yes', 'unsure'].every(a => F.walk(b, [['pedal', a]]).at === 'goto:brakelight') && F.walk(b, [['pedal', 'no'], ['sound', 'grind']]).at === 'tow' && /不要再开/.test(F.facts(b, [['pedal', 'no'], ['sound', 'grind']], 0).maybe) && F.walk(b, [['pedal', 'no'], ['sound', 'unsure']]).at === 'hand', m, 'brake noise');
+  ok(Object.entries(b.nodes).every(([k, n]) => k === 'dry' || n.to.every(o => o[3] !== 'solved')), m, 'brake noise called fixed');
+  for (const f of [v, p]) ok(f.start === 'bad' && ['yes', 'unsure'].every(a => F.walk(f, [['bad', a]]).at === 'tow' && /不要再开/.test(F.facts(f, [['bad', a]], 0).maybe)) && F.walk(f, [['bad', 'no'], ['when', 'unsure'], ['look', 'yes']]).at === 'goto:flat' && F.walk(f, [['bad', 'no'], ['when', 'unsure'], ['look', 'unsure']]).at === 'hand', m, 'danger must stop the check first');
+  ok(!/拆下|千斤顶|制动液|卡钳螺栓|undefined/.test(JSON.stringify([b.nodes, v.nodes, p.nodes])), m, 'asks for work on the brakes');
+}
+ok(['modely', 'r1s'].every(m => !/发动机|故障灯|engine/.test(JSON.stringify(F.flowOf(m, 'vibration').nodes))), 'engine advice on an electric car');
+ok(own('silverado', 'brakenoise', 'life') && !own('f150', 'brakenoise', 'life') && own('ram1500', 'vibration', 'rust') && !own('camry', 'pull', 'dry') && own('elantra', 'pull', 'dry'), 'a step another car gives');
 // Cars: starting trouble. Every branch ends within the manual's own steps, electric cars have their own.
 const NOSTART = CAR.MODELS.filter(m => F.flowOf(m.id, 'nostart')).map(m => m.id);
 ok(NOSTART.length === 40, 'which cars have the starting check', NOSTART.length);
