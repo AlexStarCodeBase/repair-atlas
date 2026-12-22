@@ -97,7 +97,7 @@
   // Leaks. rim = the checks for a leak around the portafilter, in the manual's order; it is used on its own and as one branch of `leak`.
   // An answer may also lead to 'stop' (the wet plug warning) or to 'goto:id' (another answer).
   const DRY = ['yes', '不漏了', 'No more leak'], LEAKS = ['no', '还是漏', 'Still leaking'], AGED = ['密封圈老化，要换新的', 'a worn gasket that needs replacing'];
-  const mend = (part, pic, why, zh, en, next, list) => ({ kind: 'do', part, pic, why: [why], list, zh, en, to: [[...DRY, 'solved'], [...LEAKS, next]] });
+  const mend = (part, pic, why, zh, en, next, list) => ({ kind: 'do', part, pic, why: [].concat(why), list, zh, en, to: [[...DRY, 'solved'], [...LEAKS, next]] });
   const EASE = ['水很烫。等水完全停了，再慢慢取下手柄。', 'The water is very hot. Wait until it has stopped, then ease the portafilter off.'];
   const RIM = {
     seat: ['porta', 'lock', 'leak.seat', ['取下手柄，重新装上，向右拧到拧不动为止，再做一杯。', EASE[0]], ['Take the portafilter off, refit it, turn it right until it will not go further and make another cup.', EASE[1]]],
@@ -105,7 +105,12 @@
     dose: ['porta', 'dose', 'leak.dose', ['少放一点咖啡粉，再做一杯。', '压好以后，粉要比粉碗的边低一些。'], ['Use a little less coffee and make another cup.', 'Once tamped, the coffee should sit below the rim of the basket.']],
     fine: ['porta', 'coarser', 'leak.fine', ['把咖啡粉磨粗一点，再做一杯。', '每次只调一格，再看还漏不漏。'], ['Grind the coffee a little coarser and make another cup.', 'Change one notch at a time and check again.']],
     damp: ['porta', 'cloth', 'leak.damp', ['把粉碗和手柄两边的卡脚擦干，再装粉做一杯。', '湿的时候会打滑，手柄容易松。'], ['Dry the basket and the two lugs on the portafilter, then add coffee and make another cup.', 'When they are wet they slip, and the portafilter works loose.']],
-    dirty: ['gasket', 'brush', 'leak.dirty', ['关机、拔电并放凉。用刷子刷净冲煮头里的密封圈，再用湿布擦一遍。', '密封圈是手柄顶住的那一圈橡胶。擦好后插电再试。'], ['Switch off, unplug and let it cool. Brush the gasket inside the group head clean, then wipe it with a damp cloth.', 'The gasket is the rubber ring the portafilter presses against. Then plug in and try again.']]
+    dirty: ['gasket', 'brush', 'leak.dirty', ['关机、拔电并放凉。用刷子刷净冲煮头里的密封圈，再用湿布擦一遍。', '密封圈是手柄顶住的那一圈橡胶。擦好后插电再试。'], ['Switch off, unplug and let it cool. Brush the gasket inside the group head clean, then wipe it with a damp cloth.', 'The gasket is the rubber ring the portafilter presses against. Then plug in and try again.']],
+    // For manuals that say how to do it right but not that it leaks otherwise: the leak itself rests on general sources.
+    padlock: ['porta', 'lock', 'leak.fit', ['取下手柄，重新装上，拧到把手对准冲煮头上的锁形图标，再做一杯。', EASE[0]], ['Take the portafilter off, refit it, turn it until the handle lines up with the padlock symbol on the group head and make another cup.', EASE[1]]],
+    front: ['porta', 'lock', 'leak.fit', ['取下手柄，重新装上，从左往右拧紧，让把手正对着你，再做一杯。', EASE[0]], ['Take the portafilter off, refit it, turn it firmly from left to right until the handle points straight at you and make another cup.', EASE[1]]],
+    wipe: ['porta', 'rimwipe', 'leak.wipe', ['擦掉粉碗边上的咖啡粉，再装上手柄做一杯。', '每次压完粉，都用手指把边上抹干净。'], ['Wipe the coffee off the rim of the basket, refit the portafilter and make another cup.', 'Run a finger around the rim every time after tamping.']],
+    brush: ['gasket', 'brush', ['leak.brush', 'leak.anydirty'], ['关机、拔电并放凉。用刷子刷净冲煮头里的密封圈，再用湿布擦一遍。', '密封圈是手柄顶住的那一圈橡胶。只刷密封圈，中间的分水网用布擦。'], ['Switch off, unplug and let it cool. Brush the gasket inside the group head clean, then wipe it with a damp cloth.', 'The gasket is the rubber ring the portafilter presses against. Brush only the gasket and wipe the screen in the middle with the cloth.']]
   };
   // own = the entry with the steps, when the manual shows owners how to change the gasket; without it a worn one goes to a service centre.
   function rims(ids, own) {
@@ -123,11 +128,18 @@
     tank: ['tank', 'seat', 'leak.tank', ['取下水箱，擦干外面，重新装上并压到底。擦干台面，再用一次。', '压到底后，水箱和机身之间没有缝。'], ['Take the tank off, dry the outside, refit it and push it all the way down. Dry the counter and use the machine again.', 'When it is fully in, there is no gap between the tank and the machine.']],
     own: ['tray', 'tray', 'leak.own', [TRAY[0], '接水盘上的满水提示浮起来，就该倒了。用完后等机器排完水，再拿出接水盘。'], [TRAY[1], 'When the tray full sign floats up, it is time to empty it. Let the machine finish draining before you pull the tray out.']],
     full: ['tray', 'tray', 'leak.full', [TRAY[0], '做咖啡和冲洗的水都流到这里，每天至少倒一次。'], [TRAY[1], 'Water from brewing and rinsing ends up here. Empty it at least once a day.']],
-    hook: ['tray', 'tray', 'leak.tray', [TRAY[0], '平着推到头，听到磁铁“咔”一声才算装好。只是搁在上面会漏。'], [TRAY[1], 'Slide it in level until the magnet clicks. If it is only resting there, water gets out.']]
+    hook: ['tray', 'tray', 'leak.tray', [TRAY[0], '平着推到头，听到磁铁“咔”一声才算装好。只是搁在上面会漏。'], [TRAY[1], 'Slide it in level until the magnet clicks. If it is only resting there, water gets out.']],
+    anytank: ['tank', 'tankleak', 'leak.anytank', ['取下水箱，擦干外面，看有没有裂缝，再装回到位。擦干台面，再用一次。', '有裂缝就不要再用，换一个新水箱。'], ['Take the tank off, dry the outside, look for cracks and fit it back properly. Dry the counter and use the machine again.', 'If it is cracked, stop using it and get a new tank.']],
+    valve: ['tank', 'tankwipe', 'leak.valve', ['取下水箱，洗净水箱和底部的阀门，擦干后装回，压到底。再用一次。', '水箱有裂缝就要换新的。'], ['Take the tank off, wash it and the valve underneath, dry it, refit it and press it down. Then use the machine again.', 'If the tank is cracked, it needs replacing.']],
+    anytray: ['tray', 'tray', 'leak.anytray', [TRAY[0], '冲煮和冲洗的水都会流到这里。盘里有水是正常的，流到外面才是漏。'], [TRAY[1], 'Water from brewing and rinsing ends up here. Water in the tray is normal; water outside it is a leak.']],
+    often: ['tray', 'tray', ['leak.often', 'leak.anytray'], [TRAY[0], '冲煮和冲洗的水都会流到这里。盘里有水是正常的，流到外面才是漏。'], [TRAY[1], 'Water from brewing and rinsing ends up here. Water in the tray is normal; water outside it is a leak.']],
+    over: ['tray', 'tray', 'leak.over', [TRAY[0], '盘里有水是正常的，满了才会流到外面。'], [TRAY[1], 'Water in the tray is normal. It only gets out when the tray is full.']],
+    hoses: ['tank', 'tank', ['noflow.hoses', 'leak.hoses'], ['打开水箱盖，把两根水管都放回水箱里。擦干台面，再用一次。', '其中一根会把多余的水送回水箱，掉在外面就会漏。'], ['Open the tank lid and put both hoses back inside the tank. Dry the counter and use the machine again.', 'One of them carries spare water back to the tank, so it leaks if it hangs outside.']]
   };
-  function leak(base, ids, own, wand) {
+  // plug = the link for the first question, when the manual itself says nothing about the cord.
+  function leak(base, ids, own, wand, plug = 'leak.power') {
     const n = {
-      wet: { kind: 'ask', part: 'power', pic: 'wetplug', why: ['leak.power'], zh: ['插头、插座或电源线沾到水了吗？', '只看，不要用手摸。'], en: ['Has water reached the plug, the outlet or the power cord?', 'Only look. Do not touch.'], to: [['yes', '沾到了', 'Yes, it is wet', 'stop'], ['no', '没有，都是干的', 'No, all dry', 'where'], ['unsure', '看不清', 'Cannot tell', 'stop']] },
+      wet: { kind: 'ask', part: 'power', pic: 'wetplug', why: [plug], zh: ['插头、插座或电源线沾到水了吗？', '只看，不要用手摸。'], en: ['Has water reached the plug, the outlet or the power cord?', 'Only look. Do not touch.'], to: [['yes', '沾到了', 'Yes, it is wet', 'stop'], ['no', '没有，都是干的', 'No, all dry', 'where'], ['unsure', '看不清', 'Cannot tell', 'stop']] },
       // shots = a drawing for each answer, shown on its button in place of the one above the question.
       where: { kind: 'ask', part: 'shell', pic: 'dryoff', why: ['leak.inside'], shots: { rim: 'atrim', wand: 'atwand', base: 'atbase', unsure: 'look' }, zh: ['先关机、拔电，擦干机器和台面。水是从哪里漏出来的？', '点最像的一张图。凭记忆回答就行。'], en: ['Switch off, unplug, and dry the machine and the counter. Where did the water come from?', 'Pick the closest picture. Answering from memory is fine.'],
         to: [['rim', '做咖啡时，从手柄边上', 'Around the handle, while brewing', ids[0]], ['wand', '从蒸汽棒', 'From the steam wand', wand ? 'purge' : 'goto:wanddrip'], ['base', '机器下面或水箱旁边', 'Under the machine or by the tank', base[0]], ['unsure', '不确定', 'Not sure', base[0]]] }
@@ -138,23 +150,29 @@
       to: [['yes', '湿了', 'Yes, wet', 'hand', ['水箱本身在漏', 'the tank itself leaking']], ['no', '是干的', 'No, dry', 'hand', ['机器里面漏水。不要再插电', 'a leak inside the machine. Do not plug it in again']], [...DUNNO, 'hand', ['还没找到漏水的位置。查清前不要再插电', 'the source has not been found. Do not plug it in until it is']]] };
     return { start: 'wet', seen: ['shell', '有水的位置', 'Water here'], nodes: Object.assign(n, rims(ids, own)) };
   }
-  const THREE = ['seat', 'rim', 'dose'];
+  const THREE = ['seat', 'rim', 'dose'], DRYCORD = 'leak.anypower';
 
-  // model/problem: [manual, check]. Two sources: the machine's manual first, then the maker's own help page. A machine is listed only when its own manual gives the causes; the rest keep the fixed list of steps.
+  // model/problem: [manual, check]. The machine's manual comes first, then the maker's own help page. Where neither covers a step, a general
+  // source may be used (links with `general`), and the page then says that the step is not from this model's manual. Never another model's figures.
   const MACHINES = {
     'bes450/gasketleak': ['BES450', rim(THREE)], 'bes450/under': ['BES450', leak(['tank', 'full'], THREE, null, 1)],
     'bes500/gasketleak': ['BES500', rim(THREE)], 'bes500/under': ['BES500', leak(['own', 'tank'], THREE)],
     'bes870/gasketleak': ['BES870', rim(THREE, 'seal')], 'bes870/under': ['BES870', leak(['own', 'tank'], THREE, 'seal')],
     'bes878/gasketleak': ['BES878', rim(THREE)], 'bes878/under': ['BES878', leak(['tank', 'full'], THREE)],
     'bes880/gasketleak': ['BES880', rim(THREE, 'seal')], 'bes880/under': ['BES880', leak(['own', 'tank'], THREE, 'seal')],
-    'bes920/gasketleak': ['BES920', rim(['seat', 'rim', 'damp', 'dose'])],
-    'e24/gasketleak': ['e24', rim(['seat', 'dirty', 'rim'])],
-    'anna/gasketleak': ['anna', rim(['seat', 'dose', 'rim', 'dirty'])],
-    'mini/gasketleak': ['mini', rim(['rim', 'seat', 'dirty'], 'gasketleak')],
-    'go/gasketleak': [['go', 'profcare'], rim(['seat'])],
-    'appartamento/under': ['rockettca', leak(['hook'], ['worn'])],
-    'ec260/gasketleak': [['stilosaman', 'dlstileak'], rim(['dose'])], 'ec685/gasketleak': [['dedicags', 'dldedleak'], rim(['dose'])], 'ec9155/gasketleak': [['arte', 'dlarteleak'], rim(['seat'])],
-    'kes6403/gasketleak': ['kes6403', rim(THREE)],
+    'bes920/gasketleak': ['BES920', rim(['seat', 'rim', 'damp', 'dose'])], 'bes920/under': ['BES920', leak(['often', 'anytank'], ['seat', 'rim', 'damp', 'dose'])],
+    'e24/gasketleak': ['e24', rim(['seat', 'dirty', 'rim'])], 'e24/under': ['e24', leak(['anytray', 'anytank'], ['seat', 'dirty', 'rim'])],
+    'silvia/gasketleak': ['silvia', rim(['wipe', 'brush'])], 'silvia/under': [['silvia', 'silviafoot'], leak(['over', 'hoses', 'anytank'], ['wipe', 'brush'])],
+    'anna/gasketleak': ['anna', rim(['seat', 'dose', 'rim', 'dirty'])], 'anna/under': ['anna', leak(['anytray', 'anytank'], ['seat', 'dose', 'rim', 'dirty'])],
+    'marax/gasketleak': ['maraxext', rim(['padlock', 'brush'])], 'marax/under': ['maraxext', leak(['often', 'anytank'], ['padlock', 'brush'], null, 0, DRYCORD)],
+    'bianca/gasketleak': ['biancaext', rim(['padlock', 'wipe', 'brush'])], 'bianca/under': ['biancaext', leak(['anytray', 'anytank'], ['padlock', 'wipe', 'brush'])],
+    'mini/gasketleak': ['mini', rim(['rim', 'seat', 'dirty'], 'gasketleak')], 'mini/under': ['mini', leak(['anytray', 'anytank'], ['rim', 'seat', 'dirty'], 'gasketleak')],
+    'go/gasketleak': [['go', 'profcare'], rim(['seat'])], 'go/under': [['go', 'profcare'], leak(['often', 'anytank'], ['seat'], null, 0, DRYCORD)],
+    'appartamento/gasketleak': ['rockettca', rim(['front'])], 'appartamento/under': ['rockettca', leak(['hook'], ['front'])],
+    'ec260/gasketleak': [['stilosaman', 'dlstileak'], rim(THREE)], 'ec260/under': [['stilosaman', 'dlstileak'], leak(['valve', 'anytray'], THREE)],
+    'ec685/gasketleak': [['ec685man', 'dldedleak'], rim(['seat', 'dose'])], 'ec685/under': [['ec685man', 'dldedleak'], leak(['over', 'anytank'], ['seat', 'dose'], null, 0, DRYCORD)],
+    'ec9155/gasketleak': [['arte', 'dlarteleak'], rim(['seat'])], 'ec9155/under': [['arte', 'dlarteleak'], leak(['often', 'anytank'], ['seat'], null, 0, DRYCORD)],
+    'kes6403/gasketleak': ['kes6403', rim(THREE)], 'kes6403/under': ['kes6403', leak(['often', 'anytank'], THREE)],
     'kes6551/gasketleak': ['kes6551', rim(['fine', 'dose', 'seat'])], 'kes6551/under': ['kes6551', leak(['own', 'tank'], ['fine', 'dose', 'seat'])],
     'bes450/noflow': ['BES450', noflow({ run: cup, flash: 1, scale: ['清洁除垢程序', 'clean and descale cycle'], hot: ['wand', ['按“热水”键，蒸汽棒出热水吗？', '蒸汽棒对着接水盘或杯子，小心烫伤。'], ['Press HOT WATER. Does hot water come out of the steam wand?', 'Point the wand into the drip tray or a cup and mind the heat.']] })],
     'bes500/noflow': ['BES500', noflow({ run: cup, scale: cycle })],
@@ -225,6 +243,32 @@
       coffee: coarser('noflow.coffee', ['咖啡粉换粗一点，少放一点，压轻一点，再做一杯。', '受潮结块的粉不要用。'], ['Use slightly coarser coffee, a little less of it, press more lightly and make another cup.', 'Do not use coffee that is damp or lumpy.'], 'basket'),
       basket: pin('scale'), scale: unscale('hand')
     })],
+    'ec685/noflow': ['ec685man', dry('tank', {
+      tank: look('tank', 'seat', ['noflow.tank'], ['水箱里有水，而且向下压到底了吗？', '往下压，水箱底部的阀门才会打开。'], ['Is there water in the tank, and is it pressed all the way down?', 'Pressing down opens the valves under the tank.'], [[...YES, 'keys'], [...NO, 'fill'], [...DUNNO, 'fill']]),
+      fill: attempt('tank', 'seat', ['noflow.tank'], ['把水箱加满，不要超过 MAX，装回去向下压到底，再按“单杯”键。', SPLASH[0]], ['Fill the tank, no higher than MAX, refit it, press it all the way down and press the 1-cup button.', SPLASH[1]], 'keys'),
+      keys: attempt('panel', 'lamps', ['noflow.keys'], ['等咖啡键的灯不再闪、一直亮着，再按“单杯”键。', '所有灯一起闪，就马上拔电，选“还是不出水”，联系 De\'Longhi 客服。'], ['Wait until the coffee button lights stop blinking and stay on, then press the 1-cup button.', 'If all the lights blink together, unplug at once, choose "Still nothing" and contact De\'Longhi support.'], 'bare'),
+      bare: bare('scale', ['按“单杯”键', 'press the 1-cup button'], 'noflow.coffee'),
+      coffee: coarser('noflow.coffee', ['咖啡粉换粗一点，少放一点，压轻一点，再做一杯。', '受潮结块的粉不要用。'], ['Use slightly coarser coffee, a little less of it, press more lightly and make another cup.', 'Do not use coffee that is damp or lumpy.'], 'basket'),
+      basket: pin('outlet'),
+      outlet: attempt('group', 'flush', ['noflow.outlet'], ['不放咖啡粉，按几次咖啡键，放掉约半升水，再做一杯。', '下面放一个大杯子。水很烫。'], ['Without any coffee in it, press the coffee button a few times to run through about half a litre of water. Then make another cup.', 'Put a large cup underneath. The water is very hot.'], 'scale'),
+      scale: unscale('hand')
+    })],
+    'silvia/noflow': ['silvia', dry('tank', {
+      tank: look('tank', 'tank', ['noflow.empty', 'noflow.hoses'], ['水箱里有水，而且两根水管都插在水里吗？', '掀开顶上的水箱盖就能看到。'], ['Is there water in the tank, and are both hoses in it?', 'Lift the lid on top of the machine to see.'], [[...YES, 'bare'], [...NO, 'fill'], [...DUNNO, 'fill']]),
+      fill: attempt('tank', 'tank', ['noflow.empty', 'noflow.hoses'], ['把水箱加满，两根水管都放进去，再按咖啡键。', SPLASH[0]], ['Fill the tank, put both hoses in it, then press the coffee switch.', SPLASH[1]], 'bare'),
+      bare: bare('prime', ['按咖啡键', 'press the coffee switch'], 'noflow.fine'),
+      coffee: coarser('noflow.fine', ['研磨调粗一点，再做一杯。', '水能正常流出，说明问题多半在咖啡粉或粉碗。'], ['Grind a little coarser and make another cup.', 'Water flowed without coffee, so the coffee or the basket is the likely reason.'], 'clean'),
+      prime: attempt('pump', 'knob', ['noflow.prime', 'noflow.airlock'], ['蒸汽棒下面放一个杯子，慢慢打开旋钮，只开咖啡键。蒸汽棒出水后关上旋钮，再看冲煮头。', '可能先喷出蒸汽和热水，手和脸离远一点。几秒后还没有水，就先关掉咖啡键。'], ['Put a cup under the wand, open the knob slowly and switch on only the coffee switch. Once water runs from the wand, close the knob and look at the group head.', 'Steam and hot water may spit out first, so keep clear. If no water comes within a few seconds, switch the coffee switch off.'], 'clean'),
+      clean: attempt('group', 'blind', ['noflow.dirt'], ['洗净粉碗，再用盲碗（没有孔的粉碗）反冲清洁一次冲煮头，然后再试。', '下面有完整步骤。水很烫。手册要求不要用刷子刷中间的分水网。'], ['Wash the basket, backflush the group head once with the blind basket, the one without holes, then try again.', 'The full steps are below. The water is very hot. The manual says not to brush the shower screen in the middle.'], 'hand', 'clean')
+    })],
+    'appartamento/noflow': ['rockettca', dry('light', {
+      light: alarm('panel', ['noflow.low'], ['正面的灯在快速闪吗？', 'TCA 款会闪洋红色。也看一眼水箱：没水或没放稳，就选“是”。'], ['Is the light on the front flashing quickly?', 'On the TCA version it flashes magenta. Look at the tank too. If it is empty or loose, answer "Yes".'], 'lever'),
+      fill: attempt('tank', 'seat', ['noflow.low', 'noflow.seat'], ['把水箱加满，用力压到底，再抬起拨杆。', '不要用蒸馏水。' + SPLASH[0]], ['Fill the tank, press it firmly all the way down, then lift the lever.', 'Do not use distilled water. ' + SPLASH[1]], 'lever'),
+      lever: attempt('group', 'flush', ['noflow.lever'], ['把拨杆放到底，再完全抬起来。', SPLASH[0]], ['Lower the lever fully, then lift it all the way up.', SPLASH[1]], 'bare'),
+      bare: bare('clean', lift, ['noflow.fine', 'noflow.full']),
+      coffee: coarser('noflow.fine', ['研磨调粗一点，少放一点粉，再做一杯。', '水能正常流出，说明问题多半在咖啡粉。'], ['Grind a little coarser, use less coffee and make another cup.', 'Water flowed without coffee, so the coffee is the likely reason.'], 'clean'),
+      clean: attempt('group', 'blind', ['noflow.foil'], ['反冲清洁一次冲煮头，再试。', '下面有完整步骤。水很烫，先把拨杆放到底，再慢慢取手柄。'], ['Backflush the group head once, then try again.', 'The full steps are below. The water is very hot. Put the lever fully down before you ease the portafilter off.'], 'hand', 'clean')
+    })],
     'ec9155/noflow': ['arte', dry('light', {
       light: alarm('panel', ['noflow.light'], ['缺水灯亮着吗？', '也看一眼水箱：没水或没放稳，就选“是”。'], ['Is the no-water light on?', 'Look at the tank too. If it is empty or loose, answer "Yes".'], 'circuit'),
       fill: attempt('tank', 'seat', ['noflow.tank'], ['取下水箱，加满，装回去，再轻轻往下压。然后冲煮一次。', '压下去，水箱底部的阀门才会打开。' + SPLASH[0]], ['Take the tank off, fill it, put it back and press it down lightly. Then run a coffee.', 'Pressing down opens the valve under the tank. ' + SPLASH[1]], 'circuit'),
@@ -273,8 +317,9 @@
     'ec260/steam': [['stilosaman', 'dlfroth'], steam({ milk: COLD('换刚从冰箱拿出来的低脂牛奶，再打一次。', 'Use low-fat milk straight from the fridge and try again.'), steps: {
       ready: ['boiler', 'wait', ['steam.ready'], ['把旋钮转到蒸汽，等 READY 灯亮，再打开蒸汽旋钮。', HOT[0]], ['Turn the main dial to steam, wait for the READY light, then open the steam dial.', HOT[1]]], open: OPEN,
       tip: unclog(['steam.dirty'], '关机、拔电并放凉。拧下奶泡器，再把喷嘴往下拉出来，用温水冲洗，用细针通开小孔。', 'Switch off, unplug and let it cool. Unscrew the frother, pull the nozzle down and off, rinse both in warm water and clear the holes with a pin.') } })],
-    'ec685/steam': [['dedicags', 'dlfroth'], steam({ milk: COLD('换刚从冰箱拿出来的脱脂或低脂牛奶，再打一次。', 'Use skimmed or low-fat milk straight from the fridge and try again.'), steps: {
-      ready: ['boiler', 'wait', ['steam.ready'], ['等咖啡键的灯不再闪，再把蒸汽旋钮转到蒸汽。', '刚开始出一点水是正常的，先放进空杯子里。'], ['Wait until the coffee buttons stop blinking, then turn the steam dial to steam.', 'A little water at first is normal. Let it run into an empty cup.']], open: OPEN,
+    'ec685/steam': [['ec685man', 'dlfroth'], steam({ milk: COLD('换刚从冰箱拿出来的脱脂或低脂牛奶，再打一次。', 'Use skimmed or low-fat milk straight from the fridge and try again.'), steps: {
+      setting: ['wand', 'knob', ['steam.setting'], ['把奶泡器上的小旋钮转到 CAPPUCCINO，再试。', '停在 HOT MILK 只会加热，不会起泡。没有这个小旋钮，就选“还是弱或没有”。'], ['Turn the small dial on the frother to CAPPUCCINO and try again.', 'On HOT MILK it only heats the milk. If yours has no such dial, choose "Still weak or none".']],
+      ready: ['boiler', 'wait', ['steam.ready'], ['按蒸汽键，等它的灯不再闪、一直亮着，再转开蒸汽旋钮。', '刚开始出一点水是正常的，先放进空杯子里。'], ['Press the steam button, wait until its light stops blinking and stays on, then open the steam dial.', 'A little water at first is normal. Let it run into an empty cup.']], open: OPEN,
       tip: unclog(['steam.dirty'], '关机、拔电并放凉。拧下奶泡器，再把喷嘴往下拉出来，用温水冲洗，用细针通开小孔。', 'Switch off, unplug and let it cool. Unscrew the frother, pull the nozzle down and off, rinse both in warm water and clear the holes with a needle.') } })],
     'ec9155/steam': [['arte', 'dlfroth'], steam({ steps: {
       ready: ['panel', 'lamps', ['steam.pick'], ['在面板上选蒸汽，看到蒸汽灯闪，再等几秒。', '灯闪表示正在出蒸汽。' + HOT[0]], ['Select steam on the panel, look for the flashing steam light and give it a few seconds.', 'Flashing means steam is on its way. ' + HOT[1]]],

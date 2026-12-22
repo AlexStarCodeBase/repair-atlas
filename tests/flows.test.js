@@ -25,7 +25,7 @@ for (const [key, f] of Object.entries(F.FLOWS)) {
 const f = F.flowOf('bes450', 'noflow'), long = [['tank', 'yes'], ['blink', 'yes'], ['reseat', 'flash']];
 ok(F.walk(f, long).at === 'hand' && /没检测到/.test(F.facts(f, long, 0).maybe), 'no water detected');
 const cut = F.walk(f, [['tank', 'yes'], ['blink', 'no'], ['reseat', 'flash']]); ok(cut.at === 'bare' && cut.trail.length === 2 && F.facts(f, cut.trail, 0).maybe === null, 'stale answer kept');
-ok(F.flowOf('ec685', 'noflow') === null && F.flowOf('', 'noflow') === null, 'flow used for a machine whose manual does not cover it');
+ok(F.flowOf('nosuch', 'noflow') === null && F.flowOf('', 'noflow') === null, 'flow used for an unknown machine');
 // Links: known kinds, both languages, a source for each manual named, and nothing unchecked gets out.
 ok(!COFFEE.MODELS.some(m => CAR.modelOf(m.id)), 'a coffee machine and a car share an id');
 for (const [id, r] of Object.entries(R.LINKS)) {
@@ -43,16 +43,17 @@ const mx = F.flowOf('marax', 'steam'); ok(F.walk(mx, [['gauge', 'yes']]).at === 
 ok(F.whyOf(F.flowOf('ec685', 'steam'), 'open')[0].src === 'dlfroth' && R.link4('steam.open', ['arte', 'dlfroth']).page === null && R.link4('steam.open', 'arte') === null, 'second source');
 // No water: a high gauge on the Anna points to the coffee, not the tank; the Silvia manual gives too little to go on.
 const a = F.flowOf('anna', 'noflow'); ok(F.walk(a, [['gauge', 'high']]).at === 'coffee' && F.walk(a, [['gauge', 'unsure']]).at === 'tank' && /service centre/.test(F.facts(a, [['gauge', 'high'], ['coffee', 'no']], 1).maybe), 'Anna gauge');
-ok(['silvia', 'appartamento', 'ec685'].every(m => !F.flowOf(m, 'noflow')), 'no-water check without a manual that covers it');
+ok(COFFEE.MODELS.every(m => ['noflow', 'steam', 'gasketleak', 'under'].every(p => F.flowOf(m.id, p))), 'a coffee machine is missing one of the four checks');
+// Advice that is not from the model's own maker is marked, and what comes from its manual is not.
+const why = (m, p, k) => F.whyOf(F.flowOf(m, p), k); ok(why('marax', 'under', 'anytank').every(w => w.general) && why('marax', 'gasketleak', 'padlock').every(w => !w.general && w.page) && why('silvia', 'under', 'hoses').map(w => w.general).join() === 'false,true', 'general advice not marked');
+ok(!/分水网刷|刷净分水网/.test(JSON.stringify(F.flowOf('silvia', 'noflow').nodes)) && F.flowOf('silvia', 'noflow').nodes.clean.list === 'clean', 'the Silvia manual says not to brush the screen');
 // Machines that must be descaled by a technician are never told to do it in a check.
-ok(['marax', 'bianca', 'mini'].every(m => ['noflow', 'steam'].every(p => !Object.values(F.flowOf(m, p).nodes).some(n => n.list === 'descale'))), 'owner sent to descale');
-// Leaks. Water near the plug stops the check before anything is touched, and a machine is included only where its maker names a cause.
+ok(['marax', 'bianca', 'mini', 'appartamento', 'silvia'].every(m => ['noflow', 'steam'].every(p => !Object.values(F.flowOf(m, p).nodes).some(n => n.list === 'descale'))), 'owner sent to descale');
+// Leaks. Water near the plug stops the check before anything is touched.
 const has = id => COFFEE.MODELS.filter(m => F.flowOf(m.id, id)).map(m => m.id);
-ok(has('gasketleak').length === 15 && ['silvia', 'marax', 'bianca', 'appartamento'].every(m => !has('gasketleak').includes(m)), 'which machines have the handle leak check', has('gasketleak').join());
-ok(has('under').join() === 'bes450,bes500,bes870,bes878,bes880,appartamento,kes6551', 'which machines have the check for water underneath', has('under').join());
 for (const m of has('under')) {
   const u = F.flowOf(m, 'under'); ok(u.start === 'wet' && ['yes', 'unsure'].every(a => F.walk(u, [['wet', a]]).at === 'stop') && F.walk(u, [['wet', 'no']]).at === 'where', m, 'a wet plug must stop the check first');
-  ok(/拔电/.test(u.nodes.where.zh[0]) && /不要再插电/.test(F.facts(u, [['wet', 'no'], ['where', 'base'], ...Object.keys(u.nodes).filter(k => u.nodes[k].kind === 'do' && ['tank', 'own', 'full', 'hook'].includes(k)).map(k => [k, 'no']), ['paper', 'no']], 0).maybe), m, 'inside leak must end with the machine unplugged');
+  ok(/拔电/.test(u.nodes.where.zh[0]) && /不要再插电/.test(F.facts(u, [['wet', 'no'], ['where', 'base'], ...Object.keys(u.nodes).filter(k => u.nodes[k].kind === 'do' && ['tank', 'own', 'full', 'hook', 'anytank', 'valve', 'anytray', 'often', 'over', 'hoses'].includes(k)).map(k => [k, 'no']), ['paper', 'no']], 0).maybe), m, 'inside leak must end with the machine unplugged');
 }
 ok(F.walk(F.flowOf('bes450', 'under'), [['wet', 'no'], ['where', 'wand']]).at === 'purge' && F.walk(F.flowOf('bes500', 'under'), [['wet', 'no'], ['where', 'wand']]).at === 'goto:wanddrip', 'wand branch');
 ok(has('gasketleak').filter(m => F.flowOf(m, 'gasketleak').nodes.renew).join() === 'bes870,bes880,mini', 'gasket change offered where the maker does not show it');

@@ -18,12 +18,15 @@
   src('stilosa', 'De\'Longhi: EC260BK', 'https://www.delonghi.com/en-us/stilosa-espresso-machine/p/EC260BK');
   src('stilosaman', 'De\'Longhi: EC260 manual', 'https://m.media-amazon.com/images/I/D1obreWCzPL.pdf');
   src('stilosarev', 'Coffeeness: Stilosa review', 'https://www.coffeeness.de/en/delonghi-stilosa-review/');
-  src('arte', 'EC9155 manual (manuals.plus copy)', 'https://manuals.plus/m/bd338e4f6fbaa2e717f3b3afb65bf951280785a899fd11d3cd751f8046c2e34c');
+  src('ec685man', 'De\'Longhi: EC685 manual (retailer copy)', 'https://bomba.md/public/instruction/31/1082631/ibric-delonghi-ec685r.pdf');
+  src('arte', 'De\'Longhi: EC9155 manual', 'https://dls.delonghigroup.com/files/docs/5/EN-5713250632.pdf');
+  src('artequick', 'De\'Longhi: EC9155 quick guide', 'https://dls.delonghigroup.com/files/docs/5/A1-5713250644.pdf');
   src('artespec', 'De\'Longhi: EC9155', 'https://delonghi.com/en/p/EC9155.W');
   src('arterev', 'Coffeeness: Specialista Arte review', 'https://www.coffeeness.de/en/delonghi-la-specialista-arte-review');
   src('e24', 'Gaggia: Classic E24 manual', 'https://www.gaggia.com/app/uploads/2023/10/6420-010-43466-MANUAL-GAG.-CLASSIC-E24-USA-Rev-00-6.pdf');
   src('e24spec', 'Whole Latte Love: Classic E24', 'https://www.wholelattelove.com/collections/gaggia/products/gaggia-classic-e24');
   src('silvia', 'Rancilio: Silvia manual', 'https://cdn.shopify.com/s/files/1/0654/9015/7800/files/Silvia.pdf');
+  src('silviafoot', 'Whole Latte Love: Silvia leaks underneath', 'https://wiki.wholelattelove.com/Template:Troubleshooting-Rancilio-Silvia-Foot-Leak');
   src('silviaspec', 'Seattle Coffee Gear: Silvia', scg + 'products/rancilio-silvia-espresso-machine');
   src('anna', 'Lelit: Anna manual', ws + 'LELIT_ANNA_Manual_Espresso_Machine_Instruction_Manual.pdf');
   src('annaspec', 'Seattle Coffee Gear: Anna', scg + 'collections/lelit/products/lelit-anna-espresso-machine');
@@ -201,6 +204,8 @@
     { id: 'silvia', brand: 'Rancilio', name: 'Silvia', code: 'Silvia', heat: 'single', pf: '58 mm', tank: '2 L', grinder: 0, gauge: 0, steam: 'knob', valve: true, ctl: 'switch', specs: ['silvia', 'silviaspec'], home: 1, kb: [
       E('noheat', 'silvia', ['Silvia 不加热', '手册给出的原因是安全温控器动作了，需要复位。手册写明，复位只能由合格的技术人员做。', ['看橙色加热灯。绿灯亮、橙灯一直不亮，水也是凉的，再往下做。', '检查水箱有水，蒸汽开关和热水开关都关着。', '关机，拔掉电源，等机器完全放凉。不要自己拆杯架去复位。', '联系维修人员，告诉对方可能是安全温控器跳了，并请对方检查过热的原因。']],
         ['Silvia does not heat', 'The manual points to a tripped safety thermostat that needs resetting. It says only a qualified technician should do that.', ['Look at the orange heating light. Continue only if green is on, orange never comes on and the water is cold.', 'Check the tank has water and that the steam and hot water switches are off.', 'Switch off, unplug and let it cool completely. Do not take the cup tray off to reset it yourself.', 'Call a technician. Mention that the safety thermostat may have tripped and ask them to find out why it overheated.']], { keep: 1 }),
+      E('clean', 'silvia', ['冲煮头反冲清洁', '用盲碗（没有孔的粉碗）和咖啡机清洁剂，把冲煮头里的咖啡油冲出来。水很烫，动作要慢。', ['不装手柄，按咖啡键放一点水，再关掉。', '用刷子刷净冲煮头里的密封圈。手册要求不要刷分水网。', '手柄换上盲碗，加清洁剂，锁上冲煮头。', '打开咖啡键 5 秒，关掉等 10 秒。重复到接水盘里的水变清。', '取下手柄和盲碗冲净，装回去，再用同样的办法冲几次清水。', '倒空接水盘。粉碗也用热水洗净。']],
+        ['Backflush the group head', 'A blind basket, the one without holes, and espresso machine cleaner push coffee oils out of the group. The water is hot, so go slowly.', ['With no portafilter on, run a little water with the coffee switch, then switch it off.', 'Brush the gasket inside the group head clean. The manual says not to brush the shower screen.', 'Fit the blind basket, add the cleaner and lock the portafilter in.', 'Switch the coffee switch on for 5 seconds, then off for 10. Repeat until the water in the drip tray is clear.', 'Take the portafilter and blind basket off, rinse them, refit them and do the same a few times with water only.', 'Empty the drip tray and wash the coffee basket in hot water.']], { hot: 1 }),
       E('buttons', 'silvia', ['两个指示灯怎么看', 'Silvia 只有两个灯。', ['绿灯：已通电。', '橙灯：锅炉正在加热。灭了表示到温度了，之后会时亮时灭，属正常。', '绿灯不亮：检查总开关、插头和水箱。', '绿灯亮、橙灯一直不亮而且水是凉的，看“Silvia 不加热”。']],
         ['What the two lights mean', 'Silvia has only two lights.', ['Green: power is on.', 'Orange: the boiler is heating. It goes off at temperature and cycles on and off, which is normal.', 'Green off: check the main switch, plug and tank.', 'Green on, orange never on and water cold: see "Silvia does not heat".']])] },
     { id: 'anna', brand: 'Lelit', name: 'Anna', code: 'PL41TEM', heat: 'single', pf: '57 mm', tank: '2.7 L', grinder: 0, gauge: 1, steam: 'knob', valve: true, ctl: 'pid', specs: ['anna', 'annaspec'], home: 1, kb: [

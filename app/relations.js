@@ -9,8 +9,8 @@
   // tech = the day a technician confirmed it. None so far.
   const D = '2026-12-22', link = (type, from, to, zh, en, at, more) => Object.assign({ type, from, to, zh, en, at, checked: D, tech: null }, more);
   const LINKS = {
-    'noflow.tank': link('causes', 'tank', 'group', '水箱空了或没压到底，冲煮头就没有水。', 'An empty or badly seated tank leaves the group head without water.', { BES450: 18, BES500: 18, BES870: 28, BES878: 23, BES880: 27, BES920: 27, go: 34, arte: '§10' }),
-    'noflow.empty': link('causes', 'tank', 'group', '水箱没水，冲煮头就不出水。', 'With no water in the tank, the group head stays dry.', { e24: 24, anna: 14, stilosaman: 12 }),
+    'noflow.tank': link('causes', 'tank', 'group', '水箱空了或没压到底，冲煮头就没有水。', 'An empty or badly seated tank leaves the group head without water.', { BES450: 18, BES500: 18, BES870: 28, BES878: 23, BES880: 27, BES920: 27, go: 34, arte: '§10', ec685man: 13 }),
+    'noflow.empty': link('causes', 'tank', 'group', '水箱没水，冲煮头就不出水。', 'With no water in the tank, the group head stays dry.', { e24: 24, anna: 14, stilosaman: 12, silvia: 15 }),
     'noflow.air': link('causes', 'pump', 'group', '水泵里有气泡时，可能暂时抽不上水。', 'An air bubble can keep the pump from drawing water for a while.', { e24: 17 }),
     'noflow.boiler': link('causes', 'boiler', 'group', '打完蒸汽，锅炉可能空了，冲煮头就不出水。', 'Steaming can empty the boiler and leave the group head dry.', { go: 34 }),
     'noflow.refill': link('supplies', 'boiler', 'group', '打完蒸汽后要补水，机器里的水路才能恢复。', 'After steaming, the machine needs refilling to get its water path back.', { anna: 12 }),
@@ -20,53 +20,77 @@
     'noflow.dirty': link('causes', 'gasket', 'group', '分水网脏了，也会让咖啡出不来。', 'A dirty shower screen can also stop the coffee.', { e24: 24 }),
     'noflow.flash': link('signals', 'panel', 'tank', '按键灯快速闪 6 下，表示机器没检测到水箱里的水。', 'Six quick flashes mean the machine detects no water in the tank.', { BES450: 10 }),
     'noflow.heat': link('causes', 'boiler', 'group', '还没热好时，冲煮头可能不出水。', 'Before it has heated up, the group head may stay dry.', { BES870: 28, BES920: 27 }),
-    'noflow.coffee': link('causes', 'porta', 'group', '粉太细、太多，或粉碗堵了，水就过不去。', 'Coffee that is too fine or too much, or a blocked basket, holds the water back.', { BES450: 18, BES500: 18, BES870: 28, BES878: 23, BES880: 27, BES920: 28, stilosaman: 13, arte: '§10', kes6551: '15–16' }),
+    'noflow.coffee': link('causes', 'porta', 'group', '粉太细、太多，或粉碗堵了，水就过不去。', 'Coffee that is too fine or too much, or a blocked basket, holds the water back.', { BES450: 18, BES500: 18, BES870: 28, BES878: 23, BES880: 27, BES920: 28, stilosaman: 13, arte: '§10', kes6551: '15–16', ec685man: '13–14' }),
     'noflow.split': link('supplies', 'tank', 'group', '热水和冲煮头都用水箱里的水。比较两边能缩小范围，但不能确定是哪个零件坏了。', 'Hot water and the group head both draw on the tank. Comparing them narrows things down but does not prove which part failed.', {}, { general: 'flow' }),
     'noflow.screen': link('part_of', 'gasket', 'group', '分水网装在冲煮头里，会沾上咖啡渣。', 'The shower screen sits in the group head and collects coffee grounds.', { BES450: 16, BES500: 17, BES870: 26, BES878: 22, BES920: 24 }),
-    'noflow.scale': link('causes', 'boiler', 'group', '该除垢却没除，也会让冲煮头不出水。', 'Overdue descaling can also stop water at the group head.', { BES450: 18, BES500: 18, BES870: 28, BES878: 23, BES880: 27, stilosaman: 12, arte: '§10', kes6403: 14, kes6551: '15–16' }),
+    'noflow.scale': link('causes', 'boiler', 'group', '该除垢却没除，也会让冲煮头不出水。', 'Overdue descaling can also stop water at the group head.', { BES450: 18, BES500: 18, BES870: 28, BES878: 23, BES880: 27, stilosaman: 12, arte: '§10', kes6403: 14, kes6551: '15–16', ec685man: 13 }),
     'noflow.light': link('signals', 'panel', 'tank', '水箱灯或缺水灯报警，表示水箱空了或没装好。', 'A tank or no-water light warning means the tank is empty or not fitted properly.', { maraxext: 21, arte: '§2', kes6403: 15, kes6551: 18 }),
-    'noflow.low': link('signals', 'panel', 'tank', '缺水提示出现，表示水箱没水了。', 'The low-water warning means the tank is empty.', { biancaext: 29, mini: 20 }),
-    'noflow.basket': link('causes', 'porta', 'group', '粉碗脏了或小孔堵了，咖啡就很难流出来。', 'A dirty basket or blocked holes hold the coffee back.', { stilosaman: 12, arte: '§10', kes6403: 14 }),
+    'noflow.low': link('signals', 'panel', 'tank', '缺水提示出现，表示水箱没水了。', 'The low-water warning means the tank is empty.', { biancaext: 29, mini: 20, rockettca: 67 }),
+    'noflow.basket': link('causes', 'porta', 'group', '粉碗脏了或小孔堵了，咖啡就很难流出来。', 'A dirty basket or blocked holes hold the coffee back.', { stilosaman: 12, arte: '§10', kes6403: 14, ec685man: 13 }),
     'noflow.oils': link('causes', 'group', 'group', '冲煮头堵了，咖啡就出不来，或只滴几滴。', 'A clogged group head stops the coffee or lets only drops through.', { maraxext: 22, biancaext: 28 }),
     'noflow.blind': link('signals', 'gauge', 'group', '装上盲碗后压力能到 9 bar，说明机器工作正常。', 'If the gauge reaches 9 bar with the blind basket in, the machine itself is working.', { maraxext: 22 }),
     'noflow.paddle': link('causes', 'group', 'group', '冲煮头上的木拨片要推到最右，水才能通过。', 'The paddle on the group has to be fully to the right for water to pass.', { biancaext: 26 }),
     'noflow.dry': link('causes', 'pump', 'group', '水泵里没有水，就抽不上水，要先给它灌水。', 'A pump that has run dry cannot draw water until it is primed.', { kes6551: 19 }),
     'noflow.circuit': link('signals', 'panel', 'boiler', '只有 OK 灯亮着，表示机器里的水路空了，要先补水。', 'When OK is the only light on, the water path inside is empty and needs filling.', { arte: '§10' }),
     'noflow.wand': link('causes', 'wand', 'panel', '蒸汽棒堵了，水箱灯也会一直闪。', 'A blocked steam wand can also keep the water light blinking.', { kes6403: 15 }),
+    'noflow.fine': link('causes', 'porta', 'group', '咖啡粉太细，咖啡就流得很慢。', 'Coffee ground too fine makes it run very slowly.', { silvia: 15, rockettca: 67 }),
+    'noflow.full': link('causes', 'porta', 'group', '粉放得太多，咖啡也会流得很慢。', 'Too much coffee in the basket also slows it down.', { rockettca: 67 }),
+    'noflow.foil': link('causes', 'gasket', 'group', '分水网堵了，咖啡会流得很慢，要反冲或拆下来洗。', 'A blocked shower screen slows the coffee. It needs a backflush, or taking off and washing.', { rockettca: 67 }),
+    'noflow.dirt': link('causes', 'group', 'group', '粉碗和冲煮头不干净，咖啡会流得很慢。', 'A dirty basket or group head makes the coffee run slowly.', { silvia: 15 }),
+    'noflow.hoses': link('near', 'tank', 'tank', '两根水管都要插进水箱里。', 'Both hoses have to sit inside the tank.', { silvia: 8 }),
+    'noflow.prime': link('operates', 'pump', 'group', '久放以后要重新引水：打开旋钮、开水泵，等蒸汽棒出水，再让冲煮头放水。', 'After a long rest the machine has to be primed: open the knob, run the pump until water leaves the wand, then run the group head.', { silvia: 7 }),
+    'noflow.airlock': link('causes', 'pump', 'group', '水箱用干过，水泵里可能有空气，就抽不上水。', 'If the tank ran dry, air in the pump can stop it drawing water.', {}, { general: 'flow' }),
+    'noflow.seat': link('operates', 'tank', 'group', '水箱要用力压到底，底部的接口才会接通。', 'The tank has to be pressed firmly down so the valve underneath connects.', { rockettca: 64 }),
+    'noflow.lever': link('operates', 'group', 'group', '拨杆抬起后才会出水。机器在省电状态时，抬起再放下一次就能唤醒。', 'Water runs only with the lever raised. If the machine is in economy mode, raising and lowering the lever wakes it.', { rockettca: 67 }),
+    'noflow.keys': link('signals', 'panel', 'boiler', '咖啡键的灯在闪，表示还在加热；一直亮着才能做咖啡。', 'Blinking coffee buttons mean it is still heating. It can brew once they stay on.', { ec685man: 7 }),
+    'noflow.outlet': link('causes', 'group', 'group', '机器的出水口堵了，也会做不出咖啡。', 'A blocked outlet on the machine can also stop the coffee.', { ec685man: 14 }),
     'steam.milk': link('causes', 'wand', 'wand', '蒸汽有力，奶泡也会受牛奶和喷嘴位置影响。', 'Even with strong steam, the milk and the position of the tip affect the foam.', { BES450: 12, BES500: 13, BES870: 20, BES878: 17, BES880: 21, BES920: 21, e24: 24, kes6403: 8 }),
     'steam.tank': link('causes', 'tank', 'wand', '水箱空了或没装到位，蒸汽会变小或没有。', 'An empty or badly seated tank can leave you with little or no steam.', { BES450: 19, BES500: 19, BES870: 30, BES878: 24, BES880: 28 }),
     'steam.empty': link('causes', 'tank', 'wand', '水箱没水，就不会有蒸汽。', 'With no water in the tank there is no steam.', { silvia: 15, anna: 14, kes6551: 17 }),
     'steam.boiler': link('causes', 'boiler', 'wand', '打蒸汽会用掉锅炉里的水。锅炉空了，就没有蒸汽。', 'Steaming uses up the water in the boiler. Once it is empty, there is no steam.', { e24: 19, go: 34 }),
     'steam.heat': link('causes', 'boiler', 'wand', '机器没热到位，蒸汽会很小或没有。', 'Until the machine is hot enough, steam is weak or missing.', { BES450: 19, BES500: 19, BES870: 30, BES878: 24, BES880: 28, kes6403: 14 }),
-    'steam.ready': link('signals', 'boiler', 'wand', '机器要先加热到蒸汽温度，才能打蒸汽。', 'The machine has to reach steam temperature before you use the wand.', { BES920: 27, e24: 19, silvia: 10, anna: 12, go: 29, stilosaman: 9, dedicags: '5–6', kes6551: 10 }),
+    'steam.ready': link('signals', 'boiler', 'wand', '机器要先加热到蒸汽温度，才能打蒸汽。', 'The machine has to reach steam temperature before you use the wand.', { BES920: 27, e24: 19, silvia: 10, anna: 12, go: 29, stilosaman: 9, dedicags: '5–6', kes6551: 10, ec685man: 8 }),
     'steam.rest': link('causes', 'boiler', 'wand', '连续冲煮或打奶后，蒸汽压力会暂时变低。', 'After a lot of brewing or steaming, steam pressure drops for a while.', { rockettca: 68 }),
     'steam.tip': link('causes', 'wand', 'wand', '喷嘴的小孔堵了，蒸汽就会变弱。', 'Blocked holes in the tip make the steam weak.', { BES450: 16, BES500: 16, BES870: 26, BES878: 22, BES880: 25, BES920: 24, e24: 24, silvia: 15, anna: 14, go: 34, rockettca: 68, maraxext: 23, biancaext: 28, mini: 27, kes6403: 14, kes6551: 17 }),
     'steam.tool': link('near', 'tank', 'wand', '清洁工具放在水箱下面。', 'The cleaning tool is kept under the water tank.', { BES450: 16, BES500: 16 }),
     'steam.scale': link('causes', 'boiler', 'wand', '该除垢却没除，蒸汽也会变弱。', 'Overdue descaling can also weaken the steam.', { BES450: 19, BES500: 19, BES870: 30, BES878: 24, BES880: 28, kes6403: 14, kes6551: 17 }),
-    'steam.cold': link('causes', 'wand', 'wand', '牛奶不够凉，奶泡就打不好。', 'Milk that is not cold enough will not foam well.', { stilosaman: 13, dedicags: '7–8', kes6551: 17 }),
+    'steam.cold': link('causes', 'wand', 'wand', '牛奶不够凉，奶泡就打不好。', 'Milk that is not cold enough will not foam well.', { stilosaman: 13, dedicags: '7–8', kes6551: 17, ec685man: 14 }),
     'steam.open': link('causes', 'knob', 'wand', '蒸汽旋钮没开到最大，奶就打不起泡。', 'Milk will not froth if the steam dial is not fully open.', { dlfroth: 'web' }),
     'steam.pick': link('causes', 'panel', 'wand', '没有选蒸汽功能，奶就打不起泡。', 'Milk will not froth if the steam function is not selected.', { dlfroth: 'web' }),
-    'steam.dirty': link('causes', 'wand', 'wand', '喷嘴上有干掉的牛奶，奶就打不起泡。', 'Dried milk on the nozzle stops the milk from frothing.', { stilosaman: 13, dlfroth: 'web' }),
+    'steam.dirty': link('causes', 'wand', 'wand', '喷嘴上有干掉的牛奶，奶就打不起泡。', 'Dried milk on the nozzle stops the milk from frothing.', { stilosaman: 13, dlfroth: 'web', ec685man: 14 }),
+    'steam.setting': link('causes', 'wand', 'wand', '奶泡器的旋钮停在 HOT MILK，只会加热牛奶，不会起泡。', 'With the frother set to HOT MILK, the milk gets hot but does not foam.', { ec685man: 14 }),
     'steam.gauge': link('signals', 'gauge', 'wand', '蒸汽压力表没有压力，就没有蒸汽。有压力却没蒸汽，先查喷嘴。', 'No pressure on the steam gauge means no steam. Pressure but no steam points to the tip.', { maraxext: 23 }),
     'steam.press': link('signals', 'gauge', 'wand', '左边的压力表显示蒸汽锅炉的压力，出厂时约 2 bar。', 'The left gauge shows the steam boiler pressure, about 2 bar as set at the factory.', { mini: 24 }),
     'steam.warm': link('signals', 'gauge', 'boiler', '屏幕显示“Ok”，压力表约 1–1.2 bar，才算热好。', 'It is hot once the display says "Ok" and the gauge reads about 1–1.2 bar.', { biancaext: 16 }),
     'steam.lamp': link('signals', 'panel', 'boiler', '红灯一直亮，表示机器热好了。', 'A steady red light means the machine is hot.', { mini: 25 }),
     'steam.off': link('causes', 'panel', 'wand', '蒸汽锅炉可以在设置里关掉。关了就没有蒸汽。', 'The steam boiler can be switched off in the settings. With it off, there is no steam.', { biancaext: 19 }),
     // Leaks. leak.power and leak.inside say why to stop, not what is broken.
-    'leak.power': link('signals', 'power', 'power', '电源线和插头不能沾水，否则可能触电。', 'The cord and plug must stay dry, or you could get a shock.', { BES450: 17, BES500: 17, BES870: 27, BES878: 22, BES880: 25, kes6551: 3, rockettca: 44 }),
+    'leak.power': link('signals', 'power', 'power', '电源线和插头不能沾水，否则可能触电。', 'The cord and plug must stay dry, or you could get a shock.', { BES450: 17, BES500: 17, BES870: 27, BES878: 22, BES880: 25, kes6551: 3, rockettca: 44, silvia: 5, BES920: 2, e24: 10, anna: 10, biancaext: 8, mini: 3, kes6403: 3, stilosaman: 3 }),
     'leak.inside': link('signals', 'shell', 'tray', '接水盘外面有水，就要先关机、拔电，再找是哪里漏。', 'Water outside the drip tray means switching off and unplugging before you look for the leak.', {}, { general: 'tray' }),
-    'leak.seat': link('causes', 'porta', 'gasket', '手柄没有拧到位，咖啡就会从边上漏出来。', 'If the portafilter is not turned fully into place, coffee leaks out around the edge.', { BES450: 18, BES500: 19, BES870: 29, BES878: 24, BES880: 28, BES920: 30, e24: 24, anna: 14, mini: 27, kes6403: 14, kes6551: 15, dlarteleak: 'web', profcare: 'web' }),
-    'leak.rim': link('causes', 'porta', 'gasket', '粉碗边上有咖啡粉，就压不严。', 'Coffee on the rim of the basket keeps it from sealing.', { BES450: 18, BES500: 19, BES870: 29, BES878: 24, BES880: 28, BES920: 30, e24: 24, anna: 14, mini: 27, kes6403: 14 }),
+    'leak.seat': link('causes', 'porta', 'gasket', '手柄没有拧到位，咖啡就会从边上漏出来。', 'If the portafilter is not turned fully into place, coffee leaks out around the edge.', { BES450: 18, BES500: 19, BES870: 29, BES878: 24, BES880: 28, BES920: 30, e24: 24, anna: 14, mini: 27, kes6403: 14, kes6551: 15, dlarteleak: 'web', profcare: 'web', stilosaman: 12, ec685man: 13, arte: '§10' }),
+    'leak.rim': link('causes', 'porta', 'gasket', '粉碗边上有咖啡粉，就压不严。', 'Coffee on the rim of the basket keeps it from sealing.', { BES450: 18, BES500: 19, BES870: 29, BES878: 24, BES880: 28, BES920: 30, e24: 24, anna: 14, mini: 27, kes6403: 14, stilosaman: 13 }),
     'leak.dose': link('causes', 'porta', 'gasket', '粉放得太多，咖啡会从手柄边上漏出来。', 'Too much coffee in the basket makes it leak around the edge.', { BES450: 18, BES500: 19, BES870: 29, BES878: 24, BES880: 28, BES920: 30, anna: 14, kes6403: 14, kes6551: 15, dlstileak: 'web', dldedleak: 'web' }),
     'leak.fine': link('causes', 'porta', 'gasket', '咖啡粉太细，也会从手柄边上漏出来。', 'Coffee ground too fine can also leak around the edge.', { kes6551: 15 }),
     'leak.damp': link('causes', 'porta', 'gasket', '粉碗边或手柄的卡脚是湿的，手柄就容易松。', 'A wet basket rim or wet lugs let the portafilter slip loose.', { BES920: 30 }),
     'leak.dirty': link('causes', 'gasket', 'group', '密封圈脏了，手柄边上就会漏。', 'A dirty gasket lets water out around the portafilter.', { e24: 24, anna: 14, mini: 27 }),
-    'leak.worn': link('causes', 'gasket', 'group', '密封圈用久了会变硬、磨损，水就从手柄边上漏出来。', 'The gasket hardens and wears with use, and then water leaks around the portafilter.', { BES870: 29, BES880: 28, anna: 14, mini: 27, rockettca: 67, profcare: 'web' }, { general: 'gasket' }),
+    'leak.worn': link('causes', 'gasket', 'group', '密封圈用久了会变硬、磨损，水就从手柄边上漏出来。', 'The gasket hardens and wears with use, and then water leaks around the portafilter.', { BES870: 29, BES880: 28, anna: 14, mini: 27, rockettca: 67, profcare: 'web', stilosaman: 12, ec685man: 13, arte: '§10' }, { general: 'gasket' }),
     'leak.tank': link('causes', 'tank', 'shell', '水箱没压到底，就会漏水。', 'A tank that is not pushed fully into place leaks.', { BES450: 19, BES500: 20, BES870: 32, BES878: 25, BES880: 29, kes6551: 16 }),
     'leak.own': link('signals', 'tray', 'tray', '机器用完会自己往接水盘排水，这是正常的。接水盘满了或没推到底，水就会流到外面。', 'The machine drains some water into the drip tray after use, which is normal. If the tray is full or not pushed in, that water ends up outside.', { BES500: 20, BES870: 32, BES880: 29, kes6551: 16 }),
     'leak.tray': link('causes', 'tray', 'shell', '接水盘没推到底，水会流进底座前面，再流到机器外面。', 'If the drip tray is not pushed fully in, water runs into the front of the base and out of the machine.', { rockettca: 65 }),
     'leak.full': link('supplies', 'group', 'tray', '冲煮和冲洗的水会流进接水盘，所以每天都要倒。', 'Water from brewing and rinsing collects in the drip tray, so it needs emptying every day.', {}, { general: 'tray' }),
     'leak.purge': link('causes', 'wand', 'shell', '手动冲洗蒸汽棒会喷出水。没对准接水盘，水就落在台面上。', 'Flushing the wand by hand lets out water. If it is not over the drip tray, that water lands on the counter.', { BES450: 19 }),
+    // General advice for machines whose own manual does not list the cause; the page says so. See link4.
+    'leak.anypower': link('signals', 'power', 'power', '水和电碰到一起很危险，所以要先看插头和电源线。', 'Water and electricity are dangerous together, so look at the plug and cord first.', {}, { general: 'bottom' }),
+    'leak.anytank': link('causes', 'tank', 'shell', '水箱有裂缝或没放稳，水就会流到机器下面。', 'A cracked or badly seated tank lets water run under the machine.', {}, { general: 'bottom' }),
+    'leak.anytray': link('causes', 'tray', 'shell', '接水盘满了或没推到底，水会流到台面上。', 'A full drip tray, or one that is not pushed in, lets water out onto the counter.', {}, { general: 'bottom' }),
+    'leak.anydirty': link('causes', 'gasket', 'group', '分水网脏了或堵了，水会从手柄边上挤出来。', 'A dirty or blocked shower screen pushes water out around the portafilter.', {}, { general: 'leak' }),
+    'leak.over': link('causes', 'tray', 'shell', '接水盘满了，水会流到机器下面。', 'A full drip tray lets water run under the machine.', { silvia: 15, rockettca: 68, ec685man: 10 }),
+    'leak.often': link('operates', 'tray', 'tray', '接水盘要经常倒。', 'The drip tray needs emptying often.', { go: 30, maraxext: 24, BES920: 24, kes6403: 11, arte: '§10' }),
+    'leak.valve': link('causes', 'tank', 'shell', '水箱底部的阀门脏了或结了水垢，拿起来时就会漏水。', 'A dirty or scaled valve under the tank makes it leak when you carry it.', { stilosaman: 12 }),
+    'leak.hoses': link('causes', 'tank', 'shell', '回水管没放在水箱里，水就会流到机器下面。', 'If the return hose is not inside the tank, its water ends up under the machine.', { silviafoot: 'web' }),
+    'leak.fit': link('operates', 'porta', 'gasket', '手柄拧到说明书写的位置，才算装好。', 'The portafilter is only fitted properly once it reaches the position the manual gives.', { maraxext: 10, biancaext: 16, rockettca: 55 }),
+    'leak.wipe': link('operates', 'porta', 'gasket', '每次装粉后，要擦掉粉碗边上的咖啡粉。', 'After filling the basket, wipe loose coffee off its rim every time.', { silvia: 9, biancaext: 16 }),
+    'leak.brush': link('operates', 'gasket', 'group', '冲煮头里的密封圈要定期刷干净。', 'The gasket in the group head needs brushing clean regularly.', { silvia: 11, maraxext: 19, biancaext: 27 }),
     // Cars that will not start. See cars-flows.js.
     'nostart.turn': link('signals', 'engine', 'battery', '发动机不转或转得很慢，先查钥匙和电瓶。转得动却着不了，先查燃油。', 'If the engine does not turn, or turns slowly, look at the key and the battery first. If it turns but does not start, look at the fuel.', { camry: 557, rav4: 470, corolla: 354, lexrx: 508, tacoma: 602, mdx: 696, crv: ['hcheck'], civic: ['civcheck'], accord: ['acccheck'], sportage: ['kturn'] }),
     'nostart.click': link('signals', 'battery', 'engine', '启动时快速咔哒响，多半是电瓶电量不足。', 'Rapid clicking usually means the battery is low on charge.', {}, { general: 'aaa' }),
@@ -102,12 +126,15 @@
     'tpms.drive': link('operates', 'dash', 'tire', '充好气后，灯要等系统重新收到正确的胎压才会灭。', 'After filling, the light goes off only once the system has read the right pressures again.', { camry: 534, rav4: 455, corolla: 328, lexrx: 486, tacoma: 583, elantra: 551, tucson: '8-13', gv70: 607, mdx: 668, sportage: ['ktspare'], modely: ['tpress'], rivian: 93, jeepl: 263, durango: 224, pacifica: 207, ramom: 286, explorer: 421, nautilus: 447, f150om: 559, rogue: '2-17', sentra: '2-13', qx60: '2-18', outlander: '3-16', cx5: '7-35', outback: 338, glc: 418, silvom: 388, sierraom: 390, xt5om: 296, encom: 294, cayenne: ['cytire'], defender: ['lrtpms'] }),
     'tpms.reset': link('operates', 'dash', 'dash', '这款车要把调好的胎压重新存入系统，它才按新的数值来判断。', 'This car judges the tires by stored pressures, so the corrected ones have to be stored.', { camry: 476, rav4: 409, corolla: 290, lexrx: 451, tacoma: 543, crv: ['hcal'], civic: ['civcal'], accord: ['acccal'], nautilus: 446, glc: 418, mini: 164, x3: ['x3set'], tiguan: ['vwset'], xc60: ['voset'], q5: ['q5tire'] })
   };
+  // Sources that are neither the maker's nor about machines in general: a dealer writing about this model.
+  const OUTSIDE = ['silviafoot'];
+  // general = the sentence does not come from the maker of this model; the page says so.
   // What a link says for one manual, or for the first of several that says it: the sentence, the source key and the page.
   // Null = not checked, or none of them says it.
   function link4(id, manual, links = LINKS) {
     const r = links[id], key = r && [].concat(manual).find(m => r.at[m]); if (!r || !r.checked) return null;
     const at = key && r.at[key], web = Array.isArray(at);
-    if (at) return { id, type: r.type, from: r.from, to: r.to, text: [r.zh, r.en], src: web ? at[0] : key, page: web || at === 'web' ? null : at };
+    if (at) return { id, type: r.type, from: r.from, to: r.to, text: [r.zh, r.en], src: web ? at[0] : key, page: web || at === 'web' ? null : at, general: OUTSIDE.includes(key) };
     return r.general ? { id, type: r.type, from: r.from, to: r.to, text: [r.zh, r.en], src: r.general, page: null, general: true } : null;
   }
   const api = { LINKS, TYPES: ['causes', 'signals', 'supplies', 'part_of', 'near', 'operates'], link4 };

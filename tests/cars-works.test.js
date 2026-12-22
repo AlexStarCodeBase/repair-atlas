@@ -20,7 +20,7 @@ for (const m of A.MODELS) {
       const v = K.simulate(m.id, id), kinds = Object.values(v.state).map(s => s.kind); ok(v.why && v.why.type === 'causes' && A.S[v.why.src], m.id, id, 'no sourced cause');
       ok(kinds.filter(k => k === 'assumed').length === 1 && w.boxes.includes(v.box) && Object.keys(v.state).length === w.boxes.length && Object.keys(K.FAULTS[id].then).every(b => w.boxes.includes(b)), m.id, id, 'one assumed box');
       ok(Object.entries(v.state).every(([b, s]) => s.kind === 'unknown' ? !s.text : s.kind === 'assumed' || K.FAULTS[id].then[b]), m.id, id, 'says more than the source');
-      ok(K.T.zh.result[v.look] && K.T.en.result[v.look] && F.flowOf(m.id, v.entry), m.id, id, 'no result text, or no check to open for a real problem'); ok(v.same.every(x => list.includes(x)), m.id, id, 'compares with a fault not shown');
+      ok(K.T.zh.result[v.see] && K.T.en.result[v.see] && F.flowOf(m.id, v.entry), m.id, id, 'no result text, or no check to open for a real problem'); ok(v.same.every(x => list.includes(x)), m.id, id, 'compares with a fault not shown');
     }
   }
 }

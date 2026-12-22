@@ -61,7 +61,7 @@
   };
 
   const STILL = ['不转', 'Does not turn'], SPINS = ['转但着不了', 'Turns, no start'], ON = ['一直亮', 'Stays on'], OFF = ['没反应', 'Dead'], PARK = ['挂不了挡', 'Stays in Park'];
-  const f = (mode, look, entry) => (box, zh, en, then, signs) => ({ mode, box, name: [zh, en], then, signs: signs || [], entry, look }), dead = f('start', 'dead', 'nostart'), spins = f('start', 'spins', 'nostart'), lit = f('tires', 'lit', 'tpms'), park = f('drive', 'park', 'nostart');
+  const f = (mode, see, entry) => (box, zh, en, then, signs) => ({ mode, box, name: [zh, en], then, signs: signs || [], entry, see }), dead = f('start', 'dead', 'nostart'), spins = f('start', 'spins', 'nostart'), lit = f('tires', 'lit', 'tpms'), park = f('drive', 'park', 'nostart');
   const FAULTS = {
     'nostart.key': dead('key', '车没认出钥匙', 'Key not recognized', { engine: STILL }), 'nostart.jump': dead('battery', '12V 电瓶没电', 'Flat 12 V battery', { engine: STILL }, ['nostart.lights', 'nostart.click']),
     'if.fuel': spins('fuel', '油箱里油不够', 'Not enough fuel', { engine: SPINS }, ['nostart.turn']), 'nostart.flood': spins('engine', '发动机里汽油太多', 'Flooded engine', { engine: SPINS }),
@@ -91,6 +91,6 @@
       note: m => 'A simplified drawing of what each part does, not a wiring diagram. ' + NOTE.en[m], simt: 'This is a made-up case. It is not checking your car.', real: 'My car does this. Start checking',
       result: { dead: 'You press start, but the engine does not turn and the car does not start.', spins: 'You hear the engine turning, but it never starts.', lit: 'The tire light on the dash comes on.', blind: 'The tire light may flash and then stay on, and it can no longer warn you about low pressure.', dark: 'The doors, lights and screens do not respond.', park: 'The screen may be on, but the car will not leave Park.' } }
   };
-  const api = K.make({ FACTS, MODES, FAULTS, MANUAL, SCENES, SHOW, T });
+  const api = K.make({ FACTS, MODES, FAULTS, MANUAL, general: true, SCENES, SHOW, T });
   if (node) module.exports = api; else root.CarWorks = api;
 })(typeof self !== 'undefined' ? self : this);
