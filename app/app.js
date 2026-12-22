@@ -57,7 +57,7 @@
       kinds: { coffee: '咖啡机', car: '汽车' }, kindl: '种类', jack: '千斤顶只能在平整坚硬的地面上用。不要钻到车下，车里不要留人。', jump: '接错线会产生火花、损坏车辆或伤人。不要在电瓶旁抽烟。', burn: '发动机热的时候，绝对不要打开水箱盖或副水箱盖。', coin: '纽扣电池被误吞会致命，请远离儿童。', oilw: '机油', lugw: '车轮螺母扭矩', coolw: '冷却液', brakew: '制动液', keyw: '钥匙电池', pressw: ['胎压', '看驾驶座门框标签'], basis: '数据来自哪一年的手册', other: '其他年份请以自己的手册为准',
       brand: '品牌', model: '型号', any: '通用（不限型号）', findm: '找品牌或型号', findno: '没有收录这个型号。可以选“通用”。', own: '按这个型号的资料整理', gen: '通用步骤，已按这台机器的结构调整', gen0: '通用步骤。选择品牌和型号，可以看到更准确的答案。', specs: '规格来源', unk: '资料未写明',
       legal: '测试版，仅供参考，不是专业维修建议。按这里的内容操作，风险由你自行承担，我们不承担法律责任。请以厂家手册为准，没有把握就找专业人员。', legal2: '仅供参考，我们不承担法律责任。',
-      heat: { jet: 'ThermoJet 快速加热', coil: '盘管加热', block: '加热块', single: '单锅炉', hx: '热交换锅炉', dual: '双锅炉' }, spec: { pf: '手柄', tank: '水箱', heat: '加热方式', valve: '三通阀' }, grinder: '内置磨豆机', gauges: ['', '压力表', '两个压力表'], autom: '自动奶泡', grec: ['看到的情况（用户自己观察）', '试过的处理', '可能的方向（未确认）', '停下的原因', '用户能做的检查都做完了，仍未解决，需要维修人员检查。'], guide: { ask: n => `第 ${n} 项 · 看一看`, do: n => `第 ${n} 项 · 试一试`, back: '返回上一项', over: '从头开始', danger: '冒烟、焦味或触电？点这里', from: '依据：' }, noload: '3D 模型没能加载。仍然可以在旁边选择零件并查找。', rec: ['Repair Atlas 检查记录', '零件', '问题', '可能原因', '已检查'] },
+      heat: { jet: 'ThermoJet 快速加热', coil: '盘管加热', block: '加热块', single: '单锅炉', hx: '热交换锅炉', dual: '双锅炉' }, spec: { pf: '手柄', tank: '水箱', heat: '加热方式', valve: '三通阀' }, grinder: '内置磨豆机', gauges: ['', '压力表', '两个压力表'], autom: '自动奶泡', grec: ['看到的情况（用户自己观察）', '试过的处理', '可能的方向（未确认）', '停下的原因', '用户能做的检查都做完了，仍未解决，需要维修人员检查。', '用户看到问题的位置', '用户补充'], guide: { ask: n => `第 ${n} 项 · 看一看`, do: n => `第 ${n} 项 · 试一试`, back: '返回上一项', over: '从头开始', seen: '你看到问题的位置', now: '现在检查', add: '还看到别的情况？', addph: '例如：底下在漏水', addb: '补充', added: '你补充的情况', drop: '删除这条补充', other: '你补充的像是另一个问题。点开会离开当前检查：', danger: '冒烟、焦味或触电？点这里', from: '依据：' }, noload: '3D 模型没能加载。仍然可以在旁边选择零件并查找。', rec: ['Repair Atlas 检查记录', '零件', '问题', '可能原因', '已检查'] },
     en: { sub: 'Click the part that is acting up and say what is wrong.', ex: 'Take apart', xr: 'See through', rs: 'Reset', pick: 'Choose a part', ql: 'What is going wrong?', ph: 'For example: water leaks around the handle', find: 'Find a fix', web: 'Search the web', lang: '中文',
       common: 'Common problems with this part', all: 'Common problems', also: 'It could also be', step: 'Step ', stepx: '', ok: 'That fixed it', next: 'Not fixed, next step', back: 'Previous step', last: 'Tried everything, not fixed',
       hot: 'The machine and steam can be very hot. Before removing parts, switch off, unplug, let it cool fully and release any pressure.', elec: 'Never open the machine while it is plugged in.', pro: 'If the housing has to come off, leave it to a technician.',
@@ -73,11 +73,11 @@
       kinds: { coffee: 'Coffee machines', car: 'Cars' }, kindl: 'Category', jack: 'Use a jack only on firm, level ground. Never get under the car, and leave nobody inside.', jump: 'A wrong connection can cause sparks, damage or injury. No smoking near the battery.', burn: 'Never open a radiator or reservoir cap while the engine is hot.', coin: 'Swallowed coin batteries can kill. Keep them away from children.', oilw: 'Oil', lugw: 'Wheel nut torque', coolw: 'Coolant', brakew: 'Brake fluid', keyw: 'Key battery', pressw: ['Tire pressure', 'see the driver\'s door label'], basis: 'Which manual and year this comes from', other: 'For other years, follow your own manual',
       brand: 'Brand', model: 'Model', any: 'Generic (any model)', findm: 'Find a brand or model', findno: 'This model is not covered yet. You can use Generic.', own: 'Based on material for this model', gen: 'General steps, adjusted to this machine\'s structure', gen0: 'General steps. Choose a brand and model for a closer answer.', specs: 'Spec sources', unk: 'Not stated in our sources',
       legal: 'Beta. For information only, not professional repair advice. You act on it at your own risk and we accept no legal liability. Your maker\'s manual comes first. If unsure, use a professional.', legal2: 'For information only. We accept no legal liability.',
-      heat: { jet: 'ThermoJet fast heater', coil: 'thermocoil', block: 'thermoblock', single: 'single boiler', hx: 'heat exchanger', dual: 'dual boiler' }, spec: { pf: 'portafilter', tank: 'tank', heat: 'heater', valve: 'three-way valve' }, grinder: 'built-in grinder', gauges: ['', 'pressure gauge', 'two pressure gauges'], autom: 'automatic milk frothing', grec: ['Seen by the user', 'Tried', 'May point to (not confirmed)', 'Why it stopped', 'Every check an owner can do is finished and it is not fixed. It needs a technician.'], guide: { ask: n => `Check ${n} · Look`, do: n => `Check ${n} · Try`, back: 'Go back one', over: 'Start over', danger: 'Smoke, burning smell or shock? Tap here', from: 'Based on: ' }, noload: 'The 3D model could not load. You can still choose a part here and search.', rec: ['Repair Atlas check record', 'Part', 'Problem', 'Possible cause', 'Checked'] }
+      heat: { jet: 'ThermoJet fast heater', coil: 'thermocoil', block: 'thermoblock', single: 'single boiler', hx: 'heat exchanger', dual: 'dual boiler' }, spec: { pf: 'portafilter', tank: 'tank', heat: 'heater', valve: 'three-way valve' }, grinder: 'built-in grinder', gauges: ['', 'pressure gauge', 'two pressure gauges'], autom: 'automatic milk frothing', grec: ['Seen by the user', 'Tried', 'May point to (not confirmed)', 'Why it stopped', 'Every check an owner can do is finished and it is not fixed. It needs a technician.', 'Where the user saw it', 'Added by the user'], guide: { ask: n => `Check ${n} · Look`, do: n => `Check ${n} · Try`, back: 'Go back one', over: 'Start over', seen: 'You saw it here', now: 'Checking now', add: 'Noticed something else?', addph: 'For example: water under the machine', addb: 'Add', added: 'You added', drop: 'Remove this note', other: 'What you added sounds like a different problem. Opening it leaves this check:', danger: 'Smoke, burning smell or shock? Tap here', from: 'Based on: ' }, noload: 'The 3D model could not load. You can still choose a part here and search.', rec: ['Repair Atlas check record', 'Part', 'Problem', 'Possible cause', 'Checked'] }
   };
   // How far the drawing is taken apart to begin with: enough to see and label the inner parts.
   const EX = 60;
-  let st = { cat: 'coffee', lang: 'en', brand: '', model: '', part: null, q: '', view: 'list', hits: [], id: null, step: 0, trail: [], ex: EX, xray: false }, scene3 = null, ctl = null, run = 0, specOpen = false;
+  let st = { cat: 'coffee', lang: 'en', brand: '', model: '', part: null, q: '', view: 'list', hits: [], id: null, step: 0, trail: [], spot: null, notes: [], draft: '', ex: EX, xray: false }, scene3 = null, ctl = null, run = 0, specOpen = false;
   // Web answers need Claude. Elsewhere the button is a plain search link. Feedback goes to the public repo, so only the public site links to it.
   const REPORT = location.hostname.endsWith('.github.io') ? 'https://github.com/AlexStarCodeBase/repair-atlas/issues/new' : '', canAsk = () => !!(window.claude && window.claude.use);
   const kept = {}, M = window.AtlasMatch, P = () => PACKS[st.cat], A = () => P().api, partsOf = m => A().partsOf(m), search = (...a) => A().search(...a);
@@ -87,11 +87,18 @@
   function stopped() {
     const r = window.AtlasRisk.check(st.q, st.cat, APIS); if (!r) return false;
     if (st.auto) { st.part = null; st.auto = false; }
-    Object.assign(st, { view: 'danger', from: r.from, kind: r.kind, hits: [], alt: null, id: null, step: 0, trail: [] }); return true;
+    Object.assign(st, { view: 'danger', from: r.from, kind: r.kind, hits: [], alt: null, id: null, step: 0, trail: [], notes: [], draft: '' }); return true;
   }
   const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props || {}); n.append(...kids.filter(k => k != null)); return n; };
   const no = id => partsOf(mod()).indexOf(id) + 1, circle = n => el('span', { className: 'no', textContent: n || '–', ariaHidden: 'true' }), inStep = () => ['entry', 'solved', 'hand'].includes(st.view), narrow = matchMedia('(max-width:980px)');
-  const G = window.AtlasSteps, X = window.AtlasPics, F = window.AtlasFlows, flow = () => st.cat === 'coffee' && st.id ? F.flowOf(st.model, st.id) : null, showing = () => st.view === 'entry' && st.show || st.part;
+  const G = window.AtlasSteps, X = window.AtlasPics, F = window.AtlasFlows, flow = () => st.cat === 'coffee' && st.id ? F.flowOf(st.model, st.id) : null, guided = () => inStep() && flow();
+  // In a guided check two places matter: where the problem shows (what the reader picked, or else the place the symptom is about) and
+  // the part being checked now. They are kept apart because the first is seldom the cause.
+  const shownAt = () => { const f = guided(); return f ? st.spot || f.seen[0] : null; }, seenAs = () => st.spot ? t('guide').seen : flow().seen[1 + li()];
+  const showing = () => st.view === 'entry' && st.show || shownAt() || st.part, apart = () => !!shownAt() && shownAt() !== showing();
+  const tagOf = id => { const now = st.view === 'entry' && id === showing(); return guided() && (now || id === shownAt()) ? [id === shownAt() && seenAs(), now && t('guide').now].filter(Boolean).join(' + ') + ' · ' + pn(id) : pn(id); };
+  // views[0] = the drawing as it was before the steps opened, views[n] = as it was at guided check n. Going back puts it back.
+  let views = []; const keepView = n => { if (scene3) views[n] = scene3.view(); }, backView = n => { if (scene3 && views[n]) scene3.restore(views[n]); };
   const btn = (text, fn, cls) => el('button', { type: 'button', textContent: text, onclick: fn, className: cls || '' });
 
   function setCat(c) {
@@ -102,13 +109,15 @@
     scene3 && scene3.build(true); draw(); scene3 && scene3.focus(null);
   }
   function setPart(id, keep) {
-    st.part = id; st.auto = false;
+    if (guided() && take()) return showStop();
+    st.part = st.spot = id; st.auto = false;
     if (!keep) { stopWeb(); if (st.q.trim()) lookup(); else Object.assign(st, { view: 'list', hits: [], id: null, step: 0 }); }
     draw(); scene3 && scene3.focus(showing());
   }
   function setModel(id) {
+    if (guided() && take()) return showStop();
     stopWeb(); st.model = id; const m = mod(); st.brand = m ? m.brand : '';
-    if (st.part && !partsOf(m).includes(st.part)) st.part = null;
+    if (st.part && !partsOf(m).includes(st.part)) st.part = null; if (st.spot && !partsOf(m).includes(st.spot)) st.spot = null;
     if (st.q.trim()) lookup(); else Object.assign(st, { view: 'list', hits: [], id: null, step: 0 });
     scene3 && scene3.build(); draw(); scene3 && scene3.focus(showing());
   }
@@ -170,7 +179,8 @@
       const w = M.read(st.q).set, id = partsOf(mod()).find(p => [...M.read(A().PARTS[p].join(' ')).set].some(x => w.has(x)));
       if (id) { Object.assign(st, { step: 0, id: null, hits: [], view: 'list', part: id }); scene3 && scene3.focus(id); return; }
     }
-    st.step = 0; st.trail = []; st.id = null; st.hurt = !!r.hurt; st.hits = r.hits.map(h => h.e.id);
+    if (!inStep()) keepView(0);
+    st.step = 0; st.trail = []; st.notes = []; st.draft = ''; st.id = null; st.hurt = !!r.hurt; st.hits = r.hits.map(h => h.e.id);
     st.view = !st.hits.length ? 'guess' : !st.q.trim() ? 'list' : r.ask ? 'choose' : 'entry';
     if (st.view === 'guess') { st.hits = (r.guess || []).map(h => h.e.id); if (st.hurt) st.view = 'none'; }
     if (st.view === 'entry') { st.id = st.hits[0]; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } }
@@ -179,15 +189,15 @@
   // Results from the other section. Opening one switches to that section.
   const altBox = () => { if (!st.alt) return null; const { cat: c, ids } = st.alt, api = PACKS[c].api, kb = api.kbFor((kept[c] || [])[1] || '');
     return el('div', {}, el('h2', { textContent: t(st.alt.solid ? 'crosst' : 'crossg')[c] }), el('div', { className: 'pick' }, ...ids.map(id => kb.find(e => e.id === id)).filter(Boolean).map(e => el('button', { type: 'button', onclick: () => openAlt(c, e.id) }, el('span', { className: 'name', textContent: e[st.lang][0] }), el('span', { className: 'where', textContent: api.PARTS[e.parts[0]][li()] }))))); };
-  function openEntry(id) { stopWeb(); if (stopped()) return draw(); st.id = id; st.step = 0; st.trail = []; st.view = 'entry'; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } draw(); }
+  function openEntry(id) { stopWeb(); if (guided() && take()) return showStop(); if (stopped()) return draw(); if (!inStep()) keepView(0); st.id = id; st.step = 0; st.trail = []; st.notes = []; st.draft = ''; st.view = 'entry'; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } draw(); }
 
-  const listOf = (ids) => el('div', { className: 'pick' }, ...ids.map(id => { const e = KB().find(x => x.id === id); return el('button', { type: 'button', onclick: () => openEntry(id) }, circle(no(e.parts[0])), el('span', { className: 'name', textContent: e[st.lang][0] }), el('span', { className: 'where', textContent: pn(e.parts[0]) })); }));
+  const listOf = (ids, open = openEntry) => el('div', { className: 'pick' }, ...ids.map(id => { const e = KB().find(x => x.id === id); return el('button', { type: 'button', onclick: () => open(id) }, circle(no(e.parts[0])), el('span', { className: 'name', textContent: e[st.lang][0] }), el('span', { className: 'where', textContent: pn(e.parts[0]) })); }));
   const searchLink = () => el('a', { href: 'https://www.google.com/search?q=' + encodeURIComponent((mod() ? mod().full + ' ' : '') + P().query[li()] + (st.part ? pn(st.part) + ' ' : '') + st.q), target: '_blank', rel: 'noopener', textContent: t('open') });
   function record() {
     const e = entry(), r = t('rec'), c = st.lang === 'zh' ? '：' : ': ', f = flow();
     if (f) {
       const g = t('grec'), x = F.facts(f, st.trail, li()), line = ([q, a]) => '- ' + q + ' ' + a;
-      return [r[0], t('model') + c + mod().full, r[2] + c + (st.q.trim() || e[st.lang][0]), '', ...(x.seen.length ? [g[0] + c, ...x.seen.map(line)] : []), ...(x.tried.length ? [g[1] + c, ...x.tried.map(line)] : []), ...(x.maybe ? [g[2] + c + x.maybe] : []), g[3] + c + g[4]].join('\n');
+      return [r[0], t('model') + c + mod().full, r[2] + c + (st.q.trim() || e[st.lang][0]), ...(st.spot ? [g[5] + c + pn(st.spot)] : []), '', ...(x.seen.length ? [g[0] + c, ...x.seen.map(line)] : []), ...(x.tried.length ? [g[1] + c, ...x.tried.map(line)] : []), ...(x.maybe ? [g[2] + c + x.maybe] : []), ...(st.notes.length ? [g[6] + c, ...st.notes.map(s => '- ' + s)] : []), g[3] + c + g[4]].join('\n');
     }
     return [r[0], t('model') + c + (mod() ? mod().full : t('any')), r[1] + c + pn(st.part || e.parts[0]), r[2] + c + (st.q.trim() || e[st.lang][0]), r[3] + c + e[st.lang][0], r[4] + c, ...e[st.lang][2].map((s, i) => (i + 1) + '. ' + s)].join('\n');
   }
@@ -204,16 +214,37 @@
   const rows = list => el('ul', { className: 'rows' }, ...list.map(r => el('li', { className: r.kind === 'care' ? 'care1' : r.kind }, pic(r.kind || 'dot', 20), marked('span', '', r.all))));
   // Jobs done in order from start to finish, rather than things to try one after another.
   const SEQ = ['jump', 'flat', 'airfilter', 'cabinfilter', 'oilcheck', 'hoodopen', 'descale', 'clean', 'refill', 'coolflush'];
+  // Something typed during a guided check. Danger is looked for first, in the new words alone and together with everything said before.
+  // True = the check has ended and the warning, or the "get help" page, is what to show.
+  function take() {
+    const s = st.draft.trim(), q = st.q; st.draft = ''; if (!s) return false;
+    for (const x of [[q, ...st.notes, s].filter(w => w.trim()).join('\n'), s]) {
+      st.q = x; if (M.hurt(M.plain(x))) lookup(); else if (!stopped()) continue;
+      stopWeb(); $('q').value = x; return true;
+    }
+    st.q = q; if (!st.notes.includes(s)) st.notes.push(s); return false;
+  }
+  function showStop() { draw(); const h = $('out').querySelector('.warn, h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'center' }); } }
+  function addBox() {
+    const g = t('guide'), box = el('input', { type: 'text', id: 'more', maxLength: 400, autocomplete: 'off', placeholder: g.addph, value: st.draft, oninput: () => { st.draft = box.value; } });
+    const again = () => { draw(); $('more').focus({ preventScroll: true }); };
+    // Only a clear match for another problem is offered, and the reader decides.
+    const last = st.notes[st.notes.length - 1], r = last ? search(last, null, KB()) : { hits: [] }, ids = r.loose || r.hits.some(h => h.e.id === st.id) ? [] : r.hits.slice(0, 2).map(h => h.e.id);
+    return el('form', { className: 'more', onsubmit: e => { e.preventDefault(); if (take()) showStop(); else again(); } }, el('label', { htmlFor: 'more', textContent: g.add }), el('div', {}, box, el('button', { textContent: g.addb })),
+      st.notes.length ? el('ul', { ariaLabel: g.added }, ...st.notes.map((s, i) => { const x = btn('×', () => { st.notes.splice(i, 1); again(); }, 'text'); x.setAttribute('aria-label', g.drop); return el('li', {}, el('span', {}, el('b', { textContent: g.added + (st.lang === 'zh' ? '：' : ': ') }), s), x); })) : null,
+      ids.length ? el('div', {}, el('p', { textContent: g.other }), listOf(ids, id => { st.q = $('q').value = last; openEntry(id); })) : null);
+  }
   // One question or one thing to try, with the answers as buttons. See flows.js.
-  function guided(o, f, go) {
+  function drawGuide(o, f, go, back) {
     const w = F.walk(f, st.trail); st.trail = w.trail;
     const n = f.nodes[w.at], d = n[st.lang], g = t('guide'), S = A().S[n.from], list = n.list && KB().find(e => e.id === n.list);
-    const pick = a => go(() => { st.trail = [...st.trail, [w.at, a[0]]]; if (['solved', 'hand'].includes(a[3])) st.view = a[3]; });
+    const pick = a => go(() => { keepView(st.trail.length + 1); st.trail = [...st.trail, [w.at, a[0]]]; if (['solved', 'hand'].includes(a[3])) st.view = a[3]; });
     o.append(...[el('div', { className: 'step-card', tabIndex: -1 }, el('div', { className: 'pic', ariaHidden: 'true' }, el('template', { innerHTML: X.draw(n.pic, d[0]) }).content.firstChild),
-        el('div', {}, el('p', { className: 'count' }, g[n.kind](st.trail.length + 1), el('span', { className: 'at-part' }, circle(no(n.part)), pn(n.part))), marked('p', 'head', d[0]), rows(G.cut(d[1])))),
+        el('div', {}, el('p', { className: 'count' }, g[n.kind](st.trail.length + 1)), el('ul', { className: 'spots' }, el('li', { className: 'saw' }, seenAs(), el('b', {}, circle(no(shownAt())), pn(shownAt()))), el('li', {}, g.now, el('b', {}, circle(no(n.part)), pn(n.part)))), marked('p', 'head', d[0]), rows(G.cut(d[1])))),
       el('div', { className: 'chips act pickone' }, ...n.to.map(a => btn(a[1 + li()], pick(a))), el('p', { className: 'short', textContent: t('legal2') })),
-      el('div', { className: 'chips' }, st.trail.length ? btn(g.back, go(() => { st.trail = st.trail.slice(0, -1); }), 'text') : null, st.trail.length ? btn(g.over, go(() => { st.trail = []; }), 'text') : null,
-        btn(g.danger, () => { stopWeb(); Object.assign(st, { view: 'danger', kind: null, from: st.cat }); draw(); const h = $('out').querySelector('.warn'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'center' }); } }, 'text')),
+      el('div', { className: 'chips' }, st.trail.length ? btn(g.back, back, 'text') : null, st.trail.length ? btn(g.over, go(() => { st.trail = []; }), 'text') : null,
+        btn(g.danger, () => { stopWeb(); Object.assign(st, { view: 'danger', kind: null, from: st.cat }); showStop(); }, 'text')),
+      addBox(),
       list ? el('details', { className: 'all rest', open: true }, el('summary', { textContent: list[st.lang][0] }), el('ol', {}, ...list[st.lang][2].map((s, i) => el('li', {}, el('b', { textContent: i + 1 }), draws(list.zh[2][i], list.id), el('span', { textContent: s }))))) : null,
       el('p', { className: 'soft' }, g.from, el('a', { href: S[1], target: '_blank', rel: 'noopener', textContent: S[0] }))].filter(Boolean));
   }
@@ -242,8 +273,9 @@
       const back = btn(t('other2'), leave, 'text'); back.id = 'back'; back.prepend(svg('M10 3L5 8l5 5', 16));
       const why = el('div', { className: 'why' }, pic('note', 22), marked('span', '', d[1]));
       o.append(...[back, el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' && (st.step || st.trail.length) ? null : el('p', { className: 'basis' + (e.own ? ' own' : ''), textContent: t(e.own ? 'own' : !st.model ? 'gen0' : e.filled ? 'genf' : 'gen') }), st.view === 'entry' || flow() ? null : why].filter(Boolean));
-      const f = flow(), go = f => () => { f(); draw(); const s = document.querySelector('.step-card') || $('back'); s && s.focus({ preventScroll: true }); if (s && s.id !== 'back' && (narrow.matches || s.getBoundingClientRect().bottom > innerHeight - 160)) s.scrollIntoView({ block: 'center' }); };
-      const undo = () => f ? btn(t('guide').back, go(() => { st.trail = st.trail.slice(0, -1); st.view = 'entry'; }), 'text') : null;
+      const f = flow(), go = f => () => { if (guided() && take()) return showStop(); f(); draw(); const s = document.querySelector('.step-card') || $('back'); s && s.focus({ preventScroll: true }); if (s && s.id !== 'back' && (narrow.matches || s.getBoundingClientRect().bottom > innerHeight - 160)) s.scrollIntoView({ block: 'center' }); };
+      const stepBack = () => { const n = st.trail.length; go(() => { st.trail = st.trail.slice(0, -1); st.view = 'entry'; })(); if (guided()) backView(n); };
+      const undo = () => f ? btn(t('guide').back, stepBack, 'text') : null;
       if (st.view === 'solved' && f) o.append(el('div', { className: 'ans' }, el('b', { textContent: t('solved') }), '\n' + F.facts(f, st.trail, li()).tried.slice(-1)[0][0] + '\n' + t('solvedt')), el('div', { className: 'chips' }, btn(t('again'), restart), undo()));
       else if (st.view === 'solved') { o.append(el('div', { className: 'ans' }, el('b', { textContent: t('solved') }), '\n' + d[2][st.step] + '\n' + t('solvedt')), btn(t('again'), restart)); }
       else if (st.view === 'hand') {
@@ -252,7 +284,7 @@
       } else {
         const w = [e.pro && t('pro'), e.hot && t('hot'), e.elec && t('elec'), ...['burn', 'jack', 'jump', 'coin'].map(k => e[k] && t(k))].filter(Boolean).join(st.lang === 'zh' ? '' : ' ');
         if (w) o.append(el('div', { className: 'care' }, pic('care', 24), el('ul', { className: 'rows' }, ...G.cut(w).map(r => el('li', {}, marked('span', '', r.all))))));
-        if (f) guided(o, f, go); else {
+        if (f) drawGuide(o, f, go, stepBack); else {
         const zh = e.zh[2], [first, ...more] = G.cut(d[2][st.step]), kind = G.icon(zh[st.step]), on = showing();
         const all = el('details', { className: 'all rest', open: st.all, ontoggle: x => { st.all = x.target.open; } }, el('summary', { textContent: t('allst') }), el('ol', {}, ...d[2].map((s, i) => el('li', { className: i === st.step ? 'at' : '' }, el('b', { textContent: i + 1 }), draws(zh[i], e.id), el('span', { textContent: s })))));
         const doing = st.step + 1 < n && SEQ.includes(e.id), next = btn(st.step + 1 < n ? t(doing ? 'nextdo' : 'next') : t('last'), go(() => { if (st.step + 1 < n) st.step++; else st.view = 'hand'; }), doing ? 'next go' : 'next');
@@ -273,9 +305,11 @@
   }
   // Back from the steps to the list the reader came from.
   function leave() {
-    stopWeb(); Object.assign(st, { id: null, step: 0 }); if (st.auto) { st.part = null; st.auto = false; }
-    if (st.q.trim()) { lookup(); if (st.view === 'entry') { st.view = 'choose'; st.id = null; st.part = null; st.auto = false; } } else st.view = 'list';
-    draw(); $('q').focus({ preventScroll: true });
+    stopWeb(); const g = guided(), spot = st.spot; if (g && take()) return showStop();
+    if (g) { st.part = spot; st.auto = false; }
+    Object.assign(st, { id: null, step: 0 }); if (st.auto) { st.part = null; st.auto = false; }
+    if (st.q.trim()) { lookup(); if (st.view === 'entry') { st.view = 'choose'; st.id = null; st.part = g ? spot : null; st.auto = false; } } else st.view = 'list';
+    draw(); if (g) backView(0); $('q').focus({ preventScroll: true });
   }
   const svg = (d, n) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS(s.namespaceURI, 'path'); for (const [k, v] of Object.entries({ viewBox: `0 0 ${n} ${n}`, width: n === 24 ? 22 : n, height: n === 24 ? 22 : n, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'aria-hidden': 'true' })) s.setAttribute(k, v); p.setAttribute('d', d); s.append(p); return s; };
   function restart() { stopWeb(); Object.assign(st, { q: '', view: 'list', hits: [], id: null, step: 0 }); $('q').value = ''; draw(); $('q').focus(); }
@@ -322,6 +356,7 @@
     tagUI();
     specLine();
     $('part').replaceChildren(new Option(t('pick'), ''), ...partsOf(mod()).map(id => new Option(no(id) + ' ' + pn(id), id))); $('part').value = st.part || ''; $('part').ariaLabel = t('pick');
+    if (!inStep()) st.spot = st.auto ? null : st.part;
     // While steps are shown, the drawing follows the part the current step talks about.
     const fl = st.view === 'entry' && flow(); st.show = fl ? fl.nodes[F.walk(fl, st.trail).at].part : st.view === 'entry' ? G.part(entry().zh[2][st.step], st.cat, partsOf(mod()), entry().parts) : null;
     if (st.view === 'web') $('out').textContent = ''; else drawOut();
@@ -393,7 +428,7 @@
       const target = st.ex / 100, d = target - ex;
       if (Math.abs(d) > .001) { ex = calm.matches ? target : ex + d * .16; place(); busy = true; } else if (d) { ex = target; place(); }
       if (want) {
-        const k = calm.matches ? 1 : .12, goal = want.id ? centre(want.id) : mid();
+        const k = calm.matches ? 1 : .12, goal = want.at ? want.at : want.id ? centre(want.id) : mid();
         const off = cam.position.clone().sub(orbit.target); orbit.target.lerp(goal, k);
         const len = off.length() + (want.dist() - off.length()) * k; if (want.dir) off.normalize().lerp(want.dir, k);
         cam.position.copy(orbit.target).add(off.setLength(len)); busy = true;
@@ -419,7 +454,7 @@
       ex = was; place();
       $('labs').replaceChildren(); wires.replaceChildren(); labs = {};
       for (const id in anchors) {
-        const line = document.createElementNS(NS, 'path'), dot = document.createElementNS(NS, 'circle'), nm = el('span', { className: 'nm' }), b = el('button', { type: 'button', className: 'lab', onclick: () => setPart(st.part === id ? null : id) }, circle(no(id)), nm);
+        const line = document.createElementNS(NS, 'path'), dot = document.createElementNS(NS, 'circle'), nm = el('span', { className: 'nm' }), b = el('button', { type: 'button', className: 'lab', onclick: () => { if (guided() && (id === showing() || id === shownAt())) focus(showing()); else setPart(st.part === id ? null : id); } }, circle(no(id)), nm);
         dot.setAttribute('r', 4); dot.setAttribute('class', 'dot'); wires.append(line, dot); $('labs').append(b);
         b.onpointerenter = e => { if (e.pointerType === 'mouse') { hover = id; sync(); } }; b.onpointerleave = () => { if (hover === id) { hover = null; sync(); } };
         labs[id] = { b, nm, line, dot, side: 0 };
@@ -431,28 +466,31 @@
       // Names stand in the margins only while the drawing leaves them free. Zoomed in, numbers sit on the parts instead.
       let lo = 1e9, hi = -1e9; corners(p => { p.project(cam); if (p.z < 1) { const x = (p.x + 1) / 2 * W; lo = Math.min(lo, x); hi = Math.max(hi, x); } });
       const slack = pins ? 12 : -14; pins = narrow.matches || tags !== 'line' || lo < gutter - 16 + slack || hi > W - gutter + 16 - slack;
-      $('view').classList.toggle('pins', pins); wires.classList.toggle('hov', !!hover && hover !== cur);
+      const two = apart(); $('view').classList.toggle('two', two && W < 560); $('view').classList.toggle('pins', pins); wires.classList.toggle('hov', !!hover && hover !== cur);
       for (const id in labs) {
-        const L = labs[id], on = id === cur, hot = id === hover && !on, inside = P().hidden.includes(id) && ex < .35 && !st.xray;
+        const L = labs[id], on = id === cur, saw = !on && id === shownAt(), hot = id === hover && !on, inside = P().hidden.includes(id) && ex < .35 && !st.xray;
         v.copy(anchors[id].c).applyMatrix4(anchors[id].m.matrixWorld).project(cam); L.x = (v.x + 1) / 2 * W; L.y = (1 - v.y) / 2 * Hh;
-        const inView = v.z < 1 && L.x > 0 && L.x < W && L.y > 0 && L.y < Hh, show = inView && (on || hot || !one && !inside && tags !== 'off');
+        const inView = v.z < 1 && L.x > 0 && L.x < W && L.y > 0 && L.y < Hh, show = inView && (on || saw || hot || !one && !inside && tags !== 'off');
         L.b.hidden = !show; L.line.style.display = L.dot.style.display = show ? '' : 'none'; if (!show) { L.side = 0; continue; }
-        L.dot.style.display = pins && !on && !hot ? 'none' : ''; if (L.text !== pn(id)) { L.text = L.nm.textContent = pn(id); L.b.setAttribute('aria-label', pn(id)); L.w = 0; }
-        L.b.setAttribute('aria-pressed', on); L.b.classList.toggle('hot', hot); L.line.setAttribute('class', on ? 'on' : hot ? 'hot' : '');
-        L.big = on || hot; shown.push(L);
+        L.dot.style.display = pins && !on && !saw && !hot ? 'none' : ''; const text = tagOf(id); if (L.text !== text) { const cut = text === pn(id) ? 0 : text.length - pn(id).length - 3; // the part's name, with the dot before it, is dropped where space is short
+          L.text = text; L.nm.replaceChildren(text.slice(0, cut), el('span', { className: cut ? 'pt' : '', textContent: text.slice(cut) })); L.b.setAttribute('aria-label', text); L.w = 0; }
+        L.b.setAttribute('aria-pressed', on); L.b.classList.toggle('hot', hot); L.b.classList.toggle('saw', saw); L.line.setAttribute('class', on ? 'on' : saw || hot ? 'hot' : '');
+        L.big = on || saw || hot; shown.push(L);
       }
-      for (const L of shown) { const key = [L.big, pins].join(); if (!L.w || L.key !== key) { L.w = L.b.offsetWidth; L.key = key; } }
+      for (const L of shown) { const key = [L.big, pins, two, W < 560].join(); if (!L.w || L.key !== key) { L.w = L.b.offsetWidth; L.key = key; } }
       const put = (L, x, y) => { L.b.style.transform = `translate(${x.toFixed(1)}px,${(y - L.b.offsetHeight / 2).toFixed(1)}px)`; L.dot.setAttribute('cx', L.x); L.dot.setAttribute('cy', L.y); };
       if (pins) {
         // Numbers sit on the parts and are pushed apart until none overlap. The picked part's name stands just beside it.
         const big = shown.filter(L => L.big), small = shown.filter(L => !L.big);
         small.forEach(L => { L.u = L.x; L.v = L.y; });
         for (let k = 0; k < 24; k++) for (let i = 0; i < small.length; i++) for (let j = 0; j < i; j++) { const a = small[i], b = small[j], dx = a.u - b.u || .1, dy = a.v - b.v, d = Math.hypot(dx, dy); if (d < 33) { const p = (33 - d) / 2 / d; a.u += dx * p; a.v += dy * p; b.u -= dx * p; b.v -= dy * p; } }
-        big.forEach(L => { const y = L.y > 76 ? L.y - 52 : L.y + 52, x = Math.max(8, Math.min(W - L.w - 8, L.x - L.w / 2)); put(L, x, y); L.line.setAttribute('d', `M${Math.max(x + 18, Math.min(x + L.w - 18, L.x))} ${y}L${L.x} ${L.y}`); });
+        // Two marked places: the names stand at the two sides, so the drawing between them stays visible.
+        const near = two ? big.filter(L => L !== labs[hover]) : []; near.sort((a, b) => a.x - b.x).forEach((L, i) => { const left = !i && near.length > 1 || near.length < 2 && L.x < cx, x = left ? 8 : W - L.w - 8, y = Math.max(20, Math.min(Hh - 20, L.y)); put(L, x, y); L.line.setAttribute('d', `M${left ? x + L.w : x} ${y}L${L.x} ${L.y}`); });
+        big.filter(L => !near.includes(L)).forEach(L => { const y = L.y > 76 ? L.y - 52 : L.y + 52, x = Math.max(8, Math.min(W - L.w - 8, L.x - L.w / 2)); put(L, x, y); L.line.setAttribute('d', `M${Math.max(x + 18, Math.min(x + L.w - 18, L.x))} ${y}L${L.x} ${L.y}`); });
         small.forEach(L => { const x = Math.max(4, Math.min(W - L.w - 4, L.u - 16)), y = Math.max(18, Math.min(Hh - 18, L.v)); put(L, x, y); L.line.setAttribute('d', `M${x + 16} ${y}L${L.x} ${L.y}`); });
         return;
       }
-      const room = Math.ceil(Math.max(120, ...shown.map(L => L.w)) + 40); if (!one && Math.abs(room - gutter) > 6) { gutter = room; if (!moved) { frameAll(); kick(); } }
+      const room = Math.ceil(Math.max(120, ...shown.map(L => L.w)) + 40); if ((!one || apart()) && Math.abs(room - gutter) > 6) { gutter = room; if (!moved) { frameAll(); kick(); } }
       const cap = Math.max(1, Math.floor((Hh - 16) / 34));
       for (const L of shown) if (!L.side || Math.abs(L.x - cx) > 24) L.side = L.x < cx ? -1 : 1;
       for (const s of [-1, 1]) { const col = shown.filter(L => L.side === s).sort((a, b) => Math.abs(a.x - cx) - Math.abs(b.x - cx)); while (col.length > cap || col.length > shown.length * .62 + 1) { col.shift().side = -s; if (shown.filter(L => L.side === -s).length >= cap) break; } }
@@ -469,7 +507,7 @@
     }
     function sync() {
       for (const m of meshes) {
-        const id = m.userData.part, u = m.material.userData, sel = id === showing(), ghost = st.xray && (showing() ? !sel : P().ghost.includes(id));
+        const id = m.userData.part, u = m.material.userData, sel = id === showing(), ghost = st.xray && (showing() ? !sel && id !== shownAt() : P().ghost.includes(id));
         const op = ghost ? Math.min(u.o, showing() ? .14 : .16) : u.o;
         if (m.material.transparent !== (ghost || u.t)) { m.material.transparent = ghost || u.t; m.material.needsUpdate = true; }
         m.material.opacity = op; m.material.depthWrite = !ghost; m.castShadow = !ghost;
@@ -491,7 +529,7 @@
     orbit.addEventListener('change', kick);
     // Until the reader turns or zooms the drawing, it is re-framed whenever the space for it changes.
     let moved = false, autoX = false;
-    const frameAll = () => { const near = showing() && inStep(); want = { id: near ? showing() : null, dist: () => fit() * (near ? .8 : 1), dir: null }; };
+    const frameAll = () => { const near = showing() && inStep() && !apart(); want = { id: near ? showing() : null, dist: () => fit() * (near ? .8 : 1), dir: want && want.dir }; };
     const size = () => { W = box.clientWidth; Hh = box.clientHeight; if (!W || !Hh) return; renderer.setSize(W, Hh, false); cam.aspect = W / Hh; cam.updateProjectionMatrix(); if (!moved) frameAll(); kick(); };
     const ro = new ResizeObserver(size); size(); ro.observe(box);
     function focus(id) {
@@ -499,15 +537,22 @@
       if (id && P().hidden.includes(id) && st.ex < 40 && !st.xray) st.xray = autoX = true; else if (autoX && !P().hidden.includes(id)) st.xray = autoX = false;
       $('xray').setAttribute('aria-pressed', st.xray);
       const far = id && P().far.includes(id);
-      const near = id && inStep();
+      const near = id && inStep() && !apart(); // with two places marked, both have to stay in sight
       want = { id: near ? id : null, dist: () => near ? fit() * (far ? .92 : narrow.matches ? .82 : .68) : fit(), dir: P().rear.includes(id) ? new THREE.Vector3(.75, .35, -1).normalize() : (id === null || cam.position.z < orbit.target.z) ? dir : null };
+      sync();
+    }
+    // The drawing as the reader sees it, to come back to later. If it was framed by the app it is framed again, since the space may differ.
+    const view = () => { const off = cam.position.clone().sub(orbit.target); return { own: moved, at: want && want.at || orbit.target.clone(), len: want ? want.dist() : off.length(), dir: want && want.dir || off.normalize(), ex: st.ex, xray: st.xray, autoX }; };
+    function restore(s) {
+      st.ex = s.ex; st.xray = s.xray; autoX = s.autoX; $('explode').value = st.ex; focus(showing());
+      if (s.own) { moved = true; st.xray = s.xray; autoX = s.autoX; $('xray').setAttribute('aria-pressed', st.xray); want = { at: s.at, dist: () => s.len, dir: s.dir }; } else want.dir = s.dir;
       sync();
     }
     place(); anchor(); orbit.target.copy(mid()); cam.position.copy(orbit.target).addScaledVector(dir, fit());
     $('msg').hidden = true;
     // Slider moves also re-frame the whole machine unless a part is in focus.
     $('explode').addEventListener('input', () => { frameAll(); kick(); });
-    return { build(fresh) { load(); hover = null; anchor(); if (fresh) { ex = 0; autoX = false; orbit.target.copy(mid()); cam.position.copy(orbit.target).addScaledVector(dir, fit()); } place(); if (fresh) focus(showing()); else sync(); }, sync, focus, screen: id => { const c = centre(id).project(cam), r = renderer.domElement.getBoundingClientRect(); return [r.left + (c.x + 1) / 2 * W, r.top + (1 - c.y) / 2 * Hh]; }, pickAt: (x, y) => pick({ clientX: x, clientY: y }), idle: () => !pending };
+    return { build(fresh) { load(); hover = null; anchor(); if (fresh) { ex = 0; autoX = false; orbit.target.copy(mid()); cam.position.copy(orbit.target).addScaledVector(dir, fit()); } place(); if (fresh) focus(showing()); else sync(); }, sync, focus, view, restore, screen: id => { const c = centre(id).project(cam), r = renderer.domElement.getBoundingClientRect(); return [r.left + (c.x + 1) / 2 * W, r.top + (1 - c.y) / 2 * Hh]; }, pickAt: (x, y) => pick({ clientX: x, clientY: y }), idle: () => !pending };
   }
 
   function boot(d) {

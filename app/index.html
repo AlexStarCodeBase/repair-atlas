@@ -52,6 +52,7 @@ h1{margin:0;font-size:clamp(24px,2.4vw,34px);line-height:1.2;font-weight:900}
 .seg{display:flex;align-items:center;gap:10px;font-weight:500}.seg>span:last-child{display:flex}.seg button{padding:8px 12px;border-radius:0;margin-inline-start:-1px}.seg button:nth-child(1 of :not([hidden])){border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0}
 .lab[aria-pressed=true]{z-index:1;background:var(--act);color:var(--actink);font-weight:700}
 .lab[aria-pressed=true] .no{background:none}
+.lab.saw,.pins .lab.saw{z-index:1;background:var(--ink);color:var(--bg);font-weight:700;padding:3px 12px 3px 4px}.lab.saw .no,.pins .lab.saw .no{background:none;color:inherit;border-color:currentColor}.pins .lab.saw .nm{display:inline}.two .lab{font-size:13px}.two .lab .pt{display:none}
 #msg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-weight:700;pointer-events:none}
 #tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 32px 18px}
 #tools label{display:flex;align-items:center;gap:14px;height:44px;flex:1 1 200px;max-width:300px;font-weight:500}
@@ -121,6 +122,8 @@ h2{font-size:18px;line-height:1.35;margin:0}
 details.all li{align-items:center}details.all li svg{flex:none;width:112px;height:52px;background:var(--fill);border-radius:6px}
 .count{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center;margin:0 0 4px;font-size:14px;color:var(--soft)}
 .at-part{display:inline-flex;align-items:center;gap:6px;color:var(--act);font-weight:700}.at-part .no{width:22px;height:22px;font-size:13px}
+.spots{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 10px;padding:0;font-size:14px;color:var(--act)}.spots li,.spots b{display:flex;align-items:center;gap:6px}.spots .saw{color:var(--ink)}.spots .no{width:22px;height:22px;font-size:13px;background:var(--act);color:var(--actink);border:0}.spots .saw .no{background:var(--ink);color:var(--bg)}
+.more{margin:16px 0;padding:12px 0 0;border-top:1px solid var(--line)}.more label{font-size:15px;font-weight:700}.more>div:first-of-type{display:flex;gap:8px;margin-top:6px}.more input{flex:1;min-height:44px;border:1px solid var(--edge);border-radius:6px;background:var(--bg);padding:8px 12px}.more ul{list-style:none;margin:8px 0 0;padding:0}.more li{display:flex;align-items:center;justify-content:space-between;font-size:15px;overflow-wrap:anywhere}.more li button{flex:none;min-width:44px;font-size:20px;text-decoration:none}
 .head{margin:0;font-size:clamp(20px,1.6vw,23px);line-height:1.45;font-weight:700}
 .when+.head::first-letter{text-transform:uppercase}
 .when{display:table;margin:0 0 6px;padding:2px 10px;border-radius:5px;background:var(--fill);font-size:15px;line-height:1.5;font-weight:700}
