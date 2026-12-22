@@ -1,15 +1,16 @@
 {
  "totals": {
   "coffee": 19,
+  "auto": 6,
   "car": 40,
-  "guided": 531,
+  "guided": 596,
   "combos": {
-   "mixed": 426,
-   "common": 984,
-   "model": 74,
-   "steps": 227,
-   "none": 285,
-   "general": 31
+   "mixed": 448,
+   "common": 990,
+   "model": 108,
+   "steps": 250,
+   "none": 287,
+   "general": 40
   },
   "records": 378,
   "examples": 45
@@ -642,6 +643,102 @@
   "kes6551/grindnoise": "none",
   "kes6551/refill": "none",
   "kes6551/coolflush": "none",
+  "ep3241/anocoffee": "model",
+  "ep3241/aweak": "mixed",
+  "ep3241/acold": "model",
+  "ep3241/amilk": "model",
+  "ep3241/astuck": "model",
+  "ep3241/abrewer": "steps",
+  "ep3241/apucks": "model",
+  "ep3241/aleak": "mixed",
+  "ep3241/apower": "general",
+  "ep3241/awater": "model",
+  "ep3241/anoise": "mixed",
+  "ep3241/ataste": "general",
+  "ep3241/alights": "steps",
+  "ep3241/adescale": "steps",
+  "ep3241/aclean": "steps",
+  "ep3241/trip": "common",
+  "ep2220/anocoffee": "model",
+  "ep2220/aweak": "mixed",
+  "ep2220/acold": "model",
+  "ep2220/amilk": "model",
+  "ep2220/astuck": "model",
+  "ep2220/abrewer": "steps",
+  "ep2220/apucks": "model",
+  "ep2220/aleak": "mixed",
+  "ep2220/apower": "general",
+  "ep2220/awater": "model",
+  "ep2220/anoise": "mixed",
+  "ep2220/ataste": "general",
+  "ep2220/alights": "steps",
+  "ep2220/adescale": "steps",
+  "ep2220/aclean": "steps",
+  "ep2220/trip": "common",
+  "ecam29043/anocoffee": "model",
+  "ecam29043/aweak": "model",
+  "ecam29043/acold": "model",
+  "ecam29043/amilk": "model",
+  "ecam29043/astuck": "model",
+  "ecam29043/abrewer": "steps",
+  "ecam29043/apucks": "model",
+  "ecam29043/aleak": "mixed",
+  "ecam29043/apower": "mixed",
+  "ecam29043/awater": "model",
+  "ecam29043/anoise": "mixed",
+  "ecam29043/ataste": "general",
+  "ecam29043/alights": "steps",
+  "ecam29043/adescale": "steps",
+  "ecam29043/aclean": "steps",
+  "ecam29043/trip": "common",
+  "ecam35075/anocoffee": "model",
+  "ecam35075/aweak": "mixed",
+  "ecam35075/acold": "model",
+  "ecam35075/amilk": "model",
+  "ecam35075/astuck": "model",
+  "ecam35075/abrewer": "steps",
+  "ecam35075/apucks": "model",
+  "ecam35075/aleak": "mixed",
+  "ecam35075/apower": "mixed",
+  "ecam35075/awater": "model",
+  "ecam35075/anoise": "mixed",
+  "ecam35075/ataste": "general",
+  "ecam35075/alights": "steps",
+  "ecam35075/adescale": "steps",
+  "ecam35075/aclean": "steps",
+  "ecam35075/trip": "common",
+  "e8/anocoffee": "model",
+  "e8/aweak": "mixed",
+  "e8/acold": "mixed",
+  "e8/amilk": "model",
+  "e8/astuck": "none",
+  "e8/abrewer": "none",
+  "e8/apucks": "model",
+  "e8/aleak": "mixed",
+  "e8/apower": "mixed",
+  "e8/awater": "model",
+  "e8/anoise": "mixed",
+  "e8/ataste": "general",
+  "e8/alights": "steps",
+  "e8/adescale": "steps",
+  "e8/aclean": "steps",
+  "e8/trip": "common",
+  "magentaplus/anocoffee": "model",
+  "magentaplus/aweak": "mixed",
+  "magentaplus/acold": "model",
+  "magentaplus/amilk": "model",
+  "magentaplus/astuck": "model",
+  "magentaplus/abrewer": "steps",
+  "magentaplus/apucks": "mixed",
+  "magentaplus/aleak": "mixed",
+  "magentaplus/apower": "mixed",
+  "magentaplus/awater": "model",
+  "magentaplus/anoise": "general",
+  "magentaplus/ataste": "general",
+  "magentaplus/alights": "steps",
+  "magentaplus/adescale": "steps",
+  "magentaplus/aclean": "steps",
+  "magentaplus/trip": "common",
   "f150/nostart": "mixed",
   "f150/jump": "steps",
   "f150/battlight": "common",
@@ -3070,6 +3167,396 @@
    "general": 6,
    "withPage": 11
   },
+  "ep3241/anocoffee": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 0,
+   "withPage": 8
+  },
+  "ep3241/aweak": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 5
+  },
+  "ep3241/acold": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 3
+  },
+  "ep3241/amilk": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 3
+  },
+  "ep3241/astuck": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 4
+  },
+  "ep3241/apucks": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 0,
+   "withPage": 2
+  },
+  "ep3241/aleak": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 5
+  },
+  "ep3241/apower": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "ep3241/awater": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 3
+  },
+  "ep3241/anoise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 4
+  },
+  "ep3241/ataste": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "ep2220/anocoffee": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 0,
+   "withPage": 8
+  },
+  "ep2220/aweak": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 5
+  },
+  "ep2220/acold": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 3
+  },
+  "ep2220/amilk": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 4
+  },
+  "ep2220/astuck": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 4
+  },
+  "ep2220/apucks": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 0,
+   "withPage": 2
+  },
+  "ep2220/aleak": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 4
+  },
+  "ep2220/apower": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "ep2220/awater": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 3
+  },
+  "ep2220/anoise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 4
+  },
+  "ep2220/ataste": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "ecam29043/anocoffee": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 6
+  },
+  "ecam29043/aweak": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 6
+  },
+  "ecam29043/acold": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 4
+  },
+  "ecam29043/amilk": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 4
+  },
+  "ecam29043/astuck": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 3
+  },
+  "ecam29043/apucks": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 3
+  },
+  "ecam29043/aleak": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "ecam29043/apower": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
+  },
+  "ecam29043/awater": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 0,
+   "withPage": 2
+  },
+  "ecam29043/anoise": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 0
+  },
+  "ecam29043/ataste": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "ecam35075/anocoffee": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 7
+  },
+  "ecam35075/aweak": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 3
+  },
+  "ecam35075/acold": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 3
+  },
+  "ecam35075/amilk": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 4
+  },
+  "ecam35075/astuck": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 3
+  },
+  "ecam35075/apucks": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 3
+  },
+  "ecam35075/aleak": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 1
+  },
+  "ecam35075/apower": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 3
+  },
+  "ecam35075/awater": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 0,
+   "withPage": 2
+  },
+  "ecam35075/anoise": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 0
+  },
+  "ecam35075/ataste": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "e8/anocoffee": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 4
+  },
+  "e8/aweak": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 1
+  },
+  "e8/acold": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 1
+  },
+  "e8/amilk": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 4
+  },
+  "e8/apucks": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 0,
+   "withPage": 2
+  },
+  "e8/aleak": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "e8/apower": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 1
+  },
+  "e8/awater": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 0,
+   "withPage": 2
+  },
+  "e8/anoise": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 1,
+   "withPage": 2
+  },
+  "e8/ataste": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "magentaplus/anocoffee": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 7
+  },
+  "magentaplus/aweak": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 5
+  },
+  "magentaplus/acold": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 0,
+   "withPage": 2
+  },
+  "magentaplus/amilk": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 4
+  },
+  "magentaplus/astuck": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 4
+  },
+  "magentaplus/apucks": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 1
+  },
+  "magentaplus/aleak": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "magentaplus/apower": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 3
+  },
+  "magentaplus/awater": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 0,
+   "withPage": 2
+  },
+  "magentaplus/anoise": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 3,
+   "withPage": 0
+  },
+  "magentaplus/ataste": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
   "f150/nostart": {
    "questions": 8,
    "reasons": 11,
@@ -5307,6 +5794,30 @@
   "kes6551": {
    "brew": 4,
    "steam": 4
+  },
+  "ep3241": {
+   "coffee": 11,
+   "milk": 3
+  },
+  "ep2220": {
+   "coffee": 11,
+   "milk": 3
+  },
+  "ecam29043": {
+   "coffee": 7,
+   "milk": 2
+  },
+  "ecam35075": {
+   "coffee": 7,
+   "milk": 3
+  },
+  "e8": {
+   "coffee": 4,
+   "milk": 2
+  },
+  "magentaplus": {
+   "coffee": 9,
+   "milk": 3
   },
   "f150": {
    "start": 3,

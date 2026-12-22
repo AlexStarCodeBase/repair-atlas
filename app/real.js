@@ -3,7 +3,7 @@
 (function (root) {
   const D = typeof module !== 'undefined' ? require('./cases.js') : root.AtlasCases;
   // Which record group belongs to which answer. Answers that no group fits show nothing.
-  const GROUP = { noflow: 'water', airlock: 'water', slow: 'water', gasketleak: 'leak', under: 'leak', steam: 'steam', noheat: 'heat', nopower: 'power', trip: 'power', lowp: 'pressure' };
+  const GROUP = { noflow: 'water', airlock: 'water', slow: 'water', gasketleak: 'leak', under: 'leak', steam: 'steam', noheat: 'heat', nopower: 'power', trip: 'power', lowp: 'pressure', anocoffee: 'water', awater: 'water', aleak: 'leak', amilk: 'steam', apower: 'power' };
   const ORDER = ['fixed', 'later', 'gave', 'unknown'], FEW = 20;
   const T = {
     en: {

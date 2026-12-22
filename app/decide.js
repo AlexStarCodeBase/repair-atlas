@@ -1,10 +1,11 @@
 // Repair it, send it in, claim on the warranty, or replace it: the facts and the rules, with no page code. See decide-view.js for the drawing.
 // Order of the rules: danger, then warranty, then the free checks, then money. An amount nobody filled in is unknown, never zero.
 (function (root) {
-  const CHECKED = '2026-12-21';
+  const CHECKED = '2026-12-22';
   const S = {
     breville: ['Breville: US warranty', 'https://www.breville.com/en-us/support/warranty'],
     dlfaq: ['De\'Longhi: warranty length', 'https://www.delonghi.com/en-us/faqs/How-long-my-warranty-is-on-my-De-Longhi-product/a/26390'],
+    dlevo: ['De\'Longhi: Magnifica Evo US quick guide, p. 2', 'https://dls.delonghigroup.com/files/pdfmanuals/EN-57132C7700.pdf'],
     dl260: ['De\'Longhi: EC260BK', 'https://www.delonghi.com/en-us/p/stilosa-stilosa-espresso-machine/EC260BK.html?pid=0132104209'],
     ka6403: ['KitchenAid: KES6403 manual, p. 16', 'https://www.kitchenaid.com/content/dam/global/documents/202102/owners-manual-w11312156-revD.pdf'],
     ka6551: ['KitchenAid: KES6551 manual, p. 19', 'https://www.kitchenaid.com/content/dam/global/documents/202409/owners-manual-w11556263-revc.pdf'],
@@ -12,6 +13,8 @@
     lelit: ['Lelit: US warranty', 'https://lelit.com/en-us/support/warranty'],
     rocket: ['Rocket: dealers', 'https://rocket-espresso.com/dealers'],
     lm: ['La Marzocco Home: US warranty', 'https://home.lamarzoccousa.com/warranty/'],
+    ph3200: ['Philips: EP3241 data sheet', 'https://www.documents.philips.com/assets/20211008/b2b38fa4a6e1419dbaafadbb008db560.pdf'], ph2200: ['Philips: EP2220 data sheet', 'https://cdn.shopify.com/s/files/1/0080/8727/3524/files/ep2220_14_pss_aenca.pdf'],
+    jura: ['Jura: US warranty', 'https://us.jura.com/en/customer-care/terms-conditions/warranty'],
     nhtsa: ['NHTSA: recalls', 'https://www.nhtsa.gov/recalls'], cpsc: ['CPSC: recalls', 'https://www.cpsc.gov/Recalls'],
     ftc: ['FTC: auto warranties', 'https://www.ftc.gov/news-events/news/press-releases/2011/01/ftc-offers-tips-making-most-your-auto-warranty'],
     epa: ['EPA: electronics recycling', 'https://www.epa.gov/recycle/electronics-donation-and-recycling']
@@ -26,11 +29,15 @@
     Gaggia: { src: 'gaggia', months: 12, call: MAKER, phone: '1-888-389-4123', alter: 1, receipt: 1 },
     Lelit: { src: 'lelit', months: 12, call: MAKER, open: 1, receipt: 1 },
     Rocket: { src: 'rocket', months: null, call: SELLER },
-    'La Marzocco': { src: 'lm', months: 24, call: SELLER, open: 1 }
+    'La Marzocco': { src: 'lm', months: 24, call: SELLER, open: 1 },
+    Philips: { src: 'ph3200', months: 24, call: MAKER },
+    Jura: { src: 'jura', months: 24, call: MAKER, phone: '1-800-220-5701', open: 1, note: ['做满 6,000 杯，保修也会提前结束。只在美国有效。', 'It ends sooner if the machine reaches 6,000 brews. Valid in the USA only.'] }
   };
   const MODEL = {
     ec260: { src: 'dl260', more: [12, '在厂家网站登记过，会再多 1 年。', 'Registering it with the maker adds 1 year.'] },
-    kes6551: { src: 'ka6551', months: 24, from: 1 }
+    kes6551: { src: 'ka6551', months: 24, from: 1 },
+    ep2220: { src: 'ph2200' }, ecam35075: { months: 24 },
+    ecam29043: { months: 24, more: [12, '在厂家网站登记过，会再多 1 年。', 'Registering it with the maker adds 1 year.'], moreSrc: 'dlevo' }
   };
   // Every machine gets an answer. With nothing read for its maker, only the seller is named and no length is claimed.
   function warrantyOf(cat, m) {
