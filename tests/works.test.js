@@ -2,7 +2,7 @@
 const K = require('../app/works.js'), A = require('../app/models.js'), R = require('../app/relations.js');
 let n = 0, bad = 0; const ok = (c, ...x) => { n++; if (!c) { bad++; console.log('FAIL', ...x); } };
 for (const [id, f] of Object.entries(K.FACTS)) {
-  ok(f.checked && f.zh && f.en && !R.LINKS[id], id, 'text, or a name relations.js already uses'); ok(Object.keys(f.at).length && Object.entries(f.at).every(([k, p]) => A.S[k] && p > 0 && Object.values(K.MANUAL).flat().includes(k)), id, 'source or page');
+  ok(f.checked && f.zh && f.en && !R.LINKS[id], id, 'text, or a name relations.js already uses'); ok(Object.keys(f.at).length && Object.entries(f.at).every(([k, p]) => A.S[k] && (p > 0 || /^\d+[-–]\d+$/.test(p)) && Object.values(K.MANUAL).flat().includes(k)), id, 'source or page');
   ok(f.type === 'causes' || /^sign\./.test(id) || Object.values(K.MODES).some(m => m.steps.flat().includes(id)), id, 'not used');
 }
 for (const m of A.MODELS) {
@@ -21,5 +21,8 @@ for (const m of A.MODELS) {
 }
 // A cause one manual leaves out is not borrowed from another machine.
 ok(K.simulate('bianca', 'noflow.paddle') && !K.simulate('marax', 'noflow.paddle') && !K.simulate('mini', 'steam.off') && !K.simulate('bes920', 'noflow.scale') && !K.simulate('bes500', 'noflow.heat'), 'borrowed cause');
+// Every machine has both walk-throughs and at least one simulation, and general advice never gets into them.
+ok(A.MODELS.every(m => K.modesOf(m.id).length === 2 && K.faultsOf(m.id, 'brew').length), 'a machine without the working drawing or a simulation'); ok(!K.simulate('silvia', 'noflow.airlock') && !K.faultsOf('silvia', 'brew').some(id => K.simulate('silvia', id).why.general), 'general advice in a simulation');
+ok(K.simulate('ec260', 'steam.dirty').see === 'foam' && K.simulate('bes450', 'steam.tip').see === 'steam', 'what a dirty frother looks like');
 ok(K.simulate('bes450', 'noflow.tank').state.boiler.kind === 'unknown' && K.simulate('bes450', 'noflow.tank').signs.length === 2, 'BES450 empty tank');
 console.log(n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);
