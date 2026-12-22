@@ -56,7 +56,7 @@
       none: '资料库里没有可靠的答案', nonet: '如果有人的身体被卡住或夹住，先关掉机器或车辆，马上找人帮忙。有危险或受伤时，拨打当地急救电话。',
       firstq: '如果是下面的情况，先点它：', first: [['冒烟、焦味、火花或触电', null], ['插头或电源线湿了', 'wet']],
       danger: '立即停用并拔掉电源', dangert: '有冒烟、焦味、火花或触电时，不要继续排查，也不要再通电。如果插头发烫或无法安全靠近，先在配电箱断开这一路电源。起火或有人受伤，请立即拨打当地急救电话。之后联系专业人员检修。如果白雾只从蒸汽棒出来，也没有焦味，那是正常蒸汽。',
-      src: '来源', chk: '查阅于', srcn: '步骤由我们根据上面列出的来源，用自己的话整理。不同机型可能不一样，以你的机型手册为准。', bad: '这条不对', badok: '谢谢提醒。这个版本还不能保存反馈，请先以手册为准。',
+      src: '来源', chk: '查阅于', srcn: '步骤由我们根据上面列出的来源，用自己的话整理。不同机型可能不一样，以你的机型手册为准。', bad: '这条不对',
       searching: '正在联网查找…', webt: '联网结果', webn: '由 Claude 联网整理，未经核实。涉及拆机、用电或高压时，请先问维修人员。', nosrc: '这次没有返回来源，请不要只凭这段内容动手。', webno: '这里不能直接联网查找，可以打开搜索结果：', weberr: '联网查找没有成功，可以稍后再试，或打开搜索结果：', open: '网页搜索', openb: '用 Google 搜索', need: '请先写下问题，或选一个零件。',
       note: '3D 图由我们自行绘制，只按机型的内部结构示意，不代表真实外观、尺寸或零件位置。品牌和型号名称归各自权利人所有，这里只用来说明适用的机器。我们与这些品牌没有合作或授权关系。',
       kinds: { coffee: '咖啡机', car: '汽车' }, kindl: '种类', jack: '千斤顶只能在平整坚硬的地面上用。不要钻到车下，车里不要留人。', jump: '接错线会产生火花、损坏车辆或伤人。不要在电瓶旁抽烟。', burn: '发动机热的时候，绝对不要打开水箱盖或副水箱盖。', coin: '纽扣电池被误吞会致命，请远离儿童。', oilw: '机油', lugw: '车轮螺母扭矩', coolw: '冷却液', brakew: '制动液', keyw: '钥匙电池', pressw: ['胎压', '看驾驶座门框标签'], basis: '数据来自哪一年的手册', other: '其他年份请以自己的手册为准',
@@ -73,7 +73,7 @@
       none: 'No reliable answer in the library', nonet: 'If someone is caught or pinched, switch the machine or car off and get help right away. If there is danger or an injury, call your local emergency number.',
       firstq: 'If it is one of these, click it first:', first: [['Smoke, burning smell, sparks or a shock', null], ['Wet plug or power cord', 'wet']],
       danger: 'Stop using it and unplug it now', dangert: 'With smoke, a burning smell, sparks or a shock, do not troubleshoot and do not power it on again. If the plug is hot or you cannot reach it safely, cut that circuit at the breaker panel first. For a fire or an injury, call your local emergency number. Then have it checked by a professional. White mist that comes only from the steam wand, with no burning smell, is normal steam.',
-      src: 'Sources', chk: 'checked', srcn: 'We put these steps together in our own words from the sources listed above. Models differ, so your own manual comes first.', bad: 'This is wrong', badok: 'Thanks. This version cannot save feedback yet, so go by your manual for now.',
+      src: 'Sources', chk: 'checked', srcn: 'We put these steps together in our own words from the sources listed above. Models differ, so your own manual comes first.', bad: 'This is wrong',
       searching: 'Searching the web…', webt: 'From the web', webn: 'Put together by Claude from the web and not verified. Ask a technician before opening the machine or working near power or pressure.', nosrc: 'No sources came back this time, so do not act on this text alone.', webno: 'Web answers are not available here. You can open a search instead:', weberr: 'The web search did not work. Try again later, or open a search:', open: 'web search', openb: 'Search Google', need: 'Describe the problem or choose a part first.',
       note: 'The 3D drawing is our own. It shows the internal structure only, not the real look, size or part positions. Brand and model names belong to their owners and are used only to say which machine the steps are for. We are not affiliated with or endorsed by these brands.',
       kinds: { coffee: 'Coffee machines', car: 'Cars' }, kindl: 'Category', jack: 'Use a jack only on firm, level ground. Never get under the car, and leave nobody inside.', jump: 'A wrong connection can cause sparks, damage or injury. No smoking near the battery.', burn: 'Never open a radiator or reservoir cap while the engine is hot.', coin: 'Swallowed coin batteries can kill. Keep them away from children.', oilw: 'Oil', lugw: 'Wheel nut torque', coolw: 'Coolant', brakew: 'Brake fluid', keyw: 'Key battery', pressw: ['Tire pressure', 'see the driver\'s door label'], basis: 'Which manual and year this comes from', other: 'For other years, follow your own manual',
@@ -84,8 +84,8 @@
   // How far the drawing is taken apart to begin with: enough to see and label the inner parts.
   const EX = 60;
   let st = { cat: 'coffee', lang: 'en', brand: '', model: '', part: null, q: '', view: 'list', hits: [], id: null, step: 0, trail: [], spot: null, notes: [], draft: '', ex: EX, xray: false }, scene3 = null, ctl = null, run = 0, specOpen = false;
-  // Web answers need Claude. Elsewhere the button is a plain search link. Feedback goes to the public repo, so only the public site links to it.
-  const REPORT = location.hostname.endsWith('.github.io') ? 'https://github.com/AlexStarCodeBase/repair-atlas/issues/new' : '', canAsk = () => !!(window.claude && window.claude.use);
+  // Web answers need Claude. Elsewhere the button is a plain search link.
+  const canAsk = () => !!(window.claude && window.claude.use);
   const kept = {}, M = window.AtlasMatch, P = () => PACKS[st.cat], A = () => P().api, partsOf = m => A().partsOf(m), search = (...a) => A().search(...a);
   // A section may reword only some lines of a group such as `guide`; the rest stay as they are.
   const t = k => { const own = P().text[st.lang][k], all = T[st.lang][k]; return own && all && own.constructor === Object ? { ...all, ...own } : own ?? all; }, li = () => st.lang === 'zh' ? 0 : 1, pn = id => A().PARTS[id][li()], KB = () => A().kbFor(st.model), mod = () => A().modelOf(st.model), entry = () => KB().find(e => e.id === st.id);
@@ -413,10 +413,10 @@
       const rest = st.hits.filter(x => x !== st.id);
       if (st.view === 'entry' && rest.length) o.append(el('div', { className: 'rest' }, el('h2', { textContent: t('also') }), listOf(rest)));
       const real = st.view === 'entry' && st.cat === 'coffee' && Real.brief(e.id, st.lang, openReal); if (real) o.append(real);
-      const flag = el('span', { className: 'soft', role: 'status' }), S = A().S, CHECKED = A().CHECKED, links = el('p', {}, el('b', { textContent: t('src') + (st.lang === 'zh' ? '：' : ': ') }));
+      const S = A().S, CHECKED = A().CHECKED, links = el('p', {}, el('b', { textContent: t('src') + (st.lang === 'zh' ? '：' : ': ') }));
       (f ? F.sourcesOf(f) : e.src).forEach((k, i) => links.append(i ? ' · ' : '', el('a', { href: S[k][1], target: '_blank', rel: 'noopener', textContent: S[k][0] })));
       links.append(st.lang === 'zh' ? '（' + t('chk') + ' ' + CHECKED + '）' : ' (' + t('chk') + ' ' + CHECKED + ')');
-      o.append(el('div', { className: 'src' }, links, el('p', { className: 'soft', textContent: t('legal2') + (st.lang === 'zh' ? '' : ' ') + t('srcn') }), btn(t('bad'), () => { if (REPORT) window.open(REPORT + '?title=' + encodeURIComponent((mod() ? mod().full : t('any')) + ': ' + d[0]), '_blank', 'noopener'); else flag.textContent = ' ' + t('badok'); }), flag));
+      o.append(el('div', { className: 'src' }, links, el('p', { className: 'soft', textContent: t('legal2') + (st.lang === 'zh' ? '' : ' ') + t('srcn') }), btn(t('bad'), report)));
     }
   }
   // Back from the steps to the list the reader came from.
@@ -467,7 +467,7 @@
     // Steps, or a part outside what is shown alone, bring the whole machine back.
     if (alone && (inStep() || narrow.matches || (alone.key === 'part' ? !st.part : st.part && !alone.ids.includes(st.part)))) endSolo();
     document.documentElement.lang = st.lang === 'zh' ? 'zh-CN' : 'en';
-    for (const [id, k] of [['swapt', 'swap'], ['exl', 'ex'], ['xray', 'xr'], ['reset', 'rs'], ['ql', 'ql'], ['find', 'find'], ['web', 'web'], ['lang', 'lang'], ['note', 'note'], ['legal', 'legal']]) $(id).textContent = t(k);
+    for (const [id, k] of [['swapt', 'swap'], ['exl', 'ex'], ['xray', 'xr'], ['reset', 'rs'], ['ql', 'ql'], ['find', 'find'], ['web', 'web'], ['lang', 'lang'], ['note', 'note'], ['legal', 'legal']]) $(id).textContent = t(k); $('wrong').textContent = window.AtlasReport.T[st.lang].open;
     $('web').textContent = t(canAsk() ? 'web' : 'openb'); $('q').placeholder = t('ph');
     $('xray').setAttribute('aria-pressed', st.xray); $('explode').value = st.ex;
     document.querySelectorAll('#cats button').forEach(b => { b.textContent = t('kinds')[b.dataset.cat]; b.setAttribute('aria-pressed', b.dataset.cat === st.cat); }); $('cats').setAttribute('aria-label', t('kindl'));
@@ -498,6 +498,14 @@
   }
   let failed = false, aimed = '';
 
+  // "This is wrong" (report.js), from an answer or from anywhere on the page. It says what the reader was looking at.
+  function report() {
+    const e = inStep() ? entry() : null, f = e && flow(), n = f && st.view === 'entry' ? f.nodes[F.walk(f, st.trail).at] : null, d = e && e[st.lang];
+    window.AtlasReport.open({ lang: st.lang, el, clean: s => Q.clean(s, window.AtlasReport.T[st.lang].gone),
+      risk: s => { if (M.hurt(M.plain(s))) return el('div', { className: 'warn', role: 'alert' }, el('p', { textContent: t('nonet') })); const r = window.AtlasRisk.check(s, st.cat, APIS); return r && warnBox(r.from, r.kind); },
+      at: { machine: mod() ? mod().full : t('kinds')[st.cat], title: d ? d[0] : '', id: e ? e.id : '', step: !e ? '' : n ? n[st.lang][0] : st.view === 'entry' && !f ? t('stepn')(st.step + 1, d[2].length) : '', q: st.q.trim(), lang: st.lang } });
+  }
+  $('wrong').onclick = report;
   $('ask').onsubmit = e => { e.preventDefault(); stopWeb(); st.q = $('q').value; if (!st.q.trim() && !st.part) st.view = 'need'; else lookup(); draw(); if (!inStep()) reveal(); };
   // A changed question ends the lookup that was running for the old one, so an old answer cannot appear under new words.
   $('q').oninput = () => { st.q = $('q').value; if (!waiting) return; stopWeb(); Object.assign(st, { view: 'list', hits: [], id: null, step: 0 }); draw(); };
