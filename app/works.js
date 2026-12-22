@@ -134,7 +134,7 @@
     // The normal steps for one model, or null when no manual covers it.
     function modeOf(model, mode) {
       const manual = MANUAL[model], m = MODES[mode]; if (!manual || !m || m.only && !m.only(model)) return null;
-      const steps = m.steps.map((ids, i) => { const id = ids.find(x => say(x, manual)); return id ? Object.assign({ head: FACTS[id].head, part: FACTS[id].part, box: m.box[i], lit: m.lit[i] }, say(id, manual)) : null; }).filter(Boolean);
+      const steps = m.steps.map((ids, i) => { const id = ids.find(x => (!FACTS[x].only || FACTS[x].only(model)) && say(x, manual)); return id ? Object.assign({ head: FACTS[id].head, part: FACTS[id].part, box: m.box[i], lit: m.lit[i] }, say(id, manual)) : null; }).filter(Boolean);
       const boxes = m.order.filter(b => m.always.includes(b) || steps.some(s => s.box === b)), has = f => !m.flows[f] || m.flows[f].every(b => boxes.includes(b));
       const names = {}; for (const s of steps) if (FACTS[s.id] && FACTS[s.id].label) names[s.box] = FACTS[s.id].label;
       return { manual, mode, boxes, names, end: m.end, steps: steps.map(s => Object.assign(s, { lit: s.lit.filter(has) })) };

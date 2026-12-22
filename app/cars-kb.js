@@ -39,6 +39,14 @@
     tcycle: ['Tesla: Power cycle', TD + '76C3CAB5-8F3F-4F0A-93F4-966DB3E67FEA.html'], tcharge: ['Tesla: Charge port lights', TD + '07FBA723-779F-4CF0-B9A7-AA8076335CE4.html'],
     tflat: ['Tesla: Temporary tire repair', TD + '3A420F3F-D897-4A26-BFEE-B13742D06865.html'], tpress: ['Tesla: Tire pressure', TD + 'DD35EB95-B06A-4F72-8C40-EE98E95A8A8D.html'],
     tint: ['Tesla: Maintenance intervals', TD + 'A84FDD77-7A8C-42F6-9385-E3F9CEE245A4.html'], tman: ['Tesla: Model Y owner\'s manual', 'https://www.tesla.com/ownersmanual/modely/en_ca/'],
+    // Check engine light and charging.
+    celred: ['AAA: What to do when the check engine light is on', 'https://www.acg.aaa.com/connect/blogs/4c/auto/my-check-engine-light-is-on-what-do-i-do'], mbase: ['Mechanic Base: Sealing at the fuel filler', 'https://mechanicbase.com/troubleshooting/check-fuel-fill-inlet/'],
+    hotplug: ['Angi: Hot plug or outlet', 'https://angi.com/articles/how-fix-electrical-outlet-where-plug-and-cord-gets-hot.htm'], kmil: ['Kia Sportage 2024 manual: Warning lights', KI + 't00193.html'], cymil: ['Porsche Cayenne 2020 manual: Messages (ManualsLib)', CAY + '302'],
+    x3cap: ['BMW X3 2021 manual: Refueling (ManualsLib)', ML + '2549622/Bmw-X3.html?page=283'], vwmil: ['Volkswagen Tiguan 2023 manual: Emission control (copy)', 'https://www.mycarusermanual.com/vw/tiguan/4-door/2023/fuel-and-emissions-control-system--exhaust-system'],
+    vomil: ['Volvo: XC60 indicator symbols', 'https://www.volvocars.com/en-ca/support/car/xc60/20w17/article/7c26cfc1af30bac9c0a80151160ca2fa/'], lrmil: ['Land Rover Defender manual: Warning lamps (copy)', 'https://www.lrdefender.org/warning_lamps_and_indicators-51.html'],
+    // Hybrid versions.
+    hevhow: ['US Department of Energy: How hybrids work', 'https://afdc.energy.gov/vehicles/how-do-hybrid-electric-cars-work'], phevhow: ['US Department of Energy: How plug-in hybrids work', 'https://afdc.energy.gov/vehicles/how-do-plug-in-hybrid-electric-cars-work'],
+    hevstart: ['US Department of Energy: Full hybrid, starting', 'https://afdc.energy.gov/fueleconomy/animations/hybrids/fullhybrid/fullhybridstarting.html'], tyhv: ['Toyota: hybrid sedan manual OM06246U', TY + 'OM06246U/pdf/OM06246U.pdf'],
     // Added with the wider brand coverage.
     corolla: ['Toyota: Corolla Hatchback 2023 manual', TY + 'OM12S00U/pdf/OM12S00U.pdf'],
     lexrx: ['Lexus: RX 350 manual OM0E093U', 'https://s3.amazonaws.com/lexus.site.tci-prod/lexus/manuals/OM0E093U/OM0E093U.pdf'],
