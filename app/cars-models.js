@@ -373,6 +373,15 @@
     civic: { key: 'civbatt', lug: 'civflat', turn: 'civflat', lift: 'civflat', wait: 'civoil' }, accord: { key: 'accbatt', lug: 'accflat', turn: 'accflat', wait: 'accoil' }, xt5: { key: 'xt5om', lug: 'xt5om', brake: 'xt5om', oilgrade: 'xt5oil' }, encoregx: { lug: 'encom', brake: 'encom', key: 'enckey' }, sportage: { lug: 'klug', lugnote: 'klug', turn: 'kflat', wait: 'koil', key: 'kkey' },
     x3: { key: 'x3key', lug: 'x3lug' }, tiguan: { cool: 'vwcool', lug: 'vwlug', lugnote: 'vwlug' }, defender: { key: 'lrbatt', oilgrade: 'lrspec', cool: 'lrspec', brake: 'lrspec', lug: 'lrlug' }, q5: { lug: 'q5jump', lugnote: 'q5jump' }, cayenne: { lug: 'cylug', lugnote: 'cylug', cool: 'cyfreeze', key: 'cykey' }, xc60: { lug: 'volug', lugnote: 'volug', key: 'vobatt' } };
   const cache = {};
+  // Check engine light: cars without a fuel cap to tighten, and cars whose manual leaves the diagnostic port to a shop. Kept the same as the guided checks in cars-flows.js by tests/cars.test.js.
+  const NOPORT = 'f150 explorer nautilus ram1500 grandcherokee durango pacifica silverado sierra xt5 encoregx outlander cx5 outback glc countryman'.split(' '), NOCAP = 'crv civic accord mdx f150 explorer nautilus ram1500 grandcherokee durango pacifica silverado sierra xt5 encoregx rogue qx60 outlander xc60'.split(' ');
+  function milFor(e, m) {
+    const steps = L => { const s = e[L ? 'en' : 'zh'][2], out = [s[0]];
+      if (NOCAP.includes(m.id)) out.push(L ? 'Steady and the car drives normally: drive gently and have it checked soon.' : '灯常亮而车开起来正常：开慢一点，尽快送去检查。'); else out.push(s[1], s[2]);
+      if (NOPORT.includes(m.id)) out.push(L ? 'If it stays on, have a shop read the fault code. This car\'s manual leaves the diagnostic port to a shop, so do not plug in a scanner yourself.' : '灯不灭，请维修店读故障码。这款车的手册把诊断接口留给维修店用，不要自己插读码器。'); else out.push(s[3]);
+      return [...e[L ? 'en' : 'zh'].slice(0, 2), [...out, s[4]]]; };
+    return Object.assign({}, e, { zh: steps(0), en: steps(1), src: NOPORT.includes(m.id) ? [...e.src, m.man] : e.src });
+  }
   function kbFor(id) {
     const m = M.find(x => x.id === id) || null, key = m ? id : ''; if (cache[key]) return cache[key];
     const has = partsOf(m), own = new Map((m ? m.kb : []).map(e => [e.id, e])), out = [];
@@ -382,7 +391,7 @@
       const r = Object.assign({}, e, o, { zh, en, src, kw: e.kw && o && o.kw && o.kw !== e.kw ? e.kw + '|' + o.kw : (o && o.kw) || e.kw, own: o ? 1 : 0, filled: used.size });
       r.parts = (o && o.parts || e.parts).filter(p => has.includes(p)); if (!r.parts.length) r.parts = ['dash']; r.keys = r.kw.split('|'); return r;
     };
-    for (const e of KB) { const o = own.get(e.id); own.delete(e.id); if (e.gas && m && m.ev && !o) continue; out.push(make(e.gas && m && m.ev ? Object.assign({}, e, { kw: '' }) : e, o)); }
+    for (let e of KB) { if (e.id === 'mil' && m && !m.ev) e = milFor(e, m); const o = own.get(e.id); own.delete(e.id); if (e.gas && m && m.ev && !o) continue; out.push(make(e.gas && m && m.ev ? Object.assign({}, e, { kw: '' }) : e, o)); }
     own.forEach(o => out.push(make(o, o)));
     return cache[key] = out;
   }

@@ -127,12 +127,12 @@
   const BASE = {
     tank: ['tank', 'seat', 'leak.tank', ['取下水箱，擦干外面，重新装上并压到底。擦干台面，再用一次。', '压到底后，水箱和机身之间没有缝。'], ['Take the tank off, dry the outside, refit it and push it all the way down. Dry the counter and use the machine again.', 'When it is fully in, there is no gap between the tank and the machine.']],
     own: ['tray', 'tray', 'leak.own', [TRAY[0], '接水盘上的满水提示浮起来，就该倒了。用完后等机器排完水，再拿出接水盘。'], [TRAY[1], 'When the tray full sign floats up, it is time to empty it. Let the machine finish draining before you pull the tray out.']],
-    full: ['tray', 'tray', 'leak.full', [TRAY[0], '做咖啡和冲洗的水都流到这里，每天至少倒一次。'], [TRAY[1], 'Water from brewing and rinsing ends up here. Empty it at least once a day.']],
+    full: ['tray', 'tray', ['leak.full', '?leak.often'], [TRAY[0], '做咖啡和冲洗的水都流到这里，每天至少倒一次。'], [TRAY[1], 'Water from brewing and rinsing ends up here. Empty it at least once a day.']],
     hook: ['tray', 'tray', 'leak.tray', [TRAY[0], '平着推到头，听到磁铁“咔”一声才算装好。只是搁在上面会漏。'], [TRAY[1], 'Slide it in level until the magnet clicks. If it is only resting there, water gets out.']],
-    anytank: ['tank', 'tankleak', 'leak.anytank', ['取下水箱，擦干外面，看有没有裂缝，再装回到位。擦干台面，再用一次。', '有裂缝就不要再用，换一个新水箱。'], ['Take the tank off, dry the outside, look for cracks and fit it back properly. Dry the counter and use the machine again.', 'If it is cracked, stop using it and get a new tank.']],
+    anytank: ['tank', 'tankleak', ['leak.anytank', '?leak.tankin'], ['取下水箱，擦干外面，看有没有裂缝，再装回到位。擦干台面，再用一次。', '有裂缝就不要再用，换一个新水箱。'], ['Take the tank off, dry the outside, look for cracks and fit it back properly. Dry the counter and use the machine again.', 'If it is cracked, stop using it and get a new tank.']],
     valve: ['tank', 'tankwipe', 'leak.valve', ['取下水箱，洗净水箱和底部的阀门，擦干后装回，压到底。再用一次。', '水箱有裂缝就要换新的。'], ['Take the tank off, wash it and the valve underneath, dry it, refit it and press it down. Then use the machine again.', 'If the tank is cracked, it needs replacing.']],
-    anytray: ['tray', 'tray', 'leak.anytray', [TRAY[0], '冲煮和冲洗的水都会流到这里。盘里有水是正常的，流到外面才是漏。'], [TRAY[1], 'Water from brewing and rinsing ends up here. Water in the tray is normal; water outside it is a leak.']],
-    often: ['tray', 'tray', ['leak.often', 'leak.anytray'], [TRAY[0], '冲煮和冲洗的水都会流到这里。盘里有水是正常的，流到外面才是漏。'], [TRAY[1], 'Water from brewing and rinsing ends up here. Water in the tray is normal; water outside it is a leak.']],
+    anytray: ['tray', 'tray', ['leak.anytray', '?leak.trayin'], [TRAY[0], '冲煮和冲洗的水都会流到这里。盘里有水是正常的，流到外面才是漏。'], [TRAY[1], 'Water from brewing and rinsing ends up here. Water in the tray is normal; water outside it is a leak.']],
+    often: ['tray', 'tray', ['leak.often', 'leak.anytray', '?leak.trayin'], [TRAY[0], '冲煮和冲洗的水都会流到这里。盘里有水是正常的，流到外面才是漏。'], [TRAY[1], 'Water from brewing and rinsing ends up here. Water in the tray is normal; water outside it is a leak.']],
     over: ['tray', 'tray', 'leak.over', [TRAY[0], '盘里有水是正常的，满了才会流到外面。'], [TRAY[1], 'Water in the tray is normal. It only gets out when the tray is full.']],
     hoses: ['tank', 'tank', ['noflow.hoses', 'leak.hoses'], ['打开水箱盖，把两根水管都放回水箱里。擦干台面，再用一次。', '其中一根会把多余的水送回水箱，掉在外面就会漏。'], ['Open the tank lid and put both hoses back inside the tank. Dry the counter and use the machine again.', 'One of them carries spare water back to the tank, so it leaks if it hangs outside.']]
   };
@@ -141,7 +141,7 @@
     const n = {
       wet: { kind: 'ask', part: 'power', pic: 'wetplug', why: [plug], zh: ['插头、插座或电源线沾到水了吗？', '只看，不要用手摸。'], en: ['Has water reached the plug, the outlet or the power cord?', 'Only look. Do not touch.'], to: [['yes', '沾到了', 'Yes, it is wet', 'stop'], ['no', '没有，都是干的', 'No, all dry', 'where'], ['unsure', '看不清', 'Cannot tell', 'stop']] },
       // shots = a drawing for each answer, shown on its button in place of the one above the question.
-      where: { kind: 'ask', part: 'shell', pic: 'dryoff', why: ['leak.inside'], shots: { rim: 'atrim', wand: 'atwand', base: 'atbase', unsure: 'look' }, zh: ['先关机、拔电，擦干机器和台面。水是从哪里漏出来的？', '点最像的一张图。凭记忆回答就行。'], en: ['Switch off, unplug, and dry the machine and the counter. Where did the water come from?', 'Pick the closest picture. Answering from memory is fine.'],
+      where: { kind: 'ask', part: 'shell', pic: 'dryoff', why: ['leak.inside', '?leak.power'], shots: { rim: 'atrim', wand: 'atwand', base: 'atbase', unsure: 'look' }, zh: ['先关机、拔电，擦干机器和台面。水是从哪里漏出来的？', '点最像的一张图。凭记忆回答就行。'], en: ['Switch off, unplug, and dry the machine and the counter. Where did the water come from?', 'Pick the closest picture. Answering from memory is fine.'],
         to: [['rim', '做咖啡时，从手柄边上', 'Around the handle, while brewing', ids[0]], ['wand', '从蒸汽棒', 'From the steam wand', wand ? 'purge' : 'goto:wanddrip'], ['base', '机器下面或水箱旁边', 'Under the machine or by the tank', base[0]], ['unsure', '不确定', 'Not sure', base[0]]] }
     };
     if (wand) n.purge = { kind: 'do', part: 'wand', pic: 'purge', why: ['leak.purge'], zh: ['先把蒸汽棒对准接水盘，再冲洗它。', '冲洗时喷出水是正常的，对准就不会弄湿台面。小心烫伤。'], en: ['Point the wand into the drip tray before you flush it.', 'Water coming out as you flush is normal, and this keeps it off the counter. Mind the heat.'], to: [[...DRY, 'solved'], ['no', '没用的时候也在滴', 'It drips when not in use', 'goto:wanddrip']] };
@@ -154,7 +154,7 @@
   // breaker and water each stop the check on their own warning. After that, only what is outside the machine and safe with no tools.
   // 'danger' = the general warning, 'trip' = the one for a tripped breaker.
   const LIT = ['yes', '灯亮了', 'It comes on'], DARK = ['no', '还是没反应', 'Still nothing'], HEATS = ['yes', '热了', 'It heats up'], CHILL = ['no', '还是不热', 'Still cold'];
-  const safe = (cord, next) => ({ kind: 'ask', part: 'power', pic: 'plugfine', why: cord ? ['power.cord', 'power.burn'] : ['power.burn'], shots: { burn: 'burnplug', trip: 'breaker', fine: 'plugfine', unsure: 'wetplug' },
+  const safe = (cord, next) => ({ kind: 'ask', part: 'power', pic: 'plugfine', why: [...(cord ? ['power.cord'] : []), 'power.burn', '?power.odd'], shots: { burn: 'burnplug', trip: 'breaker', fine: 'plugfine', unsure: 'wetplug' },
     zh: ['先看插头和电线，有下面的情况吗？', '只看、只闻，不要用手碰。'], en: ['Look at the plug and cord first. Do you see any of these?', 'Only look and smell. Do not touch.'],
     to: [['burn', '焦味、发烫、破损或电到手', 'Burning smell, heat, damage or a shock', 'danger'], ['trip', '一开机就跳闸', 'It trips the breaker', 'trip'], ['fine', '都没有，是干的', 'None of these, and dry', next], ['unsure', '沾了水，或看不清', 'Wet, or cannot tell', 'stop']] });
   // Steps tried in the order given: [part, drawing, links, [中文, 中文], [English, English], list].
@@ -175,7 +175,7 @@
       hopper: ['fit', 'grinder', 'hopper', ['power.hopper'], ['把豆仓放正，顺时针转到锁住，再开机。', '豆仓没锁好，机器就不启动。'], ['Seat the bean hopper, turn it clockwise until it locks and switch on.', 'The machine will not start until the hopper is locked.']]
     }[o.fit || 'any'];
     tries(n, [['on', 'panel', 'switch', o.sleep ? ['power.switch', 'power.sleep'] : ['power.switch'], ...o.on],
-      ['plug', 'power', 'strip', ['power.plug'], ['先关机。插头直接插进墙上的插座，插到底，再开机。', (o.ends ? '电线连着机器的那一头也要插紧。' : '') + '不要用插线板或延长线。'], ['Switch off first. Push the plug fully into a wall outlet, then switch on.', (o.ends ? 'Push in the end at the machine too. ' : '') + 'Do not use a power strip or extension cord.']]], LIT, DARK, ['outlet']);
+      ['plug', 'power', 'strip', ['power.plug', '?power.wall'], ['先关机。插头直接插进墙上的插座，插到底，再开机。', (o.ends ? '电线连着机器的那一头也要插紧。' : '') + '不要用插线板或延长线。'], ['Switch off first. Push the plug fully into a wall outlet, then switch on.', (o.ends ? 'Push in the end at the machine too. ' : '') + 'Do not use a power strip or extension cord.']]], LIT, DARK, ['outlet']);
     n.outlet = { kind: 'ask', part: 'power', pic: 'testlamp', why: ['power.outlet'], zh: ['先拔掉咖啡机。把台灯插到同一个插座上，会亮吗？', '用手机充电器试也可以。'], en: ['Unplug the coffee machine. Does a lamp work in the same outlet?', 'A phone charger will do too.'], to: [[...YES, 'fit'], [...NO, 'other', ['插座没电，要请电工检查', 'a dead outlet, which an electrician should check']], [...DUNNO, 'other']] };
     n.other = { kind: 'do', part: 'power', pic: 'replug', why: ['power.outlet'], zh: ['换一个确定有电、带漏电保护的墙上插座，再开机。', '原来的插座没电，就请电工看，不要自己拆。'], en: ['Use another wall outlet that you know works and has GFCI protection. Switch on.', 'If the first outlet is dead, have an electrician look at it. Do not open it yourself.'], to: [[...LIT, 'solved'], [...DARK, 'fit', null]] };
     tries(n, [seat, ...(o.rest ? [REST[o.rest]] : [])], LIT, DARK, ['hand', NOPOWER]);
@@ -255,7 +255,7 @@
     'marax/gasketleak': ['maraxext', rim(['padlock', 'brush'])], 'marax/under': ['maraxext', leak(['often', 'anytank'], ['padlock', 'brush'], null, 0, DRYCORD)],
     'bianca/gasketleak': ['biancaext', rim(['padlock', 'wipe', 'brush'])], 'bianca/under': ['biancaext', leak(['anytray', 'anytank'], ['padlock', 'wipe', 'brush'])],
     'mini/gasketleak': ['mini', rim(['rim', 'seat', 'dirty'], 'gasketleak')], 'mini/under': ['mini', leak(['anytray', 'anytank'], ['rim', 'seat', 'dirty'], 'gasketleak')],
-    'go/gasketleak': [['go', 'profcare'], rim(['seat'])], 'go/under': [['go', 'profcare'], leak(['often', 'anytank'], ['seat'], null, 0, DRYCORD)],
+    'go/gasketleak': [['go', 'profcare'], rim(['seat'])], 'go/under': [['go', 'profcare'], leak(['often', 'anytank'], ['seat'])],
     'appartamento/gasketleak': ['rockettca', rim(['front'])], 'appartamento/under': ['rockettca', leak(['hook'], ['front'])],
     'ec260/gasketleak': [['stilosaman', 'dlstileak'], rim(THREE)], 'ec260/under': [['stilosaman', 'dlstileak'], leak(['valve', 'anytray'], THREE)],
     'ec685/gasketleak': [['ec685man', 'dldedleak'], rim(['seat', 'dose'])], 'ec685/under': [['ec685man', 'dldedleak'], leak(['over', 'anytank'], ['seat', 'dose'], null, 0, DRYCORD)],
@@ -433,7 +433,9 @@
       tip: puff('wand', 'soak', ['steam.tip'], ['关上蒸汽，把喷嘴泡在一杯热水里，等奶渍变软。', '用湿布擦净，对着接水盘短放一下蒸汽，再试。小心烫伤。'], ['Close the steam and stand the tip in a cup of hot water until the dried milk softens.', 'Wipe it with a damp cloth, give a short burst into the drip tray and try again. Mind the heat.'], [[...WEAK, 'hand']])
     })]
   };
-  const FLOWS = {}, add = list => { for (const [key, [manual, f]] of Object.entries(list)) FLOWS[key] = Object.assign(f, { manual }); };
+  // A link written '?id' is shown only when this model's own manual (or a named source) says it. It is left out for the others, and never needed for the check.
+  const own = (n, manual) => { n.why = n.why.map(w => w[0] !== '?' ? w : R.link4(w.slice(1), manual) ? w.slice(1) : '').filter(Boolean); };
+  const FLOWS = {}, add = list => { for (const [key, [manual, f]] of Object.entries(list)) { Object.values(f.nodes).forEach(n => own(n, manual)); FLOWS[key] = Object.assign(f, { manual }); } };
   add(MACHINES);   // cars-flows.js adds the cars
   // A check with a reason that no longer has a source is not offered at all; the reader gets the ordinary steps instead.
   const flowOf = (model, id) => { const f = FLOWS[model + '/' + id]; return f && (!R.WITHDRAWN.size || Object.keys(f.nodes).every(k => whyOf(f, k).every(Boolean))) ? f : null; };

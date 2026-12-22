@@ -45,8 +45,10 @@ ok(F.whyOf(F.flowOf('ec685', 'steam'), 'open')[0].src === 'dlfroth' && R.link4('
 const a = F.flowOf('anna', 'noflow'); ok(F.walk(a, [['gauge', 'high']]).at === 'coffee' && F.walk(a, [['gauge', 'unsure']]).at === 'tank' && /service centre/.test(F.facts(a, [['gauge', 'high'], ['coffee', 'no']], 1).maybe), 'Anna gauge');
 ok(COFFEE.MODELS.every(m => ['noflow', 'steam', 'gasketleak', 'under', 'nopower', 'noheat'].every(p => F.flowOf(m.id, p))), 'a coffee machine is missing one of the checks');
 // Advice that is not from the model's own maker is marked, and what comes from its manual is not.
-const why = (m, p, k) => F.whyOf(F.flowOf(m, p), k); ok(why('marax', 'under', 'anytank').every(w => w.general) && why('marax', 'gasketleak', 'padlock').every(w => !w.general && w.page) && why('silvia', 'under', 'hoses').map(w => w.general).join() === 'false,true', 'general advice not marked');
+const why = (m, p, k) => F.whyOf(F.flowOf(m, p), k); ok(why('marax', 'under', 'anytank').map(w => w.general).join() === 'true,false' && why('ec685', 'under', 'anytank').every(w => w.general) && why('marax', 'gasketleak', 'padlock').every(w => !w.general && w.page) && why('silvia', 'under', 'hoses').map(w => w.general).join() === 'false,true', 'general advice not marked');
 ok(!/分水网刷|刷净分水网/.test(JSON.stringify(F.flowOf('silvia', 'noflow').nodes)) && F.flowOf('silvia', 'noflow').nodes.clean.list === 'clean', 'the Silvia manual says not to brush the screen');
+// '?id' = a link that only some manuals support: it is left out for the others and never stays in the check.
+ok(!F.flowOf('ec685', 'nopower').nodes.safe.why.includes('power.odd') && F.flowOf('bes450', 'nopower').nodes.safe.why.includes('power.odd') && Object.values(F.FLOWS).every(f => Object.values(f.nodes).every(n => n.why.length && n.why.every(w => w[0] !== '?'))), 'optional links');
 // Machines that must be descaled by a technician are never told to do it in a check.
 ok(['marax', 'bianca', 'mini', 'appartamento', 'silvia', 'go'].every(m => ['noflow', 'steam', 'noheat'].every(p => !Object.values(F.flowOf(m, p).nodes).some(n => n.list === 'descale'))), 'owner sent to descale');
 // Leaks. Water near the plug stops the check before anything is touched.
@@ -112,7 +114,9 @@ for (const m of MIL) {
 const having = k => MIL.filter(m => F.flowOf(m, 'mil').nodes[k]).sort().join(), list = s => s.split(' ').sort().join();
 ok(MIL.every(m => { const f = F.flowOf(m, 'mil'); return !(f.nodes.door || f.nodes.adapter) || !f.nodes.cap; }) && having('door') === list('f150 explorer nautilus') && having('adapter') === list('silverado sierra xt5 encoregx'), 'cap advice on a car without a cap');
 ok(['crv', 'civic', 'accord', 'mdx', 'rogue', 'qx60', 'outlander', 'xc60', 'ram1500', 'grandcherokee', 'durango', 'pacifica'].every(m => !F.flowOf(m, 'mil').nodes.cap), 'cap advice on a capless car');
-ok(MIL.filter(m => !F.flowOf(m, 'mil').nodes.code).sort().join() === list('ram1500 grandcherokee durango pacifica silverado sierra xt5 encoregx'), 'code reader where the maker does not want one');
+ok(MIL.filter(m => !F.flowOf(m, 'mil').nodes.code).sort().join() === list('ram1500 grandcherokee durango pacifica silverado sierra xt5 encoregx f150 explorer nautilus outlander cx5 outback glc countryman'), 'code reader where the maker does not want one');
+// The plain list of steps says the same as the guided check about the fuel cap and the code reader.
+for (const m of MIL) { const s = CAR.kbFor(m).find(e => e.id === 'mil').zh[2].join(), f = F.flowOf(m, 'mil').nodes; ok(/用 OBD2 读码器读出/.test(s) === !!f.code && /不要自己插读码器/.test(s) === !f.code, m, 'the step list and the check disagree about the code reader'); ok(/油箱盖/.test(s) === !!f.cap, m, 'the step list and the check disagree about the fuel cap'); }
 const e = F.flowOf('camry', 'mil'); ok(F.walk(e, [['light', 'steady'], ['other', 'none'], ['cap', 'tight'], ['level', 'no']]).at === 'code' && F.walk(e, [['light', 'steady'], ['other', 'none'], ['cap', 'loose'], ['trips', 'on']]).at === 'code', 'Camry engine light order');
 for (const m of PLUG) { const f = F.flowOf(m, 'charging'), s = JSON.stringify(f.nodes); ok(!/发动机|汽油|机油|engine|gasoline/.test(s), m, 'engine advice on an electric car'); ok(f.start === 'heat' && ['yes', 'unsure'].every(a => F.walk(f, [['heat', a]]).at === 'leave') && f.nodes.leave.to.every(a => a[3] === 'hand') && F.walk(f, [['heat', 'no'], ['port', 'yes']]).at === 'hand', m, 'heat and dirt stop the check'); }
 // Cars: engine overheating, or for electric cars, range that drops fast.
