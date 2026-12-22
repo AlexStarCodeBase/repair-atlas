@@ -1,0 +1,23 @@
+// Drawings of each problem, plain words for each part, and links between answers. Run: node tests/looks.test.js
+const L = require('../app/looks.js'), K = { coffee: require('../app/kb.js'), car: require('../app/cars-kb.js') }; require('../app/models.js'); require('../app/cars-models.js');
+let n = 0, bad = 0; const ok = (x, ...m) => { n++; if (!x) { bad++; console.log('FAIL', ...m); } };
+for (const c in K) {
+  for (const id in L.LOOKS[c]) {
+    const a = L.look(c, id), b = L.look(c, id, true); ok(/<(path|circle|rect)/.test(a) && /<(path|circle|rect)/.test(b) && !/undefined|NaN/.test(a + b), c, id, 'drawing'); ok(a !== b, c, id, 'both drawings are the same');
+    ok(/[\u4e00-\u9fff]/.test(L.right(c, id, 0)) && L.right(c, id, 1) && !/[\u4e00-\u9fff]/.test(L.right(c, id, 1)), c, id, 'both languages');
+  }
+  for (const e of K[c].KB) ok(L.look(c, e.id), c, e.id, 'needs a drawing in looks.js');
+  for (const p in K[c].PARTS) ok(L.about(c, p, 0) && L.about(c, p, 1), c, p, 'needs a plain sentence in looks.js');
+  const used = new Set(), titles = new Set();
+  for (const m of [null, ...K[c].MODELS]) for (const e of K[c].kbFor(m && m.id)) {
+    titles.add(e.zh[0]);
+    e.zh[2].forEach((s, i) => { for (const [k, x] of [[0, s], [1, e.en[2][i]]]) for (const w of L.words(c, x, k)) { used.add(L.WORD.find(q => q[3 + k] === w.name)[3]); ok(w.text && !/undefined|NaN/.test(w.pic), c, w.name); }
+      const to = L.next(c, s, e.id); if (to) ok(K[c].kbFor(m && m.id).some(x => x.id === to) && to !== e.id, c, e.id, 'opens a missing answer', to); });
+  }
+  for (const w of L.WORD) if (w[0] === c) ok(used.has(w[3]), c, w[3], 'never appears in a step');
+}
+for (const id of L.LAMPS) ok(K.car.KB.some(e => e.id === id), id, 'lamp without an answer');
+// A step that names another answer must offer it.
+ok(L.next('coffee', K.coffee.KB.find(e => e.id === 'slow').zh[2][4], 'slow') === 'noflow', 'slow to noflow'); ok(L.next('car', K.car.KB.find(e => e.id === 'nostart').zh[2][1], 'nostart') === 'jump', 'nostart to jump');
+ok(L.next('car', K.car.KB.find(e => e.id === 'tpms').zh[2][0], 'tpms') === 'flat', 'tpms to flat');
+console.log(n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);

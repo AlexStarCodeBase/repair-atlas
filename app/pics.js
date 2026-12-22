@@ -307,6 +307,8 @@
   const first = s => s.split('。')[0];
   function pick(s, id, cat) { for (const [k, name, re, ids, head] of R) if (k === cat && (!ids || ids.test(id)) && re.test(head ? first(s) : s)) return name; return ''; }
   const draw = (name, s) => D[name] ? `<svg viewBox="0 0 240 110" aria-hidden="true">${D[name](s || '')}</svg>` : '';
-  const api = { D, R, pick, draw };
+  // The shapes, for the drawings in looks.js.
+  const H = { p, c, r, t, g, arrow, turn, yes, bad, clock, drop, steam, wave, wheel, car, cup, tankBox, cloth, lamp, plug, wall, gauge, bottle, filter };
+  const api = { D, R, H, pick, draw };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasPics = api;
 })(typeof self !== 'undefined' ? self : this);
