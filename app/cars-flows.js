@@ -1,9 +1,9 @@
-// Guided checks for cars, added to those in flows.js. There are six: "will not start", "tire pressure light",
-// "check engine light", "engine overheating", "AC not cold" and "key fob does nothing". Electric cars have no such engine, so those two are "does not charge" and "range drops fast". A car is listed only when its own
+// Guided checks for cars, added to those in flows.js. There are nine: "will not start", "tire pressure light",
+// "check engine light", "engine overheating", "AC not cold", "key fob does nothing", "brake noise", "shaking" and "pulls to one side". Electric cars have no such engine, so those two are "does not charge" and "range drops fast". A car is listed only when its own
 // owner's manual covers the steps; the links with the pages are in relations.js. The order is the same for all of them, and only
-// what the manual says differently is written per car. Nothing here touches brakes, steering, airbags, fuel lines or high voltage.
+// what the manual says differently is written per car. Nothing here takes apart brakes, steering, airbags, fuel lines or high voltage.
 (function (root) {
-  const F = typeof module !== 'undefined' ? require('./flows.js') : root.AtlasFlows;
+  const F = typeof module !== 'undefined' ? require('./brew-flows.js') : root.AtlasFlows;
   const LINKS = (typeof module !== 'undefined' ? require('./relations.js') : root.AtlasLinks).LINKS;
   const DUNNO = ['unsure', '不确定', 'Not sure'], WORKS = ['yes', '启动了', 'It started'], STILL = ['no', '还是打不着', 'Still will not start'], BATT = ['12V 电瓶可能没电了', 'the 12 V battery may be flat'];
 
@@ -385,6 +385,58 @@
   const sub = ['减速，不要急加速，避开陡坡。', '少载重，不要拖车，马上送去检查。抖得厉害就停车。', 'Slow down, with no hard acceleration, and avoid steep hills.', 'Carry less, do not tow and have it checked at once. If it shakes badly, stop.'];
   const easy = ['马上减速，慢慢开去最近的维修店。', '抖得厉害或没劲，就停到安全的地方熄火，叫拖车。', 'Slow down at once and drive gently to the nearest repair shop.', 'If it shakes badly or has no power, stop somewhere safe, switch off and have it towed.'];
   const TY = { cap: 1, low: 1 }, HM = { slow: hon, go: ['路上不要开快，马上去经销商检查。', 'Do not drive fast, and have a dealer check it right away.'] }, HY = { cap: 1, oil: 1 }, MO = { slow: mop, blink: 'mil.cat', stay: 1, code: 0 }, FO = { slow: frd, door: 1, code: 0 }, GC = { slow: gmc, blink: 'mil.ease', adapter: 1, code: 0 }, NI = { slow: nis, low: ['11.4 升', '3 gallons (11.4 L)'] };
+  // Brake noise. Nothing here is a test drive or a look inside: a red light or a soft pedal goes to its own warning, grinding means do not drive,
+  // and a steady squeal means a workshop. Only a light noise after rain or parking gets a step. life = the car shows how much brake pad is left.
+  const WORN = ['刹车片可能快磨完了，要尽快换', 'brake pads that are nearly worn out and need replacing soon'];
+  function brakes(o) {
+    const n = {};
+    n.pedal = { kind: 'ask', part: 'brake', pic: 'softpedal', why: ['brk.red'], zh: ['停稳再看：红色刹车灯亮着，或踏板变软、踩得更深吗？', '有一样就先不要开。不确定，也按“是”处理。'], en: ['Once stopped: is the red brake light on, or is the pedal soft or lower than usual?', 'With either one, do not drive. If you are not sure, treat it as "Yes".'],
+      to: [['yes', '是', 'Yes', 'goto:brakelight', ['刹车系统可能有故障', 'a fault in the brake system']], ['no', '都没有', 'No, neither', 'sound'], [...DUNNO, 'goto:brakelight']] };
+    n.sound = { kind: 'ask', part: 'brake', pic: 'bsqueal', shots: { grind: 'bgrind', squeal: 'bsqueal', brief: 'bbrief', unsure: 'look' }, why: ['brk.wear', 'brk.grind'], zh: ['最像哪一种声音？', '凭记忆回答，不要为了听声音再开出去。'], en: ['Which sound is it most like?', 'Answer from memory. Do not go for a drive just to listen.'],
+      to: [['grind', '低沉的金属摩擦声', 'Deep metal grinding', 'tow', ['刹车片可能磨光了。不要再开，叫拖车', 'brake pads worn down to the metal. Do not drive it, have it towed']], ['squeal', '又尖又长，经常响', 'High squeal, most of the time', o.life ? 'life' : 'hand', WORN], ['brief', '雨后或久停后，头几下才响', 'Only the first stops after rain or parking', 'dry', ['刹车盘上有水或一层薄锈', 'water or light rust on the brake discs']], ['unsure', '别的声音，或说不清', 'Something else, or not sure', 'hand', ['刹车的声音听不准，要请人检查', 'a brake noise that needs someone to look at it']]] };
+    if (o.life) n.life = { kind: 'ask', part: 'dash', pic: 'padlife', why: ['brk.life'], zh: ['在仪表屏上打开 Brake Pad Life。剩得很少，或提示更换吗？', '这是估算。数字还高，但一直尖叫，也要去检查。没有这一页，就选“不确定”。'], en: ['Open Brake Pad Life on the instrument display. Is it very low, or does it ask for new pads?', 'It is an estimate. If it is high but the squeal goes on, still have it checked. If your car has no such page, choose "Not sure".'],
+      to: [['yes', '是', 'Yes', 'hand', WORN], ['no', '还有很多', 'No, plenty left', 'hand', ['刹车还在响，仍要检查刹车片和刹车盘', 'pads and discs that still need a look, because the squeal goes on']], [...DUNNO, 'hand', WORN]] };
+    n.dry = { kind: 'do', part: 'brake', pic: 'bbrief', why: ['brk.dry'], zh: ['下次出门，先在车少的路上慢慢开，轻轻踩几次刹车。', '水和薄锈磨掉后，声音就没了。踏板变软或声音变重，马上停车。'], en: ['On your next trip, start slowly on a quiet road and press the brake lightly a few times.', 'Once the water and light rust wear off, the noise goes. If the pedal turns soft or the noise gets harsh, stop at once.'],
+      to: [['yes', '声音没了', 'The noise is gone', 'solved'], ['no', '还在响', 'It still makes noise', 'hand', WORN]] };
+    return { start: 'pedal', seen: ['brake', '声音从这里来', 'Noise from here'], nodes: n };
+  }
+
+  // Shaking and pulling start with the same question: is it safe to drive at all.
+  const LOOSE = ['车轮可能没拧紧，或转向、悬挂松了。不要再开，叫道路救援', 'a loose wheel, or loose steering or suspension parts. Do not drive it, call roadside help'];
+  const tires = (n, next, part = 'tire') => ({ kind: 'ask', part, pic: 'sidewall', why: [n], zh: ['停稳，等轮胎凉了，看四个轮胎。有鼓包、裂口、扎钉，或瘪了吗？', '里侧也看一眼。不要钻到车底下。'], en: ['Parked, with the tires cool, look at all four. Any bulge, cut, nail or flat tire?', 'Look at the inner side too, but do not go under the car.'],
+    to: [['yes', '有', 'Yes', 'goto:flat', ['轮胎坏了，先不要开', 'a damaged tire, so do not drive on it']], ['no', '没有', 'No', next], ['unsure', '看不清', 'Cannot tell', 'hand', ['轮胎可能有伤，请轮胎店看过再开', 'possible tire damage, which a tire shop should look at before you drive']]] });
+  const AIR = [['停车 3 小时后，把四个轮胎都充到门框标签的数字。', '标签在驾驶座门框上。不要照轮胎侧面的数字充气。'], ['After 3 hours parked, set all four tires to the number on the door label.', 'The label is in the driver\'s door opening. Do not go by the number on the side of the tire.']];
+
+  // ev = no engine that can shake. mud = its manual says packed mud unbalances the wheels. rust = it says light rust on the discs makes the car shake under braking.
+  function shaking(o) {
+    const n = {}, SMOOTH = ['yes', '不抖了', 'It runs smoothly now'], SHAKES = ['no', '还是抖', 'It still shakes'], WARP = ['刹车盘可能磨得不平，要尽快检查刹车', 'brake discs worn uneven, so have the brakes checked soon'], BALANCE = ['车轮可能要重新做动平衡，或轮胎变形了', 'wheels that need balancing, or a tire out of shape'];
+    n.bad = { kind: 'ask', part: 'tire', pic: 'loosen', why: ['vib.nuts', 'vib.steer'], zh: ['有下面任何一样吗？突然抖、越抖越重、方向盘发松、刚拆装过车轮。', '有就停在安全的地方，不要再开。'], en: ['Is any of these true: it came on suddenly, it is getting worse, the steering feels loose, or a wheel was just off?', 'If so, stop somewhere safe and do not drive on.'],
+      to: [['yes', '有', 'Yes', 'tow', LOOSE], ['no', '都没有', 'No, none', 'when'], [...DUNNO, 'tow', LOOSE]] };
+    n.when = { kind: 'ask', part: 'dash', pic: 'shake', why: ['vib.rotor', 'vib.bal'], ...(o.ev ? {} : { shots: { brake: 'vbrake', speed: 'vspeed', idle: 'vidle', unsure: 'look' } }), zh: ['什么时候抖得最厉害？', '凭记忆回答就行。'], en: ['When does it shake the most?', 'Answer from memory.'],
+      to: [['brake', '踩刹车时', 'When braking', o.rust ? 'rust' : 'hand', WARP], ['speed', '开到某个车速时', 'At a certain speed', 'look', BALANCE], ...(o.ev ? [] : [['idle', '停着不动也抖', 'Even standing still', 'lamp', ['发动机可能运转不稳', 'an engine that is not running smoothly']]]), [...DUNNO, 'look']] };
+    if (o.rust) n.rust = { kind: 'do', part: 'brake', pic: 'bbrief', why: ['vib.rust'], zh: ['刚洗过车或停了很久，就在车少的路上慢慢开，轻轻踩几次刹车。', '这样能磨掉刹车盘上的薄锈。不是这种情况，就选“还是抖”。'], en: ['If the car was just washed or sat for long, drive slowly on a quiet road and press the brake lightly a few times.', 'That wears light rust off the discs. If that is not your case, choose "It still shakes".'], to: [[...SMOOTH, 'solved', ['刹车盘上有一层薄锈', 'light rust on the brake discs']], [...SHAKES, 'hand', WARP]] };
+    if (!o.ev) n.lamp = { kind: 'ask', part: 'dash', pic: 'millamp', why: ['vib.engine'], zh: ['发动机故障灯亮着，或在闪吗？', '在闪就不要再开，否则会损坏排气系统。'], en: ['Is the check engine light on or flashing?', 'If it is flashing, do not drive on. That damages the exhaust system.'],
+      to: [['yes', '是', 'Yes', 'goto:mil'], ['no', '没亮', 'No', 'hand', ['发动机运转不稳，或固定发动机的垫块坏了，要送修', 'a rough engine or a worn engine mount, which a shop should check']], [...DUNNO, 'goto:mil']] };
+    n.look = tires('vib.tire', o.mud ? 'mud' : 'air');
+    if (o.mud) n.mud = { kind: 'do', part: 'tire', pic: 'mudwheel', why: ['vib.mud'], zh: ['走过泥地或雪地，就把轮圈里外的泥和雪冲干净。', '粘在一边的泥会让车轮转起来不平衡。没走过，就选“还是抖”。'], en: ['After mud or snow, rinse it out of the wheels, inside and out.', 'Mud stuck on one side throws the wheel off balance. If you have not driven through any, choose "It still shakes".'], to: [[...SMOOTH, 'solved', ['轮圈里粘了泥或雪', 'mud or snow stuck in the wheels']], [...SHAKES, 'air', BALANCE]] };
+    n.air = { kind: 'do', part: 'tire', pic: 'tirecheck', why: ['vib.air', 'tpms.label'], list: 'tpms', zh: AIR[0], en: AIR[1], to: [[...SMOOTH, 'solved', ['轮胎气不对', 'wrong tire pressure']], [...SHAKES, 'hand', BALANCE]] };
+    return { start: 'bad', seen: ['tire', '抖动多半从这里来', 'Shaking often starts here'], nodes: n };
+  }
+
+  // dry = its manual says how to dry wet brakes that pull.
+  function pulling(o) {
+    const n = {}, STRAIGHT = ['yes', '不偏了', 'It runs straight now'], PULLS = ['no', '还是偏', 'It still pulls'], STUCK = ['有一边的刹车可能卡住了，尽快检查，修好前不要开', 'a brake that sticks on one side. Have it checked soon and do not drive it until then'], ALIGN = ['可能要做四轮定位，也要检查悬挂和转向', 'wheel alignment, with a check of the suspension and steering'];
+    n.bad = { kind: 'ask', part: 'tire', pic: 'pulls', why: ['pull.hit', 'vib.steer'], zh: ['有下面任何一样吗？突然跑偏、越来越重、方向盘发松或很沉、刚撞过路沿或大坑。', '有就停在安全的地方，不要再开。'], en: ['Is any of these true: it started suddenly, it is getting worse, the steering is loose or heavy, or you just hit a curb or pothole?', 'If so, stop somewhere safe and do not drive on.'],
+      to: [['yes', '有', 'Yes', 'tow', ['转向、悬挂或轮胎可能坏了。不要再开，叫道路救援', 'damage to the steering, suspension or a tire. Do not drive it, call roadside help']], ['no', '都没有', 'No, none', 'when'], [...DUNNO, 'tow', LOOSE]] };
+    n.when = { kind: 'ask', part: 'brake', pic: 'vbrake', why: ['pull.brake'], zh: ['是不是只在踩刹车时才偏？', '凭记忆回答就行。'], en: ['Does it pull only when you brake?', 'Answer from memory.'], to: [['yes', '是，只在刹车时', 'Yes, only when braking', o.dry ? 'dry' : 'hand', STUCK], ['no', '不是，平时也偏', 'No, at other times too', 'look'], [...DUNNO, 'look']] };
+    if (o.dry) n.dry = { kind: 'do', part: 'brake', pic: 'bbrief', why: ['pull.wet'], zh: ['刚洗过车或涉过水，就在车少的路上慢慢开，轻轻踩几次刹车。', '刹车沾了水，会往一边偏，干了就好。没沾过水，就选“还是偏”。'], en: ['If the brakes just got wet, drive slowly on a quiet road and press the brake lightly a few times.', 'Wet brakes can pull to one side until they dry. If they have not been wet, choose "It still pulls".'], to: [[...STRAIGHT, 'solved', ['刹车沾了水', 'wet brakes']], [...PULLS, 'hand', STUCK]] };
+    n.look = tires('vib.tire', 'air');
+    n.air = { kind: 'do', part: 'tire', pic: 'tirecheck', why: ['pull.air', 'tpms.label'], list: 'tpms', zh: AIR[0], en: AIR[1], to: [[...STRAIGHT, 'solved', ['左右轮胎的气不一样', 'tires with uneven pressure']], [...PULLS, 'road']] };
+    n.road = { kind: 'do', part: 'tire', pic: 'align', why: ['pull.road', 'pull.align'], zh: ['换一条又平又直、车少的路，看还偏不偏。', '很多路面中间高、两边低，车会自己往低的一边走。双手不要离开方向盘。'], en: ['Try a flat, straight, quiet road and see if it still pulls.', 'Many roads are higher in the middle, so any car drifts to the low side. Keep both hands on the wheel.'],
+      to: [['yes', '平路上不偏', 'Not on a flat road', 'solved', ['是路面斜，不是车的问题', 'the slope of the road, not the car']], [...PULLS, 'hand', ALIGN]] };
+    return { start: 'bad', seen: ['tire', '往一边偏', 'Pulls to one side'], nodes: n };
+  }
+
   const engine = { camry: ['camry', TY], rav4: ['rav4', TY], corolla: ['corolla', TY], tacoma: ['tacoma', TY], rx350: ['lexrx', TY], crv: ['crv', HM], civic: ['civic', HM], accord: ['accord', HM], mdx: ['mdx', HM], elantra: ['elantra', HY], tucson: ['tucson', HY], gv70: ['gv70', HY], sportage: ['sportage', { cap: 'maybe', oil: 1 }],
     f150: ['f150om', FO], explorer: ['explorer', FO], nautilus: ['nautilus', FO], ram1500: ['ramom', MO], grandcherokee: ['jeepl', MO], durango: ['durango', MO], pacifica: ['pacifica', MO], silverado: ['silvom', GC], sierra: ['sierraom', GC], xt5: ['xt5om', GC], encoregx: ['encom', GC],
     rogue: ['rogue', NI], sentra: ['sentra', { ...NI, cap: 1 }], qx60: ['qx60', NI], outlander: ['outlander', { ...NI, code: 0 }], cx5: ['cx5', { cap: 1, low: 1, code: 0 }], outback: ['outback', { slow: sub, cap: 1, code: 0 }], glc: ['glc', { cap: 1, code: 0 }], countryman: ['mini', { slow: easy, cap: 1, code: 0 }], x3: ['x3', { slow: easy, cap: 1, code: 0 }], tiguan: ['tiguan', { slow: easy, cap: 1 }], q5: ['q5', { slow: easy, blink: 'mil.gentle', cap: 1 }], cayenne: ['cayenne', { cap: 'maybe' }], defender: ['defender', { slow: easy, blink: 'mil.gentle', cap: 1 }], xc60: ['xc60', {}] };
@@ -418,6 +470,12 @@
       phone: ['看手机还有没有电。打开蓝牙和 Tesla App，再试一次。', '很多手机电量低时会自动关掉蓝牙。让 App 留在后台，不要划掉。', 'Check that the phone has charge. Turn Bluetooth on, open the Tesla app and try again.', 'Many phones switch Bluetooth off when they run low. Leave the app running in the background.'] })],
     'r1s/key': ['rivian', evkey({ steps: [2, 3], card: ['把钥匙卡或手环贴在驾驶门把手上，等几秒。', '只有驾驶门能这样开。', 'Hold the key card or band against the driver\'s door handle for a few seconds.', 'It only works on the driver\'s door.'],
       phone: ['打开手机蓝牙，再用 Rivian App 点“Unlock”。', '手机要先和车配对过。', 'Turn Bluetooth on, then tap "Unlock" in the Rivian app.', 'The phone has to be paired with the car first.'] })]
+  });
+  // Brake noise, shaking and pulling: every car.
+  for (const id of [...Object.keys(engine), 'modely', 'r1s']) F.add({
+    [id + '/brakenoise']: [MAN(id), brakes({ life: says('brk.life', id) })],
+    [id + '/vibration']: [MAN(id), shaking({ ev: !engine[id], mud: says('vib.mud', id), rust: says('vib.rust', id) })],
+    [id + '/pull']: [MAN(id), pulling({ dry: says('pull.wet', id) })]
   });
   if (typeof module !== 'undefined') module.exports = F;
 })(typeof self !== 'undefined' ? self : this);

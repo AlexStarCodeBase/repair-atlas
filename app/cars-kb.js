@@ -23,6 +23,8 @@
     x3label: ['BMW X3 2021 manual: Tire pressure (ManualsLib)', ML + '2549622/Bmw-X3.html?page=287'], x3obd: ['BMW X3 2021 manual: OBD socket and emissions light (ManualsLib)', ML + '2549622/Bmw-X3.html?page=327'], x3filter: ['BMW X3 2021 manual: Cabin filter (ManualsLib)', ML + '2549622/Bmw-X3.html?page=236'],
     vwlabel: ['Volkswagen Tiguan 2023 manual: Tire pressure label (ManualsLib)', ML + '3795351/Volkswagen-Tiguan-2023.html?page=477'], volabel: ['Volvo XC60 2021 manual: Tire pressure label', 'https://www.volvocars.com/en-th/support/car/xc60/article/58a3c5d58634f8c4c0a801515876ad9a/'],
     leak: ['AAA: Guide to leaks', 'https://www.acg.aaa.com/connect/blogs/4c/auto/guide-to-automotive-leaks'],
+    fpull: ['Firestone: Car pulls to one side', 'https://www.firestonecompleteautocare.com/blog/alignment/what-to-do-when-car-pulls-to-one-side/'], hpull: ['Haynes: Car pulls to one side', 'https://us.haynes.com/blogs/tips-tutorials/car-pulls-to-one-side-causes-and-how-to-fix-it'],
+    fbrake: ['Firestone: Brake light on', 'https://firestonecompleteautocare.com/blog/brakes/why-is-my-brake-light-on'], conti: ['Continental: Retorquing wheels', 'https://www.continental-tires.com/tire-knowledge/retorquing-wheels/'],
     shake: ['AAA: Shaking steering wheel', 'https://cluballiance.aaa.com/the-extra-mile/advice/car/concerned-if-your-steering-wheel-shakes'],
     ac: ['Kelley Blue Book: AC blows hot air', 'https://www.kbb.com/car-advice/why-air-conditioning-blows-hot-air/'],
     hflat: ['Honda CR-V 2024 manual: Flat tire', HO + '15363.html'], hdead: ['Honda CR-V 2024 manual: Dead battery', HO + '15743.html'], hheat: ['Honda CR-V 2024 manual: Overheating', HO + '15886.html'],
