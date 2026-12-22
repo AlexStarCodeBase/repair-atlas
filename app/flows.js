@@ -150,11 +150,99 @@
       to: [['yes', '湿了', 'Yes, wet', 'hand', ['水箱本身在漏', 'the tank itself leaking']], ['no', '是干的', 'No, dry', 'hand', ['机器里面漏水。不要再插电', 'a leak inside the machine. Do not plug it in again']], [...DUNNO, 'hand', ['还没找到漏水的位置。查清前不要再插电', 'the source has not been found. Do not plug it in until it is']]] };
     return { start: 'wet', seen: ['shell', '有水的位置', 'Water here'], nodes: Object.assign(n, rims(ids, own)) };
   }
+  // Will not turn on (dead) and does not heat (cold). Both start by looking at the plug and cord: burning, a shock or damage, a tripped
+  // breaker and water each stop the check on their own warning. After that, only what is outside the machine and safe with no tools.
+  // 'danger' = the general warning, 'trip' = the one for a tripped breaker.
+  const LIT = ['yes', '灯亮了', 'It comes on'], DARK = ['no', '还是没反应', 'Still nothing'], HEATS = ['yes', '热了', 'It heats up'], CHILL = ['no', '还是不热', 'Still cold'];
+  const safe = (cord, next) => ({ kind: 'ask', part: 'power', pic: 'plugfine', why: cord ? ['power.cord', 'power.burn'] : ['power.burn'], shots: { burn: 'burnplug', trip: 'breaker', fine: 'plugfine', unsure: 'wetplug' },
+    zh: ['先看插头和电线，有下面的情况吗？', '只看、只闻，不要用手碰。'], en: ['Look at the plug and cord first. Do you see any of these?', 'Only look and smell. Do not touch.'],
+    to: [['burn', '焦味、发烫、破损或电到手', 'Burning smell, heat, damage or a shock', 'danger'], ['trip', '一开机就跳闸', 'It trips the breaker', 'trip'], ['fine', '都没有，是干的', 'None of these, and dry', next], ['unsure', '沾了水，或看不清', 'Wet, or cannot tell', 'stop']] });
+  // Steps tried in the order given: [part, drawing, links, [中文, 中文], [English, English], list].
+  const tries = (n, steps, good, still, last) => steps.forEach(([id, part, pic, why, zh, en, list], i) => { n[id] = { kind: 'do', part, pic, why, list, zh, en, to: [[...good, 'solved'], [...still, ...(i + 1 < steps.length ? [steps[i + 1][0]] : last)]] }; });
+  const NOPOWER = ['插座有电，但机器不通电，需要维修人员检查', 'power at the outlet but none in the machine, which a technician should check'];
+  const NOHEAT = ['过热保护断开，或加热部分坏了，需要维修人员检查', 'a tripped overheat cut-out or a failed heater, which a technician should check'];
+  const REST = {
+    // [time, 中文], as each manual has it
+    pump: ['rest', 'pump', 'wait', ['power.rest'], ['关机、拔电，放凉 30–60 分钟，再插电开机。', '连续用久了容易这样。不要拆开机身。'], ['Switch off, unplug and let it cool for 30–60 minutes. Then plug in and switch on.', 'This can follow long use. Never take the covers off.']],
+    hour: ['rest', 'panel', 'wait', ['power.pause'], ['关机，等 60 分钟，再开机。', '屏幕显示 E1、E2 或 E3，就选“还是”，联系 Breville。'], ['Switch off, wait 60 minutes and switch on again.', 'If the display shows E1, E2 or E3, choose "Still" and contact Breville.']]
+  };
+  // on = the switch, and how to wake it. cord = this manual says what to do about a damaged cord. sleep = it switches itself off. ends = the cord comes off the machine.
+  // fit = what else has to be in place. rest = the pause its manual asks for.
+  function dead(o) {
+    const n = { safe: safe(o.cord !== 0, 'on') }, seat = {
+      any: ['fit', 'tank', 'seat', ['power.seat'], ['取下水箱和接水盘，重新装到位，盖好盖子，再开机。', '有的机器缺一样就不启动。'], ['Take the tank and drip tray off, refit them firmly, close the lids and switch on.', 'Some machines will not start with one of them missing.']],
+      water: ['fit', 'tank', 'tank', ['power.water'], ['把水箱加满，重新装到位，再开机。', '水箱没水或没放稳，灯可能就不亮。'], ['Fill the tank, fit it firmly and switch on.', 'The lights may stay off with the tank empty or loose.']],
+      hopper: ['fit', 'grinder', 'hopper', ['power.hopper'], ['把豆仓放正，顺时针转到锁住，再开机。', '豆仓没锁好，机器就不启动。'], ['Seat the bean hopper, turn it clockwise until it locks and switch on.', 'The machine will not start until the hopper is locked.']]
+    }[o.fit || 'any'];
+    tries(n, [['on', 'panel', 'switch', o.sleep ? ['power.switch', 'power.sleep'] : ['power.switch'], ...o.on],
+      ['plug', 'power', 'strip', ['power.plug'], ['先关机。插头直接插进墙上的插座，插到底，再开机。', (o.ends ? '电线连着机器的那一头也要插紧。' : '') + '不要用插线板或延长线。'], ['Switch off first. Push the plug fully into a wall outlet, then switch on.', (o.ends ? 'Push in the end at the machine too. ' : '') + 'Do not use a power strip or extension cord.']]], LIT, DARK, ['outlet']);
+    n.outlet = { kind: 'ask', part: 'power', pic: 'testlamp', why: ['power.outlet'], zh: ['先拔掉咖啡机。把台灯插到同一个插座上，会亮吗？', '用手机充电器试也可以。'], en: ['Unplug the coffee machine. Does a lamp work in the same outlet?', 'A phone charger will do too.'], to: [[...YES, 'fit'], [...NO, 'other', ['插座没电，要请电工检查', 'a dead outlet, which an electrician should check']], [...DUNNO, 'other']] };
+    n.other = { kind: 'do', part: 'power', pic: 'replug', why: ['power.outlet'], zh: ['换一个确定有电、带漏电保护的墙上插座，再开机。', '原来的插座没电，就请电工看，不要自己拆。'], en: ['Use another wall outlet that you know works and has GFCI protection. Switch on.', 'If the first outlet is dead, have an electrician look at it. Do not open it yourself.'], to: [[...LIT, 'solved'], [...DARK, 'fit', null]] };
+    tries(n, [seat, ...(o.rest ? [REST[o.rest]] : [])], LIT, DARK, ['hand', NOPOWER]);
+    return { start: 'safe', seen: ['panel', '没反应的位置', 'No response here'], nodes: n };
+  }
+  // wake = how to end sleep while a light still shows. wait = how to tell that it is hot. blink = all lights flashing: [中文, English] for the pause its
+  // manual asks for, or 0 when it says to stop. extra = steps only this manual has. scale = the maker lets owners descale it.
+  function cold(o) {
+    const n = { safe: safe(o.cord !== 0, 'lamp') }, first = o.wake ? 'wake' : 'wait', end = ['hand', NOHEAT];
+    n.lamp = { kind: 'ask', part: 'panel', pic: 'lamps', why: ['power.switch'], zh: ['开机后，机器上的灯或屏幕亮着吗？', '一个都不亮，就先解决“开不了机”。'], en: ['With the machine switched on, is any light or the display on?', 'If nothing is lit, sort out "will not turn on" first.'], to: [[...YES, 'blink' in o ? 'blink' : first], [...NO, 'goto:nopower'], [...DUNNO, 'blink' in o ? 'blink' : first]] };
+    if ('blink' in o) n.blink = { kind: 'ask', part: 'panel', pic: 'lamps', why: [o.blinkwhy || 'cold.blink'], zh: o.blinkask ? o.blinkask[0] : ['所有灯在一起闪吗？', '只有一个灯在闪，多半是在加热，选“不是”。'], en: o.blinkask ? o.blinkask[1] : ['Are all the lights flashing together?', 'If only one is flashing, it is probably heating. Answer "No".'],
+      to: [[...YES, ...(o.blink ? ['rest'] : ['hand', ['机器报警。拔掉电源，联系厂家客服', 'a fault warning. Unplug it and contact the maker']])], [...NO, first], [...DUNNO, first]] };
+    if (o.blink) tries(n, [['rest', 'panel', 'wait', ['power.pause'], ...o.blink]], HEATS, ['no', '还是一起闪', 'Still flashing'], ['hand', ['机器报警，需要联系厂家客服', 'a fault warning, which the maker should look at']]);
+    tries(n, [...(o.wake ? [['wake', 'panel', o.wakepic || 'hold', ['power.sleep'], ...o.wake]] : []), ...(o.before || []), ['wait', 'boiler', 'heatup', ['cold.warm'], ...o.wait], ...(o.extra || [])], HEATS, CHILL, ['water']);
+    const after = [...(o.rest ? [REST[o.rest]] : []), ...(o.scale ? [['scale', 'boiler', 'descale', ['cold.scale'], ['很久没除垢，就除垢一次，再试。', '下面有完整步骤。最近刚做过，或水完全是冷的，就选“还是不热”。'], ['If descaling is overdue, descale once and try again.', 'The full steps are below. If you did it recently, or the water is stone cold, choose "Still cold".'], 'descale']] : [])];
+    n.water = { kind: 'ask', part: 'group', pic: 'hotrun', why: ['cold.cup', 'cold.cutout'], zh: ['不装手柄，放半杯水。水冒热气吗？', '只看热气，不要用手试。'], en: ['Leave the portafilter off and run half a cup of water. Does it steam?', 'Look for steam. Do not test it with your hand.'],
+      to: [['yes', '冒热气', 'Yes, it steams', 'goto:lukewarm'], ['no', '不冒，是凉的', 'No, it is cold', after.length ? after[0][0] : 'hand', NOHEAT], [...DUNNO, after.length ? after[0][0] : 'hand']] };
+    if (after.length) tries(n, after, HEATS, CHILL, end);
+    return { start: 'safe', seen: ['group', '不热的位置', 'Cold here'], nodes: n };
+  }
+  // The Breville machines that are hot in seconds.
+  const quick = (zh, en) => [[`${zh}，等几秒，再做一杯。`, '这款几秒就能热好，不用等很久。'], [`${en}, wait a few seconds and make a cup.`, 'This model heats in seconds, so there is no long wait.']];
+  const PAUSE = (min, zh, en) => [[`关机、拔电，等 ${min} 分钟，再插电开机。`, zh], [`Switch off, unplug, wait ${min} minutes, then plug in and switch on.`, en]];
   const THREE = ['seat', 'rim', 'dose'], DRYCORD = 'leak.anypower';
 
   // model/problem: [manual, check]. The machine's manual comes first, then the maker's own help page. Where neither covers a step, a general
   // source may be used (links with `general`), and the page then says that the step is not from this model's manual. Never another model's figures.
   const MACHINES = {
+    // on: [中文, English], each an action and a hint.
+    'bes450/nopower': ['BES450', dead({ sleep: 1, rest: 'pump', on: [['按一下“单杯”键。', '10 分钟不用，它会自动待机，灯会灭。'], ['Press 1 CUP once.', 'After 10 minutes without use it goes to standby and the lights go out.']] })],
+    'bes450/noheat': ['BES450', cold({ rest: 'pump', scale: 1, wait: quick('按一下“单杯”键', 'Press 1 CUP once') })],
+    'bes500/nopower': ['BES500', dead({ rest: 'pump', fit: 'water', on: [['按一下“单杯”“双杯”或“蒸汽”键，哪个都行。', '这三个键都能开机。'], ['Press 1 CUP, 2 CUP or STEAM.', 'Any of the three switches the machine on.']] })],
+    'bes500/noheat': ['BES500', cold({ rest: 'pump', scale: 1, wait: quick('按一下“单杯”键', 'Press 1 CUP once') })],
+    'bes870/nopower': ['BES870', dead({ sleep: 1, rest: 'pump', on: [['按一下电源键（POWER）。', '3 小时不用，它会自动关机。'], ['Press POWER once.', 'After 3 hours without use it switches itself off.']] })],
+    'bes870/noheat': ['BES870', cold({ rest: 'pump', scale: 1, wake: [['按一下任意键唤醒它，电源键（POWER）除外。', '1 小时不用，它会休眠，电源灯慢慢闪。'], ['Press any button except POWER to wake it.', 'After an hour without use it sleeps and the POWER light flashes slowly.']], wait: [['等电源键（POWER）的灯不再闪，再做一杯。', '灯闪表示还在加热。'], ['Wait until the POWER light stops flashing, then make a cup.', 'A flashing light means it is still heating.']] })],
+    'bes878/nopower': ['BES878', dead({ sleep: 1, rest: 'pump', on: [['按一下电源键（POWER）。', '30 分钟不用，它会自动关机。'], ['Press POWER once.', 'After 30 minutes without use it switches itself off.']] })],
+    'bes878/noheat': ['BES878', cold({ rest: 'pump', scale: 1, wait: quick('按一下电源键（POWER）', 'Press POWER once') })],
+    'bes880/nopower': ['BES880', dead({ sleep: 1, rest: 'pump', on: [['按一下电源键（POWER）。', '30 分钟不用，它会自动关机。'], ['Press POWER once.', 'After 30 minutes without use it switches itself off.']] })],
+    'bes880/noheat': ['BES880', cold({ rest: 'pump', scale: 1, wait: quick('按一下电源键（POWER）', 'Press POWER once') })],
+    'bes920/nopower': ['BES920', dead({ sleep: 1, rest: 'hour', on: [['按一下电源键（POWER）。', '4 小时不用，它会自动关机。'], ['Press POWER once.', 'After 4 hours without use it switches itself off.']] })],
+    'bes920/noheat': ['BES920', cold({ rest: 'hour', scale: 1, wake: [['按一下任意键唤醒它，电源键（POWER）除外。', '1 小时不用，它会进入省电状态。'], ['Press any button except POWER to wake it.', 'After an hour without use it goes into power save.']], before: [['shut', 'knob', 'knoboff', ['cold.open'], ['把蒸汽拨杆和热水旋钮都关到底，再等它加热。', '有一个开着，温度就上不来。'], ['Close the steam lever and the hot water dial fully, then let it heat.', 'It cannot reach temperature with either one open.']]], wait: [['开机后等约 10 分钟，电源键（POWER）的灯不再闪，再做一杯。', '四个冲煮键都亮起来，才算热好。'], ['Give it about 10 minutes from switching on. Make a cup once the POWER light stops flashing.', 'It is hot when all four brew buttons are lit.']] })],
+    'ec260/nopower': [['stilosaman', 'dlstioff'], dead({ sleep: 1, on: [['开到 ON，看 ON 灯亮不亮。已经在 ON，就关掉再打开。', '放着不用，它会自动关机。'], ['Switch it to ON and look for the ON light. If it is already on, switch it off and on again.', 'It switches itself off when left alone.']] })],
+    'ec260/noheat': [['stilosaman', 'dlstioff'], cold({ scale: 1, wait: [['打开电源，等 READY 灯亮，再做一杯。', 'ON 灯只表示通了电，READY 灯亮才算热好。'], ['Switch on, wait for the READY light and make a cup.', 'The ON light only means it has power. READY means it is hot.']] })],
+    'ec685/nopower': ['ec685man', dead({ cord: 0, sleep: 1, on: [['按下总开关。已经开着，就关掉再打开。', '放着不用，它会自动关机。'], ['Press the main switch. If it is already on, switch it off and on again.', 'It switches itself off when left alone.']] })],
+    'ec685/noheat': ['ec685man', cold({ cord: 0, blink: 0, scale: 1, wait: [['等咖啡键的灯不再闪、一直亮着，再做一杯。', '灯闪表示还在加热。'], ['Wait until the coffee button lights stop flashing and stay on, then make a cup.', 'Flashing means it is still heating.']] })],
+    'ec9155/nopower': [['arte', 'dlarteoff'], dead({ cord: 0, sleep: 1, on: [['确认总开关打开，再按一下 OK 键。', '放着不用，它会自动休眠，灯会灭。'], ['Check the main switch is on, then press OK.', 'Left alone, it goes to standby and the lights go out.']] })],
+    'ec9155/noheat': [['arte', 'dlarteoff'], cold({ cord: 0, scale: 1, blinkwhy: 'power.pause', blinkask: [['红色报警灯在闪吗？', '别的灯闪，多半是在加热，选“不是”。'], ['Is the red alarm light flashing?', 'Other flashing lights usually mean it is heating. Answer "No".']], blink: [['关机，等 10 分钟，再开机。', '红灯还闪，就停用，联系 De\'Longhi 客服。'], ['Switch off, wait 10 minutes and switch on again.', 'If the red light returns, stop using it and contact De\'Longhi support.']], wait: [['等灯不再闪、一直亮着，再做一杯。', '灯闪表示还在加热。'], ['Wait until the lights stop flashing and stay on, then make a cup.', 'Flashing means it is still heating.']] })],
+    'e24/nopower': ['e24', dead({ ends: 1, on: [['按一下电源开关，看电源灯亮不亮。', '开关上的灯亮了，就是通电了。'], ['Press the power switch and look for the power light.', 'Once that light is on, the machine has power.']] })],
+    'e24/noheat': ['e24', cold({ scale: 1, wait: [['开机后等几分钟，看到咖啡温度灯亮，再做一杯。', '手柄装在机器上一起预热。'], ['Give it a few minutes. When the coffee temperature light is on, make a cup.', 'Leave the portafilter in the machine so it warms up too.']] })],
+    'silvia/nopower': ['silvia', dead({ on: [['打开总开关，看绿灯亮不亮。', '绿灯亮了，就是通电了。'], ['Turn the main switch on and look for the green light.', 'Green means the machine has power.']] })],
+    'silvia/noheat': ['silvia', cold({ wait: [['打开总开关，等橙色加热灯灭，再做一杯。', '橙灯亮表示正在加热。橙灯从来不亮，水也不热，就选“还是不热”。'], ['Switch on, wait for the orange heating light to go off and make a cup.', 'Orange means it is heating. If it never comes on and the water stays cold, choose "Still cold".']] })],
+    'anna/nopower': ['anna', dead({ ends: 1, on: [['按机身右边的电源开关，看开关上的灯亮不亮。', '灯亮了，就是通电了。'], ['Press the switch on the right side and look for its light.', 'Once it is lit, the machine has power.']] })],
+    'anna/noheat': ['anna', cold({ wait: [['开机后等约 3 分钟，就绪灯亮了，再做一杯。', '10 分钟后就绪灯还没变化，就选“还是不热”。'], ['Give it about 3 minutes. When the ready light comes on, make a cup.', 'If the ready light has not changed after 10 minutes, choose "Still cold".']] })],
+    'marax/nopower': ['maraxext', dead({ cord: 0, sleep: 1, ends: 1, on: [['按总开关，看开关的一圈灯亮不亮。', '那一圈灯在闪，就是待机了。把拨杆完全抬起，再放回去。'], ['Press the main switch and look for the ring of light around it.', 'If the ring flashes, it is in standby. Lift the lever all the way and put it back.']] })],
+    'marax/noheat': ['maraxext', cold({ cord: 0, wakepic: 'lamps', wake: [['开关的一圈灯在闪，就把拨杆完全抬起，再放回去。', '30 分钟不用，它会待机。没在闪，就选“还是不热”。'], ['If the ring around the switch flashes, lift the lever all the way and put it back.', 'It goes to standby after 30 minutes. If the ring is not flashing, choose "Still cold".']], extra: [['tank', 'tank', 'seat', ['cold.tank'], ['把水箱加满、装到位，关机再开机，等 10 分钟。', '水箱灯要一直亮着。压力表 10 分钟后还不动，就选“还是不热”。'], ['Fill the tank, fit it firmly, switch off and on again and wait 10 minutes.', 'The tank light should be steady. If the gauge has not moved after 10 minutes, choose "Still cold".']]], wait: [['开机后等约 24 分钟，两个小灯和开关的灯都一直亮，再做一杯。', '就绪灯在闪，表示还在加热。'], ['Give it about 24 minutes. Make a cup once both small lights and the switch are steady.', 'A flashing ready light means it is still heating.']] })],
+    'bianca/nopower': ['biancaext', dead({ sleep: 1, ends: 1, on: [['按总开关，再按一下屏幕旁的“+”或“−”。', '屏幕只隔几秒亮一下图标，就是待机了。'], ['Press the main switch, then press + or − by the display.', 'If the display only shows an icon every few seconds, it is in standby.']] })],
+    'bianca/noheat': ['biancaext', cold({ wake: [['按一下屏幕旁的“+”或“−”，唤醒它。', '待机时，锅炉的温度会降低。'], ['Press + or − by the display to wake it.', 'In standby it lets the boilers cool down.']], wait: [['开机后等约 25 分钟，屏幕显示“Ok”，压力表约 1–1.2 bar，再做一杯。', '屏幕上的温度在闪，表示还在加热。'], ['Give it about 25 minutes. Make a cup once the display says "Ok" and the gauge reads about 1–1.2 bar.', 'A flashing temperature means it is still heating.']] })],
+    'go/nopower': ['go', dead({ sleep: 1, on: [['按总开关。已经开着，就关掉再打开。', '默认 90 分钟不用，它会自动关闭加热。'], ['Press the power switch. If it is already on, switch it off and on again.', 'As set at the factory, it shuts down after 90 minutes without use.']] })],
+    'go/noheat': ['go', cold({ wake: [['短按一下咖啡键，它会重新加热。', '机器开着却是凉的，多半是进了省电状态（ECO）。'], ['Press the coffee button briefly and it starts heating again.', 'On but cold usually means it has gone into ECO mode.']], wait: [['开机后等约 4 分钟，看到屏幕上的温度到位，再做一杯。', '屏幕显示“UP”，表示还在加热。'], ['Give it about 4 minutes. Make a cup once the display shows the full temperature.', '"UP" on the display means it is still heating.']] })],
+    'appartamento/nopower': ['rockettca', dead({ sleep: 1, ends: 1, on: [['打开总开关，再把拨杆抬起、放下一次。', '开关开着却像没开，多半是进了省电状态（ECO）。'], ['Turn the main switch on, then raise and lower the lever once.', 'On at the switch but looking dead usually means ECO mode.']] })],
+    'appartamento/noheat': ['rockettca', cold({ wake: [['把拨杆抬起，再放下一次，唤醒它。', '60 分钟不用，它会休眠；TCA 款是 30 分钟。'], ['Raise and lower the lever once to wake it.', 'It sleeps after 60 minutes without use, or 30 on the TCA version.']], wakepic: 'flush', wait: [['等锅炉压力表升到约 1 bar，再做一杯。', '指针不动，就选“还是不热”。'], ['Wait until the boiler gauge reaches about 1 bar, then make a cup.', 'If the needle does not move, choose "Still cold".']] })],
+    'mini/nopower': ['mini', dead({ fit: 'water', on: [['按下总开关，它在机身左后方。', '红灯亮了，就是通电了。'], ['Press the main switch at the left rear of the machine.', 'A red light means the machine has power.']] })],
+    'mini/noheat': ['mini', cold({ wait: [['等红灯一直亮、不再闪，再做一杯。', '红灯闪表示还在加热。'], ['Wait until the red light is steady, then make a cup.', 'A flashing red light means it is still heating.']] })],
+    'kes6403/nopower': ['kes6403', dead({ on: [['按下总开关。', '灯先闪，不再闪就是能用了。'], ['Press the main power switch.', 'The lights flash first and stop once it is ready.']] })],
+    'kes6403/noheat': ['kes6403', cold({ blink: PAUSE(10, '还是一起闪，就联系 KitchenAid 客服。', 'If they still flash together, contact KitchenAid.'), scale: 1, wait: [['等灯不再闪，再做一杯。', '灯闪表示还在加热。'], ['Wait until the lights stop flashing, then make a cup.', 'Flashing means it is still heating.']] })],
+    'kes6551/nopower': ['kes6551', dead({ fit: 'hopper', on: [['按下电源键，看灯亮不亮。', '加热灯先闪，不再闪就是能用了。'], ['Press the power button and look for the lights.', 'The heating light flashes first and stops once it is ready.']] })],
+    'kes6551/noheat': ['kes6551', cold({ blink: PAUSE(10, '这表示加热器过热。还是一起闪，就联系 KitchenAid 客服。', 'It means the heater has overheated. If they still flash together, contact KitchenAid.'), scale: 1, wait: [['等加热灯不再闪，再做一杯。', '灯闪表示还在加热。'], ['Wait until the heating light stops flashing, then make a cup.', 'Flashing means it is still heating.']] })],
     'bes450/gasketleak': ['BES450', rim(THREE)], 'bes450/under': ['BES450', leak(['tank', 'full'], THREE, null, 1)],
     'bes500/gasketleak': ['BES500', rim(THREE)], 'bes500/under': ['BES500', leak(['own', 'tank'], THREE)],
     'bes870/gasketleak': ['BES870', rim(THREE, 'seal')], 'bes870/under': ['BES870', leak(['own', 'tank'], THREE, 'seal')],
@@ -351,7 +439,7 @@
   // The links behind one check, and every source a whole guided check rests on.
   const whyOf = (f, id) => f.nodes[id].why.map(w => R.link4(w, f.manual));
   const sourcesOf = f => [...new Set(Object.keys(f.nodes).flatMap(id => whyOf(f, id).map(w => w.src)))];
-  // Where the trail leads: a node name, 'solved', 'hand', 'stop' or 'goto:id'. A trail that no longer fits is cut at the first answer that does not.
+  // Where the trail leads: a node name, 'solved', 'hand', a warning ('stop' = wet plug, 'trip', 'danger') or 'goto:id'. A trail that no longer fits is cut at the first answer that does not.
   function walk(f, trail) {
     let at = f.start; const good = [];
     for (const [id, a] of trail || []) { const o = id === at && f.nodes[id] && f.nodes[id].to.find(o => o[0] === a); if (!o) break; good.push([id, a]); at = o[3]; }
