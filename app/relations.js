@@ -170,15 +170,17 @@
   };
   // Sources that are neither the maker's nor about machines in general: a dealer writing about this model.
   const OUTSIDE = ['silviafoot'];
+  // Source keys that turned out to be wrong or gone. Put one here and every sentence, check and answer that rests on it alone disappears.
+  const WITHDRAWN = new Set([]);
   // general = the sentence does not come from the maker of this model; the page says so.
   // What a link says for one manual, or for the first of several that says it: the sentence, the source key and the page.
   // Null = not checked, or none of them says it.
   function link4(id, manual, links = LINKS) {
-    const r = links[id], key = r && [].concat(manual).find(m => r.at[m]); if (!r || !r.checked) return null;
+    const r = links[id], key = r && [].concat(manual).find(m => r.at[m] && !WITHDRAWN.has(Array.isArray(r.at[m]) ? r.at[m][0] : m)); if (!r || !r.checked) return null;
     const at = key && r.at[key], web = Array.isArray(at);
     if (at) return { id, type: r.type, from: r.from, to: r.to, text: [r.zh, r.en], src: web ? at[0] : key, page: web || at === 'web' ? null : at, general: OUTSIDE.includes(key) };
-    return r.general ? { id, type: r.type, from: r.from, to: r.to, text: [r.zh, r.en], src: r.general, page: null, general: true } : null;
+    return r.general && !WITHDRAWN.has(r.general) ? { id, type: r.type, from: r.from, to: r.to, text: [r.zh, r.en], src: r.general, page: null, general: true } : null;
   }
-  const api = { LINKS, TYPES: ['causes', 'signals', 'supplies', 'part_of', 'near', 'operates'], link4 };
+  const api = { LINKS, WITHDRAWN, TYPES: ['causes', 'signals', 'supplies', 'part_of', 'near', 'operates'], link4 };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasLinks = api;
 })(typeof self !== 'undefined' ? self : this);

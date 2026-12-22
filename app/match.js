@@ -120,7 +120,7 @@
     });
   }
   // A person's hand or finger caught in something is not a fault of the machine. Parts such as 手柄, 把手 and 手刹 do not count.
-  const HURT = /(手指|手掌|手臂|手腕|胳膊|手肘|脚|腿|头发|衣服|袖子|(?<![把扶])手(?![柄把刹动])|(?<!机器)人|孩子|小孩|宝宝)(都|也|还|就|又)?(被|给)?[^，。,.]{0,6}?(卡|夹|压|绞|困)(住|在|到|进|伤|着|了)|(卡|夹|压|绞|困)(住|到|伤)了?(我的?|他的?|她的?|孩子的?)?(手(?![柄把刹动])|脚|腿|胳膊|头发|人)|\b(fingers?|hands?|arms?|foot|feet|legs?|hair|sleeve|child|kid|person|someone)( (is|are|was|got|gets|has|have|been|just))* (stuck|caught|trapped|pinched|jammed|pinned)\b|\b(stuck|caught|trapped|pinched|jammed) (my|his|her|a|their) (\w+ )?(fingers?|hand|arm|foot|leg|hair)\b/;
+  const HURT = /(手指|手掌|手臂|手腕|胳膊|手肘|脚(?![垫踏架])|腿|头发|衣服|袖子|(?<![把扶])手(?![柄把刹动])|(?<!机器)人|孩子|小孩|宝宝)(都|也|还|就|又)?(被|给)?[^，。,.]{0,6}?(卡|夹|压|绞|困)(住|在|到|进|伤|着|了)|(卡|夹|压|绞|困)(住|到|伤)了?(我的?|他的?|她的?|孩子的?)?(手(?![柄把刹动])|脚|腿|胳膊|头发|人)|\b(fingers?|hands?|arms?|foot|feet|legs?|hair|sleeve|child|kid|person|someone)( (is|are|was|got|gets|has|have|been|just))* (stuck|caught|trapped|pinched|jammed|pinned)\b|\b(stuck|caught|trapped|pinched|jammed) (my|his|her|a|their) (\w+ )?(fingers?|hand|arm|foot|leg|hair)\b/;
   // Someone swallowed a cleaner or a car fluid. The sources hold no first aid for it, so the page must not answer with, say, how to descale.
   const DRANK = /(喝|吞|误食|误服)[^，。,.起]{0,3}(除垢剂|清洁剂|清洁粉|清洁片|防冻液|冷却液|玻璃水|制动液|刹车油|机油|汽油)|\b(drank|swallowed|ingested|ate)\b.{0,25}\b(descal\w*|cleaner|cleaning|tablets?|detergent|antifreeze|coolant|washer fluid|brake fluid|motor oil|gasoline)/;
   const hurt = q => HURT.test(q) || DRANK.test(q);
@@ -205,8 +205,32 @@
     const top = rows.filter(r => r.score >= .6).map(r => ({ e: r.e, score: r.score + (part && r.e.parts.includes(part) ? 1 : 0) })).sort((a, b) => b.score - a.score);
     return top.filter(h => h.score >= top[0].score * .35).slice(0, 5);
   }
+  // The reader's own words that an entry also uses, so the page can say why it is offered. At most three.
+  function shared(question, e, parts) {
+    const text = tidy(question), b = book(e, parts), knows = w => b.main.has(w) || b.title.has(w) || b.other.has(w) || b.said.has(w), out = [];
+    for (const w of read(text).set) { if (!knows(w)) continue; const m = new RegExp(WORDS[w].source).exec(text); if (m && m[0].trim()) out.push([m[0].trim(), LOOSE.has(w)]); }
+    if (out.some(o => !o[1])) out.splice(0, out.length, ...out.filter(o => !o[1])); out.forEach((o, i) => { out[i] = o[0]; });
+    for (const w of latin(text)) if (!out.some(o => o.includes(w)) && alike(w, b.near) >= .8) out.push(w);
+    return [...new Set(out)].slice(0, 3);
+  }
+  // A brand and model typed into the question. lists = { section: its models }. Returns { cat, id } for one we have, { other: name } for one
+  // we do not, or null. Names that are also everyday words (GO, Classic, Dual Boiler) count only together with their brand.
+  const PLAINNAMES = ['go', 'classic', 'classice24', 'dualboiler', 'semiautomatickes6403', 'semiautomaticburrgrinderkes6551', '1500'];
+  const SHORT = { silverado: 'Chevrolet Silverado 1500', sierra: 'GMC Sierra 1500', corolla: 'Toyota Corolla Hatchback', grandcherokee: 'Jeep Grand Cherokee L', rx: '', bambino: 'Breville Bambino BES450', dedica: "De'Longhi Dedica EC685", stilosa: "De'Longhi Stilosa EC260", encore: '', mx5: '' };
+  const NOTHERE = /\b(bes ?\d{3}|ec ?\d{3,4}|kes ?\d{4}|(?:toyota )?(?:highlander|prius|sienna|4runner|tundra|sequoia)|(?:honda )?(?:pilot|odyssey|hr-?v|ridgeline)|(?:ford )?(?:bronco|mustang|f-?250|f-?350)|(?:nissan )?(?:altima|pathfinder|murano)|(?:chevy |chevrolet )?(?:equinox|tahoe|suburban|malibu|colorado|corvette)|(?:jeep )?(?:wrangler|gladiator)|(?:hyundai )?(?:santa fe|sonata|palisade)|(?:kia )?(?:sorento|telluride)|(?:subaru )?(?:forester|crosstrek|impreza)|(?:volkswagen |vw )?(?:jetta|passat)|(?:tesla )?model ?[3sx]|cybertruck|(?:audi )?q7|(?:bmw )?x5|(?:mazda )?cx-?(?:30|50|90))\b/i;
+  function mentions(question, lists) {
+    const words = plain(question).replace(/([\u4e00-\u9fff])/g, ' ').split(/\s+/).map(w => w.replace(/[^a-z0-9]/g, '')).filter(Boolean), runs = new Set();
+    for (let i = 0; i < words.length; i++) for (let n = 1; n <= 5 && i + n <= words.length; n++) runs.add(words.slice(i, i + n).join(''));
+    const flat = s => s.toLowerCase().replace(/[^a-z0-9]/g, ''); let best = null;
+    for (const cat in lists) for (const m of lists[cat]) {
+      const name = m.full.slice(m.brand.length), keys = [flat(m.full), flat(name), m.code && flat(m.code), m.code && flat(name.replace(m.code, '')), ...Object.keys(SHORT).filter(k => SHORT[k] === m.full)];
+      for (const k of keys) if (k && k.length > 1 && (k === flat(m.full) || !PLAINNAMES.includes(k)) && runs.has(k) && (!best || k.length > best.n)) best = { n: k.length, cat, id: m.id };
+    }
+    const no = NOTHERE.exec(plain(question)); if (no && (!best || flat(no[0]).length > best.n)) return { other: no[0].toUpperCase().length < 8 ? no[0].toUpperCase() : no[0].replace(/\b[a-z]/g, c => c.toUpperCase()) };
+    return best && { cat: best.cat, id: best.id };
+  }
   // A part name and nothing else.
   const onlyPart = q => { const r = read(q); return !r.rest && r.set.size && [...r.set].every(isPart); };
-  const api = { WORDS, read, tidy, meaning, guess, onlyPart, hurt, plain, undenied };
+  const api = { WORDS, read, tidy, meaning, guess, shared, mentions, onlyPart, hurt, plain, undenied };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasMatch = api;
 })(typeof self !== 'undefined' ? self : this);

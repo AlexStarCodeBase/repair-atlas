@@ -365,6 +365,9 @@
 
   // Words that mean "stop and unplug". A false alarm costs little and a miss can hurt someone, so white smoke counts too.
   const DANGER = new RegExp([
+    // The copper of a cord can be touched.
+    '电(到)?我(?!们)', '一股烟', '(机器|机子|里头|里面)[^,，。.]{0,4}糊了',
+    '(电源线|电线|线皮|外皮|绝缘)[^，。,.]{0,6}(破了?|裂|露)[^，。,.]{0,4}(铜|线芯|芯)|露出?(来)?了?[^，。,.]{0,3}(铜线|铜丝|铜芯)|(bare|exposed) (wires?|copper)|(wires?|copper) (is |are )?(exposed|showing)',
     '冒.{0,3}烟', '有(一?股|一?点|些)?烟', '出烟', '[白黑浓]烟', '烟味', '烧焦', '焦味', '糊味', '焦糊', '烧糊', '烧东西', '起火', '着火', '失火', '火花', '火苗', '明火', '打火', '烧起来', '烧了',
     '触电', '漏电(?!保护|断路|开关)', '电到', '被电', '电了(我|一下)', '(摸|碰|触|手|指)[^,，。.不没喝舌嘴]{0,20}((?<!芝)麻(?!烦|利|辣)|刺痛|针扎|有电流)', '麻酥酥|酥麻|(摸|碰|触|手|指)[^,，。.]{0,12}酥酥', '(摸|碰|触)[^,，。.]{0,8}(被打了?一?下|打手)', '橡胶[^,，。.]{0,4}(烧|焦|糊)', '烧着', '(出|喷|有)火(?!车|候|力|花塞)', '冒火|火光|电弧|放电', '(感觉|感到|摸|碰)[^,，。.不没]{0,8}有电(?!源)', '过电(?![压流源器])', '电人(?!员)', '麻麻', '发麻', '麻了', '手麻', '麻手', '带电', '(外壳|机身|金属|碰|摸)[^,，。.]{0,6}有电',
     '(插电|通电|开机|插上|插头|开关|机器)[^,，。.]{0,8}(砰|嘭)', '(插电|插上|插头|插座)[^,，。.]{0,8}啪[的地]?一?[声下]', '爆炸', '炸了', '炸开', '炸裂', '爆开', '爆了', '爆裂', '熔化', '熔了', '(机器|塑料|外壳|零件|按键)[^,，。.]{0,4}融化', '烧(塑料|电线|橡胶|胶皮)', '(摸|碰)[^,，。.不没]{0,12}手[^,，。.不没]{0,3}弹[开了]', '塑料.{0,2}[烧焦糊]', '闻到.{0,4}塑料',
@@ -381,7 +384,7 @@
     '\\b(water|wet|leak(s|ed|ing)?|drip(s|ped|ping)?|puddle|spill(s|ed|ing)?|pool(s|ed|ing)?)\\b[^,.!?]{0,25}\\b(on|onto|into|in|inside|near|over|at|by|around|under|reach(es|ed|ing)?|touch(es|ed|ing)?|next to|close to|toward|towards)( to)? (the |my |an? )?((wall|power|electrical) )?' + CORD + '\\b'
   ].join('|'), 'i');
   // "Burnt" as a flavour is a brewing question, not a fire. Removed before the check above.
-  const FLAVOUR = /(?<![做煮冲泡打])咖啡(的?味道|喝起来|尝起来|口感)?(有一?股|有一?点|有|是|带着?|很|太)*(焦味|糊味|焦糊味?|烧焦味?)|(喝起来|尝起来|口感)[^,，。.]{0,4}(焦味|糊味|焦糊味?|烧焦味?)|\b(tast(e|es|ed|ing)|flavou?rs?)\b( \w+){0,3} (burnt|burned)\b|\b(burnt|burned)[ -](taste|tasting|flavou?r)|\b(coffee|espresso|shots?) (is|are|comes out|came out) (\w+ )?(burnt|burned)\b|\bburn(s|t|ed|ing)? (my|the) (tongue|mouth)\b/gi;
+  const FLAVOUR = /(?<![做煮冲泡打])咖啡(的?味道|喝起来|尝起来|口感)?(有一?股|有一?点|有|是|带着?|很|太)*(焦味|糊味|焦糊的?味?道?|烧焦的?味?道?)|(喝起来|尝起来|口感)[^,，。.]{0,4}(焦味|糊味|焦糊味?|烧焦味?)|\b(tast(e|es|ed|ing)|flavou?rs?)\b( \w+){0,3} (burnt|burned)\b|\b(burnt|burned)[ -](taste|tasting|flavou?r)|\b(coffee|espresso|shots?) (is|are|comes out|came out) (\w+ )?(burnt|burned)\b|\bburn(s|t|ed|ing)? (my|the) (tongue|mouth)\b/gi;
 
   const norm = s => (s || '').toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -433,6 +436,6 @@
     top.sort((a, b) => b.score - a.score);
     return { hits: top.slice(0, m.broad ? 6 : 4), ask: true, loose: true };
   }
-  const api = { KB, PARTS, S, CHECKED, risk, search };
+  const api = { KB, PARTS, S, CHECKED, FLAVOUR, risk, search };
   if (typeof module !== 'undefined') module.exports = api; else root.Atlas = api;
 })(typeof self !== 'undefined' ? self : this);

@@ -25,6 +25,17 @@ Run the tests with Node.js:
 for f in tests/*.test.js; do node "$f"; done
 ```
 
+Test the page itself in a real browser (needs Playwright with Chromium; nothing is sent out). Name one or more groups to run only those: `risk web match layout reach replay map works speed`.
+
+```sh
+npm install --no-save playwright && npx playwright install chromium
+OUT=/tmp/atlas node tests/browser/run.js
+```
+
+`node tools/coverage.js` lists what each model is covered for and what was added or removed since the last count (`tests/coverage.json`).
+
+To go back to an earlier version of the site: Actions, "Test and publish site", Run workflow, and give the commit. Saved records stay in the reader's browser. Add `?web=off` to the address to switch the web lookup off.
+
 ## Where things are
 
 - `app/app.js`: page logic. Each category is one entry in `PACKS`
