@@ -7,11 +7,11 @@
       ask: { who: 'You help people troubleshoot a home semi-automatic espresso machine.', thing: 'Machine', stop: 'Say when to stop and call a technician. Never tell the user to open a plugged-in machine or bypass a safety device.', off: 'If the problem is not about a coffee machine, say this tool cannot help with it.' }, text: {
         zh: { alarm: { wet: ['水碰到电了：先不要碰', '不要碰湿的插头、插座、电线和机器，也不要站在水里。人站在干的地方，先在配电箱断开这一路电源，再拔插头。配电箱旁边有水或你没把握，就请电工来断电。机器和插座没有干透、没查清哪里漏之前，不要再通电。有人触电，先断电，再拨打急救电话。', ['CDC: electrical hazards', 'https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html']] } },
         en: { alarm: { wet: ['Water has reached the electricity: do not touch it', 'Do not touch the wet plug, outlet, cord or machine, and do not stand in the water. From a dry spot, switch that circuit off at the breaker panel first, then unplug. If there is water by the panel or you are unsure, have an electrician switch it off. Do not power it on again until the machine and outlet are fully dry and the leak is found. If someone gets a shock, cut the power, then call your local emergency number.', ['CDC: electrical hazards', 'https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html']] } } } },
-    car: { api: window.CarAtlas, build: (THREE, m) => window.buildCar(THREE, m || { body: 'suv' }), first: ['nostart', 'mil', 'overheat', 'tpms', 'flat', 'brakenoise', 'acwarm'], ghost: ['body', 'hood'], hidden: ['battery', 'fuse', 'coolant', 'engine', 'oil', 'airfilter', 'washer', 'dash', 'cabin', 'brake', 'exhaust', 'motor', 'hv'], far: ['body', 'hood', 'hv', 'exhaust', 'tire'], rear: ['taillight'],
+    car: { api: window.CarAtlas, build: (THREE, m) => window.buildCar(THREE, m || { body: 'suv' }), first: ['nostart', 'mil', 'overheat', 'tpms', 'flat', 'brakenoise', 'acwarm'], ghost: ['body', 'hood'], hidden: ['battery', 'fuse', 'coolant', 'engine', 'oil', 'airfilter', 'washer', 'dash', 'cabin', 'brake', 'exhaust', 'motor', 'hv'], far: ['body', 'hood', 'hv', 'exhaust', 'tire'], rear: ['taillight', 'fuel'], left: ['fuel'],
       query: ['汽车 ', 'car '],
       ask: { who: 'You help car owners with simple checks and basic maintenance.', thing: 'Vehicle (US market)', stop: 'Say when to stop driving and get professional help. Never give do-it-yourself steps for brakes, steering, airbags, fuel lines, AC refrigerant or high-voltage parts, never suggest getting under a car held by a jack, and never suggest opening a hot radiator cap.', off: 'If the problem is not about a car, say this tool cannot help with it.' },
       text: {
-        zh: { ph: '例如：早上打不着火', sysn: '系统按零件的用途分组，不代表管路或线路的走向。', guide: { addph: '例如：仪表上有红灯', danger: '冒烟、焦味或汽油味？点这里' }, hot: '发动机舱可能很烫。先停稳熄火，等它放凉。风扇可能突然转动，手和衣物要远离。', pro: '这一项需要专业维修。下面只帮你判断有多急、下一步怎么做。', hand: '转给维修人员', handt: '已有的检查没有解决问题。把下面的记录发给经销商或维修人员。',
+        zh: { anyt: '通用车型', ph: '例如：早上打不着火', sysn: '系统按零件的用途分组，不代表管路或线路的走向。', guide: { addph: '例如：仪表上有红灯', danger: '冒烟、焦味或汽油味？点这里' }, hot: '发动机舱可能很烫。先停稳熄火，等它放凉。风扇可能突然转动，手和衣物要远离。', pro: '这一项需要专业维修。下面只帮你判断有多急、下一步怎么做。', hand: '转给维修人员', handt: '已有的检查没有解决问题。把下面的记录发给经销商或维修人员。',
           danger: '先停到安全的地方，不要继续开', dangert: '关闭车辆，所有人下车，远离车辆和车流。有明火、烟雾、浓汽油味，或高压电池受损时，不要打开引擎盖，也不要回车里取东西，立即拨打 911 或当地急救电话。不要再启动，也不要自己修。',
           alarm: {
             swallow: ['误吞纽扣电池：马上去急诊', '不要等症状出现，两小时内就可能严重烧伤食道。立即拨打 911 或赶往急诊。在美国可以同时拨打全国电池误吞热线 1-800-498-8666，按对方指示处理。不要催吐，不要自己决定喂食喂水。带上电池包装或同型号电池。', ['National Capital Poison Center', 'https://www.poison.org/battery']],
@@ -61,7 +61,7 @@
       legal: '这是一个维修知识库，由我们根据注明的来源整理，可能有错漏。仅供参考，不是专业维修建议。风险由你自行承担，在法律允许的范围内我们不承担责任。以你自己的手册为准，没有把握就找专业人员。', legal2: '仅供参考，我们不承担法律责任。',
       heat: { jet: 'ThermoJet 快速加热', coil: '盘管加热', block: '加热块', single: '单锅炉', hx: '热交换锅炉', dual: '双锅炉' }, spec: { pf: '手柄', tank: '水箱', heat: '加热方式', valve: '三通阀' }, grinder: '内置磨豆机', gauges: ['', '压力表', '两个压力表'], autom: '自动奶泡', grec: ['看到的情况（用户自己观察）', '试过的处理', '可能的方向（未确认）', '停下的原因', '用户能做的检查都做完了，仍未解决，需要维修人员检查。', '用户看到问题的位置', '用户补充'], guide: { ask: n => `第 ${n} 项 · 看一看`, do: n => `第 ${n} 项 · 试一试`, back: '返回上一项', over: '从头开始', seen: '你看到问题的位置', now: '现在检查', add: '还看到别的情况？', addph: '例如：底下在漏水', addb: '补充', added: '你补充的情况', drop: '删除这条补充', other: '你补充的像是另一个问题。点开会离开当前检查：', danger: '冒烟、焦味或触电？点这里', why: '为什么查这里：', page: n => /^§/.test(n) ? `，第 ${n.slice(1)} 节` : `，第 ${n} 页` }, noload: '3D 模型没能加载。仍然可以在旁边选择零件并查找。', rec: ['Repair Atlas 检查记录', '零件', '问题', '可能原因', '已检查'] },
     en: { sub: 'Click the part that is acting up and say what is wrong.', ex: 'Take apart', xr: 'See through', rs: 'Reset', solo: 'Show only this', soloall: 'Show everything', whole: s => s + ' (whole system)', sysn: 'Systems group parts by what they do. They do not show how water or wiring runs inside.', pick: 'Choose a part', ql: 'What is going wrong?', ph: 'For example: water leaks around the handle', find: 'Find a fix', web: 'Search the web', lang: '中文',
-      common: 'Common problems with this part', all: 'Common problems', lampq: 'Is a warning light on? Pick the one that looks like yours', every: 'All problems', done: 'Fixed looks like', rightw: 'When finished', upnext: 'If not fixed, next: ', wordsh: 'Words used here', goto: 'Open: ', also: 'It could also be', step: 'Step ', stepx: '', ok: 'That fixed it', next: 'Not fixed, next step', back: 'Previous step', last: 'Tried everything, not fixed',
+      common: 'Common problems with this part', all: 'Common problems', lampq: 'Is a warning light on? Pick the one that looks like yours', every: 'All problems', done: 'When it is fixed', rightw: 'When finished', upnext: 'If not fixed, next: ', wordsh: 'Words used here', goto: 'Open: ', also: 'It could also be', step: 'Step ', stepx: '', ok: 'That fixed it', next: 'Not fixed, next step', back: 'Previous step', last: 'Tried everything, not fixed',
       hot: 'The machine and steam can be very hot. Before removing parts, switch off, unplug, let it cool fully and release any pressure.', elec: 'Never open the machine while it is plugged in.', pro: 'If the housing has to come off, leave it to a technician.',
       solved: 'Fixed', solvedt: 'Note which step worked so you can try it first next time.', hand: 'Hand over to a technician', handt: 'The checks here did not solve it. Send this record to the manufacturer or a technician.', copy: 'Copy record', copied: 'Copied', copyno: 'Could not copy automatically. Select the text and copy it.', again: 'Start over',
       swap: 'Change model', anyt: 'Any model', specst: 'Common specs', other2: 'Different problem', nextdo: 'Done, next step', tagl: 'Labels', tagv: ['Lines', 'Numbers', 'Off'], likely: 'Most likely cause', allst: 'See all steps', stepn: (i, n) => `Step ${i} of ${n}`,
@@ -93,7 +93,7 @@
     Object.assign(st, { view: 'danger', from: r.from, kind: r.kind, hits: [], alt: null, id: null, step: 0, trail: [], notes: [], draft: '' }); return true;
   }
   const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props || {}); n.append(...kids.filter(k => k != null)); return n; };
-  const no = id => partsOf(mod()).indexOf(id) + 1, circle = n => el('span', { className: 'no', textContent: n || '–', ariaHidden: 'true' }), inStep = () => ['entry', 'solved', 'hand'].includes(st.view), narrow = matchMedia('(max-width:980px)'), low = matchMedia('(max-width:980px),(max-height:780px)'); // low: the cause goes below the step, so the step itself is in sight
+  const no = id => partsOf(mod()).indexOf(id) + 1, circle = n => el('span', { className: 'no', textContent: n || '–', ariaHidden: 'true' }), inStep = () => ['entry', 'solved', 'hand'].includes(st.view), narrow = matchMedia('(max-width:980px)'), low = matchMedia('(max-width:980px),(max-height:900px)'); // low: the cause goes below the step, so the step itself is in sight
   const G = window.AtlasSteps, X = window.AtlasPics, F = window.AtlasFlows, L = window.AtlasLooks, flow = () => st.id ? F.flowOf(st.model, st.id) : null, guided = () => inStep() && flow();
   // In a guided check two places matter: where the problem shows (what the reader picked, or else the place the symptom is about) and
   // the part being checked now. They are kept apart because the first is seldom the cause.
@@ -120,7 +120,7 @@
     alone = null; stopWeb(); kept[st.cat] = [st.brand, st.model]; st.cat = c; [st.brand, st.model] = kept[c] || ['', ''];
     Object.assign(st, { part: null, auto: false, q: '', view: 'list', hits: [], id: null, step: 0, ex: EX, xray: false }); $('q').value = '';
     try { localStorage.setItem('atlas-cat', c); } catch (x) { }
-    scene3 && scene3.build(true); draw(); scene3 && scene3.focus(null);
+    scene3 && scene3.build(true); draw(); $('scroll').scrollTop = 0; scene3 && scene3.focus(null);
   }
   function setPart(id, keep) {
     if (guided() && take()) return showStop();
@@ -369,7 +369,9 @@
       const back = btn(t('other2'), leave, 'text'); back.id = 'back'; back.prepend(svg('M10 3L5 8l5 5', 16));
       const why = el('div', { className: 'why' }, pic('note', 22), marked('span', '', d[1]));
       o.append(...[back, el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' && (st.step || st.trail.length) ? null : el('p', { className: 'basis' + (e.own || flow() ? ' own' : ''), textContent: t(e.own || flow() ? 'own' : !st.model ? 'gen0' : e.filled ? 'genf' : 'gen') }), flow() || st.view === 'entry' && (st.step || low.matches) ? null : why].filter(Boolean));
-      const f = flow(), go = f => () => { if (guided() && take()) return showStop(); f(); draw(); const s = document.querySelector('.step-card') || $('back'); s && s.focus({ preventScroll: true }); if (s && s.id !== 'back' && (narrow.matches || s.getBoundingClientRect().bottom > innerHeight - 160)) s.scrollIntoView({ block: 'center' }); };
+      const f = flow(), go = f => () => { if (guided() && take()) return showStop(); f(); draw(); const s = document.querySelector('.step-card') || $('back'); s && s.focus({ preventScroll: true }); if (narrow.matches) { if (s && s.id !== 'back') s.scrollIntoView({ block: 'center' }); return; }
+        // On a computer the answers stay at the bottom of the panel. Start at the top, and move on only if they would cover the question.
+        $('scroll').scrollTop = 0; fitStep(); const bar = $('out').querySelector('.act'); if (bar && s.getBoundingClientRect().bottom > bar.getBoundingClientRect().top) s.scrollIntoView({ block: 'start' }); };
       const stepBack = () => { const n = st.trail.length; go(() => { st.trail = st.trail.slice(0, -1); st.view = 'entry'; })(); if (guided()) backView(n); };
       const undo = () => f ? btn(t('guide').back, stepBack, 'text') : null;
       if (st.view === 'solved' && f) o.append(el('div', { className: 'ans' }, el('b', { textContent: t('solved') }), '\n' + F.facts(f, st.trail, li()).tried.slice(-1)[0][0] + '\n' + t('solvedt')), el('div', { className: 'chips' }, btn(t('again'), restart), undo()));
@@ -458,18 +460,26 @@
     menu();
     tagUI();
     specLine();
-    const opt = id => new Option(no(id) + ' ' + pn(id), id), sys = narrow.matches ? null : systems();
-    $('part').replaceChildren(new Option(t('pick'), ''), ...(sys ? sys.map(s => { const o = new Option(t('whole')(s[st.lang]), 'sys:' + s.id); o.disabled = inStep(); return el('optgroup', { label: s[st.lang] }, ...(s.parts.length > 1 ? [o] : []), ...s.parts.map(opt)); }) : partsOf(mod()).map(opt)));
-    $('part').value = st.part || (alone ? 'sys:' + alone.key : ''); $('solo').hidden = !sys; $('solo').disabled = !alone && (inStep() || !st.part); $('solo').textContent = t(alone ? 'soloall' : 'solo'); $('solo').setAttribute('aria-pressed', !!alone);
-    if (sys) $('note').textContent = t('note') + (st.lang === 'zh' ? '' : ' ') + t('sysn'); $('part').ariaLabel = t('pick');
     if (!inStep()) st.spot = st.auto ? null : st.part;
     // While steps are shown, the drawing follows the part the current step talks about.
     const fl = st.view === 'entry' && flow(); st.show = fl ? fl.nodes[F.walk(fl, st.trail).at].part : st.view === 'entry' ? G.part(entry().zh[2][st.step], st.cat, partsOf(mod()), entry().parts) : st.view === 'works' ? st.show : null;
+    const opt = id => new Option(no(id) + ' ' + pn(id), id), sys = narrow.matches ? null : systems();
+    $('part').replaceChildren(new Option(t('pick'), ''), ...(sys ? sys.map(s => { const o = new Option(t('whole')(s[st.lang]), 'sys:' + s.id); o.disabled = inStep(); return el('optgroup', { label: s[st.lang] }, ...(s.parts.length > 1 ? [o] : []), ...s.parts.map(opt)); }) : partsOf(mod()).map(opt)));
+    $('part').value = (inStep() ? showing() : st.part) || (alone ? 'sys:' + alone.key : ''); $('solo').hidden = !sys; $('solo').disabled = !alone && (inStep() || !st.part); $('solo').textContent = t(alone ? 'soloall' : 'solo'); $('solo').setAttribute('aria-pressed', !!alone);
+    if (sys) $('note').textContent = t('note') + (st.lang === 'zh' ? '' : ' ') + t('sysn'); $('part').ariaLabel = t('pick');
     if (st.view === 'web') $('out').textContent = ''; else drawOut();
     const step = inStep(), was = document.body.classList.contains('step'); document.body.classList.toggle('step', step); $('ask').hidden = step || ['works', 'decide'].includes(st.view); $('out').setAttribute('aria-live', ['works', 'decide'].includes(st.view) ? 'off' : 'polite');
     if (step !== was) { $('scroll').scrollTop = 0; if (narrow.matches && step) scrollTo(0, 0); }
+    if (step && !narrow.matches) fitStep();
     const aim = st.cat + showing() + step; if (scene3 && aim !== aimed) { aimed = aim; scene3.focus(showing()); }
     if (scene3) scene3.sync(); else if (failed) $('msg').textContent = t('noload');
+  }
+  // On a short screen the first step may not fit above the answer buttons. Put its picture beside the words, and if that is
+  // still not enough let the buttons follow the words, so an answer never covers the question it belongs to.
+  function fitStep() {
+    const o = $('out'), bar = o.querySelector('.act'), head = o.querySelector('.head'); o.classList.remove('tight'); if (!bar || !head || st.step || st.trail.length || $('scroll').scrollTop) return;
+    const hides = () => head.getBoundingClientRect().bottom > bar.getBoundingClientRect().top;
+    if (hides()) { o.classList.add('tight'); if (hides()) bar.classList.add('late'); }
   }
   let failed = false, aimed = '';
 
@@ -684,21 +694,30 @@
     orbit.addEventListener('change', kick);
     // Until the reader turns or zooms the drawing, it is re-framed whenever the space for it changes.
     let moved = false, autoX = false;
-    const soloWant = () => { const only = alone.ids.length === 1 && alone.ids[0], w = { ids: alone.ids, dist: () => Math.max(fit(alone.ids) * 1.1, fit() * .4), dir: P().rear.includes(only) ? new THREE.Vector3(.75, .35, -1).normalize() : cam.position.z < orbit.target.z ? dir : want && want.dir }; return w; };
+    const back = id => new THREE.Vector3((P().left || []).includes(id) ? -.75 : .75, .35, -1).normalize(); // seen from behind, on the side the part is
+    const soloWant = () => { const only = alone.ids.length === 1 && alone.ids[0], w = { ids: alone.ids, dist: () => Math.max(fit(alone.ids) * 1.1, fit() * .4), dir: P().rear.includes(only) ? back(only) : cam.position.z < orbit.target.z ? dir : want && want.dir }; return w; };
     const frameAll = () => { if (alone) { want = soloWant(); return; } const near = showing() && inStep() && !apart(); want = { id: near ? showing() : null, dist: () => fit() * (near ? .8 : 1), dir: want && want.dir }; };
     const size = () => { W = box.clientWidth; Hh = box.clientHeight; if (!W || !Hh) return; renderer.setSize(W, Hh, false); cam.aspect = W / Hh; cam.updateProjectionMatrix(); if (!moved) frameAll(); kick(); };
     const ro = new ResizeObserver(size); size(); ro.observe(box);
+    // True when other parts cover nearly all of this one from where the drawing will be seen, such as the fuel tank behind the body.
+    function unseen(id, turn) {
+      const away = (turn || cam.position.clone().sub(orbit.target)).clone().normalize(), from = mid().addScaledVector(away, fit()), solid = meshes.filter(m => m.visible), p = new THREE.Vector3(); let n = 0, seen = 0;
+      for (const m of meshes) { if (m.userData.part !== id) continue; const a = m.geometry.attributes.position, skip = Math.max(1, Math.floor(a.count / 12)); for (let i = 0; i < a.count; i += skip) { p.fromBufferAttribute(a, i).applyMatrix4(m.matrixWorld); const far = p.distanceTo(from); ray.set(from, p.clone().sub(from).normalize()); const h = ray.intersectObjects(solid, false).find(x => x.object.material.userData.o > .5); n++; if (!h || h.object.userData.part === id || h.distance > far - .05) seen++; } }
+      return n > 0 && seen < n * .12;
+    }
     function focus(id, force) {
       if (alone) { if (force) { moved = false; want = soloWant(); } return sync(); }
       // Zoomed in by hand: picking something that is already in sight does not throw the reader back out.
       const stay = !force && systems() && moved && level === 2 && !inStep() && !narrow.matches && (!id || labs[id] && !labs[id].b.hidden);
       if (!stay) moved = false;
-      if (id && P().hidden.includes(id) && st.ex < 40 && !st.xray) st.xray = autoX = true; else if (autoX && !P().hidden.includes(id)) st.xray = autoX = false;
+      const turn = P().rear.includes(id) && !(apart() && P().hidden.includes(shownAt())) ? back(id) : (id === null || cam.position.z < orbit.target.z) ? dir : null;
+      const behind = !!id && (P().hidden.includes(id) && st.ex < 40 || !stay && unseen(id, turn));
+      if (behind && !st.xray) st.xray = autoX = true; else if (autoX && !behind) st.xray = autoX = false;
       $('xray').setAttribute('aria-pressed', st.xray);
       if (stay) return sync();
       const far = id && P().far.includes(id);
       const near = id && inStep() && !apart(); // with two places marked, both have to stay in sight
-      want = { id: near ? id : null, dist: () => near ? fit() * (far ? .92 : narrow.matches ? .82 : .68) : fit(), dir: P().rear.includes(id) ? new THREE.Vector3(.75, .35, -1).normalize() : (id === null || cam.position.z < orbit.target.z) ? dir : null };
+      want = { id: near ? id : null, dist: () => near ? fit() * (far ? .92 : narrow.matches ? .82 : .68) : fit(), dir: turn };
       sync();
     }
     // The drawing as the reader sees it, to come back to later. If it was framed by the app it is framed again, since the space may differ.
