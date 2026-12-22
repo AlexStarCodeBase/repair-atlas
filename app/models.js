@@ -21,7 +21,7 @@
   src('ec685man', 'De\'Longhi: EC685 manual (retailer copy)', 'https://bomba.md/public/instruction/31/1082631/ibric-delonghi-ec685r.pdf');
   src('arte', 'De\'Longhi: EC9155 manual', 'https://dls.delonghigroup.com/files/docs/5/EN-5713250632.pdf');
   src('artequick', 'De\'Longhi: EC9155 quick guide', 'https://dls.delonghigroup.com/files/docs/5/A1-5713250644.pdf');
-  src('artespec', 'De\'Longhi: EC9155', 'https://delonghi.com/en/p/EC9155.W');
+  src('artespec', 'De\'Longhi: EC9155', 'https://www.delonghi.com/en/p/la-specialista-arte-ec9155.w-la-specialista-arte-manual-espresso-maker/EC9155.W.html');
   src('arterev', 'Coffeeness: Specialista Arte review', 'https://www.coffeeness.de/en/delonghi-la-specialista-arte-review');
   src('e24', 'Gaggia: Classic E24 manual', 'https://www.gaggia.com/app/uploads/2023/10/6420-010-43466-MANUAL-GAG.-CLASSIC-E24-USA-Rev-00-6.pdf');
   src('e24spec', 'Whole Latte Love: Classic E24', 'https://www.wholelattelove.com/collections/gaggia/products/gaggia-classic-e24');

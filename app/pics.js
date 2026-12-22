@@ -233,11 +233,12 @@
     fresh: () => car(40, 40, 1.450) + p('M20 20Q50 6 84 44M74 40l11 5-1-12', 'go') + p('M192 34q14 8 4 24', 'th') + ground(98),
     mats: () => r(46, 34, 60, 46, 6, 'mid') + drop(66, 52, .8) + drop(86, 60, .8) + arrow(114, 56, 152, 40) + p('M168 20q8 6 0 14M184 20q8 6 0 14', 'th') + r(158, 44, 44, 34, 4),
     sheet: () => car(50, 14, 1.500) + ground(72) + p('M58 86H188L202 100H44z') + drop(110, 80, .6) + clock(216, 34, '', 13),
-    puddle: s => { const k = /机油|棕|黑/.test(s) ? 'oil' : /制动液|淡黄/.test(s) ? 'lit' : /蓝|绿|橙|有颜色|玻璃水/.test(s) ? 'cool' : 'water'; return car(54, 14, 1.450) + ground(70) + p('M66 88q20-10 58-5t44 6-40 8-62-9z', k) + drop(k === 'lit' ? 156 : 100, 76, .8, k) + (k === 'water' ? yes(204, 86) : k === 'lit' ? bad(204, 86) : ''); },
+    puddle: s => { const k = /机油|棕|黑/.test(s) ? 'oil' : /制动液|淡黄/.test(s) ? 'lit' : /蓝|绿|橙|[有带]颜色|玻璃水/.test(s) ? 'cool' : 'water'; return car(54, 14, 1.450) + ground(70) + p('M66 88q20-10 58-5t44 6-40 8-62-9z', k) + drop(k === 'lit' ? 156 : 100, 76, .8, k) + (k === 'water' ? yes(204, 86) : k === 'lit' ? bad(204, 86) : ''); },
     fumes: () => p('M52 92V34q0-10 10-10h26v68z', 'mid') + r(58, 32, 24, 16, 2, 'glass') + p('M88 44h8q8 0 8 10v18') + p('M170 84q-24-6-18-28 8 6 10-2 2-16 16-22-2 14 8 22 12 20-16 30z', 'red') + ban(168, 58, 38),
     lever: () => dash('') + r(86, 60, 62, 20, 4, 'dark') + p('M100 76L74 96', 'thick') + arrow(50, 84, 34, 100),
     latch: () => p('M30 34Q120 12 210 34', 'thick') + p('M30 64Q120 50 210 64V94H30z') + p('M106 60V42h24', 'thick') + arrow(150, 46, 176, 46) + p('M196 58V40', 'go'),
     shut: () => hood(120, 48, 0) + arrow(80, 8, 80, 32) + yes(196, 80),
+    press: () => hood(120, 48, 0) + arrow(64, 6, 64, 30) + arrow(98, 6, 98, 30) + yes(196, 80),
     lift: () => hood(120, 52, 0) + arrow(70, 44, 70, 14) + r(184, 40, 28, 24, 4, 'dark') + p('M190 40v-8q8-12 16 0v8'),
     record: () => phone(56, 26) + c(72, 50, 8, 'red') + p('M104 54h6v-14h6v28h6v-42h6v56h6v-34h6v20h6v-10h8', 'go'),
     cv: () => c(120, 54, 36) + c(120, 54, 9, 'dark') + p('M120 45V20M112 60L90 74M128 60l22 14') + turn(120, 54, 48) + p('M196 30l8 8M206 50h10M198 72l8-6', 'warnl'),
@@ -293,6 +294,9 @@
     ['car', 'markok', /加 .*到标记处为止/, /coolantlow/], ['car', 'reserve', /加水口里/, /coolantlow/], ['car', 'hotcap', /热就不要开盖/, /coolantlow/], ['car', 'refill', /盖紧盖子/, /coolantlow/],
     ['car', 'steamhood', /^(看到蒸汽|有蒸汽|安全停车。看到蒸汽)/], ['car', 'heater', /暖风/], ['car', 'hotcap', /^(不要打开热|等发动机完全放凉。不要打开热|完全放凉。不要)/], ['car', 'fan', /风扇/], ['car', 'tempgauge', /指针|水温表|过热提示|提示再出现|警告还在/], ['car', 'tow', /叫拖车|需要拖车/, /oillight|overheat|brakelight/], ['car', 'refill', /低就补|低了就?补|加入|补 |补[A-Z]|补.{0,12}冷却液/, /overheat|coolantlow/], ['car', 'reserve', /副水箱/], ['car', 'drip', /漏水|液体滴落/, /overheat|coolantlow/], ['car', 'hotcap', /不要打开热/], ['car', 'wait', /怠速/, /overheat/], ['car', 'ignition', /重新启动/, /overheat/],
     ['car', 'roadside', /停到|停车|停在|减速|打双闪/, /flat|overheat|battlight|vibration|mil|oillight$|brakelight|pull/, 1],
+    // electric cars: the front trunk, and coolant that only the maker handles
+    ['car', 'press', /双手按在引擎盖/, /hoodopen/], ['car', 'shut', /把引擎盖放低|都不在缝里|和车身齐平/, /hoodopen/], ['car', 'lift', /向上提前边缘/, /hoodopen/], ['car', 'batttest', /可能是(低压电池|12V 电瓶)没电/, /hoodopen/], ['car', 'frunk', /前备箱(键|的“Open”)/, /hoodopen/],
+    ['car', 'puddle', /带颜色的液体/, /coolantlow/], ['car', 'hotcap', /不要自己打开冷却液壶/, /coolantlow/], ['car', 'tempgauge', /温度表变红/, /coolantlow/],
     // oil
     ['car', 'oilleak', /经常需要补油/], ['car', 'tow', /补油后仍亮/], ['car', 'oiladd', /就补|加入/, /oil/], ['car', 'level', /平地/], ['car', 'dip', /油尺|再量/], ['car', 'dip', /查机油/],
     // dash and lamps

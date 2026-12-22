@@ -32,6 +32,8 @@ npm install --no-save playwright && npx playwright install chromium
 OUT=/tmp/atlas node tests/browser/run.js
 ```
 
+`node tools/links.js` opens every source link and lists the ones that are gone. GitHub runs it every Monday (Actions > Check source links) and marks the run as failed when a page is dead.
+
 `node tools/coverage.js` lists what each model is covered for and what was added or removed since the last count (`tests/coverage.json`).
 
 To go back to an earlier version of the site: Actions, "Test and publish site", Run workflow, and give the commit. Saved records stay in the reader's browser. Add `?web=off` to the address to switch the web lookup off.

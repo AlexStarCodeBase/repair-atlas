@@ -11,7 +11,7 @@
     bottom: ['Seattle Coffee Gear: Leaks from the bottom', G + 'espresso-machine-leaking-from-bottom'],
     gasket: ['Seattle Coffee Gear: Gasket and shower screen', G + 'replacing-group-gasket-shower-screen'],
     steam: ['Seattle Coffee Gear: Poor steam', G + 'why-is-my-espresso-machine-steaming-poorly'],
-    kwand: ['KitchenAid: Steam wand concerns', 'https://producthelp.kitchenaid.com/Countertop_Appliances/Coffee_Products/Espresso/After_2021/Steam_Wand/Steam_Wand_Concerns_-_Espresso_Machine'],
+    kwand: ['KitchenAid: Steam wand concerns', 'https://producthelp.kitchenaid.com/Countertop_Appliances/Coffee_and_Espresso/Espresso/Semi-Automatic/Steam_Wand/Steam_Wand_Concerns_-_Espresso_Machine'],
     brev: ['Breville: Espresso machine problems', 'https://www.breville.com/en-us/blog/coffee-and-espresso/espresso-machine-problems'],
     trip: ['Seattle Coffee Gear: Tripping the breaker', G + 'espresso-machine-tripping-breaker'],
     tray: ['Seattle Coffee Gear: Water in the drip tray', G + 'water-in-drip-tray'],
