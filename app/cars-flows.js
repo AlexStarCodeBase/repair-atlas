@@ -1,5 +1,5 @@
-// Guided checks for cars, added to those in flows.js. There are three: "will not start", "tire pressure light",
-// and "check engine light". Electric cars have no engine light, so theirs is "does not charge". A car is listed only when its own
+// Guided checks for cars, added to those in flows.js. There are four: "will not start", "tire pressure light",
+// "check engine light" and "engine overheating". Electric cars have no such engine, so their last two are "does not charge" and "range drops fast". A car is listed only when its own
 // owner's manual covers the steps; the links with the pages are in relations.js. The order is the same for all of them, and only
 // what the manual says differently is written per car. Nothing here touches brakes, steering, airbags, fuel lines or high voltage.
 (function (root) {
@@ -137,6 +137,69 @@
     n.swap = { kind: 'do', part: 'charge', pic: 'charge', why: ['charge.swap'], zh: [o.swap[0], '换了就能充，说明问题在原来的充电设备，不在车上。'], en: [o.swap[1], 'If that works, the fault is in the first charger and not in the car.'], to: [[...ON, 'solved', ['原来的充电桩、插座或线有问题', 'a fault in the first charger, outlet or cable']], [...NO, 'soft', ['车的充电系统可能有故障', 'a fault in the car\'s charging system']], ['cannot', '附近没有别的', 'Nothing else close by', 'soft']] };
     n.soft = { kind: 'do', part: 'dash', pic: o.soft[4], why: ['charge.soft'], zh: o.soft.slice(0, 2), en: o.soft.slice(2, 4), to: [[...ON, 'solved', ['软件卡住了，重启后恢复', 'a software hang, fixed by the restart']], [...NO, 'hand', ['车的充电系统可能有故障', 'a fault in the car\'s charging system']]] };
     return { start: 'heat', seen: ['charge', '充不进电的位置', 'Not charging here'], nodes: n };
+  }
+
+  // Engine overheating. off = the manual says to switch off at once; the others say to let the engine idle while there is no steam.
+  // idle = [中文, English] how long to idle. fan = the manual has you look at the cooling fan while it idles. heater = it has you turn the heater up.
+  // stay = still hot after idling means a service call. front = clear the front air intakes. half = fill only halfway. slow = drive slowly for about 10 minutes first.
+  // mark = the reservoir has one mark, not two. neck = the marks are inside the filler neck, so the cold cap has to come off.
+  // acfan = look at the fan after a restart with the AC on. pro: 'fill' = only a workshop adds coolant, 'level' = it also checks it, 'drive' = get help before driving on, 'all' = an overheated car goes to a dealer anyway.
+  function heat(o) {
+    const n = {}, LEAK = ['冷却液在漏', 'a coolant leak'], LOW = ['冷却液不够', 'too little coolant'], FAN = ['散热风扇不转', 'a cooling fan that does not turn'], AGAIN = ['冷却系统还有故障，需要维修人员检查', 'a fault in the cooling system, which a technician should find'];
+    const pro = o.pro || '', check = 'leak', cool = o.front ? 'front' : check, end = pro === 'all' || pro === 'drive' ? 'hand' : 'restart', idle = o.fan ? 'fan' : 'watch';
+    n.steam = { kind: 'ask', part: 'hood', pic: 'steamhood', why: ['heat.steam'], zh: ['先停到安全的地方，挂 P。引擎盖里冒蒸汽，或者车下在流水吗？', '有火苗或烧焦味，人马上离开车，拨打 911。'], en: ['Stop somewhere safe and shift to P. Is there steam from the hood, or liquid running out under the car?', 'With flames or a burning smell, get everyone away from the car and call 911.'],
+      to: [['yes', '有', 'Yes', 'steamoff'], ['no', '都没有', 'No, neither', o.off ? 'off' : idle], [...DUNNO, 'steamoff']] };
+    n.steamoff = { kind: 'do', part: 'hood', pic: 'standback', why: ['heat.steam', 'heat.cap'], zh: ['马上熄火，人离车头远一点。引擎盖先不要开。', '蒸汽和热水会烫伤人。等蒸汽没了、发动机完全凉了再看。'], en: ['Switch the engine off at once and stay back from the front of the car. Leave the hood shut.', 'Steam and hot water burn. Wait until the steam has gone and the engine is fully cold before you look.'],
+      to: [['cold', '凉透了，不冒了', 'It is cold and has stopped', cool], ['leak', '还在漏，或不敢看', 'Still leaking, or I would rather not look', 'hand', LEAK]] };
+    if (!o.off) {
+      const warm = o.heater ? ['关掉空调，暖风开到最热、风量最大，打开车窗。', 'Turn the AC off, set the heater to its hottest with full fan and open the windows.'] : ['关掉空调。', 'Turn the AC off.'];
+      if (o.fan) n.fan = { kind: 'ask', part: 'coolant', pic: 'fan', why: ['heat.run', 'heat.fan', ...(o.heater ? ['heat.heater'] : [])], zh: ['先不要熄火。打开引擎盖，散热风扇在转吗？', `${warm[0]}手、头发和衣服都离风扇远一点。`], en: ['Do not switch off yet. Open the hood. Is the cooling fan turning?', `${warm[1]} Keep hands, hair and clothes well away from the fan.`],
+        to: [['yes', '在转', 'Yes, it turns', 'watch'], ['no', '不转，我已经熄火', 'No, and I switched off', 'hand', FAN], ['unsure', '看不清，我已经熄火', 'Not sure, and I switched off', 'off']] };
+      n.watch = { kind: 'do', part: 'dash', pic: 'tempgauge', why: ['heat.run', ...(o.heater && !o.fan ? ['heat.heater'] : [])], zh: [`让发动机怠速${o.idle[0]}，看水温有没有降。`, `${o.fan ? '' : warm[0]}水温还往上走，或冒出蒸汽，就马上熄火。`], en: [`Let the engine idle ${o.idle[1]} and watch whether the temperature comes down.`, `${o.fan ? '' : warm[1] + ' '}If it keeps climbing, or steam appears, switch off at once.`],
+        to: [['down', '降下来了', 'It came down', 'off'], ['hot', '没降，我已经熄火', 'It did not, and I switched off', o.stay ? 'hand' : 'off', o.stay ? AGAIN : null]] };
+    }
+    n.off = { kind: 'do', part: 'engine', pic: 'hotcap', why: [o.off ? 'heat.stop' : 'heat.wait', 'heat.cap'], zh: [`${o.off ? '关掉空调，马上熄火' : '熄火'}，等发动机完全凉下来，至少 30 分钟。`, '热的时候绝对不要打开水箱盖或副水箱盖，滚烫的水会喷出来。'], en: [`${o.off ? 'Turn the AC off and switch the engine off right away.' : 'Switch the engine off.'} Let it cool completely, for at least 30 minutes.`, 'Never open the radiator cap or the coolant reservoir while it is hot. Scalding liquid sprays out.'],
+      to: [['cold', '已经凉透', 'It is cold now', cool], ['cannot', '等不了，或位置不安全', 'Cannot wait, or not a safe spot', 'hand']] };
+    if (o.off) n.off.why.push('heat.wait');
+    if (o.front) n.front = { kind: 'do', part: 'coolant', pic: 'grille', why: ['heat.front'], zh: ['看车头的进气口，把堵住的树叶、泥或雪清掉。', '进气口堵了，风吹不到散热器。'], en: ['Look at the air openings at the front and clear away leaves, mud or snow.', 'When they are blocked, no air reaches the radiator.'],
+      to: [['clear', '清掉了', 'Cleared it', check, ['车头进气口堵了', 'blocked air openings at the front']], ['fine', '本来就没堵', 'It was not blocked', check]] };
+    n.leak = { kind: 'ask', part: 'coolant', pic: 'drip', why: ['heat.leak', 'heat.drip'], zh: ['看水管、散热器和车底，有没有漏冷却液？', '冷却液多半有颜色。只滴清水，通常是空调的水，属于正常。'], en: ['Look at the hoses, the radiator and under the car. Is coolant leaking?', 'Coolant is usually coloured. Clear water alone normally comes from the AC and is fine.'],
+      to: [['yes', '在漏', 'Yes', 'hand', LEAK], ['no', '没有', 'No', pro === 'level' ? 'limp' : 'level'], [...DUNNO, pro === 'level' ? 'limp' : 'level']] };
+    if (pro === 'level') n.limp = { kind: 'do', part: 'dash', pic: 'drive', why: ['heat.limp', 'heat.dealer'], zh: ['水温低于红色区域，才慢慢开到最近的维修店。', '路上不要急加速。冷却液要由维修店检查和添加，不要自己加。'], en: ['Only with the temperature below the red zone, drive gently to the nearest workshop.', 'Do not accelerate hard. The workshop checks and adds the coolant, so do not add any yourself.'],
+      to: [['there', '到维修店了', 'I am at the workshop', 'hand', AGAIN], ['hot', '又热了，已停车熄火', 'Hot again, stopped and switched off', 'hand', AGAIN]] };
+    else {
+      n.level = { kind: 'ask', part: 'coolant', pic: 'reserve', shots: o.mark ? { ok: 'markok', low: 'marklow', empty: 'markempty', unsure: 'look' } : { ok: 'reserve', low: 'reservelow', empty: 'reserveempty', unsure: 'look' }, why: ['heat.level', ...(o.neck ? ['heat.cap'] : [])], zh: o.neck ? ['发动机凉透后，慢慢拧开副水箱盖。液面在哪里？', '上下两个标记在加水口里面。发动机或盖子还有一点热，就先不要开。'] : ['发动机凉透后，从外面看副水箱。液面在哪里？', `不用开盖。壶身上有${o.mark ? '一个液位标记' : '上下两个标记'}。`],
+        en: o.neck ? ['With the engine cold, slowly open the coolant reservoir cap. Where is the level?', 'The two marks are inside the filler neck. If the engine or the cap is still at all warm, leave it shut.'] : ['With the engine cold, look at the coolant reservoir from outside. Where is the level?', `Leave the cap on. The tank has ${o.mark ? 'one level mark' : 'an upper and a lower mark'}.`],
+        to: [['ok', ...(o.mark ? ['到了标记，或更高', 'At the mark or higher'] : ['在两个标记之间', 'Between the two marks']), end, end === 'hand' ? AGAIN : null], ['low', ...(o.mark ? ['看得见，但低于标记', 'Visible, but below the mark'] : ['低于下面的标记', 'Below the lower mark']), pro === 'all' ? 'hand' : 'fill', LOW], ['empty', '看不到冷却液', 'No coolant to be seen', 'hand', LEAK], ['unsure', '看不清', 'Cannot tell', 'hand', AGAIN]] };
+      if (pro === 'all') n.level.why.push('heat.dealer');
+      else n.fill = { kind: 'do', part: 'coolant', pic: o.mark ? 'markok' : 'refill', why: ['heat.level', 'heat.cap'], list: 'coolantlow', zh: ['凉透后，按下面的步骤慢慢补冷却液。', `${o.half ? '这次只补到上下标记的中间。' : o.mark ? '补到标记处就停。' : '不要超过上面的标记。'}没有合适的冷却液，就叫道路救援。`], en: ['With the engine cold, add coolant slowly, following the steps below.', `${o.half ? 'This time fill only to halfway between the marks.' : o.mark ? 'Stop at the mark.' : 'Stay under the upper mark.'} If you do not have the right coolant, call roadside help.`],
+        to: [['done', '补好了', 'Done', end], ['cannot', '没有冷却液，或没把握', 'No coolant, or not sure', 'hand']] };
+    }
+    if (end === 'restart' && pro !== 'level') {
+      n.restart = o.acfan ? { kind: 'ask', part: 'coolant', pic: 'fan', why: ['heat.fan'], zh: ['启动发动机，打开空调。散热风扇在转吗？', '手、头发和衣服离风扇远一点。不转就马上熄火。'], en: ['Start the engine and turn the AC on. Is the cooling fan turning?', 'Keep hands, hair and clothes well away from it. If it does not turn, switch off at once.'],
+        to: [['yes', '在转', 'Yes, it turns', 'drive'], ['no', '不转，已熄火', 'No, and I switched off', 'hand', FAN], ['unsure', '看不清，已熄火', 'Not sure, and I switched off', 'hand']] }
+        : { kind: 'do', part: 'dash', pic: 'tempgauge', why: ['heat.again'], zh: ['启动发动机，先不要开走，看几分钟水温。', '又升高或红灯又亮，就马上熄火，不要再开。'], en: ['Start the engine, stay parked and watch the temperature for a few minutes.', 'If it climbs again, or the red light returns, switch off at once and do not drive.'],
+          to: [['ok', '水温正常', 'It stays normal', 'drive'], ['hot', '又热了，已熄火', 'Hot again, and I switched off', 'hand', AGAIN]] };
+      n.drive = { kind: 'do', part: 'dash', pic: 'drive', why: [...(o.slow ? ['heat.slow'] : []), ...(o.load ? ['heat.load'] : []), 'heat.again'].filter((x, i, a) => a.indexOf(x) === i), zh: [o.slow ? '先慢慢开 10 分钟左右，一直留意水温。' : '慢慢开一段，一直留意水温。', '不要拖车、爬长坡或急加速。水温正常，也要尽快去检查为什么会过热。'], en: [o.slow ? 'Drive slowly for about 10 minutes and keep an eye on the temperature.' : 'Drive gently for a while and keep an eye on the temperature.', 'No towing, long climbs or hard acceleration. Even if it stays normal, have the cause checked soon.'],
+        to: [['ok', '一直正常，会去检查', 'It stays normal, and I will have it checked', 'solved'], ['hot', '又热了，已停车熄火', 'Hot again, stopped and switched off', 'hand', AGAIN]] };
+    }
+    return { start: 'steam', seen: ['dash', '警告在这里', 'Warning is here'], nodes: n };
+  }
+
+  // Electric cars: the range drops faster than expected. habits / compare / parked = [中文, 中文, English, English]: what this car's own screens offer.
+  function range(o) {
+    const n = {}, BETTER = ['yes', '好多了', 'Much better'], SAME = ['no', '还是掉得很快', 'Still drops fast'], FAULT = ['车的耗电或电池需要厂家检查', 'something that uses power, or the battery, which the maker should check'];
+    n.warn = { kind: 'ask', part: 'dash', pic: 'screen', why: ['range.fault'], zh: ['屏幕上有红色或黄色的故障提示吗？', '低温时续航变短是正常的，天暖后会恢复一些。'], en: ['Does the screen show a red or yellow fault message?', 'Less range in cold weather is normal. Some of it comes back when it is warm.'],
+      to: [['yes', '有', 'Yes', 'hand', ['车报告了故障', 'a fault the car has reported']], ['no', '没有', 'No', 'when'], [...DUNNO, 'when']] };
+    n.when = { kind: 'ask', part: 'hv', pic: 'rangedrop', why: ['range.use', 'range.parked'], zh: ['电量在什么时候掉得快？', '分不清，就先按“开车时”查。'], en: ['When does it drop fast?', 'If you cannot tell, start with driving.'],
+      to: [['drive', '开车时', 'While driving', 'tires'], ['park', '停着不动时', 'While parked', 'parked'], [...DUNNO, 'tires']] };
+    n.tires = { kind: 'do', part: 'tire', pic: 'tirecheck', why: ['range.tire'], zh: ['停车 3 小时后量四个轮胎，充到门框标签的数值。', '胎压低，车更费电。标签在驾驶座门框上。'], en: ['After 3 hours parked, measure all four tires and fill them to the door label.', 'Low tires use more power. The label is in the driver\'s door opening.'],
+      to: [['low', '有偏低的，已充好', 'Some were low, now filled', 'habits', ['胎压偏低', 'low tire pressure']], ['fine', '四个都够', 'All four were right', 'habits'], ['cannot', '现在量不了', 'Cannot measure now', 'habits']] };
+    n.habits = { kind: 'do', part: 'cabin', pic: 'acoff', why: ['range.use'], zh: o.habits.slice(0, 2), en: o.habits.slice(2), to: [[...BETTER, 'solved', ['车速、空调或载重让车更费电', 'speed, climate control or load using more power']], [...SAME, 'compare']] };
+    n.compare = { kind: 'do', part: 'dash', pic: 'screen', why: ['range.estimate'], zh: o.compare.slice(0, 2), en: o.compare.slice(2), to: [['clear', '找到原因了，和用法有关', 'Found it: it is how the car is used', 'solved', ['路况、天气或用法让车更费电', 'the road, weather or use taking more power']], [...SAME, 'hand', FAULT]] };
+    n.parked = { kind: 'do', part: 'dash', pic: 'screen', why: ['range.parked'], zh: o.parked.slice(0, 2), en: o.parked.slice(2), to: [['done', '关好了', 'Switched them off', 'night'], ['none', '本来就没开', 'None were on', 'night']] };
+    n.night = { kind: 'do', part: 'charge', pic: 'charge', why: ['range.plug'], zh: ['记下电量，停一晚再看。', '停着会少一点电，这是正常的。能充电时就一直插着。'], en: ['Note the charge level, leave the car overnight and look again.', 'Losing a little while parked is normal. Leave the car plugged in when you can.'], to: [[...BETTER, 'solved', ['停车时还有功能在用电', 'features using power while parked']], [...SAME, 'hand', FAULT]] };
+    return { start: 'warn', seen: ['hv', '电量在这里', 'Charge is here'], nodes: n };
   }
 
   // Ways to start with a key the car does not find.
@@ -278,6 +341,20 @@
   F.add({
     'modely/charging': ['modely', charging({ plug: 1, sleep: 1, later: ['在屏幕的充电页面关掉定时充电，或点“开始充电”。', '蓝灯一直亮，是在等你设好的时间。', 'On the charging screen, turn the schedule off or tap "Start Charging".', 'Solid blue means it is waiting for the time you set.'], swap: ['换一根充电线，或换一个充电桩再试。', 'Try another cable or another charger.'], soft: ['挂 P，在屏幕上关闭车辆电源，等 2 分钟再试。', '等的时候不要碰屏幕、踏板和车门。', 'In Park, power the car off from the screen, wait 2 minutes and try again.', 'While you wait, do not touch the screen, the pedals or the doors.', 'screen'] })],
     'r1s/charging': ['rivian', charging({ later: ['在屏幕上打开 Energy，把“Charge Schedule”关掉。', '蓝灯一直亮，是在等你设好的时间。', 'Open Energy on the screen and set "Charge Schedule" to Off.', 'Solid blue means it is waiting for the time you set.'], swap: ['换一个充电桩或另一个插座再试。', 'Try another charger or another outlet.'], soft: ['挂 P，同时按住方向盘最外侧的两个按键 15 秒，再试。', '屏幕会黑约 1 分钟。还是不行，就联系 Rivian。', 'In Park, hold the two outermost buttons on the steering wheel for 15 seconds, then try again.', 'The screens go dark for about a minute. If it still fails, contact Rivian.', 'wheels'] })]
+  });
+  // Overheating: what each manual has the driver do first, and how much of the rest it leaves to the owner.
+  const FEW_MIN = ['几分钟', 'for a few minutes'], SOME = ['一会儿', 'for a while'], TYH = { off: 1, acfan: 1 }, HNH = { fan: 1, idle: SOME }, KRH = { fan: 1, idle: SOME, half: 1 }, NIH = { fan: 1, heater: 1, idle: SOME }, FOH = { idle: ['几分钟', 'for several minutes'], load: 1 }, MOH = { heater: 1, idle: SOME, stay: 1, pro: 'all' };
+  const GMH = (zh, en) => ({ fan: 1, heater: 1, idle: [zh, en], slow: 1, load: 1, mark: 1 }), G5 = GMH(' 5 分钟', 'for 5 minutes'), G3 = GMH(' 3 分钟', 'for 3 minutes');
+  const hot = { camry: TYH, rav4: TYH, corolla: TYH, tacoma: TYH, rx350: TYH, crv: HNH, civic: HNH, accord: HNH, mdx: HNH, elantra: KRH, tucson: KRH, gv70: KRH, sportage: KRH, f150: FOH, explorer: FOH, nautilus: FOH, ram1500: MOH, grandcherokee: MOH, durango: MOH, pacifica: MOH, silverado: G5, sierra: G5, xt5: G3, encoregx: G3,
+    rogue: NIH, sentra: NIH, qx60: NIH, outlander: NIH, cx5: { fan: 1, idle: SOME }, outback: { fan: 1, idle: SOME }, glc: { off: 1, front: 1, pro: 'level' }, countryman: { off: 1, neck: 1 }, x3: { off: 1, neck: 1 }, tiguan: { off: 1 }, xc60: { idle: FEW_MIN }, q5: { idle: FEW_MIN, stay: 1 }, cayenne: { off: 1, front: 1 }, defender: { off: 1, pro: 'drive' } };
+  for (const [id, o] of Object.entries(hot)) F.add({ [id + '/overheat']: [engine[id][0], heat(o)] });
+  F.add({
+    'modely/range': ['modely', range({ habits: ['关窗，车速稳一点，空调调小，用座椅加热代替暖风。', '开得快、上坡、低温和多载东西，都更费电。', 'Close the windows, keep a steady moderate speed, ease the climate control and use the seat heater instead of cabin heat.', 'High speed, hills, cold and extra weight all use more power.'],
+      compare: ['打开屏幕上的 Energy，看“Drive”页。', '它会列出哪些因素多用了电，例如车速、气温和空调。', 'Open the Energy app on the screen and look at the "Drive" tab.', 'It lists what used extra power, such as speed, temperature and climate control.'],
+      parked: ['关掉“Sentry Mode”和“Cabin Overheat Protection”。', '停车时它们一直用电。屏幕的 Energy 里有“Park”页，能看到停车时用了多少。', 'Turn off "Sentry Mode" and "Cabin Overheat Protection".', 'Both use power while parked. The "Park" tab in the Energy app shows how much was used.'] })],
+    'r1s/range': ['rivian', range({ habits: ['关窗，车速稳一点，空调调小，再选“Conserve”模式。', '开得快、上坡、低温和多载东西，都更费电。', 'Close the windows, keep a steady moderate speed, ease the climate control and choose "Conserve" mode.', 'High speed, hills, cold and extra weight all use more power.'],
+      compare: ['打开屏幕上的 Energy，看续航是按什么估算的。', '按最近的开法估算时，之前开得费电，显示的续航就会变少。', 'Open Energy on the screen and see what the range estimate is based on.', 'When it is based on recent driving, a thirsty trip lowers the range it shows.'],
+      parked: ['关掉不用的车内插座和“Gear Guard”录像，取消空调预约。', '停车时它们一直用电。', 'Turn off outlets you do not need and "Gear Guard" video, and cancel any climate schedule.', 'They use power while the car is parked.'] })]
   });
   if (typeof module !== 'undefined') module.exports = F;
 })(typeof self !== 'undefined' ? self : this);

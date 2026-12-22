@@ -98,7 +98,8 @@
       hoodopen: [p('M112 52L60 52Q30 54 10 62V84H112') + wheel(38, 84, 12) + p('M60 40v-18M52 30l8-9 8 9', 'go'), p('M112 52L60 52L20 14', 'thick') + p('M60 52L40 60H10V84H112V52') + p('M44 58L38 30') + wheel(38, 84, 12), '支杆撑稳，或引擎盖完全锁好', 'Held firmly open, or fully latched shut'],
       charging: [auto + p('M104 66h12', 'thick') + p('M64 10L52 28h14l-6 14', 'litl') + bad(92, 24), auto + p('M104 66h12', 'thick') + p('M64 10L52 28h14l-6 14', 'litl') + yes(92, 24), '车上显示正在充电', 'The car shows that it is charging'],
       screen: [r(14, 20, 92, 58, 6, 'dark') + bad(60, 49), r(14, 20, 92, 58, 6, 'dark') + r(22, 27, 76, 44, 3, 'glass') + p('M32 40h40M32 52h54') + yes(86, 38), '屏幕亮起，能正常点按', 'The screen is on and responds'],
-      hvinfo: [auto + r(34, 80, 42, 8, 2, 'lit') + p('M64 8L52 26h14l-6 14', 'litl'), auto + yes(60, 26), '没有警告灯，车能正常行驶', 'No warning lights and the car drives normally']
+      hvinfo: [auto + r(34, 80, 42, 8, 2, 'lit') + p('M64 8L52 26h14l-6 14', 'litl'), auto + yes(60, 26), '没有警告灯，车能正常行驶', 'No warning lights and the car drives normally'],
+      range: [r(16, 34, 80, 36, 6) + r(96, 44, 6, 16, 2, 'dark') + r(21, 39, 18, 26, 3, 'red') + arrow(86, 52, 48, 52), r(16, 34, 80, 36, 6) + r(96, 44, 6, 16, 2, 'dark') + r(21, 39, 64, 26, 3, 'act') + yes(54, 18), '续航回到平常的水平', 'The range is back to what you usually get']
     }
   };
 

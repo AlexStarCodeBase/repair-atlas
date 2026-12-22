@@ -2,13 +2,13 @@
  "totals": {
   "coffee": 19,
   "car": 40,
-  "guided": 234,
+  "guided": 274,
   "combos": {
-   "mixed": 184,
-   "common": 1232,
-   "model": 50,
-   "steps": 251,
-   "none": 251
+   "mixed": 222,
+   "common": 1217,
+   "model": 52,
+   "steps": 228,
+   "none": 289
   },
   "records": 378,
   "examples": 45
@@ -628,7 +628,7 @@
   "f150/mil": "mixed",
   "f150/oillight": "common",
   "f150/oilcheck": "common",
-  "f150/overheat": "common",
+  "f150/overheat": "mixed",
   "f150/coolantlow": "common",
   "f150/tpms": "mixed",
   "f150/flat": "common",
@@ -655,6 +655,7 @@
   "f150/hoodopen": "common",
   "f150/charging": "none",
   "f150/screen": "none",
+  "f150/range": "none",
   "f150/hvinfo": "none",
   "silverado/nostart": "mixed",
   "silverado/jump": "steps",
@@ -662,8 +663,8 @@
   "silverado/mil": "mixed",
   "silverado/oillight": "common",
   "silverado/oilcheck": "common",
-  "silverado/overheat": "steps",
-  "silverado/coolantlow": "common",
+  "silverado/overheat": "mixed",
+  "silverado/coolantlow": "steps",
   "silverado/tpms": "mixed",
   "silverado/flat": "common",
   "silverado/tread": "common",
@@ -689,6 +690,7 @@
   "silverado/hoodopen": "common",
   "silverado/charging": "none",
   "silverado/screen": "none",
+  "silverado/range": "none",
   "silverado/hvinfo": "none",
   "crv/nostart": "mixed",
   "crv/jump": "steps",
@@ -696,7 +698,7 @@
   "crv/mil": "mixed",
   "crv/oillight": "common",
   "crv/oilcheck": "common",
-  "crv/overheat": "steps",
+  "crv/overheat": "mixed",
   "crv/coolantlow": "common",
   "crv/tpms": "mixed",
   "crv/flat": "common",
@@ -723,6 +725,7 @@
   "crv/hoodopen": "common",
   "crv/charging": "none",
   "crv/screen": "none",
+  "crv/range": "none",
   "crv/hvinfo": "none",
   "ram1500/nostart": "mixed",
   "ram1500/jump": "steps",
@@ -730,8 +733,8 @@
   "ram1500/mil": "mixed",
   "ram1500/oillight": "common",
   "ram1500/oilcheck": "common",
-  "ram1500/overheat": "steps",
-  "ram1500/coolantlow": "common",
+  "ram1500/overheat": "mixed",
+  "ram1500/coolantlow": "steps",
   "ram1500/tpms": "mixed",
   "ram1500/flat": "common",
   "ram1500/tread": "common",
@@ -757,6 +760,7 @@
   "ram1500/hoodopen": "common",
   "ram1500/charging": "none",
   "ram1500/screen": "none",
+  "ram1500/range": "none",
   "ram1500/hvinfo": "none",
   "modely/nostart": "model",
   "modely/jump": "steps",
@@ -791,6 +795,7 @@
   "modely/hoodopen": "none",
   "modely/charging": "mixed",
   "modely/screen": "steps",
+  "modely/range": "model",
   "modely/hvinfo": "steps",
   "camry/nostart": "model",
   "camry/jump": "steps",
@@ -798,7 +803,7 @@
   "camry/mil": "mixed",
   "camry/oillight": "common",
   "camry/oilcheck": "common",
-  "camry/overheat": "steps",
+  "camry/overheat": "mixed",
   "camry/coolantlow": "common",
   "camry/tpms": "mixed",
   "camry/flat": "common",
@@ -825,6 +830,7 @@
   "camry/hoodopen": "common",
   "camry/charging": "none",
   "camry/screen": "none",
+  "camry/range": "none",
   "camry/hvinfo": "none",
   "sierra/nostart": "mixed",
   "sierra/jump": "steps",
@@ -832,8 +838,8 @@
   "sierra/mil": "mixed",
   "sierra/oillight": "common",
   "sierra/oilcheck": "common",
-  "sierra/overheat": "steps",
-  "sierra/coolantlow": "common",
+  "sierra/overheat": "mixed",
+  "sierra/coolantlow": "steps",
   "sierra/tpms": "mixed",
   "sierra/flat": "common",
   "sierra/tread": "common",
@@ -859,6 +865,7 @@
   "sierra/hoodopen": "common",
   "sierra/charging": "none",
   "sierra/screen": "none",
+  "sierra/range": "none",
   "sierra/hvinfo": "none",
   "rav4/nostart": "model",
   "rav4/jump": "steps",
@@ -866,7 +873,7 @@
   "rav4/mil": "mixed",
   "rav4/oillight": "common",
   "rav4/oilcheck": "common",
-  "rav4/overheat": "steps",
+  "rav4/overheat": "mixed",
   "rav4/coolantlow": "common",
   "rav4/tpms": "mixed",
   "rav4/flat": "common",
@@ -893,6 +900,7 @@
   "rav4/hoodopen": "common",
   "rav4/charging": "none",
   "rav4/screen": "none",
+  "rav4/range": "none",
   "rav4/hvinfo": "none",
   "tacoma/nostart": "model",
   "tacoma/jump": "steps",
@@ -900,7 +908,7 @@
   "tacoma/mil": "mixed",
   "tacoma/oillight": "common",
   "tacoma/oilcheck": "common",
-  "tacoma/overheat": "steps",
+  "tacoma/overheat": "mixed",
   "tacoma/coolantlow": "common",
   "tacoma/tpms": "mixed",
   "tacoma/flat": "common",
@@ -927,6 +935,7 @@
   "tacoma/hoodopen": "common",
   "tacoma/charging": "none",
   "tacoma/screen": "none",
+  "tacoma/range": "none",
   "tacoma/hvinfo": "none",
   "rogue/nostart": "mixed",
   "rogue/jump": "steps",
@@ -934,7 +943,7 @@
   "rogue/mil": "mixed",
   "rogue/oillight": "common",
   "rogue/oilcheck": "common",
-  "rogue/overheat": "steps",
+  "rogue/overheat": "mixed",
   "rogue/coolantlow": "common",
   "rogue/tpms": "mixed",
   "rogue/flat": "common",
@@ -961,6 +970,7 @@
   "rogue/hoodopen": "common",
   "rogue/charging": "none",
   "rogue/screen": "none",
+  "rogue/range": "none",
   "rogue/hvinfo": "none",
   "corolla/nostart": "model",
   "corolla/jump": "steps",
@@ -968,7 +978,7 @@
   "corolla/mil": "mixed",
   "corolla/oillight": "common",
   "corolla/oilcheck": "common",
-  "corolla/overheat": "steps",
+  "corolla/overheat": "mixed",
   "corolla/coolantlow": "common",
   "corolla/tpms": "mixed",
   "corolla/flat": "common",
@@ -995,6 +1005,7 @@
   "corolla/hoodopen": "common",
   "corolla/charging": "none",
   "corolla/screen": "none",
+  "corolla/range": "none",
   "corolla/hvinfo": "none",
   "civic/nostart": "mixed",
   "civic/jump": "steps",
@@ -1002,7 +1013,7 @@
   "civic/mil": "mixed",
   "civic/oillight": "common",
   "civic/oilcheck": "common",
-  "civic/overheat": "steps",
+  "civic/overheat": "mixed",
   "civic/coolantlow": "common",
   "civic/tpms": "mixed",
   "civic/flat": "common",
@@ -1029,6 +1040,7 @@
   "civic/hoodopen": "common",
   "civic/charging": "none",
   "civic/screen": "none",
+  "civic/range": "none",
   "civic/hvinfo": "none",
   "accord/nostart": "mixed",
   "accord/jump": "steps",
@@ -1036,7 +1048,7 @@
   "accord/mil": "mixed",
   "accord/oillight": "common",
   "accord/oilcheck": "common",
-  "accord/overheat": "steps",
+  "accord/overheat": "mixed",
   "accord/coolantlow": "common",
   "accord/tpms": "mixed",
   "accord/flat": "common",
@@ -1063,6 +1075,7 @@
   "accord/hoodopen": "common",
   "accord/charging": "none",
   "accord/screen": "none",
+  "accord/range": "none",
   "accord/hvinfo": "none",
   "sentra/nostart": "mixed",
   "sentra/jump": "steps",
@@ -1070,7 +1083,7 @@
   "sentra/mil": "mixed",
   "sentra/oillight": "common",
   "sentra/oilcheck": "common",
-  "sentra/overheat": "steps",
+  "sentra/overheat": "mixed",
   "sentra/coolantlow": "common",
   "sentra/tpms": "mixed",
   "sentra/flat": "common",
@@ -1097,6 +1110,7 @@
   "sentra/hoodopen": "common",
   "sentra/charging": "none",
   "sentra/screen": "none",
+  "sentra/range": "none",
   "sentra/hvinfo": "none",
   "explorer/nostart": "mixed",
   "explorer/jump": "steps",
@@ -1104,7 +1118,7 @@
   "explorer/mil": "mixed",
   "explorer/oillight": "common",
   "explorer/oilcheck": "common",
-  "explorer/overheat": "steps",
+  "explorer/overheat": "mixed",
   "explorer/coolantlow": "common",
   "explorer/tpms": "mixed",
   "explorer/flat": "common",
@@ -1131,6 +1145,7 @@
   "explorer/hoodopen": "common",
   "explorer/charging": "none",
   "explorer/screen": "none",
+  "explorer/range": "none",
   "explorer/hvinfo": "none",
   "nautilus/nostart": "mixed",
   "nautilus/jump": "steps",
@@ -1138,7 +1153,7 @@
   "nautilus/mil": "mixed",
   "nautilus/oillight": "common",
   "nautilus/oilcheck": "common",
-  "nautilus/overheat": "steps",
+  "nautilus/overheat": "mixed",
   "nautilus/coolantlow": "common",
   "nautilus/tpms": "mixed",
   "nautilus/flat": "common",
@@ -1165,6 +1180,7 @@
   "nautilus/hoodopen": "common",
   "nautilus/charging": "none",
   "nautilus/screen": "none",
+  "nautilus/range": "none",
   "nautilus/hvinfo": "none",
   "grandcherokee/nostart": "mixed",
   "grandcherokee/jump": "steps",
@@ -1172,8 +1188,8 @@
   "grandcherokee/mil": "mixed",
   "grandcherokee/oillight": "common",
   "grandcherokee/oilcheck": "common",
-  "grandcherokee/overheat": "steps",
-  "grandcherokee/coolantlow": "common",
+  "grandcherokee/overheat": "mixed",
+  "grandcherokee/coolantlow": "steps",
   "grandcherokee/tpms": "mixed",
   "grandcherokee/flat": "common",
   "grandcherokee/tread": "common",
@@ -1199,6 +1215,7 @@
   "grandcherokee/hoodopen": "common",
   "grandcherokee/charging": "none",
   "grandcherokee/screen": "none",
+  "grandcherokee/range": "none",
   "grandcherokee/hvinfo": "none",
   "durango/nostart": "mixed",
   "durango/jump": "steps",
@@ -1206,8 +1223,8 @@
   "durango/mil": "mixed",
   "durango/oillight": "common",
   "durango/oilcheck": "common",
-  "durango/overheat": "steps",
-  "durango/coolantlow": "common",
+  "durango/overheat": "mixed",
+  "durango/coolantlow": "steps",
   "durango/tpms": "mixed",
   "durango/flat": "common",
   "durango/tread": "common",
@@ -1233,6 +1250,7 @@
   "durango/hoodopen": "common",
   "durango/charging": "none",
   "durango/screen": "none",
+  "durango/range": "none",
   "durango/hvinfo": "none",
   "pacifica/nostart": "mixed",
   "pacifica/jump": "steps",
@@ -1240,8 +1258,8 @@
   "pacifica/mil": "mixed",
   "pacifica/oillight": "common",
   "pacifica/oilcheck": "common",
-  "pacifica/overheat": "steps",
-  "pacifica/coolantlow": "common",
+  "pacifica/overheat": "mixed",
+  "pacifica/coolantlow": "steps",
   "pacifica/tpms": "mixed",
   "pacifica/flat": "common",
   "pacifica/tread": "common",
@@ -1267,6 +1285,7 @@
   "pacifica/hoodopen": "common",
   "pacifica/charging": "none",
   "pacifica/screen": "none",
+  "pacifica/range": "none",
   "pacifica/hvinfo": "none",
   "xt5/nostart": "mixed",
   "xt5/jump": "steps",
@@ -1274,8 +1293,8 @@
   "xt5/mil": "mixed",
   "xt5/oillight": "common",
   "xt5/oilcheck": "common",
-  "xt5/overheat": "steps",
-  "xt5/coolantlow": "common",
+  "xt5/overheat": "mixed",
+  "xt5/coolantlow": "steps",
   "xt5/tpms": "mixed",
   "xt5/flat": "common",
   "xt5/tread": "common",
@@ -1301,6 +1320,7 @@
   "xt5/hoodopen": "common",
   "xt5/charging": "none",
   "xt5/screen": "none",
+  "xt5/range": "none",
   "xt5/hvinfo": "none",
   "encoregx/nostart": "mixed",
   "encoregx/jump": "steps",
@@ -1308,8 +1328,8 @@
   "encoregx/mil": "mixed",
   "encoregx/oillight": "common",
   "encoregx/oilcheck": "common",
-  "encoregx/overheat": "steps",
-  "encoregx/coolantlow": "common",
+  "encoregx/overheat": "mixed",
+  "encoregx/coolantlow": "steps",
   "encoregx/tpms": "mixed",
   "encoregx/flat": "common",
   "encoregx/tread": "common",
@@ -1335,6 +1355,7 @@
   "encoregx/hoodopen": "common",
   "encoregx/charging": "none",
   "encoregx/screen": "none",
+  "encoregx/range": "none",
   "encoregx/hvinfo": "none",
   "tucson/nostart": "mixed",
   "tucson/jump": "steps",
@@ -1342,7 +1363,7 @@
   "tucson/mil": "mixed",
   "tucson/oillight": "common",
   "tucson/oilcheck": "common",
-  "tucson/overheat": "steps",
+  "tucson/overheat": "mixed",
   "tucson/coolantlow": "common",
   "tucson/tpms": "mixed",
   "tucson/flat": "common",
@@ -1369,6 +1390,7 @@
   "tucson/hoodopen": "common",
   "tucson/charging": "none",
   "tucson/screen": "none",
+  "tucson/range": "none",
   "tucson/hvinfo": "none",
   "elantra/nostart": "mixed",
   "elantra/jump": "steps",
@@ -1376,7 +1398,7 @@
   "elantra/mil": "mixed",
   "elantra/oillight": "common",
   "elantra/oilcheck": "common",
-  "elantra/overheat": "steps",
+  "elantra/overheat": "mixed",
   "elantra/coolantlow": "common",
   "elantra/tpms": "mixed",
   "elantra/flat": "common",
@@ -1403,6 +1425,7 @@
   "elantra/hoodopen": "common",
   "elantra/charging": "none",
   "elantra/screen": "none",
+  "elantra/range": "none",
   "elantra/hvinfo": "none",
   "sportage/nostart": "model",
   "sportage/jump": "steps",
@@ -1410,7 +1433,7 @@
   "sportage/mil": "mixed",
   "sportage/oillight": "common",
   "sportage/oilcheck": "common",
-  "sportage/overheat": "steps",
+  "sportage/overheat": "mixed",
   "sportage/coolantlow": "common",
   "sportage/tpms": "mixed",
   "sportage/flat": "common",
@@ -1437,6 +1460,7 @@
   "sportage/hoodopen": "common",
   "sportage/charging": "none",
   "sportage/screen": "none",
+  "sportage/range": "none",
   "sportage/hvinfo": "none",
   "gv70/nostart": "mixed",
   "gv70/jump": "steps",
@@ -1444,7 +1468,7 @@
   "gv70/mil": "mixed",
   "gv70/oillight": "common",
   "gv70/oilcheck": "common",
-  "gv70/overheat": "steps",
+  "gv70/overheat": "mixed",
   "gv70/coolantlow": "common",
   "gv70/tpms": "mixed",
   "gv70/flat": "common",
@@ -1471,6 +1495,7 @@
   "gv70/hoodopen": "common",
   "gv70/charging": "none",
   "gv70/screen": "none",
+  "gv70/range": "none",
   "gv70/hvinfo": "none",
   "rx350/nostart": "model",
   "rx350/jump": "steps",
@@ -1478,7 +1503,7 @@
   "rx350/mil": "mixed",
   "rx350/oillight": "common",
   "rx350/oilcheck": "common",
-  "rx350/overheat": "steps",
+  "rx350/overheat": "mixed",
   "rx350/coolantlow": "common",
   "rx350/tpms": "mixed",
   "rx350/flat": "common",
@@ -1505,6 +1530,7 @@
   "rx350/hoodopen": "common",
   "rx350/charging": "none",
   "rx350/screen": "none",
+  "rx350/range": "none",
   "rx350/hvinfo": "none",
   "mdx/nostart": "mixed",
   "mdx/jump": "steps",
@@ -1512,7 +1538,7 @@
   "mdx/mil": "mixed",
   "mdx/oillight": "common",
   "mdx/oilcheck": "common",
-  "mdx/overheat": "steps",
+  "mdx/overheat": "mixed",
   "mdx/coolantlow": "common",
   "mdx/tpms": "mixed",
   "mdx/flat": "common",
@@ -1539,6 +1565,7 @@
   "mdx/hoodopen": "common",
   "mdx/charging": "none",
   "mdx/screen": "none",
+  "mdx/range": "none",
   "mdx/hvinfo": "none",
   "qx60/nostart": "mixed",
   "qx60/jump": "steps",
@@ -1546,7 +1573,7 @@
   "qx60/mil": "mixed",
   "qx60/oillight": "common",
   "qx60/oilcheck": "common",
-  "qx60/overheat": "steps",
+  "qx60/overheat": "mixed",
   "qx60/coolantlow": "common",
   "qx60/tpms": "mixed",
   "qx60/flat": "common",
@@ -1573,6 +1600,7 @@
   "qx60/hoodopen": "common",
   "qx60/charging": "none",
   "qx60/screen": "none",
+  "qx60/range": "none",
   "qx60/hvinfo": "none",
   "outlander/nostart": "mixed",
   "outlander/jump": "steps",
@@ -1580,7 +1608,7 @@
   "outlander/mil": "mixed",
   "outlander/oillight": "common",
   "outlander/oilcheck": "common",
-  "outlander/overheat": "steps",
+  "outlander/overheat": "mixed",
   "outlander/coolantlow": "common",
   "outlander/tpms": "mixed",
   "outlander/flat": "common",
@@ -1607,6 +1635,7 @@
   "outlander/hoodopen": "common",
   "outlander/charging": "none",
   "outlander/screen": "none",
+  "outlander/range": "none",
   "outlander/hvinfo": "none",
   "cx5/nostart": "mixed",
   "cx5/jump": "steps",
@@ -1614,7 +1643,7 @@
   "cx5/mil": "mixed",
   "cx5/oillight": "common",
   "cx5/oilcheck": "common",
-  "cx5/overheat": "steps",
+  "cx5/overheat": "mixed",
   "cx5/coolantlow": "common",
   "cx5/tpms": "mixed",
   "cx5/flat": "common",
@@ -1641,6 +1670,7 @@
   "cx5/hoodopen": "common",
   "cx5/charging": "none",
   "cx5/screen": "none",
+  "cx5/range": "none",
   "cx5/hvinfo": "none",
   "outback/nostart": "mixed",
   "outback/jump": "steps",
@@ -1648,7 +1678,7 @@
   "outback/mil": "mixed",
   "outback/oillight": "common",
   "outback/oilcheck": "common",
-  "outback/overheat": "steps",
+  "outback/overheat": "mixed",
   "outback/coolantlow": "common",
   "outback/tpms": "mixed",
   "outback/flat": "common",
@@ -1675,6 +1705,7 @@
   "outback/hoodopen": "common",
   "outback/charging": "none",
   "outback/screen": "none",
+  "outback/range": "none",
   "outback/hvinfo": "none",
   "glc/nostart": "mixed",
   "glc/jump": "steps",
@@ -1682,7 +1713,7 @@
   "glc/mil": "mixed",
   "glc/oillight": "steps",
   "glc/oilcheck": "steps",
-  "glc/overheat": "steps",
+  "glc/overheat": "mixed",
   "glc/coolantlow": "steps",
   "glc/tpms": "mixed",
   "glc/flat": "common",
@@ -1709,6 +1740,7 @@
   "glc/hoodopen": "common",
   "glc/charging": "none",
   "glc/screen": "none",
+  "glc/range": "none",
   "glc/hvinfo": "none",
   "x3/nostart": "mixed",
   "x3/jump": "steps",
@@ -1716,8 +1748,8 @@
   "x3/mil": "mixed",
   "x3/oillight": "steps",
   "x3/oilcheck": "steps",
-  "x3/overheat": "common",
-  "x3/coolantlow": "common",
+  "x3/overheat": "mixed",
+  "x3/coolantlow": "steps",
   "x3/tpms": "mixed",
   "x3/flat": "common",
   "x3/tread": "common",
@@ -1743,6 +1775,7 @@
   "x3/hoodopen": "common",
   "x3/charging": "none",
   "x3/screen": "none",
+  "x3/range": "none",
   "x3/hvinfo": "none",
   "countryman/nostart": "mixed",
   "countryman/jump": "steps",
@@ -1750,8 +1783,8 @@
   "countryman/mil": "mixed",
   "countryman/oillight": "steps",
   "countryman/oilcheck": "steps",
-  "countryman/overheat": "common",
-  "countryman/coolantlow": "common",
+  "countryman/overheat": "mixed",
+  "countryman/coolantlow": "steps",
   "countryman/tpms": "mixed",
   "countryman/flat": "common",
   "countryman/tread": "common",
@@ -1777,6 +1810,7 @@
   "countryman/hoodopen": "common",
   "countryman/charging": "none",
   "countryman/screen": "none",
+  "countryman/range": "none",
   "countryman/hvinfo": "none",
   "tiguan/nostart": "mixed",
   "tiguan/jump": "steps",
@@ -1784,7 +1818,7 @@
   "tiguan/mil": "mixed",
   "tiguan/oillight": "common",
   "tiguan/oilcheck": "common",
-  "tiguan/overheat": "common",
+  "tiguan/overheat": "mixed",
   "tiguan/coolantlow": "common",
   "tiguan/tpms": "mixed",
   "tiguan/flat": "common",
@@ -1811,6 +1845,7 @@
   "tiguan/hoodopen": "common",
   "tiguan/charging": "none",
   "tiguan/screen": "none",
+  "tiguan/range": "none",
   "tiguan/hvinfo": "none",
   "q5/nostart": "mixed",
   "q5/jump": "steps",
@@ -1818,7 +1853,7 @@
   "q5/mil": "mixed",
   "q5/oillight": "steps",
   "q5/oilcheck": "steps",
-  "q5/overheat": "steps",
+  "q5/overheat": "mixed",
   "q5/coolantlow": "common",
   "q5/tpms": "mixed",
   "q5/flat": "common",
@@ -1845,6 +1880,7 @@
   "q5/hoodopen": "common",
   "q5/charging": "none",
   "q5/screen": "none",
+  "q5/range": "none",
   "q5/hvinfo": "none",
   "cayenne/nostart": "mixed",
   "cayenne/jump": "steps",
@@ -1852,7 +1888,7 @@
   "cayenne/mil": "mixed",
   "cayenne/oillight": "steps",
   "cayenne/oilcheck": "steps",
-  "cayenne/overheat": "steps",
+  "cayenne/overheat": "mixed",
   "cayenne/coolantlow": "common",
   "cayenne/tpms": "mixed",
   "cayenne/flat": "common",
@@ -1879,6 +1915,7 @@
   "cayenne/hoodopen": "common",
   "cayenne/charging": "none",
   "cayenne/screen": "none",
+  "cayenne/range": "none",
   "cayenne/hvinfo": "none",
   "xc60/nostart": "mixed",
   "xc60/jump": "steps",
@@ -1886,7 +1923,7 @@
   "xc60/mil": "mixed",
   "xc60/oillight": "steps",
   "xc60/oilcheck": "steps",
-  "xc60/overheat": "steps",
+  "xc60/overheat": "mixed",
   "xc60/coolantlow": "common",
   "xc60/tpms": "mixed",
   "xc60/flat": "common",
@@ -1913,6 +1950,7 @@
   "xc60/hoodopen": "common",
   "xc60/charging": "none",
   "xc60/screen": "none",
+  "xc60/range": "none",
   "xc60/hvinfo": "none",
   "defender/nostart": "mixed",
   "defender/jump": "steps",
@@ -1920,7 +1958,7 @@
   "defender/mil": "mixed",
   "defender/oillight": "common",
   "defender/oilcheck": "steps",
-  "defender/overheat": "common",
+  "defender/overheat": "mixed",
   "defender/coolantlow": "common",
   "defender/tpms": "mixed",
   "defender/flat": "common",
@@ -1947,6 +1985,7 @@
   "defender/hoodopen": "common",
   "defender/charging": "none",
   "defender/screen": "none",
+  "defender/range": "none",
   "defender/hvinfo": "none",
   "r1s/nostart": "model",
   "r1s/jump": "steps",
@@ -1981,6 +2020,7 @@
   "r1s/hoodopen": "none",
   "r1s/charging": "mixed",
   "r1s/screen": "steps",
+  "r1s/range": "model",
   "r1s/hvinfo": "steps"
  },
  "guided": {
@@ -2686,6 +2726,12 @@
    "general": 3,
    "withPage": 4
   },
+  "f150/overheat": {
+   "questions": 9,
+   "reasons": 14,
+   "general": 7,
+   "withPage": 7
+  },
   "silverado/nostart": {
    "questions": 8,
    "reasons": 9,
@@ -2704,6 +2750,12 @@
    "general": 2,
    "withPage": 5
   },
+  "silverado/overheat": {
+   "questions": 10,
+   "reasons": 18,
+   "general": 2,
+   "withPage": 16
+  },
   "crv/nostart": {
    "questions": 8,
    "reasons": 9,
@@ -2720,6 +2772,12 @@
    "questions": 5,
    "reasons": 6,
    "general": 3,
+   "withPage": 0
+  },
+  "crv/overheat": {
+   "questions": 10,
+   "reasons": 15,
+   "general": 2,
    "withPage": 0
   },
   "ram1500/nostart": {
@@ -2740,6 +2798,12 @@
    "general": 2,
    "withPage": 4
   },
+  "ram1500/overheat": {
+   "questions": 6,
+   "reasons": 11,
+   "general": 3,
+   "withPage": 8
+  },
   "modely/nostart": {
    "questions": 7,
    "reasons": 8,
@@ -2756,6 +2820,12 @@
    "questions": 9,
    "reasons": 9,
    "general": 2,
+   "withPage": 0
+  },
+  "modely/range": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 0,
    "withPage": 0
   },
   "camry/nostart": {
@@ -2776,6 +2846,12 @@
    "general": 5,
    "withPage": 5
   },
+  "camry/overheat": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 3,
+   "withPage": 10
+  },
   "sierra/nostart": {
    "questions": 8,
    "reasons": 9,
@@ -2793,6 +2869,12 @@
    "reasons": 7,
    "general": 2,
    "withPage": 5
+  },
+  "sierra/overheat": {
+   "questions": 10,
+   "reasons": 18,
+   "general": 2,
+   "withPage": 16
   },
   "rav4/nostart": {
    "questions": 9,
@@ -2812,6 +2894,12 @@
    "general": 5,
    "withPage": 5
   },
+  "rav4/overheat": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 2,
+   "withPage": 11
+  },
   "tacoma/nostart": {
    "questions": 9,
    "reasons": 10,
@@ -2829,6 +2917,12 @@
    "reasons": 10,
    "general": 5,
    "withPage": 5
+  },
+  "tacoma/overheat": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 2,
+   "withPage": 11
   },
   "rogue/nostart": {
    "questions": 8,
@@ -2848,6 +2942,12 @@
    "general": 3,
    "withPage": 6
   },
+  "rogue/overheat": {
+   "questions": 10,
+   "reasons": 16,
+   "general": 4,
+   "withPage": 12
+  },
   "corolla/nostart": {
    "questions": 9,
    "reasons": 10,
@@ -2866,6 +2966,12 @@
    "general": 5,
    "withPage": 5
   },
+  "corolla/overheat": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 3,
+   "withPage": 10
+  },
   "civic/nostart": {
    "questions": 9,
    "reasons": 10,
@@ -2882,6 +2988,12 @@
    "questions": 5,
    "reasons": 6,
    "general": 3,
+   "withPage": 0
+  },
+  "civic/overheat": {
+   "questions": 10,
+   "reasons": 15,
+   "general": 2,
    "withPage": 0
   },
   "accord/nostart": {
@@ -2902,6 +3014,12 @@
    "general": 3,
    "withPage": 0
   },
+  "accord/overheat": {
+   "questions": 10,
+   "reasons": 15,
+   "general": 2,
+   "withPage": 0
+  },
   "sentra/nostart": {
    "questions": 8,
    "reasons": 9,
@@ -2919,6 +3037,12 @@
    "reasons": 10,
    "general": 4,
    "withPage": 6
+  },
+  "sentra/overheat": {
+   "questions": 10,
+   "reasons": 16,
+   "general": 4,
+   "withPage": 12
   },
   "explorer/nostart": {
    "questions": 8,
@@ -2938,6 +3062,12 @@
    "general": 3,
    "withPage": 4
   },
+  "explorer/overheat": {
+   "questions": 9,
+   "reasons": 14,
+   "general": 7,
+   "withPage": 7
+  },
   "nautilus/nostart": {
    "questions": 8,
    "reasons": 9,
@@ -2955,6 +3085,12 @@
    "reasons": 7,
    "general": 3,
    "withPage": 4
+  },
+  "nautilus/overheat": {
+   "questions": 9,
+   "reasons": 14,
+   "general": 7,
+   "withPage": 7
   },
   "grandcherokee/nostart": {
    "questions": 8,
@@ -2974,6 +3110,12 @@
    "general": 2,
    "withPage": 4
   },
+  "grandcherokee/overheat": {
+   "questions": 6,
+   "reasons": 11,
+   "general": 3,
+   "withPage": 8
+  },
   "durango/nostart": {
    "questions": 8,
    "reasons": 9,
@@ -2991,6 +3133,12 @@
    "reasons": 6,
    "general": 2,
    "withPage": 4
+  },
+  "durango/overheat": {
+   "questions": 6,
+   "reasons": 11,
+   "general": 3,
+   "withPage": 8
   },
   "pacifica/nostart": {
    "questions": 8,
@@ -3010,6 +3158,12 @@
    "general": 2,
    "withPage": 4
   },
+  "pacifica/overheat": {
+   "questions": 6,
+   "reasons": 11,
+   "general": 3,
+   "withPage": 8
+  },
   "xt5/nostart": {
    "questions": 8,
    "reasons": 9,
@@ -3027,6 +3181,12 @@
    "reasons": 7,
    "general": 2,
    "withPage": 5
+  },
+  "xt5/overheat": {
+   "questions": 10,
+   "reasons": 18,
+   "general": 2,
+   "withPage": 16
   },
   "encoregx/nostart": {
    "questions": 8,
@@ -3046,6 +3206,12 @@
    "general": 2,
    "withPage": 5
   },
+  "encoregx/overheat": {
+   "questions": 10,
+   "reasons": 18,
+   "general": 2,
+   "withPage": 16
+  },
   "tucson/nostart": {
    "questions": 7,
    "reasons": 8,
@@ -3063,6 +3229,12 @@
    "reasons": 9,
    "general": 7,
    "withPage": 2
+  },
+  "tucson/overheat": {
+   "questions": 10,
+   "reasons": 15,
+   "general": 1,
+   "withPage": 14
   },
   "elantra/nostart": {
    "questions": 7,
@@ -3082,6 +3254,12 @@
    "general": 7,
    "withPage": 2
   },
+  "elantra/overheat": {
+   "questions": 10,
+   "reasons": 15,
+   "general": 1,
+   "withPage": 14
+  },
   "sportage/nostart": {
    "questions": 7,
    "reasons": 8,
@@ -3098,6 +3276,12 @@
    "questions": 8,
    "reasons": 9,
    "general": 7,
+   "withPage": 0
+  },
+  "sportage/overheat": {
+   "questions": 10,
+   "reasons": 15,
+   "general": 1,
    "withPage": 0
   },
   "gv70/nostart": {
@@ -3118,6 +3302,12 @@
    "general": 7,
    "withPage": 2
   },
+  "gv70/overheat": {
+   "questions": 10,
+   "reasons": 15,
+   "general": 1,
+   "withPage": 14
+  },
   "rx350/nostart": {
    "questions": 9,
    "reasons": 10,
@@ -3135,6 +3325,12 @@
    "reasons": 10,
    "general": 5,
    "withPage": 5
+  },
+  "rx350/overheat": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 2,
+   "withPage": 11
   },
   "mdx/nostart": {
    "questions": 9,
@@ -3154,6 +3350,12 @@
    "general": 3,
    "withPage": 3
   },
+  "mdx/overheat": {
+   "questions": 10,
+   "reasons": 15,
+   "general": 2,
+   "withPage": 13
+  },
   "qx60/nostart": {
    "questions": 8,
    "reasons": 9,
@@ -3171,6 +3373,12 @@
    "reasons": 9,
    "general": 3,
    "withPage": 6
+  },
+  "qx60/overheat": {
+   "questions": 10,
+   "reasons": 16,
+   "general": 4,
+   "withPage": 12
   },
   "outlander/nostart": {
    "questions": 8,
@@ -3190,6 +3398,12 @@
    "general": 3,
    "withPage": 6
   },
+  "outlander/overheat": {
+   "questions": 10,
+   "reasons": 16,
+   "general": 4,
+   "withPage": 12
+  },
   "cx5/nostart": {
    "questions": 8,
    "reasons": 9,
@@ -3207,6 +3421,12 @@
    "reasons": 10,
    "general": 6,
    "withPage": 4
+  },
+  "cx5/overheat": {
+   "questions": 10,
+   "reasons": 15,
+   "general": 2,
+   "withPage": 13
   },
   "outback/nostart": {
    "questions": 8,
@@ -3226,6 +3446,12 @@
    "general": 3,
    "withPage": 5
   },
+  "outback/overheat": {
+   "questions": 10,
+   "reasons": 15,
+   "general": 5,
+   "withPage": 10
+  },
   "glc/nostart": {
    "questions": 7,
    "reasons": 8,
@@ -3244,6 +3470,12 @@
    "general": 7,
    "withPage": 1
   },
+  "glc/overheat": {
+   "questions": 6,
+   "reasons": 11,
+   "general": 5,
+   "withPage": 6
+  },
   "x3/nostart": {
    "questions": 7,
    "reasons": 8,
@@ -3260,6 +3492,12 @@
    "questions": 7,
    "reasons": 8,
    "general": 7,
+   "withPage": 0
+  },
+  "x3/overheat": {
+   "questions": 8,
+   "reasons": 14,
+   "general": 8,
    "withPage": 0
   },
   "countryman/nostart": {
@@ -3280,6 +3518,12 @@
    "general": 4,
    "withPage": 4
   },
+  "countryman/overheat": {
+   "questions": 8,
+   "reasons": 14,
+   "general": 8,
+   "withPage": 6
+  },
   "tiguan/nostart": {
    "questions": 8,
    "reasons": 9,
@@ -3295,6 +3539,12 @@
   "tiguan/mil": {
    "questions": 7,
    "reasons": 8,
+   "general": 5,
+   "withPage": 0
+  },
+  "tiguan/overheat": {
+   "questions": 8,
+   "reasons": 13,
    "general": 5,
    "withPage": 0
   },
@@ -3316,6 +3566,12 @@
    "general": 4,
    "withPage": 0
   },
+  "q5/overheat": {
+   "questions": 9,
+   "reasons": 13,
+   "general": 4,
+   "withPage": 0
+  },
   "cayenne/nostart": {
    "questions": 8,
    "reasons": 9,
@@ -3332,6 +3588,12 @@
    "questions": 7,
    "reasons": 8,
    "general": 7,
+   "withPage": 0
+  },
+  "cayenne/overheat": {
+   "questions": 9,
+   "reasons": 14,
+   "general": 6,
    "withPage": 0
   },
   "xc60/nostart": {
@@ -3352,6 +3614,12 @@
    "general": 5,
    "withPage": 0
   },
+  "xc60/overheat": {
+   "questions": 9,
+   "reasons": 13,
+   "general": 12,
+   "withPage": 0
+  },
   "defender/nostart": {
    "questions": 7,
    "reasons": 8,
@@ -3368,6 +3636,12 @@
    "questions": 7,
    "reasons": 8,
    "general": 5,
+   "withPage": 0
+  },
+  "defender/overheat": {
+   "questions": 6,
+   "reasons": 11,
+   "general": 3,
    "withPage": 0
   },
   "r1s/nostart": {
@@ -3387,6 +3661,12 @@
    "reasons": 8,
    "general": 2,
    "withPage": 6
+  },
+  "r1s/range": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 0,
+   "withPage": 8
   }
  },
  "demos": {

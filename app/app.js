@@ -11,7 +11,7 @@
       query: ['汽车 ', 'car '],
       ask: { who: 'You help car owners with simple checks and basic maintenance.', thing: 'Vehicle (US market)', stop: 'Say when to stop driving and get professional help. Never give do-it-yourself steps for brakes, steering, airbags, fuel lines, AC refrigerant or high-voltage parts, never suggest getting under a car held by a jack, and never suggest opening a hot radiator cap.', off: 'If the problem is not about a car, say this tool cannot help with it.' },
       text: {
-        zh: { anyt: '通用车型', ph: '例如：早上打不着火', sysn: '系统按零件的用途分组，不代表管路或线路的走向。', guide: { addph: '例如：仪表上有红灯', danger: '冒烟、焦味或汽油味？点这里' }, hot: '发动机舱可能很烫。先停稳熄火，等它放凉。风扇可能突然转动，手和衣物要远离。', pro: '这一项需要专业维修。下面只帮你判断有多急、下一步怎么做。', hand: '转给维修人员', handt: '已有的检查没有解决问题。把下面的记录发给经销商或维修人员。',
+        zh: { anyt: '通用车型', ph: '例如：早上打不着火', sysn: '系统按零件的用途分组，不代表管路或线路的走向。', guide: { addph: '例如：仪表上有红灯', danger: '冒烟、焦味或汽油味？点这里' }, hot: '发动机舱可能很烫。先停稳熄火，等它放凉。风扇可能突然转动，手和衣物要远离。', runhot: '发动机舱可能很烫。什么时候熄火，照下面的步骤做。风扇可能突然转动，手和衣物要远离。', pro: '这一项需要专业维修。下面只帮你判断有多急、下一步怎么做。', hand: '转给维修人员', handt: '已有的检查没有解决问题。把下面的记录发给经销商或维修人员。',
           first: [['车停不下来', 'brake'], ['车自己加速', 'accel'], ['方向盘转不动', 'steer'], ['冒烟、焦味或汽油味', null]],
           danger: '不要开这辆车。正在开就先停到安全的地方', dangert: '关闭车辆，所有人下车，远离车辆和车流。有明火、烟雾、浓汽油味，或高压电池受损时，不要打开引擎盖，也不要回车里取东西，立即拨打 911 或当地急救电话。不要再启动，也不要自己修。',
           alarm: {
@@ -27,7 +27,7 @@
           note: '3D 图由我们自行绘制，只按轿车、SUV、皮卡和电动车的大致结构示意，不代表真实外观、尺寸或零件位置。每个主要厂家收录了有代表性的车型。品牌和型号名称归各自权利人所有，这里只用来说明适用的车辆。我们与这些品牌没有合作或授权关系。',
           gen: '通用步骤，车型和年份不同会有差别', genf: '通用步骤，数值已按这个车型填写', gen0: '通用步骤。选择品牌和车型，可以看到更准确的答案。', own: '按这个车型的厂家资料整理', model: '车型',
           legal: '这是一个维修知识库，由我们根据注明的来源整理，可能有错漏。仅供参考，不是专业维修建议。风险由你自行承担，在法律允许的范围内我们不承担责任。以你自己的手册为准，没有把握就找专业人员；刹车、转向、气囊、燃油和高压电一律交给专业人员。', recall: '查这台车有没有召回（NHTSA）' },
-        en: { ph: 'For example: it will not start in the morning', sysn: 'Systems group parts by what they do. They do not show how pipes or wiring run.', guide: { addph: 'For example: a red light on the dash', danger: 'Smoke, burning or gasoline smell? Click here' }, hot: 'The engine bay can be very hot. Park, switch off and let it cool. The fan can start without warning, so keep hands and clothing clear.', pro: 'This one needs a professional. The steps only help you judge urgency and what to do next.', handt: 'The checks here did not solve it. Send this record to a dealer or technician.',
+        en: { ph: 'For example: it will not start in the morning', sysn: 'Systems group parts by what they do. They do not show how pipes or wiring run.', guide: { addph: 'For example: a red light on the dash', danger: 'Smoke, burning or gasoline smell? Click here' }, hot: 'The engine bay can be very hot. Park, switch off and let it cool. The fan can start without warning, so keep hands and clothing clear.', runhot: 'The engine bay can be very hot. The steps below say when to switch off. The fan can start without warning, so keep hands and clothing clear.', pro: 'This one needs a professional. The steps only help you judge urgency and what to do next.', handt: 'The checks here did not solve it. Send this record to a dealer or technician.',
           first: [['The car will not stop', 'brake'], ['It speeds up by itself', 'accel'], ['It will not steer', 'steer'], ['Smoke, burning or gasoline smell', null]],
           danger: 'Do not drive this car. If you are moving, stop somewhere safe', dangert: 'Switch the car off, get everyone out, and move away from the car and traffic. With flames, smoke, a strong gasoline smell or a damaged high-voltage battery, do not open the hood or go back for belongings. Call 911 or your local emergency number. Do not restart it or repair it yourself.',
           alarm: {
@@ -262,7 +262,7 @@
     return [r[0], t('model') + c + (mod() ? mod().full : t('any')), r[2] + c + (safe(st.q.trim()) || x.e[st.lang][0]), ...(st.spot || !x.f ? [g[5] + c + pn(st.spot || st.part || x.e.parts[0])] : []), '', ...block(g[0], x.seen), ...block(g[1], x.tried), ...block(w.skipped, x.skipped), ...(x.maybe ? [g[2] + c + x.maybe] : []), ...block(g[6], st.notes.map(safe)),
       QV.T[st.lang].k.result + c + result, ...(danger ? [g[3] + c + w.halted] : st.view === 'hand' ? [g[3] + c + (x.skipped.length ? w.gap : g[4])] : []), '', t('src') + c + (x.f ? F.sourcesOf(x.f) : x.e.src).map(k => S[k][0]).join(st.lang === 'zh' ? '；' : '; '), w.checked + ' ' + A().CHECKED + ' · Repair Atlas ' + w.version + ' ' + VERSION].join('\n');
   }
-  const common = () => mod() && st.cat === 'coffee' ? [...new Set([...['noflow', 'gasketleak', 'under', 'steam', 'nopower', 'noheat'].filter(id => F.flowOf(st.model, id)), ...mod().kb.map(e => e.id)])] : P().first.filter(id => KB().some(e => e.id === id)).concat(mod() && mod().ev ? ['charging', 'screen'] : []);
+  const common = () => mod() && st.cat === 'coffee' ? [...new Set([...['noflow', 'gasketleak', 'under', 'steam', 'nopower', 'noheat'].filter(id => F.flowOf(st.model, id)), ...mod().kb.map(e => e.id)])] : P().first.filter(id => KB().some(e => e.id === id)).concat(mod() && mod().ev ? ['charging', 'range', 'screen'] : []);
   const pic = (k, n) => { const s = svg(G.ICON[k], 24); s.setAttribute('width', n); s.setAttribute('height', n); s.setAttribute('stroke-width', n > 30 ? 1.6 : 1.9); return s; };
   // Amounts stand out so they can be found at a glance.
   function marked(tag, cls, s) {
@@ -299,9 +299,9 @@
       st.notes.length ? el('ul', { ariaLabel: g.added }, ...st.notes.map((s, i) => { const x = btn('×', () => { st.notes.splice(i, 1); again(); }, 'text'); x.setAttribute('aria-label', g.drop); return el('li', {}, el('span', {}, el('b', { textContent: g.added + (st.lang === 'zh' ? '：' : ': ') }), s), x); })) : null,
       ids.length ? el('div', {}, el('p', { textContent: g.other }), listOf(ids, id => { st.q = $('q').value = last; openEntry(id); })) : null);
   }
-  // The warnings an entry carries. shown = an entry whose warnings are on screen already.
+  // The warnings an entry carries. An overheated engine is sometimes kept running at first, so that entry does not start with "switch off". shown = an entry whose warnings are on screen already.
   function risks(e, shown = {}) {
-    const w = ['pro', 'hot', 'elec', 'burn', 'jack', 'jump', 'coin'].filter(k => e[k] && !shown[k]).map(k => t(k)).join(st.lang === 'zh' ? '' : ' ');
+    const w = ['pro', 'hot', 'elec', 'burn', 'jack', 'jump', 'coin'].filter(k => e[k] && !shown[k]).map(k => t(k === 'hot' && e.id === 'overheat' ? 'runhot' : k)).join(st.lang === 'zh' ? '' : ' ');
     return w ? el('div', { className: 'care' }, pic('care', 24), el('ul', { className: 'rows' }, ...G.cut(w).map(r => el('li', {}, marked('span', '', r.all))))) : null;
   }
   // One question or one thing to try, with the answers as buttons. See flows.js.
