@@ -53,6 +53,8 @@ h1{margin:0;font-size:clamp(24px,2.4vw,34px);line-height:1.2;font-weight:900}
 .lab[aria-pressed=true]{z-index:1;background:var(--act);color:var(--actink);font-weight:700}
 .lab[aria-pressed=true] .no{background:none}
 .lab.saw,.pins .lab.saw{z-index:1;background:var(--ink);color:var(--bg);font-weight:700;padding:3px 12px 3px 4px}.lab.saw .no,.pins .lab.saw .no{background:none;color:inherit;border-color:currentColor}.pins .lab.saw .nm{display:inline}.two .lab{font-size:13px}.two .lab .pt{display:none}
+.lab.sys{display:block;text-align:start;line-height:1.3;padding:5px 10px;border-radius:8px}.lab.sys b,.lab.sys span{display:block}.lab.sys b{font-weight:700}.lab.sys span{font-size:13px;width:max-content;max-width:200px;white-space:normal}
+.over .lab.hot:not(.sys){pointer-events:none}.near .lab:not([aria-pressed=true]){background:var(--bg)}#solo{min-width:168px}#tools button:disabled{opacity:.5;cursor:default}
 #msg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-weight:700;pointer-events:none}
 #tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 32px 18px}
 #tools label{display:flex;align-items:center;gap:14px;height:44px;flex:1 1 200px;max-width:300px;font-weight:500}
@@ -148,7 +150,7 @@ details.all li.at{color:var(--ink);font-weight:700}
 @media(max-height:780px) and (min-width:981px){.step-card .pic{height:98px;margin-bottom:10px}.step-card .pic svg{height:92px}#rail{margin:12px 0 10px}.care{margin:10px 0;padding:8px 14px}.care .rows{display:block;line-height:1.5}.care .rows li{display:inline}}
 @media(max-width:980px){html,body{height:auto}body{display:flex;flex-direction:column;overflow:visible;overflow-x:clip}
 #top{padding:6px 8px 0 16px;gap:0 4px;border:0;flex-wrap:nowrap}#mark{font-size:clamp(16px,5vw,22px);white-space:nowrap}#cats{margin-left:auto;gap:0}#cats button{padding:8px clamp(4px,1.6vw,10px);font-size:clamp(13px,3.8vw,16px);white-space:nowrap}#lang{flex:none;margin:0;border:0;padding:8px;font-size:clamp(13px,3.8vw,16px)}
-#stage,main{display:contents}#head,#view,#tools{background:var(--stage)}#head{padding:8px 16px 0;flex-wrap:nowrap}#head>div:first-child{flex:1 1 auto}h1{font-size:21px}#sub{font-size:14px}
+#solo{display:none}#stage,main{display:contents}#head,#view,#tools{background:var(--stage)}#head{padding:8px 16px 0;flex-wrap:nowrap}#head>div:first-child{flex:1 1 auto}h1{font-size:21px}#sub{font-size:14px}
 #view{flex:none;height:min(38vh,310px);touch-action:pan-y}
 #tools{padding:4px 16px 12px;gap:8px}#tools label{flex:1 1 130px}#part{flex:1 1 130px;max-width:none}#spec,#spec.line{order:1;margin:0 16px 18px;padding:14px 16px;background:var(--fill)}#legal{order:2}
 #scroll{flex:none;overflow:visible;padding:18px 16px 20px}#legal{padding:12px 16px}label.q{font-size:20px}
@@ -159,7 +161,7 @@ details.all li.at{color:var(--ink);font-weight:700}
 <section id="stage">
 <div id="head"><div><h1 id="name"></h1><p id="sub"></p></div><div id="pop"><button type="button" id="swap" aria-expanded="false" aria-controls="menu"><span id="swapt">Change model</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5l4 4 4-4"/></svg></button><div id="menu" hidden></div></div></div>
 <div id="view"><div id="msg">Loading the 3D model…</div><svg id="wires" aria-hidden="true"></svg><div id="labs"></div></div>
-<div id="tools"><label><span id="exl">Take apart</span><input id="explode" type="range" min="0" max="100" value="60"></label><button type="button" id="xray" aria-pressed="false">See through</button><button type="button" id="reset">Reset</button><div class="seg" role="group" aria-labelledby="tagl"><span id="tagl"></span><span><button type="button" data-tags="line"></button><button type="button" data-tags="num"></button><button type="button" data-tags="off"></button></span></div><select id="part" aria-label="Choose a part"></select></div>
+<div id="tools"><label><span id="exl">Take apart</span><input id="explode" type="range" min="0" max="100" value="60"></label><button type="button" id="xray" aria-pressed="false">See through</button><button type="button" id="solo" aria-pressed="false" hidden></button><button type="button" id="reset">Reset</button><div class="seg" role="group" aria-labelledby="tagl"><span id="tagl"></span><span><button type="button" data-tags="line"></button><button type="button" data-tags="num"></button><button type="button" data-tags="off"></button></span></div><select id="part" aria-label="Choose a part"></select></div>
 <div id="spec" hidden></div>
 </section>
 <main><div id="scroll">

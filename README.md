@@ -1,6 +1,6 @@
 # Repair Atlas
 
-An interactive 3D repair guide for coffee machines and cars. Pick a model, click the part that is acting up, describe the problem in Chinese or English, and follow the checks one step at a time. Every answer links its sources. The page opens in English; the button at the top right switches to Chinese and remembers your choice.
+An interactive 3D repair guide for coffee machines and cars. Pick a model, click the part that is acting up, describe the problem in Chinese or English, and follow the checks one step at a time. Every answer links its sources. On a computer, coffee machines show their systems first and their parts as you zoom in, and any part or system can be shown alone. The page opens in English; the button at the top right switches to Chinese and remembers your choice.
 
 **[Open Repair Atlas](https://alexstarcodebase.github.io/repair-atlas/)**
 
@@ -40,7 +40,7 @@ Found a wrong step? [Open an issue](https://github.com/AlexStarCodeBase/repair-a
 
 ## 中文说明
 
-Repair Atlas 是一个 3D 维修自查工具，目前有咖啡机和汽车两个版块。选择型号，点击出问题的零件，用中文或英文描述问题，再按步骤排查。每个答案都附来源链接。页面默认显示英文，点右上角的“中文”即可切换，下次打开会记住。
+Repair Atlas 是一个 3D 维修自查工具，目前有咖啡机和汽车两个版块。选择型号，点击出问题的零件，用中文或英文描述问题，再按步骤排查。每个答案都附来源链接。在电脑上，咖啡机先显示各个系统，拉近后显示零件，也可以单独看一个零件或系统。页面默认显示英文，点右上角的“中文”即可切换，下次打开会记住。
 
 **[打开 Repair Atlas](https://alexstarcodebase.github.io/repair-atlas/)**
 

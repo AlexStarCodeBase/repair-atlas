@@ -31,4 +31,6 @@ for (const m of A.MODELS) {
   // The general question set must hold for every model: no guessing, danger always stops.
   for (const [q, p, w] of cases) { n++; const r = A.search(q, parts.includes(p) ? p : null, kb), got = r.danger ? 'DANGER' : r.hits[0]?.e.id ?? null; if (w === null || w === 'DANGER' ? got !== w : got === null) no(m.id, q, 'want', w, 'got', got); }
 }
+// Every part belongs to exactly one system, on every machine and on the generic one.
+for (const m of [null, ...A.MODELS]) { n++; const got = A.systemsOf(m).flatMap(s => s.parts), want = A.partsOf(m); if (got.length !== want.length || want.some(p => !got.includes(p)) || A.systemsOf(m).some(s => !s.zh || !s.en || !s.parts.length)) no(m && m.id, 'systems', got); }
 console.log(A.MODELS.length + ' models, ' + n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);

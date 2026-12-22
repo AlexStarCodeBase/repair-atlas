@@ -42,7 +42,7 @@
       } }
   };
   const T = {
-    zh: { sub: '点击出问题的零件，说说怎么了。', ex: '拆开', xr: '透视', rs: '复位', pick: '选择零件', ql: '遇到了什么问题？', ph: '例如：手柄边上漏水', find: '查找解决方案', web: '联网查找', lang: 'English',
+    zh: { sub: '点击出问题的零件，说说怎么了。', ex: '拆开', xr: '透视', rs: '复位', solo: '单独看', soloall: '显示全部', whole: s => s + '（整个系统）', sysn: '系统按零件的用途分组，不代表内部水路或接线。', pick: '选择零件', ql: '遇到了什么问题？', ph: '例如：手柄边上漏水', find: '查找解决方案', web: '联网查找', lang: 'English',
       common: '这个零件的常见问题', all: '常见问题', also: '也可能是', step: '第', stepx: '步', ok: '解决了', next: '没解决，下一步', back: '上一步', last: '都试过了，还没解决',
       hot: '机器和蒸汽可能很烫。拆零件前先关机、拔电，等它完全放凉并释放压力。', elec: '不要打开通电的机器。', pro: '如果需要打开机身，请交给维修人员。',
       solved: '已解决', solvedt: '记下有效的一步，下次可以先试它。', hand: '转给维修人员', handt: '已有的检查没有解决问题。把下面的记录发给厂家或维修人员。', copy: '复制记录', copied: '已复制', copyno: '无法自动复制，请选中文字复制。', again: '重新查找',
@@ -58,7 +58,7 @@
       brand: '品牌', model: '型号', any: '通用（不限型号）', findm: '找品牌或型号', findno: '没有收录这个型号。可以选“通用”。', own: '按这个型号的资料整理', gen: '通用步骤，已按这台机器的结构调整', gen0: '通用步骤。选择品牌和型号，可以看到更准确的答案。', specs: '规格来源', unk: '资料未写明',
       legal: '测试版，仅供参考，不是专业维修建议。按这里的内容操作，风险由你自行承担，我们不承担法律责任。请以厂家手册为准，没有把握就找专业人员。', legal2: '仅供参考，我们不承担法律责任。',
       heat: { jet: 'ThermoJet 快速加热', coil: '盘管加热', block: '加热块', single: '单锅炉', hx: '热交换锅炉', dual: '双锅炉' }, spec: { pf: '手柄', tank: '水箱', heat: '加热方式', valve: '三通阀' }, grinder: '内置磨豆机', gauges: ['', '压力表', '两个压力表'], autom: '自动奶泡', grec: ['看到的情况（用户自己观察）', '试过的处理', '可能的方向（未确认）', '停下的原因', '用户能做的检查都做完了，仍未解决，需要维修人员检查。', '用户看到问题的位置', '用户补充'], guide: { ask: n => `第 ${n} 项 · 看一看`, do: n => `第 ${n} 项 · 试一试`, back: '返回上一项', over: '从头开始', seen: '你看到问题的位置', now: '现在检查', add: '还看到别的情况？', addph: '例如：底下在漏水', addb: '补充', added: '你补充的情况', drop: '删除这条补充', other: '你补充的像是另一个问题。点开会离开当前检查：', danger: '冒烟、焦味或触电？点这里', from: '依据：' }, noload: '3D 模型没能加载。仍然可以在旁边选择零件并查找。', rec: ['Repair Atlas 检查记录', '零件', '问题', '可能原因', '已检查'] },
-    en: { sub: 'Click the part that is acting up and say what is wrong.', ex: 'Take apart', xr: 'See through', rs: 'Reset', pick: 'Choose a part', ql: 'What is going wrong?', ph: 'For example: water leaks around the handle', find: 'Find a fix', web: 'Search the web', lang: '中文',
+    en: { sub: 'Click the part that is acting up and say what is wrong.', ex: 'Take apart', xr: 'See through', rs: 'Reset', solo: 'Show only this', soloall: 'Show everything', whole: s => s + ' (whole system)', sysn: 'Systems group parts by what they do. They do not show how water or wiring runs inside.', pick: 'Choose a part', ql: 'What is going wrong?', ph: 'For example: water leaks around the handle', find: 'Find a fix', web: 'Search the web', lang: '中文',
       common: 'Common problems with this part', all: 'Common problems', also: 'It could also be', step: 'Step ', stepx: '', ok: 'That fixed it', next: 'Not fixed, next step', back: 'Previous step', last: 'Tried everything, not fixed',
       hot: 'The machine and steam can be very hot. Before removing parts, switch off, unplug, let it cool fully and release any pressure.', elec: 'Never open the machine while it is plugged in.', pro: 'If the housing has to come off, leave it to a technician.',
       solved: 'Fixed', solvedt: 'Note which step worked so you can try it first next time.', hand: 'Hand over to a technician', handt: 'The checks here did not solve it. Send this record to the manufacturer or a technician.', copy: 'Copy record', copied: 'Copied', copyno: 'Could not copy automatically. Select the text and copy it.', again: 'Start over',
@@ -98,25 +98,36 @@
   const showing = () => st.view === 'entry' && st.show || shownAt() || st.part, apart = () => !!shownAt() && shownAt() !== showing();
   const tagOf = id => { const now = st.view === 'entry' && id === showing(); return guided() && (now || id === shownAt()) ? [id === shownAt() && seenAs(), now && t('guide').now].filter(Boolean).join(' + ') + ' · ' + pn(id) : pn(id); };
   // views[0] = the drawing as it was before the steps opened, views[n] = as it was at guided check n. Going back puts it back.
-  let views = []; const keepView = n => { if (scene3) views[n] = scene3.view(); }, backView = n => { if (scene3 && views[n]) scene3.restore(views[n]); };
+  // Looking at one part, or one system of parts, alone: { key: 'part' or a system id, ids }. The view from before is kept and put back.
+  let alone = null, before = null; const systems = () => A().systemsOf ? A().systemsOf(mod()) : null;
+  function solo(key) {
+    if (!scene3 || !systems() || inStep() || narrow.matches || key === 'part' && !st.part) return;
+    if (!alone) before = scene3.view();
+    if (key !== 'part') { st.part = null; st.auto = false; }
+    alone = { key, ids: key === 'part' ? [st.part] : systems().find(s => s.id === key).parts };
+    draw(); scene3.focus(showing(), true);
+  }
+  function endSolo() { if (!alone) return; alone = null; scene3.restore(before); }
+  function leaveSolo() { const at = document.activeElement, b = $('solo'), lost = at === b || at === document.body || $('labs').contains(at); endSolo(); draw(); if (lost) (b.disabled ? $('part') : b).focus({ preventScroll: true }); }
+  let views = []; const keepView = n => { endSolo(); if (scene3) views[n] = scene3.view(); }, backView = n => { if (scene3 && views[n]) scene3.restore(views[n]); };
   const btn = (text, fn, cls) => el('button', { type: 'button', textContent: text, onclick: fn, className: cls || '' });
 
   function setCat(c) {
     if (c === st.cat || !PACKS[c]) return;
-    stopWeb(); kept[st.cat] = [st.brand, st.model]; st.cat = c; [st.brand, st.model] = kept[c] || ['', ''];
+    alone = null; stopWeb(); kept[st.cat] = [st.brand, st.model]; st.cat = c; [st.brand, st.model] = kept[c] || ['', ''];
     Object.assign(st, { part: null, auto: false, q: '', view: 'list', hits: [], id: null, step: 0, ex: EX, xray: false }); $('q').value = '';
     try { localStorage.setItem('atlas-cat', c); } catch (x) { }
     scene3 && scene3.build(true); draw(); scene3 && scene3.focus(null);
   }
   function setPart(id, keep) {
     if (guided() && take()) return showStop();
-    st.part = st.spot = id; st.auto = false;
+    st.part = st.spot = id; st.auto = false; const swap = !!id && alone && alone.key === 'part'; if (swap) alone.ids = [id];
     if (!keep) { stopWeb(); if (st.q.trim()) lookup(); else Object.assign(st, { view: 'list', hits: [], id: null, step: 0 }); }
-    draw(); scene3 && scene3.focus(showing());
+    draw(); scene3 && scene3.focus(showing(), swap);
   }
   function setModel(id) {
     if (guided() && take()) return showStop();
-    stopWeb(); st.model = id; const m = mod(); st.brand = m ? m.brand : '';
+    alone = null; stopWeb(); st.model = id; const m = mod(); st.brand = m ? m.brand : '';
     if (st.part && !partsOf(m).includes(st.part)) st.part = null; if (st.spot && !partsOf(m).includes(st.spot)) st.spot = null;
     if (st.q.trim()) lookup(); else Object.assign(st, { view: 'list', hits: [], id: null, step: 0 });
     scene3 && scene3.build(); draw(); scene3 && scene3.focus(showing());
@@ -347,6 +358,8 @@
   }
 
   function draw() {
+    // Steps, or a part outside what is shown alone, bring the whole machine back.
+    if (alone && (inStep() || narrow.matches || (alone.key === 'part' ? !st.part : st.part && !alone.ids.includes(st.part)))) endSolo();
     document.documentElement.lang = st.lang === 'zh' ? 'zh-CN' : 'en';
     for (const [id, k] of [['swapt', 'swap'], ['exl', 'ex'], ['xray', 'xr'], ['reset', 'rs'], ['ql', 'ql'], ['find', 'find'], ['web', 'web'], ['lang', 'lang'], ['note', 'note'], ['legal', 'legal']]) $(id).textContent = t(k);
     $('web').textContent = t(canAsk() ? 'web' : 'openb'); $('q').placeholder = t('ph');
@@ -355,7 +368,10 @@
     menu();
     tagUI();
     specLine();
-    $('part').replaceChildren(new Option(t('pick'), ''), ...partsOf(mod()).map(id => new Option(no(id) + ' ' + pn(id), id))); $('part').value = st.part || ''; $('part').ariaLabel = t('pick');
+    const opt = id => new Option(no(id) + ' ' + pn(id), id), sys = narrow.matches ? null : systems();
+    $('part').replaceChildren(new Option(t('pick'), ''), ...(sys ? sys.map(s => { const o = new Option(t('whole')(s[st.lang]), 'sys:' + s.id); o.disabled = inStep(); return el('optgroup', { label: s[st.lang] }, ...(s.parts.length > 1 ? [o] : []), ...s.parts.map(opt)); }) : partsOf(mod()).map(opt)));
+    $('part').value = st.part || (alone ? 'sys:' + alone.key : ''); $('solo').hidden = !sys; $('solo').disabled = !alone && (inStep() || !st.part); $('solo').textContent = t(alone ? 'soloall' : 'solo'); $('solo').setAttribute('aria-pressed', !!alone);
+    if (sys) $('note').textContent = t('note') + (st.lang === 'zh' ? '' : ' ') + t('sysn'); $('part').ariaLabel = t('pick');
     if (!inStep()) st.spot = st.auto ? null : st.part;
     // While steps are shown, the drawing follows the part the current step talks about.
     const fl = st.view === 'entry' && flow(); st.show = fl ? fl.nodes[F.walk(fl, st.trail).at].part : st.view === 'entry' ? G.part(entry().zh[2][st.step], st.cat, partsOf(mod()), entry().parts) : null;
@@ -372,7 +388,9 @@
   $('q').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('ask').requestSubmit(); } };
   $('web').onclick = web;
   document.querySelectorAll('#cats button').forEach(b => { b.onclick = () => setCat(b.dataset.cat); });
-  $('part').onchange = e => setPart(e.target.value || null);
+  $('part').onchange = e => { const v = e.target.value; if (v.startsWith('sys:')) return solo(v.slice(4)); if (!v && alone) { endSolo(); st.part = null; } setPart(v || null); };
+  $('solo').onclick = () => alone ? leaveSolo() : solo('part');
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && alone && !e.isComposing && $('menu').hidden) leaveSolo(); });
   $('swap').onclick = () => { if (!$('menu').hidden) return shut(); $('menu').hidden = false; $('swap').setAttribute('aria-expanded', 'true'); const b = $('menu').querySelector('[aria-pressed=true]'); b && b.focus(); };
   document.addEventListener('pointerdown', e => { if (!$('pop').contains(e.target)) shut(); });
   $('pop').addEventListener('keydown', e => { if (e.key === 'Escape') shut(true); });
@@ -383,8 +401,8 @@
   let tags = 'line'; try { const v = localStorage.getItem('atlas-tags'); if (['line', 'num', 'off'].includes(v)) tags = v; } catch (x) { }
   function tagUI() { document.querySelectorAll('[data-tags]').forEach((b, i) => { b.textContent = t('tagv')[i]; b.hidden = !i && narrow.matches; b.setAttribute('aria-pressed', b.dataset.tags === tags || tags === 'line' && i === 1 && narrow.matches); }); $('tagl').textContent = t('tagl'); }
   document.querySelectorAll('[data-tags]').forEach(b => { b.onclick = () => { tags = b.dataset.tags; try { localStorage.setItem('atlas-tags', tags); } catch (x) { } tagUI(); scene3 && scene3.sync(); }; });
-  narrow.addEventListener('change', () => { tagUI(); });
-  $('reset').onclick = () => { st.ex = EX; st.xray = false; st.part = null; stopWeb(); if (!stopped()) Object.assign(st, { view: 'list', hits: [], id: null, step: 0 }); draw(); scene3 && scene3.focus(null); };
+  narrow.addEventListener('change', () => { if (systems()) draw(); else tagUI(); });
+  $('reset').onclick = () => { alone = null; st.ex = EX; st.xray = false; st.part = null; stopWeb(); if (!stopped()) Object.assign(st, { view: 'list', hits: [], id: null, step: 0 }); draw(); scene3 && scene3.focus(null, true); };
 
   function start3D() {
     const THREE = window.THREE; THREE.ColorManagement.legacyMode = false;
@@ -392,7 +410,7 @@
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     box.prepend(renderer.domElement);
-    const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, 1, 600), orbit = new THREE.OrbitControls(cam, renderer.domElement);
+    const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, 1, 1000), orbit = new THREE.OrbitControls(cam, renderer.domElement);
     // A small painted room gives the metal something to reflect.
     const env = new THREE.Scene(); env.add(new THREE.Mesh(new THREE.SphereGeometry(50, 24, 16), new THREE.MeshBasicMaterial({ color: 0x8d979c, side: THREE.BackSide })));
     for (const [x, y, z, w, h, c] of [[0, 35, 0, 50, 50, 0xffffff], [-35, 10, 15, 14, 40, 0xfff3e2], [35, 5, 10, 8, 40, 0xffffff]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); }
@@ -413,12 +431,12 @@
     let gutter = 165; // room kept free on each side for the part names
     let ex = 0, hover = null, want = null, pending = false, W = 1, Hh = 1;
     const dir = new THREE.Vector3(.62, .34, 1).normalize(), box3 = new THREE.Box3();
-    const corners = f => { for (const m of meshes) { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox; for (let i = 0; i < 8; i++) f(v.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).applyMatrix4(m.matrixWorld)); } };
+    const corners = (f, ids) => { for (const m of meshes) { if (ids && !ids.includes(m.userData.part)) continue; if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox; for (let i = 0; i < 8; i++) f(v.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).applyMatrix4(m.matrixWorld)); } };
     // Middle of the drawing as it stands now, and the distance from which all of it fits between the part names.
-    const mid = () => { box3.makeEmpty(); corners(p => box3.expandByPoint(p)); return box3.getCenter(new THREE.Vector3()); };
-    function fit() {
-      const c = mid(), x = new THREE.Vector3(0, 1, 0).cross(dir).normalize(), y = dir.clone().cross(x), t = Math.tan(cam.fov * Math.PI / 360), side = narrow.matches ? 16 : gutter, ty = t * Math.max(.4, (Hh - 40) / Hh), tx = t * Math.max(120, W - 2 * side) / Hh; let d = 0;
-      corners(p => { p.sub(c); const z = p.dot(dir); d = Math.max(d, z + Math.abs(p.dot(x)) / tx, z + Math.abs(p.dot(y)) / ty); }); return d;
+    const mid = ids => { box3.makeEmpty(); corners(p => box3.expandByPoint(p), ids); return box3.getCenter(new THREE.Vector3()); };
+    function fit(ids, room = gutter) {
+      const c = mid(ids), x = new THREE.Vector3(0, 1, 0).cross(dir).normalize(), y = dir.clone().cross(x), t = Math.tan(cam.fov * Math.PI / 360), side = narrow.matches ? 16 : room, ty = t * Math.max(.4, (Hh - 40) / Hh), tx = t * Math.max(120, W - 2 * side) / Hh; let d = 0;
+      corners(p => { p.sub(c); const z = p.dot(dir); d = Math.max(d, z + Math.abs(p.dot(x)) / tx, z + Math.abs(p.dot(y)) / ty); }, ids); return d;
     }
     const centre = id => new THREE.Box3().setFromObject(parts[id]).getCenter(new THREE.Vector3());
     const kick = () => { if (!pending) { pending = true; requestAnimationFrame(frame); } };
@@ -428,7 +446,7 @@
       const target = st.ex / 100, d = target - ex;
       if (Math.abs(d) > .001) { ex = calm.matches ? target : ex + d * .16; place(); busy = true; } else if (d) { ex = target; place(); }
       if (want) {
-        const k = calm.matches ? 1 : .12, goal = want.at ? want.at : want.id ? centre(want.id) : mid();
+        const k = calm.matches ? 1 : .12, goal = want.at ? want.at : want.ids ? mid(want.ids) : want.id ? centre(want.id) : mid();
         const off = cam.position.clone().sub(orbit.target); orbit.target.lerp(goal, k);
         const len = off.length() + (want.dist() - off.length()) * k; if (want.dir) off.normalize().lerp(want.dir, k);
         cam.position.copy(orbit.target).add(off.setLength(len)); busy = true;
@@ -438,7 +456,7 @@
       renderer.render(scene, cam); labels(); if (busy) kick();
     }
     // Each part is pointed at through a spot that can be seen from the starting view with the drawing taken apart.
-    let anchors = {}, labs = {}; const NS = 'http://www.w3.org/2000/svg', wires = $('wires');
+    let anchors = {}, labs = {}, slabs = {}; const NS = 'http://www.w3.org/2000/svg', wires = $('wires');
     function anchor() {
       const was = ex, eye = new THREE.PerspectiveCamera(cam.fov, 1.3, 1, 900), seen = {}; ex = EX / 100; place(); anchors = {};
       const c = mid(); let far = 0; corners(p => { far = Math.max(far, p.distanceTo(c)); }); eye.position.copy(c).addScaledVector(dir, far * 3.6); eye.lookAt(c); eye.updateMatrixWorld(true);
@@ -452,32 +470,56 @@
         let best = 0; for (const m of meshes) if (m.userData.part === id) { const b = m.geometry.boundingBox, n = b.getSize(new THREE.Vector3()).length(); if (n > best) { best = n; anchors[id] = { m, c: b.getCenter(new THREE.Vector3()) }; } }
       }
       ex = was; place();
-      $('labs').replaceChildren(); wires.replaceChildren(); labs = {};
+      $('labs').replaceChildren(); wires.replaceChildren(); labs = {}; slabs = {};
       for (const id in anchors) {
         const line = document.createElementNS(NS, 'path'), dot = document.createElementNS(NS, 'circle'), nm = el('span', { className: 'nm' }), b = el('button', { type: 'button', className: 'lab', onclick: () => { if (guided() && (id === showing() || id === shownAt())) focus(showing()); else setPart(st.part === id ? null : id); } }, circle(no(id)), nm);
         dot.setAttribute('r', 4); dot.setAttribute('class', 'dot'); wires.append(line, dot); $('labs').append(b);
         b.onpointerenter = e => { if (e.pointerType === 'mouse') { hover = id; sync(); } }; b.onpointerleave = () => { if (hover === id) { hover = null; sync(); } };
         labs[id] = { b, nm, line, dot, side: 0 };
       }
+      for (const s of systems() || []) {
+        const line = document.createElementNS(NS, 'path'), dot = document.createElementNS(NS, 'circle'), nm = el('b'), sub = el('span'), b = el('button', { type: 'button', className: 'lab sys', hidden: true, onclick: () => { const typed = document.activeElement === b; solo(s.id); if (typed) $('solo').focus({ preventScroll: true }); } }, nm, sub);
+        dot.setAttribute('r', 4); dot.setAttribute('class', 'dot'); line.style.display = dot.style.display = 'none'; wires.append(line, dot); $('labs').append(b);
+        b.onpointerenter = e => { if (e.pointerType === 'mouse') { hoverSys = s; sync(); } }; b.onpointerleave = () => { if (hoverSys === s) { hoverSys = null; sync(); } };
+        slabs[s.id] = { s, b, nm, sub, line, dot, side: 0 };
+      }
+    }
+    // How close the reader is: 0 = far, the machine only; 1 = its systems; 2 = the parts in view. Each step has a dead band, so nothing flickers at the edge.
+    let level = 1, hoverSys = null, home = 230; // home = margin the system names need
+    const NEAR = [.6, .72], FAR = [1.45, 1.3];
+    function closeness() {
+      // Steps with two marked places leave wider margins behind.
+      if (!moved && !alone && gutter !== home) { gutter = home; frameAll(); kick(); }
+      const f = fit(null, home), r = cam.position.distanceTo(orbit.target) / f; orbit.maxDistance = Math.max(400, f * 1.6);
+      level = alone ? 2 : level === 2 ? (r > FAR[0] ? 0 : r > NEAR[1] ? 1 : 2) : level === 0 ? (r < NEAR[0] ? 2 : r < FAR[1] ? 1 : 0) : r < NEAR[0] ? 2 : r > FAR[0] ? 0 : 1;
     }
     let pins = false;
     function labels() {
-      const one = inStep(), shown = [], cx = W / 2, cur = showing();
+      const one = inStep(), shown = [], cx = W / 2, cur = showing(), zoomable = systems() && !narrow.matches && !one, layered = zoomable && tags === 'line';
+      if (zoomable) closeness(); else level = 1;
       // Names stand in the margins only while the drawing leaves them free. Zoomed in, numbers sit on the parts instead.
       let lo = 1e9, hi = -1e9; corners(p => { p.project(cam); if (p.z < 1) { const x = (p.x + 1) / 2 * W; lo = Math.min(lo, x); hi = Math.max(hi, x); } });
-      const slack = pins ? 12 : -14; pins = narrow.matches || tags !== 'line' || lo < gutter - 16 + slack || hi > W - gutter + 16 - slack;
-      const two = apart(); $('view').classList.toggle('two', two && W < 560); $('view').classList.toggle('pins', pins); wires.classList.toggle('hov', !!hover && hover !== cur);
+      const slack = pins ? 12 : -14; pins = !layered && (narrow.matches || tags !== 'line' || lo < gutter - 16 + slack || hi > W - gutter + 16 - slack); $('view').classList.toggle('near', !!layered && level === 2);
+      const two = apart(); $('view').classList.toggle('two', two && W < 560); $('view').classList.toggle('pins', pins); wires.classList.toggle('hov', !!hoverSys && layered && level === 1 || !!hover && hover !== cur);
       for (const id in labs) {
         const L = labs[id], on = id === cur, saw = !on && id === shownAt(), hot = id === hover && !on, inside = P().hidden.includes(id) && ex < .35 && !st.xray;
         v.copy(anchors[id].c).applyMatrix4(anchors[id].m.matrixWorld).project(cam); L.x = (v.x + 1) / 2 * W; L.y = (1 - v.y) / 2 * Hh;
-        const inView = v.z < 1 && L.x > 0 && L.x < W && L.y > 0 && L.y < Hh, show = inView && (on || saw || hot || !one && !inside && tags !== 'off');
+        const inView = v.z < 1 && L.x > 0 && L.x < W && L.y > 0 && L.y < Hh, show = inView && (!alone || alone.ids.includes(id)) && (on || saw || hot || !one && (!inside || !!alone) && tags !== 'off' && (!layered || level === 2));
         L.b.hidden = !show; L.line.style.display = L.dot.style.display = show ? '' : 'none'; if (!show) { L.side = 0; continue; }
         L.dot.style.display = pins && !on && !saw && !hot ? 'none' : ''; const text = tagOf(id); if (L.text !== text) { const cut = text === pn(id) ? 0 : text.length - pn(id).length - 3; // the part's name, with the dot before it, is dropped where space is short
           L.text = text; L.nm.replaceChildren(text.slice(0, cut), el('span', { className: cut ? 'pt' : '', textContent: text.slice(cut) })); L.b.setAttribute('aria-label', text); L.w = 0; }
         L.b.setAttribute('aria-pressed', on); L.b.classList.toggle('hot', hot); L.b.classList.toggle('saw', saw); L.line.setAttribute('class', on ? 'on' : saw || hot ? 'hot' : '');
         L.big = on || saw || hot; shown.push(L);
       }
-      for (const L of shown) { const key = [L.big, pins, two, W < 560].join(); if (!L.w || L.key !== key) { L.w = L.b.offsetWidth; L.key = key; } }
+      // One name per system, with its parts underneath, while the whole machine is in view.
+      const byName = [];
+      for (const id in slabs) {
+        const L = slabs[id], a = anchors[L.s.parts[0]], hot = hoverSys === L.s; v.copy(a.c).applyMatrix4(a.m.matrixWorld).project(cam); L.x = (v.x + 1) / 2 * W; L.y = (1 - v.y) / 2 * Hh;
+        const show = layered && level === 1 && v.z < 1 && L.x > 0 && L.x < W && L.y > 0 && L.y < Hh; L.b.hidden = !show; L.line.style.display = L.dot.style.display = show ? '' : 'none'; if (!show) { L.side = 0; continue; }
+        const text = L.s[st.lang]; if (L.text !== text) { const list = L.s.parts.map(pn).join(st.lang === 'zh' ? '、' : ', '); L.text = text; L.nm.textContent = text; L.sub.textContent = list; L.b.setAttribute('aria-label', t('solo') + (st.lang === 'zh' ? '：' : ': ') + text + (st.lang === 'zh' ? '（' + list + '）' : ' (' + list + ')')); L.w = 0; }
+        L.b.classList.toggle('hot', hot); L.line.setAttribute('class', hot ? 'hot' : ''); byName.push(L);
+      }
+      for (const L of [...shown, ...byName]) { const key = [L.big, pins, two, W < 560].join(); if (!L.w || L.key !== key) { L.w = L.b.offsetWidth; L.key = key; } }
       const put = (L, x, y) => { L.b.style.transform = `translate(${x.toFixed(1)}px,${(y - L.b.offsetHeight / 2).toFixed(1)}px)`; L.dot.setAttribute('cx', L.x); L.dot.setAttribute('cy', L.y); };
       if (pins) {
         // Numbers sit on the parts and are pushed apart until none overlap. The picked part's name stands just beside it.
@@ -490,14 +532,23 @@
         small.forEach(L => { const x = Math.max(4, Math.min(W - L.w - 4, L.u - 16)), y = Math.max(18, Math.min(Hh - 18, L.v)); put(L, x, y); L.line.setAttribute('d', `M${x + 16} ${y}L${L.x} ${L.y}`); });
         return;
       }
-      const room = Math.ceil(Math.max(120, ...shown.map(L => L.w)) + 40); if ((!one || apart()) && Math.abs(room - gutter) > 6) { gutter = room; if (!moved) { frameAll(); kick(); } }
-      const cap = Math.max(1, Math.floor((Hh - 16) / 34));
+      // With system names in the margins, a picked part's own name stands beside the part.
+      const col1 = layered && level < 2 ? byName : shown;
+      $('view').classList.toggle('over', col1 !== shown); if (col1 !== shown) for (const L of shown) { const y = L.y > 76 ? L.y - 52 : L.y + 52, x = Math.max(8, Math.min(W - L.w - 8, L.x - L.w / 2)); L.side = 0; put(L, x, y); L.line.setAttribute('d', `M${Math.max(x + 18, Math.min(x + L.w - 18, L.x))} ${y}L${L.x} ${L.y}`); }
+      margins(col1, one, cx, put);
+    }
+    // Names in two columns, left and right, each with a line to its part.
+    function margins(shown, one, cx, put) {
+      const sys = !!shown.length && !!shown[0].s, tall = sys ? Math.max(...shown.map(L => L.b.offsetHeight)) + 10 : 34, set = sys || !alone && level === 1;
+      const room = Math.ceil(Math.max(120, ...shown.map(L => L.w)) + 40); if (shown.length && set && (!one || apart()) && Math.abs(room - gutter) > 6) { gutter = room; if (!moved) { frameAll(); kick(); } }
+      if (sys) home = gutter;
+      const cap = Math.max(1, Math.floor((Hh - 16) / tall));
       for (const L of shown) if (!L.side || Math.abs(L.x - cx) > 24) L.side = L.x < cx ? -1 : 1;
       for (const s of [-1, 1]) { const col = shown.filter(L => L.side === s).sort((a, b) => Math.abs(a.x - cx) - Math.abs(b.x - cx)); while (col.length > cap || col.length > shown.length * .62 + 1) { col.shift().side = -s; if (shown.filter(L => L.side === -s).length >= cap) break; } }
       for (const s of [-1, 1]) {
         const col = shown.filter(L => L.side === s).sort((a, b) => a.y - b.y); if (!col.length) continue;
-        const gap = Math.min(42, (Hh - 40) / Math.max(1, col.length - 1)), ys = []; let y = 20;
-        for (const L of col) { ys.push(Math.max(y, L.y)); y = ys[ys.length - 1] + gap; } y = Hh - 20; for (let i = ys.length; i--;) { ys[i] = Math.min(ys[i], y); y = ys[i] - gap; }
+        const gap = Math.min(tall + 8, (Hh - 40) / Math.max(1, col.length - 1)), edge = tall / 2 + 3, ys = []; let y = edge;
+        for (const L of col) { ys.push(Math.max(y, L.y)); y = ys[ys.length - 1] + gap; } y = Hh - edge; for (let i = ys.length; i--;) { ys[i] = Math.min(ys[i], y); y = ys[i] - gap; }
         const wide = Math.max(...col.map(L => L.w)), x = L => s < 0 ? 24 : W - 24 - wide, from = L => s < 0 ? x(L) + L.w + 2 : x(L) - 2, elbow = s < 0 ? 24 + wide + 12 : W - 24 - wide - 12;
         // Every line leaves its name level, then runs straight to the part. Two neighbours that would cross trade places.
         const cross = (a, ya, b, yb) => { const o = (px, py, qx, qy, rx, ry) => Math.sign((qx - px) * (ry - py) - (qy - py) * (rx - px)); return o(elbow, ya, a.x, a.y, elbow, yb) !== o(elbow, ya, a.x, a.y, b.x, b.y) && o(elbow, yb, b.x, b.y, elbow, ya) !== o(elbow, yb, b.x, b.y, a.x, a.y); };
@@ -507,35 +558,54 @@
     }
     function sync() {
       for (const m of meshes) {
-        const id = m.userData.part, u = m.material.userData, sel = id === showing(), ghost = st.xray && (showing() ? !sel && id !== shownAt() : P().ghost.includes(id));
-        const op = ghost ? Math.min(u.o, showing() ? .14 : .16) : u.o;
+        const id = m.userData.part, u = m.material.userData, sel = id === showing(), off = alone && !alone.ids.includes(id), ghost = off || !alone && st.xray && (showing() ? !sel && id !== shownAt() : P().ghost.includes(id));
+        const op = off ? Math.min(u.o, .05) : ghost ? Math.min(u.o, showing() ? .14 : .16) : u.o;
         if (m.material.transparent !== (ghost || u.t)) { m.material.transparent = ghost || u.t; m.material.needsUpdate = true; }
         m.material.opacity = op; m.material.depthWrite = !ghost; m.castShadow = !ghost;
-        const lit = sel || id === hover; m.material.emissive.setHex(lit ? 0x0c7f92 : u.e); m.material.emissiveIntensity = lit ? (sel ? .75 : .4) : u.ei;
+        const picked = sel && !(alone && alone.key === 'part'), lit = picked || !off && (id === hover || hoverSys && hoverSys.parts.includes(id)); m.material.emissive.setHex(lit ? 0x0c7f92 : u.e); m.material.emissiveIntensity = lit ? (picked ? .75 : .4) : u.ei;
       }
       kick();
     }
     function pick(e) {
       const r = renderer.domElement.getBoundingClientRect(); ray.setFromCamera({ x: (e.clientX - r.left) / r.width * 2 - 1, y: 1 - (e.clientY - r.top) / r.height * 2 }, cam);
       // In see-through mode the ghosted housing must not block clicks on what is inside.
-      const h = ray.intersectObjects(st.xray ? meshes.filter(m => !P().ghost.includes(m.userData.part)) : meshes, false)[0]; return h ? h.object.userData.part : null;
+      const h = ray.intersectObjects(alone ? meshes.filter(m => alone.ids.includes(m.userData.part)) : st.xray ? meshes.filter(m => !P().ghost.includes(m.userData.part)) : meshes, false)[0]; return h ? h.object.userData.part : null;
     }
     let down = null;
     renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; want = null; moved = true; });
     renderer.domElement.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) { const id = pick(e); if (id) setPart(id); } down = null; });
     renderer.domElement.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || e.buttons) return; const id = pick(e); if (id !== hover) { hover = id; renderer.domElement.style.cursor = id ? 'pointer' : 'grab'; sync(); } });
     renderer.domElement.addEventListener('pointerleave', () => { if (hover) { hover = null; sync(); } });
-    renderer.domElement.addEventListener('wheel', () => { want = null; moved = true; }, { passive: true });
+    renderer.domElement.addEventListener('wheel', e => { want = null; moved = true; if (systems() && !narrow.matches) towards(e); }, { passive: true });
+    // Zooming in goes towards what is under the pointer; zooming out drifts back to the middle, so the whole machine is always found again.
+    function towards(e) {
+      const r = renderer.domElement.getBoundingClientRect(), eye = cam.position.clone().sub(orbit.target), len = eye.length(), move = new THREE.Vector3();
+      if (e.deltaY < 0) {
+        if (len <= orbit.minDistance + .01) return;
+        ray.setFromCamera({ x: (e.clientX - r.left) / r.width * 2 - 1, y: 1 - (e.clientY - r.top) / r.height * 2 }, cam);
+        const n = eye.clone().normalize(), p = ray.ray.intersectPlane(new THREE.Plane().setFromNormalAndCoplanarPoint(n, orbit.target), new THREE.Vector3()); if (!p) return;
+        // Never away from the machine itself.
+        move.copy(box3.setFromObject(root).clampPoint(p, new THREE.Vector3())).sub(orbit.target).multiplyScalar(.05);
+      } else if (e.deltaY > 0) move.copy(mid(alone && alone.ids)).sub(orbit.target).multiplyScalar(1 / Math.max(1, Math.log(fit(alone && alone.ids) / len) / -Math.log(.95)));
+      orbit.target.add(move); cam.position.add(move); cam.updateMatrixWorld(); kick();
+    }
+    // Names lie over the drawing; turning the wheel on one still zooms.
+    $('labs').addEventListener('wheel', e => { e.preventDefault(); renderer.domElement.dispatchEvent(new WheelEvent('wheel', e)); }, { passive: false });
     orbit.addEventListener('change', kick);
     // Until the reader turns or zooms the drawing, it is re-framed whenever the space for it changes.
     let moved = false, autoX = false;
-    const frameAll = () => { const near = showing() && inStep() && !apart(); want = { id: near ? showing() : null, dist: () => fit() * (near ? .8 : 1), dir: want && want.dir }; };
+    const soloWant = () => { const only = alone.ids.length === 1 && alone.ids[0], w = { ids: alone.ids, dist: () => Math.max(fit(alone.ids) * 1.1, fit() * .4), dir: P().rear.includes(only) ? new THREE.Vector3(.75, .35, -1).normalize() : cam.position.z < orbit.target.z ? dir : want && want.dir }; return w; };
+    const frameAll = () => { if (alone) { want = soloWant(); return; } const near = showing() && inStep() && !apart(); want = { id: near ? showing() : null, dist: () => fit() * (near ? .8 : 1), dir: want && want.dir }; };
     const size = () => { W = box.clientWidth; Hh = box.clientHeight; if (!W || !Hh) return; renderer.setSize(W, Hh, false); cam.aspect = W / Hh; cam.updateProjectionMatrix(); if (!moved) frameAll(); kick(); };
     const ro = new ResizeObserver(size); size(); ro.observe(box);
-    function focus(id) {
-      moved = false;
+    function focus(id, force) {
+      if (alone) { if (force) { moved = false; want = soloWant(); } return sync(); }
+      // Zoomed in by hand: picking something that is already in sight does not throw the reader back out.
+      const stay = !force && systems() && moved && level === 2 && !inStep() && !narrow.matches && (!id || labs[id] && !labs[id].b.hidden);
+      if (!stay) moved = false;
       if (id && P().hidden.includes(id) && st.ex < 40 && !st.xray) st.xray = autoX = true; else if (autoX && !P().hidden.includes(id)) st.xray = autoX = false;
       $('xray').setAttribute('aria-pressed', st.xray);
+      if (stay) return sync();
       const far = id && P().far.includes(id);
       const near = id && inStep() && !apart(); // with two places marked, both have to stay in sight
       want = { id: near ? id : null, dist: () => near ? fit() * (far ? .92 : narrow.matches ? .82 : .68) : fit(), dir: P().rear.includes(id) ? new THREE.Vector3(.75, .35, -1).normalize() : (id === null || cam.position.z < orbit.target.z) ? dir : null };
@@ -544,7 +614,7 @@
     // The drawing as the reader sees it, to come back to later. If it was framed by the app it is framed again, since the space may differ.
     const view = () => { const off = cam.position.clone().sub(orbit.target); return { own: moved, at: want && want.at || orbit.target.clone(), len: want ? want.dist() : off.length(), dir: want && want.dir || off.normalize(), ex: st.ex, xray: st.xray, autoX }; };
     function restore(s) {
-      st.ex = s.ex; st.xray = s.xray; autoX = s.autoX; $('explode').value = st.ex; focus(showing());
+      st.ex = s.ex; st.xray = s.xray; autoX = s.autoX; $('explode').value = st.ex; focus(showing(), true);
       if (s.own) { moved = true; st.xray = s.xray; autoX = s.autoX; $('xray').setAttribute('aria-pressed', st.xray); want = { at: s.at, dist: () => s.len, dir: s.dir }; } else want.dir = s.dir;
       sync();
     }
@@ -552,7 +622,7 @@
     $('msg').hidden = true;
     // Slider moves also re-frame the whole machine unless a part is in focus.
     $('explode').addEventListener('input', () => { frameAll(); kick(); });
-    return { build(fresh) { load(); hover = null; anchor(); if (fresh) { ex = 0; autoX = false; orbit.target.copy(mid()); cam.position.copy(orbit.target).addScaledVector(dir, fit()); } place(); if (fresh) focus(showing()); else sync(); }, sync, focus, view, restore, screen: id => { const c = centre(id).project(cam), r = renderer.domElement.getBoundingClientRect(); return [r.left + (c.x + 1) / 2 * W, r.top + (1 - c.y) / 2 * Hh]; }, pickAt: (x, y) => pick({ clientX: x, clientY: y }), idle: () => !pending };
+    return { build(fresh) { load(); hover = hoverSys = null; level = 1; anchor(); if (fresh) { ex = 0; autoX = false; orbit.target.copy(mid()); cam.position.copy(orbit.target).addScaledVector(dir, fit()); } place(); if (fresh) focus(showing()); else sync(); }, sync, focus, view, restore, screen: id => { const c = centre(id).project(cam), r = renderer.domElement.getBoundingClientRect(); return [r.left + (c.x + 1) / 2 * W, r.top + (1 - c.y) / 2 * Hh]; }, pickAt: (x, y) => pick({ clientX: x, clientY: y }), idle: () => !pending, level: () => level };
   }
 
   function boot(d) {
