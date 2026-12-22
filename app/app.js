@@ -95,7 +95,7 @@
   // In a guided check two places matter: where the problem shows (what the reader picked, or else the place the symptom is about) and
   // the part being checked now. They are kept apart because the first is seldom the cause.
   const shownAt = () => { const f = guided(); return f ? st.spot || f.seen[0] : null; }, seenAs = () => st.spot ? t('guide').seen : flow().seen[1 + li()];
-  const showing = () => st.view === 'entry' && st.show || shownAt() || st.part, apart = () => !!shownAt() && shownAt() !== showing();
+  const showing = () => ['entry', 'works'].includes(st.view) && st.show || shownAt() || st.part, apart = () => !!shownAt() && shownAt() !== showing();
   const tagOf = id => { const now = st.view === 'entry' && id === showing(); return guided() && (now || id === shownAt()) ? [id === shownAt() && seenAs(), now && t('guide').now].filter(Boolean).join(' + ') + ' · ' + pn(id) : pn(id); };
   // views[0] = the drawing as it was before the steps opened, views[n] = as it was at guided check n. Going back puts it back.
   // Looking at one part, or one system of parts, alone: { key: 'part' or a system id, ids }. The view from before is kept and put back.
@@ -166,7 +166,7 @@
     box.setAttribute('aria-label', t('findm')); $('menu').replaceChildren(box, any, ...groups, none);
   }
   function shut(back) { if ($('menu').hidden) return; $('menu').hidden = true; $('swap').setAttribute('aria-expanded', 'false'); if (back) $('swap').focus(); }
-  function stopWeb() { run++; if (ctl) { ctl.abort(); ctl = null; } }
+  function stopWeb() { run++; V.stop(); if (ctl) { ctl.abort(); ctl = null; } }
   function lookup() {
     // A part the app picked while showing an earlier answer says nothing about this question.
     if (st.auto) { st.part = null; st.auto = false; }
@@ -201,6 +201,17 @@
   const altBox = () => { if (!st.alt) return null; const { cat: c, ids } = st.alt, api = PACKS[c].api, kb = api.kbFor((kept[c] || [])[1] || '');
     return el('div', {}, el('h2', { textContent: t(st.alt.solid ? 'crosst' : 'crossg')[c] }), el('div', { className: 'pick' }, ...ids.map(id => kb.find(e => e.id === id)).filter(Boolean).map(e => el('button', { type: 'button', onclick: () => openAlt(c, e.id) }, shot(c, e.id), el('span', { className: 'name', textContent: e[st.lang][0] }), el('span', { className: 'where', textContent: api.PARTS[e.parts[0]][li()] }))))); };
   function openEntry(id) { stopWeb(); if (guided() && take()) return showStop(); if (stopped()) return draw(); if (!inStep()) keepView(0); st.id = id; st.step = 0; st.trail = []; st.notes = []; st.draft = ''; st.view = 'entry'; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } draw(); }
+
+  // How a machine works, and what would change if something failed (works.js). What is simulated stays in st.work and never reaches a check or its record.
+  const K = window.AtlasWorks, V = window.AtlasWorksView, modes = () => st.cat === 'coffee' ? K.modesOf(st.model) : [];
+  function openWorks(mode) { stopWeb(); if (stopped()) return draw(); endSolo(); const at = st.part ? K.modeOf(st.model, mode).steps.findIndex(s => s.part === st.part) : 0; keepView(0); st.view = 'works'; st.work = { mode, at: Math.max(0, at), fault: null }; draw(); $('back').focus({ preventScroll: true }); $('scroll').scrollTop = 0; if (narrow.matches) reveal(); }
+  function closeWorks() { V.stop(); Object.assign(st, { view: 'list', work: null, show: null }); draw(); backView(0); const b = $('out').querySelector('.wk-open button'); b && b.focus({ preventScroll: true }); }
+  const worksBox = () => { if (st.cat !== 'coffee') return null; const w = V.T[st.lang], list = st.model ? modes().map(m => { const b = btn(w.modes[m], () => openWorks(m)); b.dataset.works = m; return b; }) : [btn(w.pick, () => $('swap').click())]; return list.length ? el('div', { className: 'chips wk-open' }, ...list) : null; };
+  function drawWorks(o) {
+    V.draw(o, { ...st.work, lang: st.lang, model: st.model, el, svg, sources: A().S, back: closeWorks, has: id => KB().some(e => e.id === id), open: id => { st.work = null; openEntry(id); },
+      save: (w, again) => { st.work = w; if (again) { draw(); const b = $('out').querySelector('[data-mode=' + w.mode + ']'); b && b.focus({ preventScroll: true }); } },
+      show: id => { const p = partsOf(mod()).includes(id) ? id : null; if (p === st.show) return; st.show = p; aimed = st.cat + showing() + false; if (scene3) { scene3.focus(showing()); scene3.sync(); } } });
+  }
 
   // A drawing of the problem as the reader sees it, so it can be found without knowing any names.
   const drawn = (html, cls) => { const s = html && el('template', { innerHTML: html }).content.firstChild; return s ? el('span', { className: cls, ariaHidden: 'true' }, s) : null; }, shot = (c, id, right) => drawn(L.look(c, seen(c, id), right), 'shot');
@@ -282,13 +293,14 @@
       if (alt) return o.append(el('p', { textContent: t('guesst') }), alt);
       return o.append(el('h2', { textContent: t('nothing') }), el('p', { textContent: t('nothingt') }), listOf(common()));
     }
+    if (st.view === 'works') return drawWorks(o);
     if (st.view === 'need') return o.append(el('p', { textContent: t('need') }));
     if (st.view === 'list') {
       const ids = st.part ? search('', st.part, KB()).hits.map(h => h.e.id) : common();
-      if (st.part) return o.append(...[el('h2', { textContent: pn(st.part) }), L.about(st.cat, st.part, li()) && el('p', { textContent: L.about(st.cat, st.part, li()) }), ids.length && el('h2', { textContent: t('common') }), ids.length && listOf(ids)].filter(Boolean));
+      if (st.part) return o.append(...[worksBox(), el('h2', { textContent: pn(st.part) }), L.about(st.cat, st.part, li()) && el('p', { textContent: L.about(st.cat, st.part, li()) }), ids.length && el('h2', { textContent: t('common') }), ids.length && listOf(ids)].filter(Boolean));
       // Warning lights are picked by their symbol. Everything else is one tap further, so nothing depends on finding the right words.
       const has = id => KB().some(e => e.id === id), lamps = st.cat === 'car' ? L.LAMPS.filter(has) : [], top = ids.filter(id => !lamps.includes(id)), rest = KB().map(e => e.id).filter(id => !lamps.includes(id) && !top.includes(id));
-      return o.append(...[lamps.length && el('h2', { textContent: t('lampq') }), lamps.length && listOf(lamps, openEntry, 'lamps'), el('h2', { textContent: t('all') }), listOf(top),
+      return o.append(...[worksBox(), lamps.length && el('h2', { textContent: t('lampq') }), lamps.length && listOf(lamps, openEntry, 'lamps'), el('h2', { textContent: t('all') }), listOf(top),
         rest.length && el('details', { className: 'every', open: !!st.every, ontoggle: x => { st.every = x.target.open; } }, el('summary', { textContent: t('every') + (st.lang === 'zh' ? '（还有 ' + rest.length + ' 个）' : ' (' + rest.length + ' more)') }), listOf(rest))].filter(Boolean));
     }
     if (st.view === 'entry' || st.view === 'solved' || st.view === 'hand') {
@@ -390,9 +402,9 @@
     if (sys) $('note').textContent = t('note') + (st.lang === 'zh' ? '' : ' ') + t('sysn'); $('part').ariaLabel = t('pick');
     if (!inStep()) st.spot = st.auto ? null : st.part;
     // While steps are shown, the drawing follows the part the current step talks about.
-    const fl = st.view === 'entry' && flow(); st.show = fl ? fl.nodes[F.walk(fl, st.trail).at].part : st.view === 'entry' ? G.part(entry().zh[2][st.step], st.cat, partsOf(mod()), entry().parts) : null;
+    const fl = st.view === 'entry' && flow(); st.show = fl ? fl.nodes[F.walk(fl, st.trail).at].part : st.view === 'entry' ? G.part(entry().zh[2][st.step], st.cat, partsOf(mod()), entry().parts) : st.view === 'works' ? st.show : null;
     if (st.view === 'web') $('out').textContent = ''; else drawOut();
-    const step = inStep(), was = document.body.classList.contains('step'); document.body.classList.toggle('step', step); $('ask').hidden = step;
+    const step = inStep(), was = document.body.classList.contains('step'); document.body.classList.toggle('step', step); $('ask').hidden = step || st.view === 'works'; $('out').setAttribute('aria-live', st.view === 'works' ? 'off' : 'polite');
     if (step !== was) { $('scroll').scrollTop = 0; if (narrow.matches && step) scrollTo(0, 0); }
     const aim = st.cat + showing() + step; if (scene3 && aim !== aimed) { aimed = aim; scene3.focus(showing()); }
     if (scene3) scene3.sync(); else if (failed) $('msg').textContent = t('noload');
@@ -644,7 +656,7 @@
   function boot(d) {
     // English unless the reader has switched. The older 'atlas-lang' key was saved without a choice, so it is ignored.
     try { st.lang = localStorage.getItem('atlas-language') === 'zh' ? 'zh' : 'en'; const c = location.hash === '#cars' ? 'car' : localStorage.getItem('atlas-cat'); if (PACKS[c]) st.cat = c; } catch (x) { }
-    if (d && d.st) { Object.assign(st, d.st); if (!PACKS[st.cat]) st.cat = 'coffee'; if (st.view === 'web') st.view = 'list'; if (!mod()) st.model = st.brand = ''; if ((st.id && !entry()) || (st.part && !partsOf(mod()).includes(st.part))) Object.assign(st, { id: null, part: null, view: 'list' }); $('q').value = st.q; }
+    if (d && d.st) { Object.assign(st, d.st); if (!PACKS[st.cat]) st.cat = 'coffee'; if (st.view === 'web') st.view = 'list'; if (!mod()) st.model = st.brand = ''; if (st.view === 'works' && !(st.work && modes().includes(st.work.mode))) st.view = 'list'; if ((st.id && !entry()) || (st.part && !partsOf(mod()).includes(st.part))) Object.assign(st, { id: null, part: null, view: 'list' }); $('q').value = st.q; }
     try { scene3 = start3D(); window.atlas3d = scene3; } catch (x) { failed = true; console.error(x); $('tools').hidden = true; }
     draw(); if (scene3 && showing()) scene3.focus(showing());
   }
