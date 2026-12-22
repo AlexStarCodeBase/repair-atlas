@@ -32,7 +32,7 @@ for f in tests/*.test.js; do node "$f"; done
 - `app/cars-kb.js`, `app/cars-models.js`, `app/cars-model.js`: the same for cars
 - `app/match.js`: finds answers by meaning when the exact words do not match; the reader always picks
 - `app/steps.js`: turns each step into a picture, short lines and the part to light up, without changing the words
-- `app/flows.js`: guided checks that ask one question at a time: weak steam on all 19 coffee machines, no water on 16. A model is added only when its own manual or its maker's help pages list the causes
+- `app/flows.js`: guided checks that ask one question at a time: weak steam on all 19 coffee machines, no water on 16, leaks on 16. A model is added only when its own manual or its maker's help pages list the causes
 - `app/cars-flows.js`: the guided check for a car that will not start, on 32 of the 38 cars. Gas or 12 V battery only; anything beyond owner steps goes to a shop
 - `app/relations.js`: why a check looks at a part, with the manual page that says so
 - `app/works.js`, `app/works-view.js`, `app/works.css`: how a machine works, step by step, and a "what if" simulation next to it, for the 14 coffee machines whose manuals we could check. Pipes inside are never drawn, and a simulation stops where the manual says nothing

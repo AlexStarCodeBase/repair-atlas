@@ -7,8 +7,8 @@ for (const [key, f] of Object.entries(F.FLOWS)) {
   ok(parts.includes(f.seen[0]) && f.seen[1] && f.seen[2], key, 'place where the symptom shows');
   for (const [k, x] of Object.entries(f.nodes)) {
     ok(parts.includes(x.part), k, 'part not on machine'); ok(X.D[x.pic], k, 'no drawing'); ok(!x.from && x.why.length && F.whyOf(f, k).every(w => w && A.S[w.src] && parts.includes(w.from) && parts.includes(w.to)), key, k, 'no checked link for this manual'); ok(!x.list || kb.find(e => e.id === x.list), k, 'list');
-    ok(x.zh.length === 2 && x.en.length === 2, k, 'text'); ok(new Set(x.to.map(o => o[0])).size === x.to.length && x.to.length <= 3, k, 'answers');
-    ok(x.to.every(o => o[1] && o[2] && (f.nodes[o[3]] || ['solved', 'hand'].includes(o[3]))), k, 'answer leads nowhere');
+    ok(x.zh.length === 2 && x.en.length === 2, k, 'text'); ok(new Set(x.to.map(o => o[0])).size === x.to.length && x.to.length <= (x.shots ? 4 : 3) && (!x.shots || x.to.every(o => X.D[x.shots[o[0]]])), k, 'answers');
+    ok(x.to.every(o => o[1] && o[2] && (f.nodes[o[3]] || ['solved', 'hand', 'stop'].includes(o[3]) || o[3].startsWith('goto:') && kb.some(e => 'goto:' + e.id === o[3]))), k, 'answer leads nowhere');
     ok(x.to.every(o => !o[4] || o[4].length === 2), k, 'note text');
     // Every question can be answered "not sure", and only something that was tried can be the fix.
     if (x.kind === 'ask') ok(x.to.some(o => o[0] === 'unsure') && x.to.every(o => o[3] !== 'solved'), k, 'question needs "not sure" and cannot end as fixed');
@@ -46,6 +46,16 @@ const a = F.flowOf('anna', 'noflow'); ok(F.walk(a, [['gauge', 'high']]).at === '
 ok(['silvia', 'appartamento', 'ec685'].every(m => !F.flowOf(m, 'noflow')), 'no-water check without a manual that covers it');
 // Machines that must be descaled by a technician are never told to do it in a check.
 ok(['marax', 'bianca', 'mini'].every(m => ['noflow', 'steam'].every(p => !Object.values(F.flowOf(m, p).nodes).some(n => n.list === 'descale'))), 'owner sent to descale');
+// Leaks. Water near the plug stops the check before anything is touched, and a machine is included only where its maker names a cause.
+const has = id => COFFEE.MODELS.filter(m => F.flowOf(m.id, id)).map(m => m.id);
+ok(has('gasketleak').length === 15 && ['silvia', 'marax', 'bianca', 'appartamento'].every(m => !has('gasketleak').includes(m)), 'which machines have the handle leak check', has('gasketleak').join());
+ok(has('under').join() === 'bes450,bes500,bes870,bes878,bes880,appartamento,kes6551', 'which machines have the check for water underneath', has('under').join());
+for (const m of has('under')) {
+  const u = F.flowOf(m, 'under'); ok(u.start === 'wet' && ['yes', 'unsure'].every(a => F.walk(u, [['wet', a]]).at === 'stop') && F.walk(u, [['wet', 'no']]).at === 'where', m, 'a wet plug must stop the check first');
+  ok(/拔电/.test(u.nodes.where.zh[0]) && /不要再插电/.test(F.facts(u, [['wet', 'no'], ['where', 'base'], ...Object.keys(u.nodes).filter(k => u.nodes[k].kind === 'do' && ['tank', 'own', 'full', 'hook'].includes(k)).map(k => [k, 'no']), ['paper', 'no']], 0).maybe), m, 'inside leak must end with the machine unplugged');
+}
+ok(F.walk(F.flowOf('bes450', 'under'), [['wet', 'no'], ['where', 'wand']]).at === 'purge' && F.walk(F.flowOf('bes500', 'under'), [['wet', 'no'], ['where', 'wand']]).at === 'goto:wanddrip', 'wand branch');
+ok(has('gasketleak').filter(m => F.flowOf(m, 'gasketleak').nodes.renew).join() === 'bes870,bes880,mini', 'gasket change offered where the maker does not show it');
 // Cars: starting trouble. Every branch ends within the manual's own steps, and cars without a manual that covers it keep the fixed list.
 const NOSTART = CAR.MODELS.filter(m => F.flowOf(m.id, 'nostart')).map(m => m.id);
 ok(NOSTART.length === 32 && ['x3', 'tiguan', 'xc60', 'defender', 'modely', 'r1s'].every(m => !NOSTART.includes(m)), 'which cars have the starting check', NOSTART.length);
