@@ -6,9 +6,10 @@
   // ask = something to look at, do = something to try. An answer is [name, 中文, English, where it leads].
   // from = where the check comes from. note = what an answer suggests; always shown as a possibility, never as a finding.
   // null = the thing it pointed to has been tried and did not help.
+  // seen = where the symptom shows, used until the reader points at a place: part, 中文, English. It is never called the cause.
   const FLOWS = {
     'bes450/noflow': {
-      start: 'tank',
+      start: 'tank', seen: ['group', '不出水的位置', 'No water here'],
       nodes: {
         tank: { kind: 'ask', part: 'tank', pic: 'seat', from: 'BES450', zh: ['水箱里有水，而且压到底了吗？', '水箱要向下压到底，贴紧机身后面。'], en: ['Is there water in the tank, and is it pushed all the way down?', 'It should sit flush against the back of the machine.'],
           to: [[...YES, 'blink'], [...NO, 'fill'], [...DUNNO, 'fill']] },

@@ -4,6 +4,7 @@ let n = 0, bad = 0, paths = 0; const ok = (c, ...x) => { n++; if (!c) { bad++; c
 for (const [key, f] of Object.entries(F.FLOWS)) {
   const [model, id] = key.split('/'), m = A.modelOf(model), kb = A.kbFor(model), parts = A.partsOf(m), used = new Set();
   ok(m && kb.find(e => e.id === id), key, 'no such model or entry');
+  ok(parts.includes(f.seen[0]) && f.seen[1] && f.seen[2], key, 'place where the symptom shows');
   for (const [k, x] of Object.entries(f.nodes)) {
     ok(parts.includes(x.part), k, 'part not on machine'); ok(X.D[x.pic], k, 'no drawing'); ok(A.S[x.from], k, 'no source'); ok(!x.list || kb.find(e => e.id === x.list), k, 'list');
     ok(x.zh.length === 2 && x.en.length === 2, k, 'text'); ok(new Set(x.to.map(o => o[0])).size === x.to.length && x.to.length <= 3, k, 'answers');
