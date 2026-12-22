@@ -155,7 +155,7 @@
     $('sub').textContent = have.join(zh ? '，' : ', '); if (unk.length) from.append(t('unk') + cl + unk.join(and), el('br')); links(); o.append(from);
   }
   // Brands down the left, their models on the right, and a box to narrow a long list. Chinese brand names work too.
-  const ALIAS = { Ford: '福特', Chevrolet: '雪佛兰', Honda: '本田', Ram: '公羊 道奇', Tesla: '特斯拉', Toyota: '丰田', GMC: '吉姆西', Nissan: '日产 尼桑', Lincoln: '林肯', Jeep: '吉普', Dodge: '道奇', Chrysler: '克莱斯勒', Cadillac: '凯迪拉克', Buick: '别克', Hyundai: '现代', Kia: '起亚', Genesis: '捷尼赛思', Lexus: '雷克萨斯 凌志', Acura: '讴歌', Infiniti: '英菲尼迪', Mitsubishi: '三菱', Mazda: '马自达', Subaru: '斯巴鲁', 'Mercedes-Benz': '奔驰 梅赛德斯', BMW: '宝马', MINI: '迷你', Volkswagen: '大众', Volvo: '沃尔沃', 'Land Rover': '路虎', Rivian: '里维安', Breville: '铂富', "De'Longhi": '德龙', Gaggia: '佳吉亚', Rancilio: '兰奇里奥', 'La Marzocco': '辣妈', KitchenAid: '凯膳怡' };
+  const ALIAS = { Ford: '福特', Chevrolet: '雪佛兰', Honda: '本田', Ram: '公羊 道奇', Tesla: '特斯拉', Toyota: '丰田', GMC: '吉姆西', Nissan: '日产 尼桑', Lincoln: '林肯', Jeep: '吉普', Dodge: '道奇', Chrysler: '克莱斯勒', Cadillac: '凯迪拉克', Buick: '别克', Hyundai: '现代', Kia: '起亚', Genesis: '捷尼赛思', Lexus: '雷克萨斯 凌志', Acura: '讴歌', Infiniti: '英菲尼迪', Mitsubishi: '三菱', Mazda: '马自达', Subaru: '斯巴鲁', 'Mercedes-Benz': '奔驰 梅赛德斯', BMW: '宝马', MINI: '迷你', Volkswagen: '大众', Audi: '奥迪', Porsche: '保时捷 波尔舍', Volvo: '沃尔沃', 'Land Rover': '路虎', Rivian: '里维安', Breville: '铂富', "De'Longhi": '德龙', Gaggia: '佳吉亚', Rancilio: '兰奇里奥', 'La Marzocco': '辣妈', KitchenAid: '凯膳怡' };
   function menu() {
     const row = (id, name, full) => { const b = btn(name, () => { shut(true); setModel(id); }); b.setAttribute('aria-pressed', id === st.model); if (full) b.setAttribute('aria-label', full); return b; };
     const by = new Map(); for (const m of A().MODELS.slice().sort((a, b) => a.full.localeCompare(b.full))) by.set(m.brand, [...by.get(m.brand) || [], m]);
@@ -474,12 +474,13 @@
     const aim = st.cat + showing() + step; if (scene3 && aim !== aimed) { aimed = aim; scene3.focus(showing()); }
     if (scene3) scene3.sync(); else if (failed) $('msg').textContent = t('noload');
   }
-  // On a short screen the first step may not fit above the answer buttons. Put its picture beside the words, and if that is
-  // still not enough let the buttons follow the words, so an answer never covers the question it belongs to.
+  // On a short screen the first step may not fit above the answer buttons. Put its picture beside the words, then the way
+  // back beside the title and the words a little smaller. If that is still not enough let the buttons follow the words, so an answer never covers the question it belongs to.
   function fitStep() {
-    const o = $('out'), bar = o.querySelector('.act'), head = o.querySelector('.head'); o.classList.remove('tight'); if (!bar || !head || st.step || st.trail.length || $('scroll').scrollTop) return;
+    const o = $('out'), bar = o.querySelector('.act'), head = o.querySelector('.head'); o.classList.remove('tight', 'snug'); if (!bar || !head || st.step || st.trail.length || $('scroll').scrollTop) return;
     const hides = () => head.getBoundingClientRect().bottom > bar.getBoundingClientRect().top;
-    if (hides()) { o.classList.add('tight'); if (hides()) bar.classList.add('late'); }
+    for (const c of ['tight', 'snug']) if (hides()) o.classList.add(c);
+    if (hides()) bar.classList.add('late');
   }
   let failed = false, aimed = '';
 

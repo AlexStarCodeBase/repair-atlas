@@ -58,15 +58,16 @@ ok(F.walk(F.flowOf('bes450', 'under'), [['wet', 'no'], ['where', 'wand']]).at ==
 ok(has('gasketleak').filter(m => F.flowOf(m, 'gasketleak').nodes.renew).join() === 'bes870,bes880,mini', 'gasket change offered where the maker does not show it');
 // Cars: starting trouble. Every branch ends within the manual's own steps, and cars without a manual that covers it keep the fixed list.
 const NOSTART = CAR.MODELS.filter(m => F.flowOf(m.id, 'nostart')).map(m => m.id);
-ok(NOSTART.length === 32 && ['x3', 'tiguan', 'xc60', 'defender', 'modely', 'r1s'].every(m => !NOSTART.includes(m)), 'which cars have the starting check', NOSTART.length);
+ok(NOSTART.length === 34 && ['x3', 'tiguan', 'xc60', 'defender', 'modely', 'r1s'].every(m => !NOSTART.includes(m)), 'which cars have the starting check', NOSTART.length);
 const c = F.flowOf('camry', 'nostart'); ok(F.walk(c, [['turns', 'turns'], ['fuel', 'yes']]).at === 'flood' && F.walk(c, [['turns', 'no'], ['park', 'no'], ['look', 'dim']]).at === 'jump', 'Camry order');
 ok(!F.facts(c, [['turns', 'no'], ['park', 'no'], ['look', 'dim'], ['jump', 'no']], 0).maybe, 'a flat battery is still suspected after a jump start did not help');
 ok(!F.flowOf('elantra', 'nostart').nodes.flood && !F.flowOf('crv', 'nostart').nodes.hold && !F.flowOf('f150', 'nostart').nodes.hold, 'a step the manual does not give');
 for (const m of NOSTART) { const s = JSON.stringify(F.flowOf(m, 'nostart').nodes); ok(!/制动液|气囊|橙色|油管|喷油|化油器清洁|推车启动|undefined/.test(s), m, 'asks for something owners should not do'); ok(/"list":"jump"/.test(s), m, 'jump steps'); }
-// Cars: tire pressure light. Every car but the Defender, electric ones too, each with what its own manual says clears the light.
-const TPMS = CAR.MODELS.filter(m => F.flowOf(m.id, 'tpms')).map(m => m.id); ok(TPMS.length === 37 && !TPMS.includes('defender'), 'which cars have the tire light check', TPMS.length);
+// Cars: tire pressure light. Every car, electric ones too, each with what its own manual says clears the light.
+const TPMS = CAR.MODELS.filter(m => F.flowOf(m.id, 'tpms')).map(m => m.id); ok(TPMS.length === 40, 'which cars have the tire light check', TPMS.length);
+ok(!/启动键|start button/.test(JSON.stringify(F.flowOf('cayenne', 'nostart').nodes)) && /启动旋钮/.test(JSON.stringify(F.flowOf('cayenne', 'nostart').nodes)), 'the Cayenne has a switch to turn, not a button');
 const w = F.flowOf('camry', 'tpms'); ok(F.walk(w, [['light', 'flash'], ['wheels', 'no']]).at === 'hand' && F.walk(w, [['light', 'steady'], ['look', 'yes']]).at === 'flat' && F.walk(w, [['light', 'steady'], ['look', 'no'], ['gauge', 'no'], ['drive', 'no']]).at === 'reset', 'Camry tire order');
 ok(F.walk(F.flowOf('crv', 'tpms'), [['light', 'steady'], ['look', 'no'], ['gauge', 'yes'], ['fill', 'done']]).at === 'reset' && !F.flowOf('crv', 'tpms').nodes.drive, 'CR-V stores the pressures first');
-ok(['camry', 'rav4', 'corolla', 'tacoma', 'rx350', 'crv', 'civic', 'accord', 'nautilus', 'glc', 'countryman', 'x3', 'tiguan', 'xc60'].sort().join() === TPMS.filter(m => F.flowOf(m, 'tpms').nodes.reset).sort().join(), 'reset only where the manual gives one');
+ok(['camry', 'rav4', 'corolla', 'tacoma', 'rx350', 'crv', 'civic', 'accord', 'nautilus', 'glc', 'countryman', 'x3', 'tiguan', 'xc60', 'q5'].sort().join() === TPMS.filter(m => F.flowOf(m, 'tpms').nodes.reset).sort().join(), 'reset only where the manual gives one');
 for (const m of TPMS) { const f = F.flowOf(m, 'tpms'), s = JSON.stringify(f.nodes); ok(!/制动液|气囊|橙色|油管|undefined|放气到/.test(s), m, 'asks for something owners should not do'); ok(f.nodes.flat.list === 'flat' && f.nodes.flat.to.every(o => o[3] === 'hand'), m, 'a flat tire ends as fixed'); }
 console.log(paths + ' paths, ' + n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);

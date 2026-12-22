@@ -3,7 +3,7 @@
 (function (root) {
   const base = typeof module !== 'undefined' ? require('./kb.js') : root.Atlas;
   const M = typeof module !== 'undefined' ? require('./match.js') : root.AtlasMatch;
-  const HO = 'https://techinfo.honda.com/rjanisis/pubs/OM/AH/A3A02424IOM/enu/details/131240047-', TD = 'https://service.tesla.com/docs/Public/diy/modely/en_us/GUID-', ML = 'https://www.manualslib.com/manual/', TY = 'https://assets.sia.toyota.com/publications/en/om-s/';
+  const HO = 'https://techinfo.honda.com/rjanisis/pubs/OM/AH/A3A02424IOM/enu/details/131240047-', TD = 'https://service.tesla.com/docs/Public/diy/modely/en_us/GUID-', ML = 'https://www.manualslib.com/manual/', Q5 = 'https://www.carmanualsonline.info/audi-q5-2021-owner/', CAY = ML + '2510686/Porsche-Cayenne-2020.html?page=', TY = 'https://assets.sia.toyota.com/publications/en/om-s/';
   const CI = 'https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT202424IOM/enu/details/131229047-', AC = 'https://techinfo.honda.com/rjanisis/pubs/OM/AH/A30A2323IOM/enu/details/131244047-', MO = 'https://vehicleinfo.mopar.com/assets/publications/en-us/', KI = 'https://ownersmanual.kia.com/full_webhelp/NQ5/2024/en_US/topics/', VO = 'https://www.volvocars.com/en-ca/support/car/xc60/';
   const GM = 'https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2023/', CR = HO.replace('131240047-', '');
   const S = {
@@ -98,7 +98,20 @@
     x3low: ['BMW X3 2021 manual: Low tire pressure (ManualsLib)', ML + '2549622/Bmw-X3.html?page=306'], x3set: ['BMW X3 2021 manual: Resetting the tire monitor (ManualsLib)', ML + '2549622/Bmw-X3.html?page=304'],
     lrjump: ['Land Rover Defender 2023 manual: Vehicle battery (third-party copy)', 'https://manual.dot.report/land-rover/defender/2023-land-rover-defender-vehicle-battery-owners-manual'],
     lrwipe: ['Land Rover Defender 2023 manual: Maintenance (third-party copy)', 'https://blownfuse.co/land-rover/defender/2023-land-rover-defender-maintenance-owners-manual/'],
-    lroil: ['Land Rover Defender 2023 manual: Fluid checks (third-party copy)', 'https://manual.dot.report/land-rover/defender/2023-land-rover-defender-fluid-level-checks-owners-manual/']
+    lroil: ['Land Rover Defender 2023 manual: Fluid checks (third-party copy)', 'https://manual.dot.report/land-rover/defender/2023-land-rover-defender-fluid-level-checks-owners-manual/'],
+    lrlug: ['Land Rover Defender 2023 manual: Wheel changing (third-party copy)', 'https://manual.dot.report/land-rover/defender/2023-land-rover-defender-wheel-changing-owners-manual/'],
+    lrspec: ['Land Rover Defender 2023 manual: Technical specifications (third-party copy)', 'https://manual.dot.report/land-rover/defender/2023-land-rover-defender-technical-specifications-owners-manual/'],
+    lrtpms: ['Land Rover Defender 2023 manual: Tire pressure monitoring (third-party copy)', 'https://manual.dot.report/land-rover/defender/2023-land-rover-defender-tire-pressure-monitoring-system-owners-manual/'],
+    lrtire: ['Land Rover Defender 2023 manual: Tires (third-party copy)', 'https://manual.dot.report/land-rover/defender/2023-land-rover-defender-tires-owners-manual/'],
+    x3lug: ['BMW X3 2021 manual: Changing wheels (ManualsLib)', ML + '2549622/Bmw-X3.html?page=313'],
+    vwlug: ['Volkswagen Tiguan 2023 manual: Changing a wheel (third-party copy)', 'https://www.mycarusermanual.com/vw/tiguan/4-door/2023/wheels-and-tires--wheel-change'],
+    q5fluid: ['Audi Q5 2021 manual: Oil, coolant and brake fluid (Car Manuals Online)', Q5 + '26'], q5fuel: ['Audi Q5 2021 manual: Refueling (Car Manuals Online)', Q5 + '25'],
+    q5jump: ['Audi Q5 2021 manual: Wheel bolts and jump-starting (Car Manuals Online)', Q5 + '30'], q5tire: ['Audi Q5 2021 manual: Tire pressure monitoring (Car Manuals Online)', Q5 + '29'],
+    q5start: ['Audi Q5 2021 manual: Starting the engine (Car Manuals Online)', Q5 + '10'], q5key: ['Audi Q5 2021 manual: Vehicle key (Car Manuals Online)', Q5 + '5'], q5wipe: ['Audi Q5 2021 manual: Wiper blades (Car Manuals Online)', Q5 + '7'],
+    cyjump: ['Porsche Cayenne 2020 manual: Emergency starting (ManualsLib)', CAY + '113'], cylug: ['Porsche Cayenne 2020 manual: Changing a wheel (ManualsLib)', CAY + '328'], cyoil: ['Porsche Cayenne 2020 manual: Engine oil (ManualsLib)', CAY + '119'],
+    cypress: ['Porsche Cayenne 2020 manual: Engine oil messages (ManualsLib)', CAY + '300'], cycool: ['Porsche Cayenne 2020 manual: Coolant (ManualsLib)', CAY + '105'], cyfreeze: ['Porsche Cayenne 2020 manual: Approved coolants (ManualsLib)', CAY + '104'], cyheat: ['Porsche Cayenne 2020 manual: Engine temperature messages (ManualsLib)', CAY + '302'],
+    cykey: ['Porsche Cayenne 2020 manual: Key battery (ManualsLib)', CAY + '285'], cystart: ['Porsche Cayenne 2020 manual: Starting the engine (ManualsLib)', CAY + '263'], cywipe: ['Porsche Cayenne 2020 manual: Wiper blades (ManualsLib)', CAY + '334'],
+    cytire: ['Porsche Cayenne 2020 manual: Tire pressure monitoring (ManualsLib)', CAY + '319'], cyset: ['Porsche Cayenne 2020 manual: Tire settings (ManualsLib)', CAY + '320']
   };
 
   const PARTS = {
@@ -222,7 +235,7 @@
     { id: 'enginenoise', parts: ['engine', 'tire', 'exhaust'], src: ['noise', 'aaa'], gas: 1, hot: 1,
       kw: '异响|怪声|发动机响|发动机声音|敲缸|皮带响|吱吱|嗡嗡|咯咯|轰鸣|排气声|排气+大声|转弯+响|转弯+咔|底盘响|strange noise|weird noise|engine noise|knocking|ticking|belt squeal|squeaky belt|rumbl|loud exhaust|exhaust+loud|exhaust+noise|clicking when turning|clicking+turn|humming|noise+engine|noise+hood',
       zh: ['发动机或底盘有异响', '记住声音什么时候出现，比声音本身更有用。', ['发动机有敲击声：停车熄火，等 {wait} 查机油。油位低就补，仍有声音就不要再开。', '启动或开空调时尖叫：多半是皮带老化或松了，预约更换。不要伸手碰皮带。', '转弯时连续咔哒：多半是传动轴球笼磨损，尽快送修。', '车速越快嗡嗡越响：可能是轮胎磨损或轮毂轴承。', '排气声突然变大：排气管可能漏了。车窗打开，尽快维修，废气进入车内很危险。', '用手机录下声音，带去给维修人员听。']],
-      en: ['Strange noise from the engine or underneath', 'When it happens is more useful than how it sounds.', ['Knocking from the engine: stop, switch off, wait {wait} and check the oil. Top up if low. If it still knocks, do not drive.', 'Squeal at start or with the AC on: probably a worn or loose belt. Book a replacement and keep hands clear.', 'Repeated clicking in turns: probably a worn CV joint. Have it fixed soon.', 'Hum that rises with speed: maybe tire wear or a wheel bearing.', 'Exhaust suddenly loud: there may be a leak. Open the windows and repair it soon, because fumes in the cabin are dangerous.', 'Record it on your phone and play it to the technician.']] },
+      en: ['Noise from the engine or below', 'When it happens is more useful than how it sounds.', ['Knocking from the engine: stop, switch off, wait {wait} and check the oil. Top up if low. If it still knocks, do not drive.', 'Squeal at start or with the AC on: probably a worn or loose belt. Book a replacement and keep hands clear.', 'Repeated clicking in turns: probably a worn CV joint. Have it fixed soon.', 'Hum that rises with speed: maybe tire wear or a wheel bearing.', 'Exhaust suddenly loud: there may be a leak. Open the windows and repair it soon, because fumes in the cabin are dangerous.', 'Record it on your phone and play it to the technician.']] },
     { id: 'airfilter', parts: ['airfilter', 'engine'], src: ['rogue', 'gmair'], gas: 1, hot: 1,
       kw: '空气滤芯|空滤|空气滤清器|进气滤芯|加速无力|加速没力|动力不足|没劲|油耗高|费油|engine air filter|air filter|air cleaner|sluggish|no power+accel|lack of power|poor acceleration|gas mileage|fuel economy',
       zh: ['检查和更换发动机空气滤芯', '滤芯太脏会影响进气。动力突然下降可能另有原因。', ['熄火并放凉，打开引擎盖，找到进气管连着的黑色滤芯盒。', '松开卡扣或螺丝，抬起盖子，取出滤芯。', '满是灰尘、树叶或破损就换新的。不要用水洗，也不要用压缩空气吹。', '用湿布擦净盒子内壁，不要让脏东西掉进进气管。', '按原方向装入同型号的新滤芯，盖子扣严。没有滤芯时不要启动发动机。', '换后仍没劲，或故障灯亮，用读码器读故障码并送检。']],
