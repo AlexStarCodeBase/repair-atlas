@@ -112,4 +112,12 @@ ok(without('fill') === list('ram1500 grandcherokee durango pacifica glc') && hot
 const o = F.flowOf('camry', 'overheat'); ok(F.walk(o, [['steam', 'no'], ['off', 'cold'], ['leak', 'no'], ['level', 'low'], ['fill', 'done'], ['restart', 'yes'], ['drive', 'ok']]).at === 'solved' && F.walk(o, [['steam', 'no'], ['off', 'cold'], ['leak', 'no'], ['level', 'ok'], ['restart', 'no']]).at === 'hand', 'Camry overheating order');
 ok(F.walk(F.flowOf('crv', 'overheat'), [['steam', 'no']]).at === 'fan' && F.walk(F.flowOf('f150', 'overheat'), [['steam', 'no']]).at === 'watch', 'keep it running first');
 for (const m of RANGE) { const f = F.flowOf(m, 'range'), s = JSON.stringify(f.nodes); ok(!/发动机|汽油|机油|engine|gasoline/.test(s), m, 'engine advice on an electric car'); ok(F.walk(f, [['warn', 'yes']]).at === 'hand' && F.walk(f, [['warn', 'no'], ['when', 'park']]).at === 'parked' && F.walk(f, [['warn', 'no'], ['when', 'drive']]).at === 'tires', m, 'range order'); }
+// Cars: the AC does not get cold.
+for (const { id: m } of CAR.MODELS) {
+  const f = F.flowOf(m, 'acwarm'), ev = PLUG.includes(m), s = f && JSON.stringify(f.nodes); if (!f) { ok(false, m, 'no AC check'); continue; }
+  ok(F.walk(f, [['air', 'strong'], ['set', 'yes']]).at === 'solved' && F.walk(f, [['air', 'weak']]).at === 'filter' && F.walk(f, [['air', 'none']]).at === 'hand', m, 'AC order');
+  ok(ev ? !f.nodes.gauge && !/发动机|engine/i.test(s) : f.nodes.gauge.to[0][3] === 'goto:overheat' && /通风的地方/.test(f.nodes.set.zh[1]) && /等发动机放凉/.test(f.nodes.front.zh[0]), m, 'hot engine first, or engine advice on an electric car');
+  ok(f.nodes.front.why.includes('cool.service') && f.nodes.front.to[1][3] === 'hand' && !/加注|补充制冷剂|recharge|undefined/i.test(s), m, 'refrigerant is for a technician');
+}
+ok(CAR.MODELS.filter(m => /0°C/.test(F.flowOf(m.id, 'acwarm').nodes.set.zh[1])).map(m => m.id).sort().join() === list('cx5 outback tiguan x3'), 'near freezing only where the manual says so');
 console.log(paths + ' paths, ' + n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);

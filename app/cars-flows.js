@@ -1,9 +1,10 @@
-// Guided checks for cars, added to those in flows.js. There are four: "will not start", "tire pressure light",
-// "check engine light" and "engine overheating". Electric cars have no such engine, so their last two are "does not charge" and "range drops fast". A car is listed only when its own
+// Guided checks for cars, added to those in flows.js. There are five: "will not start", "tire pressure light",
+// "check engine light", "engine overheating" and "AC not cold". Electric cars have no such engine, so those two are "does not charge" and "range drops fast". A car is listed only when its own
 // owner's manual covers the steps; the links with the pages are in relations.js. The order is the same for all of them, and only
 // what the manual says differently is written per car. Nothing here touches brakes, steering, airbags, fuel lines or high voltage.
 (function (root) {
   const F = typeof module !== 'undefined' ? require('./flows.js') : root.AtlasFlows;
+  const LINKS = (typeof module !== 'undefined' ? require('./relations.js') : root.AtlasLinks).LINKS;
   const DUNNO = ['unsure', '不确定', 'Not sure'], WORKS = ['yes', '启动了', 'It started'], STILL = ['no', '还是打不着', 'Still will not start'], BATT = ['12V 电瓶可能没电了', 'the 12 V battery may be flat'];
 
   // key = [中文, 中文, English, English]: how this car starts when it does not find the key.
@@ -202,6 +203,24 @@
     return { start: 'warn', seen: ['hv', '电量在这里', 'Charge is here'], nodes: n };
   }
 
+  // The AC does not get cold. Works on electric cars too; only cars with an engine are asked about the temperature gauge.
+  // recirc / cold = this car's manual says recirculation cools faster / that the AC may stay off near freezing. gas = the link that says too little refrigerant weakens the AC. quit = the manual says to switch off an AC that does not cool.
+  function acool(o) {
+    const n = {}, GAS = ['制冷剂可能漏了，或空调零件坏了', 'a refrigerant leak or a failed AC part'], FAN = ['鼓风机或它的电路有问题', 'a fault in the cabin fan or its circuit'], YES = ['yes', '变凉了', 'It is cold now'];
+    const hot = o.ev ? 'front' : 'gauge', quit = o.quit ? ['还不凉就关掉空调，免得坏得更厉害。', 'If it still does not cool, switch the AC off so that no more damage is done.'] : ['还不凉，就不要自己加制冷剂。', 'If it still does not cool, do not add refrigerant yourself.'];
+    n.air = { kind: 'ask', part: 'cabin', pic: 'vent', shots: { strong: 'airstrong', weak: 'airweak', none: 'airnone', unsure: 'look' }, why: ['cool.filter'], zh: ['把风量开到最大。出风口的风有多大？', '先不管凉不凉，只看风大不大。'], en: ['Turn the fan to its highest setting. How much air comes out of the vents?', 'Never mind the temperature for now. Only judge how strong the air is.'],
+      to: [['strong', '风很大', 'Plenty of air', 'set'], ['weak', '风很小', 'Very little air', 'filter'], ['none', '没有风', 'No air at all', 'hand', FAN], ['unsure', '不确定', 'Not sure', 'set']] };
+    n.filter = { kind: 'do', part: 'cabin', pic: 'glovefilter', why: ['cool.filter'], list: 'cabinfilter', zh: ['检查空调滤芯，脏了就换。', '照下面的步骤做。没把握，请维修店换。'], en: ['Check the cabin filter and replace it if it is dirty.', 'Follow the steps below. If you are not sure, have a shop do it.'],
+      to: [['yes', '风大了，也凉了', 'Strong and cold now', 'solved', ['空调滤芯脏了', 'a dirty cabin filter']], ['no', '风正常了，还是不凉', 'Good airflow, still not cold', 'set', null], ['cannot', '换了还是没风，或没把握', 'Still weak, or not sure', 'hand', FAN]] };
+    n.set = { kind: 'do', part: 'dash', pic: 'ac', why: [o.mode || 'cool.on', ...(o.recirc ? ['cool.fast'] : []), ...(o.cold ? ['cool.cold'] : [])], zh: [`${o.ev ? '车通电' : '启动发动机'}，打开${o.mode ? '屏幕上的“Heating, Cooling, and Conditioning”' : ' A/C'}，温度调到最低${o.recirc ? '，再打开内循环' : ''}。等几分钟。`, `关好车窗。${o.ev ? '' : '在室外或通风的地方做，不要在关着门的车库里。'}${o.cold ? '外面接近 0°C 时，空调可能不制冷，这是正常的。' : ''}`], en: [`${o.ev ? 'Switch the car on' : 'Start the engine'}, turn ${o.mode ? '“Heating, Cooling, and Conditioning” on in the screen' : 'the A/C on'}${o.recirc ? ', set the lowest temperature and turn recirculation on' : ' and set the lowest temperature'}. Wait a few minutes.`, `Close the windows.${o.ev ? '' : ' Do this outdoors, never in a closed garage.'}${o.cold ? ' Near freezing outside, the AC may not cool. That is normal.' : ''}`],
+      to: [[...YES, 'solved', ['空调没有开对', 'a setting that kept the AC from cooling']], ['no', '还是不凉', 'Still not cold', hot, null]] };
+    if (!o.ev) n.gauge = { kind: 'ask', part: 'dash', pic: 'tempgauge', why: ['cool.heat'], zh: ['看仪表。水温偏高，或有过热提示吗？', '有的车没有水温表，只看有没有红色的水温灯。'], en: ['Look at the dash. Is the engine temperature high, or is there an overheating warning?', 'Some cars have no gauge. Then look for a red temperature light.'],
+      to: [['yes', '有', 'Yes', 'goto:overheat'], ['no', '没有', 'No', 'front'], [...DUNNO, 'front']] };
+    n.front = { kind: 'do', part: 'body', pic: 'grille', why: ['cool.front', o.gas || 'cool.gas', 'cool.service'], zh: [`${o.ev ? '关闭车辆' : '熄火，等发动机放凉'}。看车头的进气口，用手拿掉树叶和杂物，再试一次空调。`, `不要用高压水冲，也不要把工具伸进去。${quit[0]}`], en: [`${o.ev ? 'Switch the car off' : 'Switch off and let the engine cool'}. Look into the air openings at the front, take out leaves and rubbish by hand, then try the AC again.`, `No pressure washer, and no tools inside. ${quit[1]}`],
+      to: [[...YES, 'solved', ['车头进气口堵了', 'blocked air openings at the front']], ['no', '没有堵，或还是不凉', 'Not blocked, or still not cold', 'hand', GAS]] };
+    return { start: 'air', seen: ['dash', '不凉的位置', 'Not cold here'], nodes: n };
+  }
+
   // Ways to start with a key the car does not find.
   const SOON = ['能启动后，尽快换钥匙电池。', 'Once it runs, change the key battery soon.'];
   const touch = (zh, en) => [`挂 P，踩住刹车，用钥匙${zh}碰一下启动键。`, '听到提示音后，再踩实刹车，短按启动键。', `Shift to P, hold the brake and touch the start button with ${en}.`, 'After the beep, press the brake firmly and give the button a short press.'];
@@ -356,5 +375,8 @@
       compare: ['打开屏幕上的 Energy，看续航是按什么估算的。', '按最近的开法估算时，之前开得费电，显示的续航就会变少。', 'Open Energy on the screen and see what the range estimate is based on.', 'When it is based on recent driving, a thirsty trip lowers the range it shows.'],
       parked: ['关掉不用的车内插座和“Gear Guard”录像，取消空调预约。', '停车时它们一直用电。', 'Turn off outlets you do not need and "Gear Guard" video, and cancel any climate schedule.', 'They use power while the car is parked.'] })]
   });
+  // AC not cold: every car, electric ones too. The manual name is the one the car's other checks use.
+  const MAN = id => (engine[id] || [{ modely: 'modely', r1s: 'rivian' }[id]])[0], says = (link, id) => !!LINKS[link].at[MAN(id)];
+  for (const id of [...Object.keys(engine), 'modely', 'r1s']) F.add({ [id + '/acwarm']: [MAN(id), acool({ ev: !engine[id], recirc: says('cool.fast', id), cold: says('cool.cold', id), gas: says('cool.amount', id) && 'cool.amount', quit: id === 'tiguan', mode: id === 'r1s' && 'cool.mode' })] });
   if (typeof module !== 'undefined') module.exports = F;
 })(typeof self !== 'undefined' ? self : this);
