@@ -35,6 +35,7 @@
       airlock: [tankBox(8, 14, 12) + p('M66 50h12', 'thick') + r(78, 38, 26, 24, 5, 'mid') + p('M80 30q6-6 11 0t11 0M80 70q6 6 11 0t11 0', 'go')  + bad(91, 90), tankBox(8, 14, 40) + p('M66 50h12', 'thick') + r(78, 38, 26, 24, 5, 'mid') + arrow(37, 24, 37, 48) + drop(96, 80, .9), '水流稳定，水箱里的水在减少', 'Steady flow, and the tank level goes down'],
       noise: [body(p('M104 26q8 14 0 30M112 18q14 22 0 46M16 26q-8 14 0 30', 'redl')), body(p('M104 34q5 8 0 16', 'go')), '只有平常的嗡嗡声', 'Only the usual hum'],
       gasketleak: [brew(drop(26, 54, .8) + drop(28, 76, .8) + drop(90, 60, .8) + pour), good, '咖啡只从手柄下面流出，边上是干的', 'Coffee comes only from the spouts and the rim stays dry'],
+      slip: [top + base + g(10, 26, hand, 1, 6) + drop(26, 54, .8) + drop(92, 58, .8) + bad(24, 74), good, '手柄拧到位，做咖啡时一动不动', 'The portafilter is fully locked and stays still during the shot'],
       lock: [top + base + g(6, 26, hand, 1, 4) + bad(24, 62), top + base + hand + p('M30 66Q56 82 96 58M84 58l13-1-4 12', 'go'), '能用手拧紧，而且不漏水', 'Hand-tight, with no leaks'],
       fast: [top + base + hand + cup(56, 73) + p('M50 54v19M56 54v19M62 54v19', 'flow') + arrow(94, 54, 94, 82, 'warnl'), top + base + hand + cofcup(56, 73) + pour + sec, '约 25–35 秒流完一杯，不再像水一样', 'A shot takes about 25–35 seconds and is no longer watery'],
       slow: [brew(drop(50, 62, .6, 'cof')) + clock(98, 64, '', 13), top + base + hand + cofcup(56, 73) + pour + sec, '约 25–35 秒流完一杯', 'A shot takes about 25–35 seconds'],
