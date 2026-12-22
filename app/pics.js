@@ -147,6 +147,7 @@
     reservelow: () => tank2(74, 26, 50) + p('M54 62v18M47 73l7 9 7-9', 'redl'),
     reserveempty: () => tank2(74, 26, 58) + bad(103, 54),
     markok: () => tank1(26), marklow: () => tank1(44) + p('M54 56v18M47 67l7 9 7-9', 'redl'), markempty: () => tank1(58) + bad(103, 54),
+    keyaway: () => key(60, 26) + p('M100 40q10 14 0 28M112 32q16 22 0 44', 'go') + phone(168, 24) + bad(184, 92),
     airstrong: () => air3(3), airweak: () => air3(1), airnone: () => air3(0) + bad(160, 52),
     standback: () => hood(100, 52, 0) + steam(50, 38) + arrow(152, 60, 184, 60) + person(208, 40),
     rangedrop: () => dash(r(66, 44, 100, 34, 6) + r(166, 54, 6, 14, 2, 'dark') + r(70, 48, 30, 26, 3, 'lit') + arrow(156, 61, 112, 61)),
@@ -295,7 +296,7 @@
     // oil
     ['car', 'oilleak', /经常需要补油/], ['car', 'tow', /补油后仍亮/], ['car', 'oiladd', /就补|加入/, /oil/], ['car', 'level', /平地/], ['car', 'dip', /油尺|再量/], ['car', 'dip', /查机油/],
     // dash and lamps
-    ['car', 'gear', /挡位|踩住刹车(再|换)|再换挡|换挡按钮|挂 P$|挂 P。/, /nostart|shift|screen/], ['car', 'fobstart', /贴近启动|钥匙贴近/], ['car', 'halves', /车内灯和大灯/], ['car', 'fuelgauge', /油表/], ['car', 'acoff', /关掉空调/, /battlight/], ['car', 'battlamp', /熄火后可能|不要随意熄火/], ['car', 'call', /联系维修人员|联系经销商|^让|叫道路救援|叫救援|联系道路救援/],
+    ['car', 'gear', /挡位|踩住刹车(再|换)|再换挡|换挡按钮|挂 P$|挂 P。/, /nostart|shift|screen/], ['car', 'fobstart', /贴近启动|钥匙贴近|顶住启动键/], ['car', 'halves', /车内灯和大灯/], ['car', 'fuelgauge', /油表/], ['car', 'acoff', /关掉空调/, /battlight/], ['car', 'battlamp', /熄火后可能|不要随意熄火/], ['car', 'call', /联系维修人员|联系经销商|^让|叫道路救援|叫救援|联系道路救援/],
     ['car', 'warnlamp', /^灯(在闪|仍|还)|ABS|开几天灯才|就绪灯/], ['car', 'gascap', /拧到听见|拧紧/, /mil|gascap/], ['car', 'obd', /故障码|读码器|OBD/], ['car', 'capseal', /密封圈/], ['car', 'gascap', /油箱盖/],
     ['car', 'handbrake', /驻车制动/, /brakelight|shift/], ['car', 'softpedal', /踩踏板/], ['car', 'fluid', /制动液/, /brakelight/], ['car', 'belt', /安全带/], ['car', 'recall', /召回/], ['car', 'ignition', /重新启动/],
     // brakes, noise

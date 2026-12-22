@@ -1,5 +1,5 @@
-// Guided checks for cars, added to those in flows.js. There are five: "will not start", "tire pressure light",
-// "check engine light", "engine overheating" and "AC not cold". Electric cars have no such engine, so those two are "does not charge" and "range drops fast". A car is listed only when its own
+// Guided checks for cars, added to those in flows.js. There are six: "will not start", "tire pressure light",
+// "check engine light", "engine overheating", "AC not cold" and "key fob does nothing". Electric cars have no such engine, so those two are "does not charge" and "range drops fast". A car is listed only when its own
 // owner's manual covers the steps; the links with the pages are in relations.js. The order is the same for all of them, and only
 // what the manual says differently is written per car. Nothing here touches brakes, steering, airbags, fuel lines or high voltage.
 (function (root) {
@@ -221,6 +221,38 @@
     return { start: 'air', seen: ['dash', '不凉的位置', 'Not cold here'], nodes: n };
   }
 
+  // The key fob does nothing. start = this car's backup way to start, taken from its "will not start" check. recipe = which steps of the "key" answer change the battery.
+  // pro = the manual leaves the battery to a professional. shop = it recommends a dealer but gives the steps. alarm = the manual says the metal key can set off the alarm.
+  const COIN = ['新旧电池都要放在儿童拿不到的地方，误吞会造成严重伤害。', 'Keep new and used batteries away from children. Swallowing one causes serious injury.'];
+  function fob(o) {
+    const n = {}, FLAT = ['钥匙里的电池没电了', 'a flat battery in the key'], KEY = ['钥匙要换电池，或请经销商检查', 'the key needs a battery, or a check by a dealer'];
+    n.near = { kind: 'do', part: 'key', pic: 'keyaway', why: ['fob.signal'], zh: ['站到驾驶门旁边。让钥匙离开手机、电脑和金属物，再按一次开锁键。', '身上的其他车钥匙也先拿远一点。'], en: ['Stand next to the driver\'s door. Hold the key away from phones, computers and metal, then press unlock again.', 'Move any other car keys away as well.'],
+      to: [['yes', '有反应了', 'It works now', 'solved', ['钥匙的信号被挡住了', 'a blocked key signal']], ['no', '还是没反应', 'Still nothing', 'spare', null]] };
+    n.spare = { kind: 'ask', part: 'key', pic: 'twokeys', why: ['fob.spare'], zh: ['换备用钥匙试一次。车有反应吗？', '没有备用钥匙，就选“没有备用，或不确定”。'], en: ['Try the spare key. Does the car respond?', 'If you have no spare, choose "No spare, or not sure".'],
+      to: [['yes', '有，备用钥匙能用', 'Yes, the spare works', 'battery'], ['no', '两把都没反应', 'Neither key works', 'door'], ['unsure', '没有备用，或不确定', 'No spare, or not sure', 'door']] };
+    n.door = { kind: 'ask', part: 'body', pic: 'keyblade', why: ['fob.open', 'fob.car', ...(o.alarm ? ['fob.alarm'] : [])], zh: ['取出钥匙里的机械钥匙，打开驾驶门。车内灯或仪表亮吗？', o.alarm ? '这样开门，警报可能会响。用钥匙启动车，警报就停。' : '车门本来就能开，就直接看灯。'], en: ['Take the metal key out of the fob and open the driver\'s door. Do the cabin lights or the dash come on?', o.alarm ? 'The alarm may go off. Starting the car with the key stops it.' : 'If the door is open already, just look at the lights.'],
+      to: [['yes', '亮', 'Yes', 'battery'], ['no', '不亮，或很暗', 'No, or very dim', 'goto:nostart'], [...DUNNO, 'battery']] };
+    n.battery = { kind: 'do', part: 'key', pic: o.pro ? 'call' : 'keyopen', why: [o.pro ? 'fob.shop' : 'fob.swap'], ...(o.pro ? {} : { list: 'key', steps: o.steps }), zh: o.pro ? ['请经销商更换钥匙里的纽扣电池。', '这款车的手册要求由专业人员更换。' + COIN[0]] : ['给钥匙换一颗同型号的新纽扣电池。', `照下面的步骤做。${o.shop ? '手册建议请经销商换，免得弄坏钥匙。' : ''}`], en: o.pro ? ['Have a dealer change the coin battery in the key.', 'This manual leaves the job to a professional. ' + COIN[1]] : ['Fit a new coin battery of the same type in the key.', `Follow the steps below.${o.shop ? ' The manual recommends a dealer, because the key is easy to damage.' : ''}`],
+      to: [['yes', '换好后有反应了', 'It works with the new battery', 'solved', FLAT], ['no', '换了还是没反应', 'Changed, still nothing', 'start', null], ['cannot', '还没换，想先开走', 'Not changed yet, I need to drive', 'start', null]] };
+    n.start = { kind: 'do', part: 'key', pic: o.start.pic, why: ['nostart.key'], zh: o.start.zh, en: o.start.en,
+      to: [[...WORKS, 'hand', KEY], [...STILL, 'goto:nostart']] };
+    return { start: 'near', seen: ['key', '没反应的钥匙', 'The key that does nothing'], nodes: n };
+  }
+
+  // The same for the two electric cars, which also open with a card or a phone. card / phone = [中文, 中文, English, English].
+  function evkey(o) {
+    const n = {}, OK = ['yes', '有反应了', 'It works now'], NO = ['no', '还是没反应', 'Still nothing'], LOST = ['钥匙要重新配对，或请厂家检查', 'the key needs pairing again, or a check by the maker'];
+    n.card = { kind: 'do', part: 'body', pic: 'card', why: ['fob.card'], zh: [o.card[0], o.card[1]], en: [o.card[2], o.card[3]],
+      to: [['yes', '车门开了', 'The door unlocked', 'which', null], ['no', '卡也没反应', 'The card does nothing either', 'goto:nostart'], ['cannot', '没有带卡', 'No card with me', 'which', null]] };
+    n.which = { kind: 'ask', part: 'key', pic: 'twokeys', why: ['fob.card'], zh: ['平时用哪一种开车门？', '先处理没反应的那一种。'], en: ['What do you normally open the car with?', 'Deal with the one that does not respond.'],
+      to: [['phone', '手机', 'My phone', 'phone'], ['fob', '遥控钥匙', 'A key fob', 'battery'], ['unsure', '都用，或不确定', 'Both, or not sure', 'phone']] };
+    n.phone = { kind: 'do', part: 'key', pic: 'app', why: ['fob.phone'], zh: [o.phone[0], o.phone[1]], en: [o.phone[2], o.phone[3]],
+      to: [[...OK, 'solved', ['手机和车断开了', 'the phone had lost its connection to the car']], ['no', '还是没反应', 'Still nothing', 'hand', LOST], ['fob', '我还有遥控钥匙要查', 'I have a fob to check too', 'battery', null]] };
+    n.battery = { kind: 'do', part: 'key', pic: 'keyopen', why: ['fob.swap'], list: 'key', steps: o.steps, zh: ['给遥控钥匙换一颗同型号的新纽扣电池。', '照下面的步骤做。'], en: ['Fit a new coin battery of the same type in the key fob.', 'Follow the steps below.'],
+      to: [[...OK, 'solved', ['遥控钥匙里的电池没电了', 'a flat battery in the key fob']], [...NO, 'hand', LOST]] };
+    return { start: 'card', seen: ['key', '没反应的钥匙', 'The key that does nothing'], nodes: n };
+  }
+
   // Ways to start with a key the car does not find.
   const SOON = ['能启动后，尽快换钥匙电池。', 'Once it runs, change the key battery soon.'];
   const touch = (zh, en) => [`挂 P，踩住刹车，用钥匙${zh}碰一下启动键。`, '听到提示音后，再踩实刹车，短按启动键。', `Shift to P, hold the brake and touch the start button with ${en}.`, 'After the beep, press the brake firmly and give the button a short press.'];
@@ -378,5 +410,14 @@
   // AC not cold: every car, electric ones too. The manual name is the one the car's other checks use.
   const MAN = id => (engine[id] || [{ modely: 'modely', r1s: 'rivian' }[id]])[0], says = (link, id) => !!LINKS[link].at[MAN(id)];
   for (const id of [...Object.keys(engine), 'modely', 'r1s']) F.add({ [id + '/acwarm']: [MAN(id), acool({ ev: !engine[id], recirc: says('cool.fast', id), cold: says('cool.cold', id), gas: says('cool.amount', id) && 'cool.amount', quit: id === 'tiguan', mode: id === 'r1s' && 'cool.mode' })] });
+  // The key does nothing: every car. Starting without the fob is worded as in "will not start".
+  const SHOP = ['corolla', 'rx350', 'tacoma', 'outback', 'glc'], PRO = ['ram1500', 'tiguan'], STEPS = { cayenne: [3, 4, 5] };
+  for (const id of Object.keys(engine)) F.add({ [id + '/key']: [MAN(id), fob({ start: F.flowOf(id, 'nostart').nodes.key, pro: PRO.includes(id), shop: SHOP.includes(id), steps: STEPS[id] || [2, 3, 4], alarm: says('fob.alarm', id) })] });
+  F.add({
+    'modely/key': ['modely', evkey({ steps: [2, 3], card: ['把钥匙卡贴在驾驶侧前后门之间的立柱上，停一两秒。', '感应处大约在立柱从下往上三分之一的高度。', 'Hold the key card against the pillar between the driver\'s door and the rear door for a second or two.', 'The reader is about one third of the way up the pillar.'],
+      phone: ['看手机还有没有电。打开蓝牙和 Tesla App，再试一次。', '很多手机电量低时会自动关掉蓝牙。让 App 留在后台，不要划掉。', 'Check that the phone has charge. Turn Bluetooth on, open the Tesla app and try again.', 'Many phones switch Bluetooth off when they run low. Leave the app running in the background.'] })],
+    'r1s/key': ['rivian', evkey({ steps: [2, 3], card: ['把钥匙卡或手环贴在驾驶门把手上，等几秒。', '只有驾驶门能这样开。', 'Hold the key card or band against the driver\'s door handle for a few seconds.', 'It only works on the driver\'s door.'],
+      phone: ['打开手机蓝牙，再用 Rivian App 点“Unlock”。', '手机要先和车配对过。', 'Turn Bluetooth on, then tap "Unlock" in the Rivian app.', 'The phone has to be paired with the car first.'] })]
+  });
   if (typeof module !== 'undefined') module.exports = F;
 })(typeof self !== 'undefined' ? self : this);
