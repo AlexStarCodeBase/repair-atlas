@@ -4,7 +4,9 @@
   const PACKS = {
     coffee: { api: window.Atlas, build: (THREE, m) => window.buildMachine(THREE, m), first: ['noflow', 'gasketleak', 'steam', 'fast', 'nopower'], ghost: ['shell'], hidden: ['pump', 'boiler', 'valve', 'board', 'tank'], far: ['shell', 'tank', 'power', 'tray'], rear: ['power'],
       query: ['咖啡机 ', 'espresso machine '],
-      ask: { who: 'You help people troubleshoot a home semi-automatic espresso machine.', thing: 'Machine', stop: 'Say when to stop and call a technician. Never tell the user to open a plugged-in machine or bypass a safety device.', off: 'If the problem is not about a coffee machine, say this tool cannot help with it.' }, text: { zh: {}, en: {} } },
+      ask: { who: 'You help people troubleshoot a home semi-automatic espresso machine.', thing: 'Machine', stop: 'Say when to stop and call a technician. Never tell the user to open a plugged-in machine or bypass a safety device.', off: 'If the problem is not about a coffee machine, say this tool cannot help with it.' }, text: {
+        zh: { alarm: { wet: ['水碰到电了：先不要碰', '不要碰湿的插头、插座、电线和机器，也不要站在水里。人站在干的地方，先在配电箱断开这一路电源，再拔插头。配电箱旁边有水或你没把握，就请电工来断电。机器和插座没有干透、没查清哪里漏之前，不要再通电。有人触电，先断电，再拨打急救电话。', ['CDC: electrical hazards', 'https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html']] } },
+        en: { alarm: { wet: ['Water has reached the electricity: do not touch it', 'Do not touch the wet plug, outlet, cord or machine, and do not stand in the water. From a dry spot, switch that circuit off at the breaker panel first, then unplug. If there is water by the panel or you are unsure, have an electrician switch it off. Do not power it on again until the machine and outlet are fully dry and the leak is found. If someone gets a shock, cut the power, then call your local emergency number.', ['CDC: electrical hazards', 'https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html']] } } } },
     car: { api: window.CarAtlas, build: (THREE, m) => window.buildCar(THREE, m || { body: 'suv' }), first: ['nostart', 'mil', 'overheat', 'tpms', 'flat', 'brakenoise', 'acwarm'], ghost: ['body', 'hood'], hidden: ['battery', 'fuse', 'coolant', 'engine', 'oil', 'airfilter', 'washer', 'dash', 'cabin', 'brake', 'exhaust', 'motor', 'hv'], far: ['body', 'hood', 'hv', 'exhaust', 'tire'], rear: ['taillight'],
       query: ['汽车 ', 'car '],
       ask: { who: 'You help car owners with simple checks and basic maintenance.', thing: 'Vehicle (US market)', stop: 'Say when to stop driving and get professional help. Never give do-it-yourself steps for brakes, steering, airbags, fuel lines, AC refrigerant or high-voltage parts, never suggest getting under a car held by a jack, and never suggest opening a hot radiator cap.', off: 'If the problem is not about a car, say this tool cannot help with it.' },
@@ -228,7 +230,7 @@
     }
     return [r[0], t('model') + c + (mod() ? mod().full : t('any')), r[1] + c + pn(st.part || e.parts[0]), r[2] + c + (st.q.trim() || e[st.lang][0]), r[3] + c + e[st.lang][0], r[4] + c, ...e[st.lang][2].map((s, i) => (i + 1) + '. ' + s)].join('\n');
   }
-  const common = () => mod() && st.cat === 'coffee' ? [...new Set([...['noflow', 'steam'].filter(id => F.flowOf(st.model, id)), ...mod().kb.map(e => e.id)])] : P().first.filter(id => KB().some(e => e.id === id)).concat(mod() && mod().ev ? ['charging', 'screen'] : []);
+  const common = () => mod() && st.cat === 'coffee' ? [...new Set([...['noflow', 'gasketleak', 'under', 'steam'].filter(id => F.flowOf(st.model, id)), ...mod().kb.map(e => e.id)])] : P().first.filter(id => KB().some(e => e.id === id)).concat(mod() && mod().ev ? ['charging', 'screen'] : []);
   const pic = (k, n) => { const s = svg(G.ICON[k], 24); s.setAttribute('width', n); s.setAttribute('height', n); s.setAttribute('stroke-width', n > 30 ? 1.6 : 1.9); return s; };
   // Amounts stand out so they can be found at a glance.
   function marked(tag, cls, s) {
@@ -274,11 +276,12 @@
   function drawGuide(o, f, go, back) {
     const w = F.walk(f, st.trail); st.trail = w.trail;
     const n = f.nodes[w.at], d = n[st.lang], g = t('guide'), S = A().S, why = F.whyOf(f, w.at), list = n.list && KB().find(e => e.id === n.list);
-    const pick = a => go(() => { keepView(st.trail.length + 1); st.trail = [...st.trail, [w.at, a[0]]]; if (['solved', 'hand'].includes(a[3])) st.view = a[3]; });
+    const wet = () => { stopWeb(); Object.assign(st, { view: 'danger', kind: 'wet', from: st.cat }); showStop(); };
+    const pick = a => a[3] === 'stop' ? () => { if (take()) showStop(); else wet(); } : a[3].startsWith('goto:') ? () => { openEntry(a[3].slice(5)); const s = document.querySelector('.step-card'); s && s.focus({ preventScroll: true }); } : go(() => { keepView(st.trail.length + 1); st.trail = [...st.trail, [w.at, a[0]]]; if (['solved', 'hand'].includes(a[3])) st.view = a[3]; });
     const goal = n.kind === 'do' && L.look(st.cat, st.id, true);
-    o.append(...[el('div', { className: 'step-card', tabIndex: -1 }, el('div', { className: 'show' + (goal ? ' two' : '') }, el('div', { className: 'pic', ariaHidden: 'true' }, el('template', { innerHTML: X.draw(n.pic, d[0]) }).content.firstChild), goal ? el('div', { className: 'pic goal', ariaHidden: 'true' }, shot(st.cat, st.id, true), el('b', { textContent: t('done') })) : null),
+    o.append(...[el('div', { className: 'step-card', tabIndex: -1 }, n.shots ? null : el('div', { className: 'show' + (goal ? ' two' : '') }, el('div', { className: 'pic', ariaHidden: 'true' }, el('template', { innerHTML: X.draw(n.pic, d[0]) }).content.firstChild), goal ? el('div', { className: 'pic goal', ariaHidden: 'true' }, shot(st.cat, st.id, true), el('b', { textContent: t('done') })) : null),
         el('div', {}, el('p', { className: 'count' }, g[n.kind](st.trail.length + 1)), el('ul', { className: 'spots' }, el('li', { className: 'saw' }, seenAs(), el('b', {}, circle(no(shownAt())), pn(shownAt()))), el('li', {}, g.now, el('b', {}, circle(no(n.part)), pn(n.part)))), marked('p', 'head', d[0]), rows(G.cut(d[1])))),
-      el('div', { className: 'chips act pickone' }, ...n.to.map(a => btn(a[1 + li()], pick(a))), el('p', { className: 'short', textContent: t('legal2') })),
+      el('div', { className: 'chips act pickone' + (n.shots ? ' shots' : '') }, ...n.to.map(a => { const b = btn(a[1 + li()], pick(a)); if (n.shots) b.prepend(drawn(X.draw(n.shots[a[0]], ''), 'shot')); return b; }), el('p', { className: 'short', textContent: t('legal2') })),
       // Why this part, though the problem shows somewhere else.
       el('p', { className: 'soft why-here' }, el('b', { textContent: g.why }), ...why.flatMap(x => [x.text[li()] + (st.lang === 'zh' ? '（' : ' ('), el('a', { href: S[x.src][1], target: '_blank', rel: 'noopener', textContent: S[x.src][0] + (x.page ? g.page(x.page) : '') }), st.lang === 'zh' ? '）' : ') '])),
       el('div', { className: 'chips' }, st.trail.length ? btn(g.back, back, 'text') : null, st.trail.length ? btn(g.over, go(() => { st.trail = []; }), 'text') : null,

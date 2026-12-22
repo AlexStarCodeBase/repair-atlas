@@ -373,6 +373,12 @@
     '\\bsmell(s|ed|ing)?\\b.{0,20}\\b(plastic|rubber|electrical)\\b', '\\b(plastic|rubber|electrical) smell',
     '\\b(plug|cord|cable|wire|wires|power strip|wall outlet|wall socket)( is| are| was| were| gets?| got| getting| feels?| felt| seems?| becomes?| became| runs?|\'s)+( (very|really|too|so|super|extremely|quite|pretty|getting|burning))* (hot|warm|overheat|black)', '(?<!water )\\b(outlet|socket)( is| was| gets?| got| feels?)( (very|really|too|so))* (hot|warm|black)', '\\b(very |really )?hot (plug|cord|cable|wire|power strip)\\b'
   ].join('|'), 'i');
+  const LIVE = '(插头|插座|插孔|插排|排插|插线板|接线板|电源线|电线|线缆)', CORD = "((?<!spark |drain |spark-)plugs?|(power )?cords?|power strips?|(?<!water |steam |drain )outlets?(?! (pipe|tube|hose))|(?<!bulb )sockets?|wall sockets?|wir(es|ing))";
+  const WET = new RegExp([
+    LIVE + '[^,，。.!！?？不没插好接]{0,4}(湿|潮了|进了?水|有水|沾到?了?水|泡了?水|(都|全)是水|滴到?了?水|[泡浸掉]在?[^,，。.不没]{0,3}水)', '(水|漏|滴|流|溅|洒)[^,，。.!！?？不没]{0,8}(到|进|在|湿了?)[^,，。.!！?？不没]{0,4}' + LIVE,
+    '\\b' + CORD + "( is| are| was| were| got| gets| getting| has gotten|'s)?( (all|very|really|soaking|completely|a bit|a little))* (wet|soaked|damp|dripping)\\b", '\\bwet ' + CORD + '\\b',
+    '\\b(water|wet|leak(s|ed|ing)?|drip(s|ped|ping)?|puddle|spill(s|ed|ing)?|pool(s|ed|ing)?)\\b[^,.!?]{0,25}\\b(on|onto|into|in|inside|near|over|at|by|around|under|reach(es|ed|ing)?|touch(es|ed|ing)?|next to|close to|toward|towards)( to)? (the |my |an? )?((wall|power|electrical) )?' + CORD + '\\b'
+  ].join('|'), 'i');
   // "Burnt" as a flavour is a brewing question, not a fire. Removed before the check above.
   const FLAVOUR = /(?<![做煮冲泡打])咖啡(的?味道|喝起来|尝起来|口感)?(有一?股|有一?点|有|是|带着?|很|太)*(焦味|糊味|焦糊味?|烧焦味?)|(喝起来|尝起来|口感)[^,，。.]{0,4}(焦味|糊味|焦糊味?|烧焦味?)|\b(tast(e|es|ed|ing)|flavou?rs?)\b( \w+){0,3} (burnt|burned)\b|\b(burnt|burned)[ -](taste|tasting|flavou?r)|\b(coffee|espresso|shots?) (is|are|comes out|came out) (\w+ )?(burnt|burned)\b|\bburn(s|t|ed|ing)? (my|the) (tongue|mouth)\b/gi;
 
@@ -384,7 +390,8 @@
 
   const M = typeof module !== 'undefined' ? require('./match.js') : root.AtlasMatch;
   // null, or an object when the question describes a danger. Every section has one, and risk.js asks all of them.
-  const risk = question => DANGER.test(M.undenied(M.plain(question)).replace(FLAVOUR, ' ')) ? {} : null;
+  // kind 'wet' = water has reached a plug, outlet or cord. It has its own warning, because pulling a wet plug is the wrong first move.
+  const risk = question => { const q = M.undenied(M.plain(question)).replace(FLAVOUR, ' '); return DANGER.test(q) ? {} : WET.test(q) ? { kind: 'wet' } : null; };
   // Returns {danger} or {hits:[{e,score}], ask}. An empty list means "no basis", and the app must not guess.
   // guess = with no hits, the closest entries. They are never an answer, only a list the app labels as guesses.
   // ask = the words fit more than one answer, or only fit by meaning, so the reader picks instead of being sent to the first one.

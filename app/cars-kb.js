@@ -269,7 +269,7 @@
   function risk(question) {
     const q = M.undenied(calm(M.plain(question))), all = readings(lamp(q).replace(/制动/g, '刹车'));
     for (const [kind, re] of KINDS) if (all.some(k => re.test(k))) return { kind };
-    if (DANGER.test(q) || base.risk(q)) return {};
+    const b = base.risk(q); if (DANGER.test(q) || b && !b.kind) return {};   // a wet kitchen outlet is not a car emergency
     return all.some(k => BRAKING.test(k)) && !all.some(k => USUAL.test(k)) ? { kind: 'brake' } : null;
   }
   function search(question, part, list) {

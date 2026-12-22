@@ -73,6 +73,12 @@
     nozzle: s => p('M64 10V58', 'thick') + p('M52 56h24l-4 22H56z', 'mid') + c(60, 70, 2, 'dark') + c(68, 70, 2, 'dark') + p('M104 92L70 72', 'needle') + (amount(s) ? bowl(136, 62, 44) + p('M126 70h20', 'flow') + clock(198, 40, amount(s), 14) : arrow(126, 98, 104, 90)),
     warm: () => cup(70, 56) + steam(58, 48) + group(162, 10) + porta(150, 38) + steam(144, 92),
     milk: () => p('M70 38h54l6 50H64z') + p('M124 48q20 2 4 28') + wave(68, 60, 58, 26, 'milk') + p('M150 6L108 24L98 66', 'thick') + c(98, 72, 4, 'glass') + c(88, 66, 3, 'glass'),
+    cloth: () => porta(72, 40) + cloth(132, 58) + p('M126 46q26-14 52 0', 'go'),
+    rimwipe: () => p('M40 44h84l-9 42H49z') + p('M46 50h72l-7 32H53z', 'cof') + [[46, 40], [62, 38], [104, 38], [118, 40]].map(q => c(q[0], q[1], 3, 'cof')).join('') + cloth(150, 26) + p('M42 28Q82 8 136 26M126 18l11 9-13 4', 'go'),
+    wetplug: () => wall(156, 14) + plug(96, 30) + wave(40, 88, 170, 10) + drop(176, 76, .9) + drop(112, 66, .9) + c(48, 32, 20, 'glass') + p('M62 46l16 18', 'thick'),
+    atrim: () => group(110, 6) + porta(110, 33) + p('M104 56v26M116 56v26', 'oill') + drop(76, 60, 1.100) + drop(70, 84, 1.100) + drop(150, 62, 1.100) + drop(154, 86, 1.100),
+    atwand: () => machine(50, 8) + p('M124 20h14V46L150 70', 'thick') + drop(154, 88, 1.300) + p('M176 60q10 14 0 28', 'warnl'),
+    atbase: () => r(44, 10, 20, 58, 4, 'glass') + machine(66, 8) + p('M30 92q20-9 46-6t60-2 36 7-28 8-76 0-38-7z', 'water') + drop(54, 80, 1),
     tray: () => machine(52, 6) + p('M44 88h90l-6 12H50z', 'dark') + wave(54, 91, 70, 3) + arrow(142, 92, 188, 92),
     normal: () => machine(40, 10) + p('M58 34v36', 'flow') + drop(58, 82, .6) + c(178, 50, 24, 'ok') + p('M166 50l9 10 15-20', 'w3'),
     leak: () => machine(66, 8) + p('M40 94q14-10 34-6t44-2 44 6-20 8-60 0-42-6z', 'water') + drop(172, 72, 1.300),
@@ -218,6 +224,8 @@
 
   // Which drawing goes with which words. The first rule that fits wins; id narrows a rule to some answers, cat to a section.
   const R = [
+    // --- changing the group gasket, and emptying a dripping hot water wand
+    ['coffee', 'pry', /^用竹签清掉/, /seal/], ['coffee', 'soapwash', /温肥皂水/, /seal/], ['coffee', 'worn', /取出旧密封圈/, /seal/], ['coffee', 'gasket', /^装回分水网/, /seal/], ['coffee', 'atwand', /^热水棒在滴/, /wanddrip/], ['coffee', 'purge', /让热水全部流完/, /wanddrip/],
     // --- never show the thing the words forbid
     ['coffee', 'badsocket', /不要换到没有漏电/], ['car', 'tow', /^漏水、风扇不转/], ['car', 'nocold', /不要用最冷/], ['car', 'fumes', /持续有汽油味/], ['coffee', 'attach', /必须配专用的喷嘴配件/],
     ['car', 'hotcap', /不要打开副水箱盖/], ['car', 'nospill', /不要把玻璃水洒到/], ['car', 'chargelook', /有异物就不要充电/], ['car', 'nodrive', /不要继续赶路/], ['car', 'tow', /^再次过热/],
