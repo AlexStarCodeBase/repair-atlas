@@ -15,7 +15,7 @@
     seat: /卡住了?|卡死了?|装不上|锁不\S?|卡不进去?|拧不\S?|扣不\S?|转不动|(放|插|塞)不进去?|很紧|太紧|\bstuck\b|\bjammed\b|\b(can't|won't|doesn't|hard to|not) (lock|fit|turn)( in)?\b|\btoo tight\b/,
     noflow: /不吸水|吸不[上到]水?|(没有?|不|无)(出|流|来)?(水|咖啡)(出来|流出来)?|(水|咖啡)?(流|出)不(出|下)?(来|了)|出不了水|没有?(流)?出来|\bno (water|coffee|flow)\b|\bnothing\b( comes?)?( out)?|\b(not|won't|doesn't|isn't) (coming|come)( out)?\b|\b(not|won't|doesn't) brew\w*/,
     little: /很小|太小|小了|变小|很少|太少|有点小|很弱|太弱|变弱|不足|不够|没劲|没力|无力|\bweak\b|\blow\b|\blittle\b|\bnot enough\b|\bbarely\b/,
-    dead: /没有?(一?点)?反应|没有?动静|不工作|不能用|用不了|不管用|不起作用|失灵|坏了|坏掉|不动|不亮|不闪|没电|没通电|不通电|开不了机|不开机|启动不了|无法启动|开不起来|\b(not|isn't|aren't|won't|doesn't|don't|stopped) (work|respond|turn on|start|power)\w*( on)?|\bdead\b|\bunresponsive\b|\bbroken\b|\bno power\b/,
+    dead: /没有?(一?点)?反应|没有?动静|不工作|不能用|用不了|不管用|不起作用|失灵|坏了|坏掉|不动|不亮|不闪|没电|没通电|不通电|开不了机|不开机|启动不了|无法启动|开不起来|\b(not|isn't|aren't|won't|doesn't|don't|stopped) (work|respond|turn on|power)\w*( on)?|\bdead\b|\bunresponsive\b|\bbroken\b|\bno power\b/,
     cold: /不热|不烫|不加热|加热不了|冷水|是?[冷凉]的|冰的|(有点|偏|太)[冷凉]|温度(太|很)?低|\b(not|won't|doesn't|isn't|no) (\w+ )?(heat|hot)\w*( up)?|\bcold\b|\blukewarm\b/,
     hot: /过热|太热|很热|太烫|高温|红线|\boverheat\w*|\btoo hot\b|\brunning hot\b|\bin the red\b/,
     clog: /堵住?了?|塞住了?|\bclog\w*|\bblock(ed|age)\b/,

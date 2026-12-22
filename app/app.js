@@ -5,7 +5,7 @@
     coffee: { api: window.Atlas, build: (THREE, m) => window.buildMachine(THREE, m), first: ['noflow', 'gasketleak', 'steam', 'fast', 'nopower'], ghost: ['shell'], hidden: ['pump', 'boiler', 'valve', 'board', 'tank'], far: ['shell', 'tank', 'power', 'tray'], rear: ['power'],
       query: ['咖啡机 ', 'espresso machine '],
       ask: { who: 'You help people troubleshoot a home semi-automatic espresso machine.', thing: 'Machine', stop: 'Say when to stop and call a technician. Never tell the user to open a plugged-in machine or bypass a safety device.', off: 'If the problem is not about a coffee machine, say this tool cannot help with it.' }, text: { zh: {}, en: {} } },
-    car: { api: window.CarAtlas, build: (THREE, m) => window.buildCar(THREE, m || { body: 'suv' }), first: ['nostart', 'mil', 'overheat', 'tpms', 'flat', 'brakenoise'], ghost: ['body', 'hood'], hidden: ['battery', 'fuse', 'coolant', 'engine', 'oil', 'airfilter', 'washer', 'dash', 'cabin', 'brake', 'exhaust', 'motor', 'hv'], far: ['body', 'hood', 'hv', 'exhaust', 'tire'], rear: ['taillight'],
+    car: { api: window.CarAtlas, build: (THREE, m) => window.buildCar(THREE, m || { body: 'suv' }), first: ['nostart', 'mil', 'overheat', 'tpms', 'flat', 'brakenoise', 'acwarm'], ghost: ['body', 'hood'], hidden: ['battery', 'fuse', 'coolant', 'engine', 'oil', 'airfilter', 'washer', 'dash', 'cabin', 'brake', 'exhaust', 'motor', 'hv'], far: ['body', 'hood', 'hv', 'exhaust', 'tire'], rear: ['taillight'],
       query: ['汽车 ', 'car '],
       ask: { who: 'You help car owners with simple checks and basic maintenance.', thing: 'Vehicle (US market)', stop: 'Say when to stop driving and get professional help. Never give do-it-yourself steps for brakes, steering, airbags, fuel lines, AC refrigerant or high-voltage parts, never suggest getting under a car held by a jack, and never suggest opening a hot radiator cap.', off: 'If the problem is not about a car, say this tool cannot help with it.' },
       text: {
@@ -43,7 +43,7 @@
   };
   const T = {
     zh: { sub: '点击出问题的零件，说说怎么了。', ex: '拆开', xr: '透视', rs: '复位', solo: '单独看', soloall: '显示全部', whole: s => s + '（整个系统）', sysn: '系统按零件的用途分组，不代表内部水路或接线。', pick: '选择零件', ql: '遇到了什么问题？', ph: '例如：手柄边上漏水', find: '查找解决方案', web: '联网查找', lang: 'English',
-      common: '这个零件的常见问题', all: '常见问题', also: '也可能是', step: '第', stepx: '步', ok: '解决了', next: '没解决，下一步', back: '上一步', last: '都试过了，还没解决',
+      common: '这个零件的常见问题', all: '常见问题', lampq: '有警告灯亮？点长得像的那个', every: '全部问题', done: '好了的样子', rightw: '全部做完的样子', upnext: '没解决的话，下一步：', wordsh: '这里用到的词', goto: '打开：', also: '也可能是', step: '第', stepx: '步', ok: '解决了', next: '没解决，下一步', back: '上一步', last: '都试过了，还没解决',
       hot: '机器和蒸汽可能很烫。拆零件前先关机、拔电，等它完全放凉并释放压力。', elec: '不要打开通电的机器。', pro: '如果需要打开机身，请交给维修人员。',
       solved: '已解决', solvedt: '记下有效的一步，下次可以先试它。', hand: '转给维修人员', handt: '已有的检查没有解决问题。把下面的记录发给厂家或维修人员。', copy: '复制记录', copied: '已复制', copyno: '无法自动复制，请选中文字复制。', again: '重新查找',
       swap: '换型号', anyt: '通用机型', specst: '常用规格', other2: '换一个问题', nextdo: '做好了，下一步', tagl: '标注', tagv: ['引线', '编号', '隐藏'], likely: '最可能的原因', allst: '看全部步骤', stepn: (i, n) => `第 ${i} 步，共 ${n} 步`,
@@ -59,7 +59,7 @@
       legal: '这是一个维修知识库，由我们根据注明的来源整理，可能有错漏。仅供参考，不是专业维修建议。风险由你自行承担，在法律允许的范围内我们不承担责任。以你自己的手册为准，没有把握就找专业人员。', legal2: '仅供参考，我们不承担法律责任。',
       heat: { jet: 'ThermoJet 快速加热', coil: '盘管加热', block: '加热块', single: '单锅炉', hx: '热交换锅炉', dual: '双锅炉' }, spec: { pf: '手柄', tank: '水箱', heat: '加热方式', valve: '三通阀' }, grinder: '内置磨豆机', gauges: ['', '压力表', '两个压力表'], autom: '自动奶泡', grec: ['看到的情况（用户自己观察）', '试过的处理', '可能的方向（未确认）', '停下的原因', '用户能做的检查都做完了，仍未解决，需要维修人员检查。', '用户看到问题的位置', '用户补充'], guide: { ask: n => `第 ${n} 项 · 看一看`, do: n => `第 ${n} 项 · 试一试`, back: '返回上一项', over: '从头开始', seen: '你看到问题的位置', now: '现在检查', add: '还看到别的情况？', addph: '例如：底下在漏水', addb: '补充', added: '你补充的情况', drop: '删除这条补充', other: '你补充的像是另一个问题。点开会离开当前检查：', danger: '冒烟、焦味或触电？点这里', why: '为什么查这里：', page: n => /^§/.test(n) ? `，第 ${n.slice(1)} 节` : `，第 ${n} 页` }, noload: '3D 模型没能加载。仍然可以在旁边选择零件并查找。', rec: ['Repair Atlas 检查记录', '零件', '问题', '可能原因', '已检查'] },
     en: { sub: 'Click the part that is acting up and say what is wrong.', ex: 'Take apart', xr: 'See through', rs: 'Reset', solo: 'Show only this', soloall: 'Show everything', whole: s => s + ' (whole system)', sysn: 'Systems group parts by what they do. They do not show how water or wiring runs inside.', pick: 'Choose a part', ql: 'What is going wrong?', ph: 'For example: water leaks around the handle', find: 'Find a fix', web: 'Search the web', lang: '中文',
-      common: 'Common problems with this part', all: 'Common problems', also: 'It could also be', step: 'Step ', stepx: '', ok: 'That fixed it', next: 'Not fixed, next step', back: 'Previous step', last: 'Tried everything, not fixed',
+      common: 'Common problems with this part', all: 'Common problems', lampq: 'Is a warning light on? Pick the one that looks like yours', every: 'All problems', done: 'Fixed looks like', rightw: 'When finished', upnext: 'If not fixed, next: ', wordsh: 'Words used here', goto: 'Open: ', also: 'It could also be', step: 'Step ', stepx: '', ok: 'That fixed it', next: 'Not fixed, next step', back: 'Previous step', last: 'Tried everything, not fixed',
       hot: 'The machine and steam can be very hot. Before removing parts, switch off, unplug, let it cool fully and release any pressure.', elec: 'Never open the machine while it is plugged in.', pro: 'If the housing has to come off, leave it to a technician.',
       solved: 'Fixed', solvedt: 'Note which step worked so you can try it first next time.', hand: 'Hand over to a technician', handt: 'The checks here did not solve it. Send this record to the manufacturer or a technician.', copy: 'Copy record', copied: 'Copied', copyno: 'Could not copy automatically. Select the text and copy it.', again: 'Start over',
       swap: 'Change model', anyt: 'Any model', specst: 'Common specs', other2: 'Different problem', nextdo: 'Done, next step', tagl: 'Labels', tagv: ['Lines', 'Numbers', 'Off'], likely: 'Most likely cause', allst: 'See all steps', stepn: (i, n) => `Step ${i} of ${n}`,
@@ -90,8 +90,8 @@
     Object.assign(st, { view: 'danger', from: r.from, kind: r.kind, hits: [], alt: null, id: null, step: 0, trail: [], notes: [], draft: '' }); return true;
   }
   const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props || {}); n.append(...kids.filter(k => k != null)); return n; };
-  const no = id => partsOf(mod()).indexOf(id) + 1, circle = n => el('span', { className: 'no', textContent: n || '–', ariaHidden: 'true' }), inStep = () => ['entry', 'solved', 'hand'].includes(st.view), narrow = matchMedia('(max-width:980px)');
-  const G = window.AtlasSteps, X = window.AtlasPics, F = window.AtlasFlows, flow = () => st.cat === 'coffee' && st.id ? F.flowOf(st.model, st.id) : null, guided = () => inStep() && flow();
+  const no = id => partsOf(mod()).indexOf(id) + 1, circle = n => el('span', { className: 'no', textContent: n || '–', ariaHidden: 'true' }), inStep = () => ['entry', 'solved', 'hand'].includes(st.view), narrow = matchMedia('(max-width:980px)'), low = matchMedia('(max-width:980px),(max-height:780px)'); // low: the cause goes below the step, so the step itself is in sight
+  const G = window.AtlasSteps, X = window.AtlasPics, F = window.AtlasFlows, L = window.AtlasLooks, flow = () => st.cat === 'coffee' && st.id ? F.flowOf(st.model, st.id) : null, guided = () => inStep() && flow();
   // In a guided check two places matter: where the problem shows (what the reader picked, or else the place the symptom is about) and
   // the part being checked now. They are kept apart because the first is seldom the cause.
   const shownAt = () => { const f = guided(); return f ? st.spot || f.seen[0] : null; }, seenAs = () => st.spot ? t('guide').seen : flow().seen[1 + li()];
@@ -199,10 +199,14 @@
   function openAlt(c, id) { const q = st.q; setCat(c); $('q').value = st.q = q; lookup(); st.alt = null; if (st.view === 'danger') draw(); else openEntry(id); }
   // Results from the other section. Opening one switches to that section.
   const altBox = () => { if (!st.alt) return null; const { cat: c, ids } = st.alt, api = PACKS[c].api, kb = api.kbFor((kept[c] || [])[1] || '');
-    return el('div', {}, el('h2', { textContent: t(st.alt.solid ? 'crosst' : 'crossg')[c] }), el('div', { className: 'pick' }, ...ids.map(id => kb.find(e => e.id === id)).filter(Boolean).map(e => el('button', { type: 'button', onclick: () => openAlt(c, e.id) }, el('span', { className: 'name', textContent: e[st.lang][0] }), el('span', { className: 'where', textContent: api.PARTS[e.parts[0]][li()] }))))); };
+    return el('div', {}, el('h2', { textContent: t(st.alt.solid ? 'crosst' : 'crossg')[c] }), el('div', { className: 'pick' }, ...ids.map(id => kb.find(e => e.id === id)).filter(Boolean).map(e => el('button', { type: 'button', onclick: () => openAlt(c, e.id) }, shot(c, e.id), el('span', { className: 'name', textContent: e[st.lang][0] }), el('span', { className: 'where', textContent: api.PARTS[e.parts[0]][li()] }))))); };
   function openEntry(id) { stopWeb(); if (guided() && take()) return showStop(); if (stopped()) return draw(); if (!inStep()) keepView(0); st.id = id; st.step = 0; st.trail = []; st.notes = []; st.draft = ''; st.view = 'entry'; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } draw(); }
 
-  const listOf = (ids, open = openEntry) => el('div', { className: 'pick' }, ...ids.map(id => { const e = KB().find(x => x.id === id); return el('button', { type: 'button', onclick: () => open(id) }, circle(no(e.parts[0])), el('span', { className: 'name', textContent: e[st.lang][0] }), el('span', { className: 'where', textContent: pn(e.parts[0]) })); }));
+  // A drawing of the problem as the reader sees it, so it can be found without knowing any names.
+  const drawn = (html, cls) => { const s = html && el('template', { innerHTML: html }).content.firstChild; return s ? el('span', { className: cls, ariaHidden: 'true' }, s) : null; }, shot = (c, id, right) => drawn(L.look(c, seen(c, id), right), 'shot');
+  // A machine with no pressure gauge is shown thin, fast coffee instead of a needle.
+  const seen = (c, id) => c === 'coffee' && id === 'lowp' && c === st.cat && mod() && !partsOf(mod()).includes('gauge') ? 'fast' : id;
+  const listOf = (ids, open = openEntry, cls = '') => el('div', { className: 'pick ' + cls }, ...ids.map(id => { const e = KB().find(x => x.id === id); return el('button', { type: 'button', onclick: () => open(id) }, ...[shot(st.cat, id), el('span', { className: 'name', textContent: e[st.lang][0] }), el('span', { className: 'where' }, circle(no(e.parts[0])), pn(e.parts[0]))].filter(Boolean)); }));
   const searchLink = () => el('a', { href: 'https://www.google.com/search?q=' + encodeURIComponent((mod() ? mod().full + ' ' : '') + P().query[li()] + (st.part ? pn(st.part) + ' ' : '') + st.q), target: '_blank', rel: 'noopener', textContent: t('open') });
   function record() {
     const e = entry(), r = t('rec'), c = st.lang === 'zh' ? '：' : ': ', f = flow();
@@ -225,6 +229,8 @@
   const rows = list => el('ul', { className: 'rows' }, ...list.map(r => el('li', { className: r.kind === 'care' ? 'care1' : r.kind }, pic(r.kind || 'dot', 20), marked('span', '', r.all))));
   // Jobs done in order from start to finish, rather than things to try one after another.
   const SEQ = ['jump', 'flat', 'airfilter', 'cabinfilter', 'oilcheck', 'hoodopen', 'descale', 'clean', 'refill', 'coolflush'];
+  // Jobs rather than faults, though their steps are not one fixed order.
+  const HOWTO = ['oilcheck', 'tread'];
   // Something typed during a guided check. Danger is looked for first, in the new words alone and together with everything said before.
   // True = the check has ended and the warning, or the "get help" page, is what to show.
   function take() {
@@ -250,7 +256,8 @@
     const w = F.walk(f, st.trail); st.trail = w.trail;
     const n = f.nodes[w.at], d = n[st.lang], g = t('guide'), S = A().S, why = F.whyOf(f, w.at), list = n.list && KB().find(e => e.id === n.list);
     const pick = a => go(() => { keepView(st.trail.length + 1); st.trail = [...st.trail, [w.at, a[0]]]; if (['solved', 'hand'].includes(a[3])) st.view = a[3]; });
-    o.append(...[el('div', { className: 'step-card', tabIndex: -1 }, el('div', { className: 'pic', ariaHidden: 'true' }, el('template', { innerHTML: X.draw(n.pic, d[0]) }).content.firstChild),
+    const goal = n.kind === 'do' && L.look(st.cat, st.id, true);
+    o.append(...[el('div', { className: 'step-card', tabIndex: -1 }, el('div', { className: 'show' + (goal ? ' two' : '') }, el('div', { className: 'pic', ariaHidden: 'true' }, el('template', { innerHTML: X.draw(n.pic, d[0]) }).content.firstChild), goal ? el('div', { className: 'pic goal', ariaHidden: 'true' }, shot(st.cat, st.id, true), el('b', { textContent: t('done') })) : null),
         el('div', {}, el('p', { className: 'count' }, g[n.kind](st.trail.length + 1)), el('ul', { className: 'spots' }, el('li', { className: 'saw' }, seenAs(), el('b', {}, circle(no(shownAt())), pn(shownAt()))), el('li', {}, g.now, el('b', {}, circle(no(n.part)), pn(n.part)))), marked('p', 'head', d[0]), rows(G.cut(d[1])))),
       el('div', { className: 'chips act pickone' }, ...n.to.map(a => btn(a[1 + li()], pick(a))), el('p', { className: 'short', textContent: t('legal2') })),
       // Why this part, though the problem shows somewhere else.
@@ -278,13 +285,17 @@
     if (st.view === 'need') return o.append(el('p', { textContent: t('need') }));
     if (st.view === 'list') {
       const ids = st.part ? search('', st.part, KB()).hits.map(h => h.e.id) : common();
-      return o.append(el('h2', { textContent: t(st.part ? 'common' : 'all') }), listOf(ids));
+      if (st.part) return o.append(...[el('h2', { textContent: pn(st.part) }), L.about(st.cat, st.part, li()) && el('p', { textContent: L.about(st.cat, st.part, li()) }), ids.length && el('h2', { textContent: t('common') }), ids.length && listOf(ids)].filter(Boolean));
+      // Warning lights are picked by their symbol. Everything else is one tap further, so nothing depends on finding the right words.
+      const has = id => KB().some(e => e.id === id), lamps = st.cat === 'car' ? L.LAMPS.filter(has) : [], top = ids.filter(id => !lamps.includes(id)), rest = KB().map(e => e.id).filter(id => !lamps.includes(id) && !top.includes(id));
+      return o.append(...[lamps.length && el('h2', { textContent: t('lampq') }), lamps.length && listOf(lamps, openEntry, 'lamps'), el('h2', { textContent: t('all') }), listOf(top),
+        rest.length && el('details', { className: 'every', open: !!st.every, ontoggle: x => { st.every = x.target.open; } }, el('summary', { textContent: t('every') + (st.lang === 'zh' ? '（还有 ' + rest.length + ' 个）' : ' (' + rest.length + ' more)') }), listOf(rest))].filter(Boolean));
     }
     if (st.view === 'entry' || st.view === 'solved' || st.view === 'hand') {
       const e = entry(), d = e[st.lang], n = d[2].length;
       const back = btn(t('other2'), leave, 'text'); back.id = 'back'; back.prepend(svg('M10 3L5 8l5 5', 16));
       const why = el('div', { className: 'why' }, pic('note', 22), marked('span', '', d[1]));
-      o.append(...[back, el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' && (st.step || st.trail.length) ? null : el('p', { className: 'basis' + (e.own || flow() ? ' own' : ''), textContent: t(e.own || flow() ? 'own' : !st.model ? 'gen0' : e.filled ? 'genf' : 'gen') }), st.view === 'entry' || flow() ? null : why].filter(Boolean));
+      o.append(...[back, el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' && (st.step || st.trail.length) ? null : el('p', { className: 'basis' + (e.own || flow() ? ' own' : ''), textContent: t(e.own || flow() ? 'own' : !st.model ? 'gen0' : e.filled ? 'genf' : 'gen') }), flow() || st.view === 'entry' && (st.step || low.matches) ? null : why].filter(Boolean));
       const f = flow(), go = f => () => { if (guided() && take()) return showStop(); f(); draw(); const s = document.querySelector('.step-card') || $('back'); s && s.focus({ preventScroll: true }); if (s && s.id !== 'back' && (narrow.matches || s.getBoundingClientRect().bottom > innerHeight - 160)) s.scrollIntoView({ block: 'center' }); };
       const stepBack = () => { const n = st.trail.length; go(() => { st.trail = st.trail.slice(0, -1); st.view = 'entry'; })(); if (guided()) backView(n); };
       const undo = () => f ? btn(t('guide').back, stepBack, 'text') : null;
@@ -299,12 +310,16 @@
         if (f) drawGuide(o, f, go, stepBack); else {
         const zh = e.zh[2], [first, ...more] = G.cut(d[2][st.step]), kind = G.icon(zh[st.step]), on = showing();
         const all = el('details', { className: 'all rest', open: st.all, ontoggle: x => { st.all = x.target.open; } }, el('summary', { textContent: t('allst') }), el('ol', {}, ...d[2].map((s, i) => el('li', { className: i === st.step ? 'at' : '' }, el('b', { textContent: i + 1 }), draws(zh[i], e.id), el('span', { textContent: s })))));
-        const doing = st.step + 1 < n && SEQ.includes(e.id), next = btn(st.step + 1 < n ? t(doing ? 'nextdo' : 'next') : t('last'), go(() => { if (st.step + 1 < n) st.step++; else st.view = 'hand'; }), doing ? 'next go' : 'next');
+        const seq = SEQ.includes(e.id), doing = st.step + 1 < n && seq, goal = kind !== 'call' && L.right(st.cat, seen(st.cat, e.id), li()), goalw = t(seq || HOWTO.includes(e.id) ? 'rightw' : 'done'), to = L.next(st.cat, zh[st.step], e.id), toE = to && KB().find(x => x.id === to), terms = L.words(st.cat, d[2][st.step] + (st.step ? '' : ' ' + d[1]), li());
+        const next = btn(st.step + 1 < n ? t(doing ? 'nextdo' : 'next') : t('last'), go(() => { if (st.step + 1 < n) st.step++; else st.view = 'hand'; }), doing ? 'next go' : 'next');
         o.append(...[el('ol', { id: 'rail' }, ...zh.map((s, i) => { const b = btn('', go(() => { st.step = i; })); b.append(pic(i < st.step ? 'done' : G.icon(s), 20)); b.setAttribute('aria-label', t('stepn')(i + 1, n)); if (i === st.step) b.setAttribute('aria-current', 'step'); return el('li', { className: i < st.step ? 'was' : i === st.step ? 'now' : '' }, b); })),
-          el('div', { className: 'step-card', tabIndex: -1 }, el('div', { className: 'pic ' + kind, ariaHidden: 'true' }, draws(zh[st.step], e.id)),
-            el('div', {}, el('p', { className: 'count' }, t('stepn')(st.step + 1, n), on ? el('span', { className: 'at-part' }, circle(no(on)), pn(on)) : null), first.tag ? el('span', { className: 'when', textContent: first.tag }) : null, marked('p', 'head', first.text), more.length ? rows(more) : null)),
+          el('div', { className: 'step-card', tabIndex: -1 }, el('div', { className: 'show' + (goal ? ' two' : '') }, el('div', { className: 'pic ' + kind, ariaHidden: 'true' }, draws(zh[st.step], e.id)), goal ? el('div', { className: 'pic goal', ariaHidden: 'true' }, shot(st.cat, e.id, true), el('b', { textContent: goalw })) : null),
+            el('div', {}, el('p', { className: 'count' }, t('stepn')(st.step + 1, n), on ? el('span', { className: 'at-part' }, circle(no(on)), pn(on)) : null), first.tag ? el('span', { className: 'when', textContent: first.tag }) : null, marked('p', 'head', first.text), more.length ? rows(more) : null,
+              goal ? el('p', { className: 'goalt' }, pic('ok', 20), el('span', {}, el('b', { textContent: goalw + (st.lang === 'zh' ? '：' : ': ') }), goal)) : null, toE ? btn(t('goto') + toE[st.lang][0], () => openEntry(to), 'goto') : null)),
           el('div', { className: 'chips act' }, btn(t('ok'), go(() => { st.view = 'solved'; }), doing ? 'fixed' : 'go'), next, st.step ? btn(t('back'), go(() => { st.step--; }), 'text') : null, el('p', { className: 'short', textContent: t('legal2') })),
-          st.step ? null : why, all].filter(Boolean));
+          st.step + 1 < n && !doing ? el('p', { className: 'soft upnext', textContent: t('upnext') + G.cut(d[2][st.step + 1])[0].all }) : null,
+          terms.length ? el('div', { className: 'words' }, el('h2', { textContent: t('wordsh') }), ...terms.map(w => el('div', {}, drawn(w.pic, 'pic'), el('p', {}, el('b', { textContent: w.name }), w.text)))) : null,
+          st.step || !low.matches ? null : why, all].filter(Boolean));
         }
       }
       const rest = st.hits.filter(x => x !== st.id);
