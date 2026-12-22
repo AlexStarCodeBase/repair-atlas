@@ -278,12 +278,55 @@
       addBox(),
       list ? el('details', { className: 'all rest', open: true }, el('summary', { textContent: list[st.lang][0] }), el('ol', {}, ...list[st.lang][2].map((s, i) => el('li', {}, el('b', { textContent: i + 1 }), draws(list.zh[2][i], list.id), el('span', { textContent: s }))))) : null].filter(Boolean));
   }
+  const warnBox = (cat, kind) => {
+    const own = PACKS[cat || st.cat].text[st.lang], w = k => own[k] ?? T[st.lang][k], al = w('alarm'), [head, text, from] = al && al[kind] || [w('danger'), w('dangert')];
+    return el('div', { className: 'warn', role: 'alert' }, el('h2', { textContent: head }), rows(G.cut(text).map(r => ({ ...r, kind: r.kind || 'care' }))), from ? el('p', {}, t('src') + (st.lang === 'zh' ? '：' : ': '), el('a', { href: from[1], target: '_blank', rel: 'noopener', textContent: from[0] })) : null);
+  };
+
+  // Repair it, send it in, claim on the warranty or replace it (decide.js). Answers are kept per machine and problem while the page is open,
+  // and leave it only when the reader copies, downloads or keeps the record. Nothing is sent anywhere.
+  const Q = window.AtlasDecide, QV = window.AtlasDecideView, decs = {}, STORE = 'atlas-records'; let dropped = null;
+  const saved = () => { try { const v = JSON.parse(localStorage.getItem(STORE)); return Array.isArray(v) ? v.filter(r => r && r.d && r.facts && PACKS[r.cat]) : []; } catch (x) { return []; } }, store = v => { try { localStorage.setItem(STORE, JSON.stringify(v.slice(0, 20))); return true; } catch (x) { return false; } };
+  // What the reader did up to now, in the words of this language.
+  function decideFacts(id, view, step, trail, notes, spot, q) {
+    const e = id && KB().find(x => x.id === id), f = e && st.cat === 'coffee' ? F.flowOf(st.model, id) : null, x = f ? F.facts(f, trail, li()) : null, line = ([a, b]) => a + ' ' + b, S = A().S;
+    return { entry: !!e, pro: !!(e && e.pro), done: view === 'hand', problem: q.trim(), where: spot ? pn(spot) : '', seen: [...(x ? x.seen.map(line) : []), ...notes], tried: x ? x.tried.map(line) : e ? e[st.lang][2].slice(0, view === 'hand' ? undefined : step) : [], maybe: x && x.maybe || '', src: e ? (f ? F.sourcesOf(f) : e.src).map(k => S[k]) : [] };
+  }
+  function openDecide(page) {
+    stopWeb(); if (guided() && take()) return showStop(); if (stopped()) return draw();
+    endSolo(); const id = inStep() ? st.id : null, key = [st.cat, st.model, id].join('/');
+    const d = decs[key] = decs[key] || Q.blank(); d.page = page || 'compare';
+    st.dec = { d, id, from: { view: st.view, step: st.step, trail: st.trail, notes: st.notes, spot: st.spot, q: st.q, part: st.part, auto: st.auto, id: st.id, hits: st.hits } };
+    st.view = 'decide'; draw(); $('back').focus({ preventScroll: true }); $('scroll').scrollTop = 0; if (narrow.matches) reveal();
+  }
+  function closeDecide() { const v = st.dec.from; st.dec = null; Object.assign(st, v); draw(); const b = $('out').querySelector('.dc-help button'); b && b.focus({ preventScroll: true }); }
+  function openSaved(r) {
+    if (r.cat !== st.cat) setCat(r.cat); st.q = $('q').value = ''; if (r.model !== st.model) setModel(r.model);
+    st.part = null; const id = KB().some(e => e.id === r.id) ? r.id : null;
+    st.dec = { d: structuredClone(r.d), id, key: r.key, old: r, from: { view: 'list', step: 0, trail: [], notes: [], spot: null, q: '', part: null, auto: false, id: null, hits: [] } }; st.dec.d.page = 'record';
+    st.view = 'decide'; draw(); $('back').focus({ preventScroll: true }); $('scroll').scrollTop = 0; if (narrow.matches) reveal();
+  }
+  function drawDecide(o) {
+    const c = st.dec, v = c.from, e = c.id && KB().find(x => x.id === c.id), facts = c.old ? c.old.facts : decideFacts(c.id, v.view, v.step, v.trail, v.notes, v.spot, v.q);
+    QV.draw(o, { lang: st.lang, cat: st.cat, model: mod(), machine: mod() ? mod().full : t('anyt'), title: e ? e[st.lang][0] : '', d: c.d, facts, el, svg, back: closeDecide,
+      steps: () => { if (c.old && c.id) { st.dec = null; st.view = 'list'; openEntry(c.id); } else closeDecide(); },
+      risk: s => M.hurt(M.plain(s)) ? { hurt: true } : window.AtlasRisk.check(s, st.cat, APIS),
+      box: a => a && a.hurt ? el('div', { className: 'warn', role: 'alert' }, el('p', { textContent: t('nonet') })) : warnBox(a && a.from, a && a.kind),
+      save: () => { c.key = c.key || Date.now().toString(36); return store([{ key: c.key, date: new Date().toLocaleDateString('en-CA'), cat: st.cat, model: st.model, id: c.id, d: c.d, facts }, ...saved().filter(r => r.key !== c.key)]); } });
+  }
+  const helpBox = page => el('div', { className: 'chips dc-help' }, btn(QV.T[st.lang].openit, () => openDecide(page)));
+  function savedBox() {
+    const w = QV.T[st.lang], list = saved().filter(r => r.cat === st.cat); if (!list.length && !dropped) return null;
+    const name = r => { const m = A().modelOf(r.model), e = A().kbFor(r.model).find(x => x.id === r.id); return [m ? m.full : t('anyt'), e ? e[st.lang][0] : '', r.date].filter(Boolean).join(' · '); };
+    return el('div', { className: 'rest' }, el('h2', { textContent: w.list }), el('ul', { className: 'dc-saved' }, ...list.map(r => { const x = btn(w.del, () => { dropped = r; store(saved().filter(q => q.key !== r.key)); draw(); }, 'text'); x.setAttribute('aria-label', w.del + ' ' + name(r)); return el('li', {}, btn(name(r), () => openSaved(r)), x); })),
+      dropped ? el('p', { role: 'status' }, w.deleted + ' ', btn(w.undo, () => { store([dropped, ...saved()]); dropped = null; draw(); }, 'text')) : null);
+  }
   function drawOut() {
     const o = $('out'); o.textContent = '';
     if (st.view === 'danger') {
-      const own = PACKS[st.from || st.cat].text[st.lang], w = k => own[k] ?? T[st.lang][k], al = w('alarm'), [head, text, from] = al && al[st.kind] || [w('danger'), w('dangert')];
-      return o.append(el('div', { className: 'warn', role: 'alert' }, el('h2', { textContent: head }), rows(G.cut(text).map(r => ({ ...r, kind: r.kind || 'care' }))), from ? el('p', {}, t('src') + (st.lang === 'zh' ? '：' : ': '), el('a', { href: from[1], target: '_blank', rel: 'noopener', textContent: from[0] })) : null));
+      return o.append(warnBox(st.from, st.kind));
     }
+    if (st.view === 'decide') return drawDecide(o);
     if (st.view === 'none') return o.append(el('h2', { textContent: t('none') }), el('p', { textContent: t('nonet') }));
     if (st.view === 'choose') return o.append(...[el('h2', { textContent: t(st.hits.length > 1 ? 'which' : 'maybe') }), el('p', { textContent: t(st.loose ? 'whichl' : 'whicht') }), listOf(st.hits), altBox()].filter(Boolean));
     if (st.view === 'guess') {
@@ -301,7 +344,7 @@
       // Warning lights are picked by their symbol. Everything else is one tap further, so nothing depends on finding the right words.
       const has = id => KB().some(e => e.id === id), lamps = st.cat === 'car' ? L.LAMPS.filter(has) : [], top = ids.filter(id => !lamps.includes(id)), rest = KB().map(e => e.id).filter(id => !lamps.includes(id) && !top.includes(id));
       return o.append(...[worksBox(), lamps.length && el('h2', { textContent: t('lampq') }), lamps.length && listOf(lamps, openEntry, 'lamps'), el('h2', { textContent: t('all') }), listOf(top),
-        rest.length && el('details', { className: 'every', open: !!st.every, ontoggle: x => { st.every = x.target.open; } }, el('summary', { textContent: t('every') + (st.lang === 'zh' ? '（还有 ' + rest.length + ' 个）' : ' (' + rest.length + ' more)') }), listOf(rest))].filter(Boolean));
+        rest.length && el('details', { className: 'every', open: !!st.every, ontoggle: x => { st.every = x.target.open; } }, el('summary', { textContent: t('every') + (st.lang === 'zh' ? '（还有 ' + rest.length + ' 个）' : ' (' + rest.length + ' more)') }), listOf(rest)), helpBox(), savedBox()].filter(Boolean));
     }
     if (st.view === 'entry' || st.view === 'solved' || st.view === 'hand') {
       const e = entry(), d = e[st.lang], n = d[2].length;
@@ -315,7 +358,7 @@
       else if (st.view === 'solved') { o.append(el('div', { className: 'ans' }, el('b', { textContent: t('solved') }), '\n' + d[2][st.step] + '\n' + t('solvedt')), btn(t('again'), restart)); }
       else if (st.view === 'hand') {
         const pre = el('div', { className: 'ans', textContent: record() }), say = el('span', { className: 'soft', role: 'status' });
-        o.append(el('p', {}, el('b', { textContent: t('hand') })), el('p', { textContent: t('handt') }), pre, el('div', { className: 'chips' }, btn(t('copy'), () => { const no = () => say.textContent = t('copyno'); try { navigator.clipboard.writeText(record()).then(() => say.textContent = t('copied'), no); } catch (x) { no(); } }, 'go'), btn(t('again'), restart), undo() || '', say));
+        o.append(el('p', {}, el('b', { textContent: t('hand') })), el('p', { textContent: t('handt') }), el('div', { className: 'chips dc-help' }, btn(QV.T[st.lang].openit, () => openDecide(), 'go'), btn(QV.T[st.lang].tabs.record, () => openDecide('record'))), pre, el('div', { className: 'chips' }, btn(t('copy'), () => { const no = () => say.textContent = t('copyno'); try { navigator.clipboard.writeText(record()).then(() => say.textContent = t('copied'), no); } catch (x) { no(); } }, 'go'), btn(t('again'), restart), undo() || '', say));
       } else {
         const w = [e.pro && t('pro'), e.hot && t('hot'), e.elec && t('elec'), ...['burn', 'jack', 'jump', 'coin'].map(k => e[k] && t(k))].filter(Boolean).join(st.lang === 'zh' ? '' : ' ');
         if (w) o.append(el('div', { className: 'care' }, pic('care', 24), el('ul', { className: 'rows' }, ...G.cut(w).map(r => el('li', {}, marked('span', '', r.all))))));
@@ -334,6 +377,7 @@
           st.step || !low.matches ? null : why, all].filter(Boolean));
         }
       }
+      if (st.view === 'entry') o.append(helpBox());
       const rest = st.hits.filter(x => x !== st.id);
       if (st.view === 'entry' && rest.length) o.append(el('div', { className: 'rest' }, el('h2', { textContent: t('also') }), listOf(rest)));
       const flag = el('span', { className: 'soft', role: 'status' }), S = A().S, CHECKED = A().CHECKED, links = el('p', {}, el('b', { textContent: t('src') + (st.lang === 'zh' ? '：' : ': ') }));
@@ -404,7 +448,7 @@
     // While steps are shown, the drawing follows the part the current step talks about.
     const fl = st.view === 'entry' && flow(); st.show = fl ? fl.nodes[F.walk(fl, st.trail).at].part : st.view === 'entry' ? G.part(entry().zh[2][st.step], st.cat, partsOf(mod()), entry().parts) : st.view === 'works' ? st.show : null;
     if (st.view === 'web') $('out').textContent = ''; else drawOut();
-    const step = inStep(), was = document.body.classList.contains('step'); document.body.classList.toggle('step', step); $('ask').hidden = step || st.view === 'works'; $('out').setAttribute('aria-live', st.view === 'works' ? 'off' : 'polite');
+    const step = inStep(), was = document.body.classList.contains('step'); document.body.classList.toggle('step', step); $('ask').hidden = step || ['works', 'decide'].includes(st.view); $('out').setAttribute('aria-live', ['works', 'decide'].includes(st.view) ? 'off' : 'polite');
     if (step !== was) { $('scroll').scrollTop = 0; if (narrow.matches && step) scrollTo(0, 0); }
     const aim = st.cat + showing() + step; if (scene3 && aim !== aimed) { aimed = aim; scene3.focus(showing()); }
     if (scene3) scene3.sync(); else if (failed) $('msg').textContent = t('noload');
