@@ -25,10 +25,10 @@ for (const [key, f] of Object.entries(F.FLOWS)) {
 const f = F.flowOf('bes450', 'noflow'), long = [['tank', 'yes'], ['blink', 'yes'], ['reseat', 'flash']];
 ok(F.walk(f, long).at === 'hand' && /没检测到/.test(F.facts(f, long, 0).maybe), 'no water detected');
 const cut = F.walk(f, [['tank', 'yes'], ['blink', 'no'], ['reseat', 'flash']]); ok(cut.at === 'bare' && cut.trail.length === 2 && F.facts(f, cut.trail, 0).maybe === null, 'stale answer kept');
-ok(F.flowOf('ec260', 'noflow') === null && F.flowOf('', 'noflow') === null, 'flow used for a machine whose manual does not cover it');
+ok(F.flowOf('ec685', 'noflow') === null && F.flowOf('', 'noflow') === null, 'flow used for a machine whose manual does not cover it');
 // Links: known kinds, both languages, a source for each manual named, and nothing unchecked gets out.
 for (const [id, r] of Object.entries(R.LINKS)) {
-  ok(R.TYPES.includes(r.type) && A.PARTS[r.from] && A.PARTS[r.to] && r.zh && r.en && !r.tech, id, 'link'); ok(Object.keys(r.at).length || A.S[r.general], id, 'no source'); ok(Object.entries(r.at).every(([k, p]) => A.S[k] && p > 0), id, 'source or page');
+  ok(R.TYPES.includes(r.type) && A.PARTS[r.from] && A.PARTS[r.to] && r.zh && r.en && !r.tech, id, 'link'); ok(Object.keys(r.at).length || A.S[r.general], id, 'no source'); ok(Object.entries(r.at).every(([k, p]) => A.S[k] && (p > 0 || /^(\d+–\d+|§\d+|web)$/.test(p))), id, 'source or page');
   ok(Object.values(F.FLOWS).some(f => Object.values(f.nodes).some(n => n.why.includes(id))), id, 'link not used by any check');
 }
 ok(R.link4('steam.tank', 'BES920') === null && R.link4('noflow.flash', 'BES500') === null, 'link shown for a manual that does not say it');
@@ -36,8 +36,12 @@ ok(R.link4('x', 'BES450', { x: { ...R.LINKS['noflow.tank'], checked: null } }) =
 // Steam: strong steam with poor foam is not sent to the tank, and only machines with a listed cause are sent to descale.
 const s = F.flowOf('bes450', 'steam'); ok(F.walk(s, [['look', 'strong'], ['milk', 'no']]).at === 'purge' && F.walk(s, [['look', 'weak'], ['tank', 'yes']]).at === 'ready', 'steam order');
 ok(!F.flowOf('bes920', 'steam').nodes.scale && !F.flowOf('bes920', 'noflow').nodes.clean && !F.flowOf('e24', 'steam').nodes.scale, 'descale sent where the manual does not list it');
-ok(['ec260', 'ec685', 'ec9155', 'bianca', 'marax', 'mini', 'kes6403', 'kes6551'].every(m => !F.flowOf(m, 'steam')), 'steam check without a manual that covers it');
+ok(A.MODELS.every(m => F.flowOf(m.id, 'steam')), 'a coffee machine has no steam check');
+const mx = F.flowOf('marax', 'steam'); ok(F.walk(mx, [['gauge', 'yes']]).at === 'tip' && F.walk(mx, [['gauge', 'no'], ['restart', 'no']]).at === 'hand', 'MaraX gauge');
+ok(F.whyOf(F.flowOf('ec685', 'steam'), 'open')[0].src === 'dlfroth' && R.link4('steam.open', ['arte', 'dlfroth']).page === null && R.link4('steam.open', 'arte') === null, 'second source');
 // No water: a high gauge on the Anna points to the coffee, not the tank; the Silvia manual gives too little to go on.
 const a = F.flowOf('anna', 'noflow'); ok(F.walk(a, [['gauge', 'high']]).at === 'coffee' && F.walk(a, [['gauge', 'unsure']]).at === 'tank' && /service centre/.test(F.facts(a, [['gauge', 'high'], ['coffee', 'no']], 1).maybe), 'Anna gauge');
-ok(['silvia', 'marax', 'bianca', 'mini', 'appartamento', 'ec260', 'ec685', 'ec9155', 'kes6403', 'kes6551'].every(m => !F.flowOf(m, 'noflow')), 'no-water check without a manual that covers it');
+ok(['silvia', 'appartamento', 'ec685'].every(m => !F.flowOf(m, 'noflow')), 'no-water check without a manual that covers it');
+// Machines that must be descaled by a technician are never told to do it in a check.
+ok(['marax', 'bianca', 'mini'].every(m => ['noflow', 'steam'].every(p => !Object.values(F.flowOf(m, p).nodes).some(n => n.list === 'descale'))), 'owner sent to descale');
 console.log(paths + ' paths, ' + n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);
