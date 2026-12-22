@@ -2,14 +2,14 @@
  "totals": {
   "coffee": 19,
   "car": 40,
-  "guided": 354,
+  "guided": 531,
   "combos": {
-   "mixed": 276,
-   "common": 1161,
+   "mixed": 426,
+   "common": 984,
    "model": 74,
    "steps": 227,
    "none": 285,
-   "general": 4
+   "general": 31
   },
   "records": 378,
   "examples": 45
@@ -21,10 +21,10 @@
   "bes450/gasketleak": "mixed",
   "bes450/slip": "common",
   "bes450/lock": "common",
-  "bes450/fast": "common",
-  "bes450/slow": "common",
+  "bes450/fast": "mixed",
+  "bes450/slow": "mixed",
   "bes450/channel": "common",
-  "bes450/taste": "common",
+  "bes450/taste": "mixed",
   "bes450/lowp": "common",
   "bes450/steam": "model",
   "bes450/wanddrip": "common",
@@ -54,10 +54,10 @@
   "bes500/gasketleak": "mixed",
   "bes500/slip": "common",
   "bes500/lock": "common",
-  "bes500/fast": "common",
-  "bes500/slow": "common",
+  "bes500/fast": "mixed",
+  "bes500/slow": "mixed",
   "bes500/channel": "common",
-  "bes500/taste": "common",
+  "bes500/taste": "mixed",
   "bes500/lowp": "common",
   "bes500/steam": "model",
   "bes500/wanddrip": "common",
@@ -87,10 +87,10 @@
   "bes870/gasketleak": "model",
   "bes870/slip": "common",
   "bes870/lock": "common",
-  "bes870/fast": "common",
-  "bes870/slow": "common",
+  "bes870/fast": "mixed",
+  "bes870/slow": "mixed",
   "bes870/channel": "common",
-  "bes870/taste": "common",
+  "bes870/taste": "mixed",
   "bes870/lowp": "common",
   "bes870/steam": "model",
   "bes870/wanddrip": "common",
@@ -120,10 +120,10 @@
   "bes878/gasketleak": "mixed",
   "bes878/slip": "common",
   "bes878/lock": "common",
-  "bes878/fast": "common",
-  "bes878/slow": "common",
+  "bes878/fast": "mixed",
+  "bes878/slow": "mixed",
   "bes878/channel": "common",
-  "bes878/taste": "common",
+  "bes878/taste": "mixed",
   "bes878/lowp": "common",
   "bes878/steam": "model",
   "bes878/wanddrip": "common",
@@ -153,10 +153,10 @@
   "bes880/gasketleak": "model",
   "bes880/slip": "common",
   "bes880/lock": "common",
-  "bes880/fast": "common",
-  "bes880/slow": "common",
+  "bes880/fast": "mixed",
+  "bes880/slow": "mixed",
   "bes880/channel": "common",
-  "bes880/taste": "common",
+  "bes880/taste": "mixed",
   "bes880/lowp": "common",
   "bes880/steam": "model",
   "bes880/wanddrip": "common",
@@ -186,10 +186,10 @@
   "bes920/gasketleak": "mixed",
   "bes920/slip": "common",
   "bes920/lock": "common",
-  "bes920/fast": "common",
-  "bes920/slow": "common",
+  "bes920/fast": "mixed",
+  "bes920/slow": "mixed",
   "bes920/channel": "common",
-  "bes920/taste": "common",
+  "bes920/taste": "mixed",
   "bes920/lowp": "steps",
   "bes920/steam": "model",
   "bes920/wanddrip": "common",
@@ -219,10 +219,10 @@
   "ec260/gasketleak": "model",
   "ec260/slip": "common",
   "ec260/lock": "common",
-  "ec260/fast": "common",
-  "ec260/slow": "common",
+  "ec260/fast": "general",
+  "ec260/slow": "mixed",
   "ec260/channel": "common",
-  "ec260/taste": "common",
+  "ec260/taste": "mixed",
   "ec260/lowp": "common",
   "ec260/steam": "model",
   "ec260/wanddrip": "common",
@@ -252,10 +252,10 @@
   "ec685/gasketleak": "model",
   "ec685/slip": "common",
   "ec685/lock": "common",
-  "ec685/fast": "common",
-  "ec685/slow": "common",
+  "ec685/fast": "mixed",
+  "ec685/slow": "mixed",
   "ec685/channel": "common",
-  "ec685/taste": "common",
+  "ec685/taste": "mixed",
   "ec685/lowp": "common",
   "ec685/steam": "model",
   "ec685/wanddrip": "common",
@@ -285,10 +285,10 @@
   "ec9155/gasketleak": "model",
   "ec9155/slip": "common",
   "ec9155/lock": "common",
-  "ec9155/fast": "common",
-  "ec9155/slow": "common",
+  "ec9155/fast": "mixed",
+  "ec9155/slow": "mixed",
   "ec9155/channel": "common",
-  "ec9155/taste": "common",
+  "ec9155/taste": "mixed",
   "ec9155/lowp": "common",
   "ec9155/steam": "model",
   "ec9155/wanddrip": "common",
@@ -318,10 +318,10 @@
   "e24/gasketleak": "mixed",
   "e24/slip": "common",
   "e24/lock": "common",
-  "e24/fast": "common",
-  "e24/slow": "common",
+  "e24/fast": "mixed",
+  "e24/slow": "mixed",
   "e24/channel": "steps",
-  "e24/taste": "common",
+  "e24/taste": "mixed",
   "e24/lowp": "common",
   "e24/steam": "model",
   "e24/wanddrip": "common",
@@ -351,10 +351,10 @@
   "silvia/gasketleak": "mixed",
   "silvia/slip": "common",
   "silvia/lock": "common",
-  "silvia/fast": "common",
-  "silvia/slow": "common",
+  "silvia/fast": "mixed",
+  "silvia/slow": "mixed",
   "silvia/channel": "common",
-  "silvia/taste": "common",
+  "silvia/taste": "mixed",
   "silvia/lowp": "common",
   "silvia/steam": "model",
   "silvia/wanddrip": "common",
@@ -384,10 +384,10 @@
   "anna/gasketleak": "model",
   "anna/slip": "common",
   "anna/lock": "common",
-  "anna/fast": "common",
-  "anna/slow": "common",
+  "anna/fast": "mixed",
+  "anna/slow": "mixed",
   "anna/channel": "common",
-  "anna/taste": "common",
+  "anna/taste": "mixed",
   "anna/lowp": "steps",
   "anna/steam": "model",
   "anna/wanddrip": "common",
@@ -417,10 +417,10 @@
   "marax/gasketleak": "mixed",
   "marax/slip": "common",
   "marax/lock": "common",
-  "marax/fast": "common",
-  "marax/slow": "common",
+  "marax/fast": "mixed",
+  "marax/slow": "mixed",
   "marax/channel": "common",
-  "marax/taste": "common",
+  "marax/taste": "mixed",
   "marax/lowp": "common",
   "marax/steam": "model",
   "marax/wanddrip": "steps",
@@ -450,10 +450,10 @@
   "bianca/gasketleak": "mixed",
   "bianca/slip": "common",
   "bianca/lock": "common",
-  "bianca/fast": "common",
-  "bianca/slow": "common",
+  "bianca/fast": "mixed",
+  "bianca/slow": "mixed",
   "bianca/channel": "common",
-  "bianca/taste": "common",
+  "bianca/taste": "mixed",
   "bianca/lowp": "common",
   "bianca/steam": "model",
   "bianca/wanddrip": "common",
@@ -483,10 +483,10 @@
   "go/gasketleak": "model",
   "go/slip": "common",
   "go/lock": "common",
-  "go/fast": "common",
-  "go/slow": "common",
+  "go/fast": "mixed",
+  "go/slow": "mixed",
   "go/channel": "common",
-  "go/taste": "common",
+  "go/taste": "mixed",
   "go/lowp": "common",
   "go/steam": "model",
   "go/wanddrip": "common",
@@ -516,10 +516,10 @@
   "appartamento/gasketleak": "model",
   "appartamento/slip": "common",
   "appartamento/lock": "common",
-  "appartamento/fast": "common",
-  "appartamento/slow": "common",
+  "appartamento/fast": "mixed",
+  "appartamento/slow": "mixed",
   "appartamento/channel": "common",
-  "appartamento/taste": "common",
+  "appartamento/taste": "mixed",
   "appartamento/lowp": "common",
   "appartamento/steam": "model",
   "appartamento/wanddrip": "common",
@@ -549,10 +549,10 @@
   "mini/gasketleak": "model",
   "mini/slip": "common",
   "mini/lock": "common",
-  "mini/fast": "common",
-  "mini/slow": "common",
+  "mini/fast": "mixed",
+  "mini/slow": "mixed",
   "mini/channel": "common",
-  "mini/taste": "common",
+  "mini/taste": "mixed",
   "mini/lowp": "common",
   "mini/steam": "model",
   "mini/wanddrip": "common",
@@ -582,10 +582,10 @@
   "kes6403/gasketleak": "mixed",
   "kes6403/slip": "common",
   "kes6403/lock": "common",
-  "kes6403/fast": "common",
-  "kes6403/slow": "common",
+  "kes6403/fast": "mixed",
+  "kes6403/slow": "mixed",
   "kes6403/channel": "common",
-  "kes6403/taste": "common",
+  "kes6403/taste": "mixed",
   "kes6403/lowp": "common",
   "kes6403/steam": "model",
   "kes6403/wanddrip": "common",
@@ -615,10 +615,10 @@
   "kes6551/gasketleak": "mixed",
   "kes6551/slip": "common",
   "kes6551/lock": "common",
-  "kes6551/fast": "common",
-  "kes6551/slow": "common",
+  "kes6551/fast": "mixed",
+  "kes6551/slow": "mixed",
   "kes6551/channel": "common",
-  "kes6551/taste": "common",
+  "kes6551/taste": "mixed",
   "kes6551/lowp": "common",
   "kes6551/steam": "model",
   "kes6551/wanddrip": "common",
@@ -653,9 +653,9 @@
   "f150/tpms": "model",
   "f150/flat": "common",
   "f150/tread": "common",
-  "f150/vibration": "common",
-  "f150/pull": "common",
-  "f150/brakenoise": "common",
+  "f150/vibration": "mixed",
+  "f150/pull": "mixed",
+  "f150/brakenoise": "mixed",
   "f150/brakelight": "common",
   "f150/srs": "common",
   "f150/wipers": "common",
@@ -688,9 +688,9 @@
   "silverado/tpms": "model",
   "silverado/flat": "common",
   "silverado/tread": "common",
-  "silverado/vibration": "common",
-  "silverado/pull": "common",
-  "silverado/brakenoise": "common",
+  "silverado/vibration": "mixed",
+  "silverado/pull": "mixed",
+  "silverado/brakenoise": "mixed",
   "silverado/brakelight": "common",
   "silverado/srs": "common",
   "silverado/wipers": "steps",
@@ -723,9 +723,9 @@
   "crv/tpms": "mixed",
   "crv/flat": "common",
   "crv/tread": "common",
-  "crv/vibration": "common",
-  "crv/pull": "common",
-  "crv/brakenoise": "common",
+  "crv/vibration": "mixed",
+  "crv/pull": "mixed",
+  "crv/brakenoise": "general",
   "crv/brakelight": "common",
   "crv/srs": "common",
   "crv/wipers": "steps",
@@ -758,9 +758,9 @@
   "ram1500/tpms": "model",
   "ram1500/flat": "common",
   "ram1500/tread": "common",
-  "ram1500/vibration": "common",
-  "ram1500/pull": "common",
-  "ram1500/brakenoise": "common",
+  "ram1500/vibration": "mixed",
+  "ram1500/pull": "mixed",
+  "ram1500/brakenoise": "mixed",
   "ram1500/brakelight": "common",
   "ram1500/srs": "common",
   "ram1500/wipers": "common",
@@ -793,9 +793,9 @@
   "modely/tpms": "mixed",
   "modely/flat": "steps",
   "modely/tread": "steps",
-  "modely/vibration": "common",
-  "modely/pull": "common",
-  "modely/brakenoise": "common",
+  "modely/vibration": "general",
+  "modely/pull": "general",
+  "modely/brakenoise": "general",
   "modely/brakelight": "common",
   "modely/srs": "common",
   "modely/wipers": "steps",
@@ -828,9 +828,9 @@
   "camry/tpms": "mixed",
   "camry/flat": "common",
   "camry/tread": "common",
-  "camry/vibration": "common",
-  "camry/pull": "common",
-  "camry/brakenoise": "common",
+  "camry/vibration": "mixed",
+  "camry/pull": "mixed",
+  "camry/brakenoise": "mixed",
   "camry/brakelight": "common",
   "camry/srs": "common",
   "camry/wipers": "common",
@@ -863,9 +863,9 @@
   "sierra/tpms": "model",
   "sierra/flat": "common",
   "sierra/tread": "common",
-  "sierra/vibration": "common",
-  "sierra/pull": "common",
-  "sierra/brakenoise": "common",
+  "sierra/vibration": "mixed",
+  "sierra/pull": "mixed",
+  "sierra/brakenoise": "mixed",
   "sierra/brakelight": "common",
   "sierra/srs": "common",
   "sierra/wipers": "steps",
@@ -898,9 +898,9 @@
   "rav4/tpms": "mixed",
   "rav4/flat": "common",
   "rav4/tread": "common",
-  "rav4/vibration": "common",
-  "rav4/pull": "common",
-  "rav4/brakenoise": "common",
+  "rav4/vibration": "mixed",
+  "rav4/pull": "mixed",
+  "rav4/brakenoise": "mixed",
   "rav4/brakelight": "common",
   "rav4/srs": "common",
   "rav4/wipers": "steps",
@@ -933,9 +933,9 @@
   "tacoma/tpms": "mixed",
   "tacoma/flat": "common",
   "tacoma/tread": "common",
-  "tacoma/vibration": "common",
-  "tacoma/pull": "common",
-  "tacoma/brakenoise": "common",
+  "tacoma/vibration": "mixed",
+  "tacoma/pull": "mixed",
+  "tacoma/brakenoise": "mixed",
   "tacoma/brakelight": "common",
   "tacoma/srs": "common",
   "tacoma/wipers": "common",
@@ -968,9 +968,9 @@
   "rogue/tpms": "model",
   "rogue/flat": "common",
   "rogue/tread": "common",
-  "rogue/vibration": "common",
-  "rogue/pull": "common",
-  "rogue/brakenoise": "common",
+  "rogue/vibration": "mixed",
+  "rogue/pull": "mixed",
+  "rogue/brakenoise": "mixed",
   "rogue/brakelight": "common",
   "rogue/srs": "common",
   "rogue/wipers": "common",
@@ -1003,9 +1003,9 @@
   "corolla/tpms": "model",
   "corolla/flat": "common",
   "corolla/tread": "common",
-  "corolla/vibration": "common",
-  "corolla/pull": "common",
-  "corolla/brakenoise": "common",
+  "corolla/vibration": "mixed",
+  "corolla/pull": "mixed",
+  "corolla/brakenoise": "mixed",
   "corolla/brakelight": "common",
   "corolla/srs": "common",
   "corolla/wipers": "common",
@@ -1038,9 +1038,9 @@
   "civic/tpms": "mixed",
   "civic/flat": "common",
   "civic/tread": "common",
-  "civic/vibration": "common",
-  "civic/pull": "common",
-  "civic/brakenoise": "common",
+  "civic/vibration": "mixed",
+  "civic/pull": "mixed",
+  "civic/brakenoise": "general",
   "civic/brakelight": "common",
   "civic/srs": "common",
   "civic/wipers": "common",
@@ -1073,9 +1073,9 @@
   "accord/tpms": "mixed",
   "accord/flat": "common",
   "accord/tread": "common",
-  "accord/vibration": "common",
-  "accord/pull": "common",
-  "accord/brakenoise": "common",
+  "accord/vibration": "mixed",
+  "accord/pull": "mixed",
+  "accord/brakenoise": "general",
   "accord/brakelight": "common",
   "accord/srs": "common",
   "accord/wipers": "common",
@@ -1108,9 +1108,9 @@
   "sentra/tpms": "model",
   "sentra/flat": "common",
   "sentra/tread": "common",
-  "sentra/vibration": "common",
-  "sentra/pull": "common",
-  "sentra/brakenoise": "common",
+  "sentra/vibration": "mixed",
+  "sentra/pull": "mixed",
+  "sentra/brakenoise": "mixed",
   "sentra/brakelight": "common",
   "sentra/srs": "common",
   "sentra/wipers": "steps",
@@ -1143,9 +1143,9 @@
   "explorer/tpms": "mixed",
   "explorer/flat": "common",
   "explorer/tread": "common",
-  "explorer/vibration": "common",
-  "explorer/pull": "common",
-  "explorer/brakenoise": "common",
+  "explorer/vibration": "mixed",
+  "explorer/pull": "mixed",
+  "explorer/brakenoise": "mixed",
   "explorer/brakelight": "common",
   "explorer/srs": "common",
   "explorer/wipers": "steps",
@@ -1178,9 +1178,9 @@
   "nautilus/tpms": "mixed",
   "nautilus/flat": "common",
   "nautilus/tread": "common",
-  "nautilus/vibration": "common",
-  "nautilus/pull": "common",
-  "nautilus/brakenoise": "common",
+  "nautilus/vibration": "mixed",
+  "nautilus/pull": "mixed",
+  "nautilus/brakenoise": "mixed",
   "nautilus/brakelight": "common",
   "nautilus/srs": "common",
   "nautilus/wipers": "common",
@@ -1213,9 +1213,9 @@
   "grandcherokee/tpms": "model",
   "grandcherokee/flat": "common",
   "grandcherokee/tread": "common",
-  "grandcherokee/vibration": "common",
-  "grandcherokee/pull": "common",
-  "grandcherokee/brakenoise": "common",
+  "grandcherokee/vibration": "mixed",
+  "grandcherokee/pull": "mixed",
+  "grandcherokee/brakenoise": "mixed",
   "grandcherokee/brakelight": "common",
   "grandcherokee/srs": "common",
   "grandcherokee/wipers": "common",
@@ -1248,9 +1248,9 @@
   "durango/tpms": "model",
   "durango/flat": "common",
   "durango/tread": "common",
-  "durango/vibration": "common",
-  "durango/pull": "common",
-  "durango/brakenoise": "common",
+  "durango/vibration": "mixed",
+  "durango/pull": "mixed",
+  "durango/brakenoise": "mixed",
   "durango/brakelight": "common",
   "durango/srs": "common",
   "durango/wipers": "common",
@@ -1283,9 +1283,9 @@
   "pacifica/tpms": "model",
   "pacifica/flat": "common",
   "pacifica/tread": "common",
-  "pacifica/vibration": "common",
-  "pacifica/pull": "common",
-  "pacifica/brakenoise": "common",
+  "pacifica/vibration": "mixed",
+  "pacifica/pull": "mixed",
+  "pacifica/brakenoise": "mixed",
   "pacifica/brakelight": "common",
   "pacifica/srs": "common",
   "pacifica/wipers": "common",
@@ -1318,9 +1318,9 @@
   "xt5/tpms": "model",
   "xt5/flat": "common",
   "xt5/tread": "common",
-  "xt5/vibration": "common",
-  "xt5/pull": "common",
-  "xt5/brakenoise": "common",
+  "xt5/vibration": "mixed",
+  "xt5/pull": "mixed",
+  "xt5/brakenoise": "mixed",
   "xt5/brakelight": "common",
   "xt5/srs": "common",
   "xt5/wipers": "common",
@@ -1353,9 +1353,9 @@
   "encoregx/tpms": "model",
   "encoregx/flat": "common",
   "encoregx/tread": "common",
-  "encoregx/vibration": "common",
-  "encoregx/pull": "common",
-  "encoregx/brakenoise": "common",
+  "encoregx/vibration": "mixed",
+  "encoregx/pull": "mixed",
+  "encoregx/brakenoise": "mixed",
   "encoregx/brakelight": "common",
   "encoregx/srs": "common",
   "encoregx/wipers": "steps",
@@ -1388,9 +1388,9 @@
   "tucson/tpms": "model",
   "tucson/flat": "common",
   "tucson/tread": "common",
-  "tucson/vibration": "common",
-  "tucson/pull": "common",
-  "tucson/brakenoise": "common",
+  "tucson/vibration": "mixed",
+  "tucson/pull": "mixed",
+  "tucson/brakenoise": "mixed",
   "tucson/brakelight": "common",
   "tucson/srs": "common",
   "tucson/wipers": "steps",
@@ -1423,9 +1423,9 @@
   "elantra/tpms": "model",
   "elantra/flat": "common",
   "elantra/tread": "common",
-  "elantra/vibration": "common",
-  "elantra/pull": "common",
-  "elantra/brakenoise": "common",
+  "elantra/vibration": "mixed",
+  "elantra/pull": "mixed",
+  "elantra/brakenoise": "mixed",
   "elantra/brakelight": "common",
   "elantra/srs": "common",
   "elantra/wipers": "steps",
@@ -1458,9 +1458,9 @@
   "sportage/tpms": "model",
   "sportage/flat": "common",
   "sportage/tread": "common",
-  "sportage/vibration": "common",
-  "sportage/pull": "common",
-  "sportage/brakenoise": "common",
+  "sportage/vibration": "mixed",
+  "sportage/pull": "mixed",
+  "sportage/brakenoise": "general",
   "sportage/brakelight": "common",
   "sportage/srs": "common",
   "sportage/wipers": "steps",
@@ -1493,9 +1493,9 @@
   "gv70/tpms": "model",
   "gv70/flat": "common",
   "gv70/tread": "common",
-  "gv70/vibration": "common",
-  "gv70/pull": "common",
-  "gv70/brakenoise": "common",
+  "gv70/vibration": "mixed",
+  "gv70/pull": "mixed",
+  "gv70/brakenoise": "mixed",
   "gv70/brakelight": "common",
   "gv70/srs": "common",
   "gv70/wipers": "steps",
@@ -1528,9 +1528,9 @@
   "rx350/tpms": "mixed",
   "rx350/flat": "common",
   "rx350/tread": "common",
-  "rx350/vibration": "common",
-  "rx350/pull": "common",
-  "rx350/brakenoise": "common",
+  "rx350/vibration": "mixed",
+  "rx350/pull": "mixed",
+  "rx350/brakenoise": "mixed",
   "rx350/brakelight": "common",
   "rx350/srs": "common",
   "rx350/wipers": "common",
@@ -1563,9 +1563,9 @@
   "mdx/tpms": "model",
   "mdx/flat": "common",
   "mdx/tread": "common",
-  "mdx/vibration": "common",
-  "mdx/pull": "common",
-  "mdx/brakenoise": "common",
+  "mdx/vibration": "mixed",
+  "mdx/pull": "mixed",
+  "mdx/brakenoise": "mixed",
   "mdx/brakelight": "common",
   "mdx/srs": "common",
   "mdx/wipers": "common",
@@ -1598,9 +1598,9 @@
   "qx60/tpms": "model",
   "qx60/flat": "common",
   "qx60/tread": "common",
-  "qx60/vibration": "common",
-  "qx60/pull": "common",
-  "qx60/brakenoise": "common",
+  "qx60/vibration": "mixed",
+  "qx60/pull": "mixed",
+  "qx60/brakenoise": "mixed",
   "qx60/brakelight": "common",
   "qx60/srs": "common",
   "qx60/wipers": "steps",
@@ -1633,9 +1633,9 @@
   "outlander/tpms": "model",
   "outlander/flat": "common",
   "outlander/tread": "common",
-  "outlander/vibration": "common",
-  "outlander/pull": "common",
-  "outlander/brakenoise": "common",
+  "outlander/vibration": "mixed",
+  "outlander/pull": "mixed",
+  "outlander/brakenoise": "mixed",
   "outlander/brakelight": "common",
   "outlander/srs": "common",
   "outlander/wipers": "common",
@@ -1668,9 +1668,9 @@
   "cx5/tpms": "model",
   "cx5/flat": "common",
   "cx5/tread": "common",
-  "cx5/vibration": "common",
-  "cx5/pull": "common",
-  "cx5/brakenoise": "common",
+  "cx5/vibration": "mixed",
+  "cx5/pull": "mixed",
+  "cx5/brakenoise": "mixed",
   "cx5/brakelight": "common",
   "cx5/srs": "common",
   "cx5/wipers": "steps",
@@ -1703,9 +1703,9 @@
   "outback/tpms": "model",
   "outback/flat": "common",
   "outback/tread": "common",
-  "outback/vibration": "common",
-  "outback/pull": "common",
-  "outback/brakenoise": "common",
+  "outback/vibration": "mixed",
+  "outback/pull": "mixed",
+  "outback/brakenoise": "mixed",
   "outback/brakelight": "common",
   "outback/srs": "common",
   "outback/wipers": "common",
@@ -1738,9 +1738,9 @@
   "glc/tpms": "model",
   "glc/flat": "common",
   "glc/tread": "common",
-  "glc/vibration": "common",
-  "glc/pull": "common",
-  "glc/brakenoise": "common",
+  "glc/vibration": "mixed",
+  "glc/pull": "mixed",
+  "glc/brakenoise": "mixed",
   "glc/brakelight": "common",
   "glc/srs": "common",
   "glc/wipers": "steps",
@@ -1773,9 +1773,9 @@
   "x3/tpms": "mixed",
   "x3/flat": "common",
   "x3/tread": "common",
-  "x3/vibration": "common",
-  "x3/pull": "common",
-  "x3/brakenoise": "common",
+  "x3/vibration": "general",
+  "x3/pull": "general",
+  "x3/brakenoise": "general",
   "x3/brakelight": "common",
   "x3/srs": "common",
   "x3/wipers": "common",
@@ -1808,9 +1808,9 @@
   "countryman/tpms": "mixed",
   "countryman/flat": "common",
   "countryman/tread": "common",
-  "countryman/vibration": "common",
-  "countryman/pull": "common",
-  "countryman/brakenoise": "common",
+  "countryman/vibration": "mixed",
+  "countryman/pull": "mixed",
+  "countryman/brakenoise": "mixed",
   "countryman/brakelight": "common",
   "countryman/srs": "common",
   "countryman/wipers": "steps",
@@ -1843,9 +1843,9 @@
   "tiguan/tpms": "mixed",
   "tiguan/flat": "common",
   "tiguan/tread": "common",
-  "tiguan/vibration": "common",
-  "tiguan/pull": "common",
-  "tiguan/brakenoise": "common",
+  "tiguan/vibration": "general",
+  "tiguan/pull": "general",
+  "tiguan/brakenoise": "general",
   "tiguan/brakelight": "common",
   "tiguan/srs": "common",
   "tiguan/wipers": "steps",
@@ -1878,9 +1878,9 @@
   "q5/tpms": "mixed",
   "q5/flat": "common",
   "q5/tread": "common",
-  "q5/vibration": "common",
-  "q5/pull": "common",
-  "q5/brakenoise": "common",
+  "q5/vibration": "general",
+  "q5/pull": "general",
+  "q5/brakenoise": "general",
   "q5/brakelight": "common",
   "q5/srs": "common",
   "q5/wipers": "steps",
@@ -1913,9 +1913,9 @@
   "cayenne/tpms": "mixed",
   "cayenne/flat": "common",
   "cayenne/tread": "common",
-  "cayenne/vibration": "common",
-  "cayenne/pull": "common",
-  "cayenne/brakenoise": "common",
+  "cayenne/vibration": "general",
+  "cayenne/pull": "general",
+  "cayenne/brakenoise": "general",
   "cayenne/brakelight": "common",
   "cayenne/srs": "common",
   "cayenne/wipers": "steps",
@@ -1948,9 +1948,9 @@
   "xc60/tpms": "mixed",
   "xc60/flat": "common",
   "xc60/tread": "common",
-  "xc60/vibration": "common",
-  "xc60/pull": "common",
-  "xc60/brakenoise": "common",
+  "xc60/vibration": "general",
+  "xc60/pull": "general",
+  "xc60/brakenoise": "general",
   "xc60/brakelight": "common",
   "xc60/srs": "common",
   "xc60/wipers": "steps",
@@ -1983,9 +1983,9 @@
   "defender/tpms": "mixed",
   "defender/flat": "common",
   "defender/tread": "common",
-  "defender/vibration": "common",
-  "defender/pull": "common",
-  "defender/brakenoise": "common",
+  "defender/vibration": "general",
+  "defender/pull": "general",
+  "defender/brakenoise": "general",
   "defender/brakelight": "common",
   "defender/srs": "common",
   "defender/wipers": "steps",
@@ -2018,9 +2018,9 @@
   "r1s/tpms": "model",
   "r1s/flat": "steps",
   "r1s/tread": "steps",
-  "r1s/vibration": "common",
-  "r1s/pull": "common",
-  "r1s/brakenoise": "common",
+  "r1s/vibration": "mixed",
+  "r1s/pull": "mixed",
+  "r1s/brakenoise": "general",
   "r1s/brakelight": "common",
   "r1s/srs": "common",
   "r1s/wipers": "steps",
@@ -2080,6 +2080,24 @@
    "general": 0,
    "withPage": 9
   },
+  "bes450/fast": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 5
+  },
+  "bes450/slow": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 5
+  },
+  "bes450/taste": {
+   "questions": 10,
+   "reasons": 11,
+   "general": 6,
+   "withPage": 5
+  },
   "bes500/nopower": {
    "questions": 7,
    "reasons": 9,
@@ -2115,6 +2133,24 @@
    "reasons": 9,
    "general": 0,
    "withPage": 9
+  },
+  "bes500/fast": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 5
+  },
+  "bes500/slow": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 5
+  },
+  "bes500/taste": {
+   "questions": 10,
+   "reasons": 11,
+   "general": 6,
+   "withPage": 5
   },
   "bes870/nopower": {
    "questions": 7,
@@ -2152,6 +2188,24 @@
    "general": 0,
    "withPage": 8
   },
+  "bes870/fast": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 7
+  },
+  "bes870/slow": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 6
+  },
+  "bes870/taste": {
+   "questions": 12,
+   "reasons": 17,
+   "general": 8,
+   "withPage": 9
+  },
   "bes878/nopower": {
    "questions": 7,
    "reasons": 10,
@@ -2187,6 +2241,24 @@
    "reasons": 8,
    "general": 0,
    "withPage": 8
+  },
+  "bes878/fast": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 7
+  },
+  "bes878/slow": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 6
+  },
+  "bes878/taste": {
+   "questions": 12,
+   "reasons": 17,
+   "general": 8,
+   "withPage": 9
   },
   "bes880/nopower": {
    "questions": 7,
@@ -2224,6 +2296,24 @@
    "general": 0,
    "withPage": 7
   },
+  "bes880/fast": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 7
+  },
+  "bes880/slow": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 6
+  },
+  "bes880/taste": {
+   "questions": 12,
+   "reasons": 17,
+   "general": 8,
+   "withPage": 9
+  },
   "bes920/nopower": {
    "questions": 7,
    "reasons": 10,
@@ -2260,6 +2350,24 @@
    "general": 0,
    "withPage": 5
   },
+  "bes920/fast": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 6
+  },
+  "bes920/slow": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 4
+  },
+  "bes920/taste": {
+   "questions": 12,
+   "reasons": 15,
+   "general": 8,
+   "withPage": 7
+  },
   "ec260/nopower": {
    "questions": 6,
    "reasons": 8,
@@ -2294,6 +2402,24 @@
    "questions": 5,
    "reasons": 5,
    "general": 0,
+   "withPage": 4
+  },
+  "ec260/fast": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "ec260/slow": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 3
+  },
+  "ec260/taste": {
+   "questions": 12,
+   "reasons": 13,
+   "general": 9,
    "withPage": 4
   },
   "ec685/nopower": {
@@ -2332,6 +2458,24 @@
    "general": 0,
    "withPage": 5
   },
+  "ec685/fast": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 3
+  },
+  "ec685/slow": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 4
+  },
+  "ec685/taste": {
+   "questions": 12,
+   "reasons": 15,
+   "general": 11,
+   "withPage": 4
+  },
   "ec9155/nopower": {
    "questions": 6,
    "reasons": 7,
@@ -2367,6 +2511,24 @@
    "reasons": 2,
    "general": 0,
    "withPage": 0
+  },
+  "ec9155/fast": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 5,
+   "withPage": 1
+  },
+  "ec9155/slow": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 4
+  },
+  "ec9155/taste": {
+   "questions": 12,
+   "reasons": 17,
+   "general": 12,
+   "withPage": 5
   },
   "e24/nopower": {
    "questions": 6,
@@ -2404,6 +2566,24 @@
    "general": 0,
    "withPage": 5
   },
+  "e24/fast": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 4
+  },
+  "e24/slow": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 4
+  },
+  "e24/taste": {
+   "questions": 11,
+   "reasons": 12,
+   "general": 6,
+   "withPage": 6
+  },
   "silvia/nopower": {
    "questions": 6,
    "reasons": 9,
@@ -2439,6 +2619,24 @@
    "reasons": 10,
    "general": 2,
    "withPage": 8
+  },
+  "silvia/fast": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 1
+  },
+  "silvia/slow": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
+  },
+  "silvia/taste": {
+   "questions": 10,
+   "reasons": 11,
+   "general": 9,
+   "withPage": 2
   },
   "anna/nopower": {
    "questions": 6,
@@ -2476,6 +2674,24 @@
    "general": 0,
    "withPage": 4
   },
+  "anna/fast": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 3
+  },
+  "anna/slow": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 3
+  },
+  "anna/taste": {
+   "questions": 12,
+   "reasons": 15,
+   "general": 10,
+   "withPage": 5
+  },
   "marax/nopower": {
    "questions": 6,
    "reasons": 7,
@@ -2511,6 +2727,24 @@
    "reasons": 3,
    "general": 0,
    "withPage": 3
+  },
+  "marax/fast": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 5
+  },
+  "marax/slow": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 5
+  },
+  "marax/taste": {
+   "questions": 12,
+   "reasons": 15,
+   "general": 10,
+   "withPage": 5
   },
   "bianca/nopower": {
    "questions": 6,
@@ -2548,6 +2782,24 @@
    "general": 0,
    "withPage": 3
   },
+  "bianca/fast": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 4
+  },
+  "bianca/slow": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 4
+  },
+  "bianca/taste": {
+   "questions": 12,
+   "reasons": 15,
+   "general": 8,
+   "withPage": 7
+  },
   "go/nopower": {
    "questions": 6,
    "reasons": 9,
@@ -2583,6 +2835,24 @@
    "reasons": 3,
    "general": 0,
    "withPage": 3
+  },
+  "go/fast": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 5
+  },
+  "go/slow": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 4
+  },
+  "go/taste": {
+   "questions": 12,
+   "reasons": 15,
+   "general": 8,
+   "withPage": 7
   },
   "appartamento/nopower": {
    "questions": 6,
@@ -2620,6 +2890,24 @@
    "general": 0,
    "withPage": 9
   },
+  "appartamento/fast": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 1
+  },
+  "appartamento/slow": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 4
+  },
+  "appartamento/taste": {
+   "questions": 11,
+   "reasons": 12,
+   "general": 5,
+   "withPage": 6
+  },
   "mini/nopower": {
    "questions": 6,
    "reasons": 8,
@@ -2654,6 +2942,24 @@
    "questions": 3,
    "reasons": 3,
    "general": 0,
+   "withPage": 3
+  },
+  "mini/fast": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 1
+  },
+  "mini/slow": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 3
+  },
+  "mini/taste": {
+   "questions": 10,
+   "reasons": 11,
+   "general": 8,
    "withPage": 3
   },
   "kes6403/nopower": {
@@ -2692,6 +2998,24 @@
    "general": 0,
    "withPage": 5
   },
+  "kes6403/fast": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 5
+  },
+  "kes6403/slow": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 5
+  },
+  "kes6403/taste": {
+   "questions": 12,
+   "reasons": 15,
+   "general": 11,
+   "withPage": 4
+  },
   "kes6551/nopower": {
    "questions": 6,
    "reasons": 7,
@@ -2727,6 +3051,24 @@
    "reasons": 7,
    "general": 0,
    "withPage": 7
+  },
+  "kes6551/fast": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 7
+  },
+  "kes6551/slow": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 6
+  },
+  "kes6551/taste": {
+   "questions": 12,
+   "reasons": 17,
+   "general": 6,
+   "withPage": 11
   },
   "f150/nostart": {
    "questions": 8,
@@ -2764,6 +3106,24 @@
    "general": 1,
    "withPage": 5
   },
+  "f150/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 3
+  },
+  "f150/vibration": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 6,
+   "withPage": 3
+  },
+  "f150/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 6
+  },
   "silverado/nostart": {
    "questions": 8,
    "reasons": 12,
@@ -2798,6 +3158,24 @@
    "questions": 5,
    "reasons": 6,
    "general": 2,
+   "withPage": 4
+  },
+  "silverado/brakenoise": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 3
+  },
+  "silverado/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
+  "silverado/pull": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 5,
    "withPage": 4
   },
   "crv/nostart": {
@@ -2836,6 +3214,24 @@
    "general": 5,
    "withPage": 0
   },
+  "crv/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "crv/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "crv/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
   "ram1500/nostart": {
    "questions": 8,
    "reasons": 12,
@@ -2872,6 +3268,24 @@
    "general": 3,
    "withPage": 3
   },
+  "ram1500/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "ram1500/vibration": {
+   "questions": 7,
+   "reasons": 10,
+   "general": 7,
+   "withPage": 3
+  },
+  "ram1500/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
   "modely/nostart": {
    "questions": 7,
    "reasons": 8,
@@ -2906,6 +3320,24 @@
    "questions": 4,
    "reasons": 4,
    "general": 0,
+   "withPage": 0
+  },
+  "modely/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "modely/vibration": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "modely/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 8,
    "withPage": 0
   },
   "camry/nostart": {
@@ -2944,6 +3376,24 @@
    "general": 2,
    "withPage": 4
   },
+  "camry/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "camry/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
+  "camry/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
   "sierra/nostart": {
    "questions": 8,
    "reasons": 12,
@@ -2978,6 +3428,24 @@
    "questions": 5,
    "reasons": 6,
    "general": 2,
+   "withPage": 4
+  },
+  "sierra/brakenoise": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 3
+  },
+  "sierra/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
+  "sierra/pull": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 5,
    "withPage": 4
   },
   "rav4/nostart": {
@@ -3016,6 +3484,24 @@
    "general": 2,
    "withPage": 4
   },
+  "rav4/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "rav4/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
+  "rav4/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
   "tacoma/nostart": {
    "questions": 9,
    "reasons": 13,
@@ -3051,6 +3537,24 @@
    "reasons": 6,
    "general": 2,
    "withPage": 4
+  },
+  "tacoma/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "tacoma/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
+  "tacoma/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
   },
   "rogue/nostart": {
    "questions": 8,
@@ -3088,6 +3592,24 @@
    "general": 2,
    "withPage": 4
   },
+  "rogue/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "rogue/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
+  "rogue/pull": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 6,
+   "withPage": 3
+  },
   "corolla/nostart": {
    "questions": 9,
    "reasons": 13,
@@ -3124,6 +3646,24 @@
    "general": 2,
    "withPage": 4
   },
+  "corolla/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "corolla/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 5,
+   "withPage": 3
+  },
+  "corolla/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 5,
+   "withPage": 3
+  },
   "civic/nostart": {
    "questions": 9,
    "reasons": 11,
@@ -3158,6 +3698,24 @@
    "questions": 5,
    "reasons": 6,
    "general": 2,
+   "withPage": 0
+  },
+  "civic/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "civic/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "civic/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
    "withPage": 0
   },
   "accord/nostart": {
@@ -3196,6 +3754,24 @@
    "general": 2,
    "withPage": 0
   },
+  "accord/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "accord/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "accord/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
   "sentra/nostart": {
    "questions": 8,
    "reasons": 12,
@@ -3231,6 +3807,24 @@
    "reasons": 6,
    "general": 2,
    "withPage": 4
+  },
+  "sentra/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "sentra/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
+  "sentra/pull": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 6,
+   "withPage": 3
   },
   "explorer/nostart": {
    "questions": 8,
@@ -3268,6 +3862,24 @@
    "general": 1,
    "withPage": 5
   },
+  "explorer/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "explorer/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 5,
+   "withPage": 3
+  },
+  "explorer/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 6
+  },
   "nautilus/nostart": {
    "questions": 8,
    "reasons": 11,
@@ -3302,6 +3914,24 @@
    "questions": 5,
    "reasons": 6,
    "general": 1,
+   "withPage": 5
+  },
+  "nautilus/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "nautilus/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 5,
+   "withPage": 3
+  },
+  "nautilus/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 3,
    "withPage": 5
   },
   "grandcherokee/nostart": {
@@ -3340,6 +3970,24 @@
    "general": 3,
    "withPage": 3
   },
+  "grandcherokee/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "grandcherokee/vibration": {
+   "questions": 7,
+   "reasons": 10,
+   "general": 7,
+   "withPage": 3
+  },
+  "grandcherokee/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
   "durango/nostart": {
    "questions": 8,
    "reasons": 12,
@@ -3375,6 +4023,24 @@
    "reasons": 6,
    "general": 3,
    "withPage": 3
+  },
+  "durango/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "durango/vibration": {
+   "questions": 7,
+   "reasons": 10,
+   "general": 7,
+   "withPage": 3
+  },
+  "durango/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
   },
   "pacifica/nostart": {
    "questions": 8,
@@ -3412,6 +4078,24 @@
    "general": 2,
    "withPage": 4
   },
+  "pacifica/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "pacifica/vibration": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 7,
+   "withPage": 2
+  },
+  "pacifica/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
   "xt5/nostart": {
    "questions": 8,
    "reasons": 12,
@@ -3447,6 +4131,24 @@
    "reasons": 6,
    "general": 1,
    "withPage": 5
+  },
+  "xt5/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "xt5/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
+  "xt5/pull": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 5,
+   "withPage": 4
   },
   "encoregx/nostart": {
    "questions": 8,
@@ -3484,6 +4186,24 @@
    "general": 1,
    "withPage": 5
   },
+  "encoregx/brakenoise": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 3
+  },
+  "encoregx/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
+  "encoregx/pull": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 5,
+   "withPage": 4
+  },
   "tucson/nostart": {
    "questions": 7,
    "reasons": 11,
@@ -3519,6 +4239,24 @@
    "reasons": 7,
    "general": 1,
    "withPage": 6
+  },
+  "tucson/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "tucson/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
+  "tucson/pull": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 6,
+   "withPage": 3
   },
   "elantra/nostart": {
    "questions": 7,
@@ -3556,6 +4294,24 @@
    "general": 1,
    "withPage": 6
   },
+  "elantra/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "elantra/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 5,
+   "withPage": 3
+  },
+  "elantra/pull": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 6,
+   "withPage": 3
+  },
   "sportage/nostart": {
    "questions": 7,
    "reasons": 11,
@@ -3590,6 +4346,24 @@
    "questions": 5,
    "reasons": 6,
    "general": 2,
+   "withPage": 0
+  },
+  "sportage/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "sportage/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "sportage/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
    "withPage": 0
   },
   "gv70/nostart": {
@@ -3628,6 +4402,24 @@
    "general": 1,
    "withPage": 6
   },
+  "gv70/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "gv70/vibration": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 6,
+   "withPage": 3
+  },
+  "gv70/pull": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 6,
+   "withPage": 3
+  },
   "rx350/nostart": {
    "questions": 9,
    "reasons": 13,
@@ -3663,6 +4455,24 @@
    "reasons": 6,
    "general": 2,
    "withPage": 4
+  },
+  "rx350/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "rx350/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 1
+  },
+  "rx350/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
   },
   "mdx/nostart": {
    "questions": 9,
@@ -3700,6 +4510,24 @@
    "general": 2,
    "withPage": 4
   },
+  "mdx/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "mdx/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
+  "mdx/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 1
+  },
   "qx60/nostart": {
    "questions": 8,
    "reasons": 12,
@@ -3735,6 +4563,24 @@
    "reasons": 6,
    "general": 2,
    "withPage": 4
+  },
+  "qx60/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "qx60/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
+  "qx60/pull": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 6,
+   "withPage": 3
   },
   "outlander/nostart": {
    "questions": 8,
@@ -3772,6 +4618,24 @@
    "general": 2,
    "withPage": 4
   },
+  "outlander/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "outlander/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
+  "outlander/pull": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 6,
+   "withPage": 3
+  },
   "cx5/nostart": {
    "questions": 8,
    "reasons": 12,
@@ -3807,6 +4671,24 @@
    "reasons": 6,
    "general": 2,
    "withPage": 4
+  },
+  "cx5/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "cx5/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 5,
+   "withPage": 3
+  },
+  "cx5/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
   },
   "outback/nostart": {
    "questions": 8,
@@ -3844,6 +4726,24 @@
    "general": 2,
    "withPage": 4
   },
+  "outback/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "outback/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 5,
+   "withPage": 3
+  },
+  "outback/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
   "glc/nostart": {
    "questions": 7,
    "reasons": 11,
@@ -3880,6 +4780,24 @@
    "general": 2,
    "withPage": 4
   },
+  "glc/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "glc/vibration": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 6,
+   "withPage": 3
+  },
+  "glc/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
   "x3/nostart": {
    "questions": 7,
    "reasons": 9,
@@ -3914,6 +4832,24 @@
    "questions": 5,
    "reasons": 6,
    "general": 2,
+   "withPage": 0
+  },
+  "x3/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "x3/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "x3/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 8,
    "withPage": 0
   },
   "countryman/nostart": {
@@ -3952,6 +4888,24 @@
    "general": 2,
    "withPage": 4
   },
+  "countryman/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "countryman/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
+  "countryman/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
   "tiguan/nostart": {
    "questions": 8,
    "reasons": 10,
@@ -3986,6 +4940,24 @@
    "questions": 5,
    "reasons": 6,
    "general": 3,
+   "withPage": 0
+  },
+  "tiguan/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "tiguan/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "tiguan/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 8,
    "withPage": 0
   },
   "q5/nostart": {
@@ -4024,6 +4996,24 @@
    "general": 3,
    "withPage": 0
   },
+  "q5/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "q5/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "q5/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
   "cayenne/nostart": {
    "questions": 8,
    "reasons": 10,
@@ -4058,6 +5048,24 @@
    "questions": 5,
    "reasons": 6,
    "general": 2,
+   "withPage": 0
+  },
+  "cayenne/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "cayenne/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "cayenne/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 8,
    "withPage": 0
   },
   "xc60/nostart": {
@@ -4096,6 +5104,24 @@
    "general": 4,
    "withPage": 0
   },
+  "xc60/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "xc60/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "xc60/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
   "defender/nostart": {
    "questions": 7,
    "reasons": 9,
@@ -4130,6 +5156,24 @@
    "questions": 5,
    "reasons": 6,
    "general": 3,
+   "withPage": 0
+  },
+  "defender/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "defender/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "defender/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 8,
    "withPage": 0
   },
   "r1s/nostart": {
@@ -4167,6 +5211,24 @@
    "reasons": 4,
    "general": 0,
    "withPage": 4
+  },
+  "r1s/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "r1s/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
+  "r1s/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 1
   }
  },
  "demos": {

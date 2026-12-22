@@ -20,6 +20,7 @@
     low: ['KitchenAid: Not building pressure', K + 'Not_Building_Pressure'],
     high: ['KitchenAid: Too much pressure', K + 'Too_Much_Pressure'],
     shots: ['Clive Coffee: Fix bad shots', 'https://clivecoffee.com/blogs/learn/espresso-troubleshooting-guide-fix-bad-shots-clive-coffee'],
+    sourbit: ['Seattle Coffee Gear: Sour or bitter espresso', G + 'why-does-my-espresso-taste-sour-or-bitter'], ksour: ['KitchenAid: Sour espresso', K.replace('Operation/', 'Brew_Performance/') + 'Sour_Tasting_Espresso'],
     chan: ['Niche Coffee: Channelling', 'https://www.nichecoffee.co.uk/blogs/exploring-coffee/why-are-your-shots-channelling'],
     spray: ['Clive Coffee: Portafilter leaks or sprays', 'https://clivecoffee.com/blogs/learn/how-to-fix-a-portafilter-that-leaks-or-sprays-the-right-parts'],
     bslip: ['Breville: Why a portafilter slips out', 'https://www.breville.com/en-au/support/article/ka0QU000002knkXYAQ'],

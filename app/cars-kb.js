@@ -21,6 +21,8 @@
     vwheat: ['Volkswagen Tiguan 2023 manual: Checking engine coolant (copy)', 'https://www.mycarusermanual.com/vw/tiguan/4-door/2023/checking-and-filling--engine-coolant'], x3coolant: ['BMW X3 2021 manual: Coolant warnings (ManualsLib)', ML + '2549622/Bmw-X3.html?page=324'],
     trange: ['Tesla Model Y manual: Getting maximum range', 'https://www.tesla.com/ownersmanual/modely/en_ca/GUID-4AC32116-979A-4146-A935-F41F8551AFE6.html'],
     leak: ['AAA: Guide to leaks', 'https://www.acg.aaa.com/connect/blogs/4c/auto/guide-to-automotive-leaks'],
+    fpull: ['Firestone: Car pulls to one side', 'https://www.firestonecompleteautocare.com/blog/alignment/what-to-do-when-car-pulls-to-one-side/'], hpull: ['Haynes: Car pulls to one side', 'https://us.haynes.com/blogs/tips-tutorials/car-pulls-to-one-side-causes-and-how-to-fix-it'],
+    fbrake: ['Firestone: Brake light on', 'https://firestonecompleteautocare.com/blog/brakes/why-is-my-brake-light-on'], conti: ['Continental: Retorquing wheels', 'https://www.continental-tires.com/tire-knowledge/retorquing-wheels/'],
     shake: ['AAA: Shaking steering wheel', 'https://cluballiance.aaa.com/the-extra-mile/advice/car/concerned-if-your-steering-wheel-shakes'],
     ac: ['Kelley Blue Book: AC blows hot air', 'https://www.kbb.com/car-advice/why-air-conditioning-blows-hot-air/'],
     hflat: ['Honda CR-V 2024 manual: Flat tire', HO + '15363.html'], hdead: ['Honda CR-V 2024 manual: Dead battery', HO + '15743.html'], hheat: ['Honda CR-V 2024 manual: Overheating', HO + '15886.html'],
