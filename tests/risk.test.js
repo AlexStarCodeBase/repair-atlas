@@ -1093,6 +1093,10 @@ const ROUTE = [
   ...['插头插好了有水也不出咖啡', '插上电源线，水箱有水，没反应', '插头是干的，机器下面有水', 'water leaks from the hot water outlet', 'hot water outlet is wet', 'the plug is in, there is water in the tank, nothing happens', 'water around the handle'].map(q => ['coffee', q, null]), ['car', 'spark plugs are wet', null], ['car', 'water near the drain plug', null],
   ['coffee', '漏水', null], ['coffee', '咖啡太酸', null], ['coffee', 'head broken', null], ['coffee', '刹车灯不亮', null], ['coffee', '粉碗泡水清洗', null], ['coffee', '车打不着火', null], ['coffee', 'is my engine burning oil?', null], ['car', '车打不着火', null], ['car', 'is my engine burning oil?', null], ['car', '泵响但是不出水', null], ['coffee', '', null]
 ];
+// Gasoline smelled around a car that stands still has its own warning. While driving, or with smoke, it stays the general one.
+for (const q of ['车停在车库里有汽油味', '停着没开，闻到汽油味', '早上车位上一滩汽油', '车放了一晚，有股汽油味', '停在路边闻到汽油味', 'smell gas from my parked car', 'gasoline smell in the garage', 'puddle of gas in the driveway', 'garage smells like fuel overnight']) ROUTE.push(['car', q, 'car', 'fuel'], ['coffee', q, 'car', 'fuel']);
+for (const q of ['汽油味', '开车时有汽油味', '车库里汽油味很重还冒烟', '停车后冒烟还有汽油味', 'gas smell while driving, now parked', 'parked car smells of gas and there is smoke']) ROUTE.push(['car', q, 'car', 'general']);
+ROUTE.push(['car', '车停在车库，没有汽油味', null], ['car', '车库里换轮胎', null]);
 for (const [cat, q, from, kind] of ROUTE) { const r = risk && risk.check(q, cat, API); count('page routing', risk && (from ? r && r.from === from && family(r) === kind : !r), cat, JSON.stringify(q), 'got', risk ? JSON.stringify(r) : 'no shared check'); }
 
 // app.js runs only in a browser, so at least make sure it still parses.

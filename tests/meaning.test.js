@@ -289,6 +289,11 @@ for (const [k, m, q, id] of [
 { n++; const r = S.car('按启动键没反应', null); if (!r.hits.length || r.hits[0].e.id !== 'nostart') no('start button', r.hits.map(h => h.e.id).join()); }
 // An electric car has no engine. Say so, on every electric model, and keep quiet about it on the others.
 for (const m of a.MODELS) for (const q of ['水温过高', '发动机故障灯亮了', '机油灯亮了', 'check engine light is on', 'engine is overheating']) { n++; if (!!a.misfit(q, m.id) !== !!m.ev) no('engine question', m.id, q); }
+// Both electric cars open their own front trunk and coolant answers, and neither tells the owner to add coolant or prop up a hood.
+for (const m of a.MODELS.filter(m => m.ev)) for (const [q, id] of [['前备箱打不开', 'hoodopen'], ['引擎盖关不上', 'hoodopen'], ["frunk won't open", 'hoodopen'], ['how to close the hood', 'hoodopen'], ['冷却液不足', 'coolantlow'], ['coolant light is on', 'coolantlow'], ['玻璃水怎么加', 'washer']]) {
+  n++; const h = a.search(q, null, a.kbFor(m.id)).hits, e = h.length && h[0].e; if (!e || e.id !== id) no('electric car', m.id, q, h.map(x => x.e.id).join());
+  else if (id !== 'washer' && (!e.own || /发动机放凉|第二道锁扣|副水箱加入|to the reservoir and stay/.test(JSON.stringify([e.zh, e.en])))) no('electric car gets engine steps', m.id, q);
+}
 // The coffee section also stops for car emergencies, so no coffee question may look like one.
 for (const [q, p] of [...require('./search.test.js').cases, ...WORDING.coffee.map(r => [r[0]])]) { n++; const r = S.car(q, null); if (r.kind) no('coffee question looks like a car emergency', q, r.kind); }
 console.log(n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);
