@@ -76,6 +76,65 @@
   const GOOD = { pnocoffee: ['出咖啡了', 'Coffee flows now'], pwater: ['提示消失了', 'The warning is gone'], ppartial: ['杯子满了', 'The cup is full now'], poverflow: ['不溢了', 'No more overflow'], pnoise: ['不吵了', 'It is quiet again'], pgrounds: ['没有渣了', 'No more grounds'], pcold: ['够热了', 'Hot enough now'], pweak: ['浓了', 'Stronger now'], pstuck: ['好了', 'That worked'], pleak: ['不漏了', 'It is dry now'], ppower: ['能开机了', 'It turns on now'], ptaste: ['没有怪味了', 'It tastes fine now'] };
   const BAD = { pnocoffee: ['还是不行', 'Still no coffee'], pwater: ['还在提示', 'It still asks for water'], ppartial: ['还是不满', 'Still short'], poverflow: ['还是溢出来', 'Still overflows'], pnoise: ['还是很响', 'Still loud'], pgrounds: ['还是有渣', 'Still grounds'], pcold: ['还是不够热', 'Still not hot enough'], pweak: ['还是很淡', 'Still weak'], pstuck: ['还是不行', 'Still stuck'], pleak: ['还在漏', 'Still leaking'], ppower: ['还是没反应', 'Still nothing'], ptaste: ['还有怪味', 'Still tastes odd'] };
   const HERE = ['pod', '胶囊放在这里', 'The pod goes here'], SEEN = { pnocoffee: HERE, pwater: ['tank', '水箱在这里', 'The water tank is here'], ppartial: HERE, poverflow: HERE, pnoise: ['shell', '声音从里面来', 'The noise is inside'], pgrounds: HERE, pcold: HERE, pweak: HERE, pstuck: ['lever', '把手在这里', 'The handle is here'], pleak: ['tray', '先看这里有没有水', 'Look for water here first'], ppower: ['panel', '按了没反应', 'No response here'], ptaste: ['tank', '水箱在这里', 'The water tank is here'] };
-  F.add(F.fromSteps(A.PODS.GUIDED, { GOOD, BAD, SEEN }));
+  // What was behind the problem when a step solves it. auto-flows.js has those that both kinds share.
+  const FOUND = { ...F.FOUND, ...{
+    'pod.water': ['水不够', 'too little water'],
+    'pod.handle': ['把手没压到底', 'a handle that was not fully down'],
+    'pod.alllights': ['机器卡在等待清空的状态', 'a machine waiting to be cleared'],
+    'pod.needle': ['刺针里有咖啡渣', 'coffee grounds in the needles'],
+    'pod.grounds': ['刺针里有咖啡渣', 'coffee grounds in the needles'],
+    'pod.rinse': ['里面有残留，冲干净了', 'residue inside that has been rinsed out'],
+    'pod.punctured': ['胶囊已经刺破过', 'a pod that had been pierced before'],
+    'pod.purge': ['里面有没流完的水', 'water left inside from the brew before'],
+    'pod.seat': ['水箱没放稳', 'a badly seated tank'],
+    'pod.overcup': ['水比杯子能装的多', 'a brew larger than the cup'],
+    'pod.overseat': ['水箱、刺针或水垢影响了出水量', 'a loose tank, a clogged needle or scale'],
+    'pod.shake': ['机器或水箱在跟着震', 'the machine or its tank vibrating'],
+    'pod.noiserinse': ['里面有碎屑', 'loose bits inside'],
+    'pod.noisescale': ['水垢太多', 'too much scale'],
+    'pod.noiseair': ['水路里有空气', 'air in the water path'],
+    'pod.noiseclean': ['里面有剩下的咖啡', 'leftover coffee inside'],
+    'pod.holder': ['胶囊座脏了', 'a dirty pod holder'],
+    'pod.funnel': ['胶囊座里有旧咖啡', 'old coffee in the pod holder'],
+    'pod.scale': ['水垢太多', 'too much scale'],
+    'pod.warm': ['杯子和管路是冷的', 'a cold mug and cold pipes'],
+    'pod.warmweak': ['机器没有热透', 'a machine that was not warm yet'],
+    'pod.temp': ['温度设得太低', 'a temperature setting that was too low'],
+    'pod.circuit': ['插座没插好，或电不够', 'a loose plug or an overloaded circuit'],
+    'pod.scalecold': ['水垢太多', 'too much scale'],
+    'pod.size': ['水太多', 'too much water'],
+    'pod.strong': ['没有用加浓设置', 'the strong setting being off'],
+    'pod.level': ['胶囊没放平', 'a pod that was not level'],
+    'pod.holderfit': ['胶囊座没有装到位', 'a pod holder that was not fully in'],
+    'pod.fivehole': ['滤杯的盖子不合用', 'a filter whose lid does not fit'],
+    'pod.tray': ['接水盘满了', 'a full drip tray'],
+    'pod.max': ['水加过了 MAX 线', 'water above the MAX line'],
+    'pod.upright': ['机器放倒过，里面的水流出来了', 'water that ran out while the machine lay down'],
+    'pod.frozen': ['机器太冷', 'a machine that was too cold'],
+    'pod.taste': ['水本身有味道', 'the taste of the water'],
+    'pod.autooff': ['只是自动关机', 'the automatic switch-off'],
+    'pod.tank': ['水箱空了或没放好', 'an empty or badly seated tank'],
+    'pod.lock': ['把手没锁紧', 'a handle that was not locked'],
+    'pod.capsule': ['胶囊用过、压坏或没放好', 'a used, damaged or badly placed capsule'],
+    'pod.code': ['机器没读出胶囊的条码', 'a capsule code the machine could not read'],
+    'pod.flush': ['里面有剩下的咖啡', 'leftover coffee inside'],
+    'pod.twice': ['里面有剩下的咖啡', 'leftover coffee inside'],
+    'pod.wipe': ['咖啡出口脏了', 'a dirty coffee outlet'],
+    'pod.air': ['水路里有空气', 'air in the water path'],
+    'pod.prime': ['机器还没有用水冲过，里面有空气', 'a machine that had not been primed with water'],
+    'pod.onlywater': ['胶囊没有放好', 'a badly placed capsule'],
+    'pod.kind': ['不同的咖啡，流速本来不同', 'a coffee that simply runs more slowly'],
+    'pod.volume': ['杯量被改过', 'a cup size that had been changed'],
+    'pod.mode': ['机器正在清洁、除垢或排水', 'a cleaning, descaling or emptying cycle'],
+    'pod.restart': ['机器需要重新启动', 'a machine that needed a restart'],
+    'pod.cup': ['杯子是冷的', 'a cold cup'],
+    'pod.lockeject': ['旧胶囊还在里面', 'an old capsule still inside'],
+    'pod.bin': ['废胶囊盒满了', 'a full capsule container'],
+    'pod.stuck': ['胶囊歪了或还很烫', 'a tilted or hot capsule'],
+    'pod.traybin': ['接水盘满了', 'a full drip tray'],
+    'pod.leaktank': ['水箱没放好', 'a badly seated tank']
+  } };
+  const LEFT = { pnocoffee: ['水泵或里面的水路。告诉厂家做过哪些检查', 'the pump or the water path inside. Tell the maker which checks you did'], pwater: ['水箱感应器', 'the tank sensor'], ppartial: ['水泵或里面的水路', 'the pump or the water path inside'], poverflow: ['控制水量的部分', 'the part that measures the water'], pcold: ['加热部分', 'the heating system'], pleak: ['里面的水管或密封圈', 'a hose or seal inside'], ppower: ['机器里面的电路', 'the electrics inside the machine'], pstuck: ['把手或胶囊座', 'the handle or the pod holder'], pnoise: ['水泵', 'the pump'] };
+  F.add(F.fromSteps(A.PODS.GUIDED, { GOOD, BAD, SEEN, FOUND, LEFT }));
   if (node) module.exports = F;
 })(typeof self !== 'undefined' ? self : this);

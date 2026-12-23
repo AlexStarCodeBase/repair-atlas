@@ -2049,5 +2049,456 @@
     "checked": "2026-12-23"
    }
   }
+ },
+ "coffee": {
+  "bes450": {
+   "tank": {
+    "value": "1.4 L",
+    "src": "BES450",
+    "page": "PDF 7",
+    "how": "original",
+    "checked": "2026-12-23"
+   },
+   "pf": {
+    "value": "54 mm",
+    "src": "BES450",
+    "page": "PDF 7",
+    "how": "original",
+    "checked": "2026-12-23"
+   }
+  },
+  "bes500": {
+   "tank": {
+    "value": "1.9 L",
+    "src": "BES500",
+    "page": "PDF 6",
+    "how": "original",
+    "checked": "2026-12-23"
+   },
+   "pf": {
+    "value": "54 mm",
+    "src": "BES500",
+    "page": "PDF 6",
+    "how": "original",
+    "checked": "2026-12-23"
+   }
+  },
+  "bes870": {
+   "tank": {
+    "value": "2 L",
+    "src": "BES870",
+    "page": "PDF 8",
+    "how": "original",
+    "checked": "2026-12-23"
+   },
+   "pf": {
+    "value": "54 mm",
+    "src": "BES870",
+    "page": "PDF 8",
+    "how": "original",
+    "checked": "2026-12-23"
+   }
+  },
+  "bes878": {
+   "tank": {
+    "value": "2 L",
+    "src": "BES878",
+    "page": "PDF 7",
+    "how": "original",
+    "checked": "2026-12-23"
+   },
+   "pf": {
+    "value": "54 mm",
+    "src": "BES878",
+    "page": "PDF 7",
+    "how": "original",
+    "checked": "2026-12-23"
+   }
+  },
+  "bes880": {
+   "tank": {
+    "value": "2 L",
+    "src": "BES880",
+    "page": "PDF 8",
+    "how": "original",
+    "checked": "2026-12-23"
+   },
+   "pf": {
+    "value": "54 mm",
+    "src": "BES880",
+    "page": "PDF 8",
+    "how": "original",
+    "checked": "2026-12-23"
+   }
+  },
+  "bes920": {
+   "tank": {
+    "value": "2.5 L",
+    "src": "BES920",
+    "page": "PDF 7",
+    "how": "original",
+    "checked": "2026-12-23"
+   },
+   "pf": {
+    "value": "58 mm",
+    "src": "BES920",
+    "page": "PDF 6",
+    "how": "original",
+    "checked": "2026-12-23"
+   }
+  },
+  "ec260": {
+   "tank": {
+    "value": "1 L",
+    "src": "stilosa",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-21"
+   },
+   "pf": {
+    "value": "51 mm",
+    "src": "stilosarev",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-21"
+   }
+  },
+  "ec685": {
+   "tank": {
+    "value": "1.1 L",
+    "src": "dedicarev",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-21"
+   },
+   "pf": {
+    "value": "51 mm",
+    "src": "dedicarev",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-21"
+   }
+  },
+  "ec9155": {
+   "tank": {
+    "value": "1.7 L",
+    "src": "artespec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-21"
+   },
+   "pf": {
+    "value": "51 mm",
+    "src": "arterev",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-21"
+   }
+  },
+  "e24": {
+   "tank": {
+    "value": "2.1 L",
+    "src": "e24spec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-21"
+   },
+   "pf": {
+    "value": "58 mm",
+    "src": "e24spec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-21"
+   }
+  },
+  "silvia": {
+   "tank": {
+    "value": "2 L",
+    "src": "silvia",
+    "page": "PDF 7",
+    "how": "original",
+    "checked": "2026-12-23"
+   },
+   "pf": {
+    "value": "58 mm",
+    "src": "silviaspec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-21"
+   }
+  },
+  "anna": {
+   "tank": {
+    "value": "2.7 L",
+    "src": "anna",
+    "page": "PDF 14",
+    "how": "original",
+    "checked": "2026-12-23"
+   },
+   "pf": {
+    "value": "57 mm",
+    "src": "annaspec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-21"
+   }
+  },
+  "marax": {
+   "tank": {
+    "value": "2.5 L",
+    "src": "maraxspec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-21"
+   },
+   "pf": {
+    "value": "58 mm",
+    "src": "maraxspec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-21"
+   }
+  },
+  "bianca": {
+   "tank": {
+    "value": "2.5 L",
+    "src": "biancaext",
+    "page": "PDF 13",
+    "how": "original",
+    "checked": "2026-12-23"
+   },
+   "pf": {
+    "value": "58 mm",
+    "src": "biancaext",
+    "page": "PDF 12",
+    "how": "original",
+    "checked": "2026-12-23"
+   }
+  },
+  "go": {
+   "tank": {
+    "value": "2.8 L",
+    "src": "go",
+    "page": "PDF 24",
+    "how": "original",
+    "checked": "2026-12-23"
+   },
+   "pf": {
+    "value": "58 mm",
+    "src": "gosize",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-21"
+   }
+  },
+  "appartamento": {
+   "tank": {
+    "value": "2.5 L",
+    "src": "rocketspec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-21"
+   },
+   "pf": {
+    "value": "58 mm",
+    "src": "rocketspec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-21"
+   }
+  },
+  "mini": {
+   "tank": {
+    "value": "2.5 L (Mini R)",
+    "src": "minispec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-21"
+   },
+   "pf": {
+    "value": "58 mm",
+    "src": "minisize",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-21"
+   }
+  },
+  "kes6403": {
+   "tank": {
+    "value": "1.4 L",
+    "src": "kes6403",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-21"
+   },
+   "pf": {
+    "value": "58 mm",
+    "src": "kes6403",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-21"
+   }
+  },
+  "kes6551": {
+   "pf": {
+    "value": "58 mm",
+    "src": "kes6551",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-21"
+   }
+  },
+  "ep3241": {
+   "tank": {
+    "value": "1.8 L",
+    "src": "ph3200",
+    "page": "PDF 23",
+    "how": "original",
+    "checked": "2026-12-23"
+   }
+  },
+  "ep2220": {
+   "tank": {
+    "value": "1.8 L",
+    "src": "ph3200",
+    "page": "PDF 23",
+    "how": "original",
+    "checked": "2026-12-23"
+   }
+  },
+  "ecam29043": {
+   "tank": {
+    "value": "1.8 L",
+    "src": "evo",
+    "page": "PDF 25",
+    "how": "original",
+    "checked": "2026-12-23"
+   }
+  },
+  "e8": {
+   "tank": {
+    "value": "1.9 L",
+    "src": "jurae8",
+    "page": "PDF 34",
+    "how": "original",
+    "checked": "2026-12-23"
+   }
+  },
+  "kmini": {
+   "tank": {
+    "value": "12 oz",
+    "src": "kmini",
+    "page": "PDF 19",
+    "how": "original",
+    "checked": "2026-12-23"
+   },
+   "off": {
+    "value": "90 seconds",
+    "src": "kmini",
+    "page": "PDF 19",
+    "how": "original",
+    "checked": "2026-12-23"
+   }
+  },
+  "kminiplus": {
+   "tank": {
+    "value": "12 oz",
+    "src": "kminiplus",
+    "page": "PDF 2",
+    "how": "original",
+    "checked": "2026-12-23"
+   },
+   "off": {
+    "value": "90 seconds",
+    "src": "kminiplus",
+    "page": "PDF 2",
+    "how": "original",
+    "checked": "2026-12-23"
+   }
+  },
+  "kslim": {
+   "off": {
+    "value": "5 minutes",
+    "src": "kslim",
+    "page": "PDF 3",
+    "how": "original",
+    "checked": "2026-12-23"
+   }
+  },
+  "kselect": {
+   "off": {
+    "value": "2 hours",
+    "src": "kselect",
+    "page": "PDF 3",
+    "how": "original",
+    "checked": "2026-12-23"
+   }
+  },
+  "kelite": {
+   "off": {
+    "value": "2 hours",
+    "src": "kelite",
+    "page": "PDF 3",
+    "how": "original",
+    "checked": "2026-12-23"
+   }
+  },
+  "ksupremeplus": {
+   "off": {
+    "value": "5 minutes",
+    "src": "ksupreme",
+    "page": "PDF 5",
+    "how": "original",
+    "checked": "2026-12-23"
+   }
+  },
+  "vertuoplus": {
+   "tank": {
+    "value": "1.2 L",
+    "src": "vertuoplus",
+    "page": "PDF 20",
+    "how": "original",
+    "checked": "2026-12-23"
+   },
+   "off": {
+    "value": "9 minutes",
+    "src": "vertuoplus",
+    "page": "PDF 14",
+    "how": "original",
+    "checked": "2026-12-23"
+   }
+  },
+  "vertuonext": {
+   "tank": {
+    "value": "1.1 L",
+    "src": "vertuonext",
+    "page": "PDF 13",
+    "how": "original",
+    "checked": "2026-12-23"
+   },
+   "off": {
+    "value": "2 minutes",
+    "src": "vertuonext",
+    "page": "PDF 21",
+    "how": "original",
+    "checked": "2026-12-23"
+   }
+  },
+  "essenzamini": {
+   "tank": {
+    "value": "0.6 L",
+    "src": "essenza",
+    "page": "PDF 14",
+    "how": "original",
+    "checked": "2026-12-23"
+   },
+   "off": {
+    "value": "9 or 30 minutes",
+    "src": "essenza",
+    "page": "PDF 10, 12",
+    "how": "original",
+    "checked": "2026-12-23"
+   }
+  }
  }
 }

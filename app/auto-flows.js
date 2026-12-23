@@ -73,21 +73,94 @@
   const GOOD = { anocoffee: ['出咖啡了', 'Coffee flows now'], aweak: ['浓了', 'Stronger now'], acold: ['够热了', 'Hot enough now'], amilk: ['有奶泡了', 'It froths now'], astuck: ['好了', 'That worked'], apucks: ['灯灭了', 'The light is off'], awetpucks: ['成饼了', 'They hold together'], ahopper: ['正常磨豆了', 'It grinds normally'], aleak: ['不漏了', 'It is dry now'], apower: ['能开机了', 'It turns on now'], awater: ['出水了', 'Water flows now'], anoise: ['正常了', 'It sounds normal'], ataste: ['好喝了', 'It tastes right'] };
   const BAD = { anocoffee: ['还是不出，或很慢', 'Still nothing, or slow'], aweak: ['还是很稀', 'Still weak'], acold: ['还是不够热', 'Still not hot enough'], amilk: ['还是没有奶泡', 'Still no foam'], astuck: ['还是不行', 'Still stuck'], apucks: ['灯还亮着', 'Still on'], awetpucks: ['还是很湿', 'Still wet'], ahopper: ['还没好', 'Not yet'], aleak: ['还在漏', 'Still leaking'], apower: ['还是没反应', 'Still nothing'], awater: ['还是不行', 'Still no water'], anoise: ['还是很响', 'Still loud'], ataste: ['还是不对', 'Still off'] };
   const SEEN = { anocoffee: ['spout', '咖啡从这里出来', 'Coffee comes out here'], aweak: ['spout', '咖啡从这里出来', 'Coffee comes out here'], acold: ['spout', '咖啡从这里出来', 'Coffee comes out here'], amilk: ['milk', '奶泡在这里打', 'Milk is frothed here'], astuck: ['brewer', '冲泡组件在这里', 'The brew group is here'], apucks: ['pucks', '咖啡渣掉在这里', 'Used coffee drops here'], awetpucks: ['pucks', '咖啡渣掉在这里', 'Used coffee drops here'], ahopper: ['grinder', '豆仓在这里', 'The bean hopper is here'], aleak: ['tray', '先看这里有没有水', 'Look for water here first'], apower: ['panel', '按了没反应', 'No response here'], awater: ['tank', '水箱在这里', 'The water tank is here'], anoise: ['shell', '声音从里面来', 'The noise is inside'], ataste: ['spout', '咖啡从这里出来', 'Coffee comes out here'] };
+  // What was behind the problem when a step solves it, by the reason of that step.
+  const FOUND = {
+    'auto.tank': ['水箱没水或没装好', 'an empty or badly seated tank'],
+    'auto.filter': ['滤芯没泡好，或该换了', 'a filter that was not soaked or is due for a change'],
+    'auto.filterair': ['滤芯没泡透，吸进了空气', 'a filter that was not soaked and let air in'],
+    'auto.fine': ['咖啡磨得太细', 'coffee ground too fine'],
+    'auto.coarse': ['咖啡磨得太粗', 'coffee ground too coarse'],
+    'auto.spout': ['咖啡出口堵了', 'a blocked coffee spout'],
+    'auto.dirty': ['冲泡组件脏了', 'a dirty brew group'],
+    'auto.chute': ['粉道堵了', 'a blocked coffee duct'],
+    'auto.funnel': ['咖啡粉口堵了', 'a clogged ground coffee funnel'],
+    'auto.thinchute': ['粉口堵了，粉落得不够', 'a clogged chute that let too little coffee through'],
+    'auto.scale': ['水垢堵住水路', 'limescale in the water path'],
+    'auto.wait': ['机器发现杂质，暂停了一下', 'a pause after the machine detected residue'],
+    'auto.air': ['水路里有空气', 'air in the water path'],
+    'auto.airnoise': ['水箱没推到底，吸进了空气', 'a tank that was not fully in and let air in'],
+    'auto.adjust': ['机器还在自己调整', 'the machine still adjusting itself'],
+    'auto.strength': ['浓度设得太低', 'a strength setting that was too low'],
+    'auto.stale': ['豆子不新鲜', 'stale beans'],
+    'auto.beansold': ['豆子不新鲜', 'stale beans'],
+    'auto.lube': ['冲泡组件脏了', 'a dirty brew group'],
+    'auto.cup': ['杯子是冷的', 'a cold cup'],
+    'auto.idle': ['机器停了一会儿，管路凉了', 'pipes that cooled while the machine stood idle'],
+    'auto.temp': ['温度设得太低', 'a temperature setting that was too low'],
+    'auto.tempset': ['温度设得太低', 'a temperature setting that was too low'],
+    'auto.milkcool': ['牛奶让咖啡变凉了', 'milk cooling the coffee'],
+    'auto.scalecold': ['水垢太多', 'too much limescale'],
+    'auto.milkkind': ['牛奶不够凉，或种类不合适', 'milk that was too warm or the wrong kind'],
+    'auto.milkdirty': ['奶泡器里有奶渍', 'dried milk in the frother'],
+    'auto.milkfit': ['奶泡器没有装紧', 'a frother that was not fitted properly'],
+    'auto.milkhole': ['奶泡器的小孔堵了', 'a blocked hole in the frother'],
+    'auto.milkdeep': ['奶泡器伸得太深或太浅', 'a frother held at the wrong depth'],
+    'auto.steamknob': ['蒸汽旋钮没拧到底', 'a steam knob that was not fully open'],
+    'auto.milkdial': ['奶壶旋钮的位置不对', 'a milk dial in the wrong position'],
+    'auto.milknozzle': ['接奶壶的接口脏了', 'a dirty milk connector'],
+    'auto.milkpipe': ['奶管用旧了', 'a worn milk pipe'],
+    'auto.stuckout': ['冲泡组件停的位置不对', 'a brew group that stopped in the wrong position'],
+    'auto.stuckin': ['冲泡组件的位置没对好', 'a brew group that was not lined up'],
+    'auto.stuckon': ['机器没有完全关机', 'a machine that was not fully off'],
+    'auto.stucklever': ['冲泡组件的高度不对', 'a brew group set at the wrong height'],
+    'auto.pucksoff': ['机器没有重新数杯数', 'a cup count that had not been reset'],
+    'auto.pucksday': ['渣盒没有在开机时清空', 'a container that was not emptied with the machine on'],
+    'auto.pucksdays': ['到了 72 小时，机器定时提醒', 'the reminder that comes after 72 hours'],
+    'auto.trays': ['接水盘或渣盒没推到底', 'a tray or container that was not fully in'],
+    'auto.leaktray': ['接水盘太满', 'an overfull drip tray'],
+    'auto.leaktank': ['水箱没推到底', 'a tank that was not fully in'],
+    'auto.leaklevel': ['机器没放平', 'a machine that did not stand level'],
+    'auto.leakgrille': ['接水盘的格栅没装回', 'a missing drip tray grille'],
+    'auto.leaklatte': ['奶壶没扣紧', 'a milk container that was not clipped in'],
+    'auto.leakbrewer': ['冲泡组件脏了或堵了', 'a dirty or clogged brew group'],
+    'auto.plug': ['插头没插好', 'a loose plug'],
+    'auto.mainswitch': ['背后的总开关没开', 'a main switch that was off'],
+    'auto.hold': ['电源键按得太短', 'a power button pressed too briefly'],
+    'auto.tankscale': ['水箱里有水垢', 'limescale in the tank'],
+    'auto.wetpuck': ['磨得太粗', 'a grind that was too coarse'],
+    'auto.wetdose': ['粉太少', 'too little coffee'],
+    'auto.wetempty': ['旧的渣放久了，自己散开', 'old pucks that fell apart with time'],
+    'auto.wrongbeans': ['豆仓里有不该放的东西', 'something in the hopper that does not belong there'],
+    'auto.oily': ['豆子太油，粘住了磨豆机', 'oily beans sticking in the grinder'],
+    'auto.stone': ['磨豆机里有异物', 'a foreign object in the grinder'],
+    'auto.noisebrewer': ['冲泡组件要清洗和上油', 'a brew group that needed cleaning and grease'],
+    'auto.sour': ['磨得太粗，咖啡没冲够', 'a grind that was too coarse'],
+    'auto.sourcold': ['水温偏低', 'water that was too cool'],
+    'auto.bitter': ['磨得太细，咖啡冲过头', 'a grind that was too fine'],
+    'leak.anytray': ['接水盘太满', 'an overfull drip tray'],
+    'leak.anytank': ['水箱没装好，或外面有水', 'a badly seated or wet tank'],
+    'power.outlet': ['原来的插座没电', 'a dead outlet'],
+    'power.plug': ['插头没插好', 'a loose plug'],
+    'power.seat': ['有零件没装好', 'a part that was not in place']
+  };
+  // What is left for the maker to look at once every step has failed. Shown only when none was skipped.
+  const LEFT = { anocoffee: ['水泵或里面的水路。告诉厂家做过哪些检查', 'the pump or the water path inside. Tell the maker which checks you did'], acold: ['加热部分', 'the heating system'], amilk: ['蒸汽或吸奶的部分', 'the steam or milk system'], apucks: ['渣盒或接水盘的感应器', 'the sensor of the container or tray'], awater: ['水箱感应器或水泵', 'the tank sensor or the pump'], aleak: ['里面的水管或密封圈', 'a hose or seal inside'], apower: ['机器里面的电路', 'the electrics inside the machine'], astuck: ['冲泡组件的传动部分', 'the drive of the brew group'], ahopper: ['磨豆机里还有东西。不要自己拆', 'something still in the grinder. Do not open it yourself'] };
   // The same steps as the plain list, as a guided check. pod-flows.js uses it too.
-  F.fromSteps = (guided, { GOOD, BAD, SEEN }) => {
+  F.fromSteps = (guided, { GOOD, BAD, SEEN, FOUND, LEFT }) => {
     const flows = {};
     for (const [key, { manual, steps }] of Object.entries(guided)) {
       const id = key.split('/')[1], nodes = {};
       steps.forEach(([name, part, pic, why, zh, zd, en, ed, more = {}], i) => {
-        const next = more.still || (steps[i + 1] ? steps[i + 1][0] : 'hand');
+        const found = why.map(w => FOUND[w.replace('?', '')]).find(Boolean) || null, next = more.still || (steps[i + 1] ? steps[i + 1][0] : 'hand');
         nodes[name] = { kind: more.ask ? 'ask' : 'do', part, pic, why, zh: [zh, zd], en: [en, ed], ...(more.list && { list: more.list }),
-          to: more.ask || (more.end ? [['quiet', '已经停用', 'I have stopped using it', 'hand']] : [more.good ? [...more.good, 'solved'] : ['yes', ...GOOD[id], 'solved'], [...(more.bad || ['no', ...BAD[id]]), next, null]]) };
+          to: more.ask || (more.end ? [['quiet', '已经停用', 'I have stopped using it', 'hand']] : [more.good ? [...more.good, 'solved', found] : ['yes', ...GOOD[id], 'solved', found], [...(more.bad || ['no', ...BAD[id]]), next, next === 'hand' && LEFT[id] ? [...LEFT[id], 'all'] : null]]) };
       });
       // A tested part that did not help is not blamed any more, except when a question first pointed to it.
       flows[key] = [manual, { start: steps[0][0], seen: SEEN[id], nodes }];
     }
     return flows;
   };
-  F.add(F.fromSteps(A.AUTO.GUIDED, { GOOD, BAD, SEEN }));
+  F.add(F.fromSteps(A.AUTO.GUIDED, { GOOD, BAD, SEEN, FOUND, LEFT }));
+  F.FOUND = FOUND;
   if (node) module.exports = F;
 })(typeof self !== 'undefined' ? self : this);
