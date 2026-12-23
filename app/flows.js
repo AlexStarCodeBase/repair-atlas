@@ -490,6 +490,6 @@
     return out;
   }
   Object.values(COMMON).forEach(f => Object.values(f.nodes).forEach(n => own(n, f.manual)));
-  const api = { FLOWS, COMMON, SORTS, own, SKIP, canSkip, add, flowOf, whyOf, sourcesOf, walk, facts };
+  const api = { FLOWS, COMMON, SORTS, own, SKIP, answer, canSkip, add, flowOf, whyOf, sourcesOf, walk, facts };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasFlows = api;
 })(typeof self !== 'undefined' ? self : this);
