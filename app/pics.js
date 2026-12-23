@@ -397,6 +397,20 @@
   D.wiperdown = () => p('M20 96Q120 76 220 96', 'thick') + p('M70 86L36 34M170 86L136 34', 'th') + p('M70 86L130 80M170 86L206 90', 'thick') + arrow(56, 28, 96, 70) + arrow(156, 28, 192, 74) + num(40, 20, 1) + num(140, 20, 2);
   D.reset = () => filter(24, 34) + yes(55, 90) + r(120, 26, 92, 56, 6, 'dark') + r(127, 33, 78, 42, 3, 'glass') + turn(166, 54, 13);
   D.hoodcool = s => hood(100, 58, 1) + clock(196, 40, amount(s));
+  // Dash lights, fluids under the car, coffee that is not hot, and the sound of a pump
+  const brakesign = (x, y, k, inner) => c(x, y, 17, k) + p(`M${x - 23} ${y - 15}q-10 15 0 30M${x + 23} ${y - 15}q10 15 0 30`, k) + inner, under = (k, extra = '') => car(54, 14, 1.450) + ground(70) + p('M66 88q20-10 58-5t44 6-40 8-62-9z', k) + drop(100, 76, .8, k) + extra;
+  const redsign = (x, y) => brakesign(x, y, 'redl', p(`M${x} ${y - 9}v11M${x} ${y + 8}v1`, 'redl')), absign = (x, y) => brakesign(x, y, 'litl', t(x, y + 5, 'ABS', 13));
+  const shotcup = (x, y) => r(x - 18, y - 46, 36, 10, 4, 'dark') + p(`M${x - 5} ${y - 36}v32M${x + 5} ${y - 36}v32`, 'flow') + cup(x, y);
+  D.brakered = () => dash(redsign(120, 60)); D.absonly = () => dash(absign(120, 60)); D.brakeboth = () => dash(redsign(78, 60) + absign(162, 60));
+  D.oillow = () => dash(p('M84 46L96 54H126L154 39L132 70H98V52M112 52V42M105 42H121', 'litl') + p('M92 82q8-7 16 0t16 0 16 0', 'litl'));
+  D.pwater = () => under('water'); D.pcool = () => under('cool'); D.poil = () => under('oil');
+  D.wheeldrip = () => c(84, 46, 34, 'dark') + c(84, 46, 18) + c(84, 46, 3, 'dark') + ground(82) + p('M70 94q14-8 34-4t24 5-28 5-30-6z', 'lit') + drop(112, 78, .9, 'lit') + bad(170, 46);
+  D.shotcool = () => shotcup(90, 74) + r(158, 24, 14, 50, 7) + c(165, 80, 12, 'water') + r(162, 60, 6, 18, 2, 'water') + arrow(194, 30, 194, 66, 'warnl');
+  D.milkcool = () => shotcup(56, 74) + p('M96 66h22M107 55v22', 'thick') + bowl(166, 46, 56) + steam(160, 40) + p('M194 50h12q8 2 6 10t-12 6');
+  D.warmcup = () => p('M70 40h40l-4 30h-32z') + p('M109 46q14 0 10 10t-13 6') + wave(75, 52, 30, 17) + steam(84, 32) + arrow(140, 56, 164, 56) + clock(196, 54, '', 22);
+  D.humrun = () => shotcup(58, 74) + p('M108 40q10 14 0 28M122 32q16 22 0 44M136 24q22 30 0 60', 'go');
+  D.humbrief = () => clock(70, 52, '', 28) + p('M126 44q8 10 0 20', 'go') + p('M144 54h64', 'th') + yes(200, 30);
+  D.humharsh = () => machine(34, 16) + p('M124 28l12 8-12 8 12 8-12 8 12 8M148 22l14 10-14 10 14 10-14 10 14 10', 'warnl') + bad(200, 50);
   const first = s => s.split('。')[0];
   function pick(s, id, cat) { for (const [k, name, re, ids, head] of R) if (k === cat && (!ids || ids.test(id)) && re.test(head ? first(s) : s)) return name; return ''; }
   const draw = (name, s) => D[name] ? `<svg viewBox="0 0 240 110" aria-hidden="true">${D[name](s || '')}</svg>` : '';
