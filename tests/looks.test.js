@@ -1,5 +1,5 @@
 // Drawings of each problem, plain words for each part, and links between answers. Run: node tests/looks.test.js
-const L = require('../app/looks.js'), K = { coffee: require('../app/kb.js'), car: require('../app/cars-kb.js') }; require('../app/auto-pics.js'); require('../app/cars-models.js');
+const L = require('../app/looks.js'), K = { coffee: require('../app/kb.js'), car: require('../app/cars-kb.js') }; require('../app/pod-pics.js'); require('../app/cars-models.js');
 let n = 0, bad = 0; const ok = (x, ...m) => { n++; if (!x) { bad++; console.log('FAIL', ...m); } };
 for (const c in K) {
   for (const id in L.LOOKS[c]) {
@@ -12,7 +12,7 @@ for (const c in K) {
   for (const m of [null, ...K[c].MODELS]) for (const e of K[c].kbFor(m && m.id)) {
     titles.add(e.zh[0]);
     e.zh[2].forEach((s, i) => { const more = k => i ? '' : ' ' + (k ? e.en : e.zh)[1]; for (const [k, x] of [[0, s + more(0)], [1, e.en[2][i] + more(1)]]) for (const w of L.words(c, x, k)) { used.add(L.WORD.find(q => q[3 + k] === w.name)[3]); ok(w.text && !/undefined|NaN/.test(w.pic), c, w.name); }
-      const to = L.next(c, s, e.id); if (to) ok(K[c].kbFor(m && m.id).some(x => x.id === to) && to !== e.id, c, e.id, 'opens a missing answer', to); });
+      const kb = K[c].kbFor(m && m.id), to = L.next(c, s, e.id, id => kb.some(x => x.id === id)); if (/照“怎么除垢”做/.test(s)) ok(/^[ap]descale$/.test(to), e.id, 'descaling has no button'); if (to) ok(kb.some(x => x.id === to) && to !== e.id, c, e.id, 'opens a missing answer', to); });
   }
   for (const w of L.WORD) if (w[0] === c) ok(used.has(w[3]), c, w[3], 'never appears in a step');
 }

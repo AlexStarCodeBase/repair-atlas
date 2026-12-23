@@ -155,8 +155,8 @@
   const words = (cat, text, i) => WORD.map(w => [w, w[0] === cat ? text.search(w[1 + i]) : -1]).filter(x => x[1] >= 0).sort((a, b) => a[1] - b[1]).slice(0, 2)
     .map(([w]) => ({ name: w[3 + i], text: w[5 + i], pic: `<svg viewBox="0 0 60 44" aria-hidden="true">${w[7]()}</svg>` }));
   // A step that sends the reader to another answer: the Chinese words that do so, and the answer to open.
-  const GOTO = { coffee: [[/照“怎么除垢”做|^做一次除垢/, 'adescale'], [/照“冲泡组件怎么取、洗、装”做/, 'abrewer'], [/按“[^”]*不出[^”]*”检查/, 'noflow']], car: [[/照“搭电启动”/, 'jump'], [/按“爆胎或扎胎[^”]*”/, 'flat'], [/“[^”]*保险丝[^”]*”|保险丝步骤/, 'fuse']] };
-  const next = (cat, zh, id) => { const x = (GOTO[cat] || []).find(q => q[1] !== id && q[0].test(zh)); return x ? x[1] : null; };
+  const GOTO = { coffee: [[/照“怎么除垢”做|^做一次除垢/, 'adescale'], [/照“怎么除垢”做|^做一次除垢/, 'pdescale'], [/清理上下两处刺针/, 'pneedle'], [/清洁程序。/, 'pclean'], [/照“冲泡组件怎么取、洗、装”做/, 'abrewer'], [/按“[^”]*不出[^”]*”检查/, 'noflow']], car: [[/照“搭电启动”/, 'jump'], [/按“爆胎或扎胎[^”]*”/, 'flat'], [/“[^”]*保险丝[^”]*”|保险丝步骤/, 'fuse']] };
+  const next = (cat, zh, id, has = () => true) => { const x = (GOTO[cat] || []).find(q => q[1] !== id && has(q[1]) && q[0].test(zh)); return x ? x[1] : null; };
   // Warning lights, in the order the page offers them.
   const LAMPS = ['mil', 'oillight', 'battlight', 'overheat', 'tpms', 'brakelight', 'srs'];
   const api = { LOOKS, PART, WORD, LAMPS, look, right, about, words, next };

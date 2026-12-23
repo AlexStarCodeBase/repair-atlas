@@ -1,5 +1,5 @@
 // Repair or replace: danger first, then warranty, then the free checks, then money. Run: node tests/decide.test.js
-const D = require('../app/decide.js'), A = require('../app/auto-models.js'), C = require('../app/cars-models.js');
+const D = require('../app/decide.js'), A = require('../app/pod-models.js'), C = require('../app/cars-models.js');
 let n = 0, bad = 0; const is = (a, b, m) => { n++; if (JSON.stringify(a) !== JSON.stringify(b)) { bad++; console.log('FAIL', m, 'got', JSON.stringify(a), 'want', JSON.stringify(b)); } };
 const d = o => ({ ...D.blank(), ...o }), f = { pro: false, done: true, entry: true }, key = (o, g = f) => D.advise(d(o), g).key;
 const cost = (fix, ship, price) => ({ self: {}, send: { fix, ship }, fresh: { price } }), out = { danger: 'no', cover: 'no' };

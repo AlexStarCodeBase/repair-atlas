@@ -2,15 +2,16 @@
  "totals": {
   "coffee": 19,
   "auto": 6,
+  "pod": 9,
   "car": 40,
-  "guided": 596,
+  "guided": 682,
   "combos": {
-   "mixed": 448,
-   "common": 990,
-   "model": 108,
-   "steps": 250,
-   "none": 287,
-   "general": 40
+   "mixed": 489,
+   "common": 999,
+   "model": 151,
+   "steps": 283,
+   "none": 294,
+   "general": 42
   },
   "records": 378,
   "examples": 45
@@ -739,6 +740,141 @@
   "magentaplus/adescale": "steps",
   "magentaplus/aclean": "steps",
   "magentaplus/trip": "common",
+  "kmini/pnocoffee": "model",
+  "kmini/ppartial": "model",
+  "kmini/pgrounds": "model",
+  "kmini/pcold": "mixed",
+  "kmini/pweak": "general",
+  "kmini/pstuck": "mixed",
+  "kmini/pleak": "mixed",
+  "kmini/ppower": "mixed",
+  "kmini/ptaste": "model",
+  "kmini/plights": "steps",
+  "kmini/pneedle": "steps",
+  "kmini/pdescale": "steps",
+  "kmini/pclean": "steps",
+  "kmini/trip": "common",
+  "kmini/pwater": "none",
+  "kminiplus/pnocoffee": "model",
+  "kminiplus/ppartial": "model",
+  "kminiplus/pgrounds": "model",
+  "kminiplus/pcold": "mixed",
+  "kminiplus/pweak": "mixed",
+  "kminiplus/pstuck": "mixed",
+  "kminiplus/pleak": "mixed",
+  "kminiplus/ppower": "mixed",
+  "kminiplus/ptaste": "model",
+  "kminiplus/plights": "steps",
+  "kminiplus/pneedle": "steps",
+  "kminiplus/pdescale": "steps",
+  "kminiplus/pclean": "steps",
+  "kminiplus/trip": "common",
+  "kminiplus/pwater": "none",
+  "kslim/pnocoffee": "model",
+  "kslim/ppartial": "model",
+  "kslim/pgrounds": "model",
+  "kslim/pcold": "mixed",
+  "kslim/pweak": "general",
+  "kslim/pstuck": "mixed",
+  "kslim/pleak": "mixed",
+  "kslim/ppower": "mixed",
+  "kslim/ptaste": "model",
+  "kslim/plights": "steps",
+  "kslim/pneedle": "steps",
+  "kslim/pdescale": "steps",
+  "kslim/pclean": "steps",
+  "kslim/trip": "common",
+  "kslim/pwater": "mixed",
+  "kselect/pnocoffee": "model",
+  "kselect/ppartial": "mixed",
+  "kselect/pgrounds": "model",
+  "kselect/pcold": "mixed",
+  "kselect/pweak": "mixed",
+  "kselect/pstuck": "mixed",
+  "kselect/pleak": "mixed",
+  "kselect/ppower": "mixed",
+  "kselect/ptaste": "mixed",
+  "kselect/plights": "steps",
+  "kselect/pneedle": "steps",
+  "kselect/pdescale": "steps",
+  "kselect/pclean": "steps",
+  "kselect/trip": "common",
+  "kselect/pwater": "model",
+  "kelite/pnocoffee": "model",
+  "kelite/ppartial": "mixed",
+  "kelite/pgrounds": "model",
+  "kelite/pcold": "mixed",
+  "kelite/pweak": "mixed",
+  "kelite/pstuck": "mixed",
+  "kelite/pleak": "mixed",
+  "kelite/ppower": "mixed",
+  "kelite/ptaste": "mixed",
+  "kelite/plights": "steps",
+  "kelite/pneedle": "steps",
+  "kelite/pdescale": "steps",
+  "kelite/pclean": "steps",
+  "kelite/trip": "common",
+  "kelite/pwater": "model",
+  "ksupremeplus/pnocoffee": "model",
+  "ksupremeplus/ppartial": "model",
+  "ksupremeplus/pgrounds": "model",
+  "ksupremeplus/pcold": "mixed",
+  "ksupremeplus/pweak": "mixed",
+  "ksupremeplus/pstuck": "mixed",
+  "ksupremeplus/pleak": "mixed",
+  "ksupremeplus/ppower": "mixed",
+  "ksupremeplus/ptaste": "model",
+  "ksupremeplus/plights": "steps",
+  "ksupremeplus/pneedle": "steps",
+  "ksupremeplus/pdescale": "steps",
+  "ksupremeplus/pclean": "steps",
+  "ksupremeplus/trip": "common",
+  "ksupremeplus/pwater": "model",
+  "vertuoplus/pnocoffee": "model",
+  "vertuoplus/ppartial": "model",
+  "vertuoplus/pgrounds": "model",
+  "vertuoplus/pcold": "model",
+  "vertuoplus/pweak": "model",
+  "vertuoplus/pstuck": "model",
+  "vertuoplus/pleak": "mixed",
+  "vertuoplus/ppower": "mixed",
+  "vertuoplus/ptaste": "model",
+  "vertuoplus/plights": "steps",
+  "vertuoplus/pneedle": "none",
+  "vertuoplus/pdescale": "steps",
+  "vertuoplus/pclean": "steps",
+  "vertuoplus/trip": "common",
+  "vertuoplus/pwater": "model",
+  "vertuonext/pnocoffee": "model",
+  "vertuonext/ppartial": "model",
+  "vertuonext/pgrounds": "model",
+  "vertuonext/pcold": "model",
+  "vertuonext/pweak": "model",
+  "vertuonext/pstuck": "model",
+  "vertuonext/pleak": "mixed",
+  "vertuonext/ppower": "mixed",
+  "vertuonext/ptaste": "model",
+  "vertuonext/plights": "steps",
+  "vertuonext/pneedle": "none",
+  "vertuonext/pdescale": "steps",
+  "vertuonext/pclean": "steps",
+  "vertuonext/trip": "common",
+  "vertuonext/pwater": "model",
+  "essenzamini/pnocoffee": "model",
+  "essenzamini/ppartial": "model",
+  "essenzamini/pgrounds": "none",
+  "essenzamini/pcold": "model",
+  "essenzamini/pweak": "mixed",
+  "essenzamini/pstuck": "mixed",
+  "essenzamini/pleak": "mixed",
+  "essenzamini/ppower": "mixed",
+  "essenzamini/ptaste": "model",
+  "essenzamini/plights": "steps",
+  "essenzamini/pneedle": "none",
+  "essenzamini/pdescale": "steps",
+  "essenzamini/pclean": "steps",
+  "essenzamini/trip": "common",
+  "essenzamini/pwater": "none",
   "f150/nostart": "mixed",
   "f150/jump": "steps",
   "f150/battlight": "common",
@@ -3557,6 +3693,522 @@
    "general": 6,
    "withPage": 0
   },
+  "kmini/pnocoffee": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 5
+  },
+  "kmini/ppartial": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 4
+  },
+  "kmini/pgrounds": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 3
+  },
+  "kmini/pcold": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 1
+  },
+  "kmini/pweak": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "kmini/pstuck": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 1
+  },
+  "kmini/pleak": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 1,
+   "withPage": 2
+  },
+  "kmini/ppower": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 3
+  },
+  "kmini/ptaste": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 3
+  },
+  "kminiplus/pnocoffee": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 5
+  },
+  "kminiplus/ppartial": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 4
+  },
+  "kminiplus/pgrounds": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 3
+  },
+  "kminiplus/pcold": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 1
+  },
+  "kminiplus/pweak": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 1
+  },
+  "kminiplus/pstuck": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 1
+  },
+  "kminiplus/pleak": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 1
+  },
+  "kminiplus/ppower": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 3
+  },
+  "kminiplus/ptaste": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 3
+  },
+  "kslim/pnocoffee": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 5
+  },
+  "kslim/pwater": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 1
+  },
+  "kslim/ppartial": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 4
+  },
+  "kslim/pgrounds": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 3
+  },
+  "kslim/pcold": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 1
+  },
+  "kslim/pweak": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "kslim/pstuck": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 1
+  },
+  "kslim/pleak": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 1
+  },
+  "kslim/ppower": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 3
+  },
+  "kslim/ptaste": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 3
+  },
+  "kselect/pnocoffee": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 5
+  },
+  "kselect/pwater": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 0,
+   "withPage": 2
+  },
+  "kselect/ppartial": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 3
+  },
+  "kselect/pgrounds": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 3
+  },
+  "kselect/pcold": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 1
+  },
+  "kselect/pweak": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 1
+  },
+  "kselect/pstuck": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 1
+  },
+  "kselect/pleak": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "kselect/ppower": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 3
+  },
+  "kselect/ptaste": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 1,
+   "withPage": 2
+  },
+  "kelite/pnocoffee": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 6
+  },
+  "kelite/pwater": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 0,
+   "withPage": 2
+  },
+  "kelite/ppartial": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 3
+  },
+  "kelite/pgrounds": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 3
+  },
+  "kelite/pcold": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "kelite/pweak": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 1
+  },
+  "kelite/pstuck": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 1
+  },
+  "kelite/pleak": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "kelite/ppower": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 3
+  },
+  "kelite/ptaste": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 1,
+   "withPage": 2
+  },
+  "ksupremeplus/pnocoffee": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 5
+  },
+  "ksupremeplus/pwater": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 0,
+   "withPage": 2
+  },
+  "ksupremeplus/ppartial": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 4
+  },
+  "ksupremeplus/pgrounds": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 4
+  },
+  "ksupremeplus/pcold": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "ksupremeplus/pweak": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 1
+  },
+  "ksupremeplus/pstuck": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 1,
+   "withPage": 2
+  },
+  "ksupremeplus/pleak": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 1
+  },
+  "ksupremeplus/ppower": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 3
+  },
+  "ksupremeplus/ptaste": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 3
+  },
+  "vertuoplus/pnocoffee": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 6
+  },
+  "vertuoplus/pwater": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 3
+  },
+  "vertuoplus/ppartial": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 4
+  },
+  "vertuoplus/pgrounds": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 0,
+   "withPage": 2
+  },
+  "vertuoplus/pcold": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 0,
+   "withPage": 2
+  },
+  "vertuoplus/pweak": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 4
+  },
+  "vertuoplus/pstuck": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 3
+  },
+  "vertuoplus/pleak": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 1
+  },
+  "vertuoplus/ppower": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
+  },
+  "vertuoplus/ptaste": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 0,
+   "withPage": 2
+  },
+  "vertuonext/pnocoffee": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 6
+  },
+  "vertuonext/pwater": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 3
+  },
+  "vertuonext/ppartial": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 4
+  },
+  "vertuonext/pgrounds": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 0,
+   "withPage": 2
+  },
+  "vertuonext/pcold": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 0,
+   "withPage": 2
+  },
+  "vertuonext/pweak": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 4
+  },
+  "vertuonext/pstuck": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 3
+  },
+  "vertuonext/pleak": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "vertuonext/ppower": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
+  },
+  "vertuonext/ptaste": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 0,
+   "withPage": 2
+  },
+  "essenzamini/pnocoffee": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 5
+  },
+  "essenzamini/ppartial": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 3
+  },
+  "essenzamini/pcold": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 0,
+   "withPage": 2
+  },
+  "essenzamini/pweak": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 1
+  },
+  "essenzamini/pstuck": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "essenzamini/pleak": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "essenzamini/ppower": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
+  },
+  "essenzamini/ptaste": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 0,
+   "withPage": 2
+  },
   "f150/nostart": {
    "questions": 8,
    "reasons": 11,
@@ -5818,6 +6470,42 @@
   "magentaplus": {
    "coffee": 9,
    "milk": 3
+  },
+  "kmini": {
+   "coffee": 6,
+   "descale": 1
+  },
+  "kminiplus": {
+   "coffee": 6,
+   "descale": 1
+  },
+  "kslim": {
+   "coffee": 7,
+   "descale": 1
+  },
+  "kselect": {
+   "coffee": 7,
+   "descale": 1
+  },
+  "kelite": {
+   "coffee": 7,
+   "descale": 1
+  },
+  "ksupremeplus": {
+   "coffee": 7,
+   "descale": 1
+  },
+  "vertuoplus": {
+   "coffee": 7,
+   "descale": 1
+  },
+  "vertuonext": {
+   "coffee": 7,
+   "descale": 1
+  },
+  "essenzamini": {
+   "coffee": 6,
+   "descale": 1
   },
   "f150": {
    "start": 3,

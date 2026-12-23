@@ -1,5 +1,5 @@
 // The step view only rearranges words: nothing may be lost, and every step needs a picture and a real part.
-const S = require('../app/steps.js'), C = require('../app/kb.js'), A = require('../app/cars-kb.js'); require('../app/auto-pics.js'); require('../app/cars-models.js');
+const S = require('../app/steps.js'), C = require('../app/kb.js'), A = require('../app/cars-kb.js'); require('../app/pod-pics.js'); require('../app/cars-models.js');
 let n = 0, bad = 0; const no = (...a) => { bad++; console.log('FAIL', ...a); };
 for (const [cat, K] of [['coffee', C], ['car', A]]) for (const m of [null, ...K.MODELS]) for (const e of K.kbFor(m && m.id)) {
   n++; if (e.zh[2].length !== e.en[2].length) no(e.id, 'step count differs between languages');
