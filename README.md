@@ -30,6 +30,7 @@ Test the page itself in a real browser (needs Playwright with Chromium; nothing 
 ```sh
 npm install --no-save playwright && npx playwright install chromium
 OUT=/tmp/atlas node tests/browser/run.js
+perl tests/safari/run.pl   # on a Mac: the main paths in the real Safari, on the published site
 ```
 
 `node tools/links.js` opens every source link and lists the ones that are gone. GitHub runs it every Monday (Actions > Check source links) and marks the run as failed when a page is dead.
