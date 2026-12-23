@@ -8,7 +8,8 @@
   const LOCK = ['水箱要向下压到底，锁到位。', 'Press down until it locks into place.'];
   // ask = something to look at, do = something to try. An answer is [name, 中文, English, where it leads].
   // why = the links in relations.js that make this part worth checking; the page shows them with their source.
-  // note = what an answer suggests; always shown as a possibility, never as a finding.
+  // note = what an answer suggests; always shown as a possibility, never as a finding. Leaving a step out suggests nothing: on 'cannot' a note is
+  // allowed only with 'until' as its third part, and then says how to stay safe until the check is done, never what may be broken.
   // null = the thing it pointed to has been tried and did not help.
   // seen = where the symptom shows, used until the reader points at a place: part, 中文, English. It is never called the cause.
 
@@ -476,9 +477,12 @@
   // A conclusion marked 'all' holds only because everything before it was tried, so a skipped step takes it back.
   const UNCLEAR = ['还不能确定，因为前面有检查没做', 'not clear yet, because an earlier check was not done'];
   function facts(f, trail, L) {
-    const out = { seen: [], tried: [], skipped: [], maybe: null };
+    const out = { seen: [], tried: [], skipped: [], maybe: null, until: null };
     for (const [id, a] of walk(f, trail).trail) {
-      const n = f.nodes[id], o = answer(n, a); if (undone(n, a)) out.skipped.push((L ? n.en : n.zh)[0]); else (n.kind === 'ask' ? out.seen : out.tried).push([(L ? n.en : n.zh)[0], o[1 + L]]);
+      const n = f.nodes[id], o = answer(n, a);
+      // Not done: it is listed as such, and what the earlier answers point to stays exactly as it was.
+      if (undone(n, a)) { out.skipped.push((L ? n.en : n.zh)[0]); if (o[4] && o[4][2] === 'until') out.until = o[4][L]; continue; }
+      (n.kind === 'ask' ? out.seen : out.tried).push([(L ? n.en : n.zh)[0], o[1 + L]]);
       if (o.length > 4) out.maybe = o[4] && (o[4][2] === 'all' && out.skipped.length ? UNCLEAR : o[4])[L];
     }
     return out;
