@@ -507,11 +507,11 @@
   }
   const narrowDown = () => { const now = every ? '' : matches().join(); if (now === live) return; drawOut(); $('found').textContent = now ? t('found')(now.split(',').length) : ''; };
   // One line on how far these steps fit the machine. Clicking it shows the reasons and pages, or the models when none is chosen.
-  const mixed = f => Object.keys(f.nodes).some(k => F.whyOf(f, k).some(x => x.general));
+  const reasons = f => Object.keys(f.nodes).flatMap(k => F.whyOf(f, k)), mixed = f => reasons(f).some(x => x.general), general = f => reasons(f).every(x => x.general);
   // Models read only from online copies of the manual (copy: 1): before a jack, a jump lead or a brake problem, say so in the line that is always in view.
   const COPY = ['flat', 'jump', 'brakelight', 'brakenoise'], copied = e => !!(mod() && mod().copy && COPY.includes(e.id));
   function scopeOf(e) {
-    const f = flow(), k = !st.model ? 'any' : f && mixed(f) ? 'mixed' : f || e.own ? 'own' : 'gen';
+    const f = flow(), k = !st.model ? 'any' : f && general(f) && !e.own ? 'gen' : f && mixed(f) ? 'mixed' : f || e.own ? 'own' : 'gen';
     const b = btn(t('scope')[k] + (copied(e) ? ' · ' + t('scope').copy : ''), () => { if (k === 'any') return $('swap').click(); const d = $('out').querySelector('.fold'); d.open = true; d.scrollIntoView({ block: 'start' }); d.querySelector('summary').focus({ preventScroll: true }); }, 'text scope'); b.dataset.scope = k; return b;
   }
   function drawOut() {
@@ -554,7 +554,7 @@
       // On the first step only: once a check has begun, the single button at the top is enough.
       const told = st.view === 'entry' && st.untold && !st.step && !st.trail.length;
       const alarm = btn(mod() && mod().ev ? ['冒烟、焦味或烧起来的味道？点这里', 'Smoke or a burning smell? Click here'][li()] : t('guide').danger, () => { if (guided() && take()) return showStop(); halt(st.cat, null); showStop(); }, 'alarm'), bar = el('div', { className: 'bar top' }, back, st.view === 'entry' && !told ? alarm : null), mine = st.q.trim() ? el('p', { className: 'said' }, el('span', { className: 'soft', textContent: t('x').said + (st.lang === 'zh' ? '：' : ': ') }), el('q', { textContent: st.q.trim() }), ' ', btn(t('x').edit, leave, 'text')) : null;
-      o.append(...[bar, mine, told && firstBox(true), modelNote(), el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' ? scopeOf(e) : null, st.view === 'entry' && (st.step || st.trail.length) ? null : el('p', { className: 'basis' + (st.model && (e.own || flow()) ? ' own' : ''), textContent: t(!st.model ? 'gen0' : flow() && mixed(flow()) ? 'mixed' : e.own || flow() ? 'own' : e.filled ? 'genf' : 'gen') + (copied(e) ? t('copyt') : '') }), flow() || st.view === 'entry' && (st.step || low.matches) ? null : why].filter(Boolean));
+      o.append(...[bar, mine, told && firstBox(true), modelNote(), el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' ? scopeOf(e) : null, st.view === 'entry' && (st.step || st.trail.length) ? null : el('p', { className: 'basis' + (st.model && (e.own || flow() && !general(flow())) ? ' own' : ''), textContent: t(!st.model ? 'gen0' : flow() && general(flow()) && !e.own ? 'gen' : flow() && mixed(flow()) ? 'mixed' : e.own || flow() ? 'own' : e.filled ? 'genf' : 'gen') + (copied(e) ? t('copyt') : '') }), flow() || st.view === 'entry' && (st.step || low.matches) ? null : why].filter(Boolean));
       const f = flow(), go = f => () => { if (guided() && take()) return showStop(); f(); draw(); const s = document.querySelector('.step-card') || $('back'); s && s.focus({ preventScroll: true }); if (narrow.matches) { if (s && s.id !== 'back') s.scrollIntoView({ block: 'center' }); return; }
         // On a computer the answers stay at the bottom of the panel. Start at the top, and move on only if they would cover the question.
         $('scroll').scrollTop = 0; fitStep(); const bar = $('out').querySelector('.act'); if (bar && s.getBoundingClientRect().bottom > bar.getBoundingClientRect().top) s.scrollIntoView({ block: 'start' }); };
