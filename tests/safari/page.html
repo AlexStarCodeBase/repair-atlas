@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Repair Atlas: checking in this browser</title>
+<style>html,body{margin:0;height:100%;overflow:hidden}iframe{border:0;width:100%;height:calc(100% - 28px);display:block}#bar{font:14px/28px system-ui;height:28px;padding:0 12px;background:#14232b;color:#fff;white-space:nowrap;overflow:hidden}</style>
+<div id="bar">Starting. Please leave this window in front.</div><iframe id="f"></iframe>
+<script>
+const F = document.getElementById('f'), bar = document.getElementById('bar'), wait = ms => new Promise(r => setTimeout(r, ms));
+const post = m => fetch('/', { method: 'POST', body: JSON.stringify(m) }), rows = []; let failed = 0, version = '';
+const W = () => F.contentWindow, D = () => F.contentDocument, $ = s => D().querySelector(s), all = s => [...D().querySelectorAll(s)], S = () => W().atlasState();
+// What waits behind a closed line has a size but is not on screen.
+const seen = e => !!e && e.getClientRects().length > 0 && (e.closest('summary') || !e.parentElement.closest('details:not([open])')) && W().getComputedStyle(e).visibility !== 'hidden';
+const until = async (f, what, ms = 15000) => { const t = Date.now(); for (;;) { let v; try { v = f(); } catch (x) { } if (v) return v; if (Date.now() - t > ms) throw Error('waited for ' + what); await wait(40); } };
+async function ok(v, what, got) { rows.push([!!v, what, got]); if (!v) { failed++; await post({ line: 'FAIL ' + what + (got === undefined ? '' : ' ' + JSON.stringify(got).slice(0, 400)) }); } }
+// A real press only reaches what is on top, so a covered button fails here.
+async function press(e, what) {
+  if (!seen(e)) throw Error('not on screen: ' + what); const hit = () => { const b = e.getBoundingClientRect(); return D().elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); }, mine = t => t && (e === t || e.contains(t) || t.contains(e));
+  let top = hit(); if (!mine(top)) { e.scrollIntoView({ block: 'center' }); await wait(60); top = hit(); }
+  if (!mine(top)) await ok(false, 'covered: ' + what, top && top.outerHTML.slice(0, 120)); e.click(); await wait(60);
+}
+const type = (e, v) => { e.focus(); e.value = v; e.dispatchEvent(new (W().Event)('input', { bubbles: true })); };
+const load = async hash => { F.src = 'about:blank'; await wait(60); F.src = '/site/?' + Math.random() + (hash || ''); await until(() => W().atlasState && $('#out h2, #out .pick button'), 'the page'); await until(() => W().atlas3d && W().atlas3d.idle(), '3D drawing'); version = $('meta[name=version]').content; };
+const fresh = async (lang, hash) => { try { W().sessionStorage.clear(); } catch (x) { } localStorage.clear(); sessionStorage.clear(); localStorage.setItem('atlas-language', lang); await load(hash); };
+const quiet = async what => { const e = W().errs.filter(x => !/did not load: https?:\/\/(?!127)/.test(x)); await ok(!e.length, what + ': no page errors', e); };
+// How much of the drawing is not empty.
+const drawn = () => { const c = $('#view canvas'), n = D().createElement('canvas'); n.width = n.height = 120; const x = n.getContext('2d'); x.drawImage(c, 0, 0, 120, 120); const d = x.getImageData(0, 0, 120, 120).data; let k = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 20) k++; return k / 14400; };
+const pick = async name => { await press($('#swap'), 'choose a model'); type($('#menu input'), name); $('#menu input').dispatchEvent(new (W().KeyboardEvent)('keydown', { key: 'Enter', bubbles: true, cancelable: true })); await wait(150); };
+const ask = async q => { type($('#q'), q); await press($('#find'), 'find'); };
+const answers = () => all('.pickone button').filter(seen);
+const fits = async what => { const o = $('#out').getBoundingClientRect(), a = answers(), wide = D().documentElement.scrollWidth > W().innerWidth; await ok(!wide && a.length > 1 && a.every(b => { const r = b.getBoundingClientRect(); return r.left >= o.left - 1 && r.right <= o.right + 1; }), what + ': the answers fit', { wide, answers: a.length }); };
+// Goes through a guided check, always giving the answer at place n (-1 = the last, "not sure"), until it ends.
+async function walk(n, what) { for (let i = 0; i < 40; i++) { const s = S(); if (['solved', 'hand', 'danger'].includes(s.view)) return s; const a = answers(), k = JSON.stringify([s.step, s.trail, s.passed, s.view]); await press(a.length ? a.at(n) || a.at(-1) : all('.act button').filter(seen).at(n), what + ' answer'); if (k === JSON.stringify([S().step, S().trail, S().passed, S().view])) return S(); } return S(); }
+
+const FLOWS = [['coffee', 'Breville Barista Express BES870', 'bes870', { en: 'no water comes out', zh: '不出水' }], ['coffee', 'Jura E8', 'e8', { en: 'no steam', zh: '没有蒸汽' }], ['coffee', 'Keurig K-Elite', 'kelite', { en: 'how do I set the clock', zh: '怎么调时钟' }], ['car', 'Toyota Camry', 'camry', { en: "won't start", zh: '打不着火' }], ['car', 'Tesla Model Y', 'modely', { en: 'range drops fast', zh: '续航掉得快' }], ['car', 'BMW X3', 'x3', { en: 'flat tire', zh: '爆胎了' }]];
+const STOP = [['coffee', { en: 'smoke from the plug', zh: '插头冒烟' }], ['car', { en: 'my foot is on the brake but the car will not stop', zh: '踩死了也停不下来' }]];
+// ?part=en, ?part=zh or ?part=models runs one part, so that a slow computer can run them side by side.
+const part = new URLSearchParams(location.search).get('part'), on = k => !part || part === k;
+async function main() {
+  for (const lang of ['en', 'zh'].filter(on)) {
+    for (const [cat, name, id, q] of FLOWS) {
+      const what = [lang, name].join(' '); bar.textContent = what;
+      try {
+        await fresh(lang, cat === 'car' ? '#cars' : '#coffee'); await pick(name); await ok(S().model === id, what + ': the model opens', S().model); await until(() => W().atlas3d.idle(), '3D drawing'); const d = drawn(); await ok(d > .02, what + ': the 3D drawing shows', d);
+        await ask(q[lang]); if (S().view === 'choose') await press(all('#out .pick button').filter(seen)[0], 'first match'); await ok(S().view === 'entry' && seen($('.step-card')), what + ': the question opens a check', [S().view, S().id]);
+        await ok(W().location.hash.includes(id), what + ': it has an address', W().location.hash); const at = W().location.hash, key = S().id; if (answers().length) {
+          await fits(what); await press(answers().at(-1), 'not sure'); await ok(S().trail.length + S().skipped.length > 0, what + ': an answer moves on', S().trail);
+          const more = all('#out .fold:not([open]) > summary').filter(seen); for (const m of more) await press(m, 'more'); const back = all('#out button').find(b => seen(b) && /^(Go back one|返回上一项|上一步)/.test(b.textContent.trim())); await ok(back, what + ': there is a way back'); if (back) { await press(back, 'back'); await ok(!S().trail.length, what + ': back undoes it', S().trail); }
+          await press(answers()[0], 'first answer'); if (S().view === 'entry') { F.contentWindow.location.reload(); await wait(400); await until(() => W().atlasState && $('#out h2'), 'the page again'); await ok(S().id === key && S().model === id, what + ': a refresh stays on the problem', S().id); }
+          await load(at); await press(answers()[0] || $('#back'), 'again'); await load(at); const end = await walk(-1, what); await ok(['hand', 'solved', 'danger'].includes(end.view), what + ': "not sure" to the end is never stuck', [end.view, end.trail]);
+          for (const m of all('#out .fold:not([open]) > summary').filter(seen)) await press(m, 'more'); const copy = all('#out button').find(b => seen(b) && /^(Copy record|复制记录)$/.test(b.textContent.trim())); if (end.view === 'hand') { await ok(copy, what + ': the record can be copied'); if (copy) { await press(copy, 'copy record'); await ok(W().copied.length && W().copied[0].length > 80, what + ': the record has text'); } }
+        }
+        await load(at); await ok(S().model === id && S().id === key, what + ': the address opens the same place', [S().model, S().id]); await quiet(what);
+      } catch (x) { await ok(false, what + ': finished', x.message); }
+      await post({ line: 'done ' + what });
+    }
+    for (const [cat, q] of STOP) { const what = lang + ' ' + q[lang]; bar.textContent = what; try { await fresh(lang, cat === 'car' ? '#cars' : '#coffee'); await ask(q[lang]); await ok(seen($('#out .warn[role=alert]')) && !$('.step-card') && !$('#out .pick'), what + ': stops at once', S().view); await quiet(what); } catch (x) { await ok(false, what + ': finished', x.message); } }
+  }
+  if (part && !/^models/.test(part)) return;
+  // Every model once: it opens, it is drawn, and its commonest problem has a check.
+  await fresh('en'); let n = 0; const list = {}; for (const cat of ['coffee', 'car']) { await press($(`[data-cat=${cat}]`), cat); await press($('#swap'), 'choose a model'); list[cat] = all('#menu .brand button').map(b => b.getAttribute('aria-label')).filter(Boolean); $('#swap').click(); }
+  await ok(list.coffee.length >= 34 && list.car.length >= 48, 'every model is listed', [list.coffee.length, list.car.length]);
+  for (const cat of ['coffee', 'car']) for (const name of list[cat].filter((x, i) => part === 'models1' ? i % 2 : part === 'models2' ? !(i % 2) : true)) { bar.textContent = name; try { await press($(`[data-cat=${cat}]`), cat); if (!seen($('#swap'))) await press($('#back'), 'back'); await pick(name); await until(() => W().atlas3d.idle(), '3D drawing'); const d = drawn(); await ok($('#name').textContent === name && d > .02, name + ': opens and is drawn', [$('#name').textContent, d]); if (!seen($('#q'))) await press($('#back'), 'back'); await ask(cat === 'car' ? 'the brakes squeal' : 'coffee tastes sour'); await ok(['entry', 'choose'].includes(S().view), name + ': answers a common question', S().view); await press($('#back'), 'back'); if (!(++n % 10)) await post({ line: n + ' models' }); } catch (x) { await ok(false, name + ': finished', x.message); } }
+  await quiet('all models');
+}
+main().catch(x => ok(false, 'the run finished', x.message)).finally(() => { bar.textContent = `Done: ${rows.length} checks, ${failed} failed. You can close this window.`; post({ checks: rows.length, failed, version, agent: navigator.userAgent, size: innerWidth + '×' + innerHeight + ' at ' + devicePixelRatio + 'x', rows }); });
+</script></html>
