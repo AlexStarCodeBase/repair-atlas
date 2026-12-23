@@ -181,10 +181,11 @@
     draw(); scene3 && scene3.focus(showing(), swap);
   }
   function setModel(id) {
-    if (guided() && take()) return showStop(); commit();
+    if (guided() && take()) return showStop(); commit(); const id0 = inStep() && st.id;
     alone = null; stopWeb(); st.model = id; const m = mod(); st.brand = m ? m.brand : '';
     if (st.part && !partsOf(m).includes(st.part)) st.part = null; if (st.spot && !partsOf(m).includes(st.spot)) st.spot = null;
-    if (st.q.trim()) lookup(true); else Object.assign(st, { view: 'list', hits: [], id: null, step: 0 });
+    // The same problem on another model starts from its first question: answers about one car say nothing about the next.
+    if (st.q.trim()) lookup(true); else if (id0 && KB().some(e => e.id === id0)) openEntry(id0); else Object.assign(st, { view: 'list', hits: [], id: null, step: 0 });
     scene3 && scene3.build(); draw(); scene3 && scene3.focus(showing());
   }
   function specLine() {
@@ -236,7 +237,7 @@
       const some = f => groups.some(g => g.find.some(([, , m]) => f(m))), byName = m => named.some(x => x.cat === st.cat && x.id === m.id), fits = !q.length || some(has) ? has : some(byName) ? byName : gone ? () => false : near; let n = 0;
       for (const g of groups) { let k = 0; for (const [b, own, m] of g.find) { b.hidden = !fits(m) || !!kind && own !== kind; k += !b.hidden; } g.hidden = !k; n += k; }
       const c = Object.keys(PACKS).find(c => c !== st.cat), other = q.length && !some(fits) && !gone ? PACKS[c].api.MODELS.filter(m => named.some(x => x.cat === c && x.id === m.id) || has(m)).slice(0, 8) : [];
-      far.replaceChildren(el('b', { textContent: t('kinds')[c] }), el('div', {}, ...other.map(m => btn(m.full, () => { shut(true); switchTo(c, m.id); })))); far.hidden = !other.length;
+      far.replaceChildren(el('b', { textContent: t('kinds')[c] }), el('div', {}, ...other.map(m => btn(m.full, () => { shut(true); switchTo(c, m.id, inStep()); })))); far.hidden = !other.length;
       any.hidden = !!(n || other.length) && (!!q.length || !!kind); none.hidden = !!(n || other.length); none.textContent = gone ? t('x').absent(gone) : t('findno');
     }
     box.setAttribute('aria-label', t('findm')); $('menu').replaceChildren(box, kinds, none, any, ...groups, far);
@@ -304,7 +305,8 @@
   // A bare question of that kind, or how long such a machine lasts, has no danger in it for the page to rule out first.
   const BARE = /^\s*(is (it|this|my [\w' ]{2,20}) (even |still )?worth (repairing|fixing|repair)( it)?|how long (do|does|will|should) (it|this|these|they|([\w' ]{0,30} )?(machines?|makers?|keurigs?|brewers?|one|ones))( usually| typically)? last|(这|咖啡)?[^，。]{0,8}(能用几年|能用多久|用多少年|寿命[^，。]{0,5}))\s*[?？!.]*\s*$/i;
   const worth = () => st.cat === 'coffee' && ['guess', 'choose'].includes(st.view) && (!st.misfit || st.misfit.length < 5) && (BARE.test(st.q) || st.view === 'guess' && !st.wary && WORTH.test(st.q));
-  function switchTo(c, id) { commit(); const q = st.q; if (c !== st.cat) { setCat(c); $('q').value = st.q = q; } setModel(id); $('scroll').scrollTop = 0; }
+  // left = a check was open in the other section. Its question belongs to that car or machine, so it does not come along.
+  function switchTo(c, id, left) { commit(); const q = left ? '' : st.q; if (c !== st.cat) { setCat(c); $('q').value = st.q = q; } setModel(id); $('scroll').scrollTop = 0; }
   function openAlt(c, id) { commit(); const q = st.q; setCat(c); $('q').value = st.q = q; lookup(true); st.alt = null; if (st.view === 'danger') draw(); else openEntry(id); }
   // Results from the other section. Opening one switches to that section.
   const altBox = () => { if (!st.alt) return null; const { cat: c, ids } = st.alt, api = PACKS[c].api, m = (kept[c] || [])[1] || '', kb = api.kbFor(m);
@@ -1092,9 +1094,16 @@
     mount(); later();
     going = true; draw(); if (to && to.id) openEntry(to.id); going = false; if (scene3 && showing()) scene3.focus(showing());
   }
+  // Reloading the page, or coming back to it from a source, goes on where the reader was. This stays in the browser tab and is gone when the tab is closed.
+  // Another version of the page, or another address, starts clean.
+  const KEEP = 'atlas-state';
+  addEventListener('pagehide', () => { commit(); try { sessionStorage.setItem(KEEP, JSON.stringify({ version: VERSION, hash: location.hash, st })); } catch (x) { } });
+  function lastSeen() {
+    try { const nav = performance.getEntriesByType('navigation')[0], k = JSON.parse(sessionStorage.getItem(KEEP)); sessionStorage.removeItem(KEEP); return nav && ['reload', 'back_forward'].includes(nav.type) && k && k.version === VERSION && k.hash === location.hash ? { st: k.st } : null; } catch (x) { return null; }
+  }
   // For tests and bug reports: a copy of what the page holds. Changing the copy changes nothing.
   window.atlasState = () => structuredClone({ ...st, version: VERSION });
   const hot = window.claude && window.claude.hot;
   if (hot && hot.snapshot) hot.snapshot(() => { commit(); return { st }; });
-  if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
+  if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data || lastSeen());
 })();

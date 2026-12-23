@@ -1,5 +1,5 @@
 // node tests/flows.test.js — guided checks: every path ends, nothing stale survives a changed answer, and each check has a source.
-const F = require('../app/cars-flows.js'), COFFEE = require('../app/pod-models.js'), CAR = require('../app/cars-models.js'), X = require('../app/pics.js'), R = require('../app/relations.js');
+require('../app/pairs.js'); const F = require('../app/cars-flows.js'), COFFEE = require('../app/pod-models.js'), CAR = require('../app/cars-models.js'), X = require('../app/pics.js'), R = require('../app/relations.js');
 let n = 0, bad = 0, paths = 0; const ok = (c, ...x) => { n++; if (!c) { bad++; console.log('FAIL', ...x); } };
 // '/noflow' = the general check used when no model is chosen.
 for (const [key, f] of [...Object.entries(F.FLOWS), ...Object.entries(F.COMMON).map(([id, f]) => ['/' + id, f])]) {
@@ -9,7 +9,7 @@ for (const [key, f] of [...Object.entries(F.FLOWS), ...Object.entries(F.COMMON).
   for (const [k, x] of Object.entries(f.nodes)) {
     ok(!['solved', 'hand', 'stop', 'trip', 'tow', 'gas', 'danger'].includes(k), key, k, 'a check has the name of an ending, so the page would stop there');
     ok(parts.includes(x.part), k, 'part not on machine'); ok(X.D[x.pic], k, 'no drawing'); ok(!x.from && x.why.length && F.whyOf(f, k).every(w => w && A.S[w.src] && parts.includes(w.from) && parts.includes(w.to)), key, k, 'no checked link for this manual'); ok(!x.list || kb.find(e => e.id === x.list), k, 'list');
-    ok(x.zh.length === 2 && x.en.length === 2, k, 'text'); ok(new Set(x.to.map(o => o[0])).size === x.to.length && x.to.length <= (x.shots || !model ? 4 : 3) && (!x.shots || x.to.every(o => X.D[x.shots[o[0]]])), k, 'answers');
+    ok(x.zh.length === 2 && x.en.length === 2, k, 'text'); ok(new Set(x.to.map(o => o[0])).size === x.to.length && x.to.length <= (x.shots ? 5 : !model ? 4 : 3) && (!x.shots || x.to.every(o => X.D[x.shots[o[0]]])), k, 'answers');
     ok(x.to.every(o => o[1] && o[2] && (f.nodes[o[3]] || ['solved', 'hand', 'stop', 'trip', 'tow', 'gas', 'danger'].includes(o[3]) || o[3].startsWith('goto:') && kb.some(e => 'goto:' + e.id === o[3]))), k, 'answer leads nowhere');
     ok(x.to.every(o => !o[4] || o[4].length === 2 || o[4].length === 3 && ['all', 'until'].includes(o[4][2])), k, 'note text');
     // Every question can be answered "not sure", and only something that was tried can be the fix.
@@ -25,9 +25,9 @@ for (const [key, f] of [...Object.entries(F.FLOWS), ...Object.entries(F.COMMON).
 }
 // Without a model, what the reader sees decides the next step, and nothing but something tried can end as fixed.
 const g0 = F.flowOf('', 'noflow'), s0 = F.flowOf('', 'nostart'); ok(g0.nodes[g0.start].to.length === 4 && F.walk(g0, [['where', 'group']]).at === 'bare' && F.walk(g0, [['where', 'wand']]).at === 'goto:steam' && F.walk(g0, [['where', 'both']]).at === 'tank', 'where the water is missing');
-ok(F.walk(s0, [['turns', 'no'], ['park', 'no'], ['look', 'dim']]).at === 'jump' && F.walk(s0, [['turns', 'no'], ['park', 'no'], ['look', 'unsure']]).at === 'key' && F.walk(s0, [['turns', 'turns']]).at === 'fuel', 'dim lights lead to the battery');
+ok(F.walk(s0, [['start', 'dim']]).at === 'jump' && F.walk(s0, [['start', 'no']]).at === 'key' && F.walk(s0, [['start', 'turns']]).at === 'fuel', 'dim lights lead to the battery');
 // What was not done is never listed as tried, and a step with its own words for that does not get a second button for it.
-const nj = F.facts(s0, [['turns', 'no'], ['park', 'no'], ['look', 'dim'], ['jump', 'cannot']], 0); ok(nj.tried.length === 1 && /启动键/.test(nj.tried[0][0]) && nj.skipped.length === 1 && /搭电/.test(nj.skipped[0]) && /电瓶/.test(nj.maybe) && !F.canSkip(s0.nodes.jump) && F.canSkip(s0.nodes.park), 'a jump-start that was not done', nj);
+const nj = F.facts(s0, [['start', 'dim'], ['jump', 'cannot']], 0); ok(nj.tried.length === 1 && /启动键/.test(nj.tried[0][0]) && nj.skipped.length === 1 && /搭电/.test(nj.skipped[0]) && /电瓶/.test(nj.maybe) && !F.canSkip(s0.nodes.jump) && F.canSkip(s0.nodes.start), 'a jump-start that was not done', nj);
 for (const [k, f] of [...Object.entries(F.FLOWS), ['/nostart', s0]]) for (const n of Object.values(f.nodes)) for (const o of n.to) ok(o[0] !== 'cannot' || n.kind === 'do' && !/充不进|换了/.test(o[1]), k, '"cannot" is only for a step that was not done', o);
 // Leaving a step out is no evidence: what the answers point to is the same before and after it, on every step of every check. All it may add is how to stay safe.
 for (const [k, f] of [...Object.entries(F.FLOWS), ...Object.entries(F.COMMON).map(([id, f]) => ['/' + id, f])]) {
@@ -40,16 +40,15 @@ for (const [k, f] of [...Object.entries(F.FLOWS), ...Object.entries(F.COMMON).ma
 }
 // The same for the jump-start, answer by answer: only lights that were seen to go dim point to the 12 V battery, and a jump that did not help takes that back.
 for (const m of ['', ...CAR.MODELS.map(m => m.id)]) {
-  const f = F.flowOf(m, 'nostart'); if (!f || !f.nodes.look) continue;
-  const head = f.nodes.turns ? [['turns', 'no'], ['park', 'no']] : [['light', 'no'], ['press', 'no']], dim = f.nodes.look.to.find(o => /^(dim|click)$/.test(o[0]))[0], to = t => { const w = F.walk(f, t); ok(w.trail.length === t.length, m, 'path', t); return F.facts(f, t, 0).maybe; };
-  const key = [...head, ['look', 'unsure'], ['key', 'no']], on = f.nodes.level ? [['level', 'unsure']] : f.nodes.fuel && !f.nodes.turns ? [['fuel', 'yes']] : [];
-  ok(/电瓶/.test(to([...head, ['look', dim], ['jump', 'cannot']])), m, 'dim lights, no jump-start'); ok(to([...key, ...on, ['jump', 'cannot']]) === null && to([...head, ['look', 'unsure'], ['key', 'skip'], ...on, ['jump', 'cannot']]) === null, m, 'nothing seen, no jump-start');
-  ok(!/电瓶/.test(to([...head, ['look', dim], ['jump', 'no']]) || ''), m, 'a jump-start that did not help');
+  const f = F.flowOf(m, 'nostart'); if (!f || f.start === 'wake') continue;
+  const at = f.start, dim = f.nodes[at].to.find(o => /^(dim|click)$/.test(o[0]))[0], to = t => { const w = F.walk(f, t); ok(w.trail.length === t.length, m, 'path', t); return F.facts(f, t, 0).maybe; };
+  ok(/电瓶/.test(to([[at, dim], ['jump', 'cannot']])), m, 'dim lights, no jump-start'); ok([['no', 'no'], ['skip', 'no'], ['no', 'skip']].every(([a, b]) => to([[at, a], ['key', b], ['jump', 'cannot']]) === null), m, 'nothing seen, no jump-start');
+  ok(!/电瓶/.test(to([[at, dim], ['jump', 'no']]) || ''), m, 'a jump-start that did not help');
 }
 // Nor does it lead on as if something had been seen: a step with a plain "no" goes on there, and an engine that nobody has seen cool down is neither looked into nor driven.
 for (const [k, f] of [...Object.entries(F.FLOWS), ...Object.entries(F.COMMON).map(([id, f]) => ['/' + id, f])]) for (const [id, n] of Object.entries(f.nodes)) if (F.canSkip(n)) {
   const to = F.walk({ start: id, nodes: f.nodes }, [[id, 'skip']]).at, no = n.to.find(o => o[0] === 'no' && o[3] !== 'solved'); ok(to !== 'solved' && (f.nodes[to] || /^(hand|tow|stop|trip|gas|danger|goto:.+)$/.test(to)) && (!no || to === no[3]), k, id, 'where a skipped step leads', to);
-  if (/overheat$/.test(k) && ['steamoff', 'restart'].includes(id)) ok(to === 'hand', k, id, 'a hot engine', to); if (/nostart$/.test(k) && ['park', 'press'].includes(id)) ok(to === 'look', k, id, 'starting was not tried', to);
+  if (/overheat$/.test(k) && ['steamoff', 'restart'].includes(id)) ok(to === 'hand', k, id, 'a hot engine', to); if (/nostart$/.test(k) && ['start', 'press'].includes(id)) ok(to === 'key', k, id, 'starting was not tried', to);
 }
 // Waiting for the pressure to drop is said before taking the portafilter off, never after it.
 for (const [k, f] of [...Object.entries(F.FLOWS), ['/noflow', g0]]) for (const n of Object.values(f.nodes)) { const at = n.zh.join('').search(/取下手柄/), w = n.zh.join('').search(/等 1–2 分钟/); ok(at < 0 || w < 0 || w < at, k, 'waiting comes after the action', n.zh); const e = n.en.join(' '), a = e.search(/(take|ease) the portafilter off/i), b = e.search(/wait 1–2 minutes/i); ok(a < 0 || b < 0 || b < a, k, 'waiting comes after the action', n.en); }
@@ -152,18 +151,21 @@ for (const { id: m, ev, hev } of CAR.MODELS) {
   ok(end([...dry, ['drag', 'yes']]) === 'tow' && /不要再开/.test(F.facts(f, [...dry, ['drag', 'yes']], 0).maybe) && end([...dry, ['drag', 'unsure']]) === 'hand' && end([...dry, ['drag', 'no'], ['measure', 'no']]) === 'hand', m, 'a stuck brake');
   ok(/混动车/.test(JSON.stringify(f.nodes)) === !!hev && !/拆下火花塞|自己换|制动液|油管|undefined/.test(JSON.stringify(f.nodes)), m, 'fuel use wording');
 }
+// Nobody is asked more than they have to be. These two are what people reach for at the roadside, so their longest way through is held down: a try that tells the causes apart comes first.
+{ const longest = f => { const go = at => f.nodes[at] ? 1 + Math.max(...f.nodes[at].to.map(o => go(o[3]))) : 0; return go(f.start); };
+  for (const m of ['', ...CAR.MODELS.map(m => m.id)]) { const s = F.flowOf(m, 'nostart'), h = F.flowOf(m, 'overheat'); ok(longest(s) <= (s.start === 'wake' ? 6 : 4), m, 'the starting check is too long', longest(s)); ok(!h || longest(h) <= 7, m, 'the overheating check is too long', h && longest(h)); } }
 // Cars: starting trouble. Every branch ends within the manual's own steps, electric cars have their own.
 const MODELSHEV = CAR.MODELS.filter(m => m.hev).map(m => m.id), NOSTART = CAR.MODELS.filter(m => F.flowOf(m.id, 'nostart')).map(m => m.id);
 ok(NOSTART.length === CAR.MODELS.length, 'which cars have the starting check', NOSTART.length);
-const c = F.flowOf('camry', 'nostart'); ok(F.walk(c, [['turns', 'turns'], ['fuel', 'yes']]).at === 'flood' && F.walk(c, [['turns', 'no'], ['park', 'no'], ['look', 'dim']]).at === 'jump', 'Camry order');
-ok(!F.facts(c, [['turns', 'no'], ['park', 'no'], ['look', 'dim'], ['jump', 'no']], 0).maybe, 'a flat battery is still suspected after a jump start did not help');
+const c = F.flowOf('camry', 'nostart'); ok(F.walk(c, [['start', 'turns'], ['fuel', 'yes']]).at === 'flood' && F.walk(c, [['start', 'dim']]).at === 'jump', 'Camry order');
+ok(!F.facts(c, [['start', 'dim'], ['jump', 'no']], 0).maybe, 'a flat battery is still suspected after a jump start did not help');
 ok(!F.flowOf('elantra', 'nostart').nodes.flood && !F.flowOf('crv', 'nostart').nodes.hold && !F.flowOf('f150', 'nostart').nodes.hold, 'a step the manual does not give');
 for (const m of NOSTART) { const s = JSON.stringify(F.flowOf(m, 'nostart').nodes).replace(/橙色线缆绝对不要碰/g, ''); ok(!/制动液|气囊|橙色|油管|喷油|化油器清洁|推车启动|undefined/.test(s), m, 'asks for something owners should not do'); ok(/"list":"jump"/.test(s), m, 'jump steps'); }
-// Cars with a start button and no engine noise: the ready light decides, the key and fuel (or charge) come before a jump start, and only the manual's own extra steps are given.
+// Cars with a start button and no engine noise: the ready light decides, the key comes before a jump start, fuel or charge is read off the same dash, and only the manual's own extra steps are given.
 for (const { id: m, ev, hev } of CAR.MODELS.filter(x => x.hev || x.ev && !['modely', 'r1s'].includes(x.id))) {
-  const f = F.flowOf(m, 'nostart'), s = JSON.stringify(f.nodes), no = [['light', 'no'], ['press', 'no'], ['look', 'key'], ['key', 'no']], own = k => !!R.LINKS['ready.' + k].at[m];
-  ok(!/启动机|starter/.test(s) && (hev || !/发动机|汽油|加油|engine|gasoline/.test(s)) && /没有声音是正常的/.test(f.nodes.light.zh[1]), m, 'starter or engine advice');
-  ok(F.walk(f, no).at === (hev ? 'fuel' : own('empty') ? 'level' : 'jump') && F.walk(f, [['light', 'unsure'], ['press', 'no'], ['look', 'dim']]).at === 'jump' && F.walk(f, [['light', 'yes'], ['gear', 'no']]).at === (ev ? 'look' : 'goto:shift'), m, 'ready order');
+  const f = F.flowOf(m, 'nostart'), s = JSON.stringify(f.nodes), low = f.nodes.press.to.find(o => o[0] === 'low'), own = k => !!R.LINKS['ready.' + k].at[m];
+  ok(!/启动机|starter/.test(s) && (hev || !/发动机|汽油|加油|engine|gasoline/.test(s)) && /没有声音是正常的/.test(f.nodes.press.zh[1]), m, 'starter or engine advice');
+  ok((low ? low[3] : '') === (hev ? 'refuel' : own('empty') ? 'charge' : '') && F.walk(f, [['press', 'key'], ['key', 'no']]).at === 'jump' && F.walk(f, [['press', 'dim']]).at === 'jump' && F.walk(f, [['press', 'yes'], ['gear', 'no']]).at === (ev ? 'hand' : 'goto:shift'), m, 'ready order');
   ok(!!f.nodes.hold === own('hold') && /橙色线缆绝对不要碰/.test(f.nodes.jump.zh[1]) && f.nodes.jump.to[2][3] === 'hand', m, 'a step the manual does not give, or no warning about orange cables');
 }
 for (const m of MODELSHEV) for (const p of ['mil', 'overheat', 'acwarm', 'vibration', 'brakenoise', 'thirsty']) { const s = JSON.stringify(F.flowOf(m, p).nodes).replace(/"idle"/g, ''); ok(!/熄火|怠速|启动发动机|\bidl(e|ing)\b|start the engine|engine off/i.test(s), m, p, 'engine words that do not fit a hybrid'); }
@@ -171,7 +173,7 @@ for (const m of MODELSHEV) for (const p of ['mil', 'overheat', 'acwarm', 'vibrat
 const TPMS = CAR.MODELS.filter(m => F.flowOf(m.id, 'tpms')).map(m => m.id); ok(TPMS.length === CAR.MODELS.length, 'which cars have the tire light check', TPMS.length);
 ok(!/启动键|start button/.test(JSON.stringify(F.flowOf('cayenne', 'nostart').nodes)) && /启动旋钮/.test(JSON.stringify(F.flowOf('cayenne', 'nostart').nodes)), 'the Cayenne has a switch to turn, not a button');
 ok(!/启动键|start button/.test(JSON.stringify(F.flowOf('xc60', 'nostart').nodes)) && !/拧到 2|to 2 /.test(JSON.stringify(F.flowOf('xc60', 'nostart').nodes)), 'the XC60 has a knob, not a button and not the Cayenne positions');
-for (const m of ['modely', 'r1s']) { const f = F.flowOf(m, 'nostart'), s = JSON.stringify(f.nodes); ok(!/发动机|启动机|汽油|加油|engine|starter|gasoline/.test(s), m, 'engine advice on an electric car'); ok(F.walk(f, [['screen', 'yes'], ['gear', 'no'], ['key', 'no']]).at === 'soft' && F.walk(f, [['screen', 'no'], ['wake', 'yes']]).at === 'gear', m, 'order'); }
+for (const m of ['modely', 'r1s']) { const f = F.flowOf(m, 'nostart'), s = JSON.stringify(f.nodes); ok(!/发动机|启动机|汽油|加油|engine|starter|gasoline/.test(s), m, 'engine advice on an electric car'); ok(F.walk(f, [['wake', 'yes'], ['gear', 'no'], ['key', 'no']]).at === 'soft' && F.walk(f, [['wake', 'no']]).at === (m === 'modely' ? 'touch' : 'jump'), m, 'order'); }
 ok(F.flowOf('r1s', 'nostart').nodes.charge && !F.flowOf('modely', 'nostart').nodes.charge && !F.flowOf('defender', 'nostart').nodes.flood && !F.flowOf('x3', 'nostart').nodes.flood, 'a step another model gives');
 const w = F.flowOf('camry', 'tpms'); ok(F.walk(w, [['light', 'flash'], ['wheels', 'no']]).at === 'hand' && F.walk(w, [['light', 'steady'], ['look', 'yes']]).at === 'flat' && F.walk(w, [['light', 'steady'], ['look', 'no'], ['gauge', 'no'], ['drive', 'no']]).at === 'reset', 'Camry tire order');
 ok(F.walk(F.flowOf('crv', 'tpms'), [['light', 'steady'], ['look', 'no'], ['gauge', 'yes'], ['fill', 'done']]).at === 'reset' && !F.flowOf('crv', 'tpms').nodes.drive, 'CR-V stores the pressures first');
@@ -200,15 +202,18 @@ ok(HEAT.length === 42 && RANGE.join() === PLUG.join() && CAR.MODELS.every(m => H
 for (const m of HEAT) {
   const f = F.flowOf(m, 'overheat'), s = JSON.stringify(f.nodes), to = (k, a) => f.nodes[k].to.find(x => x[0] === a)[3];
   ok(f.start === 'steam' && to('steam', 'yes') === 'steamoff' && to('steam', 'unsure') === 'steamoff' && to('steamoff', 'leak') === 'hand', m, 'steam means switch off first');
-  ok(/绝对不要打开水箱盖/.test(f.nodes.off.zh[1]) && to('off', 'cannot') === 'hand' && to('leak', 'yes') === 'hand' && (!f.nodes.level || to('level', 'empty') === 'hand' && to('level', 'unsure') === 'hand'), m, 'hot cap, leak or an empty tank');
-  ok(!f.nodes.fan || to('fan', 'no') === 'hand' && /已经(熄火|关闭电源)/.test(f.nodes.fan.to.find(x => x[0] === 'unsure')[1]), m, 'a dead fan means switch off');
+  ok(/绝对不要打开水箱盖/.test(f.nodes.off.zh[1]) && to('off', 'cannot') === 'hand' && (f.nodes.leak ? to('leak', 'yes') : to('level', 'leak')) === 'hand' && (!f.nodes.level || to('level', 'empty') === 'hand' && to('level', 'unsure') === 'hand'), m, 'hot cap, leak or an empty tank');
+  const fan = f.nodes.watch && f.nodes.watch.to.find(x => x[0] === 'fan'); ok(!fan || fan[3] === 'hand' && /已经(熄火|关闭电源)/.test(fan[1]) && /风扇不转/.test(f.nodes.watch.zh[1]), m, 'a dead fan means switch off');
+  ok(!R.LINKS['heat.fan'].at[m] || fan || f.nodes.restart && f.nodes.restart.to.some(x => /不转/.test(x[1])), m, 'the fan is looked at where the manual says so');
+  // The three stops that keep people from being hurt are never merged away: steam first, then a full cool-down before looking, then a try while parked before driving.
+  ok(f.start === 'steam' && Object.entries(f.nodes).every(([id, n]) => n.to.every(o => !['leak', 'level', 'front', 'fill'].includes(o[3]) || ['steamoff', 'off', 'front', 'leak', 'level'].includes(id))) && Object.entries(f.nodes).every(([id, n]) => id === 'restart' || n.to.every(o => o[3] !== 'drive')), m, 'cooling down and trying it parked stay steps of their own');
   ok(!/加清水|浇水|节温器|水泵|undefined|thermostat|water pump/.test(s) && (!f.nodes.fill || f.nodes.fill.list === 'coolantlow'), m, 'asks for something owners should not do');
 }
 const hot = k => HEAT.filter(m => F.flowOf(m, 'overheat').nodes[k]).sort().join(), without = k => HEAT.filter(m => !F.flowOf(m, 'overheat').nodes[k]).sort().join();
 ok(without('watch') === list('camry rav4 corolla tacoma rx350 glc countryman x3 tiguan cayenne defender camryh prius'), 'idling to cool where the manual says switch off', without('watch'));
 ok(without('fill') === list('ram1500 grandcherokee durango pacifica glc') && hot('front') === list('cayenne glc') && without('drive') === list('ram1500 grandcherokee durango pacifica glc defender'), 'coolant or driving on where the manual says service', without('drive'));
-const o = F.flowOf('camry', 'overheat'); ok(F.walk(o, [['steam', 'no'], ['off', 'cold'], ['leak', 'no'], ['level', 'low'], ['fill', 'done'], ['restart', 'yes'], ['drive', 'ok']]).at === 'solved' && F.walk(o, [['steam', 'no'], ['off', 'cold'], ['leak', 'no'], ['level', 'ok'], ['restart', 'no']]).at === 'hand', 'Camry overheating order');
-ok(F.walk(F.flowOf('crv', 'overheat'), [['steam', 'no']]).at === 'fan' && F.walk(F.flowOf('f150', 'overheat'), [['steam', 'no']]).at === 'watch', 'keep it running first');
+const o = F.flowOf('camry', 'overheat'); ok(F.walk(o, [['steam', 'no'], ['off', 'cold'], ['level', 'low'], ['fill', 'done'], ['restart', 'yes'], ['drive', 'ok']]).at === 'solved' && F.walk(o, [['steam', 'no'], ['off', 'cold'], ['level', 'ok'], ['restart', 'no']]).at === 'hand', 'Camry overheating order');
+ok(F.walk(F.flowOf('crv', 'overheat'), [['steam', 'no'], ['watch', 'fan']]).at === 'hand' && F.walk(F.flowOf('crv', 'overheat'), [['steam', 'no']]).at === 'watch' && F.walk(F.flowOf('f150', 'overheat'), [['steam', 'no']]).at === 'watch', 'keep it running first');
 for (const m of RANGE) { const f = F.flowOf(m, 'range'), s = JSON.stringify(f.nodes); ok(!/发动机|汽油|机油|engine|gasoline/.test(s), m, 'engine advice on an electric car'); const ok1 = f.nodes.warn ? [['warn', 'no']] : [], own = k => !!R.LINKS['range.' + k].at[m === 'r1s' ? 'rivian' : m]; ok((!f.nodes.warn || F.walk(f, [['warn', 'yes']]).at === 'hand') && F.walk(f, [...ok1, ['when', 'park']]).at === (f.nodes.parked ? 'parked' : 'night') && F.walk(f, [...ok1, ['when', 'drive']]).at === (f.nodes.tires ? 'tires' : 'habits') && !!f.nodes.warn === own('fault') && !!f.nodes.parked === own('parked'), m, 'range order'); }
 // Cars: the AC does not get cold.
 for (const { id: m } of CAR.MODELS) {
@@ -251,7 +256,7 @@ for (const { id } of COFFEE.SEMI.filter(m => F.flowOf(m.id, 'noheat'))) { const 
     if (Object.values(f.nodes).some(x => x.to.some(o => o[3].startsWith('goto:')))) go(f.start, []); }
   ok(same >= 19, 'answers carried over', same); const g = of('bes870'), past = [{ id: 'noheat', trail: [['safe', 'fine'], ['lamp', 'no']] }];
   ok(JSON.stringify(F.fill(g, 'nopower', [], past)) === '[["safe","fine",true]]' && !F.fill(g, 'nopower', [], []).length, 'the plug is looked at once', F.fill(g, 'nopower', [], past));
-  const c = of('camry'), key = a => F.fill(c, 'nostart', [['turns', 'no'], ['park', 'no'], ['look', 'unsure']], [{ id: 'key', trail: [['near', 'no'], ['spare', 'no'], ['door', 'unsure'], ['battery', 'no'], ['start', a]] }]); ok(key('no').some(x => x[0] === 'key' && x[2]) && !key('skip').some(x => x[0] === 'key'), 'left out before: asked again'); }
+  const c = of('camry'), key = a => F.fill(c, 'nostart', [['start', 'no']], [{ id: 'key', trail: [['near', 'no'], ['spare', 'no'], ['door', 'unsure'], ['battery', 'no'], ['start', a]] }]); ok(key('no').some(x => x[0] === 'key' && x[2]) && !key('skip').some(x => x[0] === 'key'), 'left out before: asked again'); }
 // "Still not fixed" after the end is only ever the answer that says just that. Where there are several, or none that goes on, the step is asked again.
 for (const [k, f] of Object.entries(F.FLOWS)) for (const x of Object.values(f.nodes)) if (x.to.some(o => o[3] === 'solved')) { const o = F.unsolved(f, x), rest = x.to.filter(o => o[3] !== 'solved' && o[0] !== 'cannot'); ok(!o || rest.length === 1 && (f.nodes[o[3]] || o[3] === 'hand'), k, 'an answer nobody gave', o); }
 // "Not sure" is not something that was seen.
