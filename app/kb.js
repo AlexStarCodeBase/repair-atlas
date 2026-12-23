@@ -183,7 +183,7 @@
         'Run water without the portafilter and watch the screen. Clean it if the flow is lopsided, or replace it if bent.',
         'If it always sprays from the same spot, compare with another basket.']] },
     { id: 'dial', parts: ['porta', 'group'], src: ['dialin', 'sourbit'], sure: /怎么做|第一次|多细|多粗|多少粉|几克|粗细|\b(how|dial|first time)\b/i,
-      kw: '怎么做一杯|怎么做咖啡|第一次用|怎么操作|新手|磨多细|磨多粗|研磨+合适|研磨度|粉+粗细|怎么调磨|放多少粉|多少粉|几克粉|粉量|萃取时间|粉水比|dial in|dialing in|how fine|how coarse|grind size|grind setting|how much coffee|how many grams|coffee dose|brew ratio|first time|how+make espresso|how+pull a shot|how+good shot|beginner',
+      kw: '怎么做一杯|怎么做咖啡|怎么操作|新手|磨多细|磨多粗|研磨+合适|研磨度|粉+粗细|怎么调磨|放多少粉|多少粉|几克粉|粉量|萃取时间|粉水比|dial in|dialing in|how fine|how coarse|grind size|grind setting|how much coffee|how many grams|coffee dose|brew ratio|first time|how+make espresso|how+pull a shot|how+good shot|beginner',
       zh: ['怎么调出一杯好咖啡：粉量、粗细、时间', '先固定粉量和出量，只调研磨粗细。每次只改一样，两三杯就能调好。', [
         '预热机器和手柄，用干的粉碗。',
         '用双份粉碗称 18 克左右的粉，像细盐那么细。粉碗小就少放，锁上手柄后粉面不能碰到分水网。',
