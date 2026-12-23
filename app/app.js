@@ -103,8 +103,8 @@
   };
   // How far the drawing is taken apart to begin with: enough to see and label the inner parts.
   const EX = 60;
-  const fresh = () => ({ step: 0, trail: [], notes: [], draft: '', skipped: [], outcome: null });
-  let st = { cat: 'coffee', lang: 'en', brand: '', model: '', part: null, q: '', view: 'list', hits: [], id: null, step: 0, trail: [], spot: null, notes: [], draft: '', skipped: [], outcome: null, ex: EX, xray: false }, scene3 = null, ctl = null, run = 0, specOpen = false;
+  const fresh = () => ({ step: 0, trail: [], notes: [], draft: '', skipped: [], passed: [], outcome: null });
+  let st = { cat: 'coffee', lang: 'en', brand: '', model: '', part: null, q: '', view: 'list', hits: [], id: null, step: 0, trail: [], spot: null, notes: [], draft: '', skipped: [], passed: [], outcome: null, ex: EX, xray: false }, scene3 = null, ctl = null, run = 0, specOpen = false;
   // Web answers need Claude. Elsewhere the button is a plain search link.
   const WEB = !/[?&]web=off\b/.test(location.search), canAsk = () => WEB && !!(window.claude && window.claude.use);
   // The page's own version, written in when it is published (see .github/workflows/site.yml).
@@ -273,7 +273,7 @@
   // How a machine works, and what would change if something failed (works.js). What is simulated stays in st.work and never reaches a check or its record.
   const KS = () => st.cat === 'car' ? window.CarWorks : mod() && mod().bean ? window.AutoWorks : mod() && mod().pod ? window.PodWorks : window.AtlasWorks, V = window.AtlasWorksView, modes = () => KS().modesOf(st.model), modeName = m => ((KS().T || V.T)[st.lang]).modes[m];
   // Opened from inside a check, the check is put aside untouched and comes back exactly as it was: nothing tried here can change an answer.
-  const HELD = ['view', 'id', 'step', 'trail', 'notes', 'draft', 'skipped', 'outcome', 'spot', 'part', 'auto', 'q', 'hits', 'loose', 'wary', 'untold', 'misfit', 'alt'];
+  const HELD = ['view', 'id', 'step', 'trail', 'notes', 'draft', 'skipped', 'passed', 'outcome', 'spot', 'part', 'auto', 'q', 'hits', 'loose', 'wary', 'untold', 'misfit', 'alt'];
   const hold = () => structuredClone(Object.fromEntries(HELD.map(k => [k, st[k] ?? null])));
   const modeFor = id => st.model ? modes().find(m => KS().faultsOf(st.model, m).some(f => KS().FAULTS[f].entry === id)) : null;
   function openWorks(mode) { if (guided() && take()) return showStop(); stopWeb(); const held = inStep() ? hold() : null, n = st.trail.length + 1; if (!held && stopped()) return draw(); endSolo(); if (held) { keepView('held'); Object.assign(st, { view: 'works', held, work: { mode, at: 0, fault: null } }); draw(); $('back').focus({ preventScroll: true }); $('scroll').scrollTop = 0; if (narrow.matches) reveal(); return; } st.held = null; const at = st.part ? KS().modeOf(st.model, mode).steps.findIndex(s => s.part === st.part) : 0; keepView(0); st.view = 'works'; st.work = { mode, at: Math.max(0, at), fault: null }; draw(); $('back').focus({ preventScroll: true }); $('scroll').scrollTop = 0; if (narrow.matches) reveal(); }
@@ -293,13 +293,15 @@
   const seen = (c, id) => c === 'coffee' && id === 'lowp' && c === st.cat && mod() && !partsOf(mod()).includes('gauge') ? 'fast' : c === 'car' && id === 'nostart' && c === st.cat && mod() && mod().ev ? 'evstart' : c === 'car' && id === 'nostart' && c === st.cat && mod() && mod().hev ? 'hevstart' : id;
   const listOf = (ids, open = openEntry, cls = '', why = false) => el('div', { className: 'pick ' + cls }, ...ids.map(id => { const e = KB().find(x => x.id === id); return el('button', { type: 'button', onclick: () => open(id) }, ...[shot(st.cat, id), el('span', { className: 'name', textContent: e[st.lang][0] }), why && el('span', { className: 'match' }, ...[(w => w.length ? t('x').word + w.join(st.lang === 'zh' ? '、' : ', ') : '')(M.shared(st.q, e, A().PARTS)), t('x')[st.model && (e.own || F.flowOf(st.model, id)) ? 'own' : 'general']].filter(Boolean).map(s => el('span', { textContent: s }))), el('span', { className: 'where' }, circle(no(e.parts[0])), pn(e.parts[0]))].filter(Boolean)); }));
   const searchLink = () => el('a', { href: 'https://www.google.com/search?q=' + encodeURIComponent((mod() ? mod().full + ' ' : '') + P().query[li()] + (st.part ? pn(st.part) + ' ' : '') + st.q), target: '_blank', rel: 'noopener', textContent: t('open') });
-  // From a plain list of steps the reader only says "next", so the record keeps what each step asked them to do and leaves out its guesses, its "if" sentences and the advice to call someone.
-  const went = (e, upto) => e.zh[2].map((s, i) => [s, i]).slice(0, upto).filter(([s, i]) => !st.skipped.includes(i) && G.icon(s) !== 'call' && !/^(仍|还|都|如果|若|有|没有)/.test(s)).map(([, i]) => G.cut(e[st.lang][2][i])[0].all);
+  // From a plain list of steps the reader only says "next", so the record keeps what each step they finished asked them to do and leaves out its guesses, its "if" sentences and the advice to call someone.
+  // A step counts only when the reader moved on from it. Opening a later one from the row of steps says nothing about those in between.
+  const plain = s => G.icon(s) !== 'call' && !/^(仍|还|都|如果|若|有|没有)/.test(s), went = e => st.passed.filter(i => plain(e.zh[2][i])).map(i => G.cut(e[st.lang][2][i])[0].all);
+  const left = (e, view) => e[st.lang][2].filter((_, i) => st.skipped.includes(i) || view === 'hand' && !st.passed.includes(i) && plain(e.zh[2][i]));
+  const mark = (done, i = st.step) => { const by = (a, b) => a - b; st.passed = [...st.passed.filter(x => x !== i), ...(done ? [i] : [])].sort(by); st.skipped = [...st.skipped.filter(x => x !== i), ...(done === false ? [i] : [])].sort(by); };
   // The record of one check: what was seen, done, not done, and how it ended. Nothing is called fixed unless the reader said so.
   function facts() {
-    const e = entry(), f = flow(), x = f ? F.facts(f, st.trail, li()) : null, line = ([q, a]) => q + ' ' + a, all = e[st.lang][2];
-    const upto = st.view === 'hand' ? all.length : st.view === 'solved' ? st.step + 1 : st.step;
-    return { e, f, seen: x ? x.seen.map(line) : [], tried: x ? x.tried.map(line) : went(e, upto), skipped: x ? x.skipped : all.filter((_, i) => st.skipped.includes(i)), maybe: x ? x.maybe : '' };
+    const e = entry(), f = flow(), x = f ? F.facts(f, st.trail, li()) : null, line = ([q, a]) => q + ' ' + a;
+    return { e, f, seen: x ? x.seen.map(line) : [], tried: x ? x.tried.map(line) : went(e), skipped: x ? x.skipped : left(e, st.view), maybe: x ? x.maybe : '' };
   }
   function record(danger) {
     const x = facts(), r = t('rec'), c = st.lang === 'zh' ? '：' : ': ', g = t('grec'), w = t('x'), S = A().S, safe = s => Q.clean(s, QV.T[st.lang].rec.gone), block = (head, list) => list.length ? [head + c, ...list.map(s => '- ' + s)] : [];
@@ -361,7 +363,7 @@
     o.append(...[el('div', { className: 'step-card', tabIndex: -1 }, n.shots ? null : el('div', { className: 'show' + (goal ? ' two' : '') }, el('div', { className: 'pic', ariaHidden: 'true' }, el('template', { innerHTML: X.draw(n.pic, d[0]) }).content.firstChild), goal ? el('div', { className: 'pic goal', ariaHidden: 'true' }, shot(st.cat, st.id, true), el('b', { textContent: t('done') })) : null),
         el('div', {}, el('p', { className: 'count' }, g[n.kind](st.trail.length + 1)), el('ul', { className: 'spots' }, el('li', { className: 'saw' }, seenAs(), el('b', {}, circle(no(shownAt())), pn(shownAt()))), el('li', {}, g.now, el('b', {}, circle(no(n.part)), pn(n.part)))), marked('p', 'head', d[0]), rows(G.cut(d[1])))),
       el('div', { className: 'chips act pickone' + (n.shots ? ' shots' : '') }, ...n.to.map(a => { const b = btn(a[1 + li()], pick(a)); if (n.shots) b.prepend(drawn(X.draw(n.shots[a[0]], ''), 'shot')); return b; }), el('p', { className: 'short', textContent: t('legal2') })),
-      n.kind === 'do' ? btn(F.SKIP[1 + li()], pick([...F.SKIP, n.to.find(a => a[3] !== 'solved')[3]]), 'text skip') : null,
+      F.canSkip(n) ? btn(F.SKIP[1 + li()], pick([...F.SKIP, n.to.find(a => a[3] !== 'solved')[3]]), 'text skip') : null,
       // Why this part, though the problem shows somewhere else.
       el('p', { className: 'soft why-here' }, el('b', { textContent: g.why }), ...why.flatMap(x => [x.text[li()] + (st.lang === 'zh' ? '（' : ' ('), el('a', { href: S[x.src][1], target: '_blank', rel: 'noopener', textContent: S[x.src][0] + (x.page ? g.page(x.page) : '') }), x.general && st.cat === 'car' ? V.T[st.lang].general : '', st.lang === 'zh' ? '）' : ') '])),
       // Say so when the reason does not come from this model's own maker.
@@ -423,8 +425,8 @@
   // What the reader did up to now, in the words of this language.
   function decideFacts(id, view, step, trail, notes, spot, q) {
     const e = id && KB().find(x => x.id === id), f = e ? F.flowOf(st.model, id) : null, x = f ? F.facts(f, trail, li()) : null, line = ([a, b]) => a + ' ' + b, S = A().S;
-    const end = view === 'solved' ? st.outcome || 'unknown' : view === 'hand' ? 'still' : '', skips = x ? x.skipped : e ? e[st.lang][2].filter((_, i) => st.skipped.includes(i)) : [];
-    return { skipped: skips, result: end ? t('x').result[end] : '', stop: view === 'hand' ? skips.length ? t('x').gap : t('grec')[4] : '', checked: A().CHECKED, entry: !!e, pro: !!(e && e.pro), done: view === 'hand' && !skips.length, problem: q.trim(), where: spot ? pn(spot) : '', seen: [...(x ? x.seen.map(line) : []), ...notes], tried: x ? x.tried.map(line) : e ? went(e, view === 'hand' ? undefined : view === 'solved' ? step + 1 : step) : [], maybe: x && x.maybe || '', src: e ? (f ? F.sourcesOf(f) : e.src).map(k => S[k]) : [] };
+    const end = view === 'solved' ? st.outcome || 'unknown' : view === 'hand' ? 'still' : '', skips = x ? x.skipped : e ? left(e, view) : [];
+    return { skipped: skips, result: end ? t('x').result[end] : '', stop: view === 'hand' ? skips.length ? t('x').gap : t('grec')[4] : '', checked: A().CHECKED, entry: !!e, pro: !!(e && e.pro), done: view === 'hand' && !skips.length, problem: q.trim(), where: spot ? pn(spot) : '', seen: [...(x ? x.seen.map(line) : []), ...notes], tried: x ? x.tried.map(line) : e ? went(e) : [], maybe: x && x.maybe || '', src: e ? (f ? F.sourcesOf(f) : e.src).map(k => S[k]) : [] };
   }
   function openDecide(page) {
     stopWeb(); if (guided() && take()) return showStop(); if (stopped()) return draw();
@@ -510,7 +512,7 @@
         // On a computer the answers stay at the bottom of the panel. Start at the top, and move on only if they would cover the question.
         $('scroll').scrollTop = 0; fitStep(); const bar = $('out').querySelector('.act'); if (bar && s.getBoundingClientRect().bottom > bar.getBoundingClientRect().top) s.scrollIntoView({ block: 'start' }); };
       const stepBack = () => { const n = st.trail.length; go(() => { st.trail = st.trail.slice(0, -1); st.outcome = null; st.view = 'entry'; })(); if (guided()) backView(n); };
-      const undo = () => btn(t('guide').back, f ? stepBack : go(() => { st.outcome = null; st.view = 'entry'; }), 'text');
+      const undo = () => btn(t('guide').back, f ? stepBack : go(() => { mark(); st.outcome = null; st.view = 'entry'; }), 'text');
       if (st.view === 'solved') verify(o, f, go, undo);
       else if (st.view === 'hand') {
         const found = f && F.facts(f, st.trail, li()).maybe; // What the answers point to, and "do not start it" when that is the advice, comes before anything else.
@@ -521,12 +523,12 @@
         const zh = e.zh[2], [first, ...more] = G.cut(d[2][st.step]), kind = G.icon(zh[st.step]), on = showing();
         const all = el('details', { className: 'all rest', open: st.all, ontoggle: x => { st.all = x.target.open; } }, el('summary', { textContent: t('allst') }), el('ol', {}, ...d[2].map((s, i) => el('li', { className: i === st.step ? 'at' : '' }, el('b', { textContent: i + 1 }), draws(zh[i], e.id), el('span', { textContent: s })))));
         const seq = SEQ.includes(e.id), doing = st.step + 1 < n && seq, goal = kind !== 'call' && L.right(st.cat, seen(st.cat, e.id), li()), goalw = t(seq || HOWTO.includes(e.id) ? 'rightw' : 'done'), to = L.next(st.cat, zh[st.step], e.id, id => KB().some(x => x.id === id)), toE = to && KB().find(x => x.id === to), terms = L.words(st.cat, d[2][st.step] + (st.step ? '' : ' ' + d[1]), li(), mod() && kindOf(mod()));
-        const next = btn(st.step + 1 < n ? t(doing ? 'nextdo' : 'next') : t('last'), go(() => { st.skipped = st.skipped.filter(x => x !== st.step); if (st.step + 1 < n) st.step++; else st.view = 'hand'; }), doing ? 'next go' : 'next'), skip = btn(F.SKIP[1 + li()], go(() => { if (!st.skipped.includes(st.step)) st.skipped = [...st.skipped, st.step].sort((a, b) => a - b); if (st.step + 1 < n) st.step++; else st.view = 'hand'; }), 'text skip');
-        o.append(...[el('ol', { id: 'rail' }, ...zh.map((s, i) => { const b = btn('', go(() => { st.step = i; })); b.append(pic(i < st.step ? 'done' : G.icon(s), 20)); b.setAttribute('aria-label', t('stepn')(i + 1, n)); if (i === st.step) b.setAttribute('aria-current', 'step'); return el('li', { className: i < st.step ? 'was' : i === st.step ? 'now' : '' }, b); })),
+        const next = btn(st.step + 1 < n ? t(doing ? 'nextdo' : 'next') : t('last'), go(() => { mark(true); if (st.step + 1 < n) st.step++; else st.view = 'hand'; }), doing ? 'next go' : 'next'), skip = btn(F.SKIP[1 + li()], go(() => { mark(false); if (st.step + 1 < n) st.step++; else st.view = 'hand'; }), 'text skip');
+        o.append(...[el('ol', { id: 'rail' }, ...zh.map((s, i) => { const b = btn('', go(() => { st.step = i; })); b.append(pic(i !== st.step && st.passed.includes(i) ? 'done' : G.icon(s), 20)); b.setAttribute('aria-label', t('stepn')(i + 1, n)); if (i === st.step) b.setAttribute('aria-current', 'step'); return el('li', { className: i === st.step ? 'now' : st.passed.includes(i) ? 'was' : '' }, b); })),
           el('div', { className: 'step-card', tabIndex: -1 }, el('div', { className: 'show' + (goal ? ' two' : '') }, el('div', { className: 'pic ' + kind, ariaHidden: 'true' }, draws(zh[st.step], e.id)), goal ? el('div', { className: 'pic goal', ariaHidden: 'true' }, shot(st.cat, e.id, true), el('b', { textContent: goalw })) : null),
             el('div', {}, el('p', { className: 'count' }, t('stepn')(st.step + 1, n), on ? el('span', { className: 'at-part' }, circle(no(on)), pn(on)) : null), first.tag ? el('span', { className: 'when', textContent: first.tag }) : null, marked('p', 'head', first.text), more.length ? rows(more) : null,
               goal ? el('p', { className: 'goalt' }, pic('ok', 20), el('span', {}, el('b', { textContent: goalw + (st.lang === 'zh' ? '：' : ': ') }), goal)) : null, toE ? btn(t('goto') + toE[st.lang][0], () => openEntry(to), 'goto') : null)),
-          el('div', { className: 'chips act' }, btn(t('ok'), go(() => { st.skipped = st.skipped.filter(x => x !== st.step); st.view = 'solved'; }), doing ? 'fixed' : 'go'), next, st.step ? btn(t('back'), go(() => { st.step--; }), 'text') : null, el('p', { className: 'short', textContent: t('legal2') })),
+          el('div', { className: 'chips act' }, btn(t('ok'), go(() => { mark(true); st.view = 'solved'; }), doing ? 'fixed' : 'go'), next, st.step ? btn(t('back'), go(() => { st.step--; mark(); }), 'text') : null, el('p', { className: 'short', textContent: t('legal2') })),
           skip, howBtn(),
           st.step + 1 < n && !doing ? el('p', { className: 'soft upnext', textContent: t('upnext') + G.cut(d[2][st.step + 1])[0].all }) : null,
           glossary(terms),

@@ -464,6 +464,8 @@
   // 'skip' = the reader did not or could not do it. It leads where "did not help" leads, but is recorded as not done.
   const SKIP = ['skip', '没做，或做不了', 'Not done, or cannot do it'];
   const answer = (n, a) => a === 'skip' && n.kind === 'do' ? [...SKIP, n.to.find(o => o[3] !== 'solved')[3]] : n.to.find(o => o[0] === a);
+  // On a step to do, "cannot" always means that it was not done. Such a step has its own words for that, so it does not get the general button as well.
+  const undone = (n, a) => n.kind === 'do' && (a === 'skip' || a === 'cannot'), canSkip = n => n.kind === 'do' && !n.to.some(o => o[0] === 'cannot');
   function walk(f, trail) {
     let at = f.start; const good = [];
     for (const [id, a] of trail || []) { const o = id === at && f.nodes[id] && answer(f.nodes[id], a); if (!o) break; good.push([id, a]); at = o[3]; }
@@ -473,13 +475,12 @@
   function facts(f, trail, L) {
     const out = { seen: [], tried: [], skipped: [], maybe: null };
     for (const [id, a] of walk(f, trail).trail) {
-      const n = f.nodes[id], o = answer(n, a); if (a === 'skip') { out.skipped.push((L ? n.en : n.zh)[0]); continue; }
-      (n.kind === 'ask' ? out.seen : out.tried).push([(L ? n.en : n.zh)[0], o[1 + L]]);
+      const n = f.nodes[id], o = answer(n, a); if (undone(n, a)) out.skipped.push((L ? n.en : n.zh)[0]); else (n.kind === 'ask' ? out.seen : out.tried).push([(L ? n.en : n.zh)[0], o[1 + L]]);
       if (o.length > 4) out.maybe = o[4] && o[4][L];
     }
     return out;
   }
   Object.values(COMMON).forEach(f => Object.values(f.nodes).forEach(n => own(n, f.manual)));
-  const api = { FLOWS, COMMON, own, SKIP, add, flowOf, whyOf, sourcesOf, walk, facts };
+  const api = { FLOWS, COMMON, own, SKIP, canSkip, add, flowOf, whyOf, sourcesOf, walk, facts };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasFlows = api;
 })(typeof self !== 'undefined' ? self : this);
