@@ -45,6 +45,7 @@ To go back to an earlier version of the site: Actions, "Test and publish site", 
 
 - `app/route.js`: the address of each model and problem, such as `#cars/camry/nostart`
 - `app/app.js`: page logic. Each category is one entry in `PACKS`
+- `app/plain3d.js`: draws the same 3D model without the graphics card when the browser has no WebGL
 - `app/kb.js`, `app/models.js`, `app/model.js`: coffee machine answers, models and 3D drawing
 - `app/cars-kb.js`, `app/cars-models.js`, `app/cars-model.js`: the same for cars
 - `app/cars-more.js`: everyday car trouble that is not a worn part (windows, doors, wrong fuel, a battery that keeps going flat, resets), with its drawings and the steps that differ by model
