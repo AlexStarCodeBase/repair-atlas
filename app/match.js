@@ -21,8 +21,8 @@
     clog: /堵住?了?|塞住了?|\bclog\w*|\bblock(ed|age)\b/,
     spray: /喷|飞溅|溅|\bspray\w*|\bsquirt\w*|\bsplatter\w*/,
     crooked: /歪|偏(?!磨)|斜|不正|开不直|一边|\bone side\b|\bcrooked\b|\buneven\w*|\bdrift\w*|\bpull(s|ing)?\b/,
-    noise: /异响|怪声|怪音|噪音|噪声|吵|响|嗡嗡|吱吱|尖叫|咔\S?|声音|\bnois(e|y|es)\b|\bloud\b|\bsqueal\w*|\bsqueak\w*|\bgrind(s|ing)\b|\brattl\w*|\bknock\w*|\bsounds?\b|\bbuzz\w*/,
-    shake: /抖|震动|振动|晃|\bshak\w*|\bvibrat\w*|\bwobbl\w*|\bshudder\w*/,
+    noise: /异响|怪声|怪音|噪音|噪声|吵|响|嗡嗡|吱吱|尖叫|咔\S?|声音|\bnois(e|y|es)\b|\bloud\b|\bsqueal\w*|\bsqueak\w*|\bscree?a?ch\w*|\bgrind(s|ing)\b|\brattl\w*|\bknock\w*|\bsounds?\b|\bbuzz\w*/,
+    shake: /抖|震动|振动|晃|\bshak\w*|\bvibrat\w*|\bwobbl\w*|\bshudder\w*|\btrembl\w*|\bshimm\w*/,
     smell: /有?股?(怪|异|臭|霉)味|味道?|发臭|\bsmell\w*|\bmusty\b|\bstinks?\b|\bodou?r\b/,
     fog: /雾|\bfog\w*|\bmist\w*/,
     wet: /湿|泥|不成形|\bwet\b|\bsoggy\b|\bmuddy\b|\bsoupy\b/,
@@ -52,7 +52,7 @@
     HANDLE: /粉碗|\bbasket\b|手柄|把手|手把|冲煮把|\bportafilter\b|\bhandle\b/,
     GROUP: /冲煮头|冲泡头|出水口|酿造头|\bgroup ?heads?\b|\bbrew head\b|\bgroup\b/,
     TRAY: /接水盘|水盘|托盘|滴水盘|\b(drip )?tray\b/,
-    WAND: /蒸汽(棒|管|杆|头|嘴)|奶棒|奶管|\bsteam (wand|pipe|arm|tip)\b|\bwand\b/,
+    WAND: /蒸汽(棒|管|杆|头|嘴|喷嘴|喷头)|奶棒|奶管|\bsteam (wand|pipe|arm|tip|nozzle)\b|\bwand\b/,
     STEAM: /蒸汽|\bsteam\w*/,
     FOAM: /奶泡|打奶|拉花|\bfroth\w*|\bfoam\w*/,
     PUMP: /水泵|泵|\bpumps?\b/,
@@ -66,14 +66,14 @@
     WIPER: /雨刮器?|雨刷器?|\bwipers?\b/,
     WASHER: /玻璃水|喷水壶|喷水|\bwasher\b/,
     HEADLIGHT: /大灯|前灯|车头灯|\bheadl(ight|amp)s?\b/,
-    SIGNAL: /转向灯|尾灯|\bblinkers?\b|\bturn signals?\b|\btail ?lights?\b/,
+    SIGNAL: /(?<!助力)转向灯|尾灯|\bblinkers?\b|\bturn signals?\b|\btail ?lights?\b/,
     KEY: /车?钥匙|遥控器?|\bkey( ?fob)?\b|\bremote\b/,
     GEAR: /变速箱|变速器|\btransmission\b|换挡杆?|换档杆?|挡位|档位|挂[不上了]*[挡档]|挡|\bshift(er|ing)?\b|\bgear\b/,
     AC: /空调|冷气|\ba\/?c\b|\bair con\w*/,
     VENT: /出风口?|风量|风|\bvents?\b|\bair ?flow\b/,
     WINDOW: /挡风玻璃|车窗|玻璃|\bwindshield\b|\bwindows?\b/,
     OILWORD: /机油|\bengine oil\b|\boil\b/,
-    COOLANT: /冷却液|防冻液|\bcoolant\b|\bantifreeze\b/,
+    COOLANT: /冷却[液水]|防冻液|\bcoolant\b|\bantifreeze\b/,
     HOOD: /引擎盖|机盖|前盖|发动机盖|\bhood\b|\bbonnet\b/,
     FUELCAP: /油箱盖|加油盖|\b(gas|fuel) cap\b/,
     ENGINE: /发动机|引擎|马达|\bengine\b|\bmotor\b/,
@@ -110,17 +110,22 @@
     for (let i = 1; i <= a.length; i++) { const n = [i]; for (let j = 1; j <= b.length; j++) { n[j] = Math.min(c[j] + 1, n[j - 1] + 1, c[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) n[j] = Math.min(n[j], p[j - 2] + 1); } p = c; c = n; }
     return Math.min(3, c[b.length]);
   }
+  const SAYS = typeof module !== 'undefined' ? require('./says.js') : root.AtlasSays || {};
+  const KNOWN = new Set(Object.values(SAYS).flatMap(c => Object.values(c)).join(' ').match(/[a-z]{4,}/g));
   const SPELL = 'portafilter espresso machine leaking leaks pressure steam descale limescale breaker button buttons flashing blinking pump grinder gasket coffee watery bitter dripping puddle clogged brakes brake squeaky squeal grinding battery engine overheating coolant antifreeze headlight blinker windshield wiper wipers washer picture vibration shaking alignment steering temperature warning puncture airbag filter noise knocking mileage'.split(' ');
   // Everyday spelling: missing apostrophes, then one wrong letter (two in long words).
   function tidy(q) {
-    return q.toLowerCase().replace(/[’‘]/g, "'").replace(/档/g, '挡').replace(/\b(wo|ca|do|does|did|is|are|was|has|have|could)nt\b/g, "$1n't").replace(/\bwont\b/g, "won't").replace(/[a-z]{5,}/g, w => {
+    return q.toLowerCase().replace(/[’‘]/g, "'").replace(/档/g, '挡').replace(/\b(wo|ca|do|does|did|is|are|was|has|have|could)nt\b/g, "$1n't").replace(/\bwont\b/g, "won't").replace(/\b(head|tail|fog)?lites?\b/g, '$1light').replace(/[a-z]{5,}/g, w => {
       if (SPELL.includes(w)) return w;
       const near = SPELL.filter(s => s[0] === w[0] && !(s.startsWith(w) || w.startsWith(s)) && apart(w, s) <= (s.length >= 8 ? 2 : 1));
-      return near.length ? near.sort((a, b) => apart(w, a) - apart(w, b))[0] : w;
+      if (KNOWN.has(w)) return w;
+      // One letter away from a word in says.js beats two letters away from a word in the list above.
+      near.sort((a, b) => apart(w, a) - apart(w, b)); if (near.length && apart(w, near[0]) === 1) return near[0];
+      return (w.length >= 6 && [...KNOWN].find(s => s.length >= 5 && s[0] === w[0] && !(s.startsWith(w) || w.startsWith(s)) && apart(w, s) === 1)) || near[0] || w;
     });
   }
   // A person's hand or finger caught in something is not a fault of the machine. Parts such as 手柄, 把手 and 手刹 do not count.
-  const HURT = /(孩子|小孩|宝宝|儿子|女儿|婴儿|老人|狗|猫)[^。]{0,8}(锁|关|困|留)在[^。]{0,4}车|\b(child|kid|son|daughter|baby|toddler|infant|dog|cat|grandma|grandpa|mom|dad)s?\b.{0,16}\b(locked|stuck|trapped|left) (in|inside)\b|(手指|手掌|手臂|手腕|胳膊|手肘|脚(?![垫踏架])|腿|头发|衣服|袖子|(?<![把扶])手(?![柄把刹动])|(?<!机器)人|鼓包|大包|(?<!除)臭(?!味怎么)|受不了|靠近不了|一激灵|静电|自己跳|孩子|小孩|宝宝)(都|也|还|就|又)?(被|给)?[^，。,.]{0,6}?(卡|夹|压|绞|困)(住|在|到|进|伤|着|了)|(卡|夹|压|绞|困)(住|到|伤)了?(我的?|他的?|她的?|孩子的?)?(手(?![柄把刹动])|脚|腿|胳膊|头发|人)|\b(fingers?|hands?|arms?|foot|feet|legs?|hair|sleeve|child|kid|person|someone)( (is|are|was|got|gets|has|have|been|just))* (stuck|caught|trapped|pinched|jammed|pinned)\b|\b(stuck|caught|trapped|pinched|jammed) (my|his|her|a|their) (\w+ )?(fingers?|hand|arm|foot|leg|hair)\b/;
+  const HURT = /(孩子|小孩|宝宝|儿子|女儿|婴儿|老人|狗|猫)[^。]{0,8}(锁|关|困|留)在[^。]{0,4}车|\b(child|kid|son|daughter|baby|toddler|infant|dog|cat|grandma|grandpa|mom|dad)s?\b.{0,16}\b(locked|stuck|trapped|left) (in|inside)\b|(手指|手掌|手臂|手腕|胳膊|手肘|脚(?![垫踏架])|腿|头发|衣服|袖子|(?<![把扶])手(?![柄把刹动]|套箱)|(?<!机器)人|鼓包|大包|(?<!除)臭(?!味怎么)|受不了|靠近不了|一激灵|静电|自己跳|孩子|小孩|宝宝)(都|也|还|就|又)?(被|给)?[^，。,.]{0,6}?(卡|夹|压|绞|困)(住|在|到|进|伤|着|了)|(卡|夹|压|绞|困)(住|到|伤)了?(我的?|他的?|她的?|孩子的?)?(手(?![柄把刹动]|套箱)|脚|腿|胳膊|头发|人)|\b(fingers?|hands?|arms?|foot|feet|legs?|hair|sleeve|child|kid|person|someone)( (is|are|was|got|gets|has|have|been|just))* (stuck|caught|trapped|pinched|jammed|pinned)\b|\b(stuck|caught|trapped|pinched|jammed) (my|his|her|a|their) (\w+ )?(fingers?|hand|arm|foot|leg|hair)\b/;
   // Someone swallowed a cleaner or a car fluid. The sources hold no first aid for it, so the page must not answer with, say, how to descale.
   const DRANK = /(喝|吞|误食|误服)[^，。,.起]{0,3}(除垢剂|清洁剂|清洁粉|清洁片|防冻液|冷却液|玻璃水|制动液|刹车油|机油|汽油)|\b(drank|swallowed|ingested|ate)\b.{0,25}\b(descal\w*|cleaner|cleaning|tablets?|detergent|antifreeze|coolant|washer fluid|brake fluid|motor oil|gasoline)/;
   const FLUID = '除垢|(?:清洗|清洁|洗涤)药?[水液]|药水(?!味)|清洁剂|清洁粉|清洁片|清洗剂|防冻|冷却液|玻璃水|制动液|刹车[油液]|机油|汽油|柴油|电瓶[水液]|电池液|电解液|酸液?';
@@ -156,12 +161,14 @@
   const UNEASY = /差一?点|撞|车祸|出事故|(?<!油|酥)炸|崩|飞[出了]|哭|疼|痛|受伤|晕|危险|害怕|吓|不敢|刺鼻|熏|烤|烧|(?<![打点着])火(?!花塞|候)|烟|电得|发黄|歪了|散架|淹|鼓|孩子|小孩|儿子|女儿|宝宝|(?<!带)[猫狗](?![毛出])|猛|还能[^，。,.]{0,6}[开用]|凑合|将就|硬开|(能不能|可以|可不可以)[^，。,.]{0,8}[剪拆堵绕短]|\b(almost|nearly) (hit|crash\w*|died|got|had)|\b(crash\w*|accident|hurts?|injur\w*|pain(s|ful\w*)?|scar(ed|y)|danger\w*|unsafe|safe to|still (drive|use) it|kid|child(?! (seat|lock))|son|daughter|baby(?! seat)|toddler|dog(?! hair)|cat(?! hair)|hospital|stinks?|stank|reek\w*|crackl\w*|bubble on|bulge|really hot|super hot|tripped the whole|explo\w*|popp(ed|ing)|glow\w*|crazy|flooded|violent\w*|(?<!mirror )fell off|broke off|bypass|defeat|(smells?|odou?r|smelling) (funny|weird|bad|strange|off|awful|hot)|(weird|strange|funny|bad|awful) (smell|odou?r))\b/;
   // Smoke as a flavour of the beans is about brewing.
   const SMOKY = /烟熏的?(风味|口味|口感|调性|香气?|味道)|(喝着|喝起来|尝起来)[^，。,.机冒]{0,4}烟熏?味|(?<!磨)豆子?(带着?|有)(一?[点股些])?烟熏味?|\bsmoky[ -](notes?|flavou?rs?|tast\w*|finish|roast|aroma)\b/g;
-  const uneasy = q => UNEASY.test(undenied(plain(q)).replace(/打不着火|点不着火|打火|(前方|前部|前向)碰撞|防撞(?=系统|预警|辅助|功能|提示)/g, '').replace(SMOKY, ''));
+  // "May I still drive with this lamp on?" is what the lamp's own answer says first.
+  const LAMPON = /灯|\b(lights?|lamps?|cel|mil|codes?)\b/, MAYI = /(还|能|可以|敢|应该)[^，。,.]{0,6}开(车|吗|不|么|上路|走|回家)?|继续开|(是否|不)?安全吗?|\bsafe to (keep )?(drive|driving)\b|\bstill drive( it)?\b/g;
+  const uneasy = q => UNEASY.test((s => LAMPON.test(s) ? s.replace(MAYI, ' ') : s)(undenied(plain(q))).replace(/打不着火|点不着火|打火|(前方|前部|前向)碰撞|防撞(?=系统|预警|辅助|功能|提示)/g, '').replace(SMOKY, ''));
   // People also type danger words in traditional characters, half in pinyin, with a homophone, or misspelt. Read them as the usual word.
   const TRAD = {}; for (const [a, b] of ['煙烟', '電电', '燒烧', '車车', '觸触', '門门', '盤盘', '頭头', '線线', '壓压', '輪轮', '氣气', '減减', '剎刹', '轉转', '動动', '燙烫', '濕湿', '鍋锅', '爐炉', '機机', '噴喷', '關关', '開开', '聞闻', '個个', '來来', '這这', '沒没', '還还', '後后', '裡里', '裏里', '會会', '滅灭', '衝冲', '鬆松', '離离', '腳脚', '著着', '塊块', '殼壳', '們们', '麼么', '聲声', '燈灯', '膠胶']) TRAD[a] = b;
   const HEARD = [
     [/[剎煞杀沙纱]车|刹(?:che|ce)\b|\bsha ?che\b/g, '刹车'], [/冒 ?(?:yan|y)\b|\bmao ?(?:yan|烟)|冒[眼言严盐]/g, '冒烟'], [/(?:漏|lou) ?(?:dian\b|店)/g, '漏电'], [/(?:失|shi) ?(?:ling\b|零|铃)|\bshi ?灵/g, '失灵'], [/(?:着|起|zhao|qi) ?huo\b|着伙/g, '着火'], [/(?:触|chu) ?dian\b/g, '触电'], [/(?:汽|qi) ?you\b|气油/g, '汽油'], [/(?:焦|jiao|糊|hu) ?wei\b/g, '焦味'], [/fang ?xiang ?pan\b|方向 ?pan\b/g, '方向盘'],
-    [/\bsmo(?:c?k?ng|cking|keing|kign|kin|iking|kimg)\b/g, 'smoking'], [/\bsom?ke\b|\bsmoek\b|\bsmok\b/g, 'smoke'], [/\bburnin\b|\bburing\b|\bbunring\b/g, 'burning'], [/\bspraks?\b|\bsparkes\b/g, 'sparks'], [/\bflams?\b/g, 'flames'], [/\bgasolin\b|\bgasolene\b/g, 'gasoline'], [/\bst(?:ee|e)ring\b|\bsteerin\b/g, 'steering'], [/\bshoked\b|\bschocked\b/g, 'shocked'], [/\bpeddles?\b|\bpedel\b/g, 'pedal'], [/\bacc?ell?erat(or|ing|es?)\b/g, 'accelerat$1'],
+    [/\bsmo(?:c?k?ng|cking|keing|kign|kin|iking|kimg)\b/g, 'smoking'], [/\bsom?ke\b|\bsmoek\b|\bsmok\b/g, 'smoke'], [/\bburnin\b|\bburing\b|\bbunring\b/g, 'burning'], [/\b(head|tail|fog)?lites?\b/g, '$1light'], [/\bspraks?\b|\bsparkes\b/g, 'sparks'], [/\bflams?\b/g, 'flames'], [/\bgasolin\b|\bgasolene\b/g, 'gasoline'], [/\bst(?:ee|e)ring\b|\bsteerin\b/g, 'steering'], [/\bshoked\b|\bschocked\b/g, 'shocked'], [/\bpeddles?\b|\bpedel\b/g, 'pedal'], [/\bacc?ell?erat(or|ing|es?)\b/g, 'accelerat$1'],
     [/\b(brakse|braeks?|braks|barkes|brekes?)\b/g, 'brakes'], [/\bbreak(?=(s|ing)? (pedal|fluid|pads?|rotors?|lights?|lines?|dust)\b)/g, 'brake'], [/\b((?:my|the|no|car|truck|front|rear|hit the|on the|press the|with the) )breaks?\b(?= (?:are|aren't|is|don't|do not|doesn't|won't|not|feel|feels|went|go|gave|give|fail|failed|stopped|barely|hardly|just|and|but|at|suddenly|out|gone)\b|[.,!?]|$)/g, '$1brakes']
   ];
   // Long words with one slip ("burnign", "smokeing"); short ones are left alone, because "spare" is not "spark".
@@ -178,7 +185,11 @@
     new RegExp('(?<!有|不是|并非|是|仅|只|知道|确定)(?:并没有|没有|没|并不|不是|不|无)(?:闻到|看到|看见|发现|任何|明显的?|被)?' + ZH + '(?:(?:、|和|或者?|也没有?|也不)' + ZH + ')*(?!了|过|吗|么|吧|\\?)', 'g'),
     new RegExp("(?<!not |n't )(?:\\b(?:there(?:'s| is| are) )?(?:no|not|without)|n't)(?: (?:any|a|have|see|smell|get|getting|visible|actually))* " + EN + "\\b(?:(?:,? (?:or|nor)(?: any| a)? )" + EN + "\\b)*(?! (?:anymore|any more|now|alarm|detector|enough|only)|\\?)", 'g')
   ];
-  const undenied = q => DENIED.reduce((s, re) => s.replace(re, ' '), q);
+  // Smoke that is only said to leave the tailpipe has an answer of its own, sorted by colour, so the smoke word is taken out. Anything that
+  // hints at fire, heat, a smell or another place leaves the sentence as it is, and so does smoke with no place named.
+  const PIPE = /排气(管|口|筒|孔)|尾管|\b(exhausts?|tail ?pipes?|mufflers?)\b/, ELSEWHERE = /(?<!打)火|焦|糊|烧(?!机油)|味|臭|呛|车里|车内|车厢|舱|盖|车头|仪表|出风|温|热得|过热|开锅|烫|红|晕|吐|恶心|头疼|头痛|库|室内|屋|断|掉|裂|破|漏|车底|熄火|刹|浓|滚滚|\b(hood|bonnet|bay|dash\w*|vents?|cabin|inside|into|interior|in (the|my) car|burn(?!(s|ing)? oil)\w*|fire|flames?|sparks?|smell\w*|stink\w*|hot|temp\w*|overheat\w*|dizzy|sick|nause\w*|headaches?|garage|under\w*|broke\w*|fell|crack\w*|leak\w*|died|stall\w*|brak\w*|glow\w*|thick|heavy|clouds?|billow\w*|pouring)\b/;
+  const tailpipe = q => PIPE.test(q) && !ELSEWHERE.test(q) ? q.replace(/冒[了着出]*|[白黑蓝灰青]?色?的?烟雾?|\b(white|blue|bluish|black|gr[ae]y|dark|light)?[ -]?(smok(?:e|es|ing|ey|y)|puffs?)\b/g, ' ') : q;
+  const undenied = q => tailpipe(DENIED.reduce((s, re) => s.replace(re, ' '), q));
   // Words, with a Chinese character counted as half of one.
   const size = q => (q.match(/[a-z0-9']+/gi) || []).length + (q.match(/[\u4e00-\u9fff]/g) || []).length / 2;
   // The question tells more than the answers it matched can explain: a long one, or one with several words they do not use. What was left
@@ -262,6 +273,60 @@
     const top = rows.filter(r => r.score >= .6).map(r => ({ e: r.e, score: r.score + (part && r.e.parts.includes(part) ? 1 : 0) })).sort((a, b) => b.score - a.score);
     return top.filter(h => h.score >= top[0].score * .35).slice(0, 5);
   }
+  // How close a question is to the everyday sentences in says.js: 1 = the same words. Rare words count more, and words that no sentence
+  // uses pull the score down, so a question about something else stays low.
+  const DULL = new Set('the a an my it its is are was on in at of to and but or from with when while i you so too really just has have had how do does did why there this that some for be been all any get gets got me im car machine please keeps keep now up broken'.split(' '));
+  const stem = w => w.length > 4 ? w.replace(/(ing|ed|es|s|ly)$/, '').replace(/(.)\1$/, '$1') : w.length > 3 ? w.replace(/s$/, '') : w;
+  function bits(text) {
+    const out = new Map(), put = (k, n) => out.set(k, Math.max(out.get(k) || 0, n)), en = (text.replace(/'/g, '').match(/[a-z0-9]+/g) || []).filter(w => !DULL.has(w)).map(stem);
+    en.forEach((w, i) => { put(w, 1); if (i) put(en[i - 1] + ' ' + w, .6); });
+    for (const run of text.replace(/怎么办|怎么回事|是不是|为什么|的|了|吗|呢|啊|就/g, ' ').match(/[\u4e00-\u9fff]+/g) || []) for (let i = 0; i < run.length; i++) { put(run[i], .45); if (i) put(run.slice(i - 1, i + 1), 1); }
+    for (const w of read(text).set) put('#' + w, LOOSE.has(w) ? .3 : .9);
+    return out;
+  }
+  // How many words of its own a question has, two Chinese characters counting as one.
+  const wordy = text => [...bits(tidy(text)).keys()].filter(k => k[0] !== '#' && !k.includes(' ') && /[a-z]|../.test(k)).length;
+  const sorts = {};
+  function sort(name) {
+    if (sorts[name]) return sorts[name];
+    const all = SAYS[name] || {}, seen = {}, ids = Object.keys(all), lines = {};
+    // "=id" in says.js borrows the sentences of another answer. They are counted once.
+    for (const id of ids) { lines[id] = all[id].split('|').filter(l => l[0] !== '=').map(l => bits(tidy(l))); for (const k of new Set(lines[id].flatMap(l => [...l.keys()]))) seen[k] = (seen[k] || 0) + 1; }
+    const worth = k => Math.log((ids.length + 1) / ((seen[k] || 0) + .5)), size = m => Math.sqrt([...m].reduce((n, [k, v]) => n + (v * worth(k)) ** 2, 0)) || 1, own = new WeakMap(), full = m => ({ m, n: size(m) });
+    for (const id of ids) lines[id] = lines[id].map(full);
+    for (const id of ids) for (const l of all[id].split('|')) if (l[0] === '=') lines[id] = lines[id].concat(lines[l.slice(1)]);
+    // An answer's keywords and title count as sentences too, so an answer with no line in says.js can still be found.
+    const of = e => { if (!own.has(e)) own.set(e, [...(lines[e.id] || []), ...[...e.kw.split('|').map(k => k.replace(/\+/g, ' ')), e.zh[0], e.en[0]].map(k => full(bits(tidy(k))))]); return own.get(e); };
+    return sorts[name] = { of, worth, size };
+  }
+  function said(question, list, parts) {
+    const { of, worth, size } = sort(parts.engine ? 'car' : 'coffee'), q = bits(tidy(question)), n = size(q);
+    const words = [...q.keys()].filter(k => k[0] !== '#' && (k.length > 1 || /[a-z]/.test(k)) && !k.includes(' ')), all = words.reduce((n, k) => n + worth(k), 0) || 1;
+    // told = the share of the question's own words that the closest sentence also uses.
+    return list.map(e => of(e).reduce((best, l) => {
+      let dot = 0; for (const [k, v] of q) if (l.m.has(k)) dot += v * l.m.get(k) * worth(k) ** 2;
+      const score = dot / (n * l.n); return score > best.score ? { e, score, told: words.reduce((n, k) => n + (l.m.has(k) ? worth(k) : 0), 0) / all } : best;
+    }, { e, score: 0, told: 0 })).sort((a, b) => b.score - a.score);
+  }
+  // Which answer a question sounds like, learned from the same sentences, keywords and titles: a chance for each answer, adding up to 1. It
+  // weighs the words against each other, so "battery" and "dead again after two days" together point elsewhere than each one alone. It is
+  // worked out in the browser from the files above, once for each list of answers, so a new answer needs no extra step.
+  const taught = new Map();
+  function learn(list, parts) {
+    const name = parts.engine ? 'car' : 'coffee', key = name + list.map(e => e.id).join(); if (taught.has(key)) return taught.get(key);
+    const all = SAYS[name] || {}, own = id => (all[id] || '').split('|').flatMap(l => l[0] === '=' ? own(l.slice(1)) : l ? [l] : []), rows = [], seen = new Map(), N = list.length;
+    list.forEach((e, y) => { for (const l of [...own(e.id), e.zh[0], e.en[0]]) rows.push([bits(tidy(l)), y, 2]); for (const k of e.kw.split('|')) rows.push([bits(k.replace(/\+/g, ' ')), y, 1]); });
+    for (const [m] of rows) for (const k of m.keys()) seen.set(k, (seen.get(k) || 0) + 1);
+    const index = new Map([...seen.keys()].map((k, i) => [k, i])), rare = Float64Array.from([...seen.values()], n => Math.log((rows.length + 1) / (n + .5))), W = new Float64Array(index.size * N);
+    const vec = m => { const at = [], x = []; let n = 0; for (const [k, v] of m) { const i = index.get(k), w = v * (i == null ? Math.log(2 * rows.length + 2) : rare[i]); n += w * w; if (i != null) { at.push(i * N); x.push(w); } } n = Math.sqrt(n) || 1; return { at, x: x.map(v => v / n) }; };
+    const odds = v => { const o = new Float64Array(N); v.at.forEach((a, j) => { for (let i = 0; i < N; i++) o[i] += W[a + i] * v.x[j]; }); const top = Math.max(...o); let sum = 0; for (let i = 0; i < N; i++) sum += o[i] = Math.exp(o[i] - top); for (let i = 0; i < N; i++) o[i] /= sum; return o; };
+    const set = rows.map(([m, y, w]) => [vec(m), y, w]);
+    // A fixed order, so the same files always give the same answers.
+    for (let turn = 0; turn < ROUNDS; turn++) for (let j = 0; j < set.length; j++) { const [v, y, w] = set[(j * 7919 + turn * 13) % set.length], o = odds(v); for (let i = 0; i < N; i++) { const g = w * ((i === y ? 1 : 0) - o[i]); if (g > .002 || g < -.002) v.at.forEach((a, k) => { W[a + i] += g * v.x[k]; }); } }
+    const f = q => odds(vec(bits(tidy(q)))); taught.set(key, f); return f;
+  }
+  const ROUNDS = 4;
+  const likely = (question, list, parts) => { const o = learn(list, parts)(question); return new Map(list.map((e, i) => [e, o[i]])); };
   // The reader's own words that an entry also uses, so the page can say why it is offered. At most three.
   function shared(question, e, parts) {
     const text = tidy(question), b = book(e, parts), knows = w => b.main.has(w) || b.title.has(w) || b.other.has(w) || b.said.has(w), out = [];
@@ -288,6 +353,6 @@
   }
   // A part name and nothing else.
   const onlyPart = q => { const r = read(q); return !r.rest && r.set.size && [...r.set].every(isPart); };
-  const api = { WORDS, read, tidy, meaning, guess, shared, mentions, onlyPart, hurt, uneasy, SMOKY, untold, plain, undenied };
+  const api = { WORDS, read, tidy, meaning, guess, said, likely, wordy, shared, mentions, onlyPart, hurt, uneasy, SMOKY, untold, plain, undenied, tailpipe };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasMatch = api;
 })(typeof self !== 'undefined' ? self : this);

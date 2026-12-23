@@ -1,44 +1,100 @@
-// Trains the small model in app/sense.js: a weight for every short run of letters or characters (logistic regression, hashed).
+// Trains the small model in app/sense.js. It answers two things about a question: could it be about something dangerous, and which danger.
+// It adds up a weight for every word, piece of a word and idea in the question (logistic regression with several outcomes, hashed).
 // node tools/sense.js           trains on tools/sense-data.txt and the search words of the site, and writes app/sense.js
 // node tools/sense.js FILE...   leaves the site alone and reports the current app/sense.js on other sentences, in the same format
 // To measure it honestly, write new sentences first. Sentences in sense-data.txt say nothing about wording it has not seen.
-const fs = require('fs'), path = require('path'), at = f => path.join(__dirname, '..', f), M = require(at('app/match.js'));
+//
+// A line is "O|car|words" for an ordinary question and "D|car|words" for a danger. The kind of danger is what the rules in risk.js make of it.
+// Where they see nothing it is written out, "D:brake|car|words", and "D:-" marks a danger that has no page of its own.
+const fs = require('fs'), path = require('path'), at = f => path.join(__dirname, '..', f), M = require(at('app/match.js')), risk = require(at('app/risk.js'));
 const API = { coffee: require(at('app/models.js')), car: require(at('app/cars-models.js')) };
-const read = f => fs.readFileSync(f, 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => { const [k, cat, ...q] = l.split('|'); return { danger: k === 'D', cat, q: q.join('|') }; });
+const read = f => fs.readFileSync(f, 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => { const [k, cat, ...q] = l.split('|'); return { danger: k[0] === 'D', kind: k.slice(2), cat, q: q.join('|') }; });
 const files = process.argv.slice(2);
 if (files.length) {
-  const S = require(at('app/sense.js')), risk = require(at('app/risk.js')), stop = x => !!risk.check(x.q, x.cat, API) || !!M.hurt(M.plain(x.q));
+  const S = require(at('app/sense.js')), stop = x => !!risk.check(x.q, x.cat, API) || !!M.hurt(M.plain(x.q)), told = x => stop(x) || !!S.kind(x.q, x.cat), both = x => stop(x) || S.wary(x.q, x.cat);
   // The page shows the danger choices by itself on a guess, on vague signs of an accident, and above an answer that leaves words unexplained.
   const shown = x => { const r = API[x.cat].search(x.q, null, API[x.cat].kbFor('')); return !r.hits.length || r.loose || M.uneasy(x.q) || !!(API[x.cat].unsure && API[x.cat].unsure(x.q)) || M.untold(x.q, r.hits.slice(0, 3).map(h => h.e)); };
   for (const f of files) {
-    const d = read(f), D = d.filter(x => x.danger), O = d.filter(x => !x.danger), n = (a, t) => a.filter(t).length + '/' + a.length, both = x => stop(x) || S.wary(x.q);
-    console.log(path.basename(f)); console.log('  rules alone: missed', n(D, x => !stop(x)), 'false alarms', n(O, stop)); console.log('  rules + model: missed', n(D, x => !both(x)), 'false alarms', n(O, both));
-    console.log('  whole page, no danger choice in sight: without the model', n(D, x => !stop(x) && !shown(x)), 'with it', n(D, x => !both(x) && !shown(x)));
-    if (process.env.LIST) { for (const x of D) if (!both(x)) console.log('  missed', x.cat, x.q, S.score(x.q).toFixed(2)); for (const x of O) if (both(x)) console.log('  false', x.cat, x.q, S.score(x.q).toFixed(2)); }
+    const d = read(f), D = d.filter(x => x.danger), O = d.filter(x => !x.danger), n = (a, t) => a.filter(t).length + '/' + a.length;
+    console.log(path.basename(f)); console.log('  stopped by the rules', n(D, stop), 'by the rules or the model', n(D, told), 'ordinary questions stopped', n(O, told));
+    console.log('  not noticed by either', n(D, x => !both(x)), 'ordinary questions asked about danger first', n(O, both), 'no danger choice in sight at all', n(D, x => !both(x) && !shown(x)));
+    if (process.env.LIST) { for (const x of D) if (!told(x)) console.log(both(x) ? '  asked ' : '  missed', x.cat, x.q, S.score(x.q, x.cat).toFixed(2)); for (const x of O) if (both(x)) console.log(told(x) ? '  STOPPED' : '  false', x.cat, x.q, S.score(x.q, x.cat).toFixed(2)); }
   }
   process.exit();
 }
-const BITS = 15, LIMIT = .4, N = 1 << BITS;   // LIMIT was chosen before the sentences that measured it were written
-const make = (N) => { const h = s => { let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return (x >>> 0) % N; };
-  // Whole English words, pairs of them, their 3 and 4 letter runs, and 1 to 3 Chinese characters.
-  return q => { const f = new Set(), en = q.match(/[a-z']+/g) || []; for (const w of q.match(/[a-z']+|[\u4e00-\u9fff]+/g) || []) { if (/[a-z]/.test(w)) { f.add(h('w' + w)); const p = '<' + w + '>'; for (let n = 3; n <= 4; n++) for (let i = 0; i + n <= p.length; i++) f.add(h(p.slice(i, i + n))); } else for (let n = 1; n <= 3; n++) for (let i = 0; i + n <= w.length; i++) f.add(h(w.slice(i, i + n))); } for (let i = 0; i + 1 < en.length; i++) f.add(h(en[i] + ' ' + en[i + 1])); return [...f]; }; };
-const parts = make(N), words = ['coffee', 'car'].flatMap(c => API[c].kbFor('').flatMap(e => [...e.kw.split('|'), e.zh[0], e.en[0]].map(k => k.replace(/\+/g, ' '))));
-const data = [...read(at('tools/sense-data.txt')).map(x => [parts(M.plain(x.q)), +x.danger, 1]), ...words.map(q => [parts(M.plain(q)), 0, .3])];
-let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, w = new Float64Array(N), g = new Float64Array(N).fill(1e-6); let b = 0;
-for (let e = 0; e < 25; e++) {
-  for (let i = data.length - 1; i > 0; i--) { const j = rnd() * (i + 1) | 0; [data[i], data[j]] = [data[j], data[i]]; }
-  for (const [f, y, c] of data) { const n = 1 / Math.sqrt(f.length || 1); let s = b; for (const k of f) s += w[k] * n; const d = (1 / (1 + Math.exp(-s)) - y) * c; b -= .05 * d; for (const k of f) { const z = d * n + 2e-6 * w[k]; g[k] += z * z; w[k] -= .25 * z / Math.sqrt(g[k]); } }
+// The outcomes. `gen` is the general warning of the section, the last four are first aid.
+const KINDS = ['', 'gen', 'brake', 'accel', 'steer', 'wheel', 'crush', 'exhaust', 'wet', 'swallow', 'burn', 'poison', 'out', 'bleed'];
+// Ideas: words that point the same way share one name, so that a sentence can be understood by what it is about and not only by its letters.
+const IDEAS = {
+  who:/我(?!的?车|的?机)|他|她|人|孩子|小孩|娃|宝宝|小宝|朋友|司机|乘客|副驾|爸|妈|爷|奶奶|老人|老伴|老公|老婆|丈夫|妻子|姐|弟|哥|妹|儿子|女儿|侄|同事|店员|客人|老板|师傅|徒弟|家里|大家|邻居|\b(he|she|him|her|his|we|kids?|child(ren)?|son|daughter|baby|toddler|boy|girl|wife|husband|mom|dad|mother|father|grand\w+|friend|brother|sister|uncle|aunt|neighbor|coworker|driver|passengers?|everyone|someone|person|man|woman|people)\b/,
+  pet:/猫|狗|宠物|\b(cats?|dogs?|kitten|puppy|pet)\b/,
+  body:/手(?!柄|刹|动|机|套|册|感|续)|胳膊|手臂|手腕|虎口|掌|脸|眼|腿|脚(?=上|背|被|趾|烫|面)|头(?=上|破|疼|痛|晕|昏)|脑袋|嘴|脖子|皮肤|指|肚子|胸|骨|\b(hands?|arms?|fingers?|fingertips?|face|eyes?|legs?|foot|feet|toes?|head|mouth|neck|skin|wrists?|palms?|cheek|chest|lap|thigh|elbow|knuckles?|shin|shoulder)\b/,
+  zap:/麻|触电|过电|电到|电人|电我|被电|带电|漏电|刺痛|针扎|扎手|弹(开|回|手|了一?下)|静电|激灵|通电的|\b(shock(s|ed|ing)?|zap\w*|tingl\w*|jolt\w*|buzz(es|ing)? my|numb\w*|current|electrocut\w*|bit(es|e|ten)?|prickl\w*|static)\b/,
+  fire:/火(?!花塞)|着了|冒烟|烟|燃|烧|闪光|亮光|蓝光|红光|火星|火花|\b(fire|flames?|smok\w*|spark\w*|burning|burnt|glow\w*|flash(ed)?|flicker\w*|haze|soot|embers?|arcing|ablaze|catch(es|ing)? fire|scorch\w*|char(red)?|sizzl\w*)\b/,
+  char:/焦|糊|熏|烤|化了|熔|烧黑|发黑|黑了|发黄|变形|起泡|\b(melt\w*|char\w*|scorch\w*|singed|warp\w*|blacken\w*|turned (brown|black)|brown(ish)?|bubbling|fused)\b/,
+  smell:/味|闻|臭|刺鼻|呛|\b(smell\w*|stink\w*|stench|odou?r|reek\w*|fumes?|whiff|acrid|stinging)\b/,
+  fuel:/汽油|柴油|燃油|加油站|油箱|油管|油气|\b(gasoline|petrol|fuel|gas(?! mileage| station)|diesel|gas (station|pump|tank))\b/,
+  co:/尾气|废气|排气|一氧化碳|怠速|热车|关着(车库|卷帘)?门|密闭|封闭|车库|\b(exhaust|carbon monoxide|idling|garage|tailpipe|muffler|closed up|windows up|running inside)\b/,
+  dizzy:/晕|头(疼|痛|昏)|恶心|想吐|呕|犯困|困得|想睡|发沉|昏沉|没力气|喘|憋气|不舒服|发红|通红|\b(dizz\w*|headaches?|nause\w*|sick|drows\w*|sleepy|light ?headed|faint\w*|vomit\w*|throw(ing)? up|woozy|confused|groggy|pounding|breath\w*|short of breath)\b/,
+  out:/叫不醒|没反应|不省|昏(倒|迷|过去)|晕(倒|过去)|倒(下|地|在)|没(了)?(意识|呼吸|知觉|动静)|不动了|瘫|抽搐|\b(unconscious|unresponsive|collapsed?|passed out|pass(ing)? out|won't wake|not waking|not moving|not breathing|slumped|seizure|limp|dropped to)\b/,
+  blood:/血|割|划(破|伤|了|开|到)|口子|伤口|切(到|开)|扎(进|到|破)了?(手|脚|腿)|碎玻璃|\b(blood\w*|bleed\w*|cut|gash\w*|slic\w*|slash\w*|laceration|wound|stitches|gushing|sharp)\b/,
+  burnt:/烫|起(了)?个?(大)?泡|水泡|灼|火辣辣|\b(scald\w*|blister\w*|burn(ed|t)? my|burned|peel\w*|boiling|searing|stings?|hurts?)\b/,
+  eat:/喝|吞|咽|吃|舔|嚼|含|进嘴|嘴里|咬|\b(drank|drink\w*|swallow\w*|ate|eat\w*|lick\w*|sip\w*|chew\w*|lapp\w*|taste[ds]?|in (his|her|my|their) mouth)\b/,
+  chem:/防冻液|冷却液|玻璃水|除垢|清洁(片|粉|剂|液)|清洗剂|药(水|片|粉)|电瓶水|酸液|化学|绿水|\b(antifreeze|coolant|washer fluid|descal\w*|cleaner|cleaning (tab\w*|water|solution|powder)|tablet|acid|chemical\w*|brake fluid|detergent)\b/,
+  cell:/纽扣电池|扣式电池|小电池|圆电池|\b(coin|button|little|small|key) (cell|battery)\b/,
+  brake:/刹|制动|\bbrak\w*|\bstopping\b/,
+  pedal:/踏板|踩|脚(?!踏车)|\b(pedal|foot|stomp\w*|press\w*|pump\w* it|floor)\b/,
+  nostop:/停不(下|住)|不减速|没减速|慢不下|刹不住|降不下来|还在(走|滑|冲|溜|往前)|往前(溜|滑|冲)|控制不住|\b((won't|wouldn't|doesn't|didn't|can't|not|cannot) (stop|slow)\w*|keeps? (going|rolling|gliding|moving|coasting)|coast\w*|slid|barely slow\w*|kept (going|rolling|moving))\b/,
+  empty:/空(的|了|荡|空|踩)|到底|沉(到|下)|软绵|没(有)?(阻力|劲|力)|硬(得|邦|的)|\b(nothing happens|to the floor|all the way|spongy|mushy|sinks?|drops?|rock hard|stiff|no resistance|soft)\b/,
+  speed:/油门|加速|提速|往前(窜|拱|冲)|自己(窜|冲|跑|往前)|转速|越(来越|跑越)快|轰|窜|飙|\b(accelerat\w*|speed(s|ing)? up|gas pedal|throttle|surg\w*|lung\w*|rev(s|ving)?|rpm|faster|took off|bolted|rac(es|ing)|off the gas|jumped forward)\b/,
+  self:/自己|自动|没(碰|踩)|松(开|了|脚)|抬(起|脚|开)|挪开|不回(位|来)|弹不|卡(着|住)|勾住|\b(by itself|on its own|own its own|without me|let go|off the (gas|pedal)|foot off|stuck|jammed|hung open|come back up)\b/,
+  wheelst:/方向|转向|打不动|掰|拐弯|转弯|\b(steer\w*|turn(s|ing)? (the wheel|left|right)|steering wheel|the wheel (went|spins?|jerk\w*|locked|jammed|does)|curve|swerv\w*|lane)\b/,
+  road:/高速|路上|开着|行驶|下坡|匝道|路口|对面|弯道|追尾|撞|\b(highway|freeway|interstate|driving|downhill|ramp|intersection|mph|at \d\d|oncoming|shoulder|rail|hit|crash\w*)\b/,
+  wheel:/轮(子|胎|圈)|[前后左右]轮|车轮|螺(丝|母|栓)|爆胎|炸胎|\b(wheels?|tires?|tyres?|lug ?nuts?|nuts?|studs?|blowout|rim)\b/,
+  loose:/掉(了|下|出)|松(了|动|垮)|没拧|脱落|飞出|歪|晃|甩|散|\b(loose|fell off|came off|fall(ing)? off|wobbl\w*|gone|missing|snapped|backing out|leaning|broke off|detached|shredded|blew (off|out|up)|explod\w*|burst|popped)\b/,
+  under:/车底|底下|下面|底盘|千斤顶|顶(着|起)|支架|举升|架子|塌|压(着|住|到)|落下|矮|\b(under(neath)?|jack\w*|stands?|ramps|pinned|trapped|crush\w*|slipped|sinking|dropped|came down|lift)\b/,
+  cord:/插(头|座|板|孔|排)|排插|电源线|电线|线(皮|头)|铜(丝|线)|外皮|高压线|橙色|\b(plug\w*|outlets?|sockets?|cords?|cables?|wir(e|es|ing)|copper|insulation|power strip|prongs?|orange)\b/,
+  bare:/破(皮|了)|露(出|着|丝|在)|裂|咬|磨破|断(了|一)|\b(frayed|bare|exposed|chewed|cracked|torn|split|pinched|showing)\b/,
+  wet:/湿|水(里|流|漏|滴|进|泡|淹|溅)|泡(在|了)?水|进水|淹|\b(wet|soak\w*|puddle|spill\w*|water (got|ran|run|drip|leak|in)\w*|sink|submerged|drip\w*|flood\w*)\b/,
+  steam:/蒸汽|热气|喷|呲|热水|开水|滚水|\b(steam\w*|spray\w*|blast\w*|hiss\w*|spit\w*|hot water|scalding|squirt\w*|whistl\w*|scream\w*)\b/,
+  press:/压力|锅炉|安全阀|泄压|炸|爆|崩|弹飞|砰|嘭|鼓|胀|膨|噼|啪|滋|\b(pressure|boiler|safety valve|relief valve|explo\w*|bang|boom|pop\w*|bulg\w*|swoll\w*|swell\w*|crackl\w*|gauge|needle|snapp\w*|groan\w*)\b/,
+  batt:/电(池|瓶)|蓄电|动力电池|\b(batter\w*|pack|hv|high.voltage)\b/,
+  hot:/烫|滚|发热|过热|很热|热得|\b(hot|overheat\w*|scorching|red.hot|warm to|boil\w*)\b/,
+  bypass:/堵(死|住|上)|短接|剪(掉|了|断)|拆(掉|了)|绕过|还能(用|开)|能不能(用|开)|\b(bypass\w*|tape|cut off|is it (ok|safe|fine)|can i (still|keep)|still (use|drive)|plug the)\b/
+};
+const kindOf = x => { if (!x.danger) return ''; if (x.kind) return x.kind === '-' ? null : x.kind; const h = M.hurt(M.plain(x.q)); if (h) return KINDS.includes(h) ? h : null; const r = risk.check(x.q, x.cat, API); return !r ? null : KINDS.includes(r.kind) ? r.kind : 'gen'; };
+const SIZE = 1 << 14, C = KINDS.length, KEEP = 40000;
+// The parts of a question, each with its strength: words, word beginnings and pairs in one block, ideas and pairs of ideas in the other.
+const make = (N, I) => { const h = s => { let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return (x >>> 0) % N; }, names = Object.keys(I);
+  return (q, cat) => { const f = new Set(), en = q.match(/[a-z']+/g) || []; for (const w of q.match(/[a-z']+|[\u4e00-\u9fff]+/g) || []) { if (/[a-z]/.test(w)) { f.add(h('w' + w)); if (w.length > 4) f.add(h('s' + w.slice(0, 4))); } else for (let n = 1; n <= 2; n++) for (let i = 0; i + n <= w.length; i++) f.add(h(w.slice(i, i + n))); } for (let i = 0; i + 1 < en.length; i++) f.add(h(en[i] + ' ' + en[i + 1]));
+    const c = names.filter(n => I[n].test(q)), all = [...c, ...c.flatMap((a, i) => c.slice(i + 1).map(b => a + b)), '@' + cat], n = 1 / Math.sqrt(f.size || 1), m = 1 / Math.sqrt(all.length); return [...[...f].map(k => [k, n]), ...all.map(k => [h('#' + k), m])]; }; };
+const odds = (f, W, B) => { const s = B.slice(), C = B.length; for (const [k, v] of f) for (let c = 0; c < C; c++) s[c] += W[k * C + c] * v; const top = Math.max(...s), e = s.map(v => Math.exp(v - top)), sum = e.reduce((a, v) => a + v); return e.map(v => v / sum); };
+const parts = make(SIZE, IDEAS), words = ['coffee', 'car'].flatMap(cat => API[cat].kbFor('').flatMap(e => [...e.kw.split('|'), e.zh[0], e.en[0]].map(k => [cat, k.replace(/\+/g, ' ')])));
+const rows = [...read(at('tools/sense-data.txt')).map(x => ({ ...x, y: KINDS.indexOf(kindOf(x)) })).filter(x => x.y >= 0).map(x => [parts(M.plain(x.q), x.cat), x.y, 1]), ...words.map(([cat, q]) => [parts(M.plain(q), cat), 0, .3])];
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, w = new Float64Array(SIZE * C), g = new Float64Array(SIZE * C).fill(1e-6), b = Array(C).fill(0);
+for (let e = 0; e < 20; e++) {
+  for (let i = rows.length - 1; i > 0; i--) { const j = rnd() * (i + 1) | 0; [rows[i], rows[j]] = [rows[j], rows[i]]; }
+  for (const [f, y, much] of rows) { const p = odds(f, w, b); for (let c = 0; c < C; c++) { const d = (p[c] - (c === y ? 1 : 0)) * much; b[c] -= .05 * d; for (const [k, v] of f) { const i = k * C + c, z = d * v + 2e-6 * w[i]; g[i] += z * z; w[i] -= .25 * z / Math.sqrt(g[i]); } } }
 }
-const top = w.reduce((m, v) => Math.max(m, Math.abs(v)), 0), small = Int8Array.from(w, v => Math.round(v / top * 127));
-fs.writeFileSync(at('app/sense.js'), `// Written by tools/sense.js, do not edit. A small model that guesses whether a question could be about something dangerous. It runs here in
-// the page and sends nothing. It only brings the danger choices forward: the rules in risk.js still decide what stops the reader.
+// Only the strongest weights are kept, as pairs of bytes: how many places to skip, then the weight.
+const size = Array.from(w, Math.abs).sort((x, y) => y - x), top = size[0], bytes = []; let gap = 0;
+w.forEach(v => { const n = Math.abs(v) < size[KEEP] ? 0 : Math.round(v / top * 127); if (!n) { gap++; return; } while (gap > 254) { bytes.push(255, 0); gap -= 255; } bytes.push(gap, n & 255); gap = 0; });
+fs.writeFileSync(at('app/sense.js'), `// Written by tools/sense.js, do not edit. A small model that guesses whether a question could be about something dangerous, and which danger. It
+// runs here in the page and sends nothing. The rules in risk.js come first. What the model is sure of is shown as a guess that the reader can wave aside.
 (function (root) {
-  const LIMIT = ${LIMIT}, BASE = ${b.toFixed(5)}, STEP = ${(top / 127).toFixed(6)}, SIZE = ${N}, M = typeof module !== 'undefined' ? require('./match.js') : root.AtlasMatch;
-  const W = Int8Array.from(atob('${Buffer.from(small.buffer).toString('base64')}'), c => c.charCodeAt(0));
-  const parts = (${make})(SIZE);
-  function score(question) { const f = parts(M.plain(question)), n = 1 / Math.sqrt(f.length || 1); let s = BASE; for (const k of f) s += STEP * W[k] * n; return 1 / (1 + Math.exp(-s)); }
-  const api = { score, wary: q => !!(q || '').trim() && score(q) >= LIMIT };
+  // From LIMIT on the page asks about danger first, from SURE on it opens the warning of that kind.
+  const LIMIT = .1, SURE = .6, KINDS = ${JSON.stringify(KINDS)}, B = [${b.map(v => v.toFixed(4))}], STEP = ${(top / 127).toFixed(6)}, SIZE = ${SIZE}, M = typeof module !== 'undefined' ? require('./match.js') : root.AtlasMatch;
+  const IDEAS = {
+${Object.entries(IDEAS).map(([k, v]) => `    ${k}: ${v}`).join(',\n')}
+  };
+  const W = new Float32Array(SIZE * KINDS.length), raw = atob('${Buffer.from(bytes).toString('base64')}'); for (let i = 0, at = 0; i < raw.length; i += 2) { at += raw.charCodeAt(i); const v = raw.charCodeAt(i + 1); if (v) W[at++] = STEP * (v > 127 ? v - 256 : v); }
+  const parts = (${make})(SIZE, IDEAS);
+  const odds = ${odds};
+  const all = (q, cat) => odds(parts(M.plain(q), cat), W, B), said = q => !!(q || '').trim(), score = (q, cat) => 1 - all(q, cat)[0];
+  // The kind of danger, or null when it is not sure enough.
+  function kind(q, cat) { if (!said(q)) return null; const p = all(q, cat); let k = 1; for (let i = 2; i < p.length; i++) if (p[i] > p[k]) k = i; return p[k] >= SURE ? KINDS[k] : null; }
+  const api = { score, kind, wary: (q, cat) => said(q) && score(q, cat) >= LIMIT };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasSense = api;
 })(typeof self !== 'undefined' ? self : this);
 `);
-console.log('app/sense.js', fs.statSync(at('app/sense.js')).size, 'bytes,', data.length, 'sentences and search words');
+console.log('app/sense.js', fs.statSync(at('app/sense.js')).size, 'bytes,', rows.length, 'sentences and search words');
