@@ -13,6 +13,7 @@
   const wave = (x, y, w, h, k = 'water') => p(`M${x} ${y}q${w / 4}-5 ${w / 2} 0t${w / 2} 0v${h}h${-w}z`, k), ground = (y = 98) => p(`M12 ${y}H228`, 'th');
   const wheel = (x, y, q = 14) => c(x, y, q, 'dark') + c(x, y, q * .52) + c(x, y, 1.500, 'dark');
   const car = (x, y, z = 1, k = 'b') => g(x, y, p('M2 30V20Q3 15 12 14L26 3Q28 1 32 1H56Q60 1 63 4L74 14L88 17Q93 18 93 24V30z', k) + p('M22 14L30 6H42V14zM47 14V6H56L64 14z', 'glass') + wheel(22, 30, 8.500) + wheel(72, 30, 8.500), z);
+  const shield = (k = 'glass') => p('M40 88Q50 24 120 20Q190 24 200 88Q120 74 40 88z', k);
   const batt = (x, y) => r(x, y, 56, 34) + r(x + 7, y - 6, 9, 6, 1, 'red') + r(x + 40, y - 6, 9, 6, 1, 'dark') + t(x + 12, y + 20, '+', 17) + t(x + 44, y + 19, '−', 17), num = (x, y, n) => c(x, y, 9, 'act') + t(x, y + 4.500, n, 12, 'inv');
   const group = (x, y) => r(x - 28, y, 56, 16, 4) + r(x - 23, y + 16, 46, 10, 2, 'mid'), porta = (x, y) => p(`M${x - 24} ${y}h48l-4 14h-40z`, 'b') + p(`M${x - 5} ${y + 14}v7M${x + 5} ${y + 14}v7`) + r(x + 23, y + 2, 44, 9, 4, 'dark');
   const cup = (x, y) => p(`M${x - 13} ${y}h26l-3 18h-20z`) + p(`M${x + 12} ${y + 4}q9 0 7 6t-9 4`), bowl = (x, y, w = 60) => p(`M${x - w / 2} ${y}h${w}q-3 26-16 26h${32 - w}q-13 0-16-26z`), tankBox = (x, y, lvl) => r(x, y, 58, 74, 5) + wave(x + 3, y + lvl, 52, 71 - lvl);
@@ -216,6 +217,15 @@
     wiperswap: () => p('M44 20L112 56', 'thick') + p('M112 56q12 4 8 14t-14 4', 'l') + r(74, 74, 118, 9, 3, 'dark') + r(118, 60, 28, 14, 3, 'act') + arrow(170, 60, 206, 60) + p('M74 86H192', 'th'),
     wiperfit: () => p('M44 20L118 54', 'thick') + r(74, 70, 118, 9, 3, 'dark') + r(112, 54, 28, 16, 3, 'act') + arrow(210, 62, 150, 62) + t(180, 44, 'click', 14, 'v'),
     wiperban: () => p('M24 94Q120 74 216 94', 'thick') + p('M70 86L110 18', 'thick') + p('M124 24Q150 40 144 74M136 66l8 9 7-10', 'warnl') + p('M140 82l-10-10M150 82l8-14M146 80l2-14', 'l') + ban(190, 38, 20),
+    // The windshield from the front: cleaning it, and what water does on it
+    glassin: () => shield() + p('M112 34q10 0 16 0l-3 9h-10z', 'dark') + cloth(140, 58) + p('M66 62h52M108 55l10 7-10 7', 'go') + p('M36 98Q120 80 204 98', 'thick'),
+    glassout: () => shield() + cloth(150, 40) + bottle(28, 34) + p('M66 66q22-26 60-24', 'go'),
+    glasswater: () => shield() + p('M176 6v10M176 22v8M160 8v10M192 8v10', 'flow') + drop(80, 52, .8) + drop(98, 66, .8) + p('M128 40q10 20 2 42M148 40q10 20 2 42M166 44q8 18 4 38', 'flow') + p('M118 28V84', 'th'),
+    glassbeads: () => shield() + [[74, 50], [92, 36], [100, 62], [122, 48], [140, 34], [146, 64], [166, 50], [80, 74], [126, 76], [172, 72]].map(q => drop(q[0], q[1], .8)).join(''),
+    glasssheet: () => shield('water') + p('M76 44q10 16 2 30M106 36q10 20 2 38M136 36q10 20 2 38M164 44q8 14 3 28', 'w') + yes(212, 26),
+    glasspolish: () => shield() + drop(66, 66, .7) + drop(80, 46, .7) + cloth(100, 50) + turn(120, 56, 26) + r(196, 44, 26, 44, 6, 'act') + r(202, 36, 14, 9, 2, 'dark'),
+    glasspits: () => shield() + [[80, 48], [96, 66], [112, 40], [124, 60], [152, 44], [166, 66], [90, 78], [140, 74]].map(q => c(q[0], q[1], 1.800, 'dark')).join('') + c(138, 52, 22, 'glass') + p('M154 68l20 22', 'thick') + p('M130 48l5 5M144 56l4-4M134 60h.1', 'l'),
+    nightglare: () => shield('dark') + c(92, 58, 7, 'lit') + c(116, 58, 7, 'lit') + p('M92 44V34M80 50l-8-6M80 66l-8 6M116 44V34M128 50l8-6M128 66l8 6M92 72v8M116 72v8', 'litl') + p('M150 86Q160 60 156 40', 'go') + p('M150 48l6-9 6 9', 'go'),
     spray: () => p('M20 94Q120 74 220 94', 'thick') + p('M60 86L160 44', 'thick') + p('M112 84q-10-30-40-40M118 82q0-34 4-52M126 84q14-26 40-32', 'flow'),
     washerfill: () => c(70, 54, 32, 'dark') + p('M52 66q18-14 36 0zM62 52q-4-10-10-12M70 50V34M78 52q4-10 10-12', 'w') + bottle(142, 26, 'water') + arrow(136, 30, 106, 30) + drop(200, 56, 1.300),
     cold: () => bottle(56, 26, 'water') + p('M160 20v68M130 37l60 34M190 37l-60 34M150 26l10 8 10-8M150 82l10-8 10 8', 'flow'),
@@ -283,6 +293,7 @@
     ['coffee', 'pry', /^用竹签清掉/, /seal/], ['coffee', 'soapwash', /温肥皂水/, /seal/], ['coffee', 'worn', /取出旧密封圈/, /seal/], ['coffee', 'gasket', /^装回分水网/, /seal/], ['coffee', 'atwand', /^热水棒在滴/, /wanddrip/], ['coffee', 'purge', /让热水全部流完/, /wanddrip/],
     // --- never show the thing the words forbid
     ['coffee', 'badsocket', /不要换到没有漏电/], ['car', 'tow', /^漏水、风扇不转/], ['car', 'nocold', /不要用最冷/], ['car', 'fumes', /持续有汽油味/], ['coffee', 'attach', /必须配专用的喷嘴配件/],
+    ['car', 'nightglare', /^正在开车/, /glare/], ['car', 'glassin', /玻璃内侧/, /glare/], ['car', 'glassout', /洗外侧/, /glare/], ['car', 'glasswater', /清水怎么流/, /glare/], ['car', 'glasspolish', /去油膜膏/, /glare/], ['car', 'glasspits', /麻点/, /glare/],
     ['car', 'fumes', /^停着的车有汽油味/, /thirsty/], ['car', 'millamp', /^发动机故障灯亮/, /thirsty/], ['car', 'tirecheck', /^停车 3 小时/, /thirsty/], ['car', 'roofload', /车顶/, /thirsty/], ['car', 'fastdrive', /急加速/, /thirsty/], ['car', 'hotwheel', /一个车轮特别热/, /thirsty/], ['car', 'tripcalc', /里程清零/, /thirsty/], ['car', 'call', /维修店/, /thirsty/],
     ['car', 'hotcap', /不要打开副水箱盖/], ['car', 'nospill', /不要把玻璃水洒到/], ['car', 'chargelook', /有异物就不要充电/], ['car', 'nodrive', /不要继续赶路/], ['car', 'tow', /^再次过热/],
     ['car', 'dimlights', /^看车内灯和大灯/], ['coffee', 'groupbrush', /^清洁(冲煮头和)?分水网|^清洁冲煮头/],

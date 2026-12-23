@@ -92,6 +92,7 @@
       shift: [r(40, 6, 40, 88, 10) + ['P', 'R', 'N', 'D'].map((s, i) => (i ? '' : c(60, 20, 10, 'red')) + t(60, 25 + i * 20, s, 14, i ? 't' : 'inv')).join('') + bad(100, 22), r(40, 6, 40, 88, 10) + ['P', 'R', 'N', 'D'].map((s, i) => (i === 3 ? c(60, 80, 10, 'act') : '') + t(60, 25 + i * 20, s, 14, i === 3 ? 'inv' : 't')).join('') + arrow(98, 24, 98, 80), '踩住刹车就能换挡', 'It shifts with your foot on the brake'],
       acwarm: [air('redl', 3), air('flow', 3), '出风口吹出冷风', 'Cold air from the vents'],
       cabinfilter: [air('go', 1) + bad(98, 50), air('go', 3), '风量恢复，没有异味', 'Strong airflow and no smell'],
+      glare: [glass(c(44, 50, 6, 'lit') + c(66, 50, 6, 'lit') + p('M44 38V30M34 44l-7-5M34 58l-7 5M66 38V30M76 44l7-5M76 58l7 5', 'litl') + p('M30 72q12-6 24 0t24 0 18 0', 'th')), glass(c(48, 52, 4, 'lit') + c(64, 52, 4, 'lit') + yes(88, 60)), '下雨晚上，对面车灯只是两个亮点，路看得清', 'On a rainy night, oncoming lights are just two bright dots and you can see the road'],
       foggy: [glass(p('M34 70q-8-10 0-20t0-14M54 72q-8-12 0-22t0-20M76 72q-8-12 0-22t0-20', 'th') + p('M30 60q30-14 60 0', 'w3')), glass(yes(60, 52)), '玻璃清楚，能看清路', 'The glass is clear'],
       leaks: [car(12, 34, 1) + p('M26 88q16-9 40-5t28 4-26 8-50-7z', 'cool') + drop(52, 76, .6, 'cool'), car(12, 34, 1) + p('M4 74H116', 'th') + yes(60, 88), '修好后，地上不再有新的液体', 'After repair, no new fluid on the ground'],
       enginenoise: [auto + p('M8 34q-6 8 0 16M96 28q8 10 0 22M106 20q12 16 0 36', 'redl'), auto + yes(60, 26), '声音恢复平常', 'It sounds normal again'],

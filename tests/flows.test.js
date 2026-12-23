@@ -86,6 +86,13 @@ for (const { id: m } of CAR.MODELS) {
 }
 ok(['modely', 'r1s'].every(m => !/发动机|故障灯|engine/.test(JSON.stringify(F.flowOf(m, 'vibration').nodes))), 'engine advice on an electric car');
 ok(own('silverado', 'brakenoise', 'life') && !own('f150', 'brakenoise', 'life') && own('ram1500', 'vibration', 'rust') && !own('camry', 'pull', 'dry') && own('elantra', 'pull', 'dry'), 'a step another car gives');
+// Cars: glass that smears in the rain. Every car, and no polishing compound where the maker rules out abrasives on glass.
+for (const { id: m } of CAR.MODELS) {
+  const f = F.flowOf(m, 'glare'); ok(f, m, 'glass check'); if (!f) continue; const end = a => F.walk(f, a).at, wet = ['inner', 'no'], gentle = F.whyOf(f, 'film').some(w => w.id === 'glare.gentle');
+  ok(end([['inner', 'yes']]) === 'solved' && end([wet, ['water', 'beads']]) === 'film' && end([wet, ['water', 'sheet']]) === 'blades' && end([wet, ['water', 'sheet'], ['blades', 'yes']]) === 'goto:wipers' && end([wet, ['water', 'beads'], ['film', 'no']]) === 'hand', m, 'order of the glass check');
+  ok(/compound made for/.test(f.nodes.film.en[0]) === !gentle && /check that your manual allows it/.test(f.nodes.film.en[1]) === !gentle, m, 'compound on glass');
+}
+const noRub = CAR.MODELS.filter(m => F.whyOf(F.flowOf(m.id, 'glare'), 'film').some(w => w.id === 'glare.gentle')).map(m => m.id); ok(noRub.length === 17 && ['silverado', 'f150', 'ram1500', 'modely', 'prius'].every(m => noRub.includes(m)), 'cars whose maker rules out abrasives on glass', noRub.join());
 // Cars: uses more fuel. Every car with an engine, no electric one. A leak ends in the warning at once, a stuck brake in a tow, and "not sure" is never waved past either.
 for (const { id: m, ev, hev } of CAR.MODELS) {
   const f = F.flowOf(m, 'thirsty'), kb = CAR.kbFor(m); ok(!!f === !ev && kb.some(e => e.id === 'thirsty') === !ev, m, 'fuel use check'); if (!f) continue;
