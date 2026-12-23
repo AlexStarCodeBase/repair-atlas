@@ -348,7 +348,7 @@
   function drawGuide(o, f, go, back) {
     const w = F.walk(f, st.trail); st.trail = w.trail;
     const n = f.nodes[w.at], d = n[st.lang], g = t('guide'), S = A().S, why = F.whyOf(f, w.at), list = n.list && KB().find(e => e.id === n.list);
-    const HALT = { stop: 'wet', trip: 'trip', tow: 'tow', danger: null };
+    const HALT = { stop: 'wet', trip: 'trip', tow: 'tow', gas: 'fuel', danger: null };
     const pick = a => a[3] in HALT ? () => { if (take()) showStop(); else { st.trail = [...st.trail, [w.at, a[0]]]; halt(st.cat, HALT[a[3]]); showStop(); } } : a[3].startsWith('goto:') ? () => { openEntry(a[3].slice(5)); const s = document.querySelector('.step-card'); s && s.focus({ preventScroll: true }); } : go(() => { keepView(st.trail.length + 1); st.trail = [...st.trail, [w.at, a[0]]]; if (['solved', 'hand'].includes(a[3])) st.view = a[3]; });
     const goal = n.kind === 'do' && L.look(st.cat, seen(st.cat, st.id), true);
     o.append(...[el('div', { className: 'step-card', tabIndex: -1 }, n.shots ? null : el('div', { className: 'show' + (goal ? ' two' : '') }, el('div', { className: 'pic', ariaHidden: 'true' }, el('template', { innerHTML: X.draw(n.pic, d[0]) }).content.firstChild), goal ? el('div', { className: 'pic goal', ariaHidden: 'true' }, shot(st.cat, st.id, true), el('b', { textContent: t('done') })) : null),

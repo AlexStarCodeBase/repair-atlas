@@ -3,7 +3,7 @@
 // part; tests and tools/coverage.js use the rest to look for broken links and to say how far each model is covered.
 (function (root) {
   const F = typeof module !== 'undefined' ? require('./cars-flows.js') : root.AtlasFlows, R = typeof module !== 'undefined' ? require('./relations.js') : root.AtlasLinks;
-  const ENDS = ['solved', 'hand', 'stop', 'trip', 'tow', 'danger'];
+  const ENDS = ['solved', 'hand', 'stop', 'trip', 'tow', 'gas', 'danger'];
   const flowsOf = model => Object.keys(F.FLOWS).filter(k => k.startsWith(model + '/')).map(k => k.slice(model.length + 1)).filter(id => F.flowOf(model, id));
   // What the sources say about one part of one model: the links, the checks that look at it and the problems that show there.
   function part(model, id) {

@@ -169,6 +169,11 @@
     // The tire light: steady on the left, flashing first on the right.
     tirelamp: () => { const l = (x, k) => g(x, 40, p('M-13-20Q-28 0-14 14H14Q28 0 13-20M0-14V4M0 10v.01', k)); return r(12, 10, 98, 72, 10, 'dark') + l(61, 'litl') + r(130, 10, 98, 72, 10, 'dark') + l(179, 'litl') + p('M146 24l-6-6M142 40h-8M212 24l6-6M216 40h8M146 58l-6 6M212 58l6 6', 'litl') + p('M34 98H88', 'litl') + p('M140 98h10M158 98h10M176 98h10M194 98h24', 'litl'); },
     // Measure, then compare with the label in the door opening.
+    shorttrip: () => ground(94) + g(34, 62, p('M-20 0L0-18 20 0M-14-4V30H14V-4')) + car(66, 52, .8) + arrow(150, 74, 172, 74) + r(180, 50, 36, 42, 3) + r(186, 58, 10, 10, 1, 'glass') + r(200, 58, 10, 10, 1, 'glass') + p('M112 10v32M98 18l28 16M126 18l-28 16', 'flow'),
+    roofload: () => ground(96) + car(62, 48, 1.250) + r(94, 30, 54, 16, 5, 'act') + p('M100 46v4M142 46v4', 'thick') + p('M226 22h-52q-9 0-9 8M226 38h-48M226 54h-40', 'flow'),
+    fastdrive: () => gauge(56, 48, 34, 62) + car(122, 40, 1.050) + p('M104 48h12M98 60h16M104 72h12', 'go') + ground(80),
+    hotwheel: () => ground(96) + wheel(62, 62, 32) + p('M96 40q10-8 0-16t0-16M112 48q10-8 0-16t0-16M28 40q-10-8 0-16t0-16', 'redl') + c(62, 62, 17, 'red') + g(176, 60, p('M-6 26V-14q0-6 5-6t5 6V2q5-6 9 0 5-4 9 2 5-2 6 4v12q0 12-10 12h-10q-6 0-14-6z')) + ban(182, 62, 36),
+    tripcalc: s => r(18, 24, 32, 62, 4, 'mid') + r(24, 32, 20, 14, 2, 'glass') + p('M50 40h7q7 0 7 9v18', 'thick') + (zh => t(104, 50, zh ? 'L' : 'miles', 17, 'v') + p('M84 60h40', 'thick') + t(104, 82, zh ? 'km' : 'gal', 17, 'v') + (zh ? t(147, 66, '× 100', 13) : ''))(/[\u4e00-\u9fff]/.test(s)) + r(172, 34, 56, 44, 8, 'dark') + t(200, 60, '0.0', 18, 'inv') + t(200, 72, 'TRIP', 8, 'inv'),
     tirecheck: () => c(44, 54, 30, 'dark') + c(44, 54, 15) + p('M74 54h12', 'thick') + gauge(104, 48, 19, 10) + t(104, 86, 'psi', 12, 'v') + t(136, 60, '=', 20) + p('M156 98V40Q160 8 186 8H226V98z') + p('M166 44Q168 18 188 18H216V44z', 'glass') + p('M164 58h12', 'thick') + r(186, 56, 36, 26, 3, 'lit') + t(204, 74, 'psi', 14),
     inflate: () => c(60, 54, 38, 'dark') + c(60, 54, 19) + p('M97 62h18q14 0 14 14t16 14', 'thick') + r(146, 60, 60, 34, 6) + gauge(176, 34, 22, 20) + p('M176 56v5') + arrow(136, 48, 108, 48),
     tpmsset: () => r(28, 12, 128, 80, 8, 'dark') + r(36, 20, 112, 64, 3, 'glass') + car(56, 38, .8) + p('M52 32v8M122 32v8M52 66v8M122 66v8', 'thick') + r(172, 34, 48, 28, 8, 'act') + p('M188 48l6 6 11-12', 'w') + p('M196 98V74M188 82l8-8 8 8', 'go'),
@@ -278,6 +283,7 @@
     ['coffee', 'pry', /^用竹签清掉/, /seal/], ['coffee', 'soapwash', /温肥皂水/, /seal/], ['coffee', 'worn', /取出旧密封圈/, /seal/], ['coffee', 'gasket', /^装回分水网/, /seal/], ['coffee', 'atwand', /^热水棒在滴/, /wanddrip/], ['coffee', 'purge', /让热水全部流完/, /wanddrip/],
     // --- never show the thing the words forbid
     ['coffee', 'badsocket', /不要换到没有漏电/], ['car', 'tow', /^漏水、风扇不转/], ['car', 'nocold', /不要用最冷/], ['car', 'fumes', /持续有汽油味/], ['coffee', 'attach', /必须配专用的喷嘴配件/],
+    ['car', 'fumes', /^停着的车有汽油味/, /thirsty/], ['car', 'millamp', /^发动机故障灯亮/, /thirsty/], ['car', 'tirecheck', /^停车 3 小时/, /thirsty/], ['car', 'roofload', /车顶/, /thirsty/], ['car', 'fastdrive', /急加速/, /thirsty/], ['car', 'hotwheel', /一个车轮特别热/, /thirsty/], ['car', 'tripcalc', /里程清零/, /thirsty/], ['car', 'call', /维修店/, /thirsty/],
     ['car', 'hotcap', /不要打开副水箱盖/], ['car', 'nospill', /不要把玻璃水洒到/], ['car', 'chargelook', /有异物就不要充电/], ['car', 'nodrive', /不要继续赶路/], ['car', 'tow', /^再次过热/],
     ['car', 'dimlights', /^看车内灯和大灯/], ['coffee', 'groupbrush', /^清洁(冲煮头和)?分水网|^清洁冲煮头/],
     // --- hybrids and electric cars with a start button
