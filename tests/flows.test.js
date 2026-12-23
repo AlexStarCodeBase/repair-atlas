@@ -17,7 +17,7 @@ for (const [key, f] of [...Object.entries(F.FLOWS), ...Object.entries(F.COMMON).
     ok(!/拆下分水网|打开机器|电磁阀|solenoid/.test(JSON.stringify([x.zh, x.en])), k, 'asks for something the manual does not give owners');
   }
   const go = (at, trail) => {
-    if (!f.nodes[at]) { paths++; const w = F.walk(f, trail); ok(w.at === at && w.trail.length === trail.length, 'walk', trail); for (const L of [0, 1]) { const x = F.facts(f, trail, L); ok(x.seen.length + x.tried.length === trail.length && !/undefined/.test(JSON.stringify(x)), 'facts', trail); ok(at !== 'solved' || x.tried.length, 'fixed with nothing tried', trail); } return; }
+    if (!f.nodes[at]) { paths++; const w = F.walk(f, trail); ok(w.at === at && w.trail.length === trail.length, 'walk', trail); for (const L of [0, 1]) { const x = F.facts(f, trail, L); ok(x.seen.length + x.tried.length + x.skipped.length === trail.length && x.skipped.length === trail.filter(t => t[1] === 'cannot').length && !/undefined/.test(JSON.stringify(x)), 'facts', trail); ok(at !== 'solved' || x.tried.length, 'fixed with nothing tried', trail); } return; }
     used.add(at); if (trail.some(t => t[0] === at)) return ok(false, 'loop', at, trail);
     for (const o of f.nodes[at].to) go(o[3], [...trail, [at, o[0]]]);
   };
@@ -26,6 +26,9 @@ for (const [key, f] of [...Object.entries(F.FLOWS), ...Object.entries(F.COMMON).
 // Without a model, what the reader sees decides the next step, and nothing but something tried can end as fixed.
 const g0 = F.flowOf('', 'noflow'), s0 = F.flowOf('', 'nostart'); ok(g0.nodes[g0.start].to.length === 4 && F.walk(g0, [['where', 'group']]).at === 'bare' && F.walk(g0, [['where', 'wand']]).at === 'goto:steam' && F.walk(g0, [['where', 'both']]).at === 'tank', 'where the water is missing');
 ok(F.walk(s0, [['turns', 'no'], ['park', 'no'], ['look', 'dim']]).at === 'jump' && F.walk(s0, [['turns', 'no'], ['park', 'no'], ['look', 'unsure']]).at === 'key' && F.walk(s0, [['turns', 'turns']]).at === 'fuel', 'dim lights lead to the battery');
+// What was not done is never listed as tried, and a step with its own words for that does not get a second button for it.
+const nj = F.facts(s0, [['turns', 'no'], ['park', 'no'], ['look', 'dim'], ['jump', 'cannot']], 0); ok(nj.tried.length === 1 && /启动键/.test(nj.tried[0][0]) && nj.skipped.length === 1 && /搭电/.test(nj.skipped[0]) && /电瓶/.test(nj.maybe) && !F.canSkip(s0.nodes.jump) && F.canSkip(s0.nodes.park), 'a jump-start that was not done', nj);
+for (const [k, f] of [...Object.entries(F.FLOWS), ['/nostart', s0]]) for (const n of Object.values(f.nodes)) for (const o of n.to) ok(o[0] !== 'cannot' || n.kind === 'do' && !/充不进|换了/.test(o[1]), k, '"cannot" is only for a step that was not done', o);
 // Waiting for the pressure to drop is said before taking the portafilter off, never after it.
 for (const [k, f] of [...Object.entries(F.FLOWS), ['/noflow', g0]]) for (const n of Object.values(f.nodes)) { const at = n.zh.join('').search(/取下手柄/), w = n.zh.join('').search(/等 1–2 分钟/); ok(at < 0 || w < 0 || w < at, k, 'waiting comes after the action', n.zh); const e = n.en.join(' '), a = e.search(/(take|ease) the portafilter off/i), b = e.search(/wait 1–2 minutes/i); ok(a < 0 || b < 0 || b < a, k, 'waiting comes after the action', n.en); }
 // A changed answer drops what depended on it.
