@@ -10,7 +10,7 @@ const IS = [['拔掉电源，等一分钟后再插上开机。', 'off'], ['不�
 for (const [s, k] of IS) { n++; if (S.icon(s) !== k) no(s, 'want', k, 'got', S.icon(s)); }
 const PART = [['car', '记住正负极朝向，装入钥匙的新电池。', 'key'], ['coffee', '关机、拔电并完全放凉，再检查密封圈。', 'gasket'], ['car', '用手把螺母拧到贴合。', 'tire']];
 for (const [c, s, p] of PART) { n++; const K = c === 'car' ? A : C, g = S.part(s, c, K.partsOf(null)); if (g !== p) no(s, 'want', p, 'got', g); }
-for (const [s, own] of [['松开卡扣或螺丝，抬起盖子，取出滤芯。', 'airfilter'], ['打开滤芯盖，取出旧滤芯。', 'cabin'], ['松开滤芯盖的锁扣，拉出滤芯盒。', 'cabin']]) { n++; const g = S.part(s, 'car', A.partsOf(null), [own]); if (g !== own) no(s, 'want', own, 'got', g); }
+for (const [s, own] of [['松开卡扣或螺丝，抬起盖子，取出滤芯。', 'airfilter'], ['打开滤芯盖，取出旧滤芯。', 'cabin'], ['用湿布加玻璃水擦干净挡风玻璃和胶条。', 'wiper'], ['轻轻放回，喷玻璃水试刮一次。', 'wiper'], ['松开滤芯盖的锁扣，拉出滤芯盒。', 'cabin']]) { n++; const g = S.part(s, 'car', A.partsOf(null), [own]); if (g !== own) no(s, 'want', own, 'got', g); }
 for (const [s, own, want] of [['马上停止研磨，拔掉电源。', 'grinder', 'grinder'], ['同时按一下“单杯”和“蒸汽”键关机，拔掉电源。', 'board', 'panel']]) { n++; const g = S.part(s, 'coffee', C.partsOf(C.modelOf('bes870')), [own]); if (g !== want) no(s, 'want', want, 'got', g); }
 n++; if (S.cut('不要打开热的水箱盖。')[0].kind !== 'ban' || S.cut('Never open a hot cap.')[0].kind !== 'ban') no('a warning is not marked');
 console.log(n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);
