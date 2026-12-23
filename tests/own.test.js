@@ -1,0 +1,23 @@
+// node tests/own.test.js — steps that give a car's own manual (cars-own.js, cars-fuses.js): the words, the page and the way out fit together.
+const F = require('../app/cars-flows.js'), C = require('../app/cars-models.js'), { FUSES, WHAT, STEP } = require('../app/cars-fuses.js'); require('../app/sorts.js');
+let n = 0, bad = 0; const ok = (c, ...x) => { n++; if (!c) { bad++; console.log('FAIL', ...x); } };
+const mans = new Set(C.MODELS.map(m => (F.FLOWS[m.id + '/tpms'] || { manual: m.man }).manual));
+for (const [man, f] of Object.entries(FUSES)) {
+  ok(mans.has(man), man, 'no car has this manual');
+  for (const [k, b] of Object.entries(f.box)) ok(b.length === 3 && /[一-龥]/.test(b[0]) && !/[一-龥]/.test(b[1]) && b[2], man, k, 'box');
+  for (const [k, v] of Object.entries(f)) if (!['box', 'shop', 'off', 'print'].includes(k)) ok(WHAT[k] && f.box[v[0]] && v[1].split(';').every(x => /^\s*(|L|R|LH|RH|D|P|F|B|BL|BR)\|[^|]+\|(\d+(\.\d+)?)?$/.test(x)), man, k, 'circuit', v);
+  ok((f.shop || []).every(c => f[c]), man, 'a circuit left to a dealer is not listed');
+}
+const used = new Set();
+for (const m of C.MODELS) for (const [step, c] of Object.entries(STEP)) {
+  const [id, k] = step.split('/'), f = F.flowOf(m.id, id), x = f && f.nodes[k], own = f && FUSES[f.manual]; if (!own) { ok(!x || /保险丝/.test(x.zh[0]), m.id, step); continue; }
+  if (!x) { ok(C.kbFor(m.id).every(e => e.id !== id || e.own), m.id, step, 'the fuse step is missing'); continue; }
+  used.add(step); const w = F.whyOf(f, k), shop = c && own[c] && (own.shop || []).includes(c);
+  ok(w.length && w.every(x => !x.general && x.src), m.id, step, 'the reason is not from this car\'s manual'); ok(!c || !own[c] || own[c][1].split(';').every(s => x.zh[0].includes(s.split('|')[1]) && x.en[0].includes(s.split('|')[1])), m.id, step, 'the fuse is not named');
+  // A fuse the manual leaves to a dealer is only looked at: nothing there can end as fixed.
+  ok(x.to.some(o => o[3] === 'solved') === !shop && (!shop || /维修店更换/.test(x.zh[1])), m.id, step, 'who changes it');
+  // Next to a high-voltage battery the orange cables are named every time.
+  ok(!(m.ev || m.hev) || /橙色/.test(x.zh[1]) && /orange/.test(x.en[1]), m.id, step, 'high voltage'); ok(!own.off || !/引擎盖|后备箱/.test(x.zh[1]) || /断开电瓶/.test(x.zh[1]), m.id, step, 'battery first');
+}
+ok(Object.keys(STEP).every(s => used.has(s)), 'a step in the list that no car has', Object.keys(STEP).filter(s => !used.has(s)).join());
+console.log(n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);

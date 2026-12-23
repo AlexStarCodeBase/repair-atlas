@@ -3,7 +3,7 @@
 // The facts are those of the plain answers. A model with an answer of its own to a problem (e.own) keeps that answer. The reasons are in relations.js.
 (function (root) {
   const node = typeof module !== 'undefined', F = node ? require('./cars-flows.js') : root.AtlasFlows;
-  const C = node ? require('./cars-models.js') : root.CarAtlas, A = node ? require('./pod-models.js') : root.Atlas, R = node ? require('./relations.js') : root.AtlasLinks;
+  const C = node ? require('./cars-models.js') : root.CarAtlas, A = node ? require('./pod-models.js') : root.Atlas, R = node ? require('./relations.js') : root.AtlasLinks, OWN = node ? require('./cars-own.js') : root.CarsOwn;
   const DUNNO = ['unsure', '不确定', 'Not sure'], CANNOT = (zh = '没做，或做不了', en = 'Not done, or cannot do it') => ['cannot', zh, en];
   const yes = (zh = '是', en = 'Yes') => ['yes', zh, en], no = (zh = '不是', en = 'No') => ['no', zh, en], to = (a, next, zh, en, all) => zh === undefined ? [...a, next] : [...a, next, zh && (all ? [zh, en, all] : [zh, en])];
   // ask = look, do = try. words = [中文, 中文, English, English]: the question or the action, then one line of help.
@@ -136,7 +136,7 @@
     }),
     window: o => flow(['body', '车窗不动', 'Window stuck here'], 'which', {
       which: four('body', ['glass.lock', 'glass.fuse'], ['哪些车窗有问题？', '手不要伸进玻璃缝。', 'Which windows have the problem?', 'Keep your hands out of the gap.'],
-        [to(['seats', '乘客座的开关都不管用', 'The passenger switches do nothing'], 'lock'), to(['many', '几扇窗都不动', 'Several windows are dead'], o.fuse ? 'goto:fuse' : 'hand', '保险丝可能断了', 'a blown fuse'), to(['touch', '能动，但不能一键升降', 'It moves, but one-touch is lost'], 'teach'), to(['unsure', '只有一扇，或不确定', 'Just one, or not sure'], 'lock')], ['winlock', 'fusebox', 'winset', 'look']),
+        [to(['seats', '乘客座的开关都不管用', 'The passenger switches do nothing'], 'lock'), to(['many', '几扇窗都不动', 'Several windows are dead'], o.box ? 'blown' : o.fuse ? 'goto:fuse' : 'hand', '保险丝可能断了', 'a blown fuse'), to(['touch', '能动，但不能一键升降', 'It moves, but one-touch is lost'], 'teach'), to(['unsure', '只有一扇，或不确定', 'Just one, or not sure'], 'lock')], ['winlock', 'fusebox', 'winset', 'look']),
       lock: act('body', 'winlock', 'glass.lock', ['按一下驾驶座车门上的车窗锁按键，再试那扇窗自己的开关。', '按键上多半画着一扇打叉的车窗。', 'Press the window lock button on the driver\'s door once, then try that window\'s own switch.', 'The button usually shows a crossed-out window.'],
         [to(FIXED, 'solved', '车窗锁按键被按下了', 'the window lock was on'), to(STILL, 'both', null)]),
       both: ask('body', 'winboth', 'glass.switch', ['用驾驶座的开关试那扇窗。它会动吗？', '如果坏的就是驾驶座的开关，用那扇窗自己的开关试。', 'Try that window with the driver\'s switch. Does it move?', 'If the driver\'s switch is the bad one, use the window\'s own switch.'],
@@ -144,7 +144,9 @@
       listen: ask('body', 'winlisten', 'glass.sound', ['按住开关，贴近车门听。有电机的声音吗？', '让别人离车窗远一点。', 'Hold the switch and listen at the door. Can you hear a motor?', 'Keep other people away from the window.'],
         [to(yes('有声音，玻璃不动', 'Yes, but the glass does not move'), 'hand', '车门里的升降机构坏了。停进室内，或盖住防雨', 'broken lifting parts inside the door. Park indoors or cover the opening against rain'), to(no('完全没声音', 'No sound at all'), 'hand', '开关、电机或线路。停进室内，或盖住防雨', 'the switch, the motor or the wiring. Park indoors or cover the opening against rain'), to(DUNNO, 'hand', '还分不清是机构还是电路。告诉维修店每个开关能不能让它动', 'the lifting parts or the wiring, not yet told apart. Tell the shop what each switch does')]),
       teach: act('body', 'winset', 'glass.lock', ['照下面的办法重新教一遍，再试一键升降。', '做的时候，手和头都离开窗框。', 'Teach it again as shown below, then try one-touch.', 'Keep hands and heads clear of the frame while you do it.'],
-        [to(FIXED, 'solved', '车窗的设定丢了', 'a lost window setting'), to(STILL, 'hand', '车窗的电机或控制部分，需要维修店检查', 'the window motor or its control, which a shop should check')], { list: 'window', steps: [4] })
+        [to(FIXED, 'solved', '车窗的设定丢了', 'a lost window setting'), to(STILL, 'hand', '车窗的电机或控制部分，需要维修店检查', 'the window motor or its control, which a shop should check')], { list: 'window', steps: [4] }),
+      ...(o.box ? { blown: act('fuse', 'fusesame', 'glass.fuse', ['关掉车，查车窗的保险丝。断了就换同样安培数的。', '换了又断，就不要再换。', 'Switch the car off and check the window fuse. If it has blown, fit one with the same amp rating.', 'If the new one blows too, stop there.'],
+        [to(yes('换了，好了', 'Replaced, and it works'), 'solved', '保险丝断了', 'a blown fuse'), to(no('没断，或还是不行', 'Not blown, or still not working'), 'hand', '车窗总开关或线路', 'the main window switch or the wiring'), to(CANNOT(), 'hand')], { list: 'fuse' }) } : {})
     }),
     doors: () => flow(['body', '打不开或锁不上', 'Will not open or lock'], 'which', {
       which: four('body', ['door.child', 'door.key'], ['是哪一种？', '有人或宠物被关在里面，先打急救电话。', 'Which is it?', 'If a person or pet is shut inside, call emergency services first.'],
@@ -176,15 +178,17 @@
       clear: act('wiper', 'wiperice', 'sweep.ice', ['关掉雨刮开关，清掉玻璃和雨刮臂上的冰雪、树叶，等几分钟再开。', '下雨看不清，就停在安全的地方，不要开。', 'Turn the wiper switch off, clear ice, snow and leaves off the glass and arms, wait a few minutes and switch on again.', 'If you cannot see in the rain, stay parked somewhere safe.'],
         [to(yes('又能动了', 'They move again'), 'solved', '雨刮被卡住，电机停下来保护自己', 'jammed wipers, with the motor protecting itself'), to(no('还是不动', 'Still stuck'), 'ear')]),
       ear: ask('wiper', 'winlisten2', ['sweep.fuse', 'sweep.ice'], ['打开雨刮听一下。有电机声，或只有一边动吗？', '手离开雨刮臂，它可能突然动。', 'Switch the wipers on and listen. Is there a motor sound, or does only one side move?', 'Keep your hands off the arms. They can move suddenly.'],
-        [to(yes('有', 'Yes'), 'hand', '连杆松了或断了，电机是好的。下雨前修好', 'a loose or broken linkage. The motor works. Fix it before the next rain'), to(no('完全没声音', 'No sound at all'), o.fuse ? 'blown' : 'hand', o.fuse ? null : '保险丝、开关或电机', 'the fuse, the switch or the motor'), to(DUNNO, o.fuse ? 'blown' : 'hand', o.fuse ? undefined : '还分不清是连杆还是电路', 'the linkage or the electrics, not yet told apart')]),
-      ...(o.fuse ? { blown: act('fuse', 'fusesame', 'sweep.fuse', ['关掉车，查雨刮的保险丝。断了就换同样安培数的。', '下面有步骤。不要换更大的。', 'Switch the car off and check the wiper fuse. If it has blown, fit one with the same amp rating.', 'The steps are below. Never fit a bigger one.'],
+        [to(yes('有', 'Yes'), 'hand', '连杆松了或断了，电机是好的。下雨前修好', 'a loose or broken linkage. The motor works. Fix it before the next rain'), to(no('完全没声音', 'No sound at all'), o.blown ? 'blown' : 'hand', o.blown ? null : '保险丝、开关或电机', 'the fuse, the switch or the motor'), to(DUNNO, o.blown ? 'blown' : 'hand', o.blown ? undefined : '还分不清是连杆还是电路', 'the linkage or the electrics, not yet told apart')]),
+      ...(o.blown ? { blown: act('fuse', 'fusesame', 'sweep.fuse', ['关掉车，查雨刮的保险丝。断了就换同样安培数的。', '下面有步骤。不要换更大的。', 'Switch the car off and check the wiper fuse. If it has blown, fit one with the same amp rating.', 'The steps are below. Never fit a bigger one.'],
         [to(yes('换了，能动了', 'Replaced, and they work'), 'solved', '保险丝断了', 'a blown fuse'), to(no('没断，或还是不动', 'Not blown, or still stuck'), 'hand', '雨刮电机、开关或线路。下雨前修好', 'the wiper motor, the switch or the wiring. Fix it before the next rain'), to(CANNOT(), 'hand')], { list: 'fuse' }) } : {})
     }),
-    washer: () => flow(['washer', '喷不出来', 'No spray'], 'fill', {
+    washer: o => flow(['washer', '喷不出来', 'No spray'], 'fill', {
       fill: act('washer', 'washerfill', 'jet.empty', ['等发动机放凉，加满玻璃水，再喷一次。', '天冷用防冻型的，先吹热玻璃。不要加肥皂水或冷却液。', 'Let the engine cool, fill up with washer fluid and spray again.', 'In the cold use a freeze-resistant fluid and warm the glass first. No soapy water and no coolant.'],
         [to(yes('喷出来了', 'It sprays now'), 'solved', '玻璃水没了，或冻住了', 'an empty or frozen reservoir'), to(no('还是不喷', 'Still nothing'), 'ear', null)]),
       ear: ask('washer', 'ear', 'jet.fuse', ['按住喷水时，听得到水泵的声音吗？', '一次不要按太久。', 'Hold the washer switch. Can you hear the pump?', 'Do not hold it for long.'],
-        [to(yes('听得到', 'Yes'), 'hand', '喷嘴或水管堵了、断了。不要用针捅喷嘴', 'a blocked nozzle, or a blocked or broken hose. Do not poke the nozzle with a pin'), to(no('没有声音', 'No'), 'goto:fuse'), to(DUNNO, 'hand', '水泵、保险丝或水管。告诉维修店前面还是后面不出水', 'the pump, its fuse or a hose. Tell the shop whether it is the front or the rear')])
+        [to(yes('听得到', 'Yes'), 'hand', '喷嘴或水管堵了、断了。不要用针捅喷嘴', 'a blocked nozzle, or a blocked or broken hose. Do not poke the nozzle with a pin'), to(no('没有声音', 'No'), o.box ? 'blown' : 'goto:fuse'), to(DUNNO, 'hand', '水泵、保险丝或水管。告诉维修店前面还是后面不出水', 'the pump, its fuse or a hose. Tell the shop whether it is the front or the rear')]),
+      ...(o.box ? { blown: act('fuse', 'fusesame', 'jet.fuse', ['关掉车，查喷水的保险丝。断了就换同样安培数的。', '换了又断，就不要再换。', 'Switch the car off and check the washer fuse. If it has blown, fit one with the same amp rating.', 'If the new one blows too, stop there.'],
+        [to(yes('换了，好了', 'Replaced, and it works'), 'solved', '保险丝断了', 'a blown fuse'), to(no('没断，或还是不行', 'Not blown, or still not working'), 'hand', '水泵或它的线路', 'the pump or its wiring'), to(CANNOT(), 'hand')], { list: 'fuse' }) } : {})
     }),
     wetfloor: () => flow(['cabin', '湿在这里', 'Wet here'], 'kind', {
       kind: ask('cabin', 'sheet', 'wet.kind', ['用白纸巾按一下湿的地方。是什么样的水？', '按完把手洗干净。', 'Press a white tissue on the wet spot. What is it like?', 'Wash your hands afterwards.'],
@@ -267,18 +271,19 @@
   Object.assign(CARS, MORE.CARS); Object.assign(COFFEE, MORE.COFFEE);
 
   // Cars whose manual leaves the diagnostic port to a shop.
-  const NOPORT = 'f150 explorer nautilus ram1500 grandcherokee durango pacifica silverado sierra xt5 encoregx outlander cx5 outback glc countryman x3'.split(' '), GAS = { wait: ['几分钟', 'a few minutes'], fuse: true };
+  const NOPORT = 'f150 explorer nautilus ram1500 grandcherokee durango pacifica silverado sierra xt5 encoregx outlander cx5 outback glc countryman x3'.split(' '), GAS = { wait: ['几分钟', 'a few minutes'], fuse: true, blown: true };
   // Puts one check on one model, or on none. A check for a part the model lacks is shown at the dash or the panel.
   function build(A, m, id, make, o, manual) {
     const e = A.kbFor(m && m.id).find(x => x.id === id); if (!e || m && e.own) return null;
     const f = make(o), has = A.partsOf(m), at = p => has.includes(p) ? p : A === C ? 'dash' : 'panel';
     f.seen[0] = at(f.seen[0]);
     for (const n of Object.values(f.nodes)) { n.part = at(n.part); n.why = n.why.filter(w => { const l = R.LINKS[w]; return has.includes(l.from) && has.includes(l.to); }); }
+    if (A === C && m) { for (const n of Object.values(f.nodes)) if (n.list === 'fuse' && !o.fuse) delete n.list; OWN.apply(f, id, manual, o); }
     return Object.assign(f, { manual });
   }
   const out = {};
   for (const m of C.MODELS) {
-    const has = id => C.kbFor(m.id).some(e => e.id === id), manual = (F.FLOWS[m.id + '/tpms'] || { manual: m.man }).manual, o = { ev: !!m.ev, hev: !!m.hev, fuse: has('fuse'), noport: NOPORT.includes(m.id), wait: C.say(m, 'wait') };
+    const has = id => C.kbFor(m.id).some(e => e.id === id), manual = (F.FLOWS[m.id + '/tpms'] || { manual: m.man }).manual, o = { ev: !!m.ev, hev: !!m.hev, fuse: has('fuse'), box: !!OWN.FUSES[manual], blown: has('fuse') || !!OWN.FUSES[manual], noport: NOPORT.includes(m.id), wait: C.say(m, 'wait') };
     for (const id in CARS) { const f = build(C, m, id, CARS[id], o, manual); if (f) out[m.id + '/' + id] = [manual, f]; }
   }
   for (const m of A.SEMI) { const manual = (F.FLOWS[m.id + '/noflow'] || { manual: m.specs[0] }).manual; for (const id in COFFEE) { const f = build(A, m, id, COFFEE[id], { home: m.home && !m.dealerscale }, manual); if (f) out[m.id + '/' + id] = [manual, f]; } }
