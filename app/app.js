@@ -301,7 +301,9 @@
   const asksOnly = e => !!(e.info || e.topic) && !!e.sure && e.sure.test(st.q);
   // "What does it cost to fix?" about a coffee machine, with no fault named: the page that helps to weigh repair against a new one answers that.
   const WORTH = /修[^，。]{0,6}(多少钱|划算|值不值)|值得修|修还是(换|买)|要不要换(一台)?新|\b(cost|price|expensive|worth)\b.{0,16}\b(fix\w*|repair\w*)\b|\b(fix|repair)\b.{0,16}\b(cost|worth|or (buy|replace))\b/i;
-  const worth = () => st.cat === 'coffee' && st.view === 'guess' && !st.wary && (!st.misfit || st.misfit.length < 5) && WORTH.test(st.q);
+  // A bare question of that kind, or how long such a machine lasts, has no danger in it for the page to rule out first.
+  const BARE = /^\s*(is (it|this|my [\w' ]{2,20}) (even |still )?worth (repairing|fixing|repair)( it)?|how long (do|does|will|should) (it|this|these|they|([\w' ]{0,30} )?(machines?|makers?|keurigs?|brewers?|one|ones))( usually| typically)? last|(这|咖啡)?[^，。]{0,8}(能用几年|能用多久|用多少年|寿命[^，。]{0,5}))\s*[?？!.]*\s*$/i;
+  const worth = () => st.cat === 'coffee' && ['guess', 'choose'].includes(st.view) && (!st.misfit || st.misfit.length < 5) && (BARE.test(st.q) || st.view === 'guess' && !st.wary && WORTH.test(st.q));
   function switchTo(c, id) { commit(); const q = st.q; if (c !== st.cat) { setCat(c); $('q').value = st.q = q; } setModel(id); $('scroll').scrollTop = 0; }
   function openAlt(c, id) { commit(); const q = st.q; setCat(c); $('q').value = st.q = q; lookup(true); st.alt = null; if (st.view === 'danger') draw(); else openEntry(id); }
   // Results from the other section. Opening one switches to that section.
