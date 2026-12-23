@@ -67,13 +67,17 @@
     poddishes: () => r(36, 10, 78, 88, 5) + p('M36 30h78') + c(48, 20, 3, 'act') + r(48, 40, 54, 22, 2, 'mid') + p('M46 66h58M46 86h58', 'th') + yes(140, 28) + tankBox(160, 24, 60),
     podset: () => r(26, 22, 96, 60, 8, 'dark') + r(34, 30, 80, 32, 4, 'glass') + t(74, 53, '7:00', 20) + c(176, 52, 15, 'lit') + p('M176 28v-8M176 84v-8M200 52h8M144 52h8M193 35l6-6M153 75l6-6M193 69l6 6M153 29l6 6', 'warnl'),
     podsoak: () => pm(28, 12) + p('M42 44q6 8 0 16M50 40q6 10 0 20', 'flow') + clock(156, 46, '30 min', 30),
+    podupright: () => r(40, 14, 60, 80, 8) + r(48, 22, 44, 18, 4, 'dark') + arrow(112, 88, 112, 26) + p('M170 26v44M151 37l38 22M189 37l-38 22', 'flow') + c(170, 48, 32, 'ban') + p('M147 25L193 71', 'banl'), podthaw: () => r(40, 22, 54, 66, 8) + r(48, 30, 38, 16, 4, 'dark') + clock(176, 48, '2 h', 26),
+    podplughold: () => c(66, 50, 26, 'dark') + c(66, 50, 15, 'act') + arrow(66, 6, 66, 32) + t(116, 62, '+', 30) + r(142, 36, 36, 26, 5, 'dark') + p('M178 43h14M178 55h14M142 49h-14', 'thick') + arrow(196, 49, 222, 49),
     podtwelve: s => cup(56, 44) + wave(47, 49, 18, 10) + arrow(82, 54, 108, 54) + t(140, 64, '× ' + ((/至少 (\d+) 次/.exec(s) || /冲(两)遍/.exec(s) || /重复(两)次/.exec(s) || ['', '2'])[1].replace('两', '2')), 28, 'v') + drop(200, 50, 1.300)
   });
 
   // Which drawing goes with a line of a plain list. The lines that the guided check also uses share its drawing.
-  const IDS = new Set(['plights', 'pneedle', 'pdescale', 'pclock', 'pnoclock', 'pclean']), LINE = {};
+  const IDS = new Set(['plights', 'pneedle', 'pdescale', 'pclock', 'pnoclock', 'pstore', 'pclean']), LINE = {};
   for (const [key, q] of Object.entries(A.PODS.GUIDED)) { IDS.add(key.split('/')[1]); for (const [, , pic, , head, more, , , o] of q.steps) LINE[(o && o.tag ? o.tag[0] : '') + head + (more || '')] = pic; }
   const RULES = [
+    // putting it away
+    [/^关机，拔掉插头，取出用过/, 'podout'], [/^倒空水箱/, 'podtank'], [/^直立放在/, 'podupright'], [/^再用时：.*除一次垢/, 'descale'], [/^再用时/, 'podtwelve'], [/^在零度以下/, 'podthaw'], [/^拔掉插头。打开机头/, 'podeject'], [/^合上机头/, 'podlock'], [/^按住按键不放/, 'podplughold'], [/^大约 30 秒后|^排空后它|^排完它会/, 'podcool'], [/^同时按 Espresso/, 'podpress'], [/^取下水箱，抬起/, 'podpot'], [/^同时按住两个键/, 'podhold'], [/^压下把手，倒空/, 'trayout'],
     [/^要用的时候再开机/, 'podon'], [/^(停用 |平时它停用).*自己关机/, 'podcool'], [/^想改成 30 分钟|^不想让它自动关机/, 'podhold'], [/^先把机器连上/, 'podwifi'], [/^打开 Keurig App/, 'podset'], [/^到时间之前/, 'podfill'],
     [/^(按一下|再按一下|继续按)设置键/, 'podpress'], [/太阳图标/, 'podset'],
     [/^先看插头和插座/, 'wetplug'], [/^只有一点水/, 'podunplug'], [/^(还是不行|其他情况|灯乱闪|4 到 12)/, 'call'], [/^(有焦味)/, 'wetplug'], [/^只用/, 'descale'], [/连按 3 次|最大杯量。冲完|^(倒空水箱，加.*|冲泡键)一闪就按/, 'podpress'], [/^停下后/, 'autorefill'],
@@ -108,6 +112,7 @@
     pdescale: [g(4, 4, p('M4 20H60V72H4z') + p('M8 60l6-7 7 6 6-8 8 7 7-6 7 6 6-5v18H8z', 'mid')) + bottle(84, 34), g(6, 12, tankBox(0, 0, 16)) + yes(94, 50), '程序走完，清水也冲过了', 'The cycle is finished and rinsed with fresh water'],
     pclock: [r(12, 24, 96, 52, 8, 'dark') + r(20, 32, 80, 36, 4, 'glass') + t(60, 57, '--:--', 20) + bad(102, 26), r(12, 24, 96, 52, 8, 'dark') + r(20, 32, 80, 36, 4, 'glass') + t(60, 57, '7:30', 20) + yes(102, 26), '屏幕显示现在的时间', 'The screen shows the right time'],
     pnoclock: [r(12, 24, 96, 52, 8, 'dark') + r(20, 32, 80, 36, 4, 'glass') + t(60, 57, '--:--', 20) + bad(102, 26), front(light(72, 'lit') + light(60, 'lit') + yes(56, 62)), '要用时，机器能开起来', 'The machine comes on when you need it'],
+    pstore: [front(p('M40 60q8-8 16 0t16 0', 'redl') + bad(60, 74)), front(yes(56, 62)), '再用时，水没有怪味，机器不漏', 'When you use it again, the water smells fine and nothing leaks'],
     pclean: [front([[50, 52], [62, 58], [54, 70], [66, 74], [44, 66]].map(a => c(a[0], a[1], 3, 'cof')).join('')) + cloth(76, 60), front(yes(56, 62)), '各处干净，没有旧胶囊', 'Everything is clean and no old pod is inside']
   });
 

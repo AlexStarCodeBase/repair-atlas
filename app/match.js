@@ -218,6 +218,7 @@
     if (!firm.length || (!broad && !named.length) || q.rest.replace(/ /g, '').length > Math.max(2, question.replace(/\s/g, '').length * .34)) return { broad: false, hits: [] };
     const hits = [];
     for (const e of list) {
+      if (e.codes) continue; // A fault code opens these, not a loose description.
       let best = 0; const all = sets(e), own = read(e.parts.map(p => parts[p].join(' ')).join(' ')).set, knows = named.length && named.every(w => own.has(w) || all.some(s => s.has(w)));
       for (const s of all) {
         const a = [...s]; if (!a.some(w => !LOOSE.has(w))) continue;
@@ -260,7 +261,7 @@
     const text = tidy(question), names = [...read(text).set], left = text.replace(VAGUE, ' '), words = [...new Set([...latin(left), ...pairs(left)])];
     // "broken" names no symptom, so it only breaks ties; "no power" or "not responding" does.
     const vague = /坏|\bbroken\b/.test(text);
-    const rows = list.map(e => ({ e, b: book(e, parts), score: 0 }));
+    const rows = list.filter(e => !e.codes).map(e => ({ e, b: book(e, parts), score: 0 }));
     for (const w of names) {
       const by = rows.map(({ b }) => LOOSE.has(w) ? (b.title.has(w) ? (w === 'LIGHT' ? 2 : .6) : b.said.has(w) ? .3 : 0) : isPart(w) ? (b.main.has(w) ? 4 : b.title.has(w) ? 3.5 : b.other.has(w) ? 2.5 : b.said.has(w) ? 1.5 : 0) : PLAIN.has(w) ? (b.said.has(w) ? .7 : 0) : (b.title.has(w) ? 2 : b.said.has(w) ? 1.5 : 0) * (w === 'dead' && vague ? .4 : 1));
       rows.forEach((r, i) => { r.score += by[i]; });

@@ -362,6 +362,7 @@
     'weak.idle': link('signals', 'engine', 'engine', '等红灯时自己熄火，松开刹车又启动，可能是自动启停，是正常的。', 'An engine that stops at red lights and restarts as you lift off the brake can be auto start-stop, which is normal.', {}, { general: 'fstall' }),
     'weak.limit': link('signals', 'dash', 'engine', '提示动力受限，是车在保护自己。提示消失了，毛病也还在。', 'A reduced power message means the car is protecting itself. The fault is still there even if the message goes away.', {}, { general: 'fpower' }),
     'weak.air': link('causes', 'airfilter', 'engine', '空气滤芯很脏，进气不够，车会没劲。', 'A very dirty air filter starves the engine of air and makes the car slow.', {}, { general: 'faccel' }),
+    'code.kind': link('signals', 'engine', 'engine', '故障码的第一个字母说是哪个系统，后面的数字说是哪一类毛病。', 'The first letter of a fault code names the system, and the digits after it name the kind of fault.', {}, { general: 'dtc' }),
     'weak.code': link('signals', 'engine', 'engine', '空气流量、氧、节气门传感器或油泵出问题，都会没劲。要读故障码才分得清。', 'A faulty air flow, oxygen or throttle sensor or fuel pump can all make a car weak. The fault code tells them apart.', {}, { general: 'faccel' }),
     'shiftbad.stop': link('signals', 'engine', 'engine', '挂了挡不走、突然没动力或有焦味，变速箱可能已经坏了。', 'In gear but not moving, a sudden loss of drive or a burning smell can mean the transmission is failing.', {}, { general: 'trans' }),
     'shiftbad.hot': link('causes', 'engine', 'engine', '变速箱过热，换挡会不正常。', 'An overheated transmission does not shift normally.', {}, { general: 'trans' }),

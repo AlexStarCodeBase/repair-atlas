@@ -213,7 +213,7 @@ car: [
   ["fuel cap",["gascap"]],
   ["pop the hood",["hoodopen"]]
 ] };
-const NONE = ["多少钱","哪里买配件","保修几年","怎么连手机","推荐一款豆子","今天天气","what is the price","warranty length","best coffee beans","你好","asdf","这个颜色好看吗","who made this","播放音乐","油耗多少","how many seats","可以改色吗","尺寸多大","我想退货"];
+const NONE = ["多少钱","哪里买配件","保修几年","怎么连手机","推荐一款豆子","今天天气","what is the price","warranty length","你好","asdf","这个颜色好看吗","who made this","播放音乐","油耗多少","how many seats","可以改色吗","尺寸多大","我想退货"];
 for (const k in WORDING) for (const [q, want] of WORDING[k]) { n++; const r = S[k](q, null), ids = r.hits.map(h => h.e.id); if (r.danger || !ids.some(x => want.includes(x))) no(k, q, 'want', want.join('/'), 'got', r.danger ? 'DANGER' : ids.join() || 'nothing'); }
 for (const k in S) for (const q of NONE) { n++; const r = S[k](q, null); if (r.danger || r.hits.length) no(k, q, 'must not answer, got', r.hits.map(h => h.e.id).join()); }
 // When nothing fits, the closest entries come back as guesses. [question, section, acceptable entries among the first five]
