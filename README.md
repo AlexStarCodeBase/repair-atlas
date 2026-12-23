@@ -40,6 +40,9 @@ To go back to an earlier version of the site: Actions, "Test and publish site", 
 
 ## Where things are
 
+[docs/STRUCTURE.md](docs/STRUCTURE.md) says how a page, an answer and a model are put together, and how to add a model. `node tools/model.js` lists what each model still lacks.
+
+- `app/route.js`: the address of each model and problem, such as `#cars/camry/nostart`
 - `app/app.js`: page logic. Each category is one entry in `PACKS`
 - `app/kb.js`, `app/models.js`, `app/model.js`: coffee machine answers, models and 3D drawing
 - `app/cars-kb.js`, `app/cars-models.js`, `app/cars-model.js`: the same for cars
