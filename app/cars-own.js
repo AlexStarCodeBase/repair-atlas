@@ -26,7 +26,7 @@
       // Only a page: the manual says the same as the general step, so the words stay and the page is named.
       const old = R.LINKS[n.why[0]], why = WHY[step] || [old.zh, old.en];
       if (own.length > 1) { n.zh = own.slice(1, 3); n.en = own.slice(3, 5); if (own[5]) n.pic = own[5]; delete n.list; delete n.steps; }
-      n.why = [reason(step.replace('/', '.'), man, n.part, own[0], ...why)]; }
+      n.why = [reason(step.replace('/', '.'), man, n.part, own[0], ...why)]; own.slice(6).forEach((w, i) => n.why.push(reason(step.replace('/', '.') + '.' + (i + 2), man, n.part, ...w))); }
     return f;
   }
   // Whether this car's manual gives a step of its own, so that a check can lead there.

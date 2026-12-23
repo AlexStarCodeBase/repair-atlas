@@ -22,7 +22,7 @@ for (const m of C.MODELS) for (const [step, c] of Object.entries(STEP)) {
 // Steps taken from a manual: both languages, a page, and a freed shift lever never counts as repaired.
 const PICS = require('../app/pics.js').D; require('../app/cars-more.js'); require('../app/cars-daily.js');
 const { STEPS } = require('../app/cars-steps.js');
-for (const [s, by] of Object.entries(STEPS)) for (const [man, w] of Object.entries(by)) ok(mans.has(man) && w[0] && (w.length === 1 || (w.length === 5 || PICS[w[5]]) && [1, 2].every(i => /[一-龥]/.test(w[i])) && [3, 4].every(i => w[i] && !/[一-龥]/.test(w[i]))), s, man);
+for (const [s, by] of Object.entries(STEPS)) for (const [man, w] of Object.entries(by)) ok(mans.has(man) && w[0] && (w.length === 1 || (w.length === 5 || w[5] === undefined && (!w[6] || w[6].length === 3) || PICS[w[5]]) && [1, 2].every(i => /[一-龥]/.test(w[i])) && [3, 4].every(i => w[i] && !/[一-龥]/.test(w[i]))), s, man);
 for (const m of C.MODELS) { const f = F.flowOf(m.id, 'shift'), x = f && f.nodes.free; if (x) ok(x.to.every(o => o[3] === 'hand') && /驻车制动/.test(x.zh[1]) && /踩住刹车/.test(x.zh[1]), m.id, 'freeing the shift lever'); }
 // Every step taken from a manual is in the check of each car with that manual, and its reason names that manual. An engine is never started in a closed garage.
 const taken = new Set();
