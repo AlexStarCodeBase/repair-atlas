@@ -1,0 +1,44 @@
+// Is a model finished? Lists what every model must have before it goes on the site, and what this one still lacks. See docs/STRUCTURE.md.
+// node tools/model.js            one line for each model
+// node tools/model.js camry      one model in full, with the file where each missing piece belongs
+const T = require('../app/trace.js'), N = require('../app/named.js'), L = require('../app/looks.js'), D = require('../app/decide.js');
+const A = require('../app/pod-models.js'), C = require('../app/cars-models.js'); require('../app/auto-pics.js'); require('../app/pod-pics.js');
+const W = { semi: require('../app/works.js'), bean: require('../app/auto-works.js'), pod: require('../app/pod-works.js'), car: require('../app/cars-works.js') };
+const KIND = m => m.body ? m.ev ? 'ev' : m.hev ? 'hev' : 'gas' : m.pod ? 'pod' : m.bean ? 'bean' : 'semi', isCar = m => !!m.body, api = m => isCar(m) ? C : A;
+const ALL = [...A.MODELS, ...C.MODELS], two = v => Array.isArray(v) && v.length === 2 && v.every(s => typeof s === 'string' && s.trim());
+// The guided checks that every other model of the same kind has: a new one is held to the same list.
+const same = m => { const like = ALL.filter(x => x !== m && KIND(x) === KIND(m)); return like.length ? T.flowsOf(like[0].id).filter(id => like.every(x => T.flowsOf(x.id).includes(id))) : []; };
+// Gaps that are right for that machine, each with its reason. A gap without a reason here holds the model back.
+const MEANT = {
+  'e8/astuck': 'its brewer cannot be taken out by the owner', 'essenzamini/pgrounds': 'its manual says nothing about grounds in the cup',
+  'ec9155/steam': 'its manual names no cause of weak steam that could be shown',
+  'silvia/warranty': 'the maker publishes no terms for home machines, so the page sends the reader to the seller', 'go/warranty': 'the same'
+};
+// Figures the page shows as "not in the sources". They may stay empty, but never by accident.
+const FIGURES = { car: ['oil', 'lug', 'cool', 'brake', 'key'], semi: ['heat', 'pf', 'tank', 'valve'], bean: ['tank'], pod: ['tank'] };
+// [what, the file it belongs in, what is missing (empty = fine)]. `soft` = worth knowing, but does not hold a model back.
+function check(m) {
+  const a = api(m), k = KIND(m), kb = a.kbFor(m.id), parts = a.partsOf(m), cat = isCar(m) ? 'car' : 'coffee', guided = T.flowsOf(m.id), list = (file, x) => file + (isCar(m) ? 'cars-' : k === 'semi' ? '' : k === 'bean' ? 'auto-' : 'pod-') + x;
+  const sys = a.systemsOf(m) || [], placed = sys.flatMap(s => s.parts);
+  return [
+    { what: 'name and sources', file: list('app/', 'models.js'), missing: [...['brand', 'name', 'full'].filter(x => !m[x]), ...(m.specs && m.specs.length ? m.specs.filter(s => !a.S[s] || !/^https:\/\//.test(a.S[s][1])) : ['specs'])] },
+    { what: 'found by its name in a question', file: 'app/named.js', missing: N.find('my ' + m.full + ' has a problem').some(x => x.id === m.id) ? [] : [m.full] },
+    { what: 'parts and systems for the drawing', file: list('app/', 'models.js'), missing: [...(parts.length ? [] : ['parts']), ...parts.filter(p => !two(a.PARTS[p]) || !placed.includes(p))] },
+    { what: 'answers in both languages, with steps and sources', file: list('app/', isCar(m) ? 'kb.js' : 'models.js'), missing: kb.filter(e => !['zh', 'en'].every(l => e[l] && e[l][0] && e[l][1] && e[l][2].length) || e.zh[2].length !== e.en[2].length || !e.src.length || e.src.some(s => !a.S[s]) || !e.parts.length || e.parts.some(p => !a.PARTS[p])).map(e => e.id) },
+    { what: 'guided checks the others of its kind have', file: list('app/', 'flows.js'), missing: same(m).filter(id => !guided.includes(id) && !MEANT[m.id + '/' + id]) },
+    { what: 'guided checks without a fault', file: list('app/', 'flows.js'), missing: guided.flatMap(id => T.faults(a, m.id, id)).map(x => x.join(' ')) },
+    { what: 'how it works, and what if', file: list('app/', 'works.js'), missing: (w => w.length ? w.filter(x => !W[cat === 'car' ? 'car' : k].faultsOf(m.id, x).length && !MEANT[m.id + '/' + x]) : ['none'])(W[cat === 'car' ? 'car' : k].modesOf(m.id)) },
+    { what: 'warranty for "Repair or replace?"', file: 'app/decide.js', missing: isCar(m) || D.BRAND[m.brand] || MEANT[m.id + '/warranty'] ? [] : [m.brand] },
+    { what: 'a picture for every problem', file: 'app/looks.js', soft: 1, missing: kb.filter(e => !L.look(cat, e.id)).map(e => e.id) },
+    { what: 'figures the sources give', file: list('app/', 'models.js'), soft: 1, missing: FIGURES[cat === 'car' ? 'car' : k].filter(x => m[x] == null && !(m.ev && ['oil', 'cool'].includes(x))) }
+  ];
+}
+const open = m => check(m).filter(x => x.missing.length && !x.soft);
+module.exports = { ALL, MEANT, KIND, check, open };
+if (require.main === module) {
+  const id = process.argv[2], m = id && ALL.find(x => x.id === id);
+  if (id && !m) { console.log('No model "' + id + '". It is added first in the models file of its kind; see docs/STRUCTURE.md.'); process.exit(1); }
+  if (m) { console.log(m.full + ' (' + KIND(m) + ')'); for (const x of check(m)) console.log((x.missing.length ? x.soft ? 'note ' : 'TODO ' : 'ok   ') + x.what + (x.missing.length ? ': ' + x.missing.join(', ') + '  -> ' + x.file : '')); }
+  else for (const x of ALL) { const o = check(x).filter(y => y.missing.length); console.log((o.some(y => !y.soft) ? 'TODO ' : 'ok   ') + x.id.padEnd(16) + KIND(x).padEnd(6) + o.map(y => y.what + ': ' + y.missing.join(', ')).join(' | ')); }
+  process.exit((m ? [m] : ALL).some(x => open(x).length) ? 1 : 0);
+}
