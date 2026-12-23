@@ -297,7 +297,20 @@
   const H = typeof module !== 'undefined' ? require('./held.js') : root.AtlasHeld;
   const EVERY = KB.slice();   // an answer of a model's own still takes its words and parts from the general one
   for (let i = KB.length; i--;) if (H.keeps(KB[i])) KB[i].src = H.left(KB[i].src); else KB.splice(i, 1);
-  for (const m of M) { m.kb = m.kb.filter(e => H.keeps(e, true)); for (const k of ['tank', 'pf']) if (m[k] && !H.shows(m.id, k, m.specs)) m[k] = null; m.specs = H.left(m.specs); }
+  // Key figures of a machine: size of the tank, width of the portafilter, and when it switches itself off. A.GIVEN keeps what each is and where it comes from,
+  // also when held.js takes it off the page. The source is the machine's own manual (the first of its specs) unless FROM names another.
+  const FROM = { 'ec260/pf': 'stilosarev', 'ec260/tank': 'stilosa', 'ec685/tank': 'dedicarev', 'ec685/pf': 'dedicarev', 'ec9155/tank': 'artespec', 'ec9155/pf': 'arterev', 'e24/tank': 'e24spec', 'e24/pf': 'e24spec', 'silvia/pf': 'silviaspec', 'anna/pf': 'annaspec',
+    'marax/tank': 'maraxspec', 'marax/pf': 'maraxspec', 'bianca/tank': 'biancaext', 'bianca/pf': 'biancaext', 'go/pf': 'gosize', 'appartamento/tank': 'rocketspec', 'appartamento/pf': 'rocketspec', 'mini/tank': 'minispec', 'mini/pf': 'minisize', 'ecam29043/tank': 'evo' };
+  A.GIVEN = {}; A.FIGURES = ['tank', 'pf', 'off']; A.figure = (id, k) => A.GIVEN[id + '/' + k] || null;
+  A.hold = list => { for (const m of list) {
+    for (const k of A.FIGURES) if (m[k]) {
+      const value = Array.isArray(m[k]) ? m[k] : [m[k], m[k]], src = FROM[m.id + '/' + k] || m.specs[0]; A.GIVEN[m.id + '/' + k] = { value, src };
+      if (H.shows(m.id, k, src)) continue;
+      m[k] = null; if (m.about) m.about = m.about.map((s, i) => s.split(i ? ', ' : '，').filter(x => !x.includes(value[i])).join(i ? ', ' : '，'));
+    }
+    m.specs = H.left(m.specs);
+  } };
+  A.hold(M); for (const m of M) m.kb = m.kb.filter(e => H.keeps(e, true));
   M.forEach(m => { m.full = m.brand + ' ' + m.name + (m.code && m.code !== m.name && !m.name.includes(m.code) ? ' ' + m.code : ''); });
 
   // Which parts to draw and offer. Unknown parts are left out rather than guessed.

@@ -35,7 +35,7 @@ Three things are kept apart and never mixed: what the reader saw, what a source 
 
 A source is `[title, https address]`. Each link in `relations.js` names the source and its page, and the day the two were compared. `general` marks advice that is not from this model's maker, and the page says so. A figure nobody could find is `null` and shows as "not in the sources". It is never guessed.
 
-The key figures of the cars (oil, wheel nut torque, the note on tightening, the wait after a cold start, key battery, coolant, brake fluid) are listed in `tools/figures.json` with their source, page and the day they were compared. `online` means read on the maker's site, with no saved copy.
+The key figures of the cars (oil, wheel nut torque, the note on tightening, the wait after a cold start, key battery, coolant, brake fluid) and of the coffee machines (tank, portafilter, time to switching off) are listed in `tools/figures.json` with their source, page and the day they were compared. `online` means read on the maker's site, with no saved copy.
 
 `node tools/source.js camry` shows them for one model. `node tools/source.js --hit <source>` lists everything that rests on a source, and `--hit camry/lug` everything that uses one figure.
 

@@ -88,6 +88,10 @@
   const why = (s, ...w) => [...s.slice(0, 3), w, ...s.slice(4)];
   const DUNNO = ['unsure', '不确定', 'Not sure'];
 
+  // A first question that sorts out what the reader sees. It is used only where the answers lead to different checks. to = [id, 中文, English, next step, what it points to].
+  const sort = (part, pic, why, zh, zd, en, ed, ...ask) => ['sort', part, pic, why, zh, zd, en, ed, { ask }];
+  A.sortStep = sort;
+
   // [title, what is behind it, English title, English text, flags, steps]. k = the family, m = the model.
   const ANSWERS = {
     anocoffee: (v, k) => [['咖啡不出来，或一滴一滴地出', '先看水箱和提示灯，再看磨得是不是太细、出口有没有堵。', 'No coffee comes out, or only drips', 'Check the tank and the warning lights first, then a grind that is too fine and a blocked spout.', { hot: 1 }], [
@@ -113,6 +117,7 @@
       ...(k === 'ph' ? [why(WASH, 'auto.lube')] : [])
     ].filter(s => k === 'ph' || k === 'mg' || k === 'evo' || !['new', 'cups'].includes(s[0]))],
     acold: (v, k) => [['咖啡不够热', '冷杯子、机器闲置和温度设得低，都会让咖啡变凉。', 'Coffee is not hot enough', 'A cold cup, an idle machine or a low temperature setting all cool the coffee.', { hot: 1 }], [
+      ...(k === 'ph' ? [sort('milk', 'autoblack', ['auto.milkcool'], '不加奶的咖啡也不够热吗？', '凭记忆回答就行。', 'Is coffee without milk cool too?', 'Answer from memory.', ['no', '只有加奶的不够热', 'Only the milk drinks', 'black', ['牛奶让咖啡变凉了', 'milk cooling the coffee']], ['yes', '不加奶的也不够热', 'Black coffee too', 'cup'], [...DUNNO, 'cup'])] : v.rinse ? [sort('spout', 'autocup', ['auto.idle'], '连着做第二杯，也不够热吗？', '机器停几分钟，里面的管路就凉了。', 'Is a second cup made straight after the first cool too?', 'The pipes inside cool down within a few minutes.', ['first', '只有第一杯不够热', 'Only the first one', 'rinse', ['机器停了一会儿，管路凉了', 'pipes that cooled while the machine stood idle']], ['every', '第二杯也不够热', 'The second one too', 'temp'], [...DUNNO, 'cup'])] : []),
       ['cup', 'spout', 'autocup', ['auto.cup'], '先用热水烫一下杯子，再做咖啡。', '倒掉热水，马上接咖啡。', 'Warm the cup with hot water before you make coffee.', 'Tip the water out and brew straight away.'],
       ...(v.rinse ? [pick('rinse', 'spout', 'autoair', 'auto.idle', v.rinse)] : []),
       pick('temp', 'panel', 'autotemp', k === 'e8' ? 'auto.tempset' : 'auto.temp', v.temp),
@@ -120,6 +125,7 @@
       ...(k === 'evo' ? [why(DESCALE, 'auto.scalecold')] : [])
     ]],
     amilk: (v, k, m) => [['打不出奶泡，或奶泡很少', '先看牛奶够不够凉，再把奶泡器拆开洗干净、装紧。', 'No milk foam, or very little', 'Check that the milk is cold, then take the frother apart, wash it and refit it firmly.', { hot: 1 }], [
+      sort('milk', 'autosteam', ['auto.milkkind', 'auto.milkdirty'], '打奶泡时，是哪一种情况？', '蒸汽很烫，手离远一点。', 'What happens when it froths milk?', 'Steam is very hot, so keep your hands clear.', ['thin', '有蒸汽，但奶泡很少', 'Steam comes, but little foam', 'cold'], ['none', '蒸汽很小，或吸不到奶', 'Hardly any steam, or no milk is drawn in', 'wash', ['奶泡器里有奶渍，堵住了', 'dried milk blocking the frother']], [...DUNNO, 'cold']),
       ['cold', 'milk', 'automilk', ['auto.milkkind'], ...(k === 'ph' ? ['换成刚从冰箱拿出来的半脱脂或全脂牛奶。', '无乳糖牛奶也可以。不同牌子的奶泡会差很多。', 'Use semi-skimmed or whole milk straight from the fridge.', 'Lactose-free milk works too. Foam differs a lot between brands.'] : k === 'mg' ? ['换成刚从冰箱拿出来的牛奶，蛋白质 3% 以上。', '大约 5°C 最好。壶里只装三分之一。', 'Use milk straight from the fridge with at least 3% protein.', 'About 41°F (5°C) is best. Fill the jug one third full.'] : k === 'e8' ? ['换成刚从冰箱拿出来的牛奶。', '4–8°C（39–46°F）最好。', 'Use milk straight from the fridge.', '39–46°F (4–8°C) is best.'] : ['换成刚从冰箱拿出来的脱脂或半脱脂牛奶。', '大约 5°C 最好。还是不好，就换一个牌子。', 'Use skimmed or semi-skimmed milk straight from the fridge.', 'About 41°F (5°C) is best. If that does not help, try another brand.'])],
       ...(k === 'din' ? [['dial', 'milk', 'autodial', ['auto.milkdial'], '把奶壶上的旋钮转到奶泡多的位置。', '停在 CLEAN 或“无奶泡”的位置，就打不出奶泡。', 'Turn the dial on the milk container to more froth.', 'On CLEAN or no froth it makes no foam.']] : []),
       ...(m === 'ep3241' ? [
@@ -154,19 +160,22 @@
       ])
     ]],
     apucks: (v, k) => [['渣盒倒空了，灯还亮着', '机器是靠数杯数来提醒的。关着机倒渣，它不会重新数。', 'Grounds container light stays on after emptying', 'The machine counts cups to know when it is full. Emptying it while switched off does not reset the count.', {}], [
+      sort('pucks', 'pucksout', [k === 'evo' || k === 'din' ? 'auto.pucksday' : 'auto.pucksoff'], '倒渣的时候，机器是开着的吗？', '关着机倒，它不会重新数。', 'Was the machine switched on when you emptied it?', 'If it was off, the count does not reset.', ['off', '是关着的', 'No, it was off', 'on', ['关着机倒渣，机器没有重新数', 'emptying it while the machine was off']], ['on', '是开着的', 'Yes, it was on', 'seat'], [...DUNNO, 'on']),
       ['on', 'pucks', 'pucksout', [k === 'evo' || k === 'din' ? 'auto.pucksday' : 'auto.pucksoff'], '机器开着时，取出接水盘和渣盒，倒空。', k === 'ph' || k === 'mg' ? '等 5 秒以上，再装回去。装回太快，机器没有归零。' : '洗干净，再推回去，推到底。', 'With the machine switched on, take out the drip tray and grounds container and empty them.', k === 'ph' || k === 'mg' ? 'Leave it out for at least 5 seconds. Too quick, and the count does not reset.' : 'Rinse them and push them all the way back in.'],
       ['seat', 'tray', 'trayin', ['auto.trays'], '把接水盘和渣盒再推一次，推到底。', '没推到底，机器也会报警。', 'Push the drip tray and grounds container in once more, all the way.', 'The machine also warns you when they are not fully in.'],
       ...(k === 'evo' || k === 'din' ? [['days', 'pucks', 'autodays', ['auto.pucksdays'], '渣盒没满也提示，就照样倒一次。', '做第一杯后 72 小时，机器也会要求清空，这是正常的。平时不要拔掉插头，否则时间算不准。', 'Empty it even if it is not full.', 'The machine also asks 72 hours after the first coffee. That is normal. Leave it plugged in between uses, or it loses count of the time.']] : [])
     ]],
     awetpucks: (v, k) => [['咖啡渣很湿、散开不成饼', '多半是磨得太粗，或粉太少，压不紧。', 'Used coffee is wet and falls apart', 'Usually the grind is too coarse or there is too little coffee to press together.', {}], [
+      sort('pucks', 'pucksout', ['auto.wetempty'], '你看的是刚做出来的咖啡渣吗？', '放了几天的渣会自己散开。', 'Are you looking at fresh pucks?', 'Pucks left for days fall apart by themselves.', ['yes', '是刚做的', 'Yes, just made', 'finer', ['磨得太粗，压不紧', 'a grind that is too coarse to hold together']], ['old', '放了一段时间', 'No, they have been there a while', 'empty', ['放久了，自己散开的', 'pucks that fell apart with time']], [...DUNNO, 'empty']),
+      ['empty', 'pucks', 'pucksout', ['auto.wetempty'], '倒空渣盒，做两杯，再看新的咖啡渣。', '放了几天的渣会自己散开，不能用来判断。', 'Empty the grounds container, make two cups and look at the fresh pucks.', 'Pucks left for days fall apart by themselves, so judge only fresh ones.', { still: 'finer', good: ['yes', '新的渣成饼', 'The fresh ones hold together'] }],
       pick('finer', 'grinder', 'autogrind', 'auto.wetpuck', v.fine),
-      pick('strong', 'panel', 'autostrong', 'auto.wetdose', v.strong),
-      ['empty', 'pucks', 'pucksout', ['auto.wetempty'], '倒空渣盒，做两杯，再看新的咖啡渣。', '放了几天的渣会自己散开，不能用来判断。', 'Empty the grounds container, make two cups and look at the fresh pucks.', 'Pucks left for days fall apart by themselves, so judge only fresh ones.']
+      pick('strong', 'panel', 'autostrong', 'auto.wetdose', v.strong)
     ]],
     ahopper: (v, k) => [['豆仓里放错了：咖啡粉、油亮的豆子或别的东西', '豆仓只能放烘好的咖啡豆。粉和油会把磨豆机堵住。', 'Something wrong in the bean hopper: ground coffee, oily beans or an object', 'The hopper is only for roasted beans. Ground coffee and oil clog the grinder.', {}], [
+      sort('grinder', 'autohopper', ['auto.wrongbeans', 'auto.powder'], '放错的是什么？', '先不要再磨。', 'What went into the hopper?', 'Do not grind any more for now.', ['oily', '表面油亮的豆子', 'Beans that look oily', 'light', ['豆子太油，粘住了磨豆机', 'oily beans sticking in the grinder']], ['powder', '咖啡粉', 'Ground coffee', 'stop', ['咖啡粉堵住了磨豆机。以后要倒进单独的粉口', 'ground coffee clogging the grinder. It belongs in its own opening']], ['unsure', '硬的东西，或不确定', 'Something hard, or not sure', 'object', ['磨豆机里可能有硬东西', 'something hard in the grinder']]),
       ['stop', 'grinder', 'autohopper', ['auto.wrongbeans'], '不要再磨。关机拔电，倒出豆子，用吸尘器把豆仓吸干净。', '不要把手指伸进磨豆机，也不要倒水冲。', 'Stop grinding. Switch off, unplug, tip out what you can and vacuum the hopper clean.', 'Keep your fingers out of the grinder and never rinse it with water.'],
-      ['light', 'grinder', 'beans', ['auto.oily'], '换上浅烘或中烘、表面不油的豆子，做两三杯。', '能把里面剩下的油和粉带出来。头几杯味道会怪，倒掉。', 'Fill in light or medium roast beans that do not look oily and make two or three cups.', 'They carry out the oil and powder left inside. The first cups taste odd, so tip them out.'],
-      ['powder', 'chute', 'autochute', ['auto.powder'], '以后要用咖啡粉，就倒进单独的粉口，一次一平勺。', '粉口在机器上面，有自己的盖子。先在机器上选“咖啡粉”，再倒。', 'To use ground coffee, put it in the separate ground coffee opening, one level scoop at a time.', 'It is on top of the machine under its own lid. Choose ground coffee on the machine first.', { still: 'hand', bad: ['no', '还是不磨，或很响', 'It still does not grind, or is loud'] }]
+      ['light', 'grinder', 'beans', ['auto.oily'], '换上浅烘或中烘、表面不油的豆子，做两三杯。', '能把里面剩下的油和粉带出来。头几杯味道会怪，倒掉。', 'Fill in light or medium roast beans that do not look oily and make two or three cups.', 'They carry out the oil and powder left inside. The first cups taste odd, so tip them out.', { still: 'hand' }],
+      ['object', 'grinder', 'autohopper', ['auto.stone'], '硬的东西：关机拔电，倒出豆子，用吸尘器吸走。', '不要把手指伸进磨豆机。装回一点豆子，再做一杯，听声音。一响就马上关掉。', 'Something hard: switch off, unplug, tip out the beans and vacuum it out.', 'Keep your fingers out of the grinder. Put a few beans back, make a cup and listen. Switch off at once if it is loud.', { still: 'hand', bad: ['no', '还是很响，或吸不出来', 'Still loud, or it will not come out'] }]
     ]],
     aleak: (v, k, m) => [['机器下面或旁边有水', '多半是接水盘满了，或水箱没装到位。先确认水没有碰到插头。', 'Water under or around the machine', 'Usually a full drip tray or a badly seated tank. First make sure no water has reached the plug.', { elec: 1 }], [
       ['wet', 'power', 'wetplug', ['leak.anypower'], '插头、插座或电源线沾到水了吗？', '只看，不要用手摸。', 'Has water reached the plug, the outlet or the power cord?', 'Only look. Do not touch.', { say: ['先看插头和插座。沾到水就不要碰，先断开这一路电源。', 'Look at the plug and outlet first. If they are wet, do not touch them. Switch off that circuit.'], ask: [['yes', '沾到了', 'Yes, it is wet', 'stop'], ['no', '没有，都是干的', 'No, all dry', 'tray'], ['unsure', '看不清', 'Cannot tell', 'stop']] }],
@@ -186,6 +195,7 @@
       ...(k === 'ph' || k === 'e8' || k === 'evo' ? [['seat', 'tray', 'trayin', ['power.seat'], '装好水箱、接水盘和渣盒，关好门和盖子，再开机。', '有的机器少装一样就不启动。', 'Fit the tank, drip tray and grounds container, close every door and lid, then switch on.', 'Some machines will not start with a part missing.']] : [])
     ]],
     awater: (v, k) => [['水箱有水，还是提示加水或抽不上水', '水箱没推到底，或水路里有空气。', 'It asks for water, or draws none, with a full tank', 'The tank is not fully in, or there is air in the water path.', { hot: 1 }], [
+      ...(k === 'ph' || k === 'evo' || k === 'din' ? [sort('panel', 'autoair', ['auto.air'], '是哪一种情况？', '看灯或屏幕，也听一听水泵。', 'Which one is it?', 'Look at the lights or the screen, and listen for the pump.', ['light', '只是提示加水', 'It only asks for water', 'seat', ['水箱没有推到底', 'a tank that is not fully in']], ['air', '水泵在响，却不出水', 'The pump runs, but no water comes', k === 'ph' ? 'filter' : 'run', ['水路里有空气', 'air in the water path']], [...DUNNO, 'seat'])] : []),
       pick('seat', 'tank', 'seat', k === 'e8' ? 'auto.tank' : 'auto.air', v.seat),
       ...(k === 'ph' ? [['filter', 'tank', 'autofilter', ['auto.filterair'], '取出 AquaClean 滤芯，摇 5 秒，倒着泡进冷水里再装回。', '没有泡透的滤芯会吸进空气，声音很大，也不出水。', 'Take the AquaClean filter out, shake it for 5 seconds, soak it upside down in cold water and refit it.', 'A filter that is not soaked lets air in, which is loud and stops the water.'],
         ['run', 'milk', 'autoair', ['auto.air'], '警示灯亮、启动灯又在闪：奶泡器或热水口下面放杯子，按启动键。', '机器会把空气排出来。会喷出小股热水，手离远一点。', 'Alarm light on and start light flashing: put a cup under the hot water spout or frother and press start.', 'The machine pushes the air out. Small jets of hot water come first, so keep clear.']] : []),
@@ -313,9 +323,7 @@
   // Words that mean a machine with a handle and nothing else: the question is about another machine even if its other words fit an answer here.
   const SURE = /粉碗|压粉|粉饼|冲煮头|分水网|\bporta ?filters?\b|\btamp(er|ing)?\b|\bgroup ?head\b|\bshower screen\b|\bfilter basket\b/i, chips = (list, q) => { const own = list.filter(m => new RegExp(m.brand, 'i').test(q)); return (own.length ? own : list).map(m => ({ cat: 'coffee', id: m.id })); };
   A.sureHandle = SURE; A.chips = chips;
-  // A figure that is held back also leaves the line that describes the machine. See held.js.
   const H = node ? require('./held.js') : root.AtlasHeld;
-  A.hold = list => { for (const m of list) { if (m.tank && !H.shows(m.id, 'tank', m.specs)) { m.about = m.about && m.about.map((s, i) => s.split(i ? ', ' : '，').filter(x => !x.includes(m.tank)).join(i ? ', ' : '，')); m.tank = null; } m.specs = H.left(m.specs); } };
   A.hold(M);
   const { partsOf, kbFor, systemsOf, misfit } = A, bean = id => M.find(m => m.id === id), SEMI = A.MODELS.slice(), trip = A.KB.find(e => e.id === 'trip');
   const TRIP = trip && Object.assign({}, trip, { keys: trip.kw.split('|'), parts: ['power', 'boiler'] });
