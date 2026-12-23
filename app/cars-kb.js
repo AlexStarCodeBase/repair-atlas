@@ -406,7 +406,10 @@
   const unsure = question => { const q = lamp(M.undenied(calm(M.plain(question)))); return PEDAL.test(q) && MOVES.test(q); };
   function search(question, part, list) {
     const r = risk(question);
-    return r ? { danger: true, ...r, hits: [] } : base.search(calm(question || ''), part, list || KB, PARTS);
+    if (r) return { danger: true, ...r, hits: [] };
+    // A fault code in the question says more than any of its words. A code without an answer of its own opens the one on reading codes.
+    const c = (/\b[pbcu][0-3][0-9a-f]{3}\b/i.exec(question || '') || [''])[0].toLowerCase(), e = c && ((list || KB).find(x => x.codes && x.codes.includes(c)) || (list || KB).find(x => x.id === 'codes'));
+    return e ? { hits: [{ e, score: 99 }], ask: false } : base.search(calm(question || ''), part, list || KB, PARTS);
   }
   // covers: risk() above also reads the coffee list, with car phrases such as "burning oil" taken out first.
   // Things only a car or a garage has, though the words around them (button, unresponsive) also fit a coffee machine.

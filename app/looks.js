@@ -40,6 +40,7 @@
       fast: [top + base + hand + cup(56, 73) + p('M50 54v19M56 54v19M62 54v19', 'flow') + arrow(94, 54, 94, 82, 'warnl'), top + base + hand + cofcup(56, 73) + pour + sec, '约 25–35 秒流完一杯，不再像水一样', 'A shot takes about 25–35 seconds and is no longer watery'],
       slow: [brew(drop(50, 62, .6, 'cof')) + clock(98, 64, '', 13), top + base + hand + cofcup(56, 73) + pour + sec, '约 25–35 秒流完一杯', 'A shot takes about 25–35 seconds'],
       channel: [brew(p('M38 48L22 66M46 50L36 74M70 50L84 72M76 48L98 62', 'oill')), good, '咖啡从中间均匀流下，不乱喷', 'Coffee falls evenly, with no spray'],
+      beans: [cofcup(40, 56) + clock(86, 46, '?', 16), cofcup(40, 56) + clock(86, 46, '', 16) + yes(86, 82), '每天用差不多的时间，做出差不多的味道', 'About the same time and the same taste every day'], store: [tankBox(30, 14, 24) + bad(100, 30), tankBox(30, 14, 0) + yes(100, 30), '再用时没有霉味，也不漏水', 'When you use it again, no musty smell and no leaks'],
       dial: [cofcup(40, 56) + clock(86, 46, '?', 16), cofcup(40, 56) + clock(86, 46, '25–35', 16), '25–35 秒接到约 36 克，不酸也不苦', 'About 36 g in 25–35 seconds, neither sour nor bitter'],
       cupgrounds: [cofcup(56, 50) + [[48, 62], [56, 65], [62, 61], [53, 58], [59, 57]].map(q => c(q[0], q[1], 2.500, 'dark')).join('') + bad(96, 40), cofcup(56, 50) + yes(96, 40), '杯底干净，最多一层很细的粉', 'A clean cup, at most a thin layer of very fine powder'],
       froth: [jug(66) + [[56, 60], [68, 56], [80, 61]].map(q => c(q[0], q[1], 6)).join('') + bad(104, 30), jug(60) + yes(104, 30), '表面发亮，看不到泡泡，像流动的油漆', 'Glossy like wet paint, with no visible bubbles'],
@@ -164,7 +165,7 @@
   const words = (cat, text, i, kind) => WORD.map(w => [w, w[0] === cat && !(UNLIKE[kind] || []).includes(w[3]) ? text.search(w[1 + i]) : -1]).filter(x => x[1] >= 0).sort((a, b) => a[1] - b[1]).slice(0, 2)
     .map(([w]) => ({ name: w[3 + i], text: w[5 + i], pic: `<svg viewBox="0 0 60 44" aria-hidden="true">${w[7]()}</svg>` }));
   // A step that sends the reader to another answer: the Chinese words that do so, and the answer to open.
-  const GOTO = { coffee: [[/照“怎么除垢”做|^做一次除垢/, 'adescale'], [/照“怎么除垢”做|^做一次除垢/, 'pdescale'], [/清理上下两处刺针/, 'pneedle'], [/清洁程序。/, 'pclean'], [/照“冲泡组件怎么取、洗、装”做/, 'abrewer'], [/按“[^”]*不出[^”]*”检查/, 'noflow']], car: [[/照“搭电启动”/, 'jump'], [/照“冷却液不足”/, 'coolantlow'], [/按“爆胎或扎胎[^”]*”/, 'flat'], [/“[^”]*保险丝[^”]*”|保险丝步骤/, 'fuse']] };
+  const GOTO = { coffee: [[/照“怎么除垢”做|^做一次除垢/, 'adescale'], [/照“怎么除垢”做|^做一次除垢/, 'pdescale'], [/清理上下两处刺针/, 'pneedle'], [/清洁程序。/, 'pclean'], [/照“冲泡组件怎么取、洗、装”做/, 'abrewer'], [/按“[^”]*不出[^”]*”检查/, 'noflow']], car: [[/照“搭电启动”/, 'jump'], [/照“冷却液不足”/, 'coolantlow'], [/按“爆胎或扎胎[^”]*”/, 'flat'], [/“[^”]*保险丝[^”]*”|保险丝步骤/, 'fuse'], [/照“保养时间表”/, 'due'], [/照“换几个轮胎”/, 'newtires']] };
   const next = (cat, zh, id, has = () => true) => { const x = (GOTO[cat] || []).find(q => q[1] !== id && has(q[1]) && q[0].test(zh)); return x ? x[1] : null; };
   // Warning lights, in the order the page offers them.
   const LAMPS = ['mil', 'oillight', 'battlight', 'overheat', 'tpms', 'brakelight', 'srs'];
