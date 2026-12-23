@@ -6830,9 +6830,9 @@
    "withPage": 0
   },
   "defender/overheat": {
-   "questions": 7,
-   "reasons": 12,
-   "general": 2,
+   "questions": 6,
+   "reasons": 11,
+   "general": 3,
    "withPage": 0
   },
   "defender/acwarm": {
