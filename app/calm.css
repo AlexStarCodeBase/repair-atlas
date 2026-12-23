@@ -5,6 +5,7 @@
 #tools:not(.open)>:is(#xray,#solo,.seg),#tools:not(.open,.moved)>#reset{display:none}#more3{margin-inline-start:auto}#tools.flat>#part{display:block}
 .lab.sys span{display:none}
 .text.scope{display:block;min-height:0;margin:0 0 8px;padding:2px 0;font-size:14px;color:var(--soft);text-decoration:underline dotted;text-underline-offset:3px;text-align:start}
+.scopes{display:flex;flex-wrap:wrap;gap:0 18px;align-items:baseline}.text.cue{min-height:0;margin:0 0 8px;padding:2px 0;font-size:14px;text-decoration:underline dotted;text-underline-offset:3px;text-align:start}.cue.urgent,.recalls .urgent{color:var(--warn,#a3271c);font-weight:600}.recalls{list-style:none;margin:0;padding:0;display:grid;gap:12px}.recalls li>*{display:block}.recalls+.all{margin-top:12px}
 .fold{margin:20px 0 0;border-top:1px solid var(--line);padding-top:6px}.fold>summary{color:var(--soft);font-size:15px}.fold>summary~*{margin-top:12px}
 #foot{margin-top:24px}#foot summary{color:var(--soft);font-size:15px}
 #spec.line details dl{margin:8px 0}
