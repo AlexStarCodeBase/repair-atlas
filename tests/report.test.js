@@ -8,6 +8,8 @@ assert(!R.text(at, { ...d, asked: false }, clean).includes('Reader typed'));
 const u = new URL(R.issue(at, d, clean));
 assert.strictEqual(u.origin + u.pathname, 'https://github.com/AlexStarCodeBase/repair-atlas/issues/new'); assert.strictEqual(u.searchParams.get('body'), body);
 assert(R.subject(at, { ...d, why: 'harm' }).startsWith('[Safety]'));
+// Reports go to the Google Form first: its link has to stay the public one, ready to be filled in.
+assert(/^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+\/viewform\?usp=pp_url&entry\.\d+=$/.test(R.FORM), R.FORM);
 R.FORM = 'https://docs.google.com/forms/d/e/x/viewform?usp=pp_url&entry.1=';
 assert.strictEqual(new URL(R.form(at, d, clean)).searchParams.get('entry.1'), body);
 const long = R.issue({ ...at, q: '水'.repeat(400) }, { ...d, more: '水😀'.repeat(170), from: '页'.repeat(200) }, clean);
