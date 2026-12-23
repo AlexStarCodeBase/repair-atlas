@@ -15,6 +15,7 @@
   const spots = [[-16, -13], [0, -16], [16, -13], [-20, 2], [-7, 1], [7, 1], [20, 2], [-12, 16], [5, 17]], sieve = odd => c(120, 54, 42) + spots.map((q, i) => c(120 + q[0] * 1.2, 54 + q[1] * 1.2, odd && i === 5 ? 9 : 3, 'dark')).join('') + (odd ? p('M96 28l12 14-6 8', 'redl') + bad(196, 26) : yes(196, 26));
   const head = s => r(76, 12, 88, 20, 5, 'mid') + r(84, 32, 72, 8, 3, 'dark') + s, sill = low => r(34, 10, 72, 86, 6) + p(low ? 'M112 60h20' : 'M112 50h20', 'thick') + r(142, 44, 26, 14, 4, 'mid') + (low ? p('M104 70h24', 'redl') + arrow(150, 88, 150, 66) + bad(206, 24) : yes(206, 24));
   const grid = cut => r(40, 14, 160, 78, 12, 'glass') + [32, 46, 60, 74].map(y => p(`M58 ${y}H182`, 'th')).join('') + p('M58 28v50M182 28v50', 'thick') + (cut ? p('M182 52l22-14', 'redl') + bad(214, 78) : p('M182 52h26', 'thick') + yes(214, 78));
+  const block = k => p('M76 80V42H92V30H132V42H148L160 54V86H148L140 94H96L88 86z', k) + p('M60 46V78M60 62H76', 'thick');
   const N = {
     latchShut: () => latch(true), latchOpen: () => latch(false), holesBad: () => sieve(true), holesGood: () => sieve(false), sagLow: () => sill(true), sagLevel: () => sill(false), tabOff: () => grid(true), tabOn: () => grid(false),
     evenNo: () => head(p('M94 42v50M104 42q-2 28-8 50M118 42q-6 30-18 50', 'flow') + bad(196, 30)), evenYes: () => head(p('M96 42v50M112 42v50M128 42v50M144 42v50', 'flow') + yes(196, 30)),
@@ -41,6 +42,7 @@
     tireOn: () => dash(p('M100 82Q90 60 104 46M140 82Q150 60 136 46M100 82h40M120 50v16', 'litl') + c(120, 74, 2, 'lit') + p('M84 104h72', 'litl')), tireBlink: () => dash(p('M100 82Q90 60 104 46M140 82Q150 60 136 46M100 82h40M120 50v16', 'litl') + c(120, 74, 2, 'lit')) + p('M40 106v-9h12v9h12v-9h12v9h12v-9h12v9h12h76', 'litl'),
     fuelOk: () => gauge(120, 50, 40, 30) + t(72, 92, 'E', 17) + t(168, 92, 'F', 17), fuelLow: () => gauge(120, 50, 40, -118) + t(72, 92, 'E', 17) + t(168, 92, 'F', 17), tempOk: () => gauge(120, 50, 40, 0) + t(72, 92, 'C', 17) + t(168, 92, 'H', 17) + yes(200, 24), tempHot: () => gauge(120, 50, 40, 118) + t(72, 92, 'C', 17) + t(168, 92, 'H', 17) + bad(200, 24),
     ready: () => dash(t(120, 72, 'READY', 26, 'v')), notReady: () => dash(p('M92 60h56M92 72h56', 'th')), noKey: () => dash(r(92, 46, 22, 36, 8, 'dark') + p('M84 40L124 88', 'redl') + t(150, 74, '?', 28)), dimDash: () => dash('') + p('M84 62h28M128 62h28', 'th') + bad(192, 24), rapid: () => dash('') + p('M92 48v28M106 48v28M120 48v28M134 48v28M148 48v28', 'go'),
+    engineOn: () => block('ok') + p('M70 104q50 8 100 0', 'go') + yes(206, 28), engineTurns: () => block('mid') + turn(120, 56, 16) + bad(206, 28), engineOff: () => block('mid') + bad(206, 28), battEmpty: () => r(58, 30, 116, 48, 7) + r(174, 44, 9, 20, 2, 'dark') + r(63, 35, 9, 38, 2, 'red') + t(122, 63, '0 %', 24),
     screenOn: () => r(52, 14, 136, 72, 8, 'dark') + r(60, 22, 120, 56, 3, 'glass') + p('M74 40h50M74 56h72'), screenOff: () => r(52, 14, 136, 72, 8, 'dark'), alert: () => r(52, 14, 136, 72, 8, 'dark') + r(60, 22, 120, 56, 3, 'glass') + warn(120, 52), later: () => r(52, 14, 136, 72, 8, 'dark') + r(60, 22, 120, 56, 3, 'glass') + clock(92, 50, '', 18) + p('M148 34l-12 18h10l-4 16 14-20h-10z', 'lit'),
     // Cars: levels, leaks and wear
     levelLow: () => jar(82) + bad(48, 34), levelOk: () => jar(54) + yes(48, 34), dipLow: () => stick(80) + bad(66, 34), dipOk: () => stick(52) + yes(66, 34), barLow: () => r(40, 40, 160, 22, 5) + r(43, 43, 22, 16, 3, 'red') + p('M74 32v38M174 32v38', 'thick') + t(74, 88, 'MIN', 13) + t(174, 88, 'MAX', 13), barOk: () => r(40, 40, 160, 22, 5) + r(43, 43, 92, 16, 3, 'ok') + p('M74 32v38M174 32v38', 'thick') + t(74, 88, 'MIN', 13) + t(174, 88, 'MAX', 13),
@@ -71,7 +73,7 @@
   const lampsOf = zh => /一起闪/.test(zh) ? yn('ledsBlink', 'ledsOne') : /闪/.test(zh) && !/亮着/.test(zh) ? yn('ledBlink', 'ledOn') : /提示/.test(zh) ? yn('thirsty', 'plain') : /缺水灯|“没有水”灯|水箱灯/.test(zh) ? yn('ledOn', 'ledOff') : yn('ledsOn', 'ledsOff');
   // A drawing for every answer of this question, or null. The flow's own choice always comes first.
   function of(n, id) {
-    if (n.kind !== 'ask') return null; if (n.shots) return n.shots;
+    if (n.shots) return n.shots; if (n.kind !== 'ask') return null;
     const zh = n.zh[0]; let m = MAP[n.pic];
     if (n.pic === 'lamps') m = lampsOf(zh); else if (n.pic === 'fuelgauge' && /快用完/.test(zh)) m = yn('fuelLow', 'fuelOk'); else if (n.pic === 'screen') m = /等定时/.test(zh) ? yn('later', 'alert') : /故障提示/.test(zh) ? yn('alert', 'screenOn') : yn('screenOn', 'screenOff');
     else if (n.pic === 'drip') m = id === 'groupdrip' ? yn('spurt', 'drips') : yn('leakCool', 'noLeak'); else if (n.pic === 'fumes' || id === 'hazards') m = null; else if (id === 'slip' && n.pic === 'warnlamp') m = yn('redOn', 'redOff'); // hazards: about the turn signals, not the brake lights
