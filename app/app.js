@@ -7,7 +7,7 @@
       ask: { who: 'You help people troubleshoot a home espresso machine, with a portafilter, fully automatic (bean-to-cup), or a pod or capsule machine such as Keurig or Nespresso.', thing: 'Machine', stop: 'Say when to stop and call a technician. Never tell the user to open a plugged-in machine or bypass a safety device.', off: 'If the problem is not about a coffee machine, say this tool cannot help with it.' }, text: {
         zh: { alarm: { wet: ['水碰到电了：先不要碰', '不要碰湿的插头、插座、电线和机器，也不要站在水里。人站在干的地方，先在配电箱断开这一路电源，再拔插头。配电箱旁边有水或你没把握，就请电工来断电。机器和插座没有干透、没查清哪里漏之前，不要再通电。有人触电，先断电，再拨打急救电话。', ['CDC: electrical hazards', 'https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html']], trip: ['跳闸了：先停用这台机器', '插头发烫或沾了水，就不要碰。没有这些情况，就关掉机器，拔掉插头。不要反复合闸再试。不要换到没有漏电保护的插座上用。一开机就跳，或每次都跳，机器里面可能漏电，请维修人员检查。机器拔掉以后还是跳，就请电工来看。', ['Seattle Coffee Gear: Tripping the breaker', window.Atlas.S.trip[1]]] } },
         en: { alarm: { wet: ['Water has reached the electricity: do not touch it', 'Do not touch the wet plug, outlet, cord or machine, and do not stand in the water. From a dry spot, switch that circuit off at the breaker panel first, then unplug. If there is water by the panel or you are unsure, have an electrician switch it off. Do not power it on again until the machine and outlet are fully dry and the leak is found. If someone gets a shock, cut the power, then call your local emergency number.', ['CDC: electrical hazards', 'https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html']], trip: ['The breaker tripped: stop using the machine', 'If the plug is hot or wet, do not touch it. Otherwise switch the machine off and unplug it. Do not keep resetting the breaker to try again. Do not move the machine to an outlet without GFCI protection. If it trips as soon as you switch on, or every time, current may be leaking inside: have a technician check the machine. If the breaker trips with the machine unplugged, call an electrician.', ['Seattle Coffee Gear: Tripping the breaker', window.Atlas.S.trip[1]]] } } } },
-    car: { api: window.CarAtlas, build: (THREE, m) => window.buildCar(THREE, m || { body: 'suv' }), first: ['nostart', 'mil', 'overheat', 'tpms', 'flat', 'brakenoise', 'acwarm', 'key'], ghost: ['body', 'hood'], hidden: ['battery', 'fuse', 'coolant', 'engine', 'oil', 'airfilter', 'washer', 'dash', 'cabin', 'brake', 'exhaust', 'motor', 'hv'], far: ['body', 'hood', 'hv', 'exhaust', 'tire'], rear: ['taillight', 'fuel'],
+    car: { api: window.CarAtlas, build: (THREE, m) => window.buildCar(THREE, m || { body: 'suv' }), first: ['nostart', 'mil', 'overheat', 'tpms', 'flat', 'brakenoise', 'acwarm', 'key'], ghost: ['body', 'hood'], hidden: ['battery', 'fuse', 'coolant', 'engine', 'oil', 'airfilter', 'washer', 'dash', 'cabin', 'brake', 'exhaust', 'motor', 'hv'], far: ['body', 'hood', 'hv', 'exhaust', 'tire'], rear: ['taillight', 'fuel'], outside: ['headlight', 'taillight', 'tire', 'wiper', 'fuel', 'charge', 'body'],
       query: ['汽车 ', 'car '],
       ask: { who: 'You help car owners with simple checks and basic maintenance.', thing: 'Vehicle (US market)', stop: 'Say when to stop driving and get professional help. Never give do-it-yourself steps for brakes, steering, airbags, fuel lines, AC refrigerant or high-voltage parts, never suggest getting under a car held by a jack, and never suggest opening a hot radiator cap.', off: 'If the problem is not about a car, say this tool cannot help with it.' },
       text: {
@@ -301,7 +301,9 @@
   const asksOnly = e => !!(e.info || e.topic) && !!e.sure && e.sure.test(st.q);
   // "What does it cost to fix?" about a coffee machine, with no fault named: the page that helps to weigh repair against a new one answers that.
   const WORTH = /修[^，。]{0,6}(多少钱|划算|值不值)|值得修|修还是(换|买)|要不要换(一台)?新|\b(cost|price|expensive|worth)\b.{0,16}\b(fix\w*|repair\w*)\b|\b(fix|repair)\b.{0,16}\b(cost|worth|or (buy|replace))\b/i;
-  const worth = () => st.cat === 'coffee' && st.view === 'guess' && !st.wary && (!st.misfit || st.misfit.length < 5) && WORTH.test(st.q);
+  // A bare question of that kind, or how long such a machine lasts, has no danger in it for the page to rule out first.
+  const BARE = /^\s*(is (it|this|my [\w' ]{2,20}) (even |still )?worth (repairing|fixing|repair)( it)?|how long (do|does|will|should) (it|this|these|they|([\w' ]{0,30} )?(machines?|makers?|keurigs?|brewers?|one|ones))( usually| typically)? last|(这|咖啡)?[^，。]{0,8}(能用几年|能用多久|用多少年|寿命[^，。]{0,5}))\s*[?？!.]*\s*$/i;
+  const worth = () => st.cat === 'coffee' && ['guess', 'choose'].includes(st.view) && (!st.misfit || st.misfit.length < 5) && (BARE.test(st.q) || st.view === 'guess' && !st.wary && WORTH.test(st.q));
   function switchTo(c, id) { commit(); const q = st.q; if (c !== st.cat) { setCat(c); $('q').value = st.q = q; } setModel(id); $('scroll').scrollTop = 0; }
   function openAlt(c, id) { commit(); const q = st.q; setCat(c); $('q').value = st.q = q; lookup(true); st.alt = null; if (st.view === 'danger') draw(); else openEntry(id); }
   // Results from the other section. Opening one switches to that section.
@@ -683,8 +685,8 @@
     draw(); if (g) backView(0); $('q').focus({ preventScroll: true });
   }
   const svg = (d, n) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS(s.namespaceURI, 'path'); for (const [k, v] of Object.entries({ viewBox: `0 0 ${n} ${n}`, width: n === 24 ? 22 : n, height: n === 24 ? 22 : n, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'aria-hidden': 'true' })) s.setAttribute(k, v); p.setAttribute('d', d); s.append(p); return s; };
-  // Looking at the lights means looking at the car as it stands, so it is drawn whole. The slider still takes it apart.
-  const lamps = () => st.cat === 'car' && !st.apart && ['headlight', 'taillight'].includes(showing());
+  // Looking at the outside means looking at the car as it stands, so it is drawn whole. The slider still takes it apart.
+  const closed = () => st.cat === 'car' && !st.apart && P().outside.includes(showing());
   function restart() { every = false; stopWeb(); endSolo(); Object.assign(st, { q: '', view: 'list', hits: [], id: null, step: 0, part: null, auto: false, spot: null, untold: false, misfit: null, wary: false }); scene3 && scene3.focus(null, true); $('q').value = ''; draw(); $('q').focus(); }
 
   const reveal = () => $('out').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -728,7 +730,7 @@
     document.documentElement.lang = st.lang === 'zh' ? 'zh-CN' : 'en';
     for (const [id, k] of [['swapt', 'swap'], ['exl', 'ex'], ['xray', 'xr'], ['reset', 'rs'], ['ql', 'ql'], ['find', 'find'], ['web', 'web'], ['lang', 'lang'], ['note', 'note'], ['legal', 'legal']]) $(id).textContent = t(k); $('wrong').textContent = window.AtlasReport.T[st.lang].open;
     $('web').textContent = t(canAsk() ? 'web' : 'openb'); $('web').hidden = !WEB || !(['guess', 'none', 'web', 'need'].includes(st.view) || st.view === 'choose' && st.loose); $('q').placeholder = mod() && mod().about ? (st.lang === 'zh' ? '例如：咖啡一滴一滴地出' : 'For example: only a few drops come out') : t('ph');
-    $('xray').setAttribute('aria-pressed', st.xray); $('explode').value = lamps() ? 0 : st.ex;
+    $('xray').setAttribute('aria-pressed', st.xray); $('explode').value = closed() ? 0 : st.ex;
     document.querySelectorAll('#cats button').forEach(b => { b.textContent = t('kinds')[b.dataset.cat]; b.setAttribute('aria-pressed', b.dataset.cat === st.cat); }); $('cats').setAttribute('aria-label', t('kindl'));
     menu(); $('every').textContent = t(every ? 'close' : 'every'); $('every').setAttribute('aria-expanded', every); $('more3').textContent = t('view3'); $('swapt').textContent = t(st.model ? 'swap' : 'choose'); $('swap').classList.toggle('go', !st.model); $('legals').textContent = t('legals');
     tagUI();
@@ -885,7 +887,7 @@
     function place() { for (const id in parts) parts[id].position.copy(parts[id].userData.off).multiplyScalar(ex); if (slide) slide(ex); root.updateMatrixWorld(true); }
     function frame() {
       pending = false; if (dead || renderer.getContext().isContextLost()) return; let busy = false; // the graphics card dropped the drawing; the list takes over (webglcontextlost)
-      const target = lamps() ? 0 : st.ex / 100, d = target - ex;
+      const target = closed() ? 0 : st.ex / 100, d = target - ex;
       if (Math.abs(d) > .001) { ex = calm.matches ? target : ex + d * .16; place(); busy = true; } else if (d) { ex = target; place(); }
       if (want) {
         const k = calm.matches ? 1 : .12, goal = want.at ? want.at : want.ids ? mid(want.ids) : want.id ? centre(want.id) : mid();

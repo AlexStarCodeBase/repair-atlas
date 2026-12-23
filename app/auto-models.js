@@ -270,6 +270,7 @@
     }
   };
   JOBS.abrewer.din = JOBS.abrewer.evo;
+  const ASK = (node ? require('./coffee-ask.js') : root.AtlasCoffeeAsk).AUTO; Object.assign(JOBS, ASK.JOBS);   // everyday questions
 
   const KEYS = {
     anocoffee: '不出咖啡|没有咖啡|没咖啡|咖啡+出不来|咖啡+不出来|不出水|咖啡+很慢|一滴一滴|几滴|drops come out|few drops|只磨豆|磨豆+不出|出得慢|咖啡出口+堵|出口+堵|咖啡豆+没有|不磨豆|磨豆机+堵|磨豆机+不|no coffee|coffee+not coming|coffee+won\'t come|nothing comes out|nothing came out|coffee+slow|drip by drip|only drips|grinds but|won\'t brew|not brewing|spout+block|spout+clog|not grinding|won\'t grind|grinder+not|grinder+block|grinder+jam|no water',
@@ -287,10 +288,11 @@
     anoise: '声音很大|声音大|噪音|异响|很吵|响声|咔咔|磨豆机+响|磨豆机+声音|loud|noise|noisy|rattl|grinding sound|cracking|grinder+loud|squeak',
     ataste: '太酸|太苦|发酸|发苦|酸|苦|焦苦|sour|bitter|burnt taste|tastes burnt|tastes bad|acidic',
     alights: '指示灯|灯+闪|灯+亮|灯+意思|警示灯|报警|屏幕|提示|错误代码|错误码|故障码|三角|感叹号|error|warning light|light+flash|light+blink|lights+on|light+mean|alarm|message|code|triangle|please wait|general alarm',
-    adescale: '除垢|除垢灯|descale light|水垢|除水垢|calc|descal|limescale|scale',
+    adescale: '一次垢|除垢|除垢灯|descale light|水垢|除水垢|calc|descal|limescale|scale',
     aclean: '怎么清洁|怎么清洗|清洁程序|清洁片|多久清洁|保养|清洁+机器|how+clean|cleaning tablet|cleaning program|clean the machine|maintenance|how often'
   };
   const PART1 = { anocoffee: ['spout', 'grinder', 'tank', 'chute', 'brewer'], aweak: ['grinder', 'chute', 'brewer'], acold: ['boiler', 'spout', 'panel'], amilk: ['milk'], astuck: ['brewer'], abrewer: ['brewer'], apucks: ['pucks', 'tray'], awetpucks: ['pucks', 'grinder'], ahopper: ['grinder', 'chute'], aleak: ['tray', 'tank', 'shell'], apower: ['power', 'board', 'panel'], awater: ['tank', 'pump'], anoise: ['pump', 'grinder', 'shell'], ataste: ['spout', 'grinder'], alights: ['panel', 'board'], adescale: ['boiler', 'tank'], aclean: ['tray', 'brewer', 'spout'] };
+  Object.assign(KEYS, ASK.KEYS); Object.assign(PART1, ASK.PART1);
 
   // The machines. about = the line under the name; missing = what the sources we read do not say.
   const M = [
@@ -318,6 +320,8 @@
     return GUIDED;
   };
   const GUIDED = A.answersOf({ M, V, KIND: 'bean', PART1, ANSWERS, JOBS, KEYS, more: { grinder: 1, systems: SYSTEMS } });
+  // Where the brew group cannot come out, its questions belong to the cleaning program.
+  for (const m of M) if (m.fixed) { const e = m.kb.find(x => x.id === 'aclean'); e.kw += '|冲泡组|冲泡器|brew group|brewing group|brew unit|infuser|asking to clean'; e.keys = e.kw.split('|'); }
 
   // The machines in models.js keep their own functions; these add an answer for a bean-to-cup machine and pass everything else on.
   // Words that mean a machine with a handle and nothing else: the question is about another machine even if its other words fit an answer here.
