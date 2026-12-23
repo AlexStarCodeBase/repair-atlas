@@ -1,5 +1,5 @@
 // Steps that each car's own manual describes in its own way: which switch, how many seconds, which cover. In our own words, with the page.
-// 'problem/step': { manual: [page, what to do, how, what to do (English), how (English)] }. What a manual does not say is left out. cars-own.js puts them into the checks.
+// 'problem/step': { manual: [page, what to do, how, what to do (English), how (English), drawing if it needs its own] }. What a manual does not say is left out. cars-own.js puts them into the checks.
 (function (root) {
   const CLEAR = ['手和头离开窗框，这时碰到东西也不会退回。', ' Keep hands and heads clear: the window will not back off meanwhile.'];
   const teach = (page, zh, en) => [page, '把这扇窗重新教一遍，再试一键升降。', zh + CLEAR[0], 'Teach this window its end points again, then try one-touch.', en + CLEAR[1]];
@@ -33,7 +33,83 @@
     cx5: free('4-67', '用包了布的平口螺丝刀撬开换挡杆旁的小盖。螺丝刀伸进去往下按，同时按住换挡杆的按钮，再移动换挡杆。', 'Pry off the small cover by the lever with a flat screwdriver wrapped in cloth. Push the screwdriver down inside, hold the lever button and move the lever.'),
     outback: free(324, '关掉发动机。平口螺丝刀包上布，插进两条缝里往上撬，取下中间的托盘或无线充电板。按住里面的解锁处，同时移动换挡杆。', 'Switch the engine off. Wrap a flat screwdriver in cloth, put it in the two slits and lift, then take out the center tray or the wireless charger. Press the release under it while you move the lever.')
   };
-  const api = { STEPS: { 'window/teach': TEACH, 'shift/free': FREE },
-    WHY: { 'window/teach': ['电瓶断过电，或一键升降不灵，手册给了重新设置的办法。', 'After a dead battery, or when one-touch stops, the manual gives this way to reset it.'], 'shift/free': ['踩住刹车还是离不开 P，手册给了这个应急解锁。', 'If the lever stays in Park with the brake pressed, the manual gives this emergency release.'] } };
+  // Remote start: makers use three different button sequences. Where the manual gives none, the step stays general.
+  const GAS = ['燃油车不要在关着门的车库里启动，废气会要命。', ' Never start an engine in a closed garage. The fumes kill.'], NONE = ['', ''];
+  const keys = (page, zh, how, en, howEn, end = GAS, ...pic) => [page, zh, how + end[0], en, howEn + end[1], ...pic];
+  const hyundai = (p, end) => keys(p, '走到离车 10 米以内，按一次锁车键。4 秒内按住远程启动键，按 2 秒以上。', '启动后 10 分钟内没有带钥匙上车，它会自己熄火。', 'Stand within 32 feet. Press lock once. Within 4 seconds, press remote start and keep it pressed for over 2 seconds.', 'It switches off by itself if nobody gets in with the key within 10 minutes.', end);
+  const mopar = p => keys(p, '5 秒内按两次远程启动键，每次按下就松开。', '按完它会自己锁门，再启动。两次不要按得太急。', 'Press and release the remote start button twice within 5 seconds.', 'It locks the doors by itself, then starts. Do not rush the two presses.', GAS, 'rstwice');
+  const fordKeys = (p, t, tEn) => keys(p, `按一次锁车键，再在${t}内按两次远程启动键。`, '响喇叭表示没有启动成功。', `Press lock once, then press the remote start button twice within ${tEn}.`, 'If the horn sounds, the start has failed.');
+  const nissanKeys = p => keys(p, '按一次锁车键。5 秒内按住远程启动键，直到转向灯闪、尾灯亮。', '看不到车时，至少按住 2 秒。', 'Press lock once. Within 5 seconds, hold the remote start button until the turn signals flash and the tail lights come on.', 'If you cannot see the car, hold it for at least 2 seconds.');
+  const gmTwice = (p, end) => keys(p, '按两次远程启动键。转向灯闪，就是收到了。', '远程启动时，停车灯会一直亮着。', 'Press the remote start button twice. The turn signals flash when the car has received it.', 'The parking lights stay on while it runs.', end, 'rstwice');
+  const gmHold = p => keys(p, '按一次锁车键，马上按住远程启动键，直到转向灯闪。', '看不到车灯，就至少按住 4 秒。', 'Press lock once, then straight away hold the remote start button until the turn signals flash.', 'If you cannot see the lights, hold it for at least 4 seconds.');
+  const ORDER = {
+    elantra: hyundai(300), tucson: hyundai('5-10'), sportage: hyundai(['kremote']), ioniq5: hyundai('6-8', NONE),
+    gv70: keys(153, '走到离车 10 米以内，按一次锁车键。4 秒内按住远程启动键。', '启动后 10 分钟内没有带钥匙上车，它会自己熄火。', 'Stand within 32 feet. Press lock once. Within 4 seconds, press remote start and keep it pressed.', 'It switches off by itself if nobody gets in with the key within 10 minutes.'),
+    mdx: keys(445, '按一次锁车键，再按住发动机启动键。', '看遥控器：绿灯亮，是启动了；红灯闪，是离得太远，走近再按。', 'Press lock once, then the engine start button, and keep that one pressed.', 'Watch the remote: green means the engine runs, blinking red means you are out of range. Go closer and try again.'),
+    accordh: keys(100, '按一次锁车键，再按住启动键。', '车灯先闪一次，成功后再闪六次。完全不闪，是离得太远，走近再按。', 'Press lock once, then press and hold the start button.', 'The lights flash once, then six times when it has worked. No flash means you are out of range. Go closer and try again.'),
+    jeepl: mopar(41), durango: mopar(18), pacifica: mopar(25), ramom: mopar(23),
+    f150om: fordKeys(183, ' 3 秒', '3 seconds'), explorer: fordKeys(130, '几秒', 'a few seconds'), nautilus: fordKeys(137, '几秒', 'a few seconds'),
+    rogue: nissanKeys('3-21'), sentra: nissanKeys('3-18'), qx60: nissanKeys('3-19'),
+    silvom: gmTwice(18), sierraom: gmTwice(21), prologue: gmTwice(13, NONE), xt5om: gmHold(14), encom: gmHold(15),
+    outback: keys(315, '3 秒内按两次远程启动器上的按钮。', '它是单独的一个小遥控器，不是车钥匙。车收到后，喇叭响一声。喇叭响两声，是有东西没关好。', 'Press the button on the remote starter fob twice within 3 seconds.', 'This is a separate small fob, not the car key. The horn sounds once when the car has received it, and twice when a condition is not met.', GAS, 'rstwice')
+  };
+  // What clears the limit of one or two remote starts.
+  const again = (page, zh, how, en, howEn) => [page, zh, how, en, howEn];
+  const fordAgain = p => again(p, '进车正常启动一次，关掉，再试远程。', '最多连着远程启动两次，之后要这样才会恢复。', 'Start the car once from inside, switch it off, then try the remote again.', 'Only two remote starts in a row are allowed. This resets the count.');
+  const nissanAgain = (p, n) => again(p, '关掉双闪。进车正常启动，开出去一小段，再试远程。', `远程启动用过${n[0]}后，车速要超过 7 公里/小时一次，才能再用。`, 'Switch the hazards off. Start the car from inside, drive a short way, then try the remote again.', `After ${n[1]} remote start${n[1] === 'one' ? '' : 's'}, the car has to be driven at 4 mph or more before it works again.`);
+  const gmAgain = (p, m) => again(p, '关掉双闪。进车启动一次，关掉，再试远程。', `远程启动加起来最多 ${m} 分钟，用完就要这样才会恢复。`, 'Switch the hazards off. Start the car once from inside, switch it off, then try the remote again.', `Remote starts add up to ${m} minutes at most. After that, this resets it.`);
+  const hondaAgain = p => again(p, '把另一把遥控器也带离车。进车正常启动一次，再试远程。', '车里有别的遥控器，或已经远程启动过两次，都不会启动。', 'Take any second remote away from the car. Start the car once from inside, then try the remote again.', 'It will not start with another remote in the car, or after two remote starts.');
+  const AGAIN = {
+    f150om: fordAgain(184), explorer: fordAgain(130), nautilus: fordAgain(137), rogue: nissanAgain('3-22', ['一次', 'one']), sentra: nissanAgain('3-18', ['两次', 'two']), qx60: nissanAgain('3-19', ['两次', 'two']), prologue: gmAgain(13, 60), silvom: gmAgain(18, 30), sierraom: gmAgain(21, 30),
+    accordh: hondaAgain(100), crv: hondaAgain(['hremote']), civic: hondaAgain(['cvremote']), accord: hondaAgain(['acremote']),
+    jeepl: [41], durango: [18], pacifica: [26], ramom: [23], xt5om: [15], encom: [15]
+  };
+  const fordMenu = p => [p, '在中控屏选“车辆”→“远程启动设置”，打开远程启动。', '用手机启动的，再看应用有没有和车配对。', 'On the center screen, choose Vehicle, then Remote Start Setup, and switch remote start on.', 'If you use a phone, check that the app is still paired with the car.'];
+  // The parking brake: one kind for each car, and which way the switch goes.
+  const down = (page, zh = '', en = '') => [page, '通电，用力踩住刹车，按下驻车制动开关。红灯灭了吗？', '电子的，按下是松开，往上拉是拉紧。' + zh, 'With the power on, press the brake pedal hard and press the parking brake switch down. Did the red light go out?', 'It is electric: press down to release, pull up to set.' + en, 'pbdown'];
+  const shutAll = p => down(p, '仪表提示关门或系安全带，就先照做。', ' If the dash asks you to shut a door or buckle up, do that first.');
+  const gmBrake = p => down(p, '如果黄色的驻车制动灯也亮着，就一直按住开关，直到红灯灭。', ' If the amber parking brake light is on too, keep holding the switch until the red light goes out.');
+  const PARK = {
+    rav4: down(214), corolla: down(143), lexrx: down(205), tacoma: down(223), bz4x: down(245), camryh: down(187), prius: down(193),
+    elantra: shutAll(322), gv70: shutAll(329), ioniq5: shutAll('6-26'), sportage: down(['kepb']),
+    crv: down(['hepb']), civic: down(['cvepb']), accord: down(['acepb']), accordh: down(105),
+    mdx: [568, '通电，用力踩住刹车，把驻车制动开关往上拉。红灯灭了吗？', '这款车的方向和多数车相反：往上拉是松开，按下是拉紧。', 'With the power on, press the brake pedal hard and pull the parking brake switch up. Did the red light go out?', 'This car works the other way round from most: pull up to release, press to set.', 'pbutton'],
+    glc: [222, '通电，用力踩住刹车，拉一下驻车制动的拉柄。红灯灭了吗？', '这款车拉是松开，推是拉紧。', 'With the power on, press the brake pedal hard and pull the parking brake handle. Did the red light go out?', 'On this car, pull to release and push to set.', 'pbpull'],
+    jeepl: down(138), pacifica: down(126), ramom: down(120), durango: [92, '启动车，用力踩住刹车，再踩一下驻车制动踏板，感觉松开了就抬脚。红灯灭了吗？', '这款车的驻车制动是脚踩的，在左脚那边。', 'Start the car, press the brake pedal hard, then push the parking brake pedal once more and lift your foot when it gives. Did the red light go out?', 'This car has a foot-operated parking brake, on the left.', 'pbpedal'],
+    f150om: down(293), explorer: down(221), nautilus: down(228), rogue: down('5-27'), qx60: down('5-26'), outlander: down('6-20'),
+    sentra: ['5-23', '用力踩住刹车，挂 P，松开驻车制动。红灯灭了吗？', '脚踩的：再用力踩一下，它就弹起。手拉的：先提一点，按住按钮，再放到底。', 'Press the brake pedal hard, shift to P and release the parking brake. Did the red light go out?', 'Foot type: press it firmly once more and it lets go. Hand lever: pull up slightly, hold the button and lower it fully.', 'pbpedal'],
+    tucson: shutAll('6-30'), cx5: down('4-101', '没踩住刹车，按了也不会松开。', ' It does not let go unless the brake pedal is pressed.'), outback: down(340), mini: down(110),
+    silvom: gmBrake(241), sierraom: gmBrake(245), xt5om: gmBrake(207), encom: gmBrake(206), prologue: gmBrake(170)
+  };
+  // Stuck in snow or mud: how to switch off the traction control only, and keep the stability control.
+  const rock = (page, zh, how, en, howEn) => [page, zh + '再慢慢前后挪。出来了吗？', how + '车前后不要站人。出来后马上再打开。', en + ' Then rock the car gently. Are you out?', howEn + ' Keep people away from the front and back. Switch it on again as soon as you are out.'];
+  const quick = (page, key, extra = NONE) => rock(page, `停稳，短按一下 ${key} 键。`, extra[0] || '短按只关牵引力控制。', `Stop, then press the ${key} button briefly.`, extra[1] || 'A short press switches off the traction control only.');
+  const threeSec = ['短按只关牵引力控制。按住 3 秒以上，会连防侧滑一起关掉。', 'A short press switches off the traction control only. Holding it for more than 3 seconds switches off the stability control as well.'];
+  const seconds = ['短按只关牵引力控制。按住几秒，会连防侧滑一起关掉。', 'A short press switches off the traction control only. Holding it for a few seconds switches off the stability control as well.'];
+  const untilBeep = p => rock(p, '按住 VSA OFF 键，听到“嘀”一声再松开。', '先开着它试，出不来再关。', 'Keep VSA OFF pressed until it beeps.', 'Try with it on first. Switch it off only if that fails.');
+  const chryslerRock = p => rock(p, '按一下 ESC OFF 键。左右转方向盘，清开前轮周围。', '在 D 和 R 之间换挡，油门轻踩。每来回 5 次，挂 N 怠速 1 分钟，免得变速箱过热。', 'Press the ESC OFF button. Turn the steering wheel both ways to clear the front tires.', 'Shift between D and R with a light foot. After every 5 cycles, idle in N for 1 minute so that the transmission does not overheat.');
+  const nissanRock = p => rock(p, '在仪表菜单的“VDC 设置”里关掉 VDC。左右转方向盘，清开前轮周围。', '在 R 和 D 之间换挡，换挡前先松油门。试几次还不行，就叫拖车。', 'Switch VDC off under "VDC Setting" in the dash menu. Turn the steering wheel both ways to clear the front tires.', 'Shift between R and D, letting go of the gas before each shift. If a few tries fail, call a tow truck.');
+  const STUCK = {
+    camry: quick(324, 'VSC OFF'), corolla: quick(226, 'VSC OFF'), tacoma: quick(425, 'VSC OFF'), camryh: quick(318, 'VSC OFF'), prius: quick(346, 'VSC OFF'), bz4x: quick(389, 'VSC OFF'), rav4: quick(320, 'VSC OFF', threeSec), lexrx: quick(368, 'VSC OFF', threeSec),
+    elantra: quick(332, 'ESC OFF', threeSec), tucson: quick('6-38', 'ESC OFF', threeSec), gv70: quick(336, 'ESC OFF', threeSec), ioniq5: quick('6-32', 'ESC OFF'), sportage: quick(['kesc'], 'ESC OFF', threeSec),
+    f150om: quick(306, 'OFF', seconds), explorer: quick(227, 'OFF', seconds),
+    mache: rock(211, '停稳，按仪表台上的防滑键。', '只关牵引力控制，防侧滑还开着。', 'Stop, then press the traction control switch on the instrument panel.', 'This switches off the traction control only. The stability control stays on.'),
+    nautilus: rock(239, '关好驾驶座车门，启动车。在中控屏的“控制”菜单里，关掉牵引力控制。', '这款车没有单独的按键。', 'Shut the driver door and start the car. In the controls menu on the screen, switch traction control off.', 'This car has no separate button.'),
+    jeepl: chryslerRock(315), durango: chryslerRock(271), pacifica: chryslerRock(261), ramom: chryslerRock(331), sentra: nissanRock('6-15'), qx60: nissanRock('6-18'),
+    rogue: rock('5-166', '在仪表菜单的“VDC 设置”里，选“系统”，关掉 VDC。', '开着它，踩到底发动机也不出力。', 'Under "VDC Setting" in the dash menu, choose "System" and switch VDC off.', 'With it on, the engine holds back even with the pedal to the floor.'),
+    mdx: untilBeep(480), civic: untilBeep(['cvvsa']), crv: untilBeep(['hvsa']),
+    accord: rock(['acvsa'], '在仪表的菜单里关掉 VSA。', '先开着它试，出不来再关。', 'Switch VSA off in the dash menu.', 'Try with it on first. Switch it off only if that fails.'),
+    cx5: rock('4-111', '按一下 TCS OFF 键。', '不要一直按着：按住 10 秒以上，它又会自己打开。', 'Press the TCS OFF switch once.', 'Do not keep holding it: after 10 seconds or more it comes back on by itself.'),
+    outback: rock(333, '按一下防侧滑的 OFF 键。', '只在陷住时才关。', 'Press the Vehicle Dynamics Control OFF switch.', 'Switch it off only when you are stuck.'),
+    silvom: quick(244, 'OFF', ['短按只关牵引力控制。轮子还在空转时按没有用，先停下来。', 'A short press switches off the traction control only. It does nothing while the wheels are spinning, so stop first.']), sierraom: quick(247, 'OFF'), xt5om: quick(209, 'OFF'), encom: quick(208, 'OFF', ['短按只关牵引力控制。轮子还在空转时按没有用，先停下来。', 'A short press switches off the traction control only. It does nothing while the wheels are spinning, so stop first.']),
+    prologue: rock(174, '在中控屏选“控制”→“驾驶”→“牵引力控制”，关掉它。', '只关牵引力控制，不要选连防侧滑一起关的那一项。', 'On the screen, choose Controls, Drive, Traction Control and switch it off.', 'Choose traction control only, not the option that switches off the stability control as well.')
+  };
+  // The manual says the same as the general step: only the page is named.
+  const same = o => Object.fromEntries(Object.entries(o).map(([man, page]) => [man, [page]]));
+  const SHUT = same({ elantra: 300, jeepl: 41, durango: 18, pacifica: 26, ramom: 23, f150om: 183, explorer: 130, nautilus: 137, rogue: '3-22', silvom: 17, sierraom: 20, xt5om: 15, encom: 15, accordh: 100, crv: ['hremote'], civic: ['cvremote'], accord: ['acremote'], outback: 316 });
+  const ROLL = same({ rav4: 372, tacoma: 505, bz4x: 445, prius: 392, elantra: 186, tucson: '5-48', gv70: 204, ioniq5: '5-55', pacifica: 60, ramom: 44, explorer: 156, nautilus: 167, f150om: 213, outlander: '3-68', outback: 232, silvom: 137, sierraom: 141, xt5om: 115, encom: 119, mache: 143, prologue: 111 });
+  const api = { STEPS: { 'window/teach': TEACH, 'shift/free': FREE, 'remotestart/order': ORDER, 'remotestart/flash': AGAIN, 'remotestart/closed': SHUT, 'remotestart/menu': { f150om: fordMenu(183), explorer: fordMenu(130), nautilus: fordMenu(137), mache: fordMenu(120) }, 'parkbrake/press': PARK, 'slip/stuck': STUCK, 'garage/roll': ROLL },
+    WHY: { 'remotestart/order': ['每个牌子的按法不同，按错了车不会启动。这一页写了这款车的按法。', 'Each maker uses its own button sequence, and the wrong one does nothing. This page gives the one for this car.'], 'slip/stuck': ['陷在雪或泥里，防滑系统会收住动力。这一页写了怎么关掉它。', 'In snow or mud the system holds the power back. This page shows how to switch it off.'],
+      'window/teach': ['电瓶断过电，或一键升降不灵，手册给了重新设置的办法。', 'After a dead battery, or when one-touch stops, the manual gives this way to reset it.'], 'shift/free': ['踩住刹车还是离不开 P，手册给了这个应急解锁。', 'If the lever stays in Park with the brake pressed, the manual gives this emergency release.'] } };
   if (typeof module !== 'undefined') module.exports = api; else root.CarSteps = api;
 })(typeof self !== 'undefined' ? self : this);

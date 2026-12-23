@@ -20,8 +20,15 @@ for (const m of C.MODELS) for (const [step, c] of Object.entries(STEP)) {
   ok(!(m.ev || m.hev) || /橙色/.test(x.zh[1]) && /orange/.test(x.en[1]), m.id, step, 'high voltage'); ok(!own.off || !/引擎盖|后备箱/.test(x.zh[1]) || /断开电瓶/.test(x.zh[1]), m.id, step, 'battery first');
 }
 // Steps taken from a manual: both languages, a page, and a freed shift lever never counts as repaired.
-const { STEPS, WHY } = require('../app/cars-steps.js');
-for (const [s, by] of Object.entries(STEPS)) for (const [man, w] of Object.entries(by)) ok(WHY[s] && mans.has(man) && w.length === 5 && w[0] && [1, 2].every(i => /[一-龥]/.test(w[i])) && [3, 4].every(i => !/[一-龥]/.test(w[i])), s, man);
+const PICS = require('../app/pics.js').D; require('../app/cars-more.js'); require('../app/cars-daily.js');
+const { STEPS } = require('../app/cars-steps.js');
+for (const [s, by] of Object.entries(STEPS)) for (const [man, w] of Object.entries(by)) ok(mans.has(man) && w[0] && (w.length === 1 || (w.length === 5 || PICS[w[5]]) && [1, 2].every(i => /[一-龥]/.test(w[i])) && [3, 4].every(i => w[i] && !/[一-龥]/.test(w[i]))), s, man);
 for (const m of C.MODELS) { const f = F.flowOf(m.id, 'shift'), x = f && f.nodes.free; if (x) ok(x.to.every(o => o[3] === 'hand') && /驻车制动/.test(x.zh[1]) && /踩住刹车/.test(x.zh[1]), m.id, 'freeing the shift lever'); }
+// Every step taken from a manual is in the check of each car with that manual, and its reason names that manual. An engine is never started in a closed garage.
+const taken = new Set();
+for (const m of C.MODELS) for (const [s, by] of Object.entries(STEPS)) { const [id, k] = s.split('/'), f = F.flowOf(m.id, id), x = f && f.nodes[k]; if (!x || !by[f.manual]) continue; const w = by[f.manual]; taken.add(s + '.' + f.manual);
+  ok(F.whyOf(f, k).every(y => !y.general && y.src), m.id, s, 'the reason is not from this car\'s manual'); ok(w.length === 1 || x.zh[0] === w[1] && x.en[1] === w[4], m.id, s, 'the words');
+  if (s === 'remotestart/order') ok(m.ev || /关着门的车库/.test(x.zh[1]) && /closed garage/.test(x.en[1]), m.id, 'exhaust warning'); }
+for (const [s, by] of Object.entries(STEPS)) for (const man of Object.keys(by)) ok(taken.has(s + '.' + man), s, man, 'no car uses this step');
 ok(Object.keys(STEP).every(s => used.has(s)), 'a step in the list that no car has', Object.keys(STEP).filter(s => !used.has(s)).join());
 console.log(n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);
