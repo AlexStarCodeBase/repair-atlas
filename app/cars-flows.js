@@ -1,5 +1,5 @@
-// Guided checks for cars, added to those in flows.js. There are nine: "will not start", "tire pressure light",
-// "check engine light", "engine overheating", "AC not cold", "key fob does nothing", "brake noise", "shaking" and "pulls to one side". Hybrids get wording of their own, because their engine starts and stops by itself. Electric cars have no such engine, so those two are "does not charge" and "range drops fast". A car is listed only when its own
+// Guided checks for cars, added to those in flows.js. There are ten: "will not start", "tire pressure light",
+// "check engine light", "engine overheating", "AC not cold", "key fob does nothing", "brake noise", "shaking", "pulls to one side" and "uses more fuel" (not for electric cars, which have "range drops fast"). Hybrids get wording of their own, because their engine starts and stops by itself. Electric cars have no such engine, so those two are "does not charge" and "range drops fast". A car is listed only when its own
 // owner's manual covers the steps; the links with the pages are in relations.js. The order is the same for all of them, and only
 // what the manual says differently is written per car. Nothing here takes apart brakes, steering, airbags, fuel lines or high voltage.
 (function (root) {
@@ -486,6 +486,26 @@
     return { start: 'bad', seen: ['tire', '往一边偏', 'Pulls to one side'], nodes: n };
   }
 
+  // Uses more fuel than before: gasoline cars and hybrids. A leak and the warning light come first, then what has changed, the tires, brakes that hold on, and a measurement.
+  function thirst(o) {
+    const n = {}, DOWN = ['yes', '油耗降下来了', 'It came back down'], HIGH = ['no', '还是高，或想接着查', 'Still high, or keep checking'], FAULT = ['火花塞、氧传感器或喷油嘴可能有问题，要请维修店检查', 'a problem with the spark plugs, an oxygen sensor or an injector, which a shop should check'];
+    const change = (why, pic, part, zh, en) => ({ kind: 'do', part, pic, why, zh, en, to: [[...DOWN, 'solved'], [...HIGH, 'tires', null]] });
+    n.leak = { kind: 'ask', part: 'fuel', pic: 'fumes', why: ['burn.smell'], zh: ['车停着时，周围有汽油味，或车下有汽油吗？', '刚加完油闻到一点不算。不要为了查这个去启动车。不确定，也按“有”处理。'], en: ['With the car parked, is there a gasoline smell around it, or gasoline under it?', 'A faint smell right after filling up does not count. Do not start the car to check. If you are not sure, treat it as "Yes".'],
+      to: [['yes', '有', 'Yes', 'gas', ['可能在漏汽油', 'a gasoline leak']], ['no', '没有', 'No', 'lamp'], [...DUNNO, 'gas', ['可能在漏汽油', 'a gasoline leak']]] };
+    n.lamp = { kind: 'ask', part: 'dash', pic: 'millamp', why: ['burn.mil'], zh: ['发动机故障灯亮着，或在闪吗？', '是一个黄色的发动机图案。亮着就先查它。'], en: ['Is the check engine light on or flashing?', 'It is a yellow engine shape. If it is on, start there.'], to: [['yes', '是', 'Yes', 'goto:mil'], ['no', '没亮', 'No', 'change'], [...DUNNO, 'goto:mil']] };
+    n.change = { kind: 'ask', part: 'fuel', pic: 'refuel', shots: { trips: 'shorttrip', load: 'roofload', easy: 'fastdrive', unsure: 'look' }, why: ['burn.cold', 'burn.load', 'burn.speed'], zh: ['油耗变高的这段时间，用车有什么不一样？', '选最像的一个。'], en: ['What changed in how the car is used since it got thirsty?', 'Choose the closest one.'],
+      to: [['trips', '天冷了，或路程变短', 'Colder weather or shorter trips', 'trips', ['天冷或路程短，不一定是车坏了', 'cold weather or short trips, not always a fault']], ['load', '装得更重，或加了车顶架', 'More weight, or a roof rack', 'load', ['车更重，或车顶挡风', 'extra weight, or wind against the roof']], ['easy', '开得更快、更堵，或常停着等', 'Faster roads, more traffic or waiting', 'easy', ['路况和开法变了', 'a change in roads and driving']], ['unsure', '都没有，或不确定', 'None of these, or not sure', 'tires']] };
+    n.trips = change(['burn.cold', ...(o.hev ? ['burn.winter'] : [])], 'shorttrip', 'engine', ['把几件近的事并成一趟办，再看下一箱油。', o.hev ? '混动车冬天要给车里供暖，发动机会更常启动，油耗升高是正常的。' : '不用原地热车，启动后慢慢开就行。冬天油耗升高是正常的。'], ['Combine short errands into one trip, then compare the next tank.', o.hev ? 'In winter a hybrid runs its engine more to heat the cabin, so higher fuel use is normal.' : 'There is no need to warm the car up while parked. Drive off gently. Higher fuel use in winter is normal.']);
+    n.load = change(['burn.load', 'burn.rack'], 'roofload', 'body', ['拿走用不到的重东西，拆下不用的车顶架和车顶箱，再看下一箱油。', '备胎和随车工具要留在车上。'], ['Take out heavy things you do not need and any unused roof rack or box, then compare the next tank.', 'Leave the spare tire and the car\'s tools in place.']);
+    n.easy = change(['burn.speed', 'burn.wait'], 'fastdrive', 'dash', ['轻一点起步和刹车，车速稳一点，停车等人时熄火，再看下一箱油。', '堵在路上时不要自己熄火，跟着车流走就行。'], ['Start and brake gently, hold a steady speed and switch off while you wait parked. Then compare the next tank.', 'Do not switch off in traffic. Just keep moving with it.']);
+    n.tires = { kind: 'do', part: 'tire', pic: 'tirecheck', why: ['burn.tire', 'tpms.label'], list: 'tpms', zh: AIR[0], en: AIR[1], to: [['low', '有轮胎气不够，充好了', 'Some were low, now filled', 'drag', ['轮胎气不够', 'low tire pressure']], ['fine', '气都够', 'All were fine', 'drag'], ['cannot', '现在量不了', 'Cannot measure now', 'drag', ['轮胎气可能不够，尽快量一次', 'low tire pressure, so measure it soon']]] };
+    n.drag = { kind: 'ask', part: 'brake', pic: 'hotwheel', why: ['burn.drag', 'burn.stuck', '?burn.epb'], zh: ['平时开完车，有刺鼻的焦味，或一个车轮特别热吗？', (o.hev ? '混动车松开油门会自己减速，这是正常的。' : '松开油门后，车比以前慢得快很多，像被拖着，也算“有”。') + '不要用手摸车轮，可能很烫。先确认驻车制动已经松开。'], en: ['After a normal drive, is there a sharp burning smell, or is one wheel much hotter than the rest?', (o.hev ? 'A hybrid slows by itself when you lift off the gas, and that is normal. ' : 'If the car now slows much faster than it used to when you lift off the gas, as if held back, that also counts as "Yes". ') + 'Do not touch the wheels, they can burn you. First check that the parking brake is off.'],
+      to: [['yes', '有', 'Yes', 'tow', ['刹车可能卡住了。不要再开，叫拖车', 'a stuck brake. Do not drive it, have it towed']], ['no', '都没有', 'No, neither', 'measure'], ['unsure', '不确定', 'Not sure', 'hand', ['刹车可能没有完全松开，先请人检查', 'a brake that may not let go fully, so have it checked first']]] };
+    n.measure = { kind: 'do', part: 'fuel', pic: 'tripcalc', why: ['burn.calc', 'burn.fault'], zh: ['加满油，把里程清零。下次加满时，用加的升数 ÷ 开的公里数 × 100。', '得出的是百公里油耗。例如加 40 升、开了 500 公里，就是 8 升。再和以前同样季节、同样路程的数字比。'], en: ['Fill the tank and zero the trip meter. At the next fill-up, divide the miles driven by the gallons added.', 'That is your mpg. For example, 300 miles on 10 gallons is 30 mpg. Compare it with what you used to get in the same season on the same kind of trips.'],
+      to: [['yes', '和以前差不多', 'About the same as before', 'solved'], ['no', '确实变高了', 'It really is higher', 'hand', FAULT], ['cannot', '没有旧数字，或等不及', 'No old numbers, or cannot wait', 'hand', FAULT]] };
+    return { start: 'leak', seen: ['fuel', '油用得比以前快', 'Fuel goes faster than before'], nodes: n };
+  }
+
   const engine = { camry: ['camry', TY], rav4: ['rav4', TY], corolla: ['corolla', TY], tacoma: ['tacoma', TY], rx350: ['lexrx', TY], crv: ['crv', HM], civic: ['civic', HM], accord: ['accord', HM], mdx: ['mdx', HM], elantra: ['elantra', HY], tucson: ['tucson', HY], gv70: ['gv70', HY], sportage: ['sportage', { cap: 1, oil: 1 }],
     f150: ['f150om', FO], explorer: ['explorer', FO], nautilus: ['nautilus', FO], ram1500: ['ramom', MO], grandcherokee: ['jeepl', MO], durango: ['durango', MO], pacifica: ['pacifica', MO], silverado: ['silvom', GC], sierra: ['sierraom', GC], xt5: ['xt5om', GC], encoregx: ['encom', GC],
     rogue: ['rogue', NI], sentra: ['sentra', { ...NI, cap: 1 }], qx60: ['qx60', NI], outlander: ['outlander', { ...NI, code: 0 }], cx5: ['cx5', { cap: 1, low: 1, code: 0 }], outback: ['outback', { slow: sub, cap: 1, code: 0 }], glc: ['glc', { cap: 1, code: 0 }], countryman: ['mini', { slow: easy, cap: 1, code: 0 }], x3: ['x3', { slow: easy, cap: 1, code: 0 }], tiguan: ['tiguan', { slow: easy, cap: 1 }], q5: ['q5', { slow: easy, blink: 'mil.gentle', cap: 1 }], cayenne: ['cayenne', { cap: 'maybe' }], defender: ['defender', { slow: easy, blink: 'mil.gentle', cap: 1 }], xc60: ['xc60', {}],
@@ -547,5 +567,7 @@
     [id + '/vibration']: [MAN(id), fit(id, shaking({ ev: !engine[id], mud: says('vib.mud', id), rust: says('vib.rust', id) }))],
     [id + '/pull']: [MAN(id), pulling({ dry: says('pull.wet', id) })]
   });
+  // Uses more fuel: every car with an engine.
+  for (const id of Object.keys(engine)) F.add({ [id + '/thirsty']: [MAN(id), fit(id, thirst({ hev: HEV.includes(id) }))] });
   if (typeof module !== 'undefined') module.exports = F;
 })(typeof self !== 'undefined' ? self : this);

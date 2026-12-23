@@ -110,7 +110,7 @@
     for (let i = 1; i <= a.length; i++) { const n = [i]; for (let j = 1; j <= b.length; j++) { n[j] = Math.min(c[j] + 1, n[j - 1] + 1, c[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) n[j] = Math.min(n[j], p[j - 2] + 1); } p = c; c = n; }
     return Math.min(3, c[b.length]);
   }
-  const SPELL = 'portafilter espresso machine leaking leaks pressure steam descale limescale breaker button buttons flashing blinking pump grinder gasket coffee watery bitter dripping puddle clogged brakes brake squeaky squeal grinding battery engine overheating coolant antifreeze headlight blinker windshield wiper wipers washer vibration shaking alignment steering temperature warning puncture airbag filter noise knocking'.split(' ');
+  const SPELL = 'portafilter espresso machine leaking leaks pressure steam descale limescale breaker button buttons flashing blinking pump grinder gasket coffee watery bitter dripping puddle clogged brakes brake squeaky squeal grinding battery engine overheating coolant antifreeze headlight blinker windshield wiper wipers washer vibration shaking alignment steering temperature warning puncture airbag filter noise knocking mileage'.split(' ');
   // Everyday spelling: missing apostrophes, then one wrong letter (two in long words).
   function tidy(q) {
     return q.toLowerCase().replace(/[’‘]/g, "'").replace(/档/g, '挡').replace(/\b(wo|ca|do|does|did|is|are|was|has|have|could)nt\b/g, "$1n't").replace(/\bwont\b/g, "won't").replace(/[a-z]{5,}/g, w => {
