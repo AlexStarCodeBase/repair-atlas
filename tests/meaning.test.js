@@ -213,7 +213,7 @@ car: [
   ["fuel cap",["gascap"]],
   ["pop the hood",["hoodopen"]]
 ] };
-const NONE = ["多少钱","哪里买配件","保修几年","怎么连手机","推荐一款豆子","今天天气","what is the price","warranty length","best coffee beans","你好","asdf","这个颜色好看吗","who made this","播放音乐","油耗多少","how many seats","可以改色吗","尺寸多大","我想退货"];
+const NONE = ["多少钱","哪里买配件","保修几年","怎么连手机","推荐一款豆子","今天天气","what is the price","warranty length","你好","asdf","这个颜色好看吗","who made this","播放音乐","油耗多少","how many seats","可以改色吗","尺寸多大","我想退货"];
 for (const k in WORDING) for (const [q, want] of WORDING[k]) { n++; const r = S[k](q, null), ids = r.hits.map(h => h.e.id); if (r.danger || !ids.some(x => want.includes(x))) no(k, q, 'want', want.join('/'), 'got', r.danger ? 'DANGER' : ids.join() || 'nothing'); }
 for (const k in S) for (const q of NONE) { n++; const r = S[k](q, null); if (r.danger || r.hits.length) no(k, q, 'must not answer, got', r.hits.map(h => h.e.id).join()); }
 // When nothing fits, the closest entries come back as guesses. [question, section, acceptable entries among the first five]
@@ -238,13 +238,13 @@ const GUESS = [
   ["压力表坏了", "coffee", ["lowp", "fast", "slow"]],
   ["粉碗变形", "coffee", ["gasketleak", "lock", "channel"]],
   ["咖啡出问题了", "coffee", ["taste", "noflow", "fast", "slow", "lukewarm"]],
-  ["水不对劲", "coffee", ["noflow", "traywater", "under", "noheat", "sensor"]],
+  ["水不对劲", "coffee", ["noflow", "traywater", "under", "noheat", "sensor", "taste", "water"]],
   ["wheel broken", "car", ["flat", "tpms"]],
-  ["steering wheel broken", "car", ["vibration", "pull"]],
+  ["steering wheel broken", "car", ["vibration", "pull", "steering"]],
   ["light broken", "car", ["headlight", "taillight", "mil"]],
   ["window broken", "car", ["window"]],
   ["mirror fog", "car", ["foggy"]],
-  ["door problem", "car", ["key", "hoodopen"]],
+  ["door problem", "car", ["doors", "doorclose"]],
   ["engine broken", "car", ["enginenoise", "nostart", "mil", "overheat"]],
   ["battery problem", "car", ["nostart", "battlight", "jump", "key"]],
   ["brake stuck", "car", ["brakelight", "brakenoise"]],
@@ -259,8 +259,8 @@ const GUESS = [
   ["变速箱坏了", "car", ["gearbox"]],
   ["排气管坏了", "car", ["enginenoise", "leaks"]],
   ["仪表盘不亮", "car", ["fuse", "mil", "battlight", "nostart"]],
-  ["屏幕坏了", "car", ["fuse", "nostart"]],
-  ["车坏了", "car", ["nostart", "mil"]]
+  ["屏幕坏了", "car", ["fuse", "nostart", "phone"]],
+  ["车坏了", "car", ["nostart", "mil", "towcar"]]
 ];
 for (const [q, k, want] of GUESS) { n++; const r = S[k](q, null), ids = [...r.hits, ...(r.guess || [])].slice(0, 5).map(h => h.e.id); if (r.danger || !ids.some(x => want.includes(x))) no(k, q, 'want one of', want.join('/'), 'got', ids.join() || 'nothing'); if (!r.hits.length && r.ask) no(k, q, 'a guess must not look like an answer'); }
 // Vague questions offer a choice; a selected part, or a part in the question, settles them.

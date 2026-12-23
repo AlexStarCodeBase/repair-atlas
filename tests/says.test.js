@@ -1,0 +1,21 @@
+// Everyday wording finds the right answer. Run: node tests/says.test.js
+const fs = require('fs'), path = require('path'), assert = require('assert'), at = f => path.join(__dirname, '..', f);
+const API = { coffee: require(at('app/models.js')), car: require(at('app/cars-models.js')) }, SAYS = require(at('app/says.js')), M = require(at('app/match.js')), POD = require(at('app/pod-models.js'));
+const ids = new Set([...API.car.KB, ...API.coffee.KB, ...POD.MODELS.flatMap(m => POD.kbFor(m.id))].map(e => e.id));
+// Every line belongs to an answer that exists, and "=id" borrows from one that has lines.
+for (const c in SAYS) for (const id in SAYS[c]) { assert(ids.has(id), 'no such answer: ' + id); for (const l of SAYS[c][id].split('|')) { assert(l.trim(), 'an empty sentence in ' + id); if (l[0] === '=') assert(SAYS[c][l.slice(1)], id + ' borrows from ' + l); } }
+const rows = fs.readFileSync(at('tests/says-check.txt'), 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|')), lines = new Set(Object.values(SAYS).flatMap(c => Object.values(c)).flatMap(s => s.split('|')));
+let first = 0, three = 0; const wrong = [];
+for (const [c, id, q] of rows) {
+  assert(!lines.has(q), 'a question that measures the search must not teach it: ' + q);
+  const r = API[c].search(q, null, API[c].kbFor('')), got = [...(r.hits || []), ...(r.guess || [])].map(h => h.e.id); if (got[0] === id) first++; else wrong.push(q + ' > ' + (got[0] || (r.danger ? 'danger' : 'nothing'))); if (got.slice(0, 3).includes(id)) three++;
+}
+// First measured at 68 of 76 with the right answer first.
+assert(first >= rows.length * .86, `first ${first}/${rows.length}\n` + wrong.join('\n')); assert(three >= rows.length * .92, `first three ${three}/${rows.length}`);
+// Prices, brakes and tailpipe smoke are questions, not emergencies; the same words with a real sign of danger still stop.
+const risk = require(at('app/risk.js')), stop = (c, q) => !!risk.check(q, c, API);
+for (const q of ['shop quoted me 1200 for brakes is that fair', '刹车报价合不合理', '排气管冒白烟', 'white smoke from exhaust', 'black smoke from tailpipe when accelerating', '手套箱卡住了', 'brake pedal cover fell off']) assert(!stop('car', q), 'stops: ' + q);
+for (const q of ['刹车失灵修一下报价多少', 'is 1200 fair my brakes failed', '排气管冒火', '排气管冒白烟而且水温很高', 'exhaust smoke coming into the cabin', 'smoke from under the hood', '冒白烟', 'white smoke coming from my car', 'exhaust smoke and burning smell']) assert(stop('car', q), 'does not stop: ' + q);
+// The two sections do not claim each other's questions, and learning the sentences is quick.
+assert(API.car.search('grinding noise when reversing', null, API.car.kbFor('')).hits.some(h => h.e.id === 'enginenoise'));
+console.log(`says ok: first ${first}/${rows.length}, first three ${three}/${rows.length}`);
