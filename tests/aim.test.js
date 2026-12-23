@@ -29,7 +29,7 @@ for (const [id, parts] of Object.entries(P.P)) {
   for (const [part, p] of Object.entries(parts)) {
     ok(P.KINDS.includes(part) && P.WORDS[part][p[0]], id, part, 'unknown place', p[0]); ok(CAR.partsOf(m).includes(part), id, part, 'this car has no such part');
     const o = P.of(m, part), s = P.say(m, part, 0), e = P.say(m, part, 1);
-    ok(CAR.S[o.src] && (o.page > 0 || o.src === 'tjump'), id, part, 'no source or page', o.src, o.page); ok(s.text && e.text && !/[一-鿿]/.test(e.text) && !/undefined/.test(s.text + e.text), id, part, 'words');
+    ok(CAR.S[o.src] && (o.page > 0 || !/\.pdf($|\?)/i.test(CAR.S[o.src][1])), id, part, 'no source or page', o.src, o.page); ok(s.text && e.text && !/[一-鿿]/.test(e.text) && !/undefined/.test(s.text + e.text), id, part, 'words');
   }
 }
 for (const m of CAR.MODELS) for (const part of P.KINDS) if (CAR.partsOf(m).includes(part)) for (const li of [0, 1]) { const s = P.say(m, part, li); ok(s && s.text && (s.sure ? s.src : true), m.id, part); ok(P.P[m.id] && P.P[m.id][part] || !s.sure, m.id, part, 'claims a place nobody read'); }

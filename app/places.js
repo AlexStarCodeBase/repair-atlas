@@ -5,7 +5,11 @@
   // L = driver's side and R = passenger side on a left-hand-drive car. battery: L, R = under the hood on that side; hood = under the hood, side not stated;
   // frunk = in the front trunk; seat = under the front passenger seat; cargo = under the cargo floor; cargoR = right side of the trunk; spare = under the spare tire.
   // charge: LF = left, behind the front wheel; NL = left, ahead of the front wheel; LR, RR = left and right rear. [place, page of the PDF, source key when it is not the model's usual one, a note in Chinese, the same in English].
+  // fuse: near = next to the battery, brake = next to the brake fluid reservoir (side not stated), glove = in the glove box.
+  const DASH = ['车里仪表台下方还有一个。', 'There is another one under the dashboard inside.'], KIA = ['车里驾驶员侧的侧板里还有一个，先看那个。', 'There is another one in the side panel by the driver. Look there first.'];
   const P = {
+    civic: { battery: ['hood', 0, 'cvfuse'], fuse: ['near', 0, 'cvfuse', ...DASH] }, accord: { battery: ['hood', 0, 'acfuse'], fuse: ['near', 0, 'acfuse', ...DASH] }, crv: { battery: ['hood', 0, 'hfuse'], fuse: ['near', 0, 'hfuse', ...DASH] },
+    crvh: { battery: ['hood', 0, 'chfuse'], fuse: ['near', 0, 'chfuse', ...DASH] }, sportage: { battery: ['hood', 0, 'kfusee'], fuse: ['near', 0, 'kfusee', ...KIA] },
     f150: { battery: ['R', 506], fuse: ['R', 506], washer: ['R', 506] }, silverado: { battery: ['R', 344], fuse: ['R', 344], washer: ['L', 344] }, sierra: { battery: ['R', 347], fuse: ['R', 347], washer: ['L', 347] },
     ram1500: { battery: ['L', 60, 'ram'], fuse: ['L', 60, 'ram'], washer: ['L', 60, 'ram'], fuel: ['L', 175] }, tacoma: { battery: ['R', 530], fuse: ['LR', 530], washer: ['L', 530], fuel: ['L', 18] },
     camry: { battery: ['L', 462], fuse: ['LR', 462], washer: ['R', 462], fuel: ['L', 18] }, rav4: { battery: ['L', 396], fuse: ['LR', 396], washer: ['R', 396], fuel: ['L', 14] }, corolla: { battery: ['L', 275], fuse: ['LR', 275], washer: ['R', 275], fuel: ['L', 13] },
@@ -16,10 +20,10 @@
     grandcherokee: { battery: ['spare', 411], fuse: ['R', 328], washer: ['R', 328], fuel: ['L', 190] }, durango: { battery: ['seat', 268], fuse: ['R', 283], washer: ['L', 283] }, pacifica: { battery: ['L', 268], fuse: ['L', 268], washer: ['R', 268], fuel: ['L', 36] },
     xt5: { battery: ['L', 261], fuse: ['L', 261], washer: ['L', 261], fuel: ['L', 245] }, encoregx: { battery: ['L', 254], fuse: ['L', 254], washer: ['R', 254], fuel: ['L', 239] },
     tucson: { battery: ['L', 23], fuse: ['L', 23], washer: ['R', 23], fuel: ['L', 15] }, elantra: { battery: ['L', 24], fuse: ['L', 24], washer: ['R', 24], fuel: ['L', 17] }, gv70: { battery: ['cargo', 608], fuse: ['R', 631], washer: ['R', 631], fuel: ['L', 24] },
-    mdx: { battery: ['L', 613, 0, '3.0L（Type S）的在后备箱（第 648 页）。', 'On the 3.0L (Type S) it is in the cargo area (page 648).'], washer: ['R', 613], fuel: ['L', 25] },
+    mdx: { battery: ['L', 613, 0, '3.0L（Type S）的在后备箱（第 648 页）。', 'On the 3.0L (Type S) it is in the cargo area (page 648).'], fuse: ['brake', 716, 0, ...DASH], washer: ['R', 613], fuel: ['L', 25] },
     outlander: { battery: ['L', 412], fuse: ['L', 412], washer: ['R', 412], fuel: ['R', 4] }, cx5: { battery: ['L', 504], fuse: ['L', 504], washer: ['R', 504], fuel: ['L', 181] }, outback: { battery: ['L', 479], fuse: ['L', 479], washer: ['L', 479], fuel: ['R', 164] },
-    glc: { fuel: ['R', 20] }, countryman: { washer: ['R', 280], fuel: ['R', 29] }, accordh: { battery: ['L', 320], washer: ['R', 320], fuel: ['L', 10] },
-    modely: { battery: ['frunk', 0, 'tjump'] }, r1s: { charge: ['NL', 16] }, ioniq5: { battery: ['L', 561], washer: ['R', 561], charge: ['RR', 83] }, bz4x: { battery: ['L', 468], washer: ['R', 468], charge: ['LF', 20] },
+    glc: { fuse: ['L', 411, 0, '车里还有三个：仪表台驾驶员一侧、副驾驶脚下、后备箱。', 'There are three more: at the driver\'s side of the dash, in the front passenger footwell and in the cargo area.'], washer: ['L', 379], fuel: ['R', 20] }, countryman: { fuse: ['glove', 294], washer: ['R', 280], fuel: ['R', 29] }, accordh: { battery: ['L', 320], fuse: ['L', 374, 0, ...DASH], washer: ['R', 320], fuel: ['L', 10] },
+    modely: { battery: ['frunk', 0, 'tjump'] }, r1s: { battery: ['frunk', 442], washer: ['hood', 404], charge: ['NL', 16] }, ioniq5: { battery: ['L', 561], washer: ['R', 561], charge: ['RR', 83] }, bz4x: { battery: ['L', 468], washer: ['R', 468], charge: ['LF', 20] },
     prologue: { battery: ['L', 234], washer: ['R', 234], charge: ['LF', 214] }
   };
   // The key in S when the manual with the drawing is not the one the model's figures come from.
@@ -27,9 +31,9 @@
   const KINDS = ['battery', 'fuse', 'washer', 'fuel', 'charge'], side = { L: ['驾驶员一侧', "on the driver's side"], R: ['副驾驶一侧', 'on the passenger side'], LR: ['左右两边各有一个', 'one on each side'] };
   const under = s => ['在引擎盖下面，' + side[s][0], 'under the hood, ' + side[s][1]];
   const WORDS = {
-    battery: { L: under('L'), R: under('R'), hood: ['在引擎盖下面，手册没写左右', 'under the hood; the manual does not say which side'], frunk: ['在前备箱里的盖板下面', 'under a panel in the front trunk'], seat: ['在副驾驶座椅下面，不在引擎盖下', 'under the front passenger seat, not under the hood'],
+    battery: { L: under('L'), R: under('R'), hood: ['在引擎盖下面，哪一侧还没查到', 'under the hood; which side is not confirmed yet'], frunk: ['在前备箱里的盖板下面', 'under a panel in the front trunk'], seat: ['在副驾驶座椅下面，不在引擎盖下', 'under the front passenger seat, not under the hood'],
       cargo: ['在后备箱，不在引擎盖下', 'in the cargo area, not under the hood'], cargoR: ['在后备箱右侧，不在引擎盖下', 'on the right side of the trunk, not under the hood'], spare: ['在车尾备胎下面，不在引擎盖下', 'at the back under the spare tire, not under the hood'] },
-    fuse: { L: under('L'), R: under('R'), LR: under('LR') }, washer: { L: under('L'), R: under('R') },
+    fuse: { L: under('L'), R: under('R'), LR: under('LR'), near: ['在引擎盖下面，12V 电瓶旁边', 'under the hood, next to the 12-volt battery'], brake: ['在引擎盖下面，刹车油壶旁边', 'under the hood, next to the brake fluid reservoir'], glove: ['在手套箱里，拉下里面的盖子', 'in the glove box, behind the cover that swings down'] }, washer: { L: under('L'), R: under('R'), hood: ['在引擎盖下面，哪一侧还没查到', 'under the hood; which side is not confirmed yet'] },
     fuel: { L: ['在车尾驾驶员一侧', "at the rear on the driver's side"], R: ['在车尾副驾驶一侧', 'at the rear on the passenger side'] },
     charge: { LF: ['在驾驶员一侧，前轮和车门之间', "on the driver's side, between the front wheel and the door"], NL: ['在驾驶员一侧，前轮前面', "on the driver's side, ahead of the front wheel"], LR: ['在车尾驾驶员一侧', "at the rear on the driver's side"], RR: ['在车尾副驾驶一侧', 'at the rear on the passenger side'] }
   };
@@ -40,14 +44,16 @@
   };
   // Cars whose battery is out of reach are jump-started somewhere else, so the drawing must not send the clamps to the battery. [part to point at, words].
   const BOX = ['fuse', ['搭电接引擎盖下保险丝盒里的端子，不是接电瓶。', 'To jump-start, use the terminal inside the fuse box under the hood, not the battery.']], POST = ['fuse', ['搭电接引擎盖下保险丝盒附近的专用接线柱，不是接电瓶。', 'To jump-start, use the posts near the fuse box under the hood, not the battery.']];
-  const JUMP = { prius: BOX, camryh: BOX, gv70: BOX, durango: POST, grandcherokee: POST, r1s: ['body', ['搭电接车尾拖车钩旁边的接线，不是接电瓶。', 'To jump-start, use the leads beside the tow hitch at the back, not the battery.']] };
+  const JUMP = { prius: BOX, camryh: BOX, gv70: BOX, durango: POST, grandcherokee: POST, r1s: ['body', ['搭电接车尾拖车钩旁边的接线，不是接电瓶。', 'To jump-start, use the leads beside the tow hitch at the back, not the battery.']],
+    countryman: ['engine', ['搭电接引擎盖下驾驶员一侧的专用接线柱，不是接电瓶。', 'To jump-start, use the posts under the hood on the driver\'s side, not the battery.']],
+    glc: ['engine', ['搭电接引擎盖下专用的接线点，不是接电瓶。', 'To jump-start, use the connection point under the hood, not the battery.']] };
   const jump = (m, part) => m && part === 'battery' && JUMP[m.id] || null;
   const REAR = ['cargo', 'cargoR', 'spare'];
   const has = part => KINDS.includes(part);
   // Where a part is drawn on a model: { at, page, src, sure }. at = null when we do not know.
   function of(m, part) {
     const p = m && P[m.id] && P[m.id][part]; if (!p) return { at: null, sure: false };
-    return { at: p[0], page: p[1], src: p[2] || BOOK[m.id] || m.man, sure: p[0] !== 'hood', note: p[3] ? [p[3], p[4]] : null };
+    return { at: p[0], page: p[1], src: p[2] || BOOK[m.id] || m.man, sure: !['hood', 'near', 'brake', 'glove'].includes(p[0]), note: p[3] ? [p[3], p[4]] : null };
   }
   // One line for the reader, or null for a part that sits in the same place on every car.
   function say(m, part, li) {

@@ -38,7 +38,8 @@ Three things are kept apart and never mixed: what the reader saw, what a source 
 - `part` is the part the reader looks at or touches. Never a sealed one (pump, boiler, valve, board), unless the step is done by ear.
 - `app/aim.js` lists the steps about something that is not on the machine, such as your own grinder or the wall outlet. The drawing then keeps the mark on the place of the symptom and the card names the thing.
 - `app/places.js` holds where the 12-volt battery, fuse box, washer tank, fuel door and charge port are on each car, with the page of its manual. A car without an entry is drawn the usual way and says "rough position". Never fill one in from memory.
-- `app/pairs.js` gives every answer to a question for the eyes its own drawing. The words must be enough without it.
+- `app/pairs.js` gives every answer to a question for the eyes its own drawing. The words must be enough without it. A question without drawings has its reason in `NONE` (by ear, by feel, from memory, a number, nothing to compare).
+- `app/recalls.js` lists the US recalls of each car, from NHTSA's public file. `tools/recalls.js` builds it: make and model must match exactly, and each recall is given a topic and our own words in `tools/recall-topics.txt`. A problem shows the recalls that may explain it. Only the VIN tells whether one car is included, so the page never claims it.
 
 ## A source
 
