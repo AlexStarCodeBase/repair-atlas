@@ -254,7 +254,7 @@
         'Froth the milk first, or shorten the wait between steps.',
         'If the water is only lukewarm, descale. If that does not help, the thermostat or heater may be faulty and needs service.']] },
     { id: 'nopower', sure: /开不了机|不开机|无法开机|(电源|开关)[^，。,.]{0,3}没(有)?反应|\b(won't|doesn't|does not|will not|not|can't) (turn|turning|power|powering|switch|switching) (it )?on\b/, parts: ['power', 'panel', 'board'], src: ['on', 'brev'], elec: 1, pro: 1,
-      kw: '开不了机|不开机|无法开机|没反应|没电|不通电|灯不亮|打不开|won\'t turn on|doesn\'t turn on|not turning on|no power|dead|won\'t start|doesn\'t power|no lights',
+      kw: '开不了机|不开机|无法开机|自己关机|自动关机|shutting itself off|shuts itself off|turns itself off|switches itself off|shuts off by itself|没反应|没电|不通电|灯不亮|打不开|won\'t turn on|doesn\'t turn on|not turning on|no power|dead|won\'t start|doesn\'t power|no lights',
       zh: ['咖啡机开不了机', '先查插座和水箱这些简单原因。不要为了找保险丝自己拆机。', [
         '插头插紧，直接插墙上的插座，不用插线板。再用别的电器确认插座有电。',
         '看漏电保护插座和断路器有没有跳闸。',
