@@ -29,7 +29,7 @@ const RISK = [
 // Ordinary questions that share words with a danger. The last value is the entry, or the entries, that must be offered.
 const CALM = [
   ['car', 'brake light bulb out', ['taillight']], ['car', '刹车灯不亮', ['taillight']], ['car', 'brake灯不亮', ['taillight']], ['car', '踩刹车时尾灯不亮', ['taillight']],
-  ['car', '刹车没有失灵，只是有吱吱声', ['brakenoise']], ['car', 'my brakes work fine but they squeal', ['brakenoise']], ['car', "wipers won’t slow down", ['wipers']], ['car', '加速没力', ['airfilter']], ['car', 'the gas cap is stuck', ['gascap']], ['car', '松油门的时候发动机有异响', ['enginenoise']], ['car', '没有汽油味，就是打不着火', ['nostart']], ['car', 'no smoke, the engine is just overheating', ['overheat']],
+  ['car', '刹车没有失灵，只是有吱吱声', ['brakenoise']], ['car', 'my brakes work fine but they squeal', ['brakenoise']], ['car', "wipers won’t slow down", ['wipers']], ['car', '加速没力', ['weak']], ['car', 'the gas cap is stuck', ['gascap']], ['car', '松油门的时候发动机有异响', ['enginenoise']], ['car', '没有汽油味，就是打不着火', ['nostart']], ['car', 'no smoke, the engine is just overheating', ['overheat']],
   ['coffee', '咖啡太酸', ['taste']], ['coffee', '没有冒烟，只是不出水', ['noflow']], ['coffee', '手柄很难装，有点麻烦', ['lock']], ['coffee', "it's not smoking, it just won't heat up", ['noheat']], ['coffee', 'No sparks or burning smell, but the pump is noisy', ['noise']], ['coffee', 'the shot is too fast and I can’t slow it down', ['fast']], ['coffee', 'water won’t stop dripping from the group head', ['groupdrip']], ['coffee', '泵声音大，水流很慢', ['noise', 'slow']]
 ];
 // Steam in normal use has no entry of its own, so it only has to stay free of a warning.

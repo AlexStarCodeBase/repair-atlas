@@ -302,11 +302,14 @@
   const { partsOf, kbFor, systemsOf, misfit } = A, bean = id => M.find(m => m.id === id), SEMI = A.MODELS.slice(), trip = A.KB.find(e => e.id === 'trip');
   const TRIP = Object.assign({}, trip, { keys: trip.kw.split('|'), parts: ['power', 'boiler'] });
   const AUTO = /全自动|冲泡组件|冲泡器|渣盒|咖啡渣盒|super[- ]?automatic|fully automatic|bean[- ]to[- ]cup|grounds container|pucks container|brew(ing)? (unit|group)\b(?! head)|\binfuser\b|lattego|lattecrema|aquaclean|intenza|magnifica|dinamica|\bjura\b|优瑞|\bphilips\b|飞利浦/i, HANDLE = /手柄|粉碗|压粉|粉饼|冲煮头|分水网|\bporta ?filters?\b|\btamp(er|ing)?\b|\bgroup ?head\b|\bshower screen\b|\bfilter basket\b/i;
+  // How people say it, for answers every fully automatic machine has.
+  const SAY = { ataste: '怎么调磨豆|磨豆+粗细|研磨+调|磨多细|grind setting|how fine|grind size|change+grind|adjust+grind', aclean: '霉味|发霉|有霉|滤芯|水箱+味|水箱+脏|mold|mould|musty|mildew|smells bad|water filter|filter+replace|filter+change|filter light', anocoffee: '做到一半|停在一半|一半就停|量太少|豆子不往下|豆子+不下|只有一边|stops halfway|stops mid|too small|only half|beans+not go|beans don\'t|one side|one spout' };
+  const more = e => SAY[e.id] ? Object.assign({}, e, { kw: e.kw + '|' + SAY[e.id], keys: (e.kw + '|' + SAY[e.id]).split('|') }) : e;
   Object.assign(A, {
     AUTO: { GUIDED, V, FAMILIES: Object.fromEntries(M.map(m => [m.id, m.fam])) },
     SEMI, MODELS: A.MODELS.concat(M), modelOf: id => bean(id) || SEMI.find(m => m.id === id) || null,
     partsOf: m => m && m.bean ? LIST.slice() : partsOf(m), systemsOf: m => m && m.bean ? SYSTEMS.map(s => Object.assign({}, s, { parts: s.parts.slice() })) : systemsOf(m),
-    kbFor: id => { const m = bean(id); return m ? m.all || (m.all = [...m.kb, TRIP]) : kbFor(id); },
+    kbFor: id => { const m = bean(id); return m ? m.all || (m.all = [...m.kb.map(more), TRIP]) : kbFor(id); },
     misfit(q, id) {
       const m = bean(id);
       if (m) return HANDLE.test(q) ? [m.full + ' 没有手柄', 'The ' + m.full + ' has no portafilter', '全自动机自己磨豆、压粉和冲泡，里面做这件事的是冲泡组件。如果是另一台咖啡机，请换型号。', 'A bean-to-cup machine grinds, presses and brews by itself. The brew group inside does that job. If you mean another coffee machine, change the model.', ['anocoffee', 'aweak', 'astuck', 'abrewer'].filter(x => m.kb.some(e => e.id === x)), SURE.test(q)] : null;

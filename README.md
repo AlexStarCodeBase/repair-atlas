@@ -46,6 +46,7 @@ To go back to an earlier version of the site: Actions, "Test and publish site", 
 - `app/app.js`: page logic. Each category is one entry in `PACKS`
 - `app/kb.js`, `app/models.js`, `app/model.js`: coffee machine answers, models and 3D drawing
 - `app/cars-kb.js`, `app/cars-models.js`, `app/cars-model.js`: the same for cars
+- `app/cars-more.js`: everyday car trouble that is not a worn part (windows, doors, wrong fuel, a battery that keeps going flat, resets), with its drawings and the steps that differ by model
 - `app/named.js`: which model a question names, so the page can offer to switch to it
 - `app/match.js`: finds answers by meaning when the exact words do not match; the reader always picks
 - `app/steps.js`: turns each step into a picture, short lines and the part to light up, without changing the words

@@ -1,6 +1,7 @@
 // node tests/search.test.js — [question, selected part, expected entry id | null (must not answer) | 'DANGER']
 const { search, KB, S, PARTS } = require('../app/kb.js');
 const T = [
+ ["杯子里有咖啡渣",null,'cupgrounds'],["coffee grounds in my cup",null,'cupgrounds'],["第一次用怎么操作",null,'dial'],["how fine should I grind",null,'dial'],["放多少粉",null,'dial'],["奶泡太粗",null,'froth'],["milk bubbles too big",null,'froth'],["how to froth milk",null,'froth'],["水箱发霉",null,'water'],["which water should I use",null,'water'],["滤芯怎么换",null,'water'],["coffee comes out of one spout only",null,'channel'],
  ['按了冲煮键，一点水都没有出来','group','noflow'],['I press brew and nothing comes out','group','noflow'],
  ['水泵在响，但是抽不上水','pump','airlock'],['The tank ran dry and now the pump is not pulling water','pump','airlock'],
  ['水泵最近变得很吵','pump','noise'],['It started making a rattling sound','pump','noise'],
