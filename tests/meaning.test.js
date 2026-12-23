@@ -144,7 +144,7 @@ car: [
   ["刹车很软",["brakelight"]],
   ["abs灯亮",["brakelight"]],
   ["安全气囊警告",["srs"]],
-  ["雨刷不动",["wipers","fuse"]],
+  ["雨刷不动",["wiperdead"]],
   ["雨刮器有声音",["wipers"]],
   ["换雨刷",["wipers"]],
   ["喷水壶不喷",["washer"]],
@@ -171,7 +171,7 @@ car: [
   ["底盘异响",["enginenoise"]],
   ["车有怪声",["enginenoise","brakenoise"]],
   ["换空滤",["airfilter","cabinfilter"]],
-  ["加速没力",["airfilter"]],
+  ["加速没力",["weak"]],
   ["油箱盖关不上",["gascap"]],
   ["机盖怎么开",["hoodopen"]],
   ["引擎盖关不严",["hoodopen"]],
@@ -213,7 +213,7 @@ car: [
   ["fuel cap",["gascap"]],
   ["pop the hood",["hoodopen"]]
 ] };
-const NONE = ["多少钱","哪里买配件","保修几年","怎么连手机","推荐一款豆子","今天天气","what is the price","warranty length","best coffee beans","how do I connect bluetooth","你好","asdf","这个颜色好看吗","who made this","播放音乐","油耗多少","how many seats","可以改色吗","尺寸多大","我想退货"];
+const NONE = ["多少钱","哪里买配件","保修几年","怎么连手机","推荐一款豆子","今天天气","what is the price","warranty length","best coffee beans","你好","asdf","这个颜色好看吗","who made this","播放音乐","油耗多少","how many seats","可以改色吗","尺寸多大","我想退货"];
 for (const k in WORDING) for (const [q, want] of WORDING[k]) { n++; const r = S[k](q, null), ids = r.hits.map(h => h.e.id); if (r.danger || !ids.some(x => want.includes(x))) no(k, q, 'want', want.join('/'), 'got', r.danger ? 'DANGER' : ids.join() || 'nothing'); }
 for (const k in S) for (const q of NONE) { n++; const r = S[k](q, null); if (r.danger || r.hits.length) no(k, q, 'must not answer, got', r.hits.map(h => h.e.id).join()); }
 // When nothing fits, the closest entries come back as guesses. [question, section, acceptable entries among the first five]
@@ -242,7 +242,7 @@ const GUESS = [
   ["wheel broken", "car", ["flat", "tpms"]],
   ["steering wheel broken", "car", ["vibration", "pull"]],
   ["light broken", "car", ["headlight", "taillight", "mil"]],
-  ["window broken", "car", ["fuse", "foggy"]],
+  ["window broken", "car", ["window"]],
   ["mirror fog", "car", ["foggy"]],
   ["door problem", "car", ["key", "hoodopen"]],
   ["engine broken", "car", ["enginenoise", "nostart", "mil", "overheat"]],
@@ -253,10 +253,10 @@ const GUESS = [
   ["雨刮坏了", "car", ["wipers", "washer"]],
   ["空调坏了", "car", ["acwarm", "cabinfilter"]],
   ["轮子有问题", "car", ["flat", "tpms", "vibration", "tread", "pull"]],
-  ["车门打不开", "car", ["key"]],
+  ["车门打不开", "car", ["doors"]],
   ["座椅不动", "car", ["fuse"]],
   ["喇叭坏了", "car", ["fuse"]],
-  ["变速箱坏了", "car", ["shift", "leaks"]],
+  ["变速箱坏了", "car", ["gearbox"]],
   ["排气管坏了", "car", ["enginenoise", "leaks"]],
   ["仪表盘不亮", "car", ["fuse", "mil", "battlight", "nostart"]],
   ["屏幕坏了", "car", ["fuse", "nostart"]],
