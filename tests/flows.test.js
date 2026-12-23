@@ -171,4 +171,18 @@ for (const { id: m } of CAR.MODELS) {
   else ok(F.walk(f, [['near', 'no'], ['spare', 'no']]).at === 'door' && f.nodes.door.to[1][3] === 'goto:nostart' && F.walk(f, [['near', 'no'], ['spare', 'yes'], ['battery', 'cannot']]).at === 'start' && f.nodes.start.zh[0] === F.flowOf(m, 'nostart').nodes.key.zh[0], m, 'key order');
 }
 ok(PRO.sort().join() === list('ram1500 tiguan'), 'who leaves the key battery to a professional', PRO);
+// Brake light: a red light that stays on, a soft pedal or both lights together always end in "do not drive"; nobody is told to add brake fluid or that a normal pedal is enough.
+const ends = (id, p, t) => F.walk(F.flowOf(id, p), t).at, ids = CAR.MODELS.map(m => m.id);
+ok(ids.every(m => ['yes', 'unsure'].every(a => ends(m, 'brakelight', [['pedal', a]]) === 'tow') && ends(m, 'brakelight', [['pedal', 'no'], ['which', 'both']]) === 'tow' && ['red', 'unsure'].every(a => ends(m, 'brakelight', [['pedal', 'no'], ['which', a], ['park', 'no']]) === 'tow') && ends(m, 'brakelight', [['pedal', 'no'], ['which', 'abs'], ['restart', 'red']]) === 'tow'), 'a brake fault does not end in "do not drive"');
+ok(ids.every(m => !/补制动液|加制动液|add brake fluid|top up the brake/i.test(JSON.stringify(F.flowOf(m, 'brakelight').nodes))), 'brake fluid is not topped up in a check');
+// Oil light: engine off first, never warmed up to read the level, and started again only where the manual has the owner do that.
+const gasCars = CAR.MODELS.filter(m => !m.ev), again = gasCars.filter(m => F.flowOf(m.id, 'oillight').nodes.try).map(m => m.id);
+ok(ids.every(m => !!F.flowOf(m, 'oillight') === gasCars.some(g => g.id === m)) && gasCars.every(m => { const x = F.flowOf(m.id, 'oillight'), l = x.nodes.level, kb = CAR.kbFor(m.id).find(e => e.id === 'oilcheck').zh[2]; return x.start === 'off' && (!l || [...l.steps, ...x.nodes.add.steps].every(i => kb[i] && !/热车|发动机热了以后停在平地/.test(kb[i])) && l.to.find(o => o[0] === 'ok')[3] === 'hand'); }), 'oil light: the engine must stay off');
+ok(again.length === 15 && again.every(m => F.whyOf(F.flowOf(m, 'oillight'), 'try').some(w => !w.general)) && ['camry', 'f150', 'rogue', 'glc', 'x3', 'tiguan'].every(m => !again.includes(m)), 'restart after an oil warning without the maker saying so', again.join());
+// Fluid under the car: gasoline, a hit to the battery and brake fluid come before anything else, and electric cars are never asked about gasoline or engine oil.
+for (const m of CAR.MODELS) { const x = F.flowOf(m.id, 'leaks'), [first, end] = m.ev ? ['hit', 'danger'] : ['smell', 'gas']; ok(x.start === first && ['yes', 'unsure'].every(a => ends(m.id, 'leaks', [[first, a]]) === end && ends(m.id, 'leaks', [[first, 'no'], ['wheel', a]]) === 'tow') && (!m.ev || !/汽油|机油|发动机|gasoline|engine/i.test(JSON.stringify(x.nodes))), m.id, 'leaks: danger first'); }
+// Coffee not hot, and a loud machine: all 19, a cold machine goes to "not heating", a knock is never looked into, and only machines their owner may descale are sent there.
+for (const { id } of COFFEE.MODELS.filter(m => F.flowOf(m.id, 'noheat'))) { const x = F.flowOf(id, 'lukewarm'), y = F.flowOf(id, 'noise'), own = !!F.flowOf(id, 'noheat').nodes.scale;
+  ok(x && y && ends(id, 'lukewarm', [['which', 'shot'], ['water', 'cold']]) === 'goto:noheat' && ['hand', 'mill'].includes(ends(id, 'noise', [['when', 'harsh']])) && !!x.nodes.descale === own && !!y.nodes.descale === own, id, 'not hot / loud'); }
+
 console.log(paths + ' paths, ' + n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);

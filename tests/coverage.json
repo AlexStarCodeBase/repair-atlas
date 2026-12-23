@@ -4,14 +4,14 @@
   "auto": 6,
   "pod": 9,
   "car": 48,
-  "guided": 796,
+  "guided": 972,
   "combos": {
-   "mixed": 587,
-   "common": 1080,
+   "mixed": 737,
+   "common": 916,
    "model": 166,
-   "steps": 355,
+   "steps": 343,
    "none": 355,
-   "general": 43
+   "general": 69
   },
   "records": 378,
   "examples": 45
@@ -19,7 +19,7 @@
  "combos": {
   "bes450/noflow": "mixed",
   "bes450/airlock": "common",
-  "bes450/noise": "common",
+  "bes450/noise": "mixed",
   "bes450/gasketleak": "mixed",
   "bes450/slip": "common",
   "bes450/lock": "common",
@@ -31,7 +31,7 @@
   "bes450/steam": "model",
   "bes450/wanddrip": "common",
   "bes450/noheat": "mixed",
-  "bes450/lukewarm": "common",
+  "bes450/lukewarm": "mixed",
   "bes450/nopower": "mixed",
   "bes450/trip": "common",
   "bes450/traywater": "common",
@@ -52,7 +52,7 @@
   "bes450/coolflush": "none",
   "bes500/noflow": "model",
   "bes500/airlock": "common",
-  "bes500/noise": "common",
+  "bes500/noise": "mixed",
   "bes500/gasketleak": "mixed",
   "bes500/slip": "common",
   "bes500/lock": "common",
@@ -64,7 +64,7 @@
   "bes500/steam": "model",
   "bes500/wanddrip": "common",
   "bes500/noheat": "mixed",
-  "bes500/lukewarm": "common",
+  "bes500/lukewarm": "mixed",
   "bes500/nopower": "mixed",
   "bes500/trip": "common",
   "bes500/traywater": "common",
@@ -85,7 +85,7 @@
   "bes500/coolflush": "none",
   "bes870/noflow": "mixed",
   "bes870/airlock": "common",
-  "bes870/noise": "common",
+  "bes870/noise": "mixed",
   "bes870/gasketleak": "model",
   "bes870/slip": "common",
   "bes870/lock": "common",
@@ -97,7 +97,7 @@
   "bes870/steam": "model",
   "bes870/wanddrip": "common",
   "bes870/noheat": "mixed",
-  "bes870/lukewarm": "common",
+  "bes870/lukewarm": "mixed",
   "bes870/nopower": "mixed",
   "bes870/trip": "common",
   "bes870/traywater": "steps",
@@ -118,7 +118,7 @@
   "bes870/coolflush": "none",
   "bes878/noflow": "mixed",
   "bes878/airlock": "common",
-  "bes878/noise": "common",
+  "bes878/noise": "mixed",
   "bes878/gasketleak": "mixed",
   "bes878/slip": "common",
   "bes878/lock": "common",
@@ -130,7 +130,7 @@
   "bes878/steam": "model",
   "bes878/wanddrip": "common",
   "bes878/noheat": "mixed",
-  "bes878/lukewarm": "common",
+  "bes878/lukewarm": "mixed",
   "bes878/nopower": "mixed",
   "bes878/trip": "common",
   "bes878/traywater": "common",
@@ -151,7 +151,7 @@
   "bes878/coolflush": "none",
   "bes880/noflow": "mixed",
   "bes880/airlock": "common",
-  "bes880/noise": "common",
+  "bes880/noise": "mixed",
   "bes880/gasketleak": "model",
   "bes880/slip": "common",
   "bes880/lock": "common",
@@ -163,7 +163,7 @@
   "bes880/steam": "model",
   "bes880/wanddrip": "common",
   "bes880/noheat": "mixed",
-  "bes880/lukewarm": "common",
+  "bes880/lukewarm": "mixed",
   "bes880/nopower": "mixed",
   "bes880/trip": "common",
   "bes880/traywater": "common",
@@ -184,7 +184,7 @@
   "bes880/coolflush": "none",
   "bes920/noflow": "model",
   "bes920/airlock": "common",
-  "bes920/noise": "common",
+  "bes920/noise": "mixed",
   "bes920/gasketleak": "mixed",
   "bes920/slip": "common",
   "bes920/lock": "common",
@@ -196,7 +196,7 @@
   "bes920/steam": "model",
   "bes920/wanddrip": "common",
   "bes920/noheat": "mixed",
-  "bes920/lukewarm": "common",
+  "bes920/lukewarm": "mixed",
   "bes920/nopower": "mixed",
   "bes920/trip": "common",
   "bes920/traywater": "common",
@@ -217,7 +217,7 @@
   "bes920/coolflush": "none",
   "ec260/noflow": "mixed",
   "ec260/airlock": "common",
-  "ec260/noise": "common",
+  "ec260/noise": "mixed",
   "ec260/gasketleak": "model",
   "ec260/slip": "common",
   "ec260/lock": "common",
@@ -229,7 +229,7 @@
   "ec260/steam": "model",
   "ec260/wanddrip": "common",
   "ec260/noheat": "mixed",
-  "ec260/lukewarm": "common",
+  "ec260/lukewarm": "mixed",
   "ec260/nopower": "mixed",
   "ec260/trip": "common",
   "ec260/traywater": "common",
@@ -250,7 +250,7 @@
   "ec260/coolflush": "none",
   "ec685/noflow": "model",
   "ec685/airlock": "common",
-  "ec685/noise": "common",
+  "ec685/noise": "general",
   "ec685/gasketleak": "model",
   "ec685/slip": "common",
   "ec685/lock": "common",
@@ -262,7 +262,7 @@
   "ec685/steam": "model",
   "ec685/wanddrip": "common",
   "ec685/noheat": "mixed",
-  "ec685/lukewarm": "common",
+  "ec685/lukewarm": "mixed",
   "ec685/nopower": "mixed",
   "ec685/trip": "common",
   "ec685/traywater": "common",
@@ -283,7 +283,7 @@
   "ec685/coolflush": "none",
   "ec9155/noflow": "mixed",
   "ec9155/airlock": "common",
-  "ec9155/noise": "common",
+  "ec9155/noise": "general",
   "ec9155/gasketleak": "model",
   "ec9155/slip": "common",
   "ec9155/lock": "common",
@@ -295,7 +295,7 @@
   "ec9155/steam": "model",
   "ec9155/wanddrip": "common",
   "ec9155/noheat": "mixed",
-  "ec9155/lukewarm": "common",
+  "ec9155/lukewarm": "mixed",
   "ec9155/nopower": "mixed",
   "ec9155/trip": "common",
   "ec9155/traywater": "common",
@@ -316,7 +316,7 @@
   "ec9155/coolflush": "none",
   "e24/noflow": "model",
   "e24/airlock": "common",
-  "e24/noise": "common",
+  "e24/noise": "general",
   "e24/gasketleak": "mixed",
   "e24/slip": "common",
   "e24/lock": "common",
@@ -328,7 +328,7 @@
   "e24/steam": "model",
   "e24/wanddrip": "common",
   "e24/noheat": "mixed",
-  "e24/lukewarm": "common",
+  "e24/lukewarm": "mixed",
   "e24/nopower": "mixed",
   "e24/trip": "common",
   "e24/traywater": "common",
@@ -349,7 +349,7 @@
   "e24/coolflush": "none",
   "silvia/noflow": "mixed",
   "silvia/airlock": "common",
-  "silvia/noise": "common",
+  "silvia/noise": "general",
   "silvia/gasketleak": "mixed",
   "silvia/slip": "common",
   "silvia/lock": "common",
@@ -361,7 +361,7 @@
   "silvia/steam": "model",
   "silvia/wanddrip": "common",
   "silvia/noheat": "mixed",
-  "silvia/lukewarm": "common",
+  "silvia/lukewarm": "mixed",
   "silvia/nopower": "mixed",
   "silvia/trip": "common",
   "silvia/traywater": "common",
@@ -382,7 +382,7 @@
   "silvia/coolflush": "none",
   "anna/noflow": "model",
   "anna/airlock": "common",
-  "anna/noise": "common",
+  "anna/noise": "general",
   "anna/gasketleak": "model",
   "anna/slip": "common",
   "anna/lock": "common",
@@ -394,7 +394,7 @@
   "anna/steam": "model",
   "anna/wanddrip": "common",
   "anna/noheat": "mixed",
-  "anna/lukewarm": "common",
+  "anna/lukewarm": "mixed",
   "anna/nopower": "mixed",
   "anna/trip": "common",
   "anna/traywater": "common",
@@ -415,7 +415,7 @@
   "anna/coolflush": "none",
   "marax/noflow": "model",
   "marax/airlock": "common",
-  "marax/noise": "common",
+  "marax/noise": "general",
   "marax/gasketleak": "mixed",
   "marax/slip": "common",
   "marax/lock": "common",
@@ -427,7 +427,7 @@
   "marax/steam": "model",
   "marax/wanddrip": "steps",
   "marax/noheat": "mixed",
-  "marax/lukewarm": "common",
+  "marax/lukewarm": "mixed",
   "marax/nopower": "mixed",
   "marax/trip": "common",
   "marax/traywater": "common",
@@ -448,7 +448,7 @@
   "marax/coolflush": "none",
   "bianca/noflow": "model",
   "bianca/airlock": "common",
-  "bianca/noise": "common",
+  "bianca/noise": "general",
   "bianca/gasketleak": "mixed",
   "bianca/slip": "common",
   "bianca/lock": "common",
@@ -460,7 +460,7 @@
   "bianca/steam": "model",
   "bianca/wanddrip": "common",
   "bianca/noheat": "mixed",
-  "bianca/lukewarm": "common",
+  "bianca/lukewarm": "mixed",
   "bianca/nopower": "mixed",
   "bianca/trip": "common",
   "bianca/traywater": "common",
@@ -481,7 +481,7 @@
   "bianca/coolflush": "none",
   "go/noflow": "mixed",
   "go/airlock": "common",
-  "go/noise": "common",
+  "go/noise": "general",
   "go/gasketleak": "model",
   "go/slip": "common",
   "go/lock": "common",
@@ -493,7 +493,7 @@
   "go/steam": "model",
   "go/wanddrip": "common",
   "go/noheat": "mixed",
-  "go/lukewarm": "common",
+  "go/lukewarm": "mixed",
   "go/nopower": "mixed",
   "go/trip": "common",
   "go/traywater": "common",
@@ -514,7 +514,7 @@
   "go/coolflush": "steps",
   "appartamento/noflow": "model",
   "appartamento/airlock": "common",
-  "appartamento/noise": "common",
+  "appartamento/noise": "mixed",
   "appartamento/gasketleak": "model",
   "appartamento/slip": "common",
   "appartamento/lock": "common",
@@ -526,7 +526,7 @@
   "appartamento/steam": "model",
   "appartamento/wanddrip": "common",
   "appartamento/noheat": "mixed",
-  "appartamento/lukewarm": "common",
+  "appartamento/lukewarm": "mixed",
   "appartamento/nopower": "mixed",
   "appartamento/trip": "common",
   "appartamento/traywater": "common",
@@ -547,7 +547,7 @@
   "appartamento/coolflush": "steps",
   "mini/noflow": "model",
   "mini/airlock": "common",
-  "mini/noise": "common",
+  "mini/noise": "general",
   "mini/gasketleak": "model",
   "mini/slip": "common",
   "mini/lock": "common",
@@ -559,7 +559,7 @@
   "mini/steam": "model",
   "mini/wanddrip": "common",
   "mini/noheat": "mixed",
-  "mini/lukewarm": "common",
+  "mini/lukewarm": "mixed",
   "mini/nopower": "mixed",
   "mini/trip": "common",
   "mini/traywater": "common",
@@ -580,7 +580,7 @@
   "mini/coolflush": "none",
   "kes6403/noflow": "model",
   "kes6403/airlock": "common",
-  "kes6403/noise": "common",
+  "kes6403/noise": "general",
   "kes6403/gasketleak": "mixed",
   "kes6403/slip": "common",
   "kes6403/lock": "common",
@@ -592,7 +592,7 @@
   "kes6403/steam": "model",
   "kes6403/wanddrip": "common",
   "kes6403/noheat": "mixed",
-  "kes6403/lukewarm": "common",
+  "kes6403/lukewarm": "mixed",
   "kes6403/nopower": "mixed",
   "kes6403/trip": "common",
   "kes6403/traywater": "common",
@@ -613,7 +613,7 @@
   "kes6403/coolflush": "none",
   "kes6551/noflow": "model",
   "kes6551/airlock": "steps",
-  "kes6551/noise": "common",
+  "kes6551/noise": "mixed",
   "kes6551/gasketleak": "mixed",
   "kes6551/slip": "common",
   "kes6551/lock": "common",
@@ -625,7 +625,7 @@
   "kes6551/steam": "model",
   "kes6551/wanddrip": "common",
   "kes6551/noheat": "mixed",
-  "kes6551/lukewarm": "common",
+  "kes6551/lukewarm": "mixed",
   "kes6551/nopower": "mixed",
   "kes6551/trip": "common",
   "kes6551/traywater": "common",
@@ -879,7 +879,7 @@
   "f150/jump": "steps",
   "f150/battlight": "common",
   "f150/mil": "mixed",
-  "f150/oillight": "common",
+  "f150/oillight": "mixed",
   "f150/oilcheck": "common",
   "f150/overheat": "mixed",
   "f150/coolantlow": "common",
@@ -889,7 +889,7 @@
   "f150/vibration": "mixed",
   "f150/pull": "mixed",
   "f150/brakenoise": "mixed",
-  "f150/brakelight": "common",
+  "f150/brakelight": "mixed",
   "f150/srs": "common",
   "f150/wipers": "common",
   "f150/washer": "common",
@@ -901,7 +901,7 @@
   "f150/acwarm": "mixed",
   "f150/cabinfilter": "common",
   "f150/foggy": "common",
-  "f150/leaks": "common",
+  "f150/leaks": "mixed",
   "f150/enginenoise": "common",
   "f150/airfilter": "common",
   "f150/thirsty": "mixed",
@@ -915,7 +915,7 @@
   "silverado/jump": "steps",
   "silverado/battlight": "common",
   "silverado/mil": "mixed",
-  "silverado/oillight": "common",
+  "silverado/oillight": "mixed",
   "silverado/oilcheck": "common",
   "silverado/overheat": "mixed",
   "silverado/coolantlow": "steps",
@@ -925,7 +925,7 @@
   "silverado/vibration": "mixed",
   "silverado/pull": "mixed",
   "silverado/brakenoise": "mixed",
-  "silverado/brakelight": "common",
+  "silverado/brakelight": "mixed",
   "silverado/srs": "common",
   "silverado/wipers": "steps",
   "silverado/washer": "common",
@@ -937,7 +937,7 @@
   "silverado/acwarm": "mixed",
   "silverado/cabinfilter": "common",
   "silverado/foggy": "common",
-  "silverado/leaks": "common",
+  "silverado/leaks": "mixed",
   "silverado/enginenoise": "common",
   "silverado/airfilter": "steps",
   "silverado/thirsty": "mixed",
@@ -951,7 +951,7 @@
   "crv/jump": "steps",
   "crv/battlight": "common",
   "crv/mil": "mixed",
-  "crv/oillight": "common",
+  "crv/oillight": "mixed",
   "crv/oilcheck": "common",
   "crv/overheat": "mixed",
   "crv/coolantlow": "common",
@@ -961,7 +961,7 @@
   "crv/vibration": "mixed",
   "crv/pull": "mixed",
   "crv/brakenoise": "general",
-  "crv/brakelight": "common",
+  "crv/brakelight": "mixed",
   "crv/srs": "common",
   "crv/wipers": "steps",
   "crv/washer": "common",
@@ -973,7 +973,7 @@
   "crv/acwarm": "mixed",
   "crv/cabinfilter": "steps",
   "crv/foggy": "common",
-  "crv/leaks": "common",
+  "crv/leaks": "mixed",
   "crv/enginenoise": "common",
   "crv/airfilter": "common",
   "crv/thirsty": "mixed",
@@ -987,7 +987,7 @@
   "ram1500/jump": "steps",
   "ram1500/battlight": "common",
   "ram1500/mil": "mixed",
-  "ram1500/oillight": "common",
+  "ram1500/oillight": "mixed",
   "ram1500/oilcheck": "common",
   "ram1500/overheat": "mixed",
   "ram1500/coolantlow": "steps",
@@ -997,7 +997,7 @@
   "ram1500/vibration": "mixed",
   "ram1500/pull": "mixed",
   "ram1500/brakenoise": "mixed",
-  "ram1500/brakelight": "common",
+  "ram1500/brakelight": "mixed",
   "ram1500/srs": "common",
   "ram1500/wipers": "common",
   "ram1500/washer": "common",
@@ -1009,7 +1009,7 @@
   "ram1500/acwarm": "mixed",
   "ram1500/cabinfilter": "common",
   "ram1500/foggy": "common",
-  "ram1500/leaks": "common",
+  "ram1500/leaks": "mixed",
   "ram1500/enginenoise": "common",
   "ram1500/airfilter": "common",
   "ram1500/thirsty": "mixed",
@@ -1033,7 +1033,7 @@
   "modely/vibration": "general",
   "modely/pull": "general",
   "modely/brakenoise": "general",
-  "modely/brakelight": "common",
+  "modely/brakelight": "general",
   "modely/srs": "common",
   "modely/wipers": "steps",
   "modely/washer": "steps",
@@ -1045,7 +1045,7 @@
   "modely/acwarm": "mixed",
   "modely/cabinfilter": "steps",
   "modely/foggy": "common",
-  "modely/leaks": "steps",
+  "modely/leaks": "general",
   "modely/enginenoise": "none",
   "modely/airfilter": "none",
   "modely/thirsty": "none",
@@ -1059,7 +1059,7 @@
   "camry/jump": "steps",
   "camry/battlight": "common",
   "camry/mil": "mixed",
-  "camry/oillight": "common",
+  "camry/oillight": "mixed",
   "camry/oilcheck": "common",
   "camry/overheat": "mixed",
   "camry/coolantlow": "common",
@@ -1069,7 +1069,7 @@
   "camry/vibration": "mixed",
   "camry/pull": "mixed",
   "camry/brakenoise": "mixed",
-  "camry/brakelight": "common",
+  "camry/brakelight": "mixed",
   "camry/srs": "common",
   "camry/wipers": "common",
   "camry/washer": "common",
@@ -1081,7 +1081,7 @@
   "camry/acwarm": "mixed",
   "camry/cabinfilter": "steps",
   "camry/foggy": "common",
-  "camry/leaks": "common",
+  "camry/leaks": "mixed",
   "camry/enginenoise": "common",
   "camry/airfilter": "common",
   "camry/thirsty": "mixed",
@@ -1095,7 +1095,7 @@
   "sierra/jump": "steps",
   "sierra/battlight": "common",
   "sierra/mil": "mixed",
-  "sierra/oillight": "common",
+  "sierra/oillight": "mixed",
   "sierra/oilcheck": "common",
   "sierra/overheat": "mixed",
   "sierra/coolantlow": "steps",
@@ -1105,7 +1105,7 @@
   "sierra/vibration": "mixed",
   "sierra/pull": "mixed",
   "sierra/brakenoise": "mixed",
-  "sierra/brakelight": "common",
+  "sierra/brakelight": "mixed",
   "sierra/srs": "common",
   "sierra/wipers": "steps",
   "sierra/washer": "common",
@@ -1117,7 +1117,7 @@
   "sierra/acwarm": "mixed",
   "sierra/cabinfilter": "common",
   "sierra/foggy": "common",
-  "sierra/leaks": "common",
+  "sierra/leaks": "mixed",
   "sierra/enginenoise": "common",
   "sierra/airfilter": "steps",
   "sierra/thirsty": "mixed",
@@ -1131,7 +1131,7 @@
   "rav4/jump": "steps",
   "rav4/battlight": "common",
   "rav4/mil": "mixed",
-  "rav4/oillight": "common",
+  "rav4/oillight": "mixed",
   "rav4/oilcheck": "common",
   "rav4/overheat": "mixed",
   "rav4/coolantlow": "common",
@@ -1141,7 +1141,7 @@
   "rav4/vibration": "mixed",
   "rav4/pull": "mixed",
   "rav4/brakenoise": "mixed",
-  "rav4/brakelight": "common",
+  "rav4/brakelight": "mixed",
   "rav4/srs": "common",
   "rav4/wipers": "steps",
   "rav4/washer": "common",
@@ -1153,7 +1153,7 @@
   "rav4/acwarm": "mixed",
   "rav4/cabinfilter": "steps",
   "rav4/foggy": "common",
-  "rav4/leaks": "common",
+  "rav4/leaks": "mixed",
   "rav4/enginenoise": "common",
   "rav4/airfilter": "common",
   "rav4/thirsty": "mixed",
@@ -1167,7 +1167,7 @@
   "tacoma/jump": "steps",
   "tacoma/battlight": "common",
   "tacoma/mil": "mixed",
-  "tacoma/oillight": "common",
+  "tacoma/oillight": "mixed",
   "tacoma/oilcheck": "common",
   "tacoma/overheat": "mixed",
   "tacoma/coolantlow": "common",
@@ -1177,7 +1177,7 @@
   "tacoma/vibration": "mixed",
   "tacoma/pull": "mixed",
   "tacoma/brakenoise": "mixed",
-  "tacoma/brakelight": "common",
+  "tacoma/brakelight": "mixed",
   "tacoma/srs": "common",
   "tacoma/wipers": "common",
   "tacoma/washer": "common",
@@ -1189,7 +1189,7 @@
   "tacoma/acwarm": "mixed",
   "tacoma/cabinfilter": "steps",
   "tacoma/foggy": "common",
-  "tacoma/leaks": "common",
+  "tacoma/leaks": "mixed",
   "tacoma/enginenoise": "common",
   "tacoma/airfilter": "common",
   "tacoma/thirsty": "mixed",
@@ -1203,7 +1203,7 @@
   "rogue/jump": "steps",
   "rogue/battlight": "common",
   "rogue/mil": "mixed",
-  "rogue/oillight": "common",
+  "rogue/oillight": "mixed",
   "rogue/oilcheck": "common",
   "rogue/overheat": "mixed",
   "rogue/coolantlow": "common",
@@ -1213,7 +1213,7 @@
   "rogue/vibration": "mixed",
   "rogue/pull": "mixed",
   "rogue/brakenoise": "mixed",
-  "rogue/brakelight": "common",
+  "rogue/brakelight": "mixed",
   "rogue/srs": "common",
   "rogue/wipers": "common",
   "rogue/washer": "common",
@@ -1225,7 +1225,7 @@
   "rogue/acwarm": "mixed",
   "rogue/cabinfilter": "steps",
   "rogue/foggy": "common",
-  "rogue/leaks": "common",
+  "rogue/leaks": "mixed",
   "rogue/enginenoise": "common",
   "rogue/airfilter": "steps",
   "rogue/thirsty": "mixed",
@@ -1239,7 +1239,7 @@
   "corolla/jump": "steps",
   "corolla/battlight": "common",
   "corolla/mil": "mixed",
-  "corolla/oillight": "common",
+  "corolla/oillight": "mixed",
   "corolla/oilcheck": "common",
   "corolla/overheat": "mixed",
   "corolla/coolantlow": "common",
@@ -1249,7 +1249,7 @@
   "corolla/vibration": "mixed",
   "corolla/pull": "mixed",
   "corolla/brakenoise": "mixed",
-  "corolla/brakelight": "common",
+  "corolla/brakelight": "mixed",
   "corolla/srs": "common",
   "corolla/wipers": "common",
   "corolla/washer": "common",
@@ -1261,7 +1261,7 @@
   "corolla/acwarm": "mixed",
   "corolla/cabinfilter": "steps",
   "corolla/foggy": "common",
-  "corolla/leaks": "common",
+  "corolla/leaks": "mixed",
   "corolla/enginenoise": "common",
   "corolla/airfilter": "common",
   "corolla/thirsty": "mixed",
@@ -1275,7 +1275,7 @@
   "civic/jump": "steps",
   "civic/battlight": "common",
   "civic/mil": "mixed",
-  "civic/oillight": "common",
+  "civic/oillight": "mixed",
   "civic/oilcheck": "common",
   "civic/overheat": "mixed",
   "civic/coolantlow": "common",
@@ -1285,7 +1285,7 @@
   "civic/vibration": "mixed",
   "civic/pull": "mixed",
   "civic/brakenoise": "general",
-  "civic/brakelight": "common",
+  "civic/brakelight": "mixed",
   "civic/srs": "common",
   "civic/wipers": "common",
   "civic/washer": "common",
@@ -1297,7 +1297,7 @@
   "civic/acwarm": "mixed",
   "civic/cabinfilter": "common",
   "civic/foggy": "common",
-  "civic/leaks": "common",
+  "civic/leaks": "mixed",
   "civic/enginenoise": "common",
   "civic/airfilter": "common",
   "civic/thirsty": "mixed",
@@ -1311,7 +1311,7 @@
   "accord/jump": "steps",
   "accord/battlight": "common",
   "accord/mil": "mixed",
-  "accord/oillight": "common",
+  "accord/oillight": "mixed",
   "accord/oilcheck": "common",
   "accord/overheat": "mixed",
   "accord/coolantlow": "common",
@@ -1321,7 +1321,7 @@
   "accord/vibration": "mixed",
   "accord/pull": "mixed",
   "accord/brakenoise": "general",
-  "accord/brakelight": "common",
+  "accord/brakelight": "mixed",
   "accord/srs": "common",
   "accord/wipers": "common",
   "accord/washer": "common",
@@ -1333,7 +1333,7 @@
   "accord/acwarm": "mixed",
   "accord/cabinfilter": "common",
   "accord/foggy": "common",
-  "accord/leaks": "common",
+  "accord/leaks": "mixed",
   "accord/enginenoise": "common",
   "accord/airfilter": "common",
   "accord/thirsty": "mixed",
@@ -1347,7 +1347,7 @@
   "sentra/jump": "steps",
   "sentra/battlight": "common",
   "sentra/mil": "mixed",
-  "sentra/oillight": "common",
+  "sentra/oillight": "mixed",
   "sentra/oilcheck": "common",
   "sentra/overheat": "mixed",
   "sentra/coolantlow": "common",
@@ -1357,7 +1357,7 @@
   "sentra/vibration": "mixed",
   "sentra/pull": "mixed",
   "sentra/brakenoise": "mixed",
-  "sentra/brakelight": "common",
+  "sentra/brakelight": "mixed",
   "sentra/srs": "common",
   "sentra/wipers": "steps",
   "sentra/washer": "common",
@@ -1369,7 +1369,7 @@
   "sentra/acwarm": "mixed",
   "sentra/cabinfilter": "steps",
   "sentra/foggy": "common",
-  "sentra/leaks": "common",
+  "sentra/leaks": "mixed",
   "sentra/enginenoise": "common",
   "sentra/airfilter": "steps",
   "sentra/thirsty": "mixed",
@@ -1383,7 +1383,7 @@
   "explorer/jump": "steps",
   "explorer/battlight": "common",
   "explorer/mil": "mixed",
-  "explorer/oillight": "common",
+  "explorer/oillight": "mixed",
   "explorer/oilcheck": "common",
   "explorer/overheat": "mixed",
   "explorer/coolantlow": "common",
@@ -1393,7 +1393,7 @@
   "explorer/vibration": "mixed",
   "explorer/pull": "mixed",
   "explorer/brakenoise": "mixed",
-  "explorer/brakelight": "common",
+  "explorer/brakelight": "mixed",
   "explorer/srs": "common",
   "explorer/wipers": "steps",
   "explorer/washer": "common",
@@ -1405,7 +1405,7 @@
   "explorer/acwarm": "mixed",
   "explorer/cabinfilter": "common",
   "explorer/foggy": "common",
-  "explorer/leaks": "common",
+  "explorer/leaks": "mixed",
   "explorer/enginenoise": "common",
   "explorer/airfilter": "common",
   "explorer/thirsty": "mixed",
@@ -1419,7 +1419,7 @@
   "nautilus/jump": "steps",
   "nautilus/battlight": "common",
   "nautilus/mil": "mixed",
-  "nautilus/oillight": "common",
+  "nautilus/oillight": "mixed",
   "nautilus/oilcheck": "common",
   "nautilus/overheat": "mixed",
   "nautilus/coolantlow": "common",
@@ -1429,7 +1429,7 @@
   "nautilus/vibration": "mixed",
   "nautilus/pull": "mixed",
   "nautilus/brakenoise": "mixed",
-  "nautilus/brakelight": "common",
+  "nautilus/brakelight": "mixed",
   "nautilus/srs": "common",
   "nautilus/wipers": "common",
   "nautilus/washer": "common",
@@ -1441,7 +1441,7 @@
   "nautilus/acwarm": "mixed",
   "nautilus/cabinfilter": "steps",
   "nautilus/foggy": "common",
-  "nautilus/leaks": "common",
+  "nautilus/leaks": "mixed",
   "nautilus/enginenoise": "common",
   "nautilus/airfilter": "common",
   "nautilus/thirsty": "mixed",
@@ -1455,7 +1455,7 @@
   "grandcherokee/jump": "steps",
   "grandcherokee/battlight": "common",
   "grandcherokee/mil": "mixed",
-  "grandcherokee/oillight": "common",
+  "grandcherokee/oillight": "mixed",
   "grandcherokee/oilcheck": "common",
   "grandcherokee/overheat": "mixed",
   "grandcherokee/coolantlow": "steps",
@@ -1465,7 +1465,7 @@
   "grandcherokee/vibration": "mixed",
   "grandcherokee/pull": "mixed",
   "grandcherokee/brakenoise": "mixed",
-  "grandcherokee/brakelight": "common",
+  "grandcherokee/brakelight": "mixed",
   "grandcherokee/srs": "common",
   "grandcherokee/wipers": "common",
   "grandcherokee/washer": "common",
@@ -1477,7 +1477,7 @@
   "grandcherokee/acwarm": "mixed",
   "grandcherokee/cabinfilter": "steps",
   "grandcherokee/foggy": "common",
-  "grandcherokee/leaks": "common",
+  "grandcherokee/leaks": "mixed",
   "grandcherokee/enginenoise": "common",
   "grandcherokee/airfilter": "common",
   "grandcherokee/thirsty": "mixed",
@@ -1491,7 +1491,7 @@
   "durango/jump": "steps",
   "durango/battlight": "common",
   "durango/mil": "mixed",
-  "durango/oillight": "common",
+  "durango/oillight": "mixed",
   "durango/oilcheck": "common",
   "durango/overheat": "mixed",
   "durango/coolantlow": "steps",
@@ -1501,7 +1501,7 @@
   "durango/vibration": "mixed",
   "durango/pull": "mixed",
   "durango/brakenoise": "mixed",
-  "durango/brakelight": "common",
+  "durango/brakelight": "mixed",
   "durango/srs": "common",
   "durango/wipers": "common",
   "durango/washer": "common",
@@ -1513,7 +1513,7 @@
   "durango/acwarm": "mixed",
   "durango/cabinfilter": "steps",
   "durango/foggy": "common",
-  "durango/leaks": "common",
+  "durango/leaks": "mixed",
   "durango/enginenoise": "common",
   "durango/airfilter": "common",
   "durango/thirsty": "mixed",
@@ -1527,7 +1527,7 @@
   "pacifica/jump": "steps",
   "pacifica/battlight": "common",
   "pacifica/mil": "mixed",
-  "pacifica/oillight": "common",
+  "pacifica/oillight": "mixed",
   "pacifica/oilcheck": "common",
   "pacifica/overheat": "mixed",
   "pacifica/coolantlow": "steps",
@@ -1537,7 +1537,7 @@
   "pacifica/vibration": "mixed",
   "pacifica/pull": "mixed",
   "pacifica/brakenoise": "mixed",
-  "pacifica/brakelight": "common",
+  "pacifica/brakelight": "mixed",
   "pacifica/srs": "common",
   "pacifica/wipers": "common",
   "pacifica/washer": "common",
@@ -1549,7 +1549,7 @@
   "pacifica/acwarm": "mixed",
   "pacifica/cabinfilter": "steps",
   "pacifica/foggy": "common",
-  "pacifica/leaks": "common",
+  "pacifica/leaks": "mixed",
   "pacifica/enginenoise": "common",
   "pacifica/airfilter": "common",
   "pacifica/thirsty": "mixed",
@@ -1563,7 +1563,7 @@
   "xt5/jump": "steps",
   "xt5/battlight": "common",
   "xt5/mil": "mixed",
-  "xt5/oillight": "common",
+  "xt5/oillight": "mixed",
   "xt5/oilcheck": "common",
   "xt5/overheat": "mixed",
   "xt5/coolantlow": "steps",
@@ -1573,7 +1573,7 @@
   "xt5/vibration": "mixed",
   "xt5/pull": "mixed",
   "xt5/brakenoise": "mixed",
-  "xt5/brakelight": "common",
+  "xt5/brakelight": "mixed",
   "xt5/srs": "common",
   "xt5/wipers": "common",
   "xt5/washer": "common",
@@ -1585,7 +1585,7 @@
   "xt5/acwarm": "mixed",
   "xt5/cabinfilter": "common",
   "xt5/foggy": "common",
-  "xt5/leaks": "common",
+  "xt5/leaks": "mixed",
   "xt5/enginenoise": "common",
   "xt5/airfilter": "common",
   "xt5/thirsty": "mixed",
@@ -1599,7 +1599,7 @@
   "encoregx/jump": "steps",
   "encoregx/battlight": "common",
   "encoregx/mil": "mixed",
-  "encoregx/oillight": "common",
+  "encoregx/oillight": "mixed",
   "encoregx/oilcheck": "common",
   "encoregx/overheat": "mixed",
   "encoregx/coolantlow": "steps",
@@ -1609,7 +1609,7 @@
   "encoregx/vibration": "mixed",
   "encoregx/pull": "mixed",
   "encoregx/brakenoise": "mixed",
-  "encoregx/brakelight": "common",
+  "encoregx/brakelight": "mixed",
   "encoregx/srs": "common",
   "encoregx/wipers": "steps",
   "encoregx/washer": "common",
@@ -1621,7 +1621,7 @@
   "encoregx/acwarm": "mixed",
   "encoregx/cabinfilter": "common",
   "encoregx/foggy": "common",
-  "encoregx/leaks": "common",
+  "encoregx/leaks": "mixed",
   "encoregx/enginenoise": "common",
   "encoregx/airfilter": "common",
   "encoregx/thirsty": "mixed",
@@ -1635,7 +1635,7 @@
   "tucson/jump": "steps",
   "tucson/battlight": "common",
   "tucson/mil": "mixed",
-  "tucson/oillight": "common",
+  "tucson/oillight": "mixed",
   "tucson/oilcheck": "common",
   "tucson/overheat": "mixed",
   "tucson/coolantlow": "common",
@@ -1645,7 +1645,7 @@
   "tucson/vibration": "mixed",
   "tucson/pull": "mixed",
   "tucson/brakenoise": "mixed",
-  "tucson/brakelight": "common",
+  "tucson/brakelight": "mixed",
   "tucson/srs": "common",
   "tucson/wipers": "steps",
   "tucson/washer": "common",
@@ -1657,7 +1657,7 @@
   "tucson/acwarm": "mixed",
   "tucson/cabinfilter": "steps",
   "tucson/foggy": "common",
-  "tucson/leaks": "common",
+  "tucson/leaks": "mixed",
   "tucson/enginenoise": "common",
   "tucson/airfilter": "common",
   "tucson/thirsty": "mixed",
@@ -1671,7 +1671,7 @@
   "elantra/jump": "steps",
   "elantra/battlight": "common",
   "elantra/mil": "mixed",
-  "elantra/oillight": "common",
+  "elantra/oillight": "mixed",
   "elantra/oilcheck": "common",
   "elantra/overheat": "mixed",
   "elantra/coolantlow": "common",
@@ -1681,7 +1681,7 @@
   "elantra/vibration": "mixed",
   "elantra/pull": "mixed",
   "elantra/brakenoise": "mixed",
-  "elantra/brakelight": "common",
+  "elantra/brakelight": "mixed",
   "elantra/srs": "common",
   "elantra/wipers": "steps",
   "elantra/washer": "common",
@@ -1693,7 +1693,7 @@
   "elantra/acwarm": "mixed",
   "elantra/cabinfilter": "steps",
   "elantra/foggy": "common",
-  "elantra/leaks": "common",
+  "elantra/leaks": "mixed",
   "elantra/enginenoise": "common",
   "elantra/airfilter": "common",
   "elantra/thirsty": "mixed",
@@ -1707,7 +1707,7 @@
   "sportage/jump": "steps",
   "sportage/battlight": "common",
   "sportage/mil": "mixed",
-  "sportage/oillight": "common",
+  "sportage/oillight": "mixed",
   "sportage/oilcheck": "common",
   "sportage/overheat": "mixed",
   "sportage/coolantlow": "common",
@@ -1717,7 +1717,7 @@
   "sportage/vibration": "mixed",
   "sportage/pull": "mixed",
   "sportage/brakenoise": "general",
-  "sportage/brakelight": "common",
+  "sportage/brakelight": "mixed",
   "sportage/srs": "common",
   "sportage/wipers": "steps",
   "sportage/washer": "common",
@@ -1729,7 +1729,7 @@
   "sportage/acwarm": "mixed",
   "sportage/cabinfilter": "steps",
   "sportage/foggy": "common",
-  "sportage/leaks": "common",
+  "sportage/leaks": "mixed",
   "sportage/enginenoise": "common",
   "sportage/airfilter": "common",
   "sportage/thirsty": "mixed",
@@ -1743,7 +1743,7 @@
   "gv70/jump": "steps",
   "gv70/battlight": "common",
   "gv70/mil": "mixed",
-  "gv70/oillight": "common",
+  "gv70/oillight": "mixed",
   "gv70/oilcheck": "common",
   "gv70/overheat": "mixed",
   "gv70/coolantlow": "common",
@@ -1753,7 +1753,7 @@
   "gv70/vibration": "mixed",
   "gv70/pull": "mixed",
   "gv70/brakenoise": "mixed",
-  "gv70/brakelight": "common",
+  "gv70/brakelight": "mixed",
   "gv70/srs": "common",
   "gv70/wipers": "steps",
   "gv70/washer": "common",
@@ -1765,7 +1765,7 @@
   "gv70/acwarm": "mixed",
   "gv70/cabinfilter": "steps",
   "gv70/foggy": "common",
-  "gv70/leaks": "common",
+  "gv70/leaks": "mixed",
   "gv70/enginenoise": "common",
   "gv70/airfilter": "common",
   "gv70/thirsty": "mixed",
@@ -1779,7 +1779,7 @@
   "rx350/jump": "steps",
   "rx350/battlight": "common",
   "rx350/mil": "mixed",
-  "rx350/oillight": "common",
+  "rx350/oillight": "mixed",
   "rx350/oilcheck": "common",
   "rx350/overheat": "mixed",
   "rx350/coolantlow": "common",
@@ -1789,7 +1789,7 @@
   "rx350/vibration": "mixed",
   "rx350/pull": "mixed",
   "rx350/brakenoise": "mixed",
-  "rx350/brakelight": "common",
+  "rx350/brakelight": "mixed",
   "rx350/srs": "common",
   "rx350/wipers": "common",
   "rx350/washer": "common",
@@ -1801,7 +1801,7 @@
   "rx350/acwarm": "mixed",
   "rx350/cabinfilter": "steps",
   "rx350/foggy": "common",
-  "rx350/leaks": "common",
+  "rx350/leaks": "mixed",
   "rx350/enginenoise": "common",
   "rx350/airfilter": "common",
   "rx350/thirsty": "mixed",
@@ -1815,7 +1815,7 @@
   "mdx/jump": "steps",
   "mdx/battlight": "common",
   "mdx/mil": "mixed",
-  "mdx/oillight": "common",
+  "mdx/oillight": "mixed",
   "mdx/oilcheck": "common",
   "mdx/overheat": "mixed",
   "mdx/coolantlow": "common",
@@ -1825,7 +1825,7 @@
   "mdx/vibration": "mixed",
   "mdx/pull": "mixed",
   "mdx/brakenoise": "mixed",
-  "mdx/brakelight": "common",
+  "mdx/brakelight": "mixed",
   "mdx/srs": "common",
   "mdx/wipers": "common",
   "mdx/washer": "common",
@@ -1837,7 +1837,7 @@
   "mdx/acwarm": "mixed",
   "mdx/cabinfilter": "steps",
   "mdx/foggy": "common",
-  "mdx/leaks": "common",
+  "mdx/leaks": "mixed",
   "mdx/enginenoise": "common",
   "mdx/airfilter": "common",
   "mdx/thirsty": "mixed",
@@ -1851,7 +1851,7 @@
   "qx60/jump": "steps",
   "qx60/battlight": "common",
   "qx60/mil": "mixed",
-  "qx60/oillight": "common",
+  "qx60/oillight": "mixed",
   "qx60/oilcheck": "common",
   "qx60/overheat": "mixed",
   "qx60/coolantlow": "common",
@@ -1861,7 +1861,7 @@
   "qx60/vibration": "mixed",
   "qx60/pull": "mixed",
   "qx60/brakenoise": "mixed",
-  "qx60/brakelight": "common",
+  "qx60/brakelight": "mixed",
   "qx60/srs": "common",
   "qx60/wipers": "steps",
   "qx60/washer": "common",
@@ -1873,7 +1873,7 @@
   "qx60/acwarm": "mixed",
   "qx60/cabinfilter": "steps",
   "qx60/foggy": "common",
-  "qx60/leaks": "common",
+  "qx60/leaks": "mixed",
   "qx60/enginenoise": "common",
   "qx60/airfilter": "common",
   "qx60/thirsty": "mixed",
@@ -1887,7 +1887,7 @@
   "outlander/jump": "steps",
   "outlander/battlight": "common",
   "outlander/mil": "mixed",
-  "outlander/oillight": "common",
+  "outlander/oillight": "mixed",
   "outlander/oilcheck": "common",
   "outlander/overheat": "mixed",
   "outlander/coolantlow": "common",
@@ -1897,7 +1897,7 @@
   "outlander/vibration": "mixed",
   "outlander/pull": "mixed",
   "outlander/brakenoise": "mixed",
-  "outlander/brakelight": "common",
+  "outlander/brakelight": "mixed",
   "outlander/srs": "common",
   "outlander/wipers": "common",
   "outlander/washer": "common",
@@ -1909,7 +1909,7 @@
   "outlander/acwarm": "mixed",
   "outlander/cabinfilter": "common",
   "outlander/foggy": "common",
-  "outlander/leaks": "common",
+  "outlander/leaks": "mixed",
   "outlander/enginenoise": "common",
   "outlander/airfilter": "common",
   "outlander/thirsty": "mixed",
@@ -1923,7 +1923,7 @@
   "cx5/jump": "steps",
   "cx5/battlight": "common",
   "cx5/mil": "mixed",
-  "cx5/oillight": "common",
+  "cx5/oillight": "mixed",
   "cx5/oilcheck": "common",
   "cx5/overheat": "mixed",
   "cx5/coolantlow": "common",
@@ -1933,7 +1933,7 @@
   "cx5/vibration": "mixed",
   "cx5/pull": "mixed",
   "cx5/brakenoise": "mixed",
-  "cx5/brakelight": "common",
+  "cx5/brakelight": "mixed",
   "cx5/srs": "common",
   "cx5/wipers": "steps",
   "cx5/washer": "common",
@@ -1945,7 +1945,7 @@
   "cx5/acwarm": "mixed",
   "cx5/cabinfilter": "common",
   "cx5/foggy": "common",
-  "cx5/leaks": "common",
+  "cx5/leaks": "mixed",
   "cx5/enginenoise": "common",
   "cx5/airfilter": "common",
   "cx5/thirsty": "mixed",
@@ -1959,7 +1959,7 @@
   "outback/jump": "steps",
   "outback/battlight": "common",
   "outback/mil": "mixed",
-  "outback/oillight": "common",
+  "outback/oillight": "mixed",
   "outback/oilcheck": "common",
   "outback/overheat": "mixed",
   "outback/coolantlow": "common",
@@ -1969,7 +1969,7 @@
   "outback/vibration": "mixed",
   "outback/pull": "mixed",
   "outback/brakenoise": "mixed",
-  "outback/brakelight": "common",
+  "outback/brakelight": "mixed",
   "outback/srs": "common",
   "outback/wipers": "common",
   "outback/washer": "common",
@@ -1981,7 +1981,7 @@
   "outback/acwarm": "mixed",
   "outback/cabinfilter": "steps",
   "outback/foggy": "common",
-  "outback/leaks": "common",
+  "outback/leaks": "mixed",
   "outback/enginenoise": "common",
   "outback/airfilter": "common",
   "outback/thirsty": "mixed",
@@ -1995,7 +1995,7 @@
   "glc/jump": "steps",
   "glc/battlight": "common",
   "glc/mil": "mixed",
-  "glc/oillight": "steps",
+  "glc/oillight": "mixed",
   "glc/oilcheck": "steps",
   "glc/overheat": "mixed",
   "glc/coolantlow": "steps",
@@ -2005,7 +2005,7 @@
   "glc/vibration": "mixed",
   "glc/pull": "mixed",
   "glc/brakenoise": "mixed",
-  "glc/brakelight": "common",
+  "glc/brakelight": "mixed",
   "glc/srs": "common",
   "glc/wipers": "steps",
   "glc/washer": "common",
@@ -2017,7 +2017,7 @@
   "glc/acwarm": "mixed",
   "glc/cabinfilter": "common",
   "glc/foggy": "common",
-  "glc/leaks": "common",
+  "glc/leaks": "mixed",
   "glc/enginenoise": "common",
   "glc/airfilter": "common",
   "glc/thirsty": "mixed",
@@ -2031,7 +2031,7 @@
   "x3/jump": "steps",
   "x3/battlight": "common",
   "x3/mil": "mixed",
-  "x3/oillight": "steps",
+  "x3/oillight": "general",
   "x3/oilcheck": "steps",
   "x3/overheat": "mixed",
   "x3/coolantlow": "steps",
@@ -2041,7 +2041,7 @@
   "x3/vibration": "general",
   "x3/pull": "general",
   "x3/brakenoise": "general",
-  "x3/brakelight": "common",
+  "x3/brakelight": "general",
   "x3/srs": "common",
   "x3/wipers": "common",
   "x3/washer": "common",
@@ -2053,7 +2053,7 @@
   "x3/acwarm": "mixed",
   "x3/cabinfilter": "common",
   "x3/foggy": "common",
-  "x3/leaks": "common",
+  "x3/leaks": "mixed",
   "x3/enginenoise": "common",
   "x3/airfilter": "common",
   "x3/thirsty": "mixed",
@@ -2067,7 +2067,7 @@
   "countryman/jump": "steps",
   "countryman/battlight": "common",
   "countryman/mil": "mixed",
-  "countryman/oillight": "steps",
+  "countryman/oillight": "general",
   "countryman/oilcheck": "steps",
   "countryman/overheat": "mixed",
   "countryman/coolantlow": "steps",
@@ -2077,7 +2077,7 @@
   "countryman/vibration": "mixed",
   "countryman/pull": "mixed",
   "countryman/brakenoise": "mixed",
-  "countryman/brakelight": "common",
+  "countryman/brakelight": "general",
   "countryman/srs": "common",
   "countryman/wipers": "steps",
   "countryman/washer": "common",
@@ -2089,7 +2089,7 @@
   "countryman/acwarm": "mixed",
   "countryman/cabinfilter": "steps",
   "countryman/foggy": "common",
-  "countryman/leaks": "common",
+  "countryman/leaks": "mixed",
   "countryman/enginenoise": "common",
   "countryman/airfilter": "common",
   "countryman/thirsty": "mixed",
@@ -2103,7 +2103,7 @@
   "tiguan/jump": "steps",
   "tiguan/battlight": "common",
   "tiguan/mil": "mixed",
-  "tiguan/oillight": "common",
+  "tiguan/oillight": "general",
   "tiguan/oilcheck": "common",
   "tiguan/overheat": "mixed",
   "tiguan/coolantlow": "common",
@@ -2113,7 +2113,7 @@
   "tiguan/vibration": "general",
   "tiguan/pull": "general",
   "tiguan/brakenoise": "general",
-  "tiguan/brakelight": "common",
+  "tiguan/brakelight": "general",
   "tiguan/srs": "common",
   "tiguan/wipers": "steps",
   "tiguan/washer": "common",
@@ -2125,7 +2125,7 @@
   "tiguan/acwarm": "mixed",
   "tiguan/cabinfilter": "common",
   "tiguan/foggy": "common",
-  "tiguan/leaks": "common",
+  "tiguan/leaks": "mixed",
   "tiguan/enginenoise": "common",
   "tiguan/airfilter": "common",
   "tiguan/thirsty": "general",
@@ -2139,7 +2139,7 @@
   "q5/jump": "steps",
   "q5/battlight": "common",
   "q5/mil": "mixed",
-  "q5/oillight": "steps",
+  "q5/oillight": "mixed",
   "q5/oilcheck": "steps",
   "q5/overheat": "mixed",
   "q5/coolantlow": "common",
@@ -2149,7 +2149,7 @@
   "q5/vibration": "general",
   "q5/pull": "general",
   "q5/brakenoise": "general",
-  "q5/brakelight": "common",
+  "q5/brakelight": "general",
   "q5/srs": "common",
   "q5/wipers": "steps",
   "q5/washer": "common",
@@ -2161,7 +2161,7 @@
   "q5/acwarm": "mixed",
   "q5/cabinfilter": "common",
   "q5/foggy": "common",
-  "q5/leaks": "common",
+  "q5/leaks": "mixed",
   "q5/enginenoise": "common",
   "q5/airfilter": "common",
   "q5/thirsty": "general",
@@ -2175,7 +2175,7 @@
   "cayenne/jump": "steps",
   "cayenne/battlight": "common",
   "cayenne/mil": "mixed",
-  "cayenne/oillight": "steps",
+  "cayenne/oillight": "mixed",
   "cayenne/oilcheck": "steps",
   "cayenne/overheat": "mixed",
   "cayenne/coolantlow": "common",
@@ -2185,7 +2185,7 @@
   "cayenne/vibration": "general",
   "cayenne/pull": "general",
   "cayenne/brakenoise": "general",
-  "cayenne/brakelight": "common",
+  "cayenne/brakelight": "general",
   "cayenne/srs": "common",
   "cayenne/wipers": "steps",
   "cayenne/washer": "common",
@@ -2197,7 +2197,7 @@
   "cayenne/acwarm": "general",
   "cayenne/cabinfilter": "common",
   "cayenne/foggy": "common",
-  "cayenne/leaks": "common",
+  "cayenne/leaks": "mixed",
   "cayenne/enginenoise": "common",
   "cayenne/airfilter": "common",
   "cayenne/thirsty": "general",
@@ -2211,7 +2211,7 @@
   "xc60/jump": "steps",
   "xc60/battlight": "common",
   "xc60/mil": "mixed",
-  "xc60/oillight": "steps",
+  "xc60/oillight": "general",
   "xc60/oilcheck": "steps",
   "xc60/overheat": "mixed",
   "xc60/coolantlow": "common",
@@ -2221,7 +2221,7 @@
   "xc60/vibration": "general",
   "xc60/pull": "general",
   "xc60/brakenoise": "general",
-  "xc60/brakelight": "common",
+  "xc60/brakelight": "general",
   "xc60/srs": "common",
   "xc60/wipers": "steps",
   "xc60/washer": "common",
@@ -2233,7 +2233,7 @@
   "xc60/acwarm": "mixed",
   "xc60/cabinfilter": "common",
   "xc60/foggy": "common",
-  "xc60/leaks": "common",
+  "xc60/leaks": "general",
   "xc60/enginenoise": "common",
   "xc60/airfilter": "common",
   "xc60/thirsty": "mixed",
@@ -2247,7 +2247,7 @@
   "defender/jump": "steps",
   "defender/battlight": "common",
   "defender/mil": "mixed",
-  "defender/oillight": "common",
+  "defender/oillight": "mixed",
   "defender/oilcheck": "steps",
   "defender/overheat": "mixed",
   "defender/coolantlow": "common",
@@ -2257,7 +2257,7 @@
   "defender/vibration": "general",
   "defender/pull": "general",
   "defender/brakenoise": "general",
-  "defender/brakelight": "common",
+  "defender/brakelight": "general",
   "defender/srs": "common",
   "defender/wipers": "steps",
   "defender/washer": "common",
@@ -2269,7 +2269,7 @@
   "defender/acwarm": "mixed",
   "defender/cabinfilter": "common",
   "defender/foggy": "common",
-  "defender/leaks": "common",
+  "defender/leaks": "mixed",
   "defender/enginenoise": "common",
   "defender/airfilter": "common",
   "defender/thirsty": "general",
@@ -2293,7 +2293,7 @@
   "r1s/vibration": "mixed",
   "r1s/pull": "mixed",
   "r1s/brakenoise": "general",
-  "r1s/brakelight": "common",
+  "r1s/brakelight": "general",
   "r1s/srs": "common",
   "r1s/wipers": "steps",
   "r1s/washer": "steps",
@@ -2305,7 +2305,7 @@
   "r1s/acwarm": "mixed",
   "r1s/cabinfilter": "steps",
   "r1s/foggy": "common",
-  "r1s/leaks": "steps",
+  "r1s/leaks": "general",
   "r1s/enginenoise": "none",
   "r1s/airfilter": "none",
   "r1s/thirsty": "none",
@@ -2329,7 +2329,7 @@
   "ioniq5/vibration": "mixed",
   "ioniq5/pull": "mixed",
   "ioniq5/brakenoise": "mixed",
-  "ioniq5/brakelight": "common",
+  "ioniq5/brakelight": "mixed",
   "ioniq5/srs": "common",
   "ioniq5/wipers": "steps",
   "ioniq5/washer": "steps",
@@ -2341,7 +2341,7 @@
   "ioniq5/acwarm": "mixed",
   "ioniq5/cabinfilter": "steps",
   "ioniq5/foggy": "common",
-  "ioniq5/leaks": "steps",
+  "ioniq5/leaks": "mixed",
   "ioniq5/enginenoise": "none",
   "ioniq5/airfilter": "none",
   "ioniq5/thirsty": "none",
@@ -2365,7 +2365,7 @@
   "bz4x/vibration": "mixed",
   "bz4x/pull": "mixed",
   "bz4x/brakenoise": "mixed",
-  "bz4x/brakelight": "common",
+  "bz4x/brakelight": "mixed",
   "bz4x/srs": "common",
   "bz4x/wipers": "common",
   "bz4x/washer": "steps",
@@ -2377,7 +2377,7 @@
   "bz4x/acwarm": "mixed",
   "bz4x/cabinfilter": "steps",
   "bz4x/foggy": "common",
-  "bz4x/leaks": "steps",
+  "bz4x/leaks": "mixed",
   "bz4x/enginenoise": "none",
   "bz4x/airfilter": "none",
   "bz4x/thirsty": "none",
@@ -2401,7 +2401,7 @@
   "mache/vibration": "mixed",
   "mache/pull": "mixed",
   "mache/brakenoise": "mixed",
-  "mache/brakelight": "common",
+  "mache/brakelight": "mixed",
   "mache/srs": "common",
   "mache/wipers": "steps",
   "mache/washer": "steps",
@@ -2413,7 +2413,7 @@
   "mache/acwarm": "mixed",
   "mache/cabinfilter": "steps",
   "mache/foggy": "common",
-  "mache/leaks": "steps",
+  "mache/leaks": "mixed",
   "mache/enginenoise": "none",
   "mache/airfilter": "none",
   "mache/thirsty": "none",
@@ -2437,7 +2437,7 @@
   "prologue/vibration": "mixed",
   "prologue/pull": "mixed",
   "prologue/brakenoise": "mixed",
-  "prologue/brakelight": "common",
+  "prologue/brakelight": "mixed",
   "prologue/srs": "common",
   "prologue/wipers": "steps",
   "prologue/washer": "steps",
@@ -2449,7 +2449,7 @@
   "prologue/acwarm": "mixed",
   "prologue/cabinfilter": "steps",
   "prologue/foggy": "common",
-  "prologue/leaks": "steps",
+  "prologue/leaks": "mixed",
   "prologue/enginenoise": "none",
   "prologue/airfilter": "none",
   "prologue/thirsty": "none",
@@ -2463,7 +2463,7 @@
   "camryh/jump": "steps",
   "camryh/battlight": "steps",
   "camryh/mil": "mixed",
-  "camryh/oillight": "common",
+  "camryh/oillight": "mixed",
   "camryh/oilcheck": "common",
   "camryh/overheat": "mixed",
   "camryh/coolantlow": "common",
@@ -2473,7 +2473,7 @@
   "camryh/vibration": "mixed",
   "camryh/pull": "mixed",
   "camryh/brakenoise": "mixed",
-  "camryh/brakelight": "common",
+  "camryh/brakelight": "mixed",
   "camryh/srs": "common",
   "camryh/wipers": "steps",
   "camryh/washer": "common",
@@ -2485,7 +2485,7 @@
   "camryh/acwarm": "mixed",
   "camryh/cabinfilter": "steps",
   "camryh/foggy": "common",
-  "camryh/leaks": "common",
+  "camryh/leaks": "mixed",
   "camryh/enginenoise": "steps",
   "camryh/airfilter": "common",
   "camryh/thirsty": "mixed",
@@ -2499,7 +2499,7 @@
   "prius/jump": "steps",
   "prius/battlight": "steps",
   "prius/mil": "mixed",
-  "prius/oillight": "common",
+  "prius/oillight": "mixed",
   "prius/oilcheck": "common",
   "prius/overheat": "mixed",
   "prius/coolantlow": "common",
@@ -2509,7 +2509,7 @@
   "prius/vibration": "mixed",
   "prius/pull": "mixed",
   "prius/brakenoise": "mixed",
-  "prius/brakelight": "common",
+  "prius/brakelight": "mixed",
   "prius/srs": "common",
   "prius/wipers": "steps",
   "prius/washer": "common",
@@ -2521,7 +2521,7 @@
   "prius/acwarm": "mixed",
   "prius/cabinfilter": "steps",
   "prius/foggy": "common",
-  "prius/leaks": "common",
+  "prius/leaks": "mixed",
   "prius/enginenoise": "steps",
   "prius/airfilter": "common",
   "prius/thirsty": "mixed",
@@ -2535,7 +2535,7 @@
   "accordh/jump": "steps",
   "accordh/battlight": "steps",
   "accordh/mil": "mixed",
-  "accordh/oillight": "common",
+  "accordh/oillight": "mixed",
   "accordh/oilcheck": "common",
   "accordh/overheat": "mixed",
   "accordh/coolantlow": "common",
@@ -2545,7 +2545,7 @@
   "accordh/vibration": "mixed",
   "accordh/pull": "mixed",
   "accordh/brakenoise": "mixed",
-  "accordh/brakelight": "common",
+  "accordh/brakelight": "mixed",
   "accordh/srs": "common",
   "accordh/wipers": "steps",
   "accordh/washer": "common",
@@ -2557,7 +2557,7 @@
   "accordh/acwarm": "mixed",
   "accordh/cabinfilter": "steps",
   "accordh/foggy": "common",
-  "accordh/leaks": "common",
+  "accordh/leaks": "mixed",
   "accordh/enginenoise": "steps",
   "accordh/airfilter": "common",
   "accordh/thirsty": "mixed",
@@ -2571,7 +2571,7 @@
   "crvh/jump": "steps",
   "crvh/battlight": "steps",
   "crvh/mil": "mixed",
-  "crvh/oillight": "common",
+  "crvh/oillight": "mixed",
   "crvh/oilcheck": "common",
   "crvh/overheat": "mixed",
   "crvh/coolantlow": "common",
@@ -2581,7 +2581,7 @@
   "crvh/vibration": "mixed",
   "crvh/pull": "mixed",
   "crvh/brakenoise": "mixed",
-  "crvh/brakelight": "common",
+  "crvh/brakelight": "mixed",
   "crvh/srs": "common",
   "crvh/wipers": "steps",
   "crvh/washer": "common",
@@ -2593,7 +2593,7 @@
   "crvh/acwarm": "mixed",
   "crvh/cabinfilter": "steps",
   "crvh/foggy": "common",
-  "crvh/leaks": "common",
+  "crvh/leaks": "mixed",
   "crvh/enginenoise": "steps",
   "crvh/airfilter": "common",
   "crvh/thirsty": "mixed",
@@ -2640,6 +2640,18 @@
    "reasons": 9,
    "general": 0,
    "withPage": 9
+  },
+  "bes450/lukewarm": {
+   "questions": 7,
+   "reasons": 10,
+   "general": 2,
+   "withPage": 8
+  },
+  "bes450/noise": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
   },
   "bes450/fast": {
    "questions": 5,
@@ -2695,6 +2707,18 @@
    "general": 0,
    "withPage": 9
   },
+  "bes500/lukewarm": {
+   "questions": 7,
+   "reasons": 10,
+   "general": 2,
+   "withPage": 8
+  },
+  "bes500/noise": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
   "bes500/fast": {
    "questions": 5,
    "reasons": 6,
@@ -2748,6 +2772,18 @@
    "reasons": 8,
    "general": 0,
    "withPage": 8
+  },
+  "bes870/lukewarm": {
+   "questions": 8,
+   "reasons": 11,
+   "general": 2,
+   "withPage": 9
+  },
+  "bes870/noise": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 7,
+   "withPage": 2
   },
   "bes870/fast": {
    "questions": 6,
@@ -2803,6 +2839,18 @@
    "general": 0,
    "withPage": 8
   },
+  "bes878/lukewarm": {
+   "questions": 8,
+   "reasons": 12,
+   "general": 2,
+   "withPage": 10
+  },
+  "bes878/noise": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 6,
+   "withPage": 3
+  },
   "bes878/fast": {
    "questions": 6,
    "reasons": 8,
@@ -2856,6 +2904,18 @@
    "reasons": 7,
    "general": 0,
    "withPage": 7
+  },
+  "bes880/lukewarm": {
+   "questions": 8,
+   "reasons": 12,
+   "general": 2,
+   "withPage": 10
+  },
+  "bes880/noise": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 6,
+   "withPage": 3
   },
   "bes880/fast": {
    "questions": 6,
@@ -2911,6 +2971,18 @@
    "general": 0,
    "withPage": 5
   },
+  "bes920/lukewarm": {
+   "questions": 8,
+   "reasons": 12,
+   "general": 3,
+   "withPage": 9
+  },
+  "bes920/noise": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
   "bes920/fast": {
    "questions": 7,
    "reasons": 7,
@@ -2964,6 +3036,18 @@
    "reasons": 5,
    "general": 0,
    "withPage": 4
+  },
+  "ec260/lukewarm": {
+   "questions": 7,
+   "reasons": 10,
+   "general": 5,
+   "withPage": 5
+  },
+  "ec260/noise": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "ec260/fast": {
    "questions": 5,
@@ -3019,6 +3103,18 @@
    "general": 0,
    "withPage": 5
   },
+  "ec685/lukewarm": {
+   "questions": 8,
+   "reasons": 11,
+   "general": 5,
+   "withPage": 6
+  },
+  "ec685/noise": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
   "ec685/fast": {
    "questions": 5,
    "reasons": 5,
@@ -3072,6 +3168,18 @@
    "reasons": 3,
    "general": 0,
    "withPage": 1
+  },
+  "ec9155/lukewarm": {
+   "questions": 8,
+   "reasons": 11,
+   "general": 9,
+   "withPage": 2
+  },
+  "ec9155/noise": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
   },
   "ec9155/fast": {
    "questions": 5,
@@ -3127,6 +3235,18 @@
    "general": 0,
    "withPage": 5
   },
+  "e24/lukewarm": {
+   "questions": 7,
+   "reasons": 10,
+   "general": 5,
+   "withPage": 5
+  },
+  "e24/noise": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
   "e24/fast": {
    "questions": 6,
    "reasons": 6,
@@ -3180,6 +3300,18 @@
    "reasons": 10,
    "general": 2,
    "withPage": 8
+  },
+  "silvia/lukewarm": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 8,
+   "withPage": 1
+  },
+  "silvia/noise": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
   },
   "silvia/fast": {
    "questions": 5,
@@ -3235,6 +3367,18 @@
    "general": 0,
    "withPage": 4
   },
+  "anna/lukewarm": {
+   "questions": 7,
+   "reasons": 10,
+   "general": 4,
+   "withPage": 6
+  },
+  "anna/noise": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
   "anna/fast": {
    "questions": 5,
    "reasons": 5,
@@ -3288,6 +3432,18 @@
    "reasons": 3,
    "general": 0,
    "withPage": 3
+  },
+  "marax/lukewarm": {
+   "questions": 7,
+   "reasons": 11,
+   "general": 4,
+   "withPage": 7
+  },
+  "marax/noise": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
   },
   "marax/fast": {
    "questions": 6,
@@ -3343,6 +3499,18 @@
    "general": 0,
    "withPage": 3
   },
+  "bianca/lukewarm": {
+   "questions": 7,
+   "reasons": 10,
+   "general": 6,
+   "withPage": 4
+  },
+  "bianca/noise": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
   "bianca/fast": {
    "questions": 5,
    "reasons": 5,
@@ -3396,6 +3564,18 @@
    "reasons": 3,
    "general": 0,
    "withPage": 3
+  },
+  "go/lukewarm": {
+   "questions": 7,
+   "reasons": 10,
+   "general": 7,
+   "withPage": 3
+  },
+  "go/noise": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
   },
   "go/fast": {
    "questions": 5,
@@ -3451,6 +3631,18 @@
    "general": 0,
    "withPage": 9
   },
+  "appartamento/lukewarm": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 6,
+   "withPage": 3
+  },
+  "appartamento/noise": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
   "appartamento/fast": {
    "questions": 5,
    "reasons": 5,
@@ -3504,6 +3696,18 @@
    "reasons": 3,
    "general": 0,
    "withPage": 3
+  },
+  "mini/lukewarm": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 6,
+   "withPage": 3
+  },
+  "mini/noise": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
   },
   "mini/fast": {
    "questions": 5,
@@ -3559,6 +3763,18 @@
    "general": 0,
    "withPage": 5
   },
+  "kes6403/lukewarm": {
+   "questions": 8,
+   "reasons": 11,
+   "general": 8,
+   "withPage": 3
+  },
+  "kes6403/noise": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
   "kes6403/fast": {
    "questions": 6,
    "reasons": 7,
@@ -3612,6 +3828,18 @@
    "reasons": 7,
    "general": 0,
    "withPage": 7
+  },
+  "kes6551/lukewarm": {
+   "questions": 8,
+   "reasons": 11,
+   "general": 7,
+   "withPage": 4
+  },
+  "kes6551/noise": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 1
   },
   "kes6551/fast": {
    "questions": 6,
@@ -4597,6 +4825,24 @@
    "general": 10,
    "withPage": 6
   },
+  "f150/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 5
+  },
+  "f150/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 11,
+   "withPage": 2
+  },
+  "f150/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
   "silverado/nostart": {
    "questions": 8,
    "reasons": 12,
@@ -4657,6 +4903,24 @@
    "general": 13,
    "withPage": 4
   },
+  "silverado/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 5
+  },
+  "silverado/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 10,
+   "withPage": 3
+  },
+  "silverado/oillight": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 4,
+   "withPage": 5
+  },
   "crv/nostart": {
    "questions": 8,
    "reasons": 10,
@@ -4715,6 +4979,24 @@
    "questions": 9,
    "reasons": 16,
    "general": 15,
+   "withPage": 0
+  },
+  "crv/brakelight": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 0
+  },
+  "crv/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 11,
+   "withPage": 0
+  },
+  "crv/oillight": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 4,
    "withPage": 0
   },
   "ram1500/nostart": {
@@ -4777,6 +5059,24 @@
    "general": 13,
    "withPage": 3
   },
+  "ram1500/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 5
+  },
+  "ram1500/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 8,
+   "withPage": 5
+  },
+  "ram1500/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
   "modely/nostart": {
    "questions": 7,
    "reasons": 8,
@@ -4829,6 +5129,18 @@
    "questions": 5,
    "reasons": 8,
    "general": 8,
+   "withPage": 0
+  },
+  "modely/brakelight": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "modely/leaks": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
    "withPage": 0
   },
   "camry/nostart": {
@@ -4891,6 +5203,24 @@
    "general": 15,
    "withPage": 1
   },
+  "camry/brakelight": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 3,
+   "withPage": 3
+  },
+  "camry/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 8,
+   "withPage": 5
+  },
+  "camry/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
   "sierra/nostart": {
    "questions": 8,
    "reasons": 12,
@@ -4951,6 +5281,24 @@
    "general": 13,
    "withPage": 4
   },
+  "sierra/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 5
+  },
+  "sierra/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 10,
+   "withPage": 3
+  },
+  "sierra/oillight": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 4,
+   "withPage": 5
+  },
   "rav4/nostart": {
    "questions": 9,
    "reasons": 13,
@@ -4972,8 +5320,8 @@
   "rav4/overheat": {
    "questions": 8,
    "reasons": 16,
-   "general": 2,
-   "withPage": 14
+   "general": 1,
+   "withPage": 15
   },
   "rav4/acwarm": {
    "questions": 5,
@@ -5011,6 +5359,24 @@
    "general": 15,
    "withPage": 1
   },
+  "rav4/brakelight": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 3,
+   "withPage": 3
+  },
+  "rav4/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 8,
+   "withPage": 5
+  },
+  "rav4/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
   "tacoma/nostart": {
    "questions": 9,
    "reasons": 13,
@@ -5032,8 +5398,8 @@
   "tacoma/overheat": {
    "questions": 8,
    "reasons": 16,
-   "general": 2,
-   "withPage": 14
+   "general": 1,
+   "withPage": 15
   },
   "tacoma/acwarm": {
    "questions": 5,
@@ -5070,6 +5436,24 @@
    "reasons": 16,
    "general": 15,
    "withPage": 1
+  },
+  "tacoma/brakelight": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 3,
+   "withPage": 3
+  },
+  "tacoma/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 8,
+   "withPage": 5
+  },
+  "tacoma/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "rogue/nostart": {
    "questions": 8,
@@ -5131,6 +5515,24 @@
    "general": 10,
    "withPage": 6
   },
+  "rogue/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 5
+  },
+  "rogue/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 9,
+   "withPage": 4
+  },
+  "rogue/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
   "corolla/nostart": {
    "questions": 9,
    "reasons": 13,
@@ -5152,8 +5554,8 @@
   "corolla/overheat": {
    "questions": 8,
    "reasons": 16,
-   "general": 3,
-   "withPage": 13
+   "general": 2,
+   "withPage": 14
   },
   "corolla/acwarm": {
    "questions": 5,
@@ -5189,6 +5591,24 @@
    "questions": 9,
    "reasons": 16,
    "general": 14,
+   "withPage": 2
+  },
+  "corolla/brakelight": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 3,
+   "withPage": 3
+  },
+  "corolla/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 8,
+   "withPage": 5
+  },
+  "corolla/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
    "withPage": 2
   },
   "civic/nostart": {
@@ -5251,6 +5671,24 @@
    "general": 10,
    "withPage": 0
   },
+  "civic/brakelight": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 0
+  },
+  "civic/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 11,
+   "withPage": 0
+  },
+  "civic/oillight": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 4,
+   "withPage": 0
+  },
   "accord/nostart": {
    "questions": 9,
    "reasons": 11,
@@ -5309,6 +5747,24 @@
    "questions": 9,
    "reasons": 16,
    "general": 10,
+   "withPage": 0
+  },
+  "accord/brakelight": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 0
+  },
+  "accord/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 11,
+   "withPage": 0
+  },
+  "accord/oillight": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 4,
    "withPage": 0
   },
   "sentra/nostart": {
@@ -5371,6 +5827,24 @@
    "general": 9,
    "withPage": 7
   },
+  "sentra/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 3,
+   "withPage": 4
+  },
+  "sentra/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 9,
+   "withPage": 4
+  },
+  "sentra/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
   "explorer/nostart": {
    "questions": 8,
    "reasons": 11,
@@ -5430,6 +5904,24 @@
    "reasons": 17,
    "general": 9,
    "withPage": 8
+  },
+  "explorer/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 5
+  },
+  "explorer/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 11,
+   "withPage": 2
+  },
+  "explorer/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "nautilus/nostart": {
    "questions": 8,
@@ -5491,6 +5983,24 @@
    "general": 10,
    "withPage": 6
   },
+  "nautilus/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 3,
+   "withPage": 4
+  },
+  "nautilus/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 11,
+   "withPage": 2
+  },
+  "nautilus/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
   "grandcherokee/nostart": {
    "questions": 8,
    "reasons": 12,
@@ -5550,6 +6060,24 @@
    "reasons": 16,
    "general": 13,
    "withPage": 3
+  },
+  "grandcherokee/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 5
+  },
+  "grandcherokee/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 8,
+   "withPage": 5
+  },
+  "grandcherokee/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "durango/nostart": {
    "questions": 8,
@@ -5611,6 +6139,24 @@
    "general": 13,
    "withPage": 3
   },
+  "durango/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 5
+  },
+  "durango/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 8,
+   "withPage": 5
+  },
+  "durango/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
   "pacifica/nostart": {
    "questions": 8,
    "reasons": 12,
@@ -5670,6 +6216,24 @@
    "reasons": 16,
    "general": 13,
    "withPage": 3
+  },
+  "pacifica/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 5
+  },
+  "pacifica/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 8,
+   "withPage": 5
+  },
+  "pacifica/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "xt5/nostart": {
    "questions": 8,
@@ -5731,6 +6295,24 @@
    "general": 13,
    "withPage": 4
   },
+  "xt5/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 5
+  },
+  "xt5/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 10,
+   "withPage": 3
+  },
+  "xt5/oillight": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 4,
+   "withPage": 5
+  },
   "encoregx/nostart": {
    "questions": 8,
    "reasons": 12,
@@ -5790,6 +6372,24 @@
    "reasons": 17,
    "general": 13,
    "withPage": 4
+  },
+  "encoregx/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 5
+  },
+  "encoregx/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 10,
+   "withPage": 3
+  },
+  "encoregx/oillight": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 4,
+   "withPage": 5
   },
   "tucson/nostart": {
    "questions": 7,
@@ -5851,6 +6451,24 @@
    "general": 11,
    "withPage": 6
   },
+  "tucson/brakelight": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 5
+  },
+  "tucson/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 9,
+   "withPage": 4
+  },
+  "tucson/oillight": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 4,
+   "withPage": 5
+  },
   "elantra/nostart": {
    "questions": 7,
    "reasons": 11,
@@ -5911,6 +6529,24 @@
    "general": 11,
    "withPage": 6
   },
+  "elantra/brakelight": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 5
+  },
+  "elantra/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 9,
+   "withPage": 4
+  },
+  "elantra/oillight": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 4,
+   "withPage": 5
+  },
   "sportage/nostart": {
    "questions": 7,
    "reasons": 11,
@@ -5969,6 +6605,24 @@
    "questions": 9,
    "reasons": 16,
    "general": 14,
+   "withPage": 0
+  },
+  "sportage/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 0
+  },
+  "sportage/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 10,
+   "withPage": 0
+  },
+  "sportage/oillight": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 4,
    "withPage": 0
   },
   "gv70/nostart": {
@@ -6031,6 +6685,24 @@
    "general": 11,
    "withPage": 6
   },
+  "gv70/brakelight": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 5
+  },
+  "gv70/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 9,
+   "withPage": 4
+  },
+  "gv70/oillight": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 4,
+   "withPage": 5
+  },
   "rx350/nostart": {
    "questions": 9,
    "reasons": 13,
@@ -6090,6 +6762,24 @@
    "reasons": 16,
    "general": 15,
    "withPage": 1
+  },
+  "rx350/brakelight": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 3,
+   "withPage": 3
+  },
+  "rx350/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 8,
+   "withPage": 5
+  },
+  "rx350/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "mdx/nostart": {
    "questions": 9,
@@ -6151,6 +6841,24 @@
    "general": 10,
    "withPage": 6
   },
+  "mdx/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 5
+  },
+  "mdx/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 10,
+   "withPage": 3
+  },
+  "mdx/oillight": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 4,
+   "withPage": 5
+  },
   "qx60/nostart": {
    "questions": 8,
    "reasons": 12,
@@ -6210,6 +6918,24 @@
    "reasons": 16,
    "general": 9,
    "withPage": 7
+  },
+  "qx60/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 3,
+   "withPage": 4
+  },
+  "qx60/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 9,
+   "withPage": 4
+  },
+  "qx60/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "outlander/nostart": {
    "questions": 8,
@@ -6271,6 +6997,24 @@
    "general": 10,
    "withPage": 6
   },
+  "outlander/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 5
+  },
+  "outlander/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 9,
+   "withPage": 4
+  },
+  "outlander/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
   "cx5/nostart": {
    "questions": 8,
    "reasons": 12,
@@ -6330,6 +7074,24 @@
    "reasons": 16,
    "general": 10,
    "withPage": 6
+  },
+  "cx5/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 6
+  },
+  "cx5/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 11,
+   "withPage": 2
+  },
+  "cx5/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "outback/nostart": {
    "questions": 8,
@@ -6391,6 +7153,24 @@
    "general": 11,
    "withPage": 5
   },
+  "outback/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 5
+  },
+  "outback/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 10,
+   "withPage": 3
+  },
+  "outback/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
   "glc/nostart": {
    "questions": 7,
    "reasons": 11,
@@ -6412,8 +7192,8 @@
   "glc/overheat": {
    "questions": 6,
    "reasons": 11,
-   "general": 5,
-   "withPage": 6
+   "general": 4,
+   "withPage": 7
   },
   "glc/acwarm": {
    "questions": 5,
@@ -6449,6 +7229,24 @@
    "questions": 9,
    "reasons": 16,
    "general": 14,
+   "withPage": 2
+  },
+  "glc/brakelight": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 3,
+   "withPage": 3
+  },
+  "glc/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 11,
+   "withPage": 2
+  },
+  "glc/oillight": {
+   "questions": 3,
+   "reasons": 5,
+   "general": 3,
    "withPage": 2
   },
   "x3/nostart": {
@@ -6511,6 +7309,24 @@
    "general": 9,
    "withPage": 0
   },
+  "x3/brakelight": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "x3/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 12,
+   "withPage": 0
+  },
+  "x3/oillight": {
+   "questions": 3,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
   "countryman/nostart": {
    "questions": 7,
    "reasons": 11,
@@ -6571,6 +7387,24 @@
    "general": 9,
    "withPage": 7
   },
+  "countryman/brakelight": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "countryman/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 12,
+   "withPage": 1
+  },
+  "countryman/oillight": {
+   "questions": 3,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
   "tiguan/nostart": {
    "questions": 8,
    "reasons": 10,
@@ -6629,6 +7463,24 @@
    "questions": 9,
    "reasons": 16,
    "general": 16,
+   "withPage": 0
+  },
+  "tiguan/brakelight": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "tiguan/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 12,
+   "withPage": 0
+  },
+  "tiguan/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
    "withPage": 0
   },
   "q5/nostart": {
@@ -6691,6 +7543,24 @@
    "general": 16,
    "withPage": 0
   },
+  "q5/brakelight": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "q5/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 11,
+   "withPage": 0
+  },
+  "q5/oillight": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 4,
+   "withPage": 0
+  },
   "cayenne/nostart": {
    "questions": 8,
    "reasons": 10,
@@ -6749,6 +7619,24 @@
    "questions": 9,
    "reasons": 16,
    "general": 16,
+   "withPage": 0
+  },
+  "cayenne/brakelight": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "cayenne/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 11,
+   "withPage": 0
+  },
+  "cayenne/oillight": {
+   "questions": 3,
+   "reasons": 5,
+   "general": 3,
    "withPage": 0
   },
   "xc60/nostart": {
@@ -6811,6 +7699,24 @@
    "general": 8,
    "withPage": 0
   },
+  "xc60/brakelight": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "xc60/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 13,
+   "withPage": 0
+  },
+  "xc60/oillight": {
+   "questions": 3,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
   "defender/nostart": {
    "questions": 7,
    "reasons": 11,
@@ -6871,6 +7777,24 @@
    "general": 16,
    "withPage": 0
   },
+  "defender/brakelight": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "defender/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 11,
+   "withPage": 0
+  },
+  "defender/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 0
+  },
   "r1s/nostart": {
    "questions": 7,
    "reasons": 8,
@@ -6925,6 +7849,18 @@
    "general": 7,
    "withPage": 1
   },
+  "r1s/brakelight": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "r1s/leaks": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
   "ioniq5/nostart": {
    "questions": 8,
    "reasons": 11,
@@ -6977,6 +7913,18 @@
    "questions": 6,
    "reasons": 9,
    "general": 5,
+   "withPage": 4
+  },
+  "ioniq5/brakelight": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 5
+  },
+  "ioniq5/leaks": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 2,
    "withPage": 4
   },
   "bz4x/nostart": {
@@ -7033,6 +7981,18 @@
    "general": 6,
    "withPage": 3
   },
+  "bz4x/brakelight": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 3,
+   "withPage": 3
+  },
+  "bz4x/leaks": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 3,
+   "withPage": 3
+  },
   "mache/nostart": {
    "questions": 6,
    "reasons": 9,
@@ -7087,6 +8047,18 @@
    "general": 2,
    "withPage": 6
   },
+  "mache/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 3,
+   "withPage": 4
+  },
+  "mache/leaks": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 5,
+   "withPage": 1
+  },
   "prologue/nostart": {
    "questions": 6,
    "reasons": 9,
@@ -7140,6 +8112,18 @@
    "reasons": 9,
    "general": 4,
    "withPage": 5
+  },
+  "prologue/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 6
+  },
+  "prologue/leaks": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 5,
+   "withPage": 1
   },
   "camryh/nostart": {
    "questions": 9,
@@ -7201,6 +8185,24 @@
    "general": 8,
    "withPage": 9
   },
+  "camryh/brakelight": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 3,
+   "withPage": 3
+  },
+  "camryh/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 8,
+   "withPage": 5
+  },
+  "camryh/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
   "prius/nostart": {
    "questions": 9,
    "reasons": 12,
@@ -7222,8 +8224,8 @@
   "prius/overheat": {
    "questions": 8,
    "reasons": 16,
-   "general": 3,
-   "withPage": 13
+   "general": 2,
+   "withPage": 14
   },
   "prius/acwarm": {
    "questions": 5,
@@ -7260,6 +8262,24 @@
    "reasons": 18,
    "general": 7,
    "withPage": 11
+  },
+  "prius/brakelight": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 3,
+   "withPage": 3
+  },
+  "prius/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 9,
+   "withPage": 4
+  },
+  "prius/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "accordh/nostart": {
    "questions": 9,
@@ -7321,6 +8341,24 @@
    "general": 9,
    "withPage": 8
   },
+  "accordh/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 5
+  },
+  "accordh/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 10,
+   "withPage": 3
+  },
+  "accordh/oillight": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 4,
+   "withPage": 5
+  },
   "crvh/nostart": {
    "questions": 9,
    "reasons": 12,
@@ -7379,6 +8417,24 @@
    "questions": 9,
    "reasons": 17,
    "general": 11,
+   "withPage": 0
+  },
+  "crvh/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 3,
+   "withPage": 0
+  },
+  "crvh/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 11,
+   "withPage": 0
+  },
+  "crvh/oillight": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 4,
    "withPage": 0
   }
  },

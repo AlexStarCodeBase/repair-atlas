@@ -50,6 +50,7 @@
   src('rocketscg', 'Seattle Coffee Gear: Appartamento guide', scg + 'pages/product-resources/rocket-espresso-appartamento-espresso-machine-product-guide');
   src('mini', 'La Marzocco: Linea Mini manual', 'https://lamarzocco.com/ie/en/wp-content/uploads/2023/06/MAN.12.0.1_LINEAMINI.pdf');
   src('minispec', 'La Marzocco: Linea Mini R', 'https://lamarzocco.com/ca/en/home-products/espresso-machines/linea-mini-r/');
+  src('dlgrind', "De'Longhi: noisy grinder, fully automatic machines", 'https://www.delonghi.com/en-us/faqs/The-grinder-is-noisy.-What-can-I-do/a/25958');
   src('minitips', 'La Marzocco: home machine tips', 'https://home.lamarzoccousa.com/tech-tips-for-home-espresso-machines/');
   src('kes6403', 'KitchenAid: KES6403 manual', 'https://www.kitchenaid.com/content/dam/global/documents/202102/owners-manual-w11312156-revD.pdf');
   src('dlstileak', "De'Longhi: Stilosa, coffee drips from the edges", 'https://support.delonghi.com/en/stilosa/The-espresso-coffee-drips-from-the-edges-of-the-filter-holder-rather-than-the-holes-572f');
