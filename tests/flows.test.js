@@ -86,25 +86,33 @@ for (const { id: m } of CAR.MODELS) {
 ok(['modely', 'r1s'].every(m => !/发动机|故障灯|engine/.test(JSON.stringify(F.flowOf(m, 'vibration').nodes))), 'engine advice on an electric car');
 ok(own('silverado', 'brakenoise', 'life') && !own('f150', 'brakenoise', 'life') && own('ram1500', 'vibration', 'rust') && !own('camry', 'pull', 'dry') && own('elantra', 'pull', 'dry'), 'a step another car gives');
 // Cars: starting trouble. Every branch ends within the manual's own steps, electric cars have their own.
-const NOSTART = CAR.MODELS.filter(m => F.flowOf(m.id, 'nostart')).map(m => m.id);
-ok(NOSTART.length === 40, 'which cars have the starting check', NOSTART.length);
+const MODELSHEV = CAR.MODELS.filter(m => m.hev).map(m => m.id), NOSTART = CAR.MODELS.filter(m => F.flowOf(m.id, 'nostart')).map(m => m.id);
+ok(NOSTART.length === CAR.MODELS.length, 'which cars have the starting check', NOSTART.length);
 const c = F.flowOf('camry', 'nostart'); ok(F.walk(c, [['turns', 'turns'], ['fuel', 'yes']]).at === 'flood' && F.walk(c, [['turns', 'no'], ['park', 'no'], ['look', 'dim']]).at === 'jump', 'Camry order');
 ok(!F.facts(c, [['turns', 'no'], ['park', 'no'], ['look', 'dim'], ['jump', 'no']], 0).maybe, 'a flat battery is still suspected after a jump start did not help');
 ok(!F.flowOf('elantra', 'nostart').nodes.flood && !F.flowOf('crv', 'nostart').nodes.hold && !F.flowOf('f150', 'nostart').nodes.hold, 'a step the manual does not give');
-for (const m of NOSTART) { const s = JSON.stringify(F.flowOf(m, 'nostart').nodes); ok(!/制动液|气囊|橙色|油管|喷油|化油器清洁|推车启动|undefined/.test(s), m, 'asks for something owners should not do'); ok(/"list":"jump"/.test(s), m, 'jump steps'); }
+for (const m of NOSTART) { const s = JSON.stringify(F.flowOf(m, 'nostart').nodes).replace(/橙色线缆绝对不要碰/g, ''); ok(!/制动液|气囊|橙色|油管|喷油|化油器清洁|推车启动|undefined/.test(s), m, 'asks for something owners should not do'); ok(/"list":"jump"/.test(s), m, 'jump steps'); }
+// Cars with a start button and no engine noise: the ready light decides, the key and fuel (or charge) come before a jump start, and only the manual's own extra steps are given.
+for (const { id: m, ev, hev } of CAR.MODELS.filter(x => x.hev || x.ev && !['modely', 'r1s'].includes(x.id))) {
+  const f = F.flowOf(m, 'nostart'), s = JSON.stringify(f.nodes), no = [['light', 'no'], ['press', 'no'], ['look', 'key'], ['key', 'no']], own = k => !!R.LINKS['ready.' + k].at[m];
+  ok(!/启动机|starter/.test(s) && (hev || !/发动机|汽油|加油|engine|gasoline/.test(s)) && /没有声音是正常的/.test(f.nodes.light.zh[1]), m, 'starter or engine advice');
+  ok(F.walk(f, no).at === (hev ? 'fuel' : own('empty') ? 'level' : 'jump') && F.walk(f, [['light', 'unsure'], ['press', 'no'], ['look', 'dim']]).at === 'jump' && F.walk(f, [['light', 'yes'], ['gear', 'no']]).at === (ev ? 'look' : 'goto:shift'), m, 'ready order');
+  ok(!!f.nodes.hold === own('hold') && /橙色线缆绝对不要碰/.test(f.nodes.jump.zh[1]) && f.nodes.jump.to[2][3] === 'hand', m, 'a step the manual does not give, or no warning about orange cables');
+}
+for (const m of MODELSHEV) for (const p of ['mil', 'overheat', 'acwarm', 'vibration', 'brakenoise']) { const s = JSON.stringify(F.flowOf(m, p).nodes).replace(/"idle"/g, ''); ok(!/熄火|怠速|启动发动机|\bidl(e|ing)\b|start the engine|engine off/i.test(s), m, p, 'engine words that do not fit a hybrid'); }
 // Cars: tire pressure light. Every car, electric ones too, each with what its own manual says clears the light.
-const TPMS = CAR.MODELS.filter(m => F.flowOf(m.id, 'tpms')).map(m => m.id); ok(TPMS.length === 40, 'which cars have the tire light check', TPMS.length);
+const TPMS = CAR.MODELS.filter(m => F.flowOf(m.id, 'tpms')).map(m => m.id); ok(TPMS.length === CAR.MODELS.length, 'which cars have the tire light check', TPMS.length);
 ok(!/启动键|start button/.test(JSON.stringify(F.flowOf('cayenne', 'nostart').nodes)) && /启动旋钮/.test(JSON.stringify(F.flowOf('cayenne', 'nostart').nodes)), 'the Cayenne has a switch to turn, not a button');
 ok(!/启动键|start button/.test(JSON.stringify(F.flowOf('xc60', 'nostart').nodes)) && !/拧到 2|to 2 /.test(JSON.stringify(F.flowOf('xc60', 'nostart').nodes)), 'the XC60 has a knob, not a button and not the Cayenne positions');
 for (const m of ['modely', 'r1s']) { const f = F.flowOf(m, 'nostart'), s = JSON.stringify(f.nodes); ok(!/发动机|启动机|汽油|加油|engine|starter|gasoline/.test(s), m, 'engine advice on an electric car'); ok(F.walk(f, [['screen', 'yes'], ['gear', 'no'], ['key', 'no']]).at === 'soft' && F.walk(f, [['screen', 'no'], ['wake', 'yes']]).at === 'gear', m, 'order'); }
 ok(F.flowOf('r1s', 'nostart').nodes.charge && !F.flowOf('modely', 'nostart').nodes.charge && !F.flowOf('defender', 'nostart').nodes.flood && !F.flowOf('x3', 'nostart').nodes.flood, 'a step another model gives');
 const w = F.flowOf('camry', 'tpms'); ok(F.walk(w, [['light', 'flash'], ['wheels', 'no']]).at === 'hand' && F.walk(w, [['light', 'steady'], ['look', 'yes']]).at === 'flat' && F.walk(w, [['light', 'steady'], ['look', 'no'], ['gauge', 'no'], ['drive', 'no']]).at === 'reset', 'Camry tire order');
 ok(F.walk(F.flowOf('crv', 'tpms'), [['light', 'steady'], ['look', 'no'], ['gauge', 'yes'], ['fill', 'done']]).at === 'reset' && !F.flowOf('crv', 'tpms').nodes.drive, 'CR-V stores the pressures first');
-ok(['camry', 'rav4', 'corolla', 'tacoma', 'rx350', 'crv', 'civic', 'accord', 'nautilus', 'glc', 'countryman', 'x3', 'tiguan', 'xc60', 'q5'].sort().join() === TPMS.filter(m => F.flowOf(m, 'tpms').nodes.reset).sort().join(), 'reset only where the manual gives one');
+ok(['camry', 'rav4', 'corolla', 'tacoma', 'rx350', 'crv', 'civic', 'accord', 'nautilus', 'glc', 'countryman', 'x3', 'tiguan', 'xc60', 'q5', 'camryh', 'prius', 'bz4x', 'accordh', 'crvh'].sort().join() === TPMS.filter(m => F.flowOf(m, 'tpms').nodes.reset).sort().join(), 'reset only where the manual gives one');
 for (const m of TPMS) { const f = F.flowOf(m, 'tpms'), s = JSON.stringify(f.nodes); ok(!/制动液|气囊|橙色|油管|undefined|放气到/.test(s), m, 'asks for something owners should not do'); ok(f.nodes.flat.list === 'flat' && f.nodes.flat.to.every(o => o[3] === 'hand'), m, 'a flat tire ends as fixed'); }
 // Cars: check engine light, or for electric cars, which have no such light, "does not charge".
 const MIL = CAR.MODELS.filter(m => F.flowOf(m.id, 'mil')).map(m => m.id), PLUG = CAR.MODELS.filter(m => F.flowOf(m.id, 'charging')).map(m => m.id);
-ok(MIL.length === 38 && PLUG.join() === CAR.MODELS.filter(m => m.ev).map(m => m.id).join() && CAR.MODELS.every(m => MIL.includes(m.id) !== PLUG.includes(m.id)), 'which cars have the third check', MIL.length, PLUG);
+ok(MIL.length === 42 && PLUG.join() === CAR.MODELS.filter(m => m.ev).map(m => m.id).join() && CAR.MODELS.every(m => MIL.includes(m.id) !== PLUG.includes(m.id)), 'which cars have the third check', MIL.length, PLUG);
 for (const m of MIL) {
   const f = F.flowOf(m, 'mil'), s = JSON.stringify(f.nodes), to = (k, a) => f.nodes[k].to.find(x => x[0] === a)[3];
   ok(to('light', 'flash') === 'slow' && f.nodes.slow.to.every(a => a[3] === 'hand') && to('other', 'shake') === 'slow', m, 'a flashing light must end with a technician');
@@ -118,23 +126,23 @@ ok(MIL.filter(m => !F.flowOf(m, 'mil').nodes.code).sort().join() === list('ram15
 // The plain list of steps says the same as the guided check about the fuel cap and the code reader.
 for (const m of MIL) { const s = CAR.kbFor(m).find(e => e.id === 'mil').zh[2].join(), f = F.flowOf(m, 'mil').nodes; ok(/用 OBD2 读码器读出/.test(s) === !!f.code && /不要自己插读码器/.test(s) === !f.code, m, 'the step list and the check disagree about the code reader'); ok(/油箱盖/.test(s) === !!f.cap, m, 'the step list and the check disagree about the fuel cap'); }
 const e = F.flowOf('camry', 'mil'); ok(F.walk(e, [['light', 'steady'], ['other', 'none'], ['cap', 'tight'], ['level', 'no']]).at === 'code' && F.walk(e, [['light', 'steady'], ['other', 'none'], ['cap', 'loose'], ['trips', 'on']]).at === 'code', 'Camry engine light order');
-for (const m of PLUG) { const f = F.flowOf(m, 'charging'), s = JSON.stringify(f.nodes); ok(!/发动机|汽油|机油|engine|gasoline/.test(s), m, 'engine advice on an electric car'); ok(f.start === 'heat' && ['yes', 'unsure'].every(a => F.walk(f, [['heat', a]]).at === 'leave') && f.nodes.leave.to.every(a => a[3] === 'hand') && F.walk(f, [['heat', 'no'], ['port', 'yes']]).at === 'hand', m, 'heat and dirt stop the check'); }
+for (const m of PLUG) { const f = F.flowOf(m, 'charging'), s = JSON.stringify(f.nodes); ok(!/发动机|汽油|机油|engine|gasoline/.test(s), m, 'engine advice on an electric car'); ok(f.start === 'heat' && ['yes', 'unsure'].every(a => F.walk(f, [['heat', a]]).at === 'leave') && f.nodes.leave.to.every(a => a[3] === 'hand') && (f.nodes.port ? F.walk(f, [['heat', 'no'], ['port', 'yes']]).at === 'hand' : !R.LINKS['charge.debris'].at[m]), m, 'heat and dirt stop the check'); }
 // Cars: engine overheating, or for electric cars, range that drops fast.
 const HEAT = CAR.MODELS.filter(m => F.flowOf(m.id, 'overheat')).map(m => m.id), RANGE = CAR.MODELS.filter(m => F.flowOf(m.id, 'range')).map(m => m.id);
-ok(HEAT.length === 38 && RANGE.join() === PLUG.join() && CAR.MODELS.every(m => HEAT.includes(m.id) !== RANGE.includes(m.id)), 'which cars have the fourth check', HEAT.length, RANGE);
+ok(HEAT.length === 42 && RANGE.join() === PLUG.join() && CAR.MODELS.every(m => HEAT.includes(m.id) !== RANGE.includes(m.id)), 'which cars have the fourth check', HEAT.length, RANGE);
 for (const m of HEAT) {
   const f = F.flowOf(m, 'overheat'), s = JSON.stringify(f.nodes), to = (k, a) => f.nodes[k].to.find(x => x[0] === a)[3];
   ok(f.start === 'steam' && to('steam', 'yes') === 'steamoff' && to('steam', 'unsure') === 'steamoff' && to('steamoff', 'leak') === 'hand', m, 'steam means switch off first');
   ok(/绝对不要打开水箱盖/.test(f.nodes.off.zh[1]) && to('off', 'cannot') === 'hand' && to('leak', 'yes') === 'hand' && (!f.nodes.level || to('level', 'empty') === 'hand' && to('level', 'unsure') === 'hand'), m, 'hot cap, leak or an empty tank');
-  ok(!f.nodes.fan || to('fan', 'no') === 'hand' && /已经熄火/.test(f.nodes.fan.to.find(x => x[0] === 'unsure')[1]), m, 'a dead fan means switch off');
+  ok(!f.nodes.fan || to('fan', 'no') === 'hand' && /已经(熄火|关闭电源)/.test(f.nodes.fan.to.find(x => x[0] === 'unsure')[1]), m, 'a dead fan means switch off');
   ok(!/加清水|浇水|节温器|水泵|undefined|thermostat|water pump/.test(s) && (!f.nodes.fill || f.nodes.fill.list === 'coolantlow'), m, 'asks for something owners should not do');
 }
 const hot = k => HEAT.filter(m => F.flowOf(m, 'overheat').nodes[k]).sort().join(), without = k => HEAT.filter(m => !F.flowOf(m, 'overheat').nodes[k]).sort().join();
-ok(without('watch') === list('camry rav4 corolla tacoma rx350 glc countryman x3 tiguan cayenne defender'), 'idling to cool where the manual says switch off', without('watch'));
+ok(without('watch') === list('camry rav4 corolla tacoma rx350 glc countryman x3 tiguan cayenne defender camryh prius'), 'idling to cool where the manual says switch off', without('watch'));
 ok(without('fill') === list('ram1500 grandcherokee durango pacifica glc') && hot('front') === list('cayenne glc') && without('drive') === list('ram1500 grandcherokee durango pacifica glc defender'), 'coolant or driving on where the manual says service', without('drive'));
 const o = F.flowOf('camry', 'overheat'); ok(F.walk(o, [['steam', 'no'], ['off', 'cold'], ['leak', 'no'], ['level', 'low'], ['fill', 'done'], ['restart', 'yes'], ['drive', 'ok']]).at === 'solved' && F.walk(o, [['steam', 'no'], ['off', 'cold'], ['leak', 'no'], ['level', 'ok'], ['restart', 'no']]).at === 'hand', 'Camry overheating order');
 ok(F.walk(F.flowOf('crv', 'overheat'), [['steam', 'no']]).at === 'fan' && F.walk(F.flowOf('f150', 'overheat'), [['steam', 'no']]).at === 'watch', 'keep it running first');
-for (const m of RANGE) { const f = F.flowOf(m, 'range'), s = JSON.stringify(f.nodes); ok(!/发动机|汽油|机油|engine|gasoline/.test(s), m, 'engine advice on an electric car'); ok(F.walk(f, [['warn', 'yes']]).at === 'hand' && F.walk(f, [['warn', 'no'], ['when', 'park']]).at === 'parked' && F.walk(f, [['warn', 'no'], ['when', 'drive']]).at === 'tires', m, 'range order'); }
+for (const m of RANGE) { const f = F.flowOf(m, 'range'), s = JSON.stringify(f.nodes); ok(!/发动机|汽油|机油|engine|gasoline/.test(s), m, 'engine advice on an electric car'); const ok1 = f.nodes.warn ? [['warn', 'no']] : [], own = k => !!R.LINKS['range.' + k].at[m === 'r1s' ? 'rivian' : m]; ok((!f.nodes.warn || F.walk(f, [['warn', 'yes']]).at === 'hand') && F.walk(f, [...ok1, ['when', 'park']]).at === (f.nodes.parked ? 'parked' : 'night') && F.walk(f, [...ok1, ['when', 'drive']]).at === (f.nodes.tires ? 'tires' : 'habits') && !!f.nodes.warn === own('fault') && !!f.nodes.parked === own('parked'), m, 'range order'); }
 // Cars: the AC does not get cold.
 for (const { id: m } of CAR.MODELS) {
   const f = F.flowOf(m, 'acwarm'), ev = PLUG.includes(m), s = f && JSON.stringify(f.nodes); if (!f) { ok(false, m, 'no AC check'); continue; }
@@ -149,7 +157,7 @@ for (const { id: m } of CAR.MODELS) {
   const f = F.flowOf(m, 'key'), b = f && f.nodes.battery, e = CAR.kbFor(m).find(x => x.id === 'key'); if (!f) { ok(false, m, 'no key check'); continue; }
   ok(e.coin && !/undefined/.test(JSON.stringify(f.nodes)), m, 'coin battery warning'); if (!b.list) PRO.push(m);
   ok(!b.list || b.steps.every(i => e.zh[2][i] && e.en[2][i]) && /电池/.test(e.zh[2][b.steps[0]]) && b.steps.some(i => /误吞/.test(e.zh[2][i])), m, 'the steps shown change the battery and warn about children');
-  if (PLUG.includes(m)) ok(F.walk(f, [['card', 'no']].map(() => ['card', 'yes'])).at === 'which' && f.nodes.card.to[1][3] === 'goto:nostart', m, 'electric: card first');
+  if (['modely', 'r1s'].includes(m)) ok(F.walk(f, [['card', 'no']].map(() => ['card', 'yes'])).at === 'which' && f.nodes.card.to[1][3] === 'goto:nostart', m, 'electric: card first');
   else ok(F.walk(f, [['near', 'no'], ['spare', 'no']]).at === 'door' && f.nodes.door.to[1][3] === 'goto:nostart' && F.walk(f, [['near', 'no'], ['spare', 'yes'], ['battery', 'cannot']]).at === 'start' && f.nodes.start.zh[0] === F.flowOf(m, 'nostart').nodes.key.zh[0], m, 'key order');
 }
 ok(PRO.sort().join() === list('ram1500 tiguan'), 'who leaves the key battery to a professional', PRO);

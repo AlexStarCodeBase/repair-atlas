@@ -1,6 +1,6 @@
-// Original procedural car models: a generic pickup, SUV and sedan. They are not copies of any brand's design. +Z is the front.
+// Original procedural car models: a generic pickup, SUV and sedan. They are not copies of any brand's design. ev = electric, hev = hybrid. +Z is the front.
 window.buildCar = function (THREE, spec) {
-  const kind = spec && spec.body || 'suv', ev = !!(spec && spec.ev), parts = {}, root = new THREE.Group(), H = Math.PI / 2;
+  const kind = spec && spec.body || 'suv', ev = !!(spec && spec.ev), hev = !!(spec && spec.hev), parts = {}, root = new THREE.Group(), H = Math.PI / 2;
   // z: distance along the car, y: height. W is half the body width.
   const D = {
     sedan: { W: 9.2, front: 24, back: -24, zf: 14.6, zr: -14, r: 3.5, sill: 2.6, nose: 7.9, cowl: 9.6, belt: 9.9, tail: 10.2, roof: 14.9, ws: [9.2, 2.2], rear: [-9.6, -16.5] },
@@ -145,6 +145,10 @@ window.buildCar = function (THREE, spec) {
     g = part('airfilter', -4, 17, -2); add(g, box(3.4, 1.8, 3, .4), black, -(W - 4.2), nose - 1.6, ws[0] + 2.2); add(g, box(3.1, .4, 2.7, .12), M(0xf1e3b8, 0, .9), -(W - 4.2), nose - .5, ws[0] + 2.2); add(g, tube([[-(W - 5.8), nose - 1.6, ws[0] + 2.6], [-2.6, nose - 1.4, ws[0] + 3], [-1, ey + 1.6, bay - 1.8]], .6), black);
     g = part('exhaust', 0, -8, -3); add(g, tube([[1.6, ey - 4.4, bay - 2], [2, sill - .3, ws[0] - 2], [2, sill - .5, 0], [2.6, sill - .3, zr + 4], [4.6, sill - .2, zr - arch - 1], [5.4, sill + .1, B + .1]], .38), steel); add(g, cyl(.95, .95, 3.4, 28), steel, 2, sill - .4, ws[0] - 5, H); add(g, box(5, 1.6, 3.4, .7), steel, 3.4, sill + .4, zr - arch - .4);
     g = part('fuel', -9, 2, -4); add(g, box(.3, 2, 2.2, .3), paint, -W * .985, belt - 2.1, zr - arch - (bed ? 1.2 : 1.4)); add(g, cyl(.6, .6, .5, 24), black, -W * .985 - .2, belt - 2.1, zr - arch - (bed ? 1.2 : 1.4), 0, 0, H);
+    if (hev) { // A motor beside the engine, driving the front wheels, and a small battery under the rear seat.
+      g = part('motor', -7, 9, 3); add(g, cyl(1.7, 1.7, 2.6, 36), alu, -4.9, ey - 2.2, bay - .4, 0, 0, H); add(g, cyl(1.1, 1.1, .5, 28), iron, -6.4, ey - 2.2, bay - .4, 0, 0, H); add(g, tube([[-W + 3, R, zf], [-4.9, R, zf], [W - 3, R, zf]], .3), steel);
+      g = part('hv', 0, -8, -3); add(g, box(W * 1.25, 1.7, 4.6, .4), M(0x4c545c, .5, .5), 0, sill + .5, -6.4); for (let i = 0; i < 4; i++) add(g, box(W * .27, .3, 3.8, .1), M(0x5d6770, .5, .5), (i - 1.5) * W * .3, sill + 1.5, -6.4);
+    }
   }
 
   // Cabin: dashboard with warning lights, cabin filter behind the glove box, key
