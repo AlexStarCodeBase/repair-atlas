@@ -1,9 +1,10 @@
 // Guided checks for cars, added to those in flows.js. There are nine: "will not start", "tire pressure light",
-// "check engine light", "engine overheating", "AC not cold", "key fob does nothing", "brake noise", "shaking" and "pulls to one side". Electric cars have no such engine, so those two are "does not charge" and "range drops fast". A car is listed only when its own
+// "check engine light", "engine overheating", "AC not cold", "key fob does nothing", "brake noise", "shaking" and "pulls to one side". Hybrids get wording of their own, because their engine starts and stops by itself. Electric cars have no such engine, so those two are "does not charge" and "range drops fast". A car is listed only when its own
 // owner's manual covers the steps; the links with the pages are in relations.js. The order is the same for all of them, and only
 // what the manual says differently is written per car. Nothing here takes apart brakes, steering, airbags, fuel lines or high voltage.
 (function (root) {
   const F = typeof module !== 'undefined' ? require('./brew-flows.js') : root.AtlasFlows;
+  const A = typeof module !== 'undefined' ? require('./cars-models.js') : root.CarAtlas;
   const LINKS = (typeof module !== 'undefined' ? require('./relations.js') : root.AtlasLinks).LINKS;
   const DUNNO = ['unsure', '不确定', 'Not sure'], WORKS = ['yes', '启动了', 'It started'], STILL = ['no', '还是打不着', 'Still will not start'], BATT = ['12V 电瓶可能没电了', 'the 12 V battery may be flat'];
 
@@ -50,6 +51,34 @@
     n.soft = step('dash', 'evstart.soft', o.soft, [[...GO, 'solved', ['软件卡住了，重启后恢复', 'a software hang, fixed by the restart']], [...NO, o.charge ? 'charge' : 'hand']]);
     if (o.charge) n.charge = step('charge', 'evstart.hv', o.charge, [[...GO, 'solved', ['高压电池的电太少', 'too little charge in the main battery']], [...NO, 'hand', null], ['cannot', '附近没有充电桩', 'No charger close by', 'hand', ['高压电池的电可能太少', 'too little charge in the main battery, perhaps']]]);
     return { start: 'screen', seen: ['dash', '没反应的位置', 'Not responding here'], nodes: n };
+  }
+
+  // Hybrids, and electric cars with a key fob and a start button. These start without a sound, so the light on the dash decides. ev = has a charge port instead of a tank.
+  // light = [中文, English] the light that means it can drive. key = the start node's words, [中文, 中文, English, English, drawing]. dim = the manual says dim lights mean a flat 12 V battery.
+  // empty = the manual says to charge first when the main battery is nearly empty. hold = the 15 second start. acc = that start wants ACC first.
+  function ready(o) {
+    const n = {}, [L, LE] = o.light, ON = ['yes', '灯亮了', 'The light is on'], OFF = ['no', '还是不亮', 'Still off'], GO = ['yes', '能开走了', 'It drives now'], FAULT = o.ev ? ['电动系统可能有故障', 'a fault in the electric drive system'] : ['混动系统可能有故障', 'a fault in the hybrid system'], KEYLOW = ['钥匙电池可能快没电了', 'the key battery may be running low'], last = o.hold ? 'hold' : 'hand', afterKey = o.ev ? (o.empty ? 'level' : 'jump') : 'fuel';
+    n.light = { kind: 'ask', part: 'dash', pic: 'readylamp', why: ['ready.on'], zh: [`坐进车里看仪表。${L}亮着吗？`, '灯亮了就是启动了。没有声音是正常的，不是坏了。'], en: [`Sit in the car and look at the dash. Is ${LE} on?`, 'When it is on, the car has started. Hearing nothing is normal, not a fault.'],
+      to: [['yes', '亮着', 'Yes', 'gear'], ['no', '没亮', 'No', 'press'], [...DUNNO, 'press']] };
+    n.gear = { kind: 'do', part: 'dash', pic: 'gear', why: o.ev ? ['ready.cable', 'ready.shift'] : ['ready.on'], zh: [`${o.ev ? '拔掉充电枪。' : ''}坐好，踩实刹车，再挂 D。`, o.ev ? '充电枪插着，或没踩刹车，都挂不了挡。' : '发动机会在需要时自己启动，起步时没声音也能开。'], en: [`${o.ev ? 'Unplug the charging cable. ' : ''}Sit down, press the brake firmly and shift to Drive.`, o.ev ? 'It will not shift with the cable in, or without the brake.' : 'The engine starts by itself when it is needed. The car can pull away without a sound.'],
+      to: [[...GO, 'solved'], ['no', '挂不了 D', 'It will not shift', ...(o.ev ? ['look'] : ['goto:shift'])]] };
+    n.press = { kind: 'do', part: 'dash', pic: 'startpress', why: ['ready.start', ...(o.ev ? ['ready.cable'] : [])], zh: [`${o.ev ? '拔掉充电枪。' : ''}挂 P，踩实刹车，再按一下启动键。`, `不要踩油门。踩住刹车，等${L}亮。`], en: [`${o.ev ? 'Unplug the charging cable. ' : ''}Shift to P, press the brake pedal firmly, then press the start button once.`, `Stay off the accelerator. Keep the brake down and wait for ${LE}.`],
+      to: [[...ON, 'gear', null], [...OFF, 'look']] };
+    n.look = { kind: 'ask', part: 'dash', pic: o.dim ? 'halves' : 'warnlamp', why: ['ready.key', o.dim ? 'ready.dim' : 'ready.jump'], zh: ['打开车内灯，再按一次启动键。看到哪一种？', '仪表上有提示，就先读提示。'], en: ['Turn the cabin light on and press the start button again. Which of these do you see?', 'If there is a message on the dash, read it first.'],
+      to: [['key', '提示找不到钥匙', 'A "key not found" message', 'key'], ['dim', '灯很暗、不亮，或仪表全黑', 'Lights dim or dead, or a black dash', 'jump', BATT], ['unsure', '都不是，或不确定', 'Neither, or not sure', 'key']] };
+    n.key = { kind: 'do', part: 'key', pic: o.key[4] || 'fobstart', why: ['ready.key'], zh: o.key.slice(0, 2), en: o.key.slice(2, 4), to: [[...ON, 'solved', KEYLOW], [...OFF, afterKey, null]] };
+    if (o.ev && o.empty) {
+      n.level = { kind: 'ask', part: 'hv', pic: 'rangedrop', why: ['ready.empty'], zh: ['看仪表或手机 App 上的电量。快到 0 了吗？', '仪表全黑、看不到电量，就选“不确定”。'], en: ['Look at the charge level on the dash or in the phone app. Is it close to 0?', 'If the dash is black and you cannot see it, choose "Not sure".'], to: [['yes', '是', 'Yes', 'charge', ['高压电池的电太少', 'too little charge in the main battery']], ['no', '不是', 'No', 'jump'], [...DUNNO, 'jump']] };
+      n.charge = { kind: 'do', part: 'charge', pic: 'charge', why: ['ready.empty'], zh: ['插上附近的充电桩，先充一会儿。拔掉后，踩住刹车再启动。', '车开不动，附近又没有充电桩，就叫道路救援。'], en: ['Plug in at a charger close by and charge for a while. Unplug, hold the brake and start again.', 'If the car cannot move and no charger is near, call roadside help.'], to: [[...ON, 'solved'], [...OFF, 'jump', null], ['cannot', '附近没有充电桩', 'No charger close by', 'hand', ['高压电池的电太少', 'too little charge in the main battery']]] };
+    }
+    if (!o.ev) {
+      n.fuel = { kind: 'ask', part: 'fuel', pic: 'fuelgauge', why: ['nostart.fuel', '?nostart.lowfuel'], zh: ['看油表，油箱里还有油吗？', '混动车也要有汽油。指针在 E 附近，或低油量灯亮着，就选“不是”。'], en: ['Look at the fuel gauge. Is there fuel in the tank?', 'A hybrid needs gasoline too. If it is near E, or the low fuel light is on, answer "No".'], to: [['yes', '是', 'Yes', 'jump'], ['no', '不是', 'No', 'refuel', ['油箱里的油不够', 'not enough fuel in the tank']], [...DUNNO, 'refuel']] };
+      n.refuel = { kind: 'do', part: 'fuel', pic: 'refuel', why: ['nostart.fuel', '?nostart.lowfuel'], zh: ['加一些汽油，再启动一次。', '车开不动，就叫道路救援送油。加油时远离明火，不要抽烟。'], en: ['Add some gasoline, then try to start again.', 'If you cannot drive to a station, ask roadside help to bring fuel. Keep flames and cigarettes away.'], to: [[...ON, 'solved'], [...OFF, 'jump', null]] };
+    }
+    n.jump = { kind: 'do', part: 'battery', pic: 'supply', why: ['ready.jump'], list: 'jump', zh: ['照下面的步骤给 12V 电瓶搭电，再启动。', '橙色线缆绝对不要碰。没有线或没把握，请叫道路救援。'], en: ['Jump-start the 12 V battery with the steps below, then try again.', 'Never touch orange cables. Call roadside help if you have no cables or are not sure.'], to: [[...ON, 'solved', BATT], [...OFF, last, last === 'hand' ? FAULT : null], ['cannot', '没有线，或没把握', 'No cables, or not sure', 'hand', BATT]] };
+    if (o.hold) n.hold = { kind: 'do', part: 'dash', pic: 'starthold', why: ['ready.hold'], zh: ['拉驻车制动，挂 P，把电源切到 ACC。然后踩实刹车，按住启动键 15 秒。', '不踩刹车按一下启动键，就能切换电源。这是应急办法，启动了也要请经销商检查。'], en: ['Set the parking brake, shift to P and switch to ACC. Then press the brake firmly and hold the start button for 15 seconds.', 'Pressing the button with your foot off the brake switches the power mode. For emergencies only: have a dealer check the car even if it starts.'],
+      to: [[...ON, 'solved', ['启动系统可能有故障，需要经销商检查', 'a fault in the starting system, which a dealer should check']], [...OFF, 'hand', FAULT]] };
+    return { start: 'light', seen: ['dash', '看这里的灯', 'Look for the light here'], nodes: n };
   }
 
   // Tire pressure light. Works for electric cars as well. drive = what clears the light once the tires are right. reset = [中文, 中文, English, English]: how to
@@ -121,22 +150,23 @@
   }
 
   // Electric cars: it does not charge. The light at the port says which way to go. soft = [中文, 中文, English, English]: what the manual gives as a last try.
+  // light = this car's own question about the light or the message: part, drawing, words and answers. shut = 0: nothing in its manual about dirt in the port. swap / soft are left out when the manual has no such step.
   // plug = the answer that means "not fully in" has its own colour on this car. sleep = the light is off while the car is asleep. later = where to turn the schedule off.
   function charging(o) {
-    const n = {}, ON = ['yes', '开始充电了', 'It is charging'], NO = ['no', '还是充不进', 'Still not charging'], SCHED = ['设了定时充电', 'a charging schedule'];
+    const n = {}, ON = ['yes', '开始充电了', 'It is charging'], NO = ['no', '还是充不进', 'Still not charging'], SCHED = ['设了定时充电', 'a charging schedule'], CAR = ['车的充电系统可能有故障', 'a fault in the car\'s charging system'], first = o.shut === 0 ? 'light' : 'port', last = o.soft ? 'soft' : 'hand';
     n.heat = { kind: 'ask', part: 'charge', pic: 'hotplugs', why: ['charge.heat'], zh: ['插头、插座或充电线发烫、变色或破损吗？', '冒烟、有焦味或起火，就远离车辆，点下面的“冒烟、焦味”那一行。'], en: ['Is the plug, outlet or cable hot, discoloured or damaged?', 'With smoke, a burning smell or fire, move away from the car and use the link about smoke below.'],
-      to: [['yes', '是', 'Yes', 'leave', ['插座、插头或充电线过热', 'an overheating outlet, plug or cable']], ['no', '没有', 'No', 'port'], [...DUNNO, 'leave']] };
+      to: [['yes', '是', 'Yes', 'leave', ['插座、插头或充电线过热', 'an overheating outlet, plug or cable']], ['no', '没有', 'No', first], [...DUNNO, 'leave']] };
     n.leave = { kind: 'do', part: 'charge', pic: 'breaker', why: ['charge.heat'], zh: ['先关掉这个插座的断路器，不要再用它充电。', '请电工检查插座。发烫或融化的插头，不要用手去拔。'], en: ['Switch off the breaker for that outlet and stop charging from it.', 'Have an electrician check the outlet. Do not pull out a plug that is hot or melted.'],
       to: [['done', '已停用', 'Stopped using it', 'hand', ['插座、插头或充电线过热', 'an overheating outlet, plug or cable']], ['cannot', '够不到，或没把握', 'Cannot reach it, or not sure', 'hand', ['插座、插头或充电线过热', 'an overheating outlet, plug or cable']]] };
-    n.port = { kind: 'ask', part: 'charge', pic: 'portlook', why: ['charge.debris'], zh: ['拔下充电枪。充电口或插头里有脏东西吗？', '只用眼睛看。不要伸手，也不要用工具去掏。'], en: ['Unplug the cable. Is there dirt or anything else in the port or the plug?', 'Only look. Do not put your fingers or a tool inside.'],
+    if (first === 'port') n.port = { kind: 'ask', part: 'charge', pic: 'portlook', why: ['charge.debris'], zh: ['拔下充电枪。充电口或插头里有脏东西吗？', '只用眼睛看。不要伸手，也不要用工具去掏。'], en: ['Unplug the cable. Is there dirt or anything else in the port or the plug?', 'Only look. Do not put your fingers or a tool inside.'],
       to: [['yes', '有', 'Yes', 'hand', ['充电口或插头里有异物', 'something in the charge port or the plug']], ['no', '干净', 'No, it is clean', 'light'], [...DUNNO, 'light']] };
-    n.light = { kind: 'ask', part: 'charge', pic: 'portblue', shots: { red: 'portred', blue: 'portblue', off: 'portoff', unsure: 'look' }, why: ['charge.light'], zh: [`再插上。充电口的灯是什么样？`, '绿灯闪是正在充电，绿灯一直亮是充好了。'], en: ['Plug it back in. What does the light at the port show?', 'Pulsing green means it is charging. Solid green means it is done.'],
+    n.light = o.light ? { kind: 'ask', part: 'charge', ...o.light, to: [...o.light.to.map(a => a.length > 4 ? a : a[3] === 'later' ? [...a, SCHED] : a), [...DUNNO, 'seat']] } : { kind: 'ask', part: 'charge', pic: 'portblue', shots: { red: 'portred', blue: 'portblue', off: 'portoff', unsure: 'look' }, why: ['charge.light'], zh: [`再插上。充电口的灯是什么样？`, '绿灯闪是正在充电，绿灯一直亮是充好了。'], en: ['Plug it back in. What does the light at the port show?', 'Pulsing green means it is charging. Solid green means it is done.'],
       to: [['red', o.plug ? '红色或橙色' : '红色', o.plug ? 'Red or amber' : 'Red', 'seat'], ['blue', '蓝色，一直亮', 'Solid blue', 'later', SCHED], ['off', '不亮', 'No light', o.sleep ? 'wake' : 'seat'], [...DUNNO, 'seat']] };
     if (o.sleep) n.wake = { kind: 'do', part: 'charge', pic: 'unlockcar', why: ['charge.sleep'], zh: ['解锁车辆，或按一下充电枪上的按钮，再看灯。', '车锁着又停了很久，灯会自己关掉。'], en: ['Unlock the car or press the button on the charging handle, then look again.', 'The light switches itself off when the car has been locked and asleep for a while.'], to: [[...ON, 'solved'], [...NO, 'seat']] };
     n.later = { kind: 'do', part: 'dash', pic: 'screen', why: ['charge.later'], zh: o.later.slice(0, 2), en: o.later.slice(2), to: [[...ON, 'solved', SCHED], [...NO, 'seat', null]] };
-    n.seat = { kind: 'do', part: 'charge', pic: 'charge', why: ['charge.seat'], zh: ['拔下来，对正，再用力插到底。', '看屏幕上有没有写原因，记下来。'], en: ['Unplug it, line it up and push it all the way in.', 'Read any message on the screen and write it down.'], to: [[...ON, 'solved', ['插头没插到底', 'a plug that was not fully in']], [...NO, 'swap']] };
-    n.swap = { kind: 'do', part: 'charge', pic: 'charge', why: ['charge.swap'], zh: [o.swap[0], '换了就能充，说明问题在原来的充电设备，不在车上。'], en: [o.swap[1], 'If that works, the fault is in the first charger and not in the car.'], to: [[...ON, 'solved', ['原来的充电桩、插座或线有问题', 'a fault in the first charger, outlet or cable']], [...NO, 'soft', ['车的充电系统可能有故障', 'a fault in the car\'s charging system']], ['cannot', '附近没有别的', 'Nothing else close by', 'soft']] };
-    n.soft = { kind: 'do', part: 'dash', pic: o.soft[4], why: ['charge.soft'], zh: o.soft.slice(0, 2), en: o.soft.slice(2, 4), to: [[...ON, 'solved', ['软件卡住了，重启后恢复', 'a software hang, fixed by the restart']], [...NO, 'hand', ['车的充电系统可能有故障', 'a fault in the car\'s charging system']]] };
+    n.seat = { kind: 'do', part: 'charge', pic: 'charge', why: ['charge.seat'], zh: ['拔下来，对正，再用力插到底。', '看屏幕上有没有写原因，记下来。'], en: ['Unplug it, line it up and push it all the way in.', 'Read any message on the screen and write it down.'], to: [[...ON, 'solved', ['插头没插到底', 'a plug that was not fully in']], [...NO, o.swap ? 'swap' : last, o.swap ? null : CAR]] };
+    if (o.swap) n.swap = { kind: 'do', part: 'charge', pic: 'charge', why: ['charge.swap'], zh: [o.swap[0], '换了就能充，说明问题在原来的充电设备，不在车上。'], en: [o.swap[1], 'If that works, the fault is in the first charger and not in the car.'], to: [[...ON, 'solved', ['原来的充电桩、插座或线有问题', 'a fault in the first charger, outlet or cable']], [...NO, last, CAR], ['cannot', '附近没有别的', 'Nothing else close by', last]] };
+    if (o.soft) n.soft = { kind: 'do', part: 'dash', pic: o.soft[4], why: ['charge.soft'], zh: o.soft.slice(0, 2), en: o.soft.slice(2, 4), to: [[...ON, 'solved', ['软件卡住了，重启后恢复', 'a software hang, fixed by the restart']], [...NO, 'hand', CAR]] };
     return { start: 'heat', seen: ['charge', '充不进电的位置', 'Not charging here'], nodes: n };
   }
 
@@ -187,20 +217,20 @@
     return { start: 'steam', seen: ['dash', '警告在这里', 'Warning is here'], nodes: n };
   }
 
-  // Electric cars: the range drops faster than expected. habits / compare / parked = [中文, 中文, English, English]: what this car's own screens offer.
+  // Electric cars: the range drops faster than expected. habits / compare / parked = [中文, 中文, English, English]: what this car's own screens offer. warn / tire = 0, or no parked: its manual has nothing on it, so the step is left out. night = [中文, English]: how to store the car, when the manual does not say to leave it plugged in.
   function range(o) {
-    const n = {}, BETTER = ['yes', '好多了', 'Much better'], SAME = ['no', '还是掉得很快', 'Still drops fast'], FAULT = ['车的耗电或电池需要厂家检查', 'something that uses power, or the battery, which the maker should check'];
-    n.warn = { kind: 'ask', part: 'dash', pic: 'screen', why: ['range.fault'], zh: ['屏幕上有红色或黄色的故障提示吗？', '低温时续航变短是正常的，天暖后会恢复一些。'], en: ['Does the screen show a red or yellow fault message?', 'Less range in cold weather is normal. Some of it comes back when it is warm.'],
+    const n = {}, BETTER = ['yes', '好多了', 'Much better'], SAME = ['no', '还是掉得很快', 'Still drops fast'], FAULT = ['车的耗电或电池需要厂家检查', 'something that uses power, or the battery, which the maker should check'], drive = o.tire === 0 ? 'habits' : 'tires';
+    if (o.warn !== 0) n.warn = { kind: 'ask', part: 'dash', pic: 'screen', why: ['range.fault'], zh: ['屏幕上有红色或黄色的故障提示吗？', '低温时续航变短是正常的，天暖后会恢复一些。'], en: ['Does the screen show a red or yellow fault message?', 'Less range in cold weather is normal. Some of it comes back when it is warm.'],
       to: [['yes', '有', 'Yes', 'hand', ['车报告了故障', 'a fault the car has reported']], ['no', '没有', 'No', 'when'], [...DUNNO, 'when']] };
-    n.when = { kind: 'ask', part: 'hv', pic: 'rangedrop', why: ['range.use', 'range.parked'], zh: ['电量在什么时候掉得快？', '分不清，就先按“开车时”查。'], en: ['When does it drop fast?', 'If you cannot tell, start with driving.'],
-      to: [['drive', '开车时', 'While driving', 'tires'], ['park', '停着不动时', 'While parked', 'parked'], [...DUNNO, 'tires']] };
-    n.tires = { kind: 'do', part: 'tire', pic: 'tirecheck', why: ['range.tire'], zh: ['停车 3 小时后量四个轮胎，充到门框标签的数值。', '胎压低，车更费电。标签在驾驶座门框上。'], en: ['After 3 hours parked, measure all four tires and fill them to the door label.', 'Low tires use more power. The label is in the driver\'s door opening.'],
+    n.when = { kind: 'ask', part: 'hv', pic: 'rangedrop', why: ['range.use', o.parked ? 'range.parked' : o.night ? 'range.store' : 'range.plug'], zh: ['电量在什么时候掉得快？', '分不清，就先按“开车时”查。'], en: ['When does it drop fast?', 'If you cannot tell, start with driving.'],
+      to: [['drive', '开车时', 'While driving', drive], ['park', '停着不动时', 'While parked', o.parked ? 'parked' : 'night'], [...DUNNO, drive]] };
+    if (o.tire !== 0) n.tires = { kind: 'do', part: 'tire', pic: 'tirecheck', why: ['range.tire'], zh: ['停车 3 小时后量四个轮胎，充到门框标签的数值。', '胎压低，车更费电。标签在驾驶座门框上。'], en: ['After 3 hours parked, measure all four tires and fill them to the door label.', 'Low tires use more power. The label is in the driver\'s door opening.'],
       to: [['low', '有偏低的，已充好', 'Some were low, now filled', 'habits', ['胎压偏低', 'low tire pressure']], ['fine', '四个都够', 'All four were right', 'habits'], ['cannot', '现在量不了', 'Cannot measure now', 'habits']] };
     n.habits = { kind: 'do', part: 'cabin', pic: 'acoff', why: ['range.use'], zh: o.habits.slice(0, 2), en: o.habits.slice(2), to: [[...BETTER, 'solved', ['车速、空调或载重让车更费电', 'speed, climate control or load using more power']], [...SAME, 'compare']] };
     n.compare = { kind: 'do', part: 'dash', pic: 'screen', why: ['range.estimate'], zh: o.compare.slice(0, 2), en: o.compare.slice(2), to: [['clear', '找到原因了，和用法有关', 'Found it: it is how the car is used', 'solved', ['路况、天气或用法让车更费电', 'the road, weather or use taking more power']], [...SAME, 'hand', FAULT]] };
-    n.parked = { kind: 'do', part: 'dash', pic: 'screen', why: ['range.parked'], zh: o.parked.slice(0, 2), en: o.parked.slice(2), to: [['done', '关好了', 'Switched them off', 'night'], ['none', '本来就没开', 'None were on', 'night']] };
-    n.night = { kind: 'do', part: 'charge', pic: 'charge', why: ['range.plug'], zh: ['记下电量，停一晚再看。', '停着会少一点电，这是正常的。能充电时就一直插着。'], en: ['Note the charge level, leave the car overnight and look again.', 'Losing a little while parked is normal. Leave the car plugged in when you can.'], to: [[...BETTER, 'solved', ['停车时还有功能在用电', 'features using power while parked']], [...SAME, 'hand', FAULT]] };
-    return { start: 'warn', seen: ['hv', '电量在这里', 'Charge is here'], nodes: n };
+    if (o.parked) n.parked = { kind: 'do', part: 'dash', pic: 'screen', why: ['range.parked'], zh: o.parked.slice(0, 2), en: o.parked.slice(2), to: [['done', '关好了', 'Switched them off', 'night'], ['none', '本来就没开', 'None were on', 'night']] };
+    n.night = { kind: 'do', part: 'charge', pic: 'charge', why: [o.night ? 'range.store' : 'range.plug'], zh: ['记下电量，停一晚再看。', '停着会少一点电，这是正常的。' + (o.night ? o.night[0] : '能充电时就一直插着。')], en: ['Note the charge level, leave the car overnight and look again.', 'Losing a little while parked is normal. ' + (o.night ? o.night[1] : 'Leave the car plugged in when you can.')], to: [[...BETTER, 'solved', ['停车时还有功能在用电', 'features using power while parked']], [...SAME, 'hand', FAULT]] };
+    return { start: o.warn === 0 ? 'when' : 'warn', seen: ['hv', '电量在这里', 'Charge is here'], nodes: n };
   }
 
   // The AC does not get cold. Works on electric cars too; only cars with an engine are asked about the temperature gauge.
@@ -234,12 +264,12 @@
       to: [['yes', '亮', 'Yes', 'battery'], ['no', '不亮，或很暗', 'No, or very dim', 'goto:nostart'], [...DUNNO, 'battery']] };
     n.battery = { kind: 'do', part: 'key', pic: o.pro ? 'call' : 'keyopen', why: [o.pro ? 'fob.shop' : 'fob.swap'], ...(o.pro ? {} : { list: 'key', steps: o.steps }), zh: o.pro ? ['请经销商更换钥匙里的纽扣电池。', '这款车的手册要求由专业人员更换。' + COIN[0]] : ['给钥匙换一颗同型号的新纽扣电池。', `照下面的步骤做。${o.shop ? '手册建议请经销商换，免得弄坏钥匙。' : ''}`], en: o.pro ? ['Have a dealer change the coin battery in the key.', 'This manual leaves the job to a professional. ' + COIN[1]] : ['Fit a new coin battery of the same type in the key.', `Follow the steps below.${o.shop ? ' The manual recommends a dealer, because the key is easy to damage.' : ''}`],
       to: [['yes', '换好后有反应了', 'It works with the new battery', 'solved', FLAT], ['no', '换了还是没反应', 'Changed, still nothing', 'start', null], ['cannot', '还没换，想先开走', 'Not changed yet, I need to drive', 'start', null]] };
-    n.start = { kind: 'do', part: 'key', pic: o.start.pic, why: ['nostart.key'], zh: o.start.zh, en: o.start.en,
+    n.start = { kind: 'do', part: 'key', pic: o.start.pic, why: o.start.why, zh: o.start.zh, en: o.start.en,
       to: [[...WORKS, 'hand', KEY], [...STILL, 'goto:nostart']] };
     return { start: 'near', seen: ['key', '没反应的钥匙', 'The key that does nothing'], nodes: n };
   }
 
-  // The same for the two electric cars, which also open with a card or a phone. card / phone = [中文, 中文, English, English].
+  // The same for Model Y and R1S, which also open with a card or a phone. card / phone = [中文, 中文, English, English].
   function evkey(o) {
     const n = {}, OK = ['yes', '有反应了', 'It works now'], NO = ['no', '还是没反应', 'Still nothing'], LOST = ['钥匙要重新配对，或请厂家检查', 'the key needs pairing again, or a check by the maker'];
     n.card = { kind: 'do', part: 'body', pic: 'card', why: ['fob.card'], zh: [o.card[0], o.card[1]], en: [o.card[2], o.card[3]],
@@ -326,6 +356,19 @@
     'countryman/nostart': ['mini', car({ parkmore: STICK, key: ['把钥匙贴在转向柱上的标记处，看仪表提示。', '认到钥匙后，10 秒内踩住刹车启动。没认到就稍微挪一下再试。', 'Find the key mark on the steering column, hold the key against it and watch the dash.', 'Once the key is recognized, hold the brake and start within 10 seconds. If not, move the key slightly and try again.'] })]
   });
 
+  // Hybrids and the electric cars with a start button.
+  const RL = ['READY 灯', 'the READY light'], TOYKEY = touch('有车标的一面', 'the side of the key that has the badge'), HONKEY = honda('H');
+  F.add({
+    'camryh/nostart': ['camryh', ready({ light: RL, dim: 1, hold: 1, key: TOYKEY })],
+    'prius/nostart': ['prius', ready({ light: RL, dim: 1, hold: 1, key: TOYKEY })],
+    'accordh/nostart': ['accordh', ready({ light: RL, hold: 1, key: HONKEY })],
+    'crvh/nostart': ['crvh', ready({ light: RL, hold: 1, key: HONKEY })],
+    'ioniq5/nostart': ['ioniq5', ready({ ev: 1, light: RL, dim: 1, empty: 1, key: press })],
+    'bz4x/nostart': ['bz4x', ready({ ev: 1, light: RL, dim: 1, empty: 1, hold: 1, key: touch('', 'the key') })],
+    'mache/nostart': ['mache', ready({ ev: 1, light: ['绿色的车辆就绪灯', 'the green vehicle ready light'], key: [...slot('备用槽', 'the backup slot', '掀起中控扶手，把里面的储物盒往后推，就能看到槽。', 'Lift the center armrest and slide the storage box back to find the slot.'), 'keyslot'] })],
+    'prologue/nostart': ['prologue', ready({ ev: 1, light: ['车辆就绪灯', 'the vehicle ready light'], key: [...slot('中控储物格里的钥匙槽', 'the key pocket inside the center console'), 'keyslot'] })]
+  });
+
   // What clears the light, as each manual has it.
   const at = (zh, en) => ({ drive: [`${zh}，看灯灭没灭。`, `${en}, then see if the light is off.`] }), READY = '四个轮胎的胎压都对了，才能做这一步。';
   const FEW = at('开几分钟', 'Drive for a few minutes'), ONCE = { restart: 1, drive: ['熄火，再启动一次，看灯还亮不亮。', 'Switch off, start again and see if the light is still on.'] };
@@ -340,6 +383,12 @@
     'corolla/tpms': ['corolla', tire(FEW, stored('停稳并启动。在仪表菜单里依次选“Vehicle Settings”“TPWS setting”“Tire Pressure Setting”“Setting by Specified Pressure”，再选标签上的胎压。', 'Stop with the engine running. In the dash menu choose "Vehicle Settings", "TPWS setting", "Tire Pressure Setting", "Setting by Specified Pressure", then the pressures on the label.', '胎压灯慢闪 3 下，表示开始存入。', 'The tire light blinks slowly 3 times when it starts storing them.'))],
     'tacoma/tpms': ['tacoma', tire(FEW, blink('在仪表菜单里依次选“Vehicle Settings”“TPWS setting”“Setting Pressure”，按住确认键，直到胎压灯闪 3 下。', 'In the dash menu choose "Vehicle Settings", "TPWS setting", "Setting Pressure", and hold the OK button until the tire light blinks 3 times.'))],
     'rx350/tpms': ['lexrx', tire(FEW, stored('停稳并启动。在中间的屏幕上依次选“Vehicle customize”“Tire pressure”“Set indicated air pressure”，再选标签上的胎压。', 'Stop with the engine running. On the center screen choose "Vehicle customize", "Tire pressure", "Set indicated air pressure", then the pressures on the label.', '胎压灯慢闪 3 下，表示开始存入。', 'The tire light blinks slowly 3 times when it starts storing them.'))],
+    ...Object.fromEntries(['camryh', 'prius', 'bz4x'].map(id => [id + '/tpms', [id, tire(FEW, stored('停稳，让 READY 亮着。在仪表菜单里依次选“Vehicle Settings”“TPWS setting”“Tire Pressure Setting”“Setting by Specified Pressure”，再选标签上的胎压。', 'Stop with READY on. In the dash menu choose "Vehicle Settings", "TPWS setting", "Tire Pressure Setting", "Setting by Specified Pressure", then the pressures on the label.', '胎压灯慢闪 3 下，表示开始存入。', 'The tire light blinks slowly 3 times when it starts storing them.'))]])),
+    'accordh/tpms': ['accordh', tire(hcal('中间屏幕的“Vehicle Settings”', 'the "Vehicle Settings" menu on the center screen', '30–60 mph (48–97 km/h)', '48–97 km/h'))],
+    'crvh/tpms': ['crvh', tire(hcal('车辆设置“Vehicle Settings”', 'the "Vehicle Settings" menu'))],
+    'ioniq5/tpms': ['ioniq5', tire(at('以 25 km/h 以上的速度开约 10 分钟', 'Drive faster than 15.5 mph (25 km/h) for about 10 minutes'), { spare: 0, again: 0 })],
+    'mache/tpms': ['mache', tire(FORD, { again: 0 })],
+    'prologue/tpms': ['prologue', tire(at('开一小段路', 'Drive a short way'), { beep: 1, again: 0, cold: 0 })],
     'crv/tpms': ['crv', tire(hcal('车辆设置“Vehicle Settings”', 'the "Vehicle Settings" menu'))],
     'civic/tpms': ['civic', tire(hcal('车辆设置“Vehicle Settings”', 'the "Vehicle Settings" menu'))],
     'accord/tpms': ['accord', tire(hcal('仪表的“Vehicle settings”', 'the "Vehicle settings" menu on the dash', '30–60 mph (48–97 km/h)', '48–97 km/h'))],
@@ -439,18 +488,36 @@
 
   const engine = { camry: ['camry', TY], rav4: ['rav4', TY], corolla: ['corolla', TY], tacoma: ['tacoma', TY], rx350: ['lexrx', TY], crv: ['crv', HM], civic: ['civic', HM], accord: ['accord', HM], mdx: ['mdx', HM], elantra: ['elantra', HY], tucson: ['tucson', HY], gv70: ['gv70', HY], sportage: ['sportage', { cap: 'maybe', oil: 1 }],
     f150: ['f150om', FO], explorer: ['explorer', FO], nautilus: ['nautilus', FO], ram1500: ['ramom', MO], grandcherokee: ['jeepl', MO], durango: ['durango', MO], pacifica: ['pacifica', MO], silverado: ['silvom', GC], sierra: ['sierraom', GC], xt5: ['xt5om', GC], encoregx: ['encom', GC],
-    rogue: ['rogue', NI], sentra: ['sentra', { ...NI, cap: 1 }], qx60: ['qx60', NI], outlander: ['outlander', { ...NI, code: 0 }], cx5: ['cx5', { cap: 1, low: 1, code: 0 }], outback: ['outback', { slow: sub, cap: 1, code: 0 }], glc: ['glc', { cap: 1, code: 0 }], countryman: ['mini', { slow: easy, cap: 1, code: 0 }], x3: ['x3', { slow: easy, cap: 1, code: 0 }], tiguan: ['tiguan', { slow: easy, cap: 1 }], q5: ['q5', { slow: easy, blink: 'mil.gentle', cap: 1 }], cayenne: ['cayenne', { cap: 'maybe' }], defender: ['defender', { slow: easy, blink: 'mil.gentle', cap: 1 }], xc60: ['xc60', {}] };
-  for (const [id, [manual, o]] of Object.entries(engine)) F.add({ [id + '/mil']: [manual, mil(o)] });
+    rogue: ['rogue', NI], sentra: ['sentra', { ...NI, cap: 1 }], qx60: ['qx60', NI], outlander: ['outlander', { ...NI, code: 0 }], cx5: ['cx5', { cap: 1, low: 1, code: 0 }], outback: ['outback', { slow: sub, cap: 1, code: 0 }], glc: ['glc', { cap: 1, code: 0 }], countryman: ['mini', { slow: easy, cap: 1, code: 0 }], x3: ['x3', { slow: easy, cap: 1, code: 0 }], tiguan: ['tiguan', { slow: easy, cap: 1 }], q5: ['q5', { slow: easy, blink: 'mil.gentle', cap: 1 }], cayenne: ['cayenne', { cap: 'maybe' }], defender: ['defender', { slow: easy, blink: 'mil.gentle', cap: 1 }], xc60: ['xc60', {}],
+    camryh: ['camryh', TY], prius: ['prius', TY], accordh: ['accordh', { ...HM, low: 1 }], crvh: ['crvh', { ...HM, low: 1 }] };
+  // On a hybrid the engine may start or stop by itself at any time, so "engine off" has to be "power off, READY out". Applied to the checks written for gasoline cars.
+  const HEV = ['camryh', 'prius', 'accordh', 'crvh'], HEVWORDS = [
+    [/熄火后/g, '关闭电源后'], [/(先|马上)?熄火，等发动机放凉/g, '关闭电源，确认 READY 灭了，等发动机放凉'], [/我已经熄火/g, '我已经关闭电源'], [/已停车熄火/g, '已停车并关闭电源'], [/先不要熄火/g, '先不要关闭电源'], [/熄火/g, '关闭电源'], [/发动机启动后，/g, 'READY 亮起后，'], [/启动发动机/g, '按启动键，等 READY 亮'], [/让发动机怠速一会儿/g, '让电源开着，等一会儿'],
+    [/switch the engine off/gi, m => m[0] === 'S' ? 'Switch the power off' : 'switch the power off'], [/With the engine running/g, 'With READY on'], [/Start the engine/g, 'Press start until READY is on'], [/Let the engine idle for a while/g, 'Leave the power on for a while'], [/leave the engine off/g, 'leave the power off'], [/Switch off and let the engine cool/g, 'Switch the power off, check that READY is out and let the engine cool']];
+  const hybrid = f => { const fix = t => HEVWORDS.reduce((a, [re, to]) => a.replace(re, to), t), walk = v => typeof v === 'string' ? (/[\u4e00-\u9fff ]/.test(v) ? fix(v) : v) : Array.isArray(v) ? v.map(walk) : v; for (const n of Object.values(f.nodes)) { n.zh = walk(n.zh); n.en = walk(n.en); n.to = walk(n.to); } return f; };
+  const fit = (id, f) => HEV.includes(id) ? hybrid(f) : f;
+  for (const [id, [manual, o]] of Object.entries(engine)) F.add({ [id + '/mil']: [manual, fit(id, mil(o))] });
   F.add({
     'modely/charging': ['modely', charging({ plug: 1, sleep: 1, later: ['在屏幕的充电页面关掉定时充电，或点“开始充电”。', '蓝灯一直亮，是在等你设好的时间。', 'On the charging screen, turn the schedule off or tap "Start Charging".', 'Solid blue means it is waiting for the time you set.'], swap: ['换一根充电线，或换一个充电桩再试。', 'Try another cable or another charger.'], soft: ['挂 P，在屏幕上关闭车辆电源，等 2 分钟再试。', '等的时候不要碰屏幕、踏板和车门。', 'In Park, power the car off from the screen, wait 2 minutes and try again.', 'While you wait, do not touch the screen, the pedals or the doors.', 'screen'] })],
     'r1s/charging': ['rivian', charging({ later: ['在屏幕上打开 Energy，把“Charge Schedule”关掉。', '蓝灯一直亮，是在等你设好的时间。', 'Open Energy on the screen and set "Charge Schedule" to Off.', 'Solid blue means it is waiting for the time you set.'], swap: ['换一个充电桩或另一个插座再试。', 'Try another charger or another outlet.'], soft: ['挂 P，同时按住方向盘最外侧的两个按键 15 秒，再试。', '屏幕会黑约 1 分钟。还是不行，就联系 Rivian。', 'In Park, hold the two outermost buttons on the steering wheel for 15 seconds, then try again.', 'The screens go dark for about a minute. If it still fails, contact Rivian.', 'wheels'] })]
+  });
+  F.add({
+    'ioniq5/charging': ['ioniq5', charging({ light: { part: 'dash', pic: 'screen', why: ['charge.message', 'charge.later'], zh: ['再插上，看仪表。是不是提示在等定时充电？', '充电口的灯只显示电量，不显示故障。原因要看仪表。'], en: ['Plug it back in and read the dash. Does it say it is waiting for a charging schedule?', 'The lights at the port only show the charge level, not faults. The dash gives the reason.'], to: [['yes', '是', 'Yes', 'later'], ['no', '不是，或是别的提示', 'No, or another message', 'seat']] },
+      later: ['按住充电口插头右边的按钮 2 秒以上，马上开始充。', '也可以在屏幕上依次选“EV”“AC Charging Settings”“Scheduled Charging”，关掉定时。', 'Hold the button to the right of the plug for over 2 seconds to charge right away.', 'You can also turn it off on the screen under "EV", "AC Charging Settings", "Scheduled Charging".'], swap: ['换一个充电桩或另一根充电线再试。', 'Try another charger or another charging cable.'] })],
+    'bz4x/charging': ['bz4x', charging({ light: { pic: 'portoff', shots: { slow: 'portoff', fast: 'portred', off: 'portoff', unsure: 'look' }, why: ['charge.light', 'charge.brief'], zh: ['再插上，马上看充电口旁的指示灯。它怎么亮？', '一直亮是正在充电。闪过一会儿会自己熄灭，所以要一插上就看。'], en: ['Plug it back in and look at the indicator by the port right away. What does it do?', 'Steady means it is charging. A flashing light goes out after a while, so look as soon as you plug in.'], to: [['slow', '正常速度闪', 'Flashes at a normal pace', 'later'], ['fast', '快速闪', 'Flashes rapidly', 'seat', ['插座、充电线或车有故障', 'a fault in the outlet, the cable or the car']], ['off', '不亮', 'No light', 'seat']] },
+      later: ['在仪表的充电设置里，把“Charge Now”打开。', '指示灯正常速度闪，是在等你设好的时间。', 'In the charging settings on the dash, turn "Charge Now" on.', 'Flashing at a normal pace means it is waiting for the time you set.'], swap: ['换一个插座，或换一个充电桩再试。', 'Try another outlet or another charger.'] })],
+    'mache/charging': ['mache', charging({ shut: 0, light: { pic: 'portblue', shots: { blue: 'portblue', amber: 'portamber', blink: 'portamber', unsure: 'look' }, why: ['charge.light', 'charge.brief'], zh: ['拔下来再插上，马上看充电口的灯。它是什么样？', '蓝色闪动是正在充电。橙色大约 30 秒后会自己熄灭，所以要一插上就看。'], en: ['Unplug, plug back in and look at the light at the port right away. What does it show?', 'Pulsing blue means it is charging. Amber goes out after about 30 seconds, so look as soon as you plug in.'], to: [['blue', '蓝色，但不闪动', 'Blue, not pulsing', 'later'], ['amber', '橙色，一直亮', 'Solid amber', 'seat', ['车的充电系统报告了故障', 'a fault the car\'s charging system has reported']], ['blink', '橙色，在闪', 'Flashing amber', 'swap', ['充电桩、插座或线有问题', 'a fault in the charger, outlet or cable']]] },
+      later: ['在屏幕的充电设置里，看有没有设充电时间，把它改掉。', '也可以在 Ford 手机 App 里选马上充电。', 'In the charging settings on the screen, see if preferred charge times are set and change them.', 'You can also choose to charge now in the Ford phone app.'], swap: ['换一个插座、充电线或充电桩再试。', 'Try another outlet, cable or charger.'] })],
+    'prologue/charging': ['prologue', charging({ shut: 0, light: { pic: 'portblue', shots: { blue: 'portblue', red: 'portred', off: 'portoff', unsure: 'look' }, why: ['charge.light'], zh: ['拔下来再插上。充电口的灯是什么样？', '绿灯闪是正在充电，绿灯一直亮是充好了。'], en: ['Unplug and plug back in. What does the light at the port show?', 'Blinking green means it is charging. Solid green means it is done.'], to: [['blue', '蓝色，在闪', 'Pulsing blue', 'later'], ['red', '红色，在闪', 'Pulsing red', 'seat'], ['off', '不亮', 'No light', 'seat', ['插座没电，或插头没插好', 'an outlet with no power, or a loose plug']]] },
+      later: ['拔下充电枪，5 秒内再插回去。', '听到一声短响，就会马上开始充。蓝灯闪，是在等你设好的时间。', 'Unplug the cable and plug it back in within 5 seconds.', 'One chirp means it starts charging right away. Pulsing blue means it was waiting for the time you set.'] })]
   });
   // Overheating: what each manual has the driver do first, and how much of the rest it leaves to the owner.
   const FEW_MIN = ['几分钟', 'for a few minutes'], SOME = ['一会儿', 'for a while'], TYH = { off: 1, acfan: 1 }, HNH = { fan: 1, idle: SOME }, KRH = { fan: 1, idle: SOME, half: 1 }, NIH = { fan: 1, heater: 1, idle: SOME }, FOH = { idle: ['几分钟', 'for several minutes'], load: 1 }, MOH = { heater: 1, idle: SOME, stay: 1, pro: 'all' };
   const GMH = (zh, en) => ({ fan: 1, heater: 1, idle: [zh, en], slow: 1, load: 1, mark: 1 }), G5 = GMH(' 5 分钟', 'for 5 minutes'), G3 = GMH(' 3 分钟', 'for 3 minutes');
   const hot = { camry: TYH, rav4: TYH, corolla: TYH, tacoma: TYH, rx350: TYH, crv: HNH, civic: HNH, accord: HNH, mdx: HNH, elantra: KRH, tucson: KRH, gv70: KRH, sportage: KRH, f150: FOH, explorer: FOH, nautilus: FOH, ram1500: MOH, grandcherokee: MOH, durango: MOH, pacifica: MOH, silverado: G5, sierra: G5, xt5: G3, encoregx: G3,
-    rogue: NIH, sentra: NIH, qx60: NIH, outlander: NIH, cx5: { fan: 1, idle: SOME }, outback: { fan: 1, idle: SOME }, glc: { off: 1, front: 1, pro: 'level' }, countryman: { off: 1, neck: 1 }, x3: { off: 1, neck: 1 }, tiguan: { off: 1 }, xc60: { idle: FEW_MIN }, q5: { idle: FEW_MIN, stay: 1 }, cayenne: { off: 1, front: 1 }, defender: { off: 1, pro: 'drive' } };
-  for (const [id, o] of Object.entries(hot)) F.add({ [id + '/overheat']: [engine[id][0], heat(o)] });
+    rogue: NIH, sentra: NIH, qx60: NIH, outlander: NIH, cx5: { fan: 1, idle: SOME }, outback: { fan: 1, idle: SOME }, glc: { off: 1, front: 1, pro: 'level' }, countryman: { off: 1, neck: 1 }, x3: { off: 1, neck: 1 }, tiguan: { off: 1 }, xc60: { idle: FEW_MIN }, q5: { idle: FEW_MIN, stay: 1 }, cayenne: { off: 1, front: 1 }, defender: { off: 1, pro: 'drive' },
+    camryh: TYH, prius: TYH, accordh: HNH, crvh: HNH };
+  for (const [id, o] of Object.entries(hot)) F.add({ [id + '/overheat']: [engine[id][0], fit(id, heat(o))] });
   F.add({
     'modely/range': ['modely', range({ habits: ['关窗，车速稳一点，空调调小，用座椅加热代替暖风。', '开得快、上坡、低温和多载东西，都更费电。', 'Close the windows, keep a steady moderate speed, ease the climate control and use the seat heater instead of cabin heat.', 'High speed, hills, cold and extra weight all use more power.'],
       compare: ['打开屏幕上的 Energy，看“Drive”页。', '它会列出哪些因素多用了电，例如车速、气温和空调。', 'Open the Energy app on the screen and look at the "Drive" tab.', 'It lists what used extra power, such as speed, temperature and climate control.'],
@@ -459,12 +526,15 @@
       compare: ['打开屏幕上的 Energy，看续航是按什么估算的。', '按最近的开法估算时，之前开得费电，显示的续航就会变少。', 'Open Energy on the screen and see what the range estimate is based on.', 'When it is based on recent driving, a thirsty trip lowers the range it shows.'],
       parked: ['关掉不用的车内插座和“Gear Guard”录像，取消空调预约。', '停车时它们一直用电。', 'Turn off outlets you do not need and "Gear Guard" video, and cancel any climate schedule.', 'They use power while the car is parked.'] })]
   });
+  const STORE = { ioniq5: ['久停时至少每 3 个月充一次，电量不要低于 10%。', 'When it is parked for long, charge it at least every 3 months and keep it above 10%.'], bz4x: ['长期不开，每个月充一次，但不要一直插着充电线。', 'When it is not used for long, charge it once a month, but do not leave the cable connected.'] };
+  for (const id of ['ioniq5', 'bz4x', 'mache', 'prologue']) { const e = A.kbFor(id).find(x => x.id === 'range'), use = i => [e.zh[2][i], e.en[2][i]], pair = (a, b, zh, en) => [a[0], zh, a[1], en];
+    F.add({ [id + '/range']: [id, range({ night: STORE[id], warn: LINKS['range.fault'].at[id] ? 1 : 0, tire: LINKS['range.tire'].at[id] ? 1 : 0, habits: pair(use(2), 0, '开得快、上坡、低温和多载东西，都更费电。', 'High speed, hills, cold and extra weight all use more power.'), compare: pair(use(3), 0, '显示的续航是估算的，路况和天气一变就会变。', 'The range shown is an estimate and changes with the road and the weather.') })] }); }
   // AC not cold: every car, electric ones too. The manual name is the one the car's other checks use.
-  const MAN = id => (engine[id] || [{ modely: 'modely', r1s: 'rivian' }[id]])[0], says = (link, id) => !!LINKS[link].at[MAN(id)];
-  for (const id of [...Object.keys(engine), 'modely', 'r1s']) F.add({ [id + '/acwarm']: [MAN(id), acool({ ev: !engine[id], recirc: says('cool.fast', id), cold: says('cool.cold', id), gas: says('cool.amount', id) && 'cool.amount', quit: id === 'tiguan', mode: id === 'r1s' && 'cool.mode' })] });
+  const EVS = ['modely', 'r1s', 'ioniq5', 'bz4x', 'mache', 'prologue'], MAN = id => id === 'r1s' ? 'rivian' : (engine[id] || [id])[0], says = (link, id) => !!LINKS[link].at[MAN(id)];
+  for (const id of [...Object.keys(engine), ...EVS]) F.add({ [id + '/acwarm']: [MAN(id), fit(id, acool({ ev: !engine[id], recirc: says('cool.fast', id), cold: says('cool.cold', id), gas: says('cool.amount', id) && 'cool.amount', quit: id === 'tiguan', mode: id === 'r1s' && 'cool.mode' }))] });
   // The key does nothing: every car. Starting without the fob is worded as in "will not start".
-  const SHOP = ['corolla', 'rx350', 'tacoma', 'outback', 'glc'], PRO = ['ram1500', 'tiguan'], STEPS = { cayenne: [3, 4, 5] };
-  for (const id of Object.keys(engine)) F.add({ [id + '/key']: [MAN(id), fob({ start: F.flowOf(id, 'nostart').nodes.key, pro: PRO.includes(id), shop: SHOP.includes(id), steps: STEPS[id] || [2, 3, 4], alarm: says('fob.alarm', id) })] });
+  const SHOP = ['corolla', 'rx350', 'tacoma', 'outback', 'glc', 'camryh', 'prius', 'bz4x'], PRO = ['ram1500', 'tiguan'], STEPS = { cayenne: [3, 4, 5] };
+  for (const id of [...Object.keys(engine), ...EVS.slice(2)]) F.add({ [id + '/key']: [MAN(id), fob({ start: F.flowOf(id, 'nostart').nodes.key, pro: PRO.includes(id), shop: SHOP.includes(id), steps: STEPS[id] || [2, 3, 4], alarm: says('fob.alarm', id) })] });
   F.add({
     'modely/key': ['modely', evkey({ steps: [2, 3], card: ['把钥匙卡贴在驾驶侧前后门之间的立柱上，停一两秒。', '感应处大约在立柱从下往上三分之一的高度。', 'Hold the key card against the pillar between the driver\'s door and the rear door for a second or two.', 'The reader is about one third of the way up the pillar.'],
       phone: ['看手机还有没有电。打开蓝牙和 Tesla App，再试一次。', '很多手机电量低时会自动关掉蓝牙。让 App 留在后台，不要划掉。', 'Check that the phone has charge. Turn Bluetooth on, open the Tesla app and try again.', 'Many phones switch Bluetooth off when they run low. Leave the app running in the background.'] })],
@@ -472,9 +542,9 @@
       phone: ['打开手机蓝牙，再用 Rivian App 点“Unlock”。', '手机要先和车配对过。', 'Turn Bluetooth on, then tap "Unlock" in the Rivian app.', 'The phone has to be paired with the car first.'] })]
   });
   // Brake noise, shaking and pulling: every car.
-  for (const id of [...Object.keys(engine), 'modely', 'r1s']) F.add({
-    [id + '/brakenoise']: [MAN(id), brakes({ life: says('brk.life', id) })],
-    [id + '/vibration']: [MAN(id), shaking({ ev: !engine[id], mud: says('vib.mud', id), rust: says('vib.rust', id) })],
+  for (const id of [...Object.keys(engine), ...EVS]) F.add({
+    [id + '/brakenoise']: [MAN(id), fit(id, brakes({ life: says('brk.life', id) }))],
+    [id + '/vibration']: [MAN(id), fit(id, shaking({ ev: !engine[id], mud: says('vib.mud', id), rust: says('vib.rust', id) }))],
     [id + '/pull']: [MAN(id), pulling({ dry: says('pull.wet', id) })]
   });
   if (typeof module !== 'undefined') module.exports = F;

@@ -11,7 +11,7 @@ for (const [id, f] of Object.entries(K.FACTS)) {
 for (const lang of ['zh', 'en']) for (const [k, m] of Object.entries(K.MODES)) { ok(K.T[lang].modes[k] && K.T[lang].note(k).indexOf('undefined') < 0, lang, k); m.order.forEach(b => ok(K.T[lang].box[b] && K.SCENES[k].box[b] && K.SHOW[b], lang, k, b, 'no name or place')); }
 for (const [k, m] of Object.entries(K.MODES)) for (const [f, ends] of Object.entries(m.flows)) ok(K.SCENES[k].flow[f] && ends.every(b => m.order.includes(b)) && m.lit.some(l => l.includes(f)), k, f, 'arrow not drawn or never used');
 for (const m of A.MODELS) {
-  ok(K.modesOf(m.id).join() === (m.ev ? 'drive,tires' : K.HYBRID[m.id] ? 'start,hybrid,tires' : 'start,tires'), m.id, 'which demonstrations', K.modesOf(m.id));
+  ok(K.modesOf(m.id).join() === (m.ev ? 'drive,tires' : m.hev ? 'own,tires' : K.HYBRID[m.id] ? 'start,hybrid,tires' : 'start,tires'), m.id, 'which demonstrations', K.modesOf(m.id));
   for (const mode of K.modesOf(m.id)) {
     const w = K.modeOf(m.id, mode), parts = A.partsOf(m); ok(w.steps.length >= 6 && w.boxes.includes(w.end), m.id, mode, 'too few steps');
     for (const s of w.steps) { ok((mode === 'hybrid' ? A.PARTS[s.part] : parts.includes(s.part) && parts.includes(K.SHOW[s.box])) && w.boxes.includes(s.box) && A.S[s.src] && (s.general || s.src === K.MANUAL[m.id] || !s.page), m.id, mode, s.id); if (m.ev) ok(!/发动机转|启动机|汽油|starter|gasoline/.test(s.text.join()), m.id, s.id, 'engine words on an electric car'); }
@@ -20,7 +20,7 @@ for (const m of A.MODELS) {
       const v = K.simulate(m.id, id), kinds = Object.values(v.state).map(s => s.kind); ok(v.why && v.why.type === 'causes' && A.S[v.why.src], m.id, id, 'no sourced cause');
       ok(kinds.filter(k => k === 'assumed').length === 1 && w.boxes.includes(v.box) && Object.keys(v.state).length === w.boxes.length && Object.keys(K.FAULTS[id].then).every(b => w.boxes.includes(b)), m.id, id, 'one assumed box');
       ok(Object.entries(v.state).every(([b, s]) => s.kind === 'unknown' ? !s.text : s.kind === 'assumed' || K.FAULTS[id].then[b]), m.id, id, 'says more than the source');
-      ok(K.T.zh.result[v.see] && K.T.en.result[v.see] && (mode === 'hybrid' ? !v.entry : F.flowOf(m.id, v.entry)), m.id, id, 'no result text, or no check to open for a real problem'); ok(v.same.every(x => list.includes(x)), m.id, id, 'compares with a fault not shown');
+      ok(K.T.zh.result[v.see] && K.T.en.result[v.see] && (!v.entry ? ['noready', 'early'].includes(v.see) : F.flowOf(m.id, v.entry)), m.id, id, 'no result text, or no check to open for a real problem'); ok(v.same.every(x => list.includes(x)), m.id, id, 'compares with a fault not shown');
     }
   }
 }
@@ -29,5 +29,6 @@ const step = (m, mode, id) => K.modeOf(m, mode).steps.find(s => s.id === id);
 ok(step('crv', 'tires', 'air.speed') && !step('crv', 'tires', 'air.sensor') && step('camry', 'tires', 'air.sensor') && step('x3', 'tires', 'air.watch'), 'how the pressure is watched');
 ok(step('defender', 'start', 'go.starter').general && !step('camry', 'start', 'go.crank').general && step('modely', 'drive', 'ev.drive').general, 'general sources are marked');
 ok(!K.simulate('elantra', 'nostart.flood') && !K.simulate('modely', 'evstart.hv') && !K.simulate('x3', 'tpms.leak') && !K.simulate('r1s', 'nostart.jump'), 'borrowed cause');
-ok(Object.keys(K.HYBRID).length === 21 && Object.keys(K.HYBRID).every(id => A.modelOf(id) && !A.modelOf(id).ev) && !!step('rav4', 'hybrid', 'hy.plug') && !step('camry', 'hybrid', 'hy.plug') && step('camry', 'hybrid', 'hy.ready').general && step('f150', 'hybrid', 'hy.ready').page === 247, 'hybrid versions');
+ok(Object.keys(K.HYBRID).length === 21 && Object.keys(K.HYBRID).every(id => A.modelOf(id) && !A.modelOf(id).ev && !A.modelOf(id).hev) && !!step('rav4', 'hybrid', 'hy.plug') && !step('camry', 'hybrid', 'hy.plug') && step('camry', 'hybrid', 'hy.ready').general && step('f150', 'hybrid', 'hy.ready').page === 247, 'hybrid versions');
+ok(['camryh', 'prius', 'accordh', 'crvh'].every(m => K.modeOf(m, 'own').steps.every(s => !s.general) && !step(m, 'own', 'hy.plug') && K.simulate(m, 'if.flat').entry === 'nostart') && ['ioniq5', 'bz4x', 'mache', 'prologue'].every(m => step(m, 'drive', 'ev.button') && !step(m, 'drive', 'ev.low')) && !step('modely', 'drive', 'ev.button') && !K.simulate('mache', 'ready.empty'), 'hybrids and electric cars with a start button');
 console.log(n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);
