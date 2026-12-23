@@ -29,7 +29,20 @@ Every problem has these fields, in Chinese and English. The first group is requi
 
 A guided check adds one question at a time. Each question names the part to look at, a picture, the answers and where each leads, and at least one link in `relations.js` that says why. "Not sure" is always one of the answers. When an answer leads into another check, the answers so far go with it: `fill` in `flows.js` takes over what was already said, so nothing is asked twice, and Back returns to the check before. What the reader could not tell is listed as not sure, apart from what was seen. What was not done is listed as not done and never counts as evidence: a possible cause may only come from something seen or tried. A step left out may add one line on how to stay safe until it is checked.
 
+Problems that every car has share one check (`sorts.js`, `sorts-more.js`). Where a car's own manual says more, `cars-own.js` puts it into that step: `cars-fuses.js` holds the fuse boxes and fuses of each manual. What a manual does not say is left out, and the step stays marked as general.
+
 Three things are kept apart and never mixed: what the reader saw, what a source says, and what follows from the two. A cause is a possibility until the reader confirms that the problem is gone.
+
+### How long a check may be
+
+A check starts with the one try or look that tells the most causes apart, and offers everything it can show as an answer. Two steps become one when the reader does them in the same place at the same moment. "Not sure" and "none of these" go to the next most likely cause. `tests/flows.test.js` holds the longest way through the two checks people need at the roadside:
+
+- **Will not start**: at most 4 steps, or 6 on the two electric cars without a start button. One press of the button shows the lights, the key message, the sound and the fuel or charge level, so none of them has a question of its own. What is left are separate things to try: the key held close, a jump start, the maker's emergency start. The Model Y and R1S need 6 because the screens may be dead first (wake, restart, 12-volt supply) and the car may then still refuse to shift (key, restart).
+- **Engine overheating**: at most 7 steps. Three of them must stay apart, because skipping any one can burn someone or ruin the engine: steam or no steam, a full cool-down of at least 30 minutes before looking, and a few minutes parked before driving. In between, the makers that say so have the engine idle first. Adding coolant is a job of its own, and the last step is a short drive under watch.
+
+`tests/browser/answers.js` clicks every answer of every check in the real page before each publish, with leaving a step out, going back, changing an answer and "still not fixed". A page that is empty, throws an error or offers nothing to press stops the publish.
+
+A reload goes on where the reader was. `app.js` keeps that in the browser tab only (`atlas-state`), for the same address and the same version of the page.
 
 ### Where a step points, and what it shows
 
