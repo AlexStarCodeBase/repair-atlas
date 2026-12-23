@@ -183,11 +183,14 @@
       dim: ask('battery', 'battlamp', 'epb.flat', ['车里的灯很暗，或仪表不亮吗？', '红灯不灭就不要硬开，刹车会很烫，可能冒烟。', 'Are the cabin lights dim, or is the dash dead?', 'Do not force the car to move with the red light on. The brakes get very hot and can smoke.'],
         [to(yes('是', 'Yes'), 'goto:jump'), to(no('灯都正常', 'No, all bright'), 'tow', '驻车制动卡住了。叫平板拖车，说明车轮锁着', 'a jammed parking brake. Ask for a flatbed and say that the wheels are locked'), to(DUNNO, 'tow', '驻车制动松不开。叫平板拖车，说明车轮锁着', 'a parking brake that will not let go. Ask for a flatbed and say that the wheels are locked')])
     }),
-    shift: () => flow(['dash', '挂不出 P 挡', 'Stuck in Park'], 'pedal', {
+    shift: o => flow(['dash', '挂不出 P 挡', 'Stuck in Park'], 'pedal', {
       pedal: act('brake', 'gear', 'gear.pedal', ['启动车，用力踩住刹车，再换挡。', '换挡杆上有按钮的，要同时按住。', 'Start the car, press the brake hard, then shift.', 'If the lever has a button, hold it at the same time.'],
         [to(yes('能换挡了', 'It shifts now'), 'solved', '刚才刹车没踩够，或车没通电', 'the brake not pressed far enough, or the power off'), to(['dim', '仪表很暗或不亮', 'The dash is dim or dead'], 'goto:jump'), to(no('还是换不了', 'Still stuck'), 'lamps')]),
       lamps: ask('taillight', 'behind', 'gear.lamp', ['踩住刹车，请人看车后。刹车灯亮吗？', '没有人帮忙，就看墙上或后车玻璃上的反光。', 'Hold the brake and have someone look at the rear. Do the brake lights come on?', 'On your own, look for the reflection on a wall or a car behind.'],
-        [to(yes('亮', 'Yes'), 'hand', '换挡锁或它的线路。手册有应急解锁的话，先拉紧驻车制动再照做，并尽快送检', 'the shift lock or its wiring. If your manual shows an emergency release, set the parking brake first, follow it exactly and have the car checked soon'), to(no('不亮', 'No'), 'hand', '刹车灯开关或保险丝。刹车灯不亮，不要上路', 'the brake light switch or its fuse. Do not drive without brake lights'), to(DUNNO, 'hand', '换挡锁或刹车灯这一路。请先确认刹车灯亮不亮再上路', 'the shift lock or the brake light circuit. Make sure the brake lights work before you drive')])
+        [o.free ? to(yes('亮', 'Yes'), 'free') : to(yes('亮', 'Yes'), 'hand', '换挡锁或它的线路。手册有应急解锁的话，先拉紧驻车制动再照做，并尽快送检', 'the shift lock or its wiring. If your manual shows an emergency release, set the parking brake first, follow it exactly and have the car checked soon'), to(no('不亮', 'No'), 'hand', '刹车灯开关或保险丝。刹车灯不亮，不要上路', 'the brake light switch or its fuse. Do not drive without brake lights'), to(DUNNO, 'hand', '换挡锁或刹车灯这一路。请先确认刹车灯亮不亮再上路', 'the shift lock or the brake light circuit. Make sure the brake lights work before you drive')]),
+      // Only where the manual gives the owner a release (cars-steps.js). It frees the lever, not the fault, so it never ends as fixed.
+      ...(o.free ? { free: act('dash', 'gear', 'gear.pedal', ['', '', '', ''],
+        [to(yes('能换挡了', 'It shifts now'), 'hand', '换挡锁坏了。尽快送检，修好前不要反复这样用', 'a failed shift lock. Have it checked soon and do not keep driving this way'), to(no('还是不行', 'Still stuck'), 'hand', '换挡锁或换挡机构。请叫拖车', 'the shift lock or the shifter. Have the car towed'), to(CANNOT(), 'hand')]) } : {})
     }),
     wiperdead: o => flow(['wiper', '雨刮不动', 'Wipers stuck'], 'clear', {
       clear: act('wiper', 'wiperice', 'sweep.ice', ['关掉雨刮开关，清掉玻璃和雨刮臂上的冰雪、树叶，等几分钟再开。', '下雨看不清，就停在安全的地方，不要开。', 'Turn the wiper switch off, clear ice, snow and leaves off the glass and arms, wait a few minutes and switch on again.', 'If you cannot see in the rain, stay parked somewhere safe.'],
@@ -298,7 +301,7 @@
   }
   const out = {};
   for (const m of C.MODELS) {
-    const has = id => C.kbFor(m.id).some(e => e.id === id), manual = (F.FLOWS[m.id + '/tpms'] || { manual: m.man }).manual, o = { ev: !!m.ev, hev: !!m.hev, fuse: has('fuse'), box: !!OWN.FUSES[manual], blown: has('fuse') || !!OWN.FUSES[manual], noport: NOPORT.includes(m.id), wait: C.say(m, 'wait') };
+    const has = id => C.kbFor(m.id).some(e => e.id === id), manual = (F.FLOWS[m.id + '/tpms'] || { manual: m.man }).manual, o = { ev: !!m.ev, hev: !!m.hev, fuse: has('fuse'), box: !!OWN.FUSES[manual], blown: has('fuse') || !!OWN.FUSES[manual], free: OWN.has(manual, 'shift/free'), noport: NOPORT.includes(m.id), wait: C.say(m, 'wait') };
     for (const id in CARS) { const f = build(C, m, id, CARS[id], o, manual); if (f) out[m.id + '/' + id] = [manual, f]; }
   }
   for (const m of A.SEMI) { const manual = (F.FLOWS[m.id + '/noflow'] || { manual: m.specs[0] }).manual; for (const id in COFFEE) { const f = build(A, m, id, COFFEE[id], { home: m.home && !m.dealerscale }, manual); if (f) out[m.id + '/' + id] = [manual, f]; } }

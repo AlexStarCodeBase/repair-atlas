@@ -19,5 +19,9 @@ for (const m of C.MODELS) for (const [step, c] of Object.entries(STEP)) {
   // Next to a high-voltage battery the orange cables are named every time.
   ok(!(m.ev || m.hev) || /橙色/.test(x.zh[1]) && /orange/.test(x.en[1]), m.id, step, 'high voltage'); ok(!own.off || !/引擎盖|后备箱/.test(x.zh[1]) || /断开电瓶/.test(x.zh[1]), m.id, step, 'battery first');
 }
+// Steps taken from a manual: both languages, a page, and a freed shift lever never counts as repaired.
+const { STEPS, WHY } = require('../app/cars-steps.js');
+for (const [s, by] of Object.entries(STEPS)) for (const [man, w] of Object.entries(by)) ok(WHY[s] && mans.has(man) && w.length === 5 && w[0] && [1, 2].every(i => /[一-龥]/.test(w[i])) && [3, 4].every(i => !/[一-龥]/.test(w[i])), s, man);
+for (const m of C.MODELS) { const f = F.flowOf(m.id, 'shift'), x = f && f.nodes.free; if (x) ok(x.to.every(o => o[3] === 'hand') && /驻车制动/.test(x.zh[1]) && /踩住刹车/.test(x.zh[1]), m.id, 'freeing the shift lever'); }
 ok(Object.keys(STEP).every(s => used.has(s)), 'a step in the list that no car has', Object.keys(STEP).filter(s => !used.has(s)).join());
 console.log(n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);
