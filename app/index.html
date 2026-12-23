@@ -204,7 +204,7 @@ details.all li.at{color:var(--ink);font-weight:700}
 <div id="spec" hidden></div>
 </section>
 <main><div id="scroll">
-<form id="ask"><label class="q" for="q" id="ql">What is going wrong?</label><textarea id="q" maxlength="400"></textarea><div class="chips"><button class="go" id="find">Find a fix</button><button type="button" id="web">Search the web</button></div><select id="probs"></select></form>
+<form id="ask"><div class="qrow"><label class="q" for="q" id="ql">What is going wrong?</label><button type="button" class="text" id="every" aria-expanded="false">All problems</button></div><textarea id="q" maxlength="400"></textarea><div class="chips"><button class="go" id="find">Find a fix</button><button type="button" id="web">Search the web</button></div><span id="found" class="hide" role="status"></span></form>
 <div id="out" aria-live="polite"></div>
 <details id="foot"><summary id="legals"></summary><p class="soft" id="note"></p></details><button type="button" class="text" id="wrong"></button>
 </div><p id="legal"></p></main>
