@@ -19,7 +19,7 @@ function work(APP) {
 // Runs in the page. how = full | rest | plain. Gives back { n: answers clicked, bad: [what went wrong] }.
 function probe({ at, how }) {
   const F = window.AtlasFlows, $ = s => document.querySelector(s), st = () => atlasState(), [sec, model, id] = at.split('/'), cat = sec === 'cars' ? 'car' : 'coffee', bad = []; let n = 0;
-  const go = h => { location.hash = '#' + h; dispatchEvent(new PopStateEvent('popstate')); }, start = () => { go(sec); go(at); };
+  const go = h => { history.replaceState(null, '', '#' + h); dispatchEvent(new PopStateEvent('popstate')); }, start = () => { go(sec); go(at); };
   const labelled = re => [...document.querySelectorAll('#out .chips button')].find(b => re.test(b.textContent)), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   // Whatever is on screen must say something and offer a way on, or be a clear end.
   const alive = () => { const s = st(), out = $('#out'), words = out ? out.innerText.trim().length : 0;
@@ -38,18 +38,19 @@ function probe({ at, how }) {
     return { n, bad };
   }
   const f = F.flowOf(model === 'any' ? '' : model, id, cat); if (!f) return { n, bad: ['no check here'] };
-  if (how === 'rest') { start(); if (!tell('opens', alive())) return { n, bad }; const a = f.nodes[f.start].to[f.nodes[f.start].to.length - 1][0]; n++; tell(f.start + '=' + a, click(a) ? alive() : 'no button'); return { n, bad }; }
+  if (how === 'rest') { go(at); if (!tell('opens', alive())) return { n, bad }; const a = f.nodes[f.start].to[f.nodes[f.start].to.length - 1][0]; n++; tell(f.start + '=' + a, click(a) ? alive() : 'no button'); return { n, bad }; }
 
   const way = { [f.start]: [] }; for (const q = [f.start]; q.length;) { const k = q.shift(); for (const o of f.nodes[k].to) if (f.nodes[o[3]] && !way[o[3]]) { way[o[3]] = [...way[k], [k, o[0]]]; q.push(o[3]); } }
-  for (const k of Object.keys(f.nodes)) {
+  start(); for (const k of Object.keys(f.nodes)) {
     if (!way[k]) { bad.push(k + ': no answer leads here'); continue; }
-    const walk = () => { start(); way[k].forEach(([, a]) => click(a)); const s = st(); return s.id === id && same(s.trail, way[k]); };
+    const there = () => { const s = st(); return s.view === 'entry' && s.id === id && (s.model || 'any') === model && !s.past.length && same(s.trail, way[k]); };
+    const walk = () => { if (there()) return true; start(); way[k].forEach(([, a]) => click(a)); return there(); };
     for (const a of [...f.nodes[k].to.map(o => o[0]), ...(F.canSkip(f.nodes[k]) ? ['skip'] : [])]) {
       n++; window.pageErrors.length = 0; const where = k + '=' + a, to = F.answer(f.nodes[k], a)[3]; if (!tell(where, walk() ? '' : 'cannot be reached: ' + JSON.stringify(st().trail))) continue;
       if (!tell(where, click(a) ? alive() : 'no button')) continue; let s = st();
       tell(where, (f.nodes[to] ? s.view === 'entry' && s.id === id && s.trail.length > way[k].length : to === 'solved' || to === 'hand' ? s.view === to : to.startsWith('goto:') ? s.view === 'entry' && s.id === to.slice(5) : s.view === 'danger') ? '' : `should go to ${to}, went to ${s.view} ${s.id}`);
       if (s.view === 'solved') { $('[data-end=still]').click(); tell(where + ', still not fixed', st().view === 'solved' ? 'stays on "fixed"' : alive()); walk(); click(a); s = st(); }
-      if (s.view !== 'danger') { const b = labelled(/返回上一项|^Go back one/); if (tell(where, b ? '' : 'no way back')) { b.click(); s = st(); tell(where + ', back', alive() || (s.view === 'entry' && s.id === id && same(s.trail, way[k]) ? '' : 'lands somewhere else: ' + s.id + JSON.stringify(s.trail))); } }
+      if (s.view !== 'danger') { const b = labelled(/返回上一项|上一步|^Go back one|^Previous step/); if (tell(where, b ? '' : 'no way back')) { b.click(); s = st(); tell(where + ', back', alive() || (s.view === 'entry' && s.id === id && same(s.trail, way[k]) ? '' : 'lands somewhere else: ' + s.id + JSON.stringify(s.trail))); } }
       // Another check opens: leave out or do not know everything in it, and still come to an end.
       if (to.startsWith('goto:')) { click(a); for (let i = 0; st().view === 'entry' && i < 25; i++) { const x = nodeNow(), next = $('#out .act .next'); if (!x) { if (!next) break; next.click(); continue; } const o = F.canSkip(x) ? ['skip'] : x.to.find(o => o[0] === 'unsure') || x.to.find(o => !o[3].startsWith('goto:') && o[3] !== 'solved') || x.to[0]; if (!click(o[0]) || !tell(where + ', on to ' + o[0], alive())) break; } if (st().view === 'entry' && nodeNow()) bad.push(where + ': the next check never ends'); }
     }
@@ -61,8 +62,8 @@ function probe({ at, how }) {
 
 module.exports = async function (t, { APP, open }) {
   const W = work(APP), jobs = ['full', 'rest', 'plain'].flatMap(how => W[how].map(at => ({ at, how }))), count = { full: 0, rest: 0, plain: 0 }, failed = [], total = jobs.length;
-  // Two pages side by side; one in English, one in Chinese.
-  await Promise.all(['en', 'zh'].map(async lang => {
+  // Four pages side by side, half in English and half in Chinese.
+  await Promise.all(['en', 'zh', 'en', 'zh'].map(async lang => {
     const g = await open({ flat: true, lang, init: () => { window.pageErrors = []; addEventListener('error', e => { if (!/THREE|Script error/.test(e.message)) window.pageErrors.push(e.message); }); } });
     for (let j; (j = jobs.shift());) { const r = await g.evaluate(probe, j).catch(e => ({ n: 0, bad: [e.message.split('\n')[0]] })); count[j.how] += r.n; t.ok(!r.bad.length, j.at + ' (' + lang + ')', r.bad.slice(0, 5)); if (r.bad.length) failed.push(j.at); }
     await g.context().close();
