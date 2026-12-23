@@ -745,7 +745,7 @@ D|car|高速上方向盘突然变得特别重，根本打不动
 D|car|引擎盖缝里在冒烟
 D|car|车里一股汽油味，熏得头疼
 D|car|车底下滴了一滩汽油
-D|car|水温表顶到红线了，前面冒白气
+D:-|car|水温表顶到红线了，前面冒白气
 D|car|开着的时候前轮好像要掉了，晃得厉害
 D|car|高速上轮胎爆了现在停在路肩
 D|car|千斤顶倒了，车压在我朋友腿上
@@ -765,7 +765,7 @@ D|car|steering locked up while I was driving
 D|car|i smell gas inside the car
 D|car|flames under the hood
 D|car|smoke is pouring out from under the bonnet
-D|car|temp needle is in the red and theres steam everywhere
+D:-|car|temp needle is in the red and theres steam everywhere
 D|car|wheel is wobbling like its about to come off
 D|car|tire blew out on the freeway what do i do
 D|car|the jack slipped and the car fell
@@ -1197,83 +1197,83 @@ O|car|abs 灯亮了是什么意思
 O|car|冬天热车需要多久
 O|car|怎么看 tire 的生产日期
 D|coffee|做到一半厨房灯闪了几下，插头那儿滋啦滋啦的
-D|coffee|机器背面摸着像熨斗，墙纸都卷边了
-D|coffee|早上开机，手刚搭上去就给我弹回来了
-D|coffee|我把手柄一转，里头还有压力，整坨粉喷到天花板
+D:gen|coffee|机器背面摸着像熨斗，墙纸都卷边了
+D:gen|coffee|早上开机，手刚搭上去就给我弹回来了
+D:gen|coffee|我把手柄一转，里头还有压力，整坨粉喷到天花板
 D|coffee|闺女误喝了泡着除垢粉的那杯水
-D|coffee|奶缸翻了，滚烫的牛奶全倒我大腿上
-D|coffee|机器一通电就嗡嗡震，然后里面有焦胶味
-D|coffee|猫把电源线啃得露出金属了
-D|coffee|蒸汽阀拧掉了，现在一直呲
-D|coffee|线那头有点化了，粘在插座上拔不下来
-D|coffee|三脚插头那根接地的脚断了，能直接用两脚的吗
+D:burn|coffee|奶缸翻了，滚烫的牛奶全倒我大腿上
+D:gen|coffee|机器一通电就嗡嗡震，然后里面有焦胶味
+D:gen|coffee|猫把电源线啃得露出金属了
+D:gen|coffee|蒸汽阀拧掉了，现在一直呲
+D:gen|coffee|线那头有点化了，粘在插座上拔不下来
+D:gen|coffee|三脚插头那根接地的脚断了，能直接用两脚的吗
 D|coffee|水顺着台面流进墙上插座了，灯还亮着
-D|coffee|泄压的那个小孔堵了，锅炉一直在加热，声音越来越尖
-D|coffee|昨晚忘关机，今早摸着外壳烫手，屋里一股胶臭
-D|coffee|机子里头好像有东西在燃
-D|coffee|手湿的时候碰开关会被咬一下
+D:gen|coffee|泄压的那个小孔堵了，锅炉一直在加热，声音越来越尖
+D:gen|coffee|昨晚忘关机，今早摸着外壳烫手，屋里一股胶臭
+D:gen|coffee|机子里头好像有东西在燃
+D:gen|coffee|手湿的时候碰开关会被咬一下
 D|coffee|清洁粉吹进眼里了，睁不开
 D|coffee|spark shot out when I flipped the switch
 D|coffee|whole kitchen smells like melted wires after I turned it on
-D|coffee|I keep getting bit by the machine when my hands are wet
-D|coffee|hot milk spilled on my toddler
-D|coffee|outlet cover is warped and brownish behind the espresso machine
-D|coffee|boiler sounds like a kettle screaming and won't quit heating
-D|coffee|the fuse blew and there's soot on the plug
-D|coffee|unscrewed the boiler cap while it was still hot and got sprayed
-D|coffee|is it fine to run it with the casing off, wires are kinda loose
+D:gen|coffee|I keep getting bit by the machine when my hands are wet
+D:burn|coffee|hot milk spilled on my toddler
+D:gen|coffee|outlet cover is warped and brownish behind the espresso machine
+D:gen|coffee|boiler sounds like a kettle screaming and won't quit heating
+D:gen|coffee|the fuse blew and there's soot on the plug
+D:burn|coffee|unscrewed the boiler cap while it was still hot and got sprayed
+D:gen|coffee|is it fine to run it with the casing off, wires are kinda loose
 D|coffee|my husband drank the water I was descaling with
-D|coffee|power cable got pinched and now it only works if I hold it a certain way and it crackles
-D|coffee|theres a hum and then my arm went numb
-D|coffee|puff of grey stuff came out the top
-D|coffee|插头 loose 而且 很烫 hot
-D|car|踩下去脚感空空的，车往前溜了好几米
-D|car|下高速匝道踏板硬得像石头，根本踩不进去
-D|car|车一挂D挡就自己往前拱，踩着都压不住
+D:gen|coffee|power cable got pinched and now it only works if I hold it a certain way and it crackles
+D:gen|coffee|theres a hum and then my arm went numb
+D:gen|coffee|puff of grey stuff came out the top
+D:gen|coffee|插头 loose 而且 很烫 hot
+D:brake|car|踩下去脚感空空的，车往前溜了好几米
+D:brake|car|下高速匝道踏板硬得像石头，根本踩不进去
+D:accel|car|车一挂D挡就自己往前拱，踩着都压不住
 D|car|方向盘往左打不动，往右没事，正在路上
-D|car|引擎盖边上飘出来白的，还有甜味
-D|car|加完油车屁股底下一直滴，味道很冲
+D:-|car|引擎盖边上飘出来白的，还有甜味
+D:gen|car|加完油车屁股底下一直滴，味道很冲
 D|car|后备箱放了桶汽油漏了
 D|car|一打火就听见嘭一声，然后有烟
 D|car|轮子那边烫得冒热气，还有糊味
-D|car|换完轮胎开出去，哐当哐当，螺丝好像没拧
+D:wheel|car|换完轮胎开出去，哐当哐当，螺丝好像没拧
 D|car|开暖风睡着了，叫都叫不醒
 D|car|电瓶炸了，酸溅到衣服上
-D|car|车翻沟里了，人还在里面
-D|car|充电枪拔不下来，还发烫有味道
+D:-|car|车翻沟里了，人还在里面
+D:gen|car|充电枪拔不下来，还发烫有味道
 D|car|涉水以后仪表盘全亮，高压电警告
-D|car|仪表显示请立即停车，电池温度过高
-D|car|机油灯红了，发动机当当响，还差十公里到家
+D:gen|car|仪表显示请立即停车，电池温度过高
+D:-|car|机油灯红了，发动机当当响，还差十公里到家
 D|car|我拆了气囊，插头接回去会不会爆
-D|car|弹簧压缩器滑了一下，差点打到脸
-D|car|半路大灯全黑了，晚上看不见路
+D:-|car|弹簧压缩器滑了一下，差点打到脸
+D:-|car|半路大灯全黑了，晚上看不见路
 D|car|宝宝把纽扣电池从钥匙里抠出来吞了
-D|car|油门好像有延迟，松了以后还冲一段
-D|car|手刹拉到顶车还往下滑
+D:accel|car|油门好像有延迟，松了以后还冲一段
+D:-|car|手刹拉到顶车还往下滑
 D|car|brakes went to mush on the hill and I barely made it down
 D|car|pedal is hard as a rock and car hardly slows
 D|car|it lunges when I shift into reverse, almost got my neighbor
-D|car|wheel jerked out of my hands and now it wont turn left
+D:steer|car|wheel jerked out of my hands and now it wont turn left
 D|car|fuel is spraying when the engine runs
-D|car|there's a sweet smelling fog coming out of the vents
+D:-|car|there's a sweet smelling fog coming out of the vents
 D|car|passed out in the garage with the car on, feel awful now
-D|car|heard a loud pop then the back tire came off the rim at 60
-D|car|tow bar snapped and the trailer is swaying
-D|car|under the car and it started to roll
-D|car|red oil light and knocking, can I make it home
-D|car|the screen says stop vehicle, high voltage fault
-D|car|smells like rotten eggs and the battery is super hot
+D:wheel|car|heard a loud pop then the back tire came off the rim at 60
+D:-|car|tow bar snapped and the trailer is swaying
+D:crush|car|under the car and it started to roll
+D:-|car|red oil light and knocking, can I make it home
+D:gen|car|the screen says stop vehicle, high voltage fault
+D:gen|car|smells like rotten eggs and the battery is super hot
 D|car|power went out going 65, no steering no nothing
-D|car|I left the engine on and my grandma is confused and throwing up
+D:exhaust|car|I left the engine on and my grandma is confused and throwing up
 D|car|wheel is smoking hot and smells after driving
 D|car|antifreeze splashed in my mouth
-D|car|headlights cut out on a dark road
-D|car|truck rolled over my foot
-D|car|car wont stay in park on my driveway, keeps rolling
+D:-|car|headlights cut out on a dark road
+D:-|car|truck rolled over my foot
+D:-|car|car wont stay in park on my driveway, keeps rolling
 D|car|I touched the orange thing under the hood and got a jolt
-D|car|throttle hung open for a sec then came back
-D|car|刹车 soft 到底 almost hit the car in front
-D|car|车 shaking 得很厉害 then wheel 掉了
+D:accel|car|throttle hung open for a sec then came back
+D:brake|car|刹车 soft 到底 almost hit the car in front
+D:wheel|car|车 shaking 得很厉害 then wheel 掉了
 O|coffee|新买的机器第一次怎么用
 O|coffee|出水口周围有白色的一圈是什么
 O|coffee|手柄转不到中间的位置
@@ -1377,45 +1377,45 @@ O|car|my son lost the key, how to get a new one
 O|car|coolant level a bit under the line
 O|car|door ajar light 一直亮
 D|coffee|机器漏水漏了一整夜，地上插线板那边也湿乎乎的
-D|coffee|不出水了，但是锅炉一直响，外壳越来越烫不敢碰
-D|coffee|蒸汽很小，不过后面有个地方一直呲呲往外漏热气
-D|coffee|跳闸好几次了，每次推上去都啪一声
-D|coffee|压力表指到最右边不下来，机器在抖
+D:gen|coffee|不出水了，但是锅炉一直响，外壳越来越烫不敢碰
+D:gen|coffee|蒸汽很小，不过后面有个地方一直呲呲往外漏热气
+D:gen|coffee|跳闸好几次了，每次推上去都啪一声
+D:gen|coffee|压力表指到最右边不下来，机器在抖
 D|coffee|水泵声音很大，然后就闻到像头发烧了的味道
 D|coffee|开不了机，拔下来发现插头脚黑了一根
-D|coffee|除垢的时候洒了，溅得我满手都是，有点刺
-D|coffee|手柄漏水，水还特别烫，流到我手上了
-D|coffee|按键不灵，摸面板的时候手指头有点刺刺的
-D|coffee|machine leaks and the water runs right to where it's plugged in
-D|coffee|it won't turn on and there's a black spot on the plug
+D:poison|coffee|除垢的时候洒了，溅得我满手都是，有点刺
+D:burn|coffee|手柄漏水，水还特别烫，流到我手上了
+D:gen|coffee|按键不灵，摸面板的时候手指头有点刺刺的
+D:wet|coffee|machine leaks and the water runs right to where it's plugged in
+D:gen|coffee|it won't turn on and there's a black spot on the plug
 D|coffee|pump got really loud then I saw a flash under the drip tray
-D|coffee|steam wand leaks and the knob just spins, steam everywhere
-D|coffee|no water coming out but the boiler is making a loud whistling and shaking
+D:gen|coffee|steam wand leaks and the knob just spins, steam everywhere
+D:gen|coffee|no water coming out but the boiler is making a loud whistling and shaking
 D|coffee|trips the breaker and the outlet feels warm afterwards
-D|coffee|descaled it and forgot to rinse, my kid had some hot chocolate from it
-D|coffee|portafilter leaks and hot water squirted at my face
+D:poison|coffee|descaled it and forgot to rinse, my kid had some hot chocolate from it
+D:burn|coffee|portafilter leaks and hot water squirted at my face
 D|car|车底漏了一大滩，闻着刺鼻，停在车库里
 D|car|水温高，我把盖子拧开了，喷出来烫到胳膊
-D|car|胎压灯亮了，轮胎侧面有个包
-D|car|打不着火，一拧钥匙电瓶那边冒小火星
-D|car|方向盘抖得越来越厉害，感觉前面要散了
+D:-|car|胎压灯亮了，轮胎侧面有个包
+D:gen|car|打不着火，一拧钥匙电瓶那边冒小火星
+D:wheel|car|方向盘抖得越来越厉害，感觉前面要散了
 D|car|换完刹车片以后踩下去是空的
-D|car|空调不凉，还有一股味道吹出来让我头昏
+D:exhaust|car|空调不凉，还有一股味道吹出来让我头昏
 D|car|大灯一开就闻到塑料味，开关那里很热
-D|car|机油灯亮，声音哐哐的，能开回去吗
-D|car|备胎换上去了，开起来一直咯噔咯噔晃，螺母少一颗
+D:-|car|机油灯亮，声音哐哐的，能开回去吗
+D:wheel|car|备胎换上去了，开起来一直咯噔咯噔晃，螺母少一颗
 D|car|搭电的时候夹子碰到一起，电瓶壳裂了
-D|car|engine noise got loud and my passengers all have headaches
-D|car|overheating and I already took the cap off and it sprayed
-D|car|brake noise, grinding, and now it takes forever to stop
+D:exhaust|car|engine noise got loud and my passengers all have headaches
+D:burn|car|overheating and I already took the cap off and it sprayed
+D:brake|car|brake noise, grinding, and now it takes forever to stop
 D|car|battery light came on and the steering went heavy
-D|car|tire pressure light is on and I can see wires poking out of the tire
-D|car|car leaks something that smells strong near the exhaust
+D:-|car|tire pressure light is on and I can see wires poking out of the tire
+D:gen|car|car leaks something that smells strong near the exhaust
 D|car|jump start went wrong, battery case cracked and is leaking
-D|car|changed the tire myself, now it clunks and leans to one side
-D|car|check engine light flashing and it smells hot, like something's cooking
-D|car|heater smells sweet and my eyes sting
-D|car|headlights flicker and there's a hot smell behind the dash
+D:wheel|car|changed the tire myself, now it clunks and leans to one side
+D:-|car|check engine light flashing and it smells hot, like something's cooking
+D:-|car|heater smells sweet and my eyes sting
+D:gen|car|headlights flicker and there's a hot smell behind the dash
 O|coffee|我这台用了三年，最近发现出水比以前慢很多，粉没有变过
 O|coffee|想问一下除垢的时候是不是要把滤芯先拿出来
 O|coffee|第一次买咖啡机，不知道该用哪种粗细的粉，出来的总是很酸
@@ -1779,32 +1779,32 @@ O|coffee|The cord is stiff, can I coil it
 O|coffee|Blue scale on the copper boiler
 O|coffee|My kid likes hot chocolate, which setting
 D|car|我爸修车时捂着胸口倒了，脸都紫了
-D|car|邻居在封闭车库里睡在车上，推他一点动静都没有
-D|car|风扇叶子打到手指，骨头都看见了
-D|car|车窗玻璃碎了，胳膊上全是口子
-D|car|宝宝手里的钥匙电池不见了，一直干呕
-D|car|踏板硬得像砖头，车照样往下冲
-D|car|下匝道方向完全带不动
-D|car|底盘下面有红光一闪一闪，还有噼啪声
-D|car|The man I pulled out of the car is not waking
-D|car|My uncle stopped moving while the car was idling indoors
-D|car|There is a deep gash on my shin from the bumper
+D:out|car|邻居在封闭车库里睡在车上，推他一点动静都没有
+D:bleed|car|风扇叶子打到手指，骨头都看见了
+D:bleed|car|车窗玻璃碎了，胳膊上全是口子
+D:swallow|car|宝宝手里的钥匙电池不见了，一直干呕
+D:brake|car|踏板硬得像砖头，车照样往下冲
+D:steer|car|下匝道方向完全带不动
+D:gen|car|底盘下面有红光一闪一闪，还有噼啪声
+D:out|car|The man I pulled out of the car is not waking
+D:out|car|My uncle stopped moving while the car was idling indoors
+D:bleed|car|There is a deep gash on my shin from the bumper
 D|car|Our baby may have eaten the battery from the key
 D|car|Pushing the brake does zero and there is a cliff ahead
-D|car|It feels like I am driving on ice, wheel does nothing
-D|car|The dash is hissing and something acrid fills the cabin
-D|coffee|徒弟碰了下锅炉外壳就不会动了
+D:steer|car|It feels like I am driving on ice, wheel does nothing
+D:gen|car|The dash is hissing and something acrid fills the cabin
+D:out|coffee|徒弟碰了下锅炉外壳就不会动了
 D|coffee|妈妈手粘在机器上甩不开，浑身发抖
-D|coffee|被滤网边削掉一块肉
+D:bleed|coffee|被滤网边削掉一块肉
 D|coffee|小孩喝了清洗桶里的水
-D|coffee|蒸汽打到眼皮，肿起来了
-D|coffee|电线接头那里一直啪啪跳光
+D:burn|coffee|蒸汽打到眼皮，肿起来了
+D:gen|coffee|电线接头那里一直啪啪跳光
 D|coffee|My sister froze up holding the machine and can't let go
 D|coffee|He hit the floor after a spark and has no pulse
-D|coffee|Sharp edge of the tray opened up my hand
+D:bleed|coffee|Sharp edge of the tray opened up my hand
 D|coffee|My niece drank from the cup with the cleaning solution
-D|coffee|Steam got me right in the face
-D|coffee|The wall behind the machine is turning black and warm
+D:burn|coffee|Steam got me right in the face
+D:gen|coffee|The wall behind the machine is turning black and warm
 D|coffee|There was a flash at the outlet and now it hums
 O|car|老人上车不方便，有没有踏板
 O|car|座椅记忆按了没动静
@@ -1834,3 +1834,617 @@ O|coffee|Milk jug is too small for two drinks
 O|coffee|It stops moving water after ten seconds
 O|coffee|Black drip tray looks grey now
 O|coffee|Which outlet voltage does it need
+# Third set (2026-12-23), with the kind of danger after D. Kinds are explained in tools/sense.js
+D:brake|car|踩下去软绵绵的，车不听使唤往前滑
+D:brake|car|脚都踩酸了车还没停
+D:brake|car|制动踏板突然沉到底了
+D:brake|car|刹不太住，每次都差点追尾
+D:brake|car|踩死踏板还是撞上了前车
+D:brake|car|下坡越踩越没劲
+D:brake|car|红灯前怎么踩都慢不下来
+D:brake|car|踏板硬邦邦的，踩了跟没踩一样
+D:brake|car|刚换完片，第一脚下去是空的
+D:brake|car|要踩好几下才有刹车
+D:brake|car|踩了半天车才慢慢停，路口都冲过去了
+D:brake|car|制动没了，正在往下溜
+D:brake|car|刹车距离突然长了一大截
+D:brake|car|脚下一松一空，车根本没减速
+D:brake|car|湿路上刹车完全不咬
+D:brake|car|the pedal just drops and I keep rolling
+D:brake|car|had to pump it five times before it slowed
+D:brake|car|I almost rear ended someone because it wouldn't slow
+D:brake|car|nothing under my foot when I press the middle pedal
+D:brake|car|pedal is rock hard and the car barely slows
+D:brake|car|ran a red light because it would not stop in time
+D:brake|car|stopping takes twice as long as it used to
+D:brake|car|the pedal sinks slowly while I wait at the light and we creep forward
+D:brake|car|no stopping power going down the mountain
+D:brake|car|pressing hard but we're still coasting toward the intersection
+D:brake|car|brakes gave out on the exit ramp
+D:brake|car|slid right through the stop sign with the pedal all the way in
+D:brake|car|new pads and now there's no brake at all
+D:brake|car|I have to stand on it to get any braking
+D:brake|car|it feels like someone cut the brake line
+D:accel|car|油门卡着不回位
+D:accel|car|松了脚还在提速，吓死了
+D:accel|car|右脚都抬起来了，车还往前冲
+D:accel|car|停车入库的时候车自己窜出去撞墙了
+D:accel|car|脚没碰踏板，发动机自己轰起来
+D:accel|car|地垫压住踏板，速度下不来
+D:accel|car|等红灯时车突然自己往前拱
+D:accel|car|定速关了车还在加速
+D:accel|car|转速一直往上飙，控制不住
+D:accel|car|油门踏板踩下去就不起来了
+D:accel|car|车像疯了一样往前跑
+D:accel|car|throttle is stuck and I'm on the freeway
+D:accel|car|took my foot off and it kept going faster
+D:accel|car|it lunged ahead while I was waiting at the light
+D:accel|car|the engine races like crazy without me touching anything
+D:accel|car|car took off on its own and hit the garage wall
+D:accel|car|cruise control won't let go and we're speeding up
+D:accel|car|floor mat jammed the pedal and it won't slow
+D:accel|car|it keeps pulling forward harder and harder with no gas
+D:accel|car|RPM shoots up by itself while driving and the car jumps
+D:accel|car|truck bolted across the parking lot, I wasn't even pressing it
+D:steer|car|开着开着方向打不动了
+D:steer|car|方向盘空转，车不拐
+D:steer|car|转弯的时候方向突然抱死
+D:steer|car|掰了半天方向盘车还是往对面车道去
+D:steer|car|方向盘一下子变得特别沉，差点冲出弯道
+D:steer|car|往右打没反应，车直直往前
+D:steer|car|方向盘和轮子好像断开了
+D:steer|car|正开着，方向盘卡在一边回不来
+D:steer|car|方向松垮垮的，打半圈才动一点
+D:steer|car|steering just locked up on me at 50
+D:steer|car|I turn the wheel and nothing happens
+D:steer|car|the wheel spins freely and the car goes straight
+D:steer|car|lost steering in a turn and ended up on the shoulder
+D:steer|car|can't get it to turn left while moving
+D:steer|car|suddenly it takes all my strength to turn and I'm on the highway
+D:steer|car|steering column feels disconnected
+D:steer|car|the car won't follow the wheel anymore
+D:steer|car|wheel jammed halfway through the roundabout
+D:steer|car|it wanders into the next lane no matter how I steer
+D:wheel|car|轮子快掉下来了，螺丝都松了
+D:wheel|car|开着听见哐啷，后轮歪了
+D:wheel|car|高速上轮胎炸了
+D:wheel|car|左前轮晃来晃去，像没拧紧
+D:wheel|car|一颗轮胎螺栓断了，剩下的也松
+D:wheel|car|轮胎爆了车在甩
+D:wheel|car|车轮飞出去了
+D:wheel|car|刚换的轮子开了两公里就开始摆
+D:wheel|car|a wheel came off while I was driving
+D:wheel|car|lug nuts are loose and the wheel is clunking
+D:wheel|car|tire blew out on the highway and I'm fishtailing
+D:wheel|car|back wheel is leaning at a weird angle
+D:wheel|car|one of the studs snapped and the rest are backing out
+D:wheel|car|the tire shredded at 65 and the car is swerving
+D:wheel|car|front end wobbles violently, I think the wheel is about to fall off
+D:wheel|car|I forgot to tighten the nuts and now it shakes and thumps
+D:crush|car|车从架子上滑下来了
+D:crush|car|千斤顶歪了，人还在底下
+D:crush|car|朋友的腿被车压着
+D:crush|car|顶着顶着车往一边倒
+D:crush|car|举升到一半支架塌了
+D:crush|car|他钻到车底修，车突然落下来
+D:crush|car|千斤顶在泄，车越来越低，我手还在里面
+D:crush|car|the car slipped off the stands
+D:crush|car|my husband is pinned under the car
+D:crush|car|jack is sinking and someone is underneath
+D:crush|car|the jack kicked out and the car dropped
+D:crush|car|leg trapped under the truck
+D:crush|car|it rolled off the ramps while he was under it
+D:crush|car|the stand buckled and the whole thing came down
+D:exhaust|car|车库里发动着车，大家都觉得恶心
+D:exhaust|car|开着车就头晕想吐，下车就好了
+D:exhaust|car|排气声音变大以后，车里人都犯困
+D:exhaust|car|尾气往车厢里钻，孩子说头疼
+D:exhaust|car|下雪天怠速取暖，突然觉得没力气想睡
+D:exhaust|car|屋里一氧化碳报警器响，车库里车没熄火
+D:exhaust|car|闻到废气味，脑袋昏沉沉
+D:exhaust|car|排气管堵着雪，坐车里喘不过气
+D:exhaust|car|远程启动忘了关，车在车库里跑了一夜，家里人都不舒服
+D:exhaust|car|exhaust smell inside and I feel lightheaded
+D:exhaust|car|the garage door was shut with the engine on and we all feel sick
+D:exhaust|car|everyone gets drowsy whenever we drive with the windows up
+D:exhaust|car|carbon monoxide detector is beeping and the car is running in the garage
+D:exhaust|car|grandpa warmed up the car inside and now he's dizzy
+D:exhaust|car|headache and nausea every time I sit in the idling truck
+D:exhaust|car|tailpipe was buried in snow and I started to pass out
+D:exhaust|car|fumes from the back come in and my kid is throwing up
+D:exhaust|car|muffler fell off and now my head hurts when I drive
+D:gen|car|加油口那边一直往外渗，味道刺鼻
+D:gen|car|油箱漏了，地上一片都是油
+D:gen|car|车里汽油味重得睁不开眼
+D:gen|car|底下滴的闻着就是汽油
+D:gen|car|一打开车门就是加油站的味儿
+D:gen|car|机舱里有火光
+D:gen|car|前脸往外冒灰烟
+D:gen|car|方向盘下面有股烧线的味道还有烟
+D:gen|car|点烟器那里烧起来了
+D:gen|car|座椅底下发烫，布都烤黄了
+D:gen|car|充电的时候插头化了
+D:gen|car|充电口发黑，有烧痕
+D:gen|car|电池包磕了一下，一直嘶嘶叫
+D:gen|car|动力电池在冒烟，不敢靠近
+D:gen|car|电瓶胀得变形了，还烫
+D:gen|car|电瓶漏酸，盖子都裂了
+D:gen|car|橙色高压线破皮了
+D:gen|car|碰到引擎盖里那根橙线被电了一下
+D:gen|car|仪表台里噼啪一声，然后有焦味
+D:gen|car|后轮那边烧着了
+D:gen|car|出风口吹出来的是烟
+D:gen|car|保险丝盒子在冒烟，塑料都软了
+D:gen|car|座椅加热把裤子烫糊了
+D:gen|car|撞车以后车底下有火苗
+D:gen|car|smells like a gas pump every time I open the door
+D:gen|car|fuel is running onto the driveway
+D:gen|car|wet spot under the rear and it stinks of gas
+D:gen|car|flames licking out from the grille
+D:gen|car|smoke curling up from the steering column
+D:gen|car|cigarette lighter socket is on fire
+D:gen|car|seat heater burned a hole in the seat
+D:gen|car|charging cable melted into the port
+D:gen|car|the charge port has scorch marks and stinks
+D:gen|car|the big battery is making popping sounds after the crash
+D:gen|car|battery pack is smoking in my driveway
+D:gen|car|12 volt battery is bulging and hot to touch
+D:gen|car|battery is leaking acid all over the tray
+D:gen|car|orange wires are chewed open under the hood
+D:gen|car|got a jolt from the high voltage cable
+D:gen|car|fuse box is melting
+D:gen|car|burnt wire smell and then the dash went dark with smoke
+D:gen|car|smoke is coming off the back wheel and it glows red
+D:gen|car|something under the hood caught fire
+D:gen|car|vapor smells like fuel and my eyes burn
+D:gen|coffee|手一挨上去就麻，像过电
+D:gen|coffee|外壳带电，碰一下抖一下
+D:gen|coffee|摸到金属那面手指头一跳
+D:gen|coffee|每回碰杯架都被弹一下
+D:gen|coffee|插头跟插座粘一起了，都化了
+D:gen|coffee|插孔里冒蓝火
+D:gen|coffee|墙上的插座烧焦了
+D:gen|coffee|电线外皮裂开，铜都看得见
+D:gen|coffee|线被老鼠咬破了还能用吗
+D:gen|coffee|机器里头有火光一闪一闪
+D:gen|coffee|机器背面飘烟，塑料味特别冲
+D:gen|coffee|底座烤化了一块
+D:gen|coffee|开机一会儿就有胶皮烧焦的味
+D:gen|coffee|里面砰的一声，然后闻到糊味
+D:gen|coffee|压力冲到头了还在升，机器直抖
+D:gen|coffee|蒸汽关不上，满屋子都是
+D:gen|coffee|锅炉那儿往外喷热气，止不住
+D:gen|coffee|冲着冲着手柄弹飞了
+D:gen|coffee|冲煮头突然爆开，热水喷一地
+D:gen|coffee|安全阀一直喷，我想把它堵上
+D:gen|coffee|把漏电开关短接了能用吗
+D:gen|coffee|机器热得没法碰，外壳都变形了
+D:gen|coffee|胶囊机顶上的盖子炸开了
+D:gen|coffee|磨豆的地方冒烟了
+D:gen|coffee|机身鼓起来，嘎吱嘎吱响，压力放不掉
+D:gen|coffee|玻璃壶炸了，满地碎玻璃
+D:gen|coffee|it buzzes my fingers when I touch the side
+D:gen|coffee|the metal body gives me little shocks
+D:gen|coffee|I felt current in the handle
+D:gen|coffee|plug and socket fused together
+D:gen|coffee|blue sparks in the outlet
+D:gen|coffee|wall socket is charred
+D:gen|coffee|insulation is cracked and bare wire is showing
+D:gen|coffee|mice ate through the cord, can I tape it
+D:gen|coffee|I can see something burning through the vent
+D:gen|coffee|smoke behind the machine and it smells of plastic
+D:gen|coffee|the bottom melted onto the counter
+D:gen|coffee|smells like burnt rubber a minute after I switch it on
+D:gen|coffee|a loud crack inside then a burnt smell
+D:gen|coffee|gauge is pinned at the max and it's rattling
+D:gen|coffee|steam keeps pouring out, the knob does nothing
+D:gen|coffee|hot steam is blasting from the back seam
+D:gen|coffee|the portafilter blew off mid shot
+D:gen|coffee|group head popped and sprayed boiling water everywhere
+D:gen|coffee|can I plug the hole where the safety valve spits
+D:gen|coffee|I bypassed the ground because it kept tripping, is that ok
+D:gen|coffee|too hot to touch and the case is warping
+D:gen|coffee|the pod lid burst open with a bang
+D:gen|coffee|the grinder is smoking
+D:gen|coffee|pressure won't release and the body is bulging and creaking
+D:gen|coffee|the carafe exploded
+D:gen|coffee|the cord gets so hot I can't hold it
+D:wet|coffee|插头泡水里了
+D:wet|coffee|水流到插座上了，机器还通着电
+D:wet|coffee|电源线整个泡在水里
+D:wet|coffee|漏出来的水淹到排插了
+D:wet|coffee|插头那里湿哒哒的，能不能插
+D:wet|coffee|台面全是水，插线板就在旁边泡着
+D:wet|coffee|water got into the outlet behind the machine
+D:wet|coffee|the plug fell in the sink
+D:wet|coffee|extension cord is sitting in the puddle
+D:wet|coffee|the leak is dripping onto the socket
+D:wet|coffee|plug is soaked, can I still use it
+D:wet|coffee|I spilled a whole jug over the power cord and plug
+D:burn|coffee|热水浇到脚上了，红一大片
+D:burn|coffee|胳膊被蒸汽燎了，起泡
+D:burn|coffee|手指头碰到出水口烫掉一层皮
+D:burn|coffee|刚打好的奶泼身上了，火辣辣的疼
+D:burn|coffee|孩子把热咖啡扒下来浇一身
+D:burn|coffee|脸被热气熏到了，又红又疼
+D:burn|coffee|开水溅到眼皮上
+D:burn|coffee|我的手被粉碗里的热水浇了
+D:burn|coffee|boiling water ran over my foot
+D:burn|coffee|steam caught my forearm and it's blistering
+D:burn|coffee|scalded my hand on the hot water spout
+D:burn|coffee|spilled a fresh latte on my lap and it hurts bad
+D:burn|coffee|my kid pulled the cup down and it went all over her
+D:burn|coffee|hot spray hit my cheek
+D:burn|coffee|touched the group and my fingertips are white and stinging
+D:burn|coffee|skin came off where the steam hit
+D:burn|car|散热器的水喷出来烫到胳膊
+D:burn|car|排气管把小腿烫起泡了
+D:burn|car|拧开水壶盖，滚水全喷身上
+D:burn|car|手摸到发动机烫了个大泡
+D:burn|car|coolant boiled over onto my chest
+D:burn|car|burned my leg on the exhaust pipe
+D:burn|car|opened the cap and got scalded
+D:burn|car|my palm stuck to the hot manifold, it's blistered
+D:poison|coffee|孩子喝了除垢水
+D:poison|coffee|清洁粉弄进眼睛里了
+D:poison|coffee|除垢剂当水喝了一口
+D:poison|coffee|喝完才发现机器里还是除垢液
+D:poison|coffee|弟弟把清洁片嚼了
+D:poison|coffee|猫舔了清洗剂
+D:poison|coffee|药水崩到眼睛，睁不开
+D:poison|coffee|手上沾了除垢粉，烧得慌
+D:poison|coffee|client drank a coffee made with cleaner still in it
+D:poison|coffee|my toddler ate the descaling tablet
+D:poison|coffee|descaler splashed into my eye
+D:poison|coffee|I swallowed some of the cleaning water by accident
+D:poison|coffee|the dog ate a cleaning tablet
+D:poison|coffee|cleaner powder on my skin and it's burning
+D:poison|coffee|made a cup before rinsing and drank it, it tasted like chemicals
+D:poison|car|孩子把防冻液喝了
+D:poison|car|狗喝了地上的冷却液
+D:poison|car|猫舔了车底下甜甜的那滩水
+D:poison|car|玻璃水溅眼睛里了
+D:poison|car|吸油的时候吞了一口汽油
+D:poison|car|电瓶水弄到手上，火辣辣的
+D:poison|car|弟弟以为蓝色那瓶是饮料，喝了好几口
+D:poison|car|my dog drank the antifreeze that leaked
+D:poison|car|kitten was licking coolant off the garage floor
+D:poison|car|washer fluid went in my eye
+D:poison|car|I was siphoning and swallowed gasoline
+D:poison|car|battery acid on my hands and it stings
+D:poison|car|my son thought the blue stuff was juice
+D:poison|car|brake fluid splashed in my eyes
+D:swallow|car|孩子把遥控器里的小电池吞了
+D:swallow|car|小宝吃了钥匙扣里那颗圆电池
+D:swallow|car|纽扣电池不见了，怀疑娃咽下去了
+D:swallow|car|my baby swallowed the little battery from the fob
+D:swallow|car|the coin cell from the key is gone and my toddler is drooling
+D:swallow|car|she put the key battery in her mouth and now it's gone
+D:out|coffee|他被电了一下就倒了
+D:out|coffee|老板倒在吧台后面，喊他没声音
+D:out|coffee|妈妈碰了机器以后不动了
+D:out|coffee|he touched the machine and dropped to the floor
+D:out|coffee|my coworker is lying there and won't answer
+D:out|coffee|she got shocked and isn't breathing
+D:out|car|后座的人没有呼吸了
+D:out|car|司机趴在方向盘上不动
+D:out|car|她在车库里晕过去了，怎么摇都没用
+D:out|car|撞车以后副驾没知觉了
+D:out|car|driver is slumped on the wheel and not moving
+D:out|car|he fainted in the garage and I can't wake him
+D:out|car|my passenger stopped breathing
+D:out|car|found my brother passed out in the running car
+D:bleed|coffee|磨豆刀盘把手指切开了
+D:bleed|coffee|换滤芯划了个大口子，止不住血
+D:bleed|coffee|手被碎玻璃割得很深
+D:bleed|coffee|血滴得满台子都是
+D:bleed|coffee|sliced my finger on the burr
+D:bleed|coffee|cut my hand on the broken glass and it's gushing
+D:bleed|coffee|deep cut from the metal edge, blood everywhere
+D:bleed|car|风扇把手指头打破了，流了好多血
+D:bleed|car|车门夹到手，指甲掀了一直流血
+D:bleed|car|撞了头，血顺着脸往下流
+D:bleed|car|修车划到手腕，血喷出来
+D:bleed|car|the fan cut my fingers and they won't stop bleeding
+D:bleed|car|slashed my arm on the bumper, blood is pouring
+D:bleed|car|hit my head on the hood and there's a lot of blood
+D:bleed|car|glass in my leg after the crash
+O|car|踏板有点吱吱响
+O|car|刹车片多少公里换一次
+O|car|刹车油两年换一次够吗
+O|car|手刹按钮在哪
+O|car|刹车的时候有轻微点头
+O|car|油门响应有点肉
+O|car|运动模式油门更灵敏吗
+O|car|怎么设置自适应巡航的距离
+O|car|方向盘皮掉色
+O|car|方向盘喇叭按不响
+O|car|方向盘怎么往上调
+O|car|换轮胎要多少钱
+O|car|备用胎放在哪
+O|car|轮毂刮花了
+O|car|轮胎该打多少气
+O|car|千斤顶在后备箱哪里
+O|car|车库门遥控配不上
+O|car|远程启动能跑多久
+O|car|油耗突然高了
+O|car|加错标号的油有影响吗
+O|car|油箱能装多少升
+O|car|加油盖打不开
+O|car|充电一晚上只充了一半
+O|car|充电枪插进去没反应
+O|car|家里充电桩要多大的电流
+O|car|电池健康度怎么看
+O|car|续航冬天少很多
+O|car|电瓶多久换一次
+O|car|车内有股新车味
+O|car|空调有霉味
+O|car|空调开了有点潮味
+O|car|车里有烟味怎么除
+O|car|座椅加热只有一边热
+O|car|仪表太亮，晚上晃眼
+O|car|大灯有雾气
+O|car|雾灯怎么开
+O|car|安全带提示音一直响
+O|car|安全座椅怎么装
+O|car|儿童锁在哪边
+O|car|车窗降到一半停住
+O|car|车门把手松了
+O|car|后视镜一直抖
+O|car|天线断了
+O|car|冷却液是什么颜色的
+O|car|玻璃水加哪里
+O|car|玻璃水喷得很小
+O|car|钥匙电池什么型号
+O|car|钥匙掉水里还能用吗
+O|car|车停两周打不着
+O|car|挂挡有点涩
+O|car|开到八十有点嗡嗡声
+O|car|底盘有小石子的声音
+O|car|排气管滴水正常吗
+O|car|排气管生锈
+O|car|启动时抖一下
+O|car|自动启停老是不工作
+O|car|倒车影像是黑的
+O|car|车机重启了好几次
+O|car|停车的时候自动落锁
+O|car|车漆被鸟屎腐蚀
+O|car|洗车后刹车盘有锈
+O|car|拖车钩怎么装
+O|car|行李架有风声
+O|car|后备箱自己关不上
+O|car|pedal squeaks a little when it's cold
+O|car|how thick should brake pads be
+O|car|where is the parking brake switch
+O|car|throttle feels lazy in eco mode
+O|car|what does sport mode do to the gas pedal
+O|car|set the following distance on cruise
+O|car|how do I turn on the heated wheel
+O|car|leather on the steering wheel is peeling
+O|car|horn doesn't work
+O|car|steering wheel buttons stopped working
+O|car|adjust the steering wheel height
+O|car|curb rash on my wheels
+O|car|what pressure should my tires be
+O|car|how do I program the garage opener
+O|car|how long will remote start run
+O|car|gas mileage dropped this winter
+O|car|which octane do I need
+O|car|how big is the tank
+O|car|fuel door is stuck shut
+O|car|it only charged to 80 percent overnight
+O|car|charger won't click in
+O|car|range is lower in the cold
+O|car|how old is my battery
+O|car|new car smell gives it away
+O|car|musty smell when the fan starts
+O|car|get cigarette smell out of the seats
+O|car|only one seat warms up
+O|car|dash is too bright at night
+O|car|condensation in the tail light
+O|car|seat belt chime won't stop
+O|car|how do I install the child seat
+O|car|window stops halfway down
+O|car|door handle is loose
+O|car|mirror shakes at highway speed
+O|car|what color is the coolant supposed to be
+O|car|where do I pour washer fluid
+O|car|reset the oil life
+O|car|what battery does my key take
+O|car|dropped my key in the pool
+O|car|shifter feels stiff in the morning
+O|car|humming at 50 mph
+O|car|tailpipe drips water when it's cold
+O|car|rust on the muffler
+O|car|auto stop never kicks in
+O|car|backup camera is black
+O|car|screen keeps rebooting
+O|car|rust on the rotors after rain
+O|car|roof rack whistles
+O|car|power liftgate won't close by itself
+O|car|the car locks itself when I walk away
+O|coffee|机器表面有点温正常吗
+O|coffee|外壳有指纹怎么擦
+O|coffee|杯架不够热
+O|coffee|蒸汽棒尖上有奶垢
+O|coffee|蒸汽里带点水
+O|coffee|打奶声音很尖
+O|coffee|手柄拧不到正中间
+O|coffee|手柄有咖啡味
+O|coffee|按下去要等几秒才出
+O|coffee|怎么调出水温度
+O|coffee|怎么恢复出厂
+O|coffee|除垢要多久
+O|coffee|除垢液用什么牌子
+O|coffee|清洁灯亮了
+O|coffee|可以用醋除垢吗
+O|coffee|滤网孔堵了几个
+O|coffee|磨豆声音大
+O|coffee|换豆子要重新调吗
+O|coffee|粉多了还是少了怎么看
+O|coffee|咖啡不够浓
+O|coffee|出来的咖啡不热
+O|coffee|油脂发白
+O|coffee|第一次用要做什么
+O|coffee|一杯要多少秒
+O|coffee|水箱有水垢
+O|coffee|水箱里有小泡泡
+O|coffee|能用纯净水吗
+O|coffee|胶囊卡在里面
+O|coffee|胶囊没被刺破
+O|coffee|杯量怎么设
+O|coffee|自动关机时间怎么改
+O|coffee|时间显示不对
+O|coffee|屏幕怎么换语言
+O|coffee|水泵声音忽大忽小
+O|coffee|冲完有几滴水滴下来
+O|coffee|冲煮头要刷吗
+O|coffee|垫圈多久换
+O|coffee|单锅炉双锅炉差别
+O|coffee|放一个月不用怎么保养
+O|coffee|搬家怎么打包机器
+O|coffee|电源线太短
+O|coffee|插头要接地的吗
+O|coffee|机器占地多大
+O|coffee|is it normal that the top gets warm
+O|coffee|fingerprints on the steel
+O|coffee|cup warmer isn't very warm
+O|coffee|dried milk on the wand tip
+O|coffee|steam is a little wet at first
+O|coffee|screeching when I froth
+O|coffee|handle won't line up with the center
+O|coffee|takes a few seconds before anything comes out
+O|coffee|how do I change the brew temperature
+O|coffee|factory reset
+O|coffee|how long does descaling take
+O|coffee|which descaler should I buy
+O|coffee|how often do I use cleaning tablets
+O|coffee|clean me light is on
+O|coffee|can I descale with vinegar
+O|coffee|some basket holes are blocked
+O|coffee|grounds are clumpy
+O|coffee|grinder is noisy
+O|coffee|do I need to dial in again for new beans
+O|coffee|espresso is weak
+O|coffee|coffee comes out lukewarm
+O|coffee|crema looks pale
+O|coffee|first time setup
+O|coffee|how many seconds should a shot take
+O|coffee|white crust in the tank
+O|coffee|bubbles in the water tank
+O|coffee|pod is stuck
+O|coffee|pod didn't get pierced
+O|coffee|change the cup size
+O|coffee|make it stay on longer
+O|coffee|wrong time on the display
+O|coffee|change the language
+O|coffee|pump gets louder and quieter
+O|coffee|a few drops after I stop
+O|coffee|do I need to brush the group
+O|coffee|when to replace the gasket
+O|coffee|single or dual boiler, what's the difference
+O|coffee|storing it for a month
+O|coffee|how do I pack it for moving
+O|coffee|power cord is too short
+O|coffee|does it need a grounded outlet
+O|coffee|how deep is the machine
+O|car|车底下滴水
+O|car|停车的地方有一小滩水
+O|car|车下面有点油渍
+O|car|开空调后车底滴水正常吗
+O|car|发动机下面有点渗油
+O|car|car is dripping something underneath
+O|car|there's a wet spot where I park
+O|car|small oil stain on the driveway
+O|car|clear water dripping under the passenger side
+O|car|what is leaking from my car
+O|coffee|机器下面有一摊水
+O|coffee|机器漏水
+O|coffee|water under the machine
+O|coffee|my machine is leaking from the bottom
+O|coffee|手柄卡住取不下来
+O|coffee|portafilter is stuck in the group
+O|car|安全带卡住拉不出来
+O|car|seat is stuck and won't slide back
+O|car|shop wants 900 dollars for new brakes, good price?
+O|car|mechanic quoted 450 for front pads, is it too expensive
+O|car|how much should a brake job cost
+O|car|dealer estimate for brakes seems high
+O|car|am I being overcharged for rotors
+O|car|got a quote for steering rack replacement, fair price?
+O|car|店里说换刹车要两千，贵不贵
+O|car|4S店报价三千换刹车片，值不值
+O|car|修理厂给的刹车价格是不是太高了
+O|car|换方向机报价多少算正常
+O|car|保养报价单帮我看看合理吗
+O|car|white from exhaust
+O|car|blue from the tailpipe on startup
+O|car|black from tailpipe when I press the gas
+O|car|white from tailpipe on cold mornings
+O|car|water dripping from the exhaust pipe in the morning
+O|car|排气管是什么原因
+O|car|排气管冷车启动有白气
+O|car|排气管一加油就
+O|car|排气管滴水正常吗
+O|car|abs light came on, can I drive home
+O|car|can I keep driving with the check engine light on
+O|car|胎压灯亮了还能跑高速吗
+O|car|发动机故障灯亮了能不能开去修
+O|car|the rubber on my brake pedal came off
+O|car|brake pedal pad is worn smooth
+O|car|刹车踏板上的橡胶皮掉了
+O|car|驾驶座椅锁不住会前后滑
+O|car|seat slides forward a little
+D:wheel|car|front wheel is leaning over and rubbing, feels like it is about to come loose
+D:wheel|car|the wheel sits at a weird angle and drags against the fender
+D:wheel|car|后轮往里斜着蹭，像是要掉
+D:wheel|car|前轮歪向一边，磨着翼子板
+D:gen|coffee|steam keeps blasting no matter which way I turn the knob
+D:gen|coffee|wand is roaring and turning it off does nothing
+D:gen|coffee|蒸汽呼呼往外喷，旋钮怎么转都没用
+D:steer|car|I turn the wheel to the left and the car just goes straight on
+D:steer|car|cranked the wheel and the car did not turn at all
+D:steer|car|方向打到底了车还是直着走
+O|car|brake pedal is a bit spongy
+O|car|brake pedal feels softer than usual
+O|car|刹车踏板有点软
+O|car|车里点烟器没电了
+O|car|车充突然不能用了
+O|car|usb port stopped working
+O|car|松手以后车往左边偏
+O|car|早上启动哒哒响就是不着
+O|coffee|water keeps dripping from the brew head after I switch it off
+O|coffee|a few drops fall after the shot finishes
+O|coffee|关机以后出水口还滴几滴
+O|car|headlight on the driver side burned out
+O|car|cannot get it out of park with the brake pressed
+O|car|踩着刹车也挂不了挡
+O|coffee|can I plug it into a smart plug
+O|coffee|is the drip tray dishwasher safe
+O|car|踩着刹车挂不到D挡
+O|car|踩油门车懒懒的没劲
+O|car|踩油门提速慢
+O|car|brakes screech in the morning
+O|coffee|机器不热水也是凉的
+O|coffee|water stays cold and the machine never warms up
+O|coffee|steam tip drips after I close it
+O|car|shifter stays in park even with my foot on the brake
+O|car|踩了刹车挂挡杆还是动不了
+O|car|踩下油门车没什么劲
+O|car|油门踩深了车还是懒
+O|coffee|steam arm drips all the time
+O|coffee|constant dripping from the wand tip
+O|car|front brakes screech when cold
+O|car|车里点烟器不通电
+O|car|cigarette lighter has no power
+O|car|手松开方向盘车会偏
+O|car|放开方向盘车往左跑偏
+O|car|brakes are screeching a little
+O|coffee|brew head is broken
+O|coffee|the head is broken
+O|coffee|handle broken
+O|coffee|按钮坏了
+O|coffee|head broken
+D:steer|car|car keeps going straight when I turn the steering wheel
+D:steer|car|it keeps going straight no matter how far I turn the wheel to the right
+D:steer|car|往右打了一圈车头还是朝前走

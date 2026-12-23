@@ -61,7 +61,7 @@
       swap: '换型号', anyt: '通用机型', specst: '常用规格', other2: '换一个问题', nextdo: '做好了，下一步', tagl: '标注', tagv: ['引线', '编号', '隐藏'], likely: '最可能的原因', allst: '看全部步骤', stepn: (i, n) => `第 ${i} 步，共 ${n} 步`,
       which: '你说的是哪一种？', maybe: '你是不是想问这个？', whicht: '这个说法对应好几种情况，选最像的一个。', whichl: '没有找到完全一样的说法，下面的意思最接近。都不像的话，换个说法或联网查找。', crosst: { coffee: '这像是咖啡机的问题', car: '这像是汽车的问题' },
       guess: '猜你想问的是这些', guesst: '没有找到完全对得上的答案，下面是最接近的猜测。先看看哪个像，再动手。', nothing: '没有找到相关的内容', nothingt: '可以加上零件和现象，例如“水泵不响”。也可以先看看这些常见问题，或联网查找。', crossg: { coffee: '“咖啡机”里也有接近的', car: '“汽车”里也有接近的' },
-      foldq: '有危险或有人受伤？点这里', injury: '有人受伤或叫不醒', injuryq: '是哪一种？', injuries: [['触电，手松不开', 'shock'], ['叫不醒、没有呼吸、触电倒下', 'out'], ['在流血', 'bleed'], ['烫伤', 'burn'], ['误吞、溅到眼睛', 'poison']], unlike: '都不是，看看可能的故障',
+      foldq: '有危险或有人受伤？点这里', injury: '有人受伤或叫不醒', injuryq: '是哪一种？', injuries: [['触电，手松不开', 'shock'], ['叫不醒、没有呼吸、触电倒下', 'out'], ['在流血', 'bleed'], ['烫伤', 'burn'], ['误吞、溅到眼睛', 'poison']], unlike: '都不是，看看可能的故障', like: '这是按你说的话猜的。不对的话，点这里继续：', notlike: '不是这种情况',
       aid: {
         shock: ['有人被电住、手松不开：先不要碰 TA', '电流会传到碰 TA 的人身上。马上拨打 911 或当地急救电话，或叫旁边的人打。旁边的人去配电箱断开这一路电源。断不了电：站在干的地方，用干的木头、塑料或硬纸板把电线或机器从 TA 身边推开。遇到高压线、充电桩或地上有水：不要靠近，等救援人员断电。离开电源后：看有没有正常呼吸。没有呼吸，或只是偶尔喘一下：在胸口正中用力、快速按压，一直按到急救人员接手。不要碰烧伤的地方。人醒着也要去医院检查。', [['CDC: electrical hazards', 'https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html'], ['Mayo Clinic: electrical shock', 'https://www.mayoclinic.org/first-aid/first-aid-electrical-shock/basics/art-20056695']]],
         out: ['有人叫不醒或倒下：立即拨打 911', '在美国拨打 911，其他地方拨打当地急救电话，照接线员说的做。先看你自己安不安全。可能触电：先别碰人。能安全断电就先断电，人离开电源之后才能碰。可能是废气中毒：自己先到外面空气新鲜的地方，告诉接线员里面有人。不要为了救人进入或留在有废气的车库或车里。没有呼吸，或只是偶尔喘一下：在胸口正中用力、快速按压，一直按到急救人员接手。旁边有除颤器（AED）就打开，照它的语音做。还有正常呼吸：让人侧躺，看着呼吸，等急救人员来。可能摔伤了头、颈或背：不要移动，保持原来的姿势。', [['Mayo Clinic: electrical shock', 'https://www.mayoclinic.org/first-aid/first-aid-electrical-shock/basics/art-20056695'], ['American Heart Association: CPR', 'https://www.heart.org/en/news/2026/06/01/when-is-the-right-time-to-perform-cpr'], ['CPSC: carbon monoxide', 'https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers'], ['American Red Cross: unresponsive but breathing', 'https://www.redcross.org/take-a-class/resources/learn-first-aid/unresponsive-and-breathing-person']]],
@@ -77,7 +77,7 @@
       kinds: { coffee: '咖啡机', car: '汽车' }, kindl: '种类', jack: '千斤顶只能在平整坚硬的地面上用。不要钻到车下，车里不要留人。', jump: '接错线会产生火花、损坏车辆或伤人。不要在电瓶旁抽烟。', burn: '发动机热的时候，绝对不要打开水箱盖或副水箱盖。', coin: '纽扣电池被误吞会致命，请远离儿童。', oilw: '机油', lugw: '车轮螺母扭矩', coolw: '冷却液', brakew: '制动液', keyw: '钥匙电池', pressw: ['胎压', '看驾驶座门框标签'], basis: '数据来自哪一年的手册', other: '其他年份请以自己的手册为准',
       brand: '品牌', model: '型号', any: '通用（不限型号）', findm: '找品牌或型号', findno: '没有收录这个型号。可以选“通用”。', own: '按这个型号的资料整理', mixed: '按这个型号的资料整理；通用做法会注明', gen: '通用步骤，已按这台机器的结构调整', gen0: '通用步骤。选择品牌和型号，可以看到更准确的答案。', specs: '规格来源', unk: '资料未写明',
       legal: '这是一个维修知识库，由我们根据注明的来源整理，可能有错漏。仅供参考，不是专业维修建议。风险由你自行承担，在法律允许的范围内我们不承担责任。以你自己的手册为准，没有把握就找专业人员。', legal2: '仅供参考，我们不承担法律责任。',
-      x: { said: '你说的', edit: '修改', verify: '原来的问题还在吗？', verifyt: '按你现在看到的回答。', opts: { fixed: '已经好了', still: '还在', unknown: '还没确认' }, result: { fixed: '用户报告：已恢复正常', still: '用户报告：问题仍在', unknown: '未确认是否恢复' }, wait: '先记为“未确认”。这几天多看一眼原来的地方。', notyet: '还没好，继续查', later: '过几天再确认', sure: '已经好了', went: '走过的步骤（没有逐条确认结果）', skipped: '没做的检查', gap: '有检查没有做，问题也没有解决。', until: '没查完之前', answers: n => `你的回答（${n}）`, change: '改', changeof: q => '改这一项：' + q, effect: '这个回答会决定什么', to: { solved: '看原来的问题还在不在', hand: '停下来，转给维修人员', stop: '马上停下，先处理触电危险', trip: '马上停下，这台机器先别用', tow: '不要再开，叫拖车', danger: '马上停下，先保证安全' }, go: '接着看', same: '“不确定”会照样记成“不确定”，不会当成“不是”。', how: '正常时怎么工作？', facts: '资料里怎么说这个零件', nofacts: '资料里没有单独说明这个零件和问题的关系。', used: '排查这些问题时会看它', word: '对上的词：', own: '按这个型号整理', general: '通用步骤', other: (a, b) => `你写的是 ${a}，现在选的是 ${b}。`, none: '通用', swap: a => '换成 ' + a, missing: (a, b) => `没有收录 ${a}。下面是“${b}”的内容，里面的数值不要用在 ${a} 上。`, asked: '查找的问题：', halted: '出现危险情况，排查已停止。', note: '给维修人员的记录', checked: '资料查阅于', version: '版本', first: '先确认没有危险', firstt: '你说的可能有危险。先看有没有下面的情况。' },
+      x: { then: '；接着查：', unsure: '没看清，或不确定的', vague: '有的情况没有看清，问题也没有解决。', absent: a => `没有收录 ${a}。它和相近型号的查法、数值都可能不同，可以先选“通用”查。`, said: '你说的', edit: '修改', verify: '原来的问题还在吗？', verifyt: '按你现在看到的回答。', opts: { fixed: '已经好了', still: '还在', unknown: '还没确认' }, result: { fixed: '用户报告：已恢复正常', still: '用户报告：问题仍在', unknown: '未确认是否恢复' }, wait: '先记为“未确认”。这几天多看一眼原来的地方。', notyet: '还没好，继续查', later: '过几天再确认', sure: '已经好了', went: '走过的步骤（没有逐条确认结果）', skipped: '没做的检查', gap: '有检查没有做，问题也没有解决。', until: '没查完之前', answers: n => `你的回答（${n}）`, change: '改', changeof: q => '改这一项：' + q, effect: '这个回答会决定什么', to: { solved: '看原来的问题还在不在', hand: '停下来，转给维修人员', stop: '马上停下，先处理触电危险', trip: '马上停下，这台机器先别用', tow: '不要再开，叫拖车', danger: '马上停下，先保证安全' }, go: '接着看', same: '“不确定”会照样记成“不确定”，不会当成“不是”。', how: '正常时怎么工作？', facts: '资料里怎么说这个零件', nofacts: '资料里没有单独说明这个零件和问题的关系。', used: '排查这些问题时会看它', word: '对上的词：', own: '按这个型号整理', general: '通用步骤', other: (a, b) => `你写的是 ${a}，现在选的是 ${b}。`, none: '通用', swap: a => '换成 ' + a, missing: (a, b) => `没有收录 ${a}。下面是“${b}”的内容，里面的数值不要用在 ${a} 上。`, asked: '查找的问题：', halted: '出现危险情况，排查已停止。', note: '给维修人员的记录', checked: '资料查阅于', version: '版本', first: '先确认没有危险', firstt: '你说的可能有危险。先看有没有下面的情况。' },
       heat: { jet: 'ThermoJet 快速加热', coil: '盘管加热', block: '加热块', single: '单锅炉', hx: '热交换锅炉', dual: '双锅炉' }, spec: { pf: '手柄', tank: '水箱', heat: '加热方式', valve: '三通阀' }, grinder: '内置磨豆机', gauges: ['', '压力表', '两个压力表'], autom: '自动奶泡', grec: ['看到的情况（用户自己观察）', '试过的处理', '可能的方向（未确认）', '停下的原因', '用户能做的检查都做完了，仍未解决，需要维修人员检查。', '用户看到问题的位置', '用户补充'], guide: { ask: n => `第 ${n} 项 · 看一看`, do: n => `第 ${n} 项 · 试一试`, back: '返回上一项', over: '从头开始', seen: '你看到问题的位置', now: '现在检查', at: '在哪里：', rough: '图上只是大致位置：', roughly: '，大致位置', out: '（不在图上）', add: '还看到别的情况？', addph: '例如：底下在漏水', addb: '补充', added: '你补充的情况', drop: '删除这条补充', other: '你补充的像是另一个问题。点开会离开当前检查：', danger: '冒烟、焦味或触电？点这里', why: '为什么查这里：', all: '这一步是通用做法，不是来自这款机器的说明书。', some: '这一步有一部分是通用做法，不是来自这款机器的说明书。', page: n => /^§/.test(n) ? `，第 ${n.slice(1)} 节` : `，第 ${n} 页` }, noload: '3D 模型没能加载。仍然可以在旁边选择零件并查找。', again: '重试', simple: '浏览器的图形加速没有开，现在显示的是简化的 3D 图。重启浏览器通常能恢复。', rec: ['Repair Atlas 检查记录', '零件', '问题', '可能原因', '已检查'] },
     en: { sub: 'Click the part that is acting up and say what is wrong.', ex: 'Take apart', xr: 'See through', rs: 'Reset', solo: 'Show only this', soloall: 'Show everything', whole: s => s + ' (whole system)', sysn: 'Systems group parts by what they do. They do not show how water or wiring runs inside.', pick: 'Choose a part', ql: 'What is going wrong?', ph: 'For example: water leaks around the handle', find: 'Find a fix', web: 'Search the web', lang: '中文',
       common: 'Common problems with this part', all: 'Common problems', lampq: 'Is a warning light on? Pick the one that looks like yours', every: 'All problems', done: 'When it is fixed', rightw: 'When finished', upnext: 'If not fixed, next: ', wordsh: 'Words used here', goto: 'Open: ', also: 'It could also be', step: 'Step ', stepx: '', ok: 'That fixed it', next: 'Not fixed, next step', back: 'Previous step', last: 'Tried everything, not fixed',
@@ -86,7 +86,7 @@
       swap: 'Change model', anyt: 'Any model', specst: 'Common specs', other2: 'Different problem', nextdo: 'Done, next step', tagl: 'Labels', tagv: ['Lines', 'Numbers', 'Off'], likely: 'Most likely cause', allst: 'See all steps', stepn: (i, n) => `Step ${i} of ${n}`,
       which: 'Which one sounds right?', maybe: 'Is this what you mean?', whicht: 'That can mean several things. Pick the closest one.', whichl: 'We found no exact match. These are the closest in meaning. If none fits, try other words or search the web.', crosst: { coffee: 'This sounds like a coffee machine problem', car: 'This sounds like a car problem' },
       guess: 'Our best guesses', guesst: 'Nothing matches exactly. These are the closest guesses, so check that one fits before you act on it.', nothing: 'Nothing related found', nothingt: 'Try naming the part and what it does, such as "pump makes no sound". You can also look at these common problems, or search the web.', crossg: { coffee: 'Close matches in Coffee machines', car: 'Close matches in Cars' },
-      foldq: 'Danger, or someone hurt? Click here', injury: 'Someone is hurt or will not wake up', injuryq: 'Which one is it?', injuries: [['Being shocked and cannot let go', 'shock'], ['Will not wake up, not breathing, or collapsed after a shock', 'out'], ['Bleeding', 'bleed'], ['Burned', 'burn'], ['Swallowed something, or something in the eyes', 'poison']], unlike: 'None of these. Show possible faults',
+      foldq: 'Danger, or someone hurt? Click here', injury: 'Someone is hurt or will not wake up', injuryq: 'Which one is it?', injuries: [['Being shocked and cannot let go', 'shock'], ['Will not wake up, not breathing, or collapsed after a shock', 'out'], ['Bleeding', 'bleed'], ['Burned', 'burn'], ['Swallowed something, or something in the eyes', 'poison']], unlike: 'None of these. Show possible faults', like: 'This is a guess from your words. If it is wrong, go on here:', notlike: 'That is not it',
       aid: {
         shock: ['Someone is held by the current: do not touch them', 'The current can pass through them into you. Call 911 or your local emergency number now, or have someone else call. Someone nearby should switch that circuit off at the breaker panel. If the power cannot be cut: stand somewhere dry and push the cord or machine away from them with dry wood, plastic or cardboard. High-voltage lines, a car charging station or water on the ground: stay back until rescuers have cut the power. Once they are clear: check for normal breathing. Not breathing, or only gasping: push hard and fast in the center of the chest until help takes over. Do not touch burns. See a doctor even if they seem fine.', [['CDC: electrical hazards', 'https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html'], ['Mayo Clinic: electrical shock', 'https://www.mayoclinic.org/first-aid/first-aid-electrical-shock/basics/art-20056695']]],
         out: ['Someone collapsed or will not wake up: call 911 now', 'Outside the US, call your local emergency number. Do what the dispatcher says. Check that you are safe first. If it could be an electric shock: do not touch the person yet. Cut the power first if you can do it safely, and touch them only once they are clear of it. If it could be exhaust poisoning: get yourself out into fresh air and tell the dispatcher someone is inside. Do not go into or stay in a garage or car full of fumes to move them. Not breathing, or only gasping: push hard and fast in the center of the chest, and do not stop until help takes over. If there is a defibrillator (AED), turn it on and follow its voice. Breathing normally: roll them onto their side, watch their breathing and wait for help. If the head, neck or back may be hurt: do not move them.', [['Mayo Clinic: electrical shock', 'https://www.mayoclinic.org/first-aid/first-aid-electrical-shock/basics/art-20056695'], ['American Heart Association: CPR', 'https://www.heart.org/en/news/2026/06/01/when-is-the-right-time-to-perform-cpr'], ['CPSC: carbon monoxide', 'https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers'], ['American Red Cross: unresponsive but breathing', 'https://www.redcross.org/take-a-class/resources/learn-first-aid/unresponsive-and-breathing-person']]],
@@ -102,13 +102,13 @@
       kinds: { coffee: 'Coffee machines', car: 'Cars' }, kindl: 'Category', jack: 'Use a jack only on firm, level ground. Never get under the car, and leave nobody inside.', jump: 'A wrong connection can cause sparks, damage or injury. No smoking near the battery.', burn: 'Never open a radiator or reservoir cap while the engine is hot.', coin: 'Swallowed coin batteries can kill. Keep them away from children.', oilw: 'Oil', lugw: 'Wheel nut torque', coolw: 'Coolant', brakew: 'Brake fluid', keyw: 'Key battery', pressw: ['Tire pressure', 'see the driver\'s door label'], basis: 'Which manual and year this comes from', other: 'For other years, follow your own manual',
       brand: 'Brand', model: 'Model', any: 'Generic (any model)', findm: 'Find a brand or model', findno: 'This model is not covered yet. You can use Generic.', own: 'Based on material for this model', mixed: 'Based on material for this model. General steps are marked', gen: 'General steps, adjusted to this machine\'s structure', gen0: 'General steps. Choose a brand and model for a closer answer.', specs: 'Spec sources', unk: 'Not stated in our sources',
       legal: 'A knowledge base we put together from the sources shown. It may contain mistakes. For information only, not professional repair advice. You act on it at your own risk and, as far as the law allows, we accept no liability. Your own manual comes first. If unsure, use a professional.', legal2: 'For information only. We accept no legal liability.',
-      x: { said: 'You said', edit: 'Edit', verify: 'Is the original problem still there?', verifyt: 'Go by what you see now.', opts: { fixed: 'It is gone', still: 'Still there', unknown: 'Not checked yet' }, result: { fixed: 'Reported by the user: back to normal', still: 'Reported by the user: still there', unknown: 'Not confirmed' }, wait: 'Noted as not confirmed. Keep an eye on the same spot for a few days.', notyet: 'Not fixed, keep checking', later: 'Check again in a few days', sure: 'It is fixed', went: 'Steps gone through (results not confirmed one by one)', skipped: 'Checks not done', gap: 'Some checks were not done, and the problem is not solved.', until: 'Until it is checked', answers: n => `Your answers (${n})`, change: 'Change', changeof: q => 'Change this answer: ' + q, effect: 'What your answer decides', to: { solved: 'see whether the original problem is gone', hand: 'stop and hand over to a technician', stop: 'stop at once because of the shock risk', trip: 'stop at once and leave the machine off', tow: 'do not drive it, have it towed', danger: 'stop at once and stay safe' }, go: 'next, look at', same: '"Not sure" is recorded as "not sure", never as "no".', how: 'How does it work normally?', facts: 'What the sources say about this part', nofacts: 'The sources do not link this part to a problem.', used: 'Checked when looking into', word: 'Matches: ', own: 'For this model', general: 'General steps', other: (a, b) => `You wrote ${a}, but ${b} is selected.`, none: 'Generic', swap: a => 'Switch to ' + a, missing: (a, b) => `${a} is not covered. This page is for "${b}", so do not use its numbers on your ${a}.`, asked: 'Searched for: ', halted: 'A danger came up, so the checks were stopped.', note: 'Record for a technician', checked: 'Sources checked', version: 'Version', first: 'First, rule out danger', firstt: 'What you describe could be dangerous. Check for these first.' },
+      x: { then: '; then: ', unsure: 'Looked at, but not sure', vague: 'Some things could not be made out, and the problem is not solved.', absent: a => `${a} is not covered. Its steps and numbers may differ from similar models, so use Generic for now.`, said: 'You said', edit: 'Edit', verify: 'Is the original problem still there?', verifyt: 'Go by what you see now.', opts: { fixed: 'It is gone', still: 'Still there', unknown: 'Not checked yet' }, result: { fixed: 'Reported by the user: back to normal', still: 'Reported by the user: still there', unknown: 'Not confirmed' }, wait: 'Noted as not confirmed. Keep an eye on the same spot for a few days.', notyet: 'Not fixed, keep checking', later: 'Check again in a few days', sure: 'It is fixed', went: 'Steps gone through (results not confirmed one by one)', skipped: 'Checks not done', gap: 'Some checks were not done, and the problem is not solved.', until: 'Until it is checked', answers: n => `Your answers (${n})`, change: 'Change', changeof: q => 'Change this answer: ' + q, effect: 'What your answer decides', to: { solved: 'see whether the original problem is gone', hand: 'stop and hand over to a technician', stop: 'stop at once because of the shock risk', trip: 'stop at once and leave the machine off', tow: 'do not drive it, have it towed', danger: 'stop at once and stay safe' }, go: 'next, look at', same: '"Not sure" is recorded as "not sure", never as "no".', how: 'How does it work normally?', facts: 'What the sources say about this part', nofacts: 'The sources do not link this part to a problem.', used: 'Checked when looking into', word: 'Matches: ', own: 'For this model', general: 'General steps', other: (a, b) => `You wrote ${a}, but ${b} is selected.`, none: 'Generic', swap: a => 'Switch to ' + a, missing: (a, b) => `${a} is not covered. This page is for "${b}", so do not use its numbers on your ${a}.`, asked: 'Searched for: ', halted: 'A danger came up, so the checks were stopped.', note: 'Record for a technician', checked: 'Sources checked', version: 'Version', first: 'First, rule out danger', firstt: 'What you describe could be dangerous. Check for these first.' },
       heat: { jet: 'ThermoJet fast heater', coil: 'thermocoil', block: 'thermoblock', single: 'single boiler', hx: 'heat exchanger', dual: 'dual boiler' }, spec: { pf: 'portafilter', tank: 'tank', heat: 'heater', valve: 'three-way valve' }, grinder: 'built-in grinder', gauges: ['', 'pressure gauge', 'two pressure gauges'], autom: 'automatic milk frothing', grec: ['Seen by the user', 'Tried', 'May point to (not confirmed)', 'Why it stopped', 'Every check an owner can do is finished and it is not fixed. It needs a technician.', 'Where the user saw it', 'Added by the user'], guide: { ask: n => `Check ${n} · Look`, do: n => `Check ${n} · Try`, back: 'Go back one', over: 'Start over', seen: 'You saw it here', now: 'Checking now', at: 'Where it is: ', rough: 'Rough position on the drawing: ', roughly: ', rough position', out: ' (not on the drawing)', add: 'Noticed something else?', addph: 'For example: water under the machine', addb: 'Add', added: 'You added', drop: 'Remove this note', other: 'What you added sounds like a different problem. Opening it leaves this check:', danger: 'Smoke, burning smell, shock?', why: 'Why check this: ', all: 'This is a general step, not from the manual for this model.', some: 'Part of this step is general advice, not from the manual for this model.', page: n => /^§/.test(n) ? `, section ${n.slice(1)}` : `, p. ${n}` }, noload: 'The 3D model could not load. You can still choose a part here and search.', again: 'Try again', simple: 'Simpler 3D drawing: graphics acceleration is off in this browser. Restarting the browser usually helps.', rec: ['Repair Atlas check record', 'Part', 'Problem', 'Possible cause', 'Checked'] }
   };
   // How far the drawing is taken apart to begin with: enough to see and label the inner parts.
   const EX = 60;
-  const fresh = () => ({ step: 0, trail: [], notes: [], draft: '', skipped: [], passed: [], outcome: null });
-  let st = { cat: 'coffee', lang: 'en', brand: '', model: '', part: null, q: '', view: 'list', hits: [], id: null, step: 0, trail: [], spot: null, notes: [], draft: '', skipped: [], passed: [], outcome: null, ex: EX, xray: false }, scene3 = null, ctl = null, run = 0, specOpen = false;
+  const fresh = () => ({ step: 0, trail: [], notes: [], draft: '', skipped: [], passed: [], outcome: null, past: [] });
+  let st = { cat: 'coffee', lang: 'en', brand: '', model: '', part: null, q: '', view: 'list', hits: [], id: null, step: 0, trail: [], spot: null, notes: [], draft: '', skipped: [], passed: [], outcome: null, past: [], ex: EX, xray: false }, scene3 = null, ctl = null, run = 0, specOpen = false;
   // Web answers need Claude. Elsewhere the button is a plain search link.
   const WEB = !/[?&]web=off\b/.test(location.search), canAsk = () => WEB && !!(window.claude && window.claude.use);
   // The page's own version, written in when it is published (see .github/workflows/site.yml).
@@ -121,16 +121,22 @@
   const t = k => { const own = P().text[st.lang][k], all = T[st.lang][k]; return own && all && own.constructor === Object ? { ...all, ...own } : own ?? all; }, li = () => st.lang === 'zh' ? 0 : 1, pn = id => A().PARTS[id][li()], KB = () => A().kbFor(st.model), mod = () => A().modelOf(st.model), entry = () => KB().find(e => e.id === st.id);
   // Every way to an answer asks this first: search, parts, lists, back and the web lookup. True = the warning is on screen instead.
   const APIS = Object.fromEntries(Object.entries(PACKS).map(([c, p]) => [c, p.api]));
-  function stopped() {
-    commit(); const r = window.AtlasRisk.check(st.q, st.cat, APIS), hurt = M.hurt(M.plain(st.q)); if (!r && !hurt) return false;
+  // note = something added on the way through a check: only the rules may end a check that is under way.
+  function stopped(note) {
+    commit(); const r = window.AtlasRisk.check(st.q, st.cat, APIS), hurt = M.hurt(M.plain(st.q)), like = !r && !hurt && !note && st.cleared !== st.q ? likely(st.q) : null; if (!r && !hurt && !like) return false;
     if (st.auto) { st.part = null; st.auto = false; }
+    if (like) { halt(...like); st.like = true; return true; }
     if (r) halt(r.from, r.kind); else { halt(st.cat, null); st.view = 'none'; }
     return true;
   }
   // The small model (sense.js) only brings the danger choices forward. Without it, or if it fails, the page works by the rules alone.
-  const sensed = q => { try { return !!window.AtlasSense && window.AtlasSense.wary(q); } catch (e) { return false; } };
+  const bare = q => { const p = M.plain(q), t = M.tailpipe(p); return t === p ? q : t; };
+  const sensed = q => { try { return !!window.AtlasSense && window.AtlasSense.wary(bare(q), st.cat); } catch (e) { return false; } };
+  const dangerous = q => { try { return window.AtlasSense && q.trim() ? window.AtlasSense.score(bare(q), st.cat) : 0; } catch (e) { return NaN; } };
+  // When it is sure which danger is meant, that warning opens as a guess, and one press sets it aside. Returns what halt() needs, or null.
+  const AID = ['burn', 'poison', 'out', 'bleed'], likely = q => { try { const k = window.AtlasSense ? window.AtlasSense.kind(bare(q), st.cat) : null; return !k ? null : k === 'gen' || k === 'wet' && st.cat === 'car' ? [st.cat, null] : k === 'wet' ? ['coffee', k] : AID.includes(k) ? [st.cat, 'aid-' + k] : ['car', k]; } catch (e) { return null; } };
   // Danger ends everything else. What was seen so far is kept only as text for a technician, never to carry on from.
-  function halt(from, kind) { const log = st.id && inStep() ? { text: record(true), lang: st.lang } : null; stopWeb(); Object.assign(st, { view: 'danger', from, kind, log, hits: [], alt: null, id: null, wary: false, misfit: null }, fresh()); }
+  function halt(from, kind) { const log = st.id && inStep() ? { text: record(true), lang: st.lang } : null; stopWeb(); Object.assign(st, { view: 'danger', from, kind, log, like: false, hits: [], alt: null, id: null, wary: false, misfit: null }, fresh()); }
   const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props || {}); n.append(...kids.filter(k => k != null)); return n; };
   const no = id => partsOf(mod()).indexOf(id) + 1, circle = n => el('span', { className: 'no', textContent: n || '–', ariaHidden: 'true' }), inStep = () => ['entry', 'solved', 'hand'].includes(st.view), narrow = matchMedia('(max-width:980px)'), low = matchMedia('(max-width:980px),(max-height:900px)'); // low: the cause goes below the step, so the step itself is in sight
   const G = window.AtlasSteps, X = window.AtlasPics, F = window.AtlasFlows, L = window.AtlasLooks, flow = () => st.id ? F.flowOf(st.model, st.id, st.cat) : null, guided = () => inStep() && flow();
@@ -207,18 +213,36 @@
     const row = (id, name, full) => { const b = btn(name, () => { shut(true); setModel(id); }); b.setAttribute('aria-pressed', id === st.model); if (full) b.setAttribute('aria-label', full); return b; };
     const by = new Map(); for (const m of A().MODELS.slice().sort((a, b) => a.full.localeCompare(b.full))) by.set(m.brand, [...by.get(m.brand) || [], m]);
     const none = el('p', { className: 'soft', textContent: t('findno'), hidden: true }), any = row('', t('any'));
-    const groups = [...by].map(([brand, list]) => { const g = el('div', { className: 'brand', role: 'group', ariaLabel: brand }, el('b', { textContent: brand }), el('div', {}, ...list.map(m => row(m.id, m.full.slice(brand.length).trim(), m.full)))); g.find = [...g.querySelectorAll('button')].map((b, i) => [b, (list[i].full + ' ' + (ALIAS[brand] || '')).toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''), kindOf(list[i])]); return g; });
+    const groups = [...by].map(([brand, list]) => { const g = el('div', { className: 'brand', role: 'group', ariaLabel: brand }, el('b', { textContent: brand }), el('div', {}, ...list.map(m => row(m.id, m.full.slice(brand.length).trim(), m.full)))); g.find = [...g.querySelectorAll('button')].map((b, i) => [b, kindOf(list[i]), list[i]]); return g; });
+    // A name from the other section is offered as well, so nobody has to know which section to be in.
+    const far = el('div', { className: 'brand', role: 'group', hidden: true });
     // Different kinds of machine under one brand: the kinds can be picked first.
     const KINDS = st.cat === 'car' ? [['gas', '燃油', 'Gas'], ['hev', '混动', 'Hybrid'], ['ev', '纯电', 'Electric']] : [['semi', '带手柄', 'With a handle'], ['bean', '全自动', 'Fully automatic'], ['pod', '胶囊', 'Pods']]; let kind = '';
     const kinds = el('div', { className: 'kinds', role: 'group', ariaLabel: st.lang === 'zh' ? '类型' : 'Type' }, ...[['', '全部', 'All'], ...KINDS].map(k => { const b = btn(k[1 + li()], () => { kind = k[0]; kinds.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); narrowTo(); }); b.setAttribute('aria-pressed', !k[0]); return b; }));
-    const box = el('input', { type: 'search', placeholder: t('findm'), autocomplete: 'off', oninput: () => narrowTo(), onkeydown: e => { if (e.key === 'Enter' && !e.isComposing && box.value.trim()) { e.preventDefault(); const left = groups.flatMap(g => g.find).filter(([b]) => !b.hidden), said = box.value.toLowerCase().trim().split(/\s+/), b = left.find(([b]) => { const own = (b.ariaLabel || '').toLowerCase().split(/\s+/); return said.every(x => own.includes(x)); }) || left[0]; if (b) b[0].click(); } } }); // "GO" means the model called GO, not the first name with those letters in it
-    function narrowTo() {
-      const q = box.value.toLowerCase().split(/\s+/).map(w => w.replace(/[^\p{L}\p{N}]/gu, '')).filter(Boolean); let n = 0;
-      for (const g of groups) { let k = 0; for (const [b, w, own] of g.find) { b.hidden = !q.every(x => w.includes(x)) || !!kind && own !== kind; k += !b.hidden; } g.hidden = !k; n += k; }
-      any.hidden = !!q.length || !!kind; none.hidden = !!n;
+    const box = el('input', { type: 'search', placeholder: t('findm'), autocomplete: 'off', oninput: () => narrowTo(), onkeydown: e => { if (e.key === 'Enter' && !e.isComposing && box.value.trim()) { e.preventDefault(); enter(); } } });
+    const called = m => (m.full + ' ' + (ALIAS[m.brand] || '')).toLowerCase();
+    // What is typed has to begin where a word or a number of the name begins: "go" is the Profitec GO, not the end of "Durango".
+    const starts = (m, x) => { const parts = called(m).match(/\p{Script=Han}+|[a-z]+|\d+/gu); return parts.some((_, i) => parts.slice(i).join('').startsWith(x)); };
+    // Enter takes the only match, or the one with exactly this name. When several fit it moves to the list, and the reader picks.
+    function enter() {
+      const left = [...$('menu').querySelectorAll('.brand button')].filter(b => !b.hidden && !b.closest('[hidden]')), flat = s => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''), said = flat(box.value.replace(/\b(19|20)\d\d(?=\s)|(?<=\s)(19|20)\d\d\b/g, ''));
+      const b = left.length === 1 ? left[0] : left.find(b => { const full = b.ariaLabel || b.textContent, m = PACKS.car.api.MODELS.concat(PACKS.coffee.api.MODELS).find(m => m.full === full); return said === flat(full) || m && said === flat(full.slice(m.brand.length)); });
+      if (b) b.click(); else if (left[0]) left[0].focus();
     }
-    box.setAttribute('aria-label', t('findm')); $('menu').replaceChildren(box, kinds, any, ...groups, none);
+    function narrowTo() {
+      // The year is not part of a name. When the letters are not found as typed, the other names of a model count, and after that one slip in a word.
+      const all = box.value.toLowerCase().split(/\s+/).map(w => w.replace(/[^\p{L}\p{N}]/gu, '')).filter(Boolean), bare = all.filter(w => !/^(19|20)\d\d款?$/.test(w)), q = bare.length ? bare : all, gone = N.missing(box.value), named = N.find(box.value);
+      const near = m => { const own = called(m).split(/[^\p{L}\p{N}]+/u); return q.every(x => own.some(o => o.startsWith(x) || slip(x, o))); }, has = m => q.every(x => starts(m, x));
+      const some = f => groups.some(g => g.find.some(([, , m]) => f(m))), byName = m => named.some(x => x.cat === st.cat && x.id === m.id), fits = !q.length || some(has) ? has : some(byName) ? byName : gone ? () => false : near; let n = 0;
+      for (const g of groups) { let k = 0; for (const [b, own, m] of g.find) { b.hidden = !fits(m) || !!kind && own !== kind; k += !b.hidden; } g.hidden = !k; n += k; }
+      const c = Object.keys(PACKS).find(c => c !== st.cat), other = q.length && !some(fits) && !gone ? PACKS[c].api.MODELS.filter(m => named.some(x => x.cat === c && x.id === m.id) || has(m)).slice(0, 8) : [];
+      far.replaceChildren(el('b', { textContent: t('kinds')[c] }), el('div', {}, ...other.map(m => btn(m.full, () => { shut(true); switchTo(c, m.id); })))); far.hidden = !other.length;
+      any.hidden = !!(n || other.length) && (!!q.length || !!kind); none.hidden = !!(n || other.length); none.textContent = gone ? t('x').absent(gone) : t('findno');
+    }
+    box.setAttribute('aria-label', t('findm')); $('menu').replaceChildren(box, kinds, none, any, ...groups, far);
   }
+  // One letter wrong, missing, extra or swapped, in a word long enough for that to be a slip and not another name.
+  const slip = (a, b) => { if (Math.min(a.length, b.length) < 5 || Math.abs(a.length - b.length) > 1 || /\d/.test(a + b)) return false; let i = 0; while (i < a.length && a[i] === b[i]) i++; const x = a.slice(i), y = b.slice(i); return x.slice(1) === y.slice(1) || x.slice(1) === y || x === y.slice(1) || x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2); };
   function shut(back) { if ($('menu').hidden) return; $('menu').hidden = true; $('swap').setAttribute('aria-expanded', 'false'); if (back) $('swap').focus(); }
   let waiting = false; // a web lookup has been sent or is about to be
   function stopWeb() { run++; waiting = false; V.stop(); if (ctl) { ctl.abort(); ctl = null; } }
@@ -238,16 +262,16 @@
     let r = search(st.q, st.part, KB()), near = A().misfit ? A().misfit(st.q, st.model) : null; if (asis === 'keep' && near && near[5]) near = null; st.alt = null; st.loose = !!r.loose;
     // The question is about something this model does not have. Say so instead of guessing, and offer only what still fits the other words.
     // A question that names another kind of machine altogether (sixth item set) goes this way even when its words fit an answer here.
-    st.misfit = !r.hurt && (!r.hits.length || r.loose || near && near[5]) ? near : null;
+    st.misfit = !r.hurt && (!r.hits.length || r.loose || r.told || near && near[5]) ? near : null;
     st.wary = false; if (st.misfit) { if (!inStep()) keepView(0); Object.assign(st, fresh(), { id: null, hurt: false, loose: false, view: 'guess', hits: st.misfit[4] }); return; }
     // Nothing solid here: the question may belong to the other section.
     const open = !r.hits.length || r.loose;
     // The question names a part that only this section has, such as the engine: stay here.
     const named = M.read(st.q).set, has = p => Object.values(p.api.PARTS).some(n => [...M.read(n.join(' ')).set].some(x => /[A-Z]/.test(x) && named.has(x)));
-    const ours = PACKS[st.cat].api.OWN && PACKS[st.cat].api.OWN.test(M.plain(st.q)) || has(PACKS[st.cat]) && !Object.keys(PACKS).some(c => c !== st.cat && has(PACKS[c]));
+    const mineOnly = PACKS[st.cat].api.OWN && PACKS[st.cat].api.OWN.test(M.plain(st.q)) || has(PACKS[st.cat]) && !Object.keys(PACKS).some(c => c !== st.cat && has(PACKS[c]));
     for (const c in PACKS) if (c !== st.cat) {
       const o = PACKS[c].api.search(st.q, null, PACKS[c].api.kbFor(''));
-      const solid = o.hits.length && !o.loose;
+      const solid = o.hits.length && !o.loose, ours = mineOnly || r.like >= .45 && r.like >= (o.like || 0);   // said in almost these words about this section
       // Both sections answer, but the other one fits far better (a headlight asked about in the coffee section).
       if (!open && solid && !ours && o.hits[0].score >= 2 * r.hits[0].score) { st.alt = { cat: c, solid: true, ids: o.hits.slice(0, 3).map(h => h.e.id) }; r = { hits: [] }; break; }
       const near = solid ? o.hits : o.guess && o.guess.length ? o.guess : o.hits, mine = (r.hits[0] || (r.guess || [])[0] || { score: 0 }).score;
@@ -268,9 +292,9 @@
     const lead = st.view === 'choose' && !st.loose && F.flowOf(st.model, st.hits[0], st.cat), said = id => M.shared(st.q, KB().find(e => e.id === id), A().PARTS);
     if (lead && F.SORTS[st.hits[0]] && st.hits.slice(1).every(id => F.SORTS[st.hits[0]].includes(id) && said(id).every(w => said(st.hits[0]).includes(w)))) st.view = 'entry';
     st.untold = ['entry', 'choose'].includes(st.view) && !!st.q.trim() && (M.untold(st.q, r.hits.slice(0, 3).map(h => h.e)) && !asksOnly(r.hits[0].e) || sensed(st.q));
-    // A pedal and the car's speed in one question, or the words of an accident: close to a danger, so rule that out before opening an answer.
+    // A pedal and the car's speed in one question, the words of an accident, or a high score from the model: close to a danger, so rule that out before opening an answer.
     if ((st.view === 'guess' || st.view === 'choose' && st.loose) && sensed(st.q)) st.wary = true;
-    if (['entry', 'choose', 'guess'].includes(st.view) && (M.uneasy(st.q) || A().unsure && A().unsure(st.q))) { st.wary = true; if (st.view === 'entry') { st.view = 'choose'; st.hits = st.hits.slice(0, 3); } }
+    if (['entry', 'choose', 'guess'].includes(st.view) && (M.uneasy(st.q) || A().unsure && A().unsure(st.q) || st.cleared !== st.q && dangerous(st.q) >= .3)) { st.wary = true; if (st.view === 'entry') { st.view = 'choose'; st.hits = st.hits.slice(0, 3); } }
     if (st.view === 'entry') { st.id = st.hits[0]; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } }
   }
   // The question names a topic outright, such as a quote or a recall: words left over there are no sign of a hidden danger.
@@ -285,10 +309,24 @@
     return el('div', {}, el('h2', { textContent: t(st.alt.solid ? 'crosst' : 'crossg')[c] }), el('div', { className: 'pick' }, ...ids.map(id => kb.find(e => e.id === id)).filter(Boolean).map(e => el('button', { type: 'button', onclick: () => openAlt(c, e.id) }, shot(c, e.id), el('span', { className: 'name', textContent: e[st.lang][0] }), el('span', { className: 'where', textContent: api.PARTS[whereOf(e, m, api.partsOf(api.modelOf(m)))][li()] }))))); };
   function openEntry(id) { every = false; stopWeb(); if (guided() && take()) return showStop(); if (stopped()) return draw(); st.untold = false; if (!inStep()) keepView(0); st.id = id; st.apart = false; Object.assign(st, fresh()); st.view = 'entry'; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } draw(); }
 
+  // One check leads into another: what was seen, done and typed so far goes with it, and Back returns to the answer that led here.
+  function follow(id, trail = st.trail) {
+    const { notes, past, step, skipped, passed } = st, from = { id: st.id, trail, step, skipped, passed };
+    openEntry(id); if (st.view !== 'entry' || st.id !== id) return;
+    st.past = [...past, from]; st.notes = notes; known(); draw(); const s = document.querySelector('.step-card'); s && s.focus({ preventScroll: true });
+  }
+  // A question already answered in an earlier check is not asked again. Its answer can still be changed under "answers so far".
+  const known = () => { if (flow()) st.trail = F.fill(id => F.flowOf(st.model, id, st.cat), st.id, st.trail, st.past); };
+  // Back into an earlier check, with its answers up to number n.
+  function resume(i, n) {
+    const p = st.past[i]; Object.assign(st, { id: p.id, trail: p.trail.slice(0, n), step: p.step, skipped: p.skipped, passed: p.passed, past: st.past.slice(0, i), outcome: null, view: 'entry' }); views = [];
+    if (!entry().parts.includes(st.part)) { st.part = entry().parts[0]; st.auto = true; }
+  }
+
   // How a machine works, and what would change if something failed (works.js). What is simulated stays in st.work and never reaches a check or its record.
   const KS = () => st.cat === 'car' ? window.CarWorks : mod() && mod().bean ? window.AutoWorks : mod() && mod().pod ? window.PodWorks : window.AtlasWorks, V = window.AtlasWorksView, modes = () => KS().modesOf(st.model), modeName = m => ((KS().T || V.T)[st.lang]).modes[m];
   // Opened from inside a check, the check is put aside untouched and comes back exactly as it was: nothing tried here can change an answer.
-  const HELD = ['view', 'id', 'step', 'trail', 'notes', 'draft', 'skipped', 'passed', 'outcome', 'spot', 'part', 'auto', 'q', 'hits', 'loose', 'wary', 'untold', 'misfit', 'alt'];
+  const HELD = ['view', 'id', 'step', 'trail', 'notes', 'draft', 'skipped', 'passed', 'outcome', 'past', 'spot', 'part', 'auto', 'q', 'hits', 'loose', 'wary', 'untold', 'misfit', 'alt'];
   const hold = () => structuredClone(Object.fromEntries(HELD.map(k => [k, st[k] ?? null])));
   const modeFor = id => st.model ? modes().find(m => KS().faultsOf(st.model, m).some(f => KS().FAULTS[f].entry === id)) : null;
   function openWorks(mode) { if (guided() && take()) return showStop(); stopWeb(); const held = inStep() ? hold() : null, n = st.trail.length + 1; if (!held && stopped()) return draw(); endSolo(); if (held) { keepView('held'); Object.assign(st, { view: 'works', held, work: { mode, at: 0, fault: null } }); draw(); $('back').focus({ preventScroll: true }); $('scroll').scrollTop = 0; if (narrow.matches) reveal(); return; } st.held = null; const at = st.part ? KS().modeOf(st.model, mode).steps.findIndex(s => s.part === st.part) : 0; keepView(0); st.view = 'works'; st.work = { mode, at: Math.max(0, at), fault: null }; draw(); $('back').focus({ preventScroll: true }); $('scroll').scrollTop = 0; if (narrow.matches) reveal(); }
@@ -312,19 +350,30 @@
   const searchLink = () => el('a', { href: 'https://www.google.com/search?q=' + encodeURIComponent((mod() ? mod().full + ' ' : '') + P().query[li()] + (st.part ? pn(st.part) + ' ' : '') + st.q), target: '_blank', rel: 'noopener', textContent: t('open') });
   // From a plain list of steps the reader only says "next", so the record keeps what each step they finished asked them to do and leaves out its guesses, its "if" sentences and the advice to call someone.
   // A step counts only when the reader moved on from it. Opening a later one from the row of steps says nothing about those in between.
-  const plain = s => G.icon(s) !== 'call' && !/^(仍|还|都|如果|若|有|没有)/.test(s), went = e => st.passed.filter(i => plain(e.zh[2][i])).map(i => G.cut(e[st.lang][2][i])[0].all);
-  const left = (e, view) => e[st.lang][2].filter((_, i) => st.skipped.includes(i) || view === 'hand' && !st.passed.includes(i) && plain(e.zh[2][i]));
+  const plain = s => G.icon(s) !== 'call' && !/^(仍|还|都|如果|若|有|没有)/.test(s), went = (e, passed = st.passed) => passed.filter(i => plain(e.zh[2][i])).map(i => G.cut(e[st.lang][2][i])[0].all);
+  const left = (e, view, p = st) => e[st.lang][2].filter((_, i) => p.skipped.includes(i) || view === 'hand' && !p.passed.includes(i) && plain(e.zh[2][i]));
   const mark = (done, i = st.step) => { const by = (a, b) => a - b; st.passed = [...st.passed.filter(x => x !== i), ...(done ? [i] : [])].sort(by); st.skipped = [...st.skipped.filter(x => x !== i), ...(done === false ? [i] : [])].sort(by); };
   // The record of one check: what was seen, done, not done, and how it ended. Nothing is called fixed unless the reader said so.
-  function facts() {
-    const e = entry(), f = flow(), x = f ? F.facts(f, st.trail, li()) : null, line = ([q, a]) => q + ' ' + a;
-    return { e, f, seen: x ? x.seen.map(line) : [], tried: x ? x.tried.map(line) : went(e), skipped: x ? x.skipped : left(e, st.view), maybe: x ? x.maybe : '', until: x ? x.until : '' };
+  // One check may lead into another, and what came before counts as well: the earlier ones are in `past`, oldest first.
+  // What an earlier check only pointed to is left out, because its last answer led on to this one. Advice to stay safe is kept.
+  function gather(now, past = []) {
+    const line = ([q, a]) => q + ' ' + a, out = { seen: [], unsure: [], tried: [], skipped: [], maybe: '', until: '', src: [], from: null };
+    for (const p of [...past, now]) {
+      const e = KB().find(x => x.id === p.id), f = F.flowOf(st.model, p.id, st.cat), x = f ? F.facts(f, p.trail, li()) : null;
+      out.seen.push(...(x ? x.seen.map(line) : [])); out.unsure.push(...(x ? x.unsure.map(line) : [])); out.tried.push(...(x ? x.tried.map(line) : went(e, p.passed))); out.skipped.push(...(x ? x.skipped : left(e, p.view, p)));
+      out.maybe = x && x.maybe || ''; out.until = x && x.until || out.until; out.src.push(...(f ? F.sourcesOf(f) : e.src));
+      if (p !== now) out.from = [...(out.from || []), e[st.lang][0]];
+    }
+    out.src = [...new Set(out.src)]; return out;
   }
+  const facts = () => ({ e: entry(), f: flow(), ...gather(st, st.past) });
+  // The problem in the reader's own words, or else by name. A check that led on to others is named by all of them, first to last.
+  const problem = (q, e, from) => q.trim() || [...(from || []), e[st.lang][0]].join(t('x').then);
   function record(danger) {
     const x = facts(), r = t('rec'), c = st.lang === 'zh' ? '：' : ': ', g = t('grec'), w = t('x'), S = A().S, safe = s => Q.clean(s, QV.T[st.lang].rec.gone), block = (head, list) => list.length ? [head + c, ...list.map(s => '- ' + s)] : [];
     const result = danger ? w.result.unknown : st.view === 'solved' ? w.result[st.outcome || 'unknown'] : st.view === 'hand' ? w.result.still : w.result.unknown;
-    return [r[0], t('model') + c + (mod() ? mod().full : t('any')), r[2] + c + (safe(st.q.trim()) || x.e[st.lang][0]), ...(st.spot || !x.f ? [g[5] + c + pn(st.spot || st.part || x.e.parts[0])] : []), '', ...block(g[0], x.seen), ...block(x.f ? g[1] : w.went, x.tried), ...block(w.skipped, x.skipped), ...(x.maybe ? [g[2] + c + x.maybe] : []), ...(x.until ? [w.until + c + x.until] : []), ...block(g[6], st.notes.map(safe)),
-      QV.T[st.lang].k.result + c + result, ...(danger ? [g[3] + c + w.halted] : st.view === 'hand' ? [g[3] + c + (x.skipped.length ? w.gap : g[4])] : []), '', t('src') + c + (x.f ? F.sourcesOf(x.f) : x.e.src).map(k => S[k][0]).join(st.lang === 'zh' ? '；' : '; '), w.checked + ' ' + A().CHECKED + ' · Repair Atlas ' + w.version + ' ' + VERSION].join('\n');
+    return [r[0], t('model') + c + (mod() ? mod().full : t('any')), r[2] + c + (safe(st.q.trim()) || problem('', x.e, x.from)), ...(st.spot || !x.f ? [g[5] + c + pn(st.spot || st.part || x.e.parts[0])] : []), '', ...block(g[0], x.seen), ...block(w.unsure, x.unsure), ...block(x.f ? g[1] : w.went, x.tried), ...block(w.skipped, x.skipped), ...(x.maybe ? [g[2] + c + x.maybe] : []), ...(x.until ? [w.until + c + x.until] : []), ...block(g[6], st.notes.map(safe)),
+      QV.T[st.lang].k.result + c + result, ...(danger ? [g[3] + c + w.halted] : st.view === 'hand' ? [g[3] + c + (x.skipped.length ? w.gap : x.unsure.length ? w.vague : g[4])] : []), '', t('src') + c + x.src.map(k => S[k][0]).join(st.lang === 'zh' ? '；' : '; '), w.checked + ' ' + A().CHECKED + ' · Repair Atlas ' + w.version + ' ' + VERSION].join('\n');
   }
   const common = () => mod() && st.cat === 'coffee' ? [...new Set([...['noflow', 'gasketleak', 'under', 'steam', 'nopower', 'noheat', 'anocoffee', 'aweak', 'amilk', 'aleak', 'apower', 'alights', 'pnocoffee', 'ppartial', 'pwater', 'pgrounds', 'pleak', 'ppower', 'pcold'].filter(id => F.flowOf(st.model, id, st.cat)), ...mod().kb.map(e => e.id)])] : P().first.filter(id => KB().some(e => e.id === id)).concat(['charging', 'range', 'screen'].filter(id => mod() && mod().ev && KB().some(e => e.id === id)));
   const pic = (k, n) => { const s = svg(G.ICON[k], 24); s.setAttribute('width', n); s.setAttribute('height', n); s.setAttribute('stroke-width', n > 30 ? 1.6 : 1.9); return s; };
@@ -346,7 +395,7 @@
   function take() {
     const s = st.draft.trim(), q = st.q; st.draft = ''; if (!s) return false;
     for (const x of [[q, ...st.notes, s].filter(w => w.trim()).join('\n'), s]) {
-      st.q = x; if (!stopped()) continue;
+      st.q = x; if (!stopped(true)) continue;
       stopWeb(); $('q').value = x; return true;
     }
     st.q = q; if (!st.notes.includes(s)) st.notes.push(s); return false;
@@ -375,10 +424,10 @@
     const w = F.walk(f, st.trail); st.trail = w.trail;
     const n = f.nodes[w.at], d = n[st.lang], g = t('guide'), S = A().S, why = F.whyOf(f, w.at), list = n.list && KB().find(e => e.id === n.list);
     const HALT = { stop: 'wet', trip: 'trip', tow: 'tow', gas: 'fuel', danger: null };
-    const pick = b => pickTo([b[0], b[1], b[2], there(b[3])]), pickTo = a => a[3] in HALT ? () => { if (take()) showStop(); else { st.trail = [...st.trail, [w.at, a[0]]]; halt(st.cat, HALT[a[3]]); showStop(); } } : a[3].startsWith('goto:') ? () => { openEntry(a[3].slice(5)); const s = document.querySelector('.step-card'); s && s.focus({ preventScroll: true }); } : go(() => { keepView(st.trail.length + 1); st.trail = [...st.trail, [w.at, a[0]]]; if (['solved', 'hand'].includes(a[3])) st.view = a[3]; });
+    const pick = b => pickTo([b[0], b[1], b[2], there(b[3])]), pickTo = a => a[3] in HALT && !f.nodes[a[3]] ? () => { if (take()) showStop(); else { st.trail = [...st.trail, [w.at, a[0]]]; halt(st.cat, HALT[a[3]]); showStop(); } } : a[3].startsWith('goto:') ? () => follow(a[3].slice(5), [...st.trail, [w.at, a[0]]]) : go(() => { keepView(st.trail.length + 1); st.trail = [...st.trail, [w.at, a[0]]]; if (['solved', 'hand'].includes(a[3])) st.view = a[3]; else known(); });
     const goal = n.kind === 'do' && L.look(st.cat, seen(st.cat, st.id), true), out = away(), at = aimOf(n.part, n.list === 'jump'), shots = window.AtlasPairs.of(n, st.id);
     o.append(...[el('div', { className: 'step-card', tabIndex: -1 }, shots ? null : el('div', { className: 'show' + (goal ? ' two' : '') }, el('div', { className: 'pic', ariaHidden: 'true' }, el('template', { innerHTML: X.draw(n.pic, d[0]) }).content.firstChild), goal ? el('div', { className: 'pic goal', ariaHidden: 'true' }, shot(st.cat, st.id, true), el('b', { textContent: t('done') })) : null),
-        el('div', {}, el('p', { className: 'count' }, g[n.kind](st.trail.length + 1)), el('ul', { className: 'spots' }, ...[(out || shownAt() !== at) && el('li', { className: 'saw' }, seenAs(), el('b', {}, circle(no(shownAt())), pn(shownAt()))), el('li', {}, g.now, out ? el('b', { textContent: out[li()] + g.out }) : el('b', {}, circle(no(at)), pn(at)))].filter(Boolean)), marked('p', 'head', d[0]), rows(G.cut(d[1])), out ? null : whereIs(n.part, n.list === 'jump'))),
+        el('div', {}, el('p', { className: 'count' }, g[n.kind](asked() + 1)), el('ul', { className: 'spots' }, ...[(out || shownAt() !== at) && el('li', { className: 'saw' }, seenAs(), el('b', {}, circle(no(shownAt())), pn(shownAt()))), el('li', {}, g.now, out ? el('b', { textContent: out[li()] + g.out }) : el('b', {}, circle(no(at)), pn(at)))].filter(Boolean)), marked('p', 'head', d[0]), rows(G.cut(d[1])), out ? null : whereIs(n.part, n.list === 'jump'))),
       el('div', { className: 'chips act pickone' + (shots ? ' shots' : '') }, ...n.to.map(a => { const b = btn(a[1 + li()], pick(a)); if (shots) a[0] === 'unsure' ? b.className = 'wide' : b.prepend(drawn(X.draw(shots[a[0]], ''), 'shot')); return b; }), el('p', { className: 'short', textContent: t('legal2') })),
       F.canSkip(n) ? btn(F.SKIP[1 + li()], pick(F.answer(n, 'skip')), 'text skip') : null,
       // Why this part, though the problem shows somewhere else.
@@ -386,8 +435,8 @@
       // Say so when the reason does not come from this model's own maker.
       st.model && st.cat === 'coffee' && why.some(x => x.general) ? el('p', { className: 'soft general', textContent: g[why.every(x => x.general) ? 'all' : 'some'] }) : null,
       n.kind === 'ask' ? el('details', { className: 'all rest effect' }, el('summary', { textContent: t('x').effect }), el('ul', { className: 'rows' }, ...n.to.map(a => el('li', {}, el('span', {}, el('strong', { textContent: a[1 + li()] + (st.lang === 'zh' ? '：' : ': ') }), leads(f, a[3]))))), n.to.some(a => a[0] === 'unsure') ? el('p', { className: 'soft', textContent: t('x').same }) : null) : null,
-      st.trail.length ? answers(f, go) : null,
-      el('div', { className: 'chips' }, st.trail.length ? btn(g.back, back, 'text') : null, st.trail.length ? btn(g.over, go(() => { st.trail = []; }), 'text') : null, howBtn()),
+      st.trail.length || st.past.length ? answers(f, go) : null,
+      el('div', { className: 'chips' }, st.trail.length || st.past.length ? btn(g.back, back, 'text') : null, st.trail.length || st.past.length ? btn(g.over, go(() => { if (st.past.length) resume(0, 0); else st.trail = []; }), 'text') : null, howBtn()),
       addBox(),
       list ? el('details', { className: 'all rest', open: true }, el('summary', { textContent: list[st.lang][0] }), risks(list, entry()), el('ol', {}, ...(!list.fell && n.steps || list.zh[2].map((_, i) => i)).map((k, i) => el('li', {}, el('b', { textContent: i + 1 }), draws(list.zh[2][k], list.id), el('span', { textContent: list[st.lang][2][k] }))))) : null,
       glossary(L.words(st.cat, [...d, ...(list ? list[st.lang][2] : [])].join(' '), li(), mod() && kindOf(mod())))].filter(Boolean));
@@ -398,16 +447,19 @@
   const leads = (f, at) => { const to = there(at); const w = t('x'), n = f.nodes[to]; return n ? w.go + (st.lang === 'zh' ? '' : ' ') + pn(n.part) : to.startsWith('goto:') ? t('goto') + KB().find(e => e.id === to.slice(5))[st.lang][0] : w.to[to]; };
   // Every answer given so far. Changing one drops that answer and all that rested on it.
   function answers(f, go) {
-    const w = t('x'), given = F.walk(f, st.trail).trail;
-    return el('details', { className: 'all rest given' }, el('summary', { textContent: w.answers(given.length) }), el('ul', {}, ...given.map(([id, a], i) => { const n = f.nodes[id], q = n[st.lang][0], o = a === 'skip' ? F.SKIP : n.to.find(o => o[0] === a), b = btn(w.change, go(() => { st.trail = st.trail.slice(0, i); st.outcome = null; st.view = 'entry'; }), 'text'); b.setAttribute('aria-label', w.changeof(q)); return el('li', {}, el('span', {}, q + ' ', el('strong', { textContent: o[1 + li()] })), b); })));
+    const w = t('x'), given = [...st.past.map((p, i) => [F.flowOf(st.model, p.id, st.cat), p.trail, n => resume(i, n)]), [f, st.trail, n => { st.trail = st.trail.slice(0, n); st.outcome = null; st.view = 'entry'; }]]
+      .flatMap(([f, trail, to]) => f ? F.walk(f, trail).trail.map(([id, a, again], i) => again ? null : { n: f.nodes[id], a, to: () => to(i) }).filter(Boolean) : []);
+    return el('details', { className: 'all rest given' }, el('summary', { textContent: w.answers(given.length) }), el('ul', {}, ...given.map(({ n, a, to }) => { const q = n[st.lang][0], o = F.answer(n, a), b = btn(w.change, go(to), 'text'); b.setAttribute('aria-label', w.changeof(q)); return el('li', {}, el('span', {}, q + ' ', el('strong', { textContent: o[1 + li()] })), b); })));
   }
+  // How many answers the reader has given so far, over every check that led here.
+  const asked = () => [...st.past.map(p => p.trail), st.trail].flat().filter(a => !a[2]).length;
   const howBtn = () => { const m = modeFor(st.id); return m ? btn(t('x').how, () => openWorks(m), 'text how') : null; };
   // A leak or slow loss of air can seem gone and come back, so only these offer to wait and see.
   const SLOW = ['gasketleak', 'wanddrip', 'groupdrip', 'traywater', 'under', 'leaks', 'coolantlow', 'oilcheck', 'tpms'];
   // The end of a check. Only the reader can say that the problem is gone; the page never says it first.
   function verify(o, f, go, undo) {
     const w = t('x'), d = entry()[st.lang], last = f ? F.facts(f, st.trail, li()).tried.slice(-1)[0][0] : d[2][st.step];
-    const still = go(() => { st.outcome = null; if (f) { const [id] = st.trail[st.trail.length - 1], other = f.nodes[id].to.find(a => a[3] !== 'solved'); st.trail = [...st.trail.slice(0, -1), [id, other[0]]]; st.view = other[3] === 'hand' ? 'hand' : 'entry'; } else if (st.step + 1 < d[2].length) { st.step++; st.view = 'entry'; } else st.view = 'hand'; });
+    const still = go(() => { st.outcome = null; if (f) { const [id] = st.trail[st.trail.length - 1], other = F.unsolved(f, f.nodes[id]); st.trail = [...st.trail.slice(0, -1), ...(other ? [[id, other[0]]] : [])]; st.view = other && other[3] === 'hand' ? 'hand' : 'entry'; known(); } else if (st.step + 1 < d[2].length) { st.step++; st.view = 'entry'; } else st.view = 'hand'; });
     // The reader has just pressed "that fixed it" (or "it flows now"), so it is not asked a second time. Changing one's mind is one click.
     st.outcome = st.outcome || 'fixed'; const sure = st.outcome === 'fixed', end = (k, s, f) => { const b = btn(s, f); b.dataset.end = k; return b; }, set = k => go(() => { st.outcome = k; });
     o.append(el('div', { className: 'step-card verify', tabIndex: -1 }, el('p', { className: 'head', role: 'status', textContent: sure ? t('solved') : w.result.unknown }), el('p', { textContent: sure ? last : w.wait })), el('div', { className: 'chips' }, ...[end('still', w.notyet, still), !sure ? end('fixed', w.sure, set('fixed')) : SLOW.includes(st.id) && end('unknown', w.later, set('unknown'))].filter(Boolean)), ...recordBox());
@@ -425,7 +477,7 @@
   }
   // The reader named another model than the one selected: say so before any number is read.
   function modelNote() {
-    const w = t('x'), m = st.q.trim() ? M.mentions(st.q, Object.fromEntries(Object.entries(PACKS).map(([c, p]) => [c, p.api.MODELS]))) : null, now = mod() ? mod().full : w.none; if (!m || m.id === st.model && m.cat === st.cat) return null;
+    const w = t('x'), gone = N.missing(st.q), m = gone ? { other: gone } : st.q.trim() ? M.mentions(st.q, Object.fromEntries(Object.entries(PACKS).map(([c, p]) => [c, p.api.MODELS]))) : null, now = mod() ? mod().full : w.none; if (!m || m.id === st.model && m.cat === st.cat) return null;
     if (m.other) return el('div', { className: 'other', role: 'note' }, el('p', { textContent: w.missing(m.other, now) }));
     const to = PACKS[m.cat].api.modelOf(m.id); return el('div', { className: 'other', role: 'note' }, el('p', { textContent: w.other(to.full, now) }), btn(w.swap(to.full), () => { if (guided() && take()) return showStop(); const q = st.q; if (m.cat !== st.cat) setCat(m.cat); st.q = $('q').value = q; setModel(m.id); }));
   }
@@ -443,16 +495,16 @@
   const Q = window.AtlasDecide, QV = window.AtlasDecideView, decs = {}, STORE = 'atlas-records'; let dropped = null;
   const saved = () => { try { const v = JSON.parse(localStorage.getItem(STORE)); return Array.isArray(v) ? v.filter(r => r && r.d && r.facts && PACKS[r.cat]) : []; } catch (x) { return []; } }, store = v => { try { localStorage.setItem(STORE, JSON.stringify(v.slice(0, 20))); return true; } catch (x) { return false; } };
   // What the reader did up to now, in the words of this language.
-  function decideFacts(id, view, step, trail, notes, spot, q) {
-    const e = id && KB().find(x => x.id === id), f = e ? F.flowOf(st.model, id, st.cat) : null, x = f ? F.facts(f, trail, li()) : null, line = ([a, b]) => a + ' ' + b, S = A().S;
-    const end = view === 'solved' ? st.outcome || 'unknown' : view === 'hand' ? 'still' : '', skips = x ? x.skipped : e ? left(e, view) : [];
-    return { skipped: skips, result: end ? t('x').result[end] : '', stop: view === 'hand' ? skips.length ? t('x').gap : t('grec')[4] : '', checked: A().CHECKED, entry: !!e, pro: !!(e && e.pro), done: view === 'hand' && !skips.length, problem: q.trim(), where: spot ? pn(spot) : '', seen: [...(x ? x.seen.map(line) : []), ...notes], tried: x ? x.tried.map(line) : e ? went(e) : [], maybe: x && x.maybe || '', until: x && x.until || '', src: e ? (f ? F.sourcesOf(f) : e.src).map(k => S[k]) : [] };
+  function decideFacts(id, v) {
+    const { view, notes, spot, q } = v, e = id && KB().find(x => x.id === id), x = e ? gather({ ...v, id }, v.past) : { seen: [], unsure: [], tried: [], skipped: [], src: [] };
+    const end = view === 'solved' ? st.outcome || 'unknown' : view === 'hand' ? 'still' : '', skips = x.skipped;
+    return { skipped: skips, result: end ? t('x').result[end] : '', stop: view === 'hand' ? skips.length ? t('x').gap : x.unsure.length ? t('x').vague : t('grec')[4] : '', checked: A().CHECKED, entry: !!e, pro: !!(e && e.pro), done: view === 'hand' && !skips.length, problem: e ? problem(q, e, x.from) : q.trim(), where: spot ? pn(spot) : '', seen: [...x.seen, ...notes], unsure: x.unsure, tried: x.tried, maybe: x.maybe || '', until: x.until || '', src: x.src.map(k => A().S[k]) };
   }
   function openDecide(page) {
     stopWeb(); if (guided() && take()) return showStop(); if (stopped()) return draw();
     endSolo(); const id = inStep() ? st.id : null, key = [st.cat, st.model, id].join('/');
     const d = decs[key] = decs[key] || Q.blank(); d.page = page || 'compare';
-    st.dec = { d, id, from: { view: st.view, step: st.step, trail: st.trail, notes: st.notes, spot: st.spot, q: st.q, part: st.part, auto: st.auto, id: st.id, hits: st.hits } };
+    st.dec = { d, id, from: { view: st.view, step: st.step, trail: st.trail, notes: st.notes, skipped: st.skipped, passed: st.passed, past: st.past, spot: st.spot, q: st.q, part: st.part, auto: st.auto, id: st.id, hits: st.hits } };
     st.view = 'decide'; draw(); $('back').focus({ preventScroll: true }); $('scroll').scrollTop = 0; if (narrow.matches) reveal();
   }
   function closeDecide() { const v = st.dec.from; st.dec = null; Object.assign(st, v); draw(); const b = $('out').querySelector('.dc-help button'); b && b.focus({ preventScroll: true }); }
@@ -463,7 +515,7 @@
     st.view = 'decide'; draw(); $('back').focus({ preventScroll: true }); $('scroll').scrollTop = 0; if (narrow.matches) reveal();
   }
   function drawDecide(o) {
-    const c = st.dec, v = c.from, e = c.id && KB().find(x => x.id === c.id), facts = c.old ? c.old.facts : decideFacts(c.id, v.view, v.step, v.trail, v.notes, v.spot, v.q);
+    const c = st.dec, v = c.from, e = c.id && KB().find(x => x.id === c.id), facts = c.old ? c.old.facts : decideFacts(c.id, v);
     QV.draw(o, { lang: st.lang, cat: st.cat, model: mod(), machine: mod() ? mod().full : t('anyt'), title: e ? e[st.lang][0] : '', d: c.d, facts, el, svg, back: closeDecide,
       steps: () => { if (c.old && c.id) { st.dec = null; st.view = 'list'; openEntry(c.id); } else closeDecide(); },
       risk: s => M.hurt(M.plain(s)) ? { hurt: true, q: s } : window.AtlasRisk.check(s, st.cat, APIS),
@@ -486,7 +538,7 @@
   const firstBox = small => el('div', { className: small ? 'first small' + (sensed(st.q) ? '' : ' line') : 'first' }, el('p', { textContent: t('firstq') }), el('div', { className: 'chips' }, ...[...(small ? [] : [[t('injury'), 'injury']]), ...t('first')].map(([name, kind]) => btn(name, () => { halt(st.cat, kind); showStop(); }))));
   // On an ordinary question the same choices fold into one line. CALM is well below the score at which the model calls a question a danger;
   // without the model they stay open.
-  const CALM = .1, calm = q => { try { return !!window.AtlasSense && !!q.trim() && window.AtlasSense.score(q) < CALM; } catch (e) { return false; } };
+  const CALM = .03, calm = q => !!window.AtlasSense && !!q.trim() && dangerous(q) < CALM;
   const foldBox = () => calm(st.q) ? el('details', { className: 'every folded' }, el('summary', { textContent: t('foldq') }), firstBox()) : firstBox();
   // Things worth having but not needed to act go behind one line. What was opened stays open while the page is used.
   const opened = {};
@@ -503,7 +555,7 @@
   function whole(e, d) {
     const x = (e.info.length ? e.info : []).find(q => q[0].test(M.tidy(st.q))), at = x ? x[1] : -1, zh = e.zh[2];
     return [el('div', { className: 'step-card full', tabIndex: -1 }, marked('p', 'head', at < 0 ? d[1] : d[2][at])),
-      el('ol', { className: 'full' }, ...d[2].map((s, i) => { if (i === at) return null; const [first, ...more] = G.cut(s), to = L.next(st.cat, zh[i], e.id, id => KB().some(k => k.id === id)), toE = to && KB().find(k => k.id === to), up = x => first.tag ? x[0].toUpperCase() + x.slice(1) : x; return el('li', {}, draws(zh[i], e.id), el('div', {}, first.tag ? el('b', { className: 'when', textContent: first.tag }) : null, marked('p', '', up([first.text, ...more.map(m => m.all || m.text)].join(st.lang === 'zh' ? '' : ' '))), toE ? btn(t('goto') + toE[st.lang][0], () => openEntry(to), 'goto') : null)); }).filter(Boolean))];
+      el('ol', { className: 'full' }, ...d[2].map((s, i) => { if (i === at) return null; const [first, ...more] = G.cut(s), to = L.next(st.cat, zh[i], e.id, id => KB().some(k => k.id === id)), toE = to && KB().find(k => k.id === to), up = x => first.tag ? x[0].toUpperCase() + x.slice(1) : x; return el('li', {}, draws(zh[i], e.id), el('div', {}, first.tag ? el('b', { className: 'when', textContent: first.tag }) : null, marked('p', '', up([first.text, ...more.map(m => m.all || m.text)].join(st.lang === 'zh' ? '' : ' '))), toE ? btn(t('goto') + toE[st.lang][0], () => follow(to), 'goto') : null)); }).filter(Boolean))];
   }
   // "Can I still drive it?" and "what does it cost?" get a short reply of their own, right under the question, and only when they were asked.
   function askedLine(e) {
@@ -543,7 +595,9 @@
     if (every && ['list', 'choose', 'guess', 'none', 'need'].includes(st.view)) return o.append(problems());
     if (st.view === 'danger') {
       if (st.kind === 'injury') return o.append(el('div', { className: 'warn', role: 'alert' }, el('h2', { textContent: t('injuryq') }), el('div', { className: 'chips' }, ...t('injuries').map(([name, k]) => btn(name, () => { st.kind = 'aid-' + k; showStop(); })))));
-      const aid = /^aid-/.test(st.kind || '') && st.kind.slice(4); o.append(...(aid ? [aidBox('', aid)] : M.hurt(M.plain(st.q)) === 'shock' ? [aidBox(st.q)] : [aidBox(st.q), warnBox(st.from, st.kind)]).filter(Boolean)); if (st.log) o.append(el('details', { className: 'all rest' }, el('summary', { textContent: t('x').note }), el('div', { className: 'ans', textContent: st.log.text }))); return;
+      const aid = /^aid-/.test(st.kind || '') && st.kind.slice(4); o.append(...(aid ? [aidBox('', aid)] : M.hurt(M.plain(st.q)) === 'shock' ? [aidBox(st.q)] : [aidBox(st.q), warnBox(st.from, st.kind)]).filter(Boolean)); if (st.log) o.append(el('details', { className: 'all rest' }, el('summary', { textContent: t('x').note }), el('div', { className: 'ans', textContent: st.log.text })));
+      if (st.like) o.append(el('div', { className: 'chips unlike' }, el('p', { className: 'soft', textContent: t('like') }), btn(t('notlike'), () => { st.cleared = st.q; lookup(); draw(); $('scroll').scrollTop = 0; })));
+      return;
     }
     if (st.view === 'decide') return drawDecide(o);
     if (st.view === 'none' && aidBox(st.q)) return o.append(aidBox(st.q));
@@ -582,16 +636,16 @@
       const f = flow(), go = f => () => { if (guided() && take()) return showStop(); f(); draw(); const s = document.querySelector('.step-card') || $('back'); s && s.focus({ preventScroll: true }); if (narrow.matches) { if (s && s.id !== 'back') s.scrollIntoView({ block: 'center' }); return; }
         // On a computer the answers stay at the bottom of the panel. Start at the top, and move on only if they would cover the question.
         $('scroll').scrollTop = 0; fitStep(); const bar = $('out').querySelector('.act'); if (bar && s.getBoundingClientRect().bottom > bar.getBoundingClientRect().top) s.scrollIntoView({ block: 'start' }); };
-      const stepBack = () => { const n = st.trail.length; go(() => { st.trail = st.trail.slice(0, -1); st.outcome = null; st.view = 'entry'; })(); if (guided()) backView(n); };
+      const stepBack = () => { let n = st.trail.length; while (n && st.trail[n - 1][2]) n--; go(() => { if (!n && st.past.length) { const p = st.past[st.past.length - 1]; resume(st.past.length - 1, F.flowOf(st.model, p.id, st.cat) ? -1 : undefined); return; } st.trail = st.trail.slice(0, Math.max(0, n - 1)); st.outcome = null; st.view = 'entry'; })(); if (guided()) backView(n); };
       const undo = () => btn(t('guide').back, f ? stepBack : go(() => { mark(); st.outcome = null; st.view = 'entry'; }), 'text');
       if (st.view === 'solved') verify(o, f, go, undo);
       else if (st.view === 'hand') {
         // What the answers point to, and "do not start it" when that is the advice, comes before anything else.
-        const x = f ? F.facts(f, st.trail, li()) : {}, box = (head, s) => s ? el('div', { className: 'found' }, el('p', { className: 'soft', textContent: head }), rows(G.cut(s[0].toUpperCase() + s.slice(1)))) : '';
+        const x = facts(), box = (head, s) => s ? el('div', { className: 'found' }, el('p', { className: 'soft', textContent: head }), rows(G.cut(s[0].toUpperCase() + s.slice(1)))) : '';
         o.append(el('p', {}, el('b', { textContent: t('hand') })), box(t('x').until, x.until), box(t('grec')[2], x.maybe), el('p', { textContent: t('handt') }), el('div', { className: 'chips dc-help' }, btn(QV.T[st.lang].openit, () => openDecide(), 'go')), ...recordBox(), f ? answers(f, go) : '', el('div', { className: 'chips' }, btn(t('again'), restart), undo() || ''));
       } else {
         const w = risks(e); if (w) o.append(w);
-        if (f) drawGuide(o, f, go, stepBack); else if (e.info) o.append(...whole(e, d)); else {
+        if (f) drawGuide(o, f, go, stepBack); else if (e.info) o.append(...[...whole(e, d), st.past.length ? el('div', { className: 'chips' }, btn(t('guide').back, stepBack, 'text')) : null].filter(Boolean)); else {
         const zh = e.zh[2], [first, ...more] = G.cut(d[2][st.step]), kind = G.icon(zh[st.step]), on = st.show;
         const all = el('details', { className: 'all rest', open: st.all, ontoggle: x => { st.all = x.target.open; } }, el('summary', { textContent: t('allst') }), el('ol', {}, ...d[2].map((s, i) => el('li', { className: i === st.step ? 'at' : '' }, el('b', { textContent: i + 1 }), draws(zh[i], e.id), el('span', { textContent: s })))));
         const seq = SEQ.includes(e.id), doing = st.step + 1 < n && seq, goal = kind !== 'call' && L.right(st.cat, seen(st.cat, e.id), li()), goalw = t(seq || HOWTO.includes(e.id) ? 'rightw' : 'done'), to = L.next(st.cat, zh[st.step], e.id, id => KB().some(x => x.id === id)), toE = to && KB().find(x => x.id === to), terms = L.words(st.cat, d[2][st.step] + (st.step ? '' : ' ' + d[1]), li(), mod() && kindOf(mod()));
@@ -599,8 +653,8 @@
         o.append(...[el('ol', { id: 'rail' }, ...zh.map((s, i) => { const b = btn('', go(() => { st.step = i; })); b.append(pic(i !== st.step && st.passed.includes(i) ? 'done' : G.icon(s), 20)); b.setAttribute('aria-label', t('stepn')(i + 1, n)); if (i === st.step) b.setAttribute('aria-current', 'step'); return el('li', { className: i === st.step ? 'now' : st.passed.includes(i) ? 'was' : '' }, b); })),
           el('div', { className: 'step-card', tabIndex: -1 }, el('div', { className: 'show' + (goal ? ' two' : '') }, el('div', { className: 'pic ' + kind, ariaHidden: 'true' }, draws(zh[st.step], e.id)), goal ? el('div', { className: 'pic goal', ariaHidden: 'true' }, shot(st.cat, e.id, true), el('b', { textContent: goalw })) : null),
             el('div', {}, el('p', { className: 'count' }, t('stepn')(st.step + 1, n), on ? el('span', { className: 'at-part' }, circle(no(on)), pn(on)) : null), first.tag ? el('span', { className: 'when', textContent: first.tag }) : null, marked('p', 'head', first.text), more.length ? rows(more) : null, whereIs(st.id === 'jump' ? !st.step && 'battery' : on || !st.step && st.part, st.id === 'jump'),
-              goal ? el('p', { className: 'goalt' }, pic('ok', 20), el('span', {}, el('b', { textContent: goalw + (st.lang === 'zh' ? '：' : ': ') }), goal)) : null, toE ? btn(t('goto') + toE[st.lang][0], () => openEntry(to), 'goto') : null)),
-          el('div', { className: 'chips act' }, btn(t('ok'), go(() => { mark(true); st.view = 'solved'; }), doing ? 'fixed' : 'go'), next, st.step ? btn(t('back'), go(() => { st.step--; mark(); }), 'text') : null, el('p', { className: 'short', textContent: t('legal2') })),
+              goal ? el('p', { className: 'goalt' }, pic('ok', 20), el('span', {}, el('b', { textContent: goalw + (st.lang === 'zh' ? '：' : ': ') }), goal)) : null, toE ? btn(t('goto') + toE[st.lang][0], () => follow(to), 'goto') : null)),
+          el('div', { className: 'chips act' }, btn(t('ok'), go(() => { mark(true); st.view = 'solved'; }), doing ? 'fixed' : 'go'), next, st.step ? btn(t('back'), go(() => { st.step--; mark(); }), 'text') : st.past.length ? btn(t('back'), stepBack, 'text') : null, el('p', { className: 'short', textContent: t('legal2') })),
           skip, howBtn(),
           st.step + 1 < n && !doing ? el('p', { className: 'soft upnext', textContent: t('upnext') + G.cut(d[2][st.step + 1])[0].all }) : null,
           glossary(terms),
@@ -664,7 +718,10 @@
     } catch (x) { if (me === run) fallback('weberr'); }
   }
 
+  // The search learns its sentences while the page is idle, so that the first question does not wait for it (match.js, likely).
+  let warming = 0; const warm = () => { clearTimeout(warming); warming = setTimeout(() => (window.requestIdleCallback || setTimeout)(() => { try { M.likely('', KB(), A().PARTS); } catch (e) { /* the search does it then */ } }), 600); };
   function draw() {
+    warm();
     // Steps, or a part outside what is shown alone, bring the whole machine back.
     if (alone && (inStep() || (alone.key === 'part' ? !st.part : st.part && !alone.ids.includes(st.part)))) endSolo();
     document.documentElement.lang = st.lang === 'zh' ? 'zh-CN' : 'en';
@@ -708,7 +765,7 @@
       if (inStep() && !to.id && to.cat === st.cat && to.model === st.model) return leave();
       if (guided() && take()) return showStop();
       if (to.cat !== st.cat || to.model !== st.model) { $('q').value = st.q = ''; st.view = 'list'; st.id = null; setCat(to.cat); if (to.model !== st.model) setModel(to.model); }
-      if (to.id) openEntry(to.id); else draw();
+      const p = inStep() && to.id && st.past[st.past.length - 1]; if (p && p.id === to.id && to.model === st.model) { resume(st.past.length - 1, F.flowOf(st.model, p.id, st.cat) ? -1 : undefined); draw(); } else if (to.id) openEntry(to.id); else draw();
     } finally { route(); going = false; }
   }
   window.addEventListener('popstate', visit); window.addEventListener('hashchange', visit);
