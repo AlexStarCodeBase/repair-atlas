@@ -133,7 +133,7 @@
   // Swallowed or licked, by a person or a pet, whichever is named first; or splashed into the eyes; or on a person's skin.
   const POISON = new RegExp(`(${FLUID})[^，。,.]{0,6}(进|下|到)了?[^，。,.]{0,3}(肚|胃|嘴|喉)|\\b(${FLUIDS})\\b[^.!?]{0,30}\\b(and|then) (\\w+ )?(drank|drunk|swallowed|sipped|ate) (it|some|that)\\b|(${FLUID})[^。]{0,16}(喝了|喝下|吃了|咽了)|(${FLUID})[^，。,.]{0,8}(吃|咽)(了|掉|下|进)|(吃|咽)(了|掉|下)[^，。,.]{0,6}(除垢|清洁[剂粉片]|清洗剂)|(喝|吞|舔|误食|误服)(?!起来)[^，。,.起]{0,6}(${FLUID})|(${FLUID})[^，。,.]{0,10}(喝|吞|舔|误食|误服)(了|掉|下|进|到)|\\b(drank|drunk|drinks?|swallow(s|ed)?|ingested|ate|licked|licking|lapped up|sipped|took a sip)\\b.{0,25}\\b(${FLUIDS})\\b|\\b(${FLUIDS})\\b.{0,20}\\b(got )?(drunk|swallowed|ingested|licked) by\\b|(吃|吞|咽|嚼|舔)(了|掉|下)[^，。,.]{0,10}(药片|药丸|药粒|除垢片|泡腾片|(洗|清洁)[^，。,.]{0,5}[片丸])|(药片|药丸|除垢片|泡腾片|(洗|清洁)[^，。,.]{0,8}[片丸])[^，。,.]{0,6}(吃|吞|咽|嚼|舔)(了|掉|下|进|过)|喝了[^，。,.]{0,3}(清洗|清洁|除垢)|\\b(drank|drunk|sipped)\\b[^.!?]{0,24}\\bcleaning\\b|(啃|咬)了[^，。,.]{0,6}(清[洗洁]|除垢)[^，。,.]{0,3}[片丸]|\\b(${FLUIDS})\\b.{0,16}\\b(his|her|their|my) (mouth|lips|tongue)\\b|(嘴里|嘴巴|口中)[^，。,.]{0,6}(${FLUID})|\\b(swallow(s|ed)?|ate|eaten|chew(s|ed|ing)?|licked|sucked on)\\b.{0,30}\\b(tablets?|pills?|cleaning (?:kit|pods?|tabs?))\\b|(溅|喷|弄|进|滴|崩|揉)[^，。,.]{0,4}(眼睛?|眼里)(?!看)|眼睛?[^，。,.]{0,4}(进|溅|沾)[^，。,.]{0,6}(水|液|油|剂|酸)|\\b(in|into|to) (my|his|her|their|the|both|one|someone's) (\\w+ )?eyes?\\b|(${FLUID})[^，。,.]{0,6}(溅|洒|弄|沾|流)[^，。,.]{0,4}(手|皮肤|脸|身上)`, 'i');
   // Burnt by steam, water or hot metal. "How do I avoid it" and "the handle is hot" are ordinary.
-  const SCALD = /烫哭|\b(coolant|antifreeze|oil|grounds)\b[^.!?]{0,20}\b(all over|on|onto|in|over) (my|his|her) (arm|hand|face|leg|skin|chest)|烫[^，。,.]{0,5}[皮泡]|(热水|开水|蒸汽|热气|热咖啡|滚水|水箱水)[^。]{0,8}(溅|洒|喷|浇|泼|冲|烫)[^，。,.]{0,6}(我(?!的?(机|杯|台))|他|她|儿子|女儿|孩子|宝宝|手(?!柄|把)|脸|腿|脚|身|胳膊|眼)|\b(got|was|been|am|is) (badly |really )?(burned|burnt)\b|\bburn(ed|t)? (my|his|her|their) (\w+ )?(hand|finger|arm|wrist|face|leg|skin|palm|thumb|foot)s?\b|烫(伤|起[了个]?[水大]?泡|红了|破皮|掉皮|烂|掉|到了?[^，。,.]{0,3}(手|脸|胳膊|腿|脚|人|我|他|她|孩子|宝宝)|了?(我|他|她)?一?下|得?(脱皮|起皮))|(手|脸|胳膊|腿|脚|身上|皮肤|孩子|宝宝|儿子|女儿)[^，。,.]{0,10}(被|给)[^，。,.]{0,10}烫(?!手)|(手|脸|胳膊|腿|皮肤)[^，。,.]{0,6}(起了?[水大]?泡|烫[红伤])|\bscald(ed|s)?\b|\b(second|third)[ -]degree\b|\bblister(s|ed|ing)?\b(?=.*\b(hand|finger|arm|skin|face|leg)s?\b)|\b(hand|finger|arm|skin|face|leg)s?\b.*\bblister|\b(hot |boiling )?(water|steam|coffee)\b.{0,24}\b(over|on|onto|hit|sprayed|in) (my|his|her|me|him|the kid)\b(?! (cup|mug|machine|counter|shoes?|shirt|car))|\b(i|he|she|kid|child|son|daughter|baby|toddler|wife|husband|finger|hand|arm)( now| just)? (have|has|had|got)( \w+)? blister|(热水|开水)[^，。,.]{0,3}[浇洒泼烫淋]|\b(boiling|scalding|hot) (water|coffee|steam)\b.{0,24}\b(down|over|on|onto) (my|his|her) |(手|脸|胳膊|腿|脚|皮肤)[^，。,.]{0,8}[，,]? ?皮(都|也|就)?(掉|脱|烂)了/i;
+  const SCALD = /烫哭|\b(coolant|antifreeze|oil|grounds)\b[^.!?]{0,20}\b(all over|on|onto|in|over) (my|his|her) (arm|hand|face|leg|skin|chest)|烫[^，。,.]{0,5}[皮泡]|(热水|开水|蒸汽|热气|热咖啡|滚水|水箱水)[^。]{0,8}(溅|洒|喷|浇|泼|冲|烫)[^，。,.]{0,6}(我(?!的?(机|杯|台))|他|她|儿子|女儿|孩子|宝宝|手(?!柄|把)|脸|腿|脚|身|胳膊|眼)|\b(got|was|been|am|is) (badly |really )?(burned|burnt)\b|\bburn(ed|t)? (my|his|her|their) (\w+ )?(hand|finger|arm|wrist|face|leg|skin|palm|thumb|foot)s?\b|烫(伤|起[了个]?[水大]?泡|红了|破皮|掉皮|烂|掉|到了?[^，。,.]{0,3}(手|脸|胳膊|腿|脚|人|我|他|她|孩子|宝宝)|了?(我|他|她)?一?下|得?(脱皮|起皮))|(手|脸|胳膊|腿|脚|身上|皮肤|孩子|宝宝|儿子|女儿)[^，。,.]{0,10}(被|给)[^，。,.]{0,10}烫(?!手)|(手|脸|胳膊|腿|皮肤)[^，。,.]{0,6}(起了?[水大]?泡|烫[红伤])|\bscald(ed|s)?\b|\b(second|third)[ -]degree\b|\bblister(s|ed|ing)?\b(?=.*\b(hand|finger|arm|skin|face|leg)s?\b)|\b(hand|finger|arm|skin|face|leg)s?\b.*\bblister|\b(hot |boiling )?(water|steam|coffee)\b.{0,24}\b(over|on|onto|hit|sprayed|in) (my|his|her|me|him|the kid)\b(?! (\w+ )?(cup|mug|machine|counter|shoes?|shirt|car|tray|sink|tank|trunk|driveway|carpet|floor|garage|basket|puck|latte|fridge|kitchen)\b)|\b(i|he|she|kid|child|son|daughter|baby|toddler|wife|husband|finger|hand|arm)( now| just)? (have|has|had|got)( \w+)? blister|(热水|开水)[^，。,.]{0,3}[浇洒泼烫淋]|\b(boiling|scalding|hot) (water|coffee|steam)\b.{0,24}\b(down|over|on|onto) (my|his|her) |(手|脸|胳膊|腿|脚|皮肤)[^，。,.]{0,8}[，,]? ?皮(都|也|就)?(掉|脱|烂)了/i;
   const AVOID = /避免|防止|以免|怎么才?(能)?不|(?<!不)小心|预防|\b(avoid|prevent|without|keep from|so i don't|how not to)\b/i;
   // Someone who does not wake, breathe or move. Screens, voice assistants and buttons do not "wake" or "respond" either, so a loose phrase
   // counts only beside a person; and nothing that a person does to a machine may stand between the two.
@@ -289,7 +289,7 @@
   const sorts = {};
   function sort(name) {
     if (sorts[name]) return sorts[name];
-    const all = SAYS[name] || {}, seen = {}, ids = Object.keys(all), lines = {};
+    const all = SAYS[name] || {}, seen = {}, ids = Object.keys(all).filter(id => id !== '-'), lines = {};
     // "=id" in says.js borrows the sentences of another answer. They are counted once.
     for (const id of ids) { lines[id] = all[id].split('|').filter(l => l[0] !== '=').map(l => bits(tidy(l))); for (const k of new Set(lines[id].flatMap(l => [...l.keys()]))) seen[k] = (seen[k] || 0) + 1; }
     const worth = k => Math.log((ids.length + 1) / ((seen[k] || 0) + .5)), size = m => Math.sqrt([...m].reduce((n, [k, v]) => n + (v * worth(k)) ** 2, 0)) || 1, own = new WeakMap(), full = m => ({ m, n: size(m) });
@@ -312,21 +312,33 @@
   // weighs the words against each other, so "battery" and "dead again after two days" together point elsewhere than each one alone. It is
   // worked out in the browser from the files above, once for each list of answers, so a new answer needs no extra step.
   const taught = new Map();
-  function learn(list, parts) {
+  // What the learning looks at: every word, how longer words begin, words side by side, single Chinese characters and pairs of them.
+  function clues(text) {
+    const out = new Map(), put = (k, n) => out.set(k, Math.max(out.get(k) || 0, n)), en = (text.replace(/'/g, '').match(/[a-z0-9]+/g) || []).map(w => [stem(w), w]);
+    en.forEach(([w, all], i) => { put(w, 1); if (all.length > 4) put('^' + all.slice(0, 4), .5); if (i) put(en[i - 1][0] + ' ' + w, .6); });
+    for (const run of text.match(/[\u4e00-\u9fff]+/g) || []) for (let i = 0; i < run.length; i++) { put(run[i], .8); if (i) put(run.slice(i - 1, i + 1), 1); }
+    for (const w of read(text).set) put('#' + w, LOOSE.has(w) ? .3 : .9);
+    return out;
+  }
+  // Learning in small steps, so that a page with nothing else to do can take them one by one. step() works for a moment and says whether it is done.
+  function learner(list, parts) {
     const name = parts.engine ? 'car' : 'coffee', key = name + list.map(e => e.id).join(); if (taught.has(key)) return taught.get(key);
-    const all = SAYS[name] || {}, own = id => (all[id] || '').split('|').flatMap(l => l[0] === '=' ? own(l.slice(1)) : l ? [l] : []), rows = [], seen = new Map(), N = list.length;
-    list.forEach((e, y) => { for (const l of [...own(e.id), e.zh[0], e.en[0]]) rows.push([bits(tidy(l)), y, 2]); for (const k of e.kw.split('|')) rows.push([bits(k.replace(/\+/g, ' ')), y, 1]); });
-    for (const [m] of rows) for (const k of m.keys()) seen.set(k, (seen.get(k) || 0) + 1);
-    const index = new Map([...seen.keys()].map((k, i) => [k, i])), rare = Float64Array.from([...seen.values()], n => Math.log((rows.length + 1) / (n + .5))), W = new Float64Array(index.size * N);
+    const all = SAYS[name] || {}, own = id => (all[id] || '').split('|').flatMap(l => l[0] === '=' ? own(l.slice(1)) : l ? [l] : []), seen = new Map(), N = list.length + 1;
+    // The last outcome is "none of these", from the line '-' in says.js.
+    const texts = [...own('-').map(l => [l, N - 1, 2]), ...list.flatMap((e, y) => [...[...own(e.id), e.zh[0], e.en[0]].map(l => [l, y, 2]), ...e.kw.split('|').map(k => [k.replace(/\+/g, ' '), y, 1])])], rows = []; let set, index, rare, W, at = 0;
     const vec = m => { const at = [], x = []; let n = 0; for (const [k, v] of m) { const i = index.get(k), w = v * (i == null ? Math.log(2 * rows.length + 2) : rare[i]); n += w * w; if (i != null) { at.push(i * N); x.push(w); } } n = Math.sqrt(n) || 1; return { at, x: x.map(v => v / n) }; };
     const odds = v => { const o = new Float64Array(N); v.at.forEach((a, j) => { for (let i = 0; i < N; i++) o[i] += W[a + i] * v.x[j]; }); const top = Math.max(...o); let sum = 0; for (let i = 0; i < N; i++) sum += o[i] = Math.exp(o[i] - top); for (let i = 0; i < N; i++) o[i] /= sum; return o; };
-    const set = rows.map(([m, y, w]) => [vec(m), y, w]);
-    // A fixed order, so the same files always give the same answers.
-    for (let turn = 0; turn < ROUNDS; turn++) for (let j = 0; j < set.length; j++) { const [v, y, w] = set[(j * 7919 + turn * 13) % set.length], o = odds(v); for (let i = 0; i < N; i++) { const g = w * ((i === y ? 1 : 0) - o[i]); if (g > .002 || g < -.002) v.at.forEach((a, k) => { W[a + i] += g * v.x[k]; }); } }
-    const f = q => odds(vec(bits(tidy(q)))); taught.set(key, f); return f;
+    const step = (until = Infinity) => {
+      while (rows.length < texts.length) { const [l, y, w] = texts[rows.length], m = clues(tidy(l)); rows.push([m, y, w]); for (const k of m.keys()) seen.set(k, (seen.get(k) || 0) + 1); if (performance.now() > until) return false; }
+      if (!set) { index = new Map([...seen.keys()].map((k, i) => [k, i])); rare = Float64Array.from([...seen.values()], n => Math.log((rows.length + 1) / (n + .5))); W = new Float32Array(index.size * N); set = rows.map(([m, y, w]) => [vec(m), y, w]); }
+      // A fixed order, so the same files always give the same answers.
+      while (at < ROUNDS * set.length) { const turn = at / set.length | 0, [v, y, w] = set[((at % set.length) * 7919 + turn * 13) % set.length], o = odds(v); for (let i = 0; i < N; i++) { const g = w * ((i === y ? 1 : 0) - o[i]); if (g > .002 || g < -.002) v.at.forEach((a, k) => { W[a + i] += g * v.x[k]; }); } at++; if (!(at & 15) && performance.now() > until) return false; }
+      return true;
+    };
+    const it = { step, odds: q => { step(); return odds(vec(clues(tidy(q)))); } }; taught.set(key, it); return it;
   }
   const ROUNDS = 4;
-  const likely = (question, list, parts) => { const o = learn(list, parts)(question); return new Map(list.map((e, i) => [e, o[i]])); };
+  const likely = (question, list, parts) => { const o = learner(list, parts).odds(question); const m = new Map(list.map((e, i) => [e, o[i]])); m.none = o[list.length]; return m; };
   // The reader's own words that an entry also uses, so the page can say why it is offered. At most three.
   function shared(question, e, parts) {
     const text = tidy(question), b = book(e, parts), knows = w => b.main.has(w) || b.title.has(w) || b.other.has(w) || b.said.has(w), out = [];
@@ -353,6 +365,6 @@
   }
   // A part name and nothing else.
   const onlyPart = q => { const r = read(q); return !r.rest && r.set.size && [...r.set].every(isPart); };
-  const api = { WORDS, read, tidy, meaning, guess, said, likely, wordy, shared, mentions, onlyPart, hurt, uneasy, SMOKY, untold, plain, undenied, tailpipe };
+  const api = { WORDS, read, tidy, meaning, guess, said, likely, learner, wordy, shared, mentions, onlyPart, hurt, uneasy, SMOKY, untold, plain, undenied, tailpipe };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasMatch = api;
 })(typeof self !== 'undefined' ? self : this);

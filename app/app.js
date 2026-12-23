@@ -747,7 +747,8 @@
   }
 
   // The search learns its sentences while the page is idle, so that the first question does not wait for it (match.js, likely).
-  let warming = 0; const warm = () => { clearTimeout(warming); warming = setTimeout(() => (window.requestIdleCallback || setTimeout)(() => { try { M.likely('', KB(), A().PARTS); } catch (e) { /* the search does it then */ } }), 600); };
+  // The search learns from its sentences while the page is idle, a moment at a time, so that typing and scrolling never wait for it.
+  let warming = 0; const idle = f => (window.requestIdleCallback || setTimeout)(f), learn = () => { try { if (!M.learner(KB(), A().PARTS).step(performance.now() + 12)) idle(learn); } catch (e) { /* the search does it then */ } }, warm = () => { clearTimeout(warming); warming = setTimeout(() => idle(learn), 600); };
   function draw() {
     warm();
     // Steps, or a part outside what is shown alone, bring the whole machine back.

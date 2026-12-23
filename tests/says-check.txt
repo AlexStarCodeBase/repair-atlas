@@ -75,3 +75,229 @@ car|gauges|车速表指针不走
 car|doorclose|my door doesnt close properly anymore
 car|remotestart|遥控启动没有反应
 car|glovebox|glove compartment is jammed
+# Written 2026-12-23, after the sentences of that day were in place. The search got 218 of these 225 right at the first try.
+coffee|noflow|泵在响，就是没有咖啡流到杯子里
+coffee|noflow|pressed brew, light comes on, no coffee
+coffee|airlock|换完水以后泵抽不到水
+coffee|airlock|pump is making noise but not drawing water from the reservoir
+coffee|noise|机器最近运行声音很吵
+coffee|noise|my espresso machine has become really noisy
+coffee|gasketleak|手柄四周在漏水
+coffee|gasketleak|water escaping around the top of the portafilter during a shot
+coffee|slip|萃取中手柄会自己转开
+coffee|slip|portafilter turns loose while pulling a shot
+coffee|lock|手柄太紧了锁不上去
+coffee|lock|handle wont turn far enough to lock
+coffee|fast|出液太快，二十克粉十秒就出完
+coffee|fast|espresso pours too quickly and tastes watery
+coffee|slow|萃取特别慢，一分钟才出一点
+coffee|slow|coffee only drips out really slowly
+coffee|channel|底下没嘴的手柄萃取时乱喷
+coffee|channel|espresso shoots out sideways
+coffee|dial|意式浓缩粉量多少克合适
+coffee|dial|how fine should i grind for espresso and how much
+coffee|cupgrounds|杯子底部有咖啡粉
+coffee|cupgrounds|i keep finding grounds in my cup
+coffee|froth|奶泡打不出来怎么办
+coffee|froth|how do i steam milk for latte art
+coffee|water|咖啡机用纯净水还是自来水
+coffee|water|water tank smells moldy
+coffee|taste|咖啡很苦怎么调整
+coffee|taste|shots taste sour
+coffee|lowp|压力表到不了正常范围
+coffee|lowp|pressure gauge stays low when brewing
+coffee|steam|蒸汽力度很弱
+coffee|wanddrip|蒸汽棒关了还在滴水
+coffee|wanddrip|steam wand leaks when its turned off
+coffee|noheat|咖啡机不加热了
+coffee|noheat|espresso machine is not getting hot
+coffee|lukewarm|做出来的咖啡不够烫
+coffee|lukewarm|espresso isnt hot enough
+coffee|nopower|咖啡机按开机键没反应
+coffee|nopower|coffee machine doesnt switch on
+coffee|trip|咖啡机一开家里就跳闸
+coffee|trip|machine trips the breaker when heating up
+coffee|traywater|接水盘里水特别多
+coffee|traywater|why is there so much water in my drip tray
+coffee|groupdrip|机器闲着的时候冲煮头滴水
+coffee|groupdrip|water drips from the group head when idle
+coffee|wetpuck|粉饼很湿不成形
+coffee|wetpuck|coffee puck is wet and sloppy
+coffee|under|机器底部漏水了
+coffee|under|water leaking from the bottom of the machine
+coffee|sensor|水箱有水但是缺水灯亮
+coffee|sensor|says no water but the tank is full
+coffee|descale|多长时间除一次垢
+coffee|descale|how do i descale this machine
+coffee|buttons|按钮按了没反应，灯一直闪
+coffee|buttons|buttons not working and lights flashing
+coffee|screen|分水网很脏怎么拆洗
+coffee|screen|how to clean the shower screen
+car|nostart|早上车启动不了
+car|nostart|car wont start, just a clicking noise
+car|jump|电瓶没电了怎么搭电
+car|jump|what order do the jumper cables go
+car|battlight|仪表上红色的电池灯亮着
+car|battlight|battery warning light came on while driving
+car|mil|发动机故障灯突然亮了
+car|mil|check engine light is on
+car|oillight|机油压力报警灯亮
+car|oillight|oil light came on
+car|oilcheck|怎么检查机油，要加多少
+car|oilcheck|how do i check my engine oil
+car|overheat|水温表快到红色了
+car|overheat|my car is overheating
+car|coolantlow|冷却液低于最低线
+car|coolantlow|coolant level is low what do i add
+car|tpms|胎压警示灯一直不灭
+car|tpms|tire pressure light still on after adding air
+car|flat|轮胎爆了怎么换备胎
+car|flat|how do i change a flat tire
+car|tread|轮胎花纹还剩多少需要换
+car|tread|my tires are wearing unevenly
+car|vibration|高速的时候车身抖动
+car|vibration|steering wheel vibrates at highway speeds
+car|pull|开车时总往右跑偏
+car|pull|car pulls to the left
+car|brakenoise|刹车时有尖锐的声音
+car|brakenoise|brakes make a grinding noise
+car|srs|安全气囊的灯亮着不灭
+car|srs|airbag warning light is on
+car|wipers|雨刮器刮得不干净
+car|wipers|wipers leave streaks on the windshield
+car|washer|玻璃水喷不出来
+car|washer|windshield washer isnt spraying
+car|headlight|大灯有一个不亮了
+car|taillight|转向灯闪得很快
+car|taillight|my brake lights arent working
+car|fuse|喇叭和点烟器都不工作了
+car|fuse|power outlet in my car stopped working
+car|key|车钥匙遥控不灵了
+car|key|key fob isnt working
+car|shift|档杆卡在P挡出不来
+car|shift|car stuck in park
+car|acwarm|my ac isnt blowing cold
+car|cabinfilter|空调出风量很小
+car|cabinfilter|bad smell when i turn on the ac
+car|foggy|车窗内侧起雾怎么办
+car|foggy|windows fog up when it rains
+car|glare|夜里下雨对面车灯晃得看不清
+car|glare|glare on my windshield at night in the rain
+car|leaks|车底下漏油了
+car|leaks|something is leaking under my car
+car|enginenoise|发动机有异常响声
+car|enginenoise|squealing noise when i start the engine
+car|airfilter|发动机空气滤芯怎么换
+car|airfilter|when should i replace the engine air filter
+car|thirsty|最近油耗特别高
+car|thirsty|my gas mileage dropped a lot
+car|gascap|油箱盖拧不紧了
+car|gascap|gas cap is loose
+car|hoodopen|怎么开发动机盖
+car|wrongfuel|加错油了车还能开吗
+car|wrongfuel|put the wrong gas in my car
+car|lockedin|车钥匙被锁在车里
+car|lockedin|locked my keys inside the car
+car|window|车窗升不上去了
+car|window|power window is stuck
+car|doors|车门从外面打不开
+car|doors|trunk wont open
+car|heater|车里暖气不热
+car|heater|no heat coming from the vents
+car|drain|新电瓶过几天就没电
+car|drain|battery keeps dying overnight
+car|weak|车加速很慢没有力
+car|weak|car is slow to accelerate
+car|stall|车子怠速时会熄火
+car|stall|engine dies when i stop at a light
+car|gearbox|自动挡换挡有顿挫感
+car|slip|车身稳定系统的灯亮了
+car|slip|traction control light wont go off
+car|chip|挡风玻璃被石头打了个小坑
+car|chip|crack in my windshield
+car|wetfloor|下雨后车里进水
+car|wetfloor|carpet in my car is wet
+car|phone|手机蓝牙连不上车
+car|phone|apple carplay isnt working
+car|camera|倒车摄像头画面是黑的
+car|camera|backup camera isnt working
+car|parkbrake|parking brake is stuck
+car|nofuel|没油了车停在路边
+car|nofuel|i ran out of gas
+car|bump|过减速带有咯噔声
+car|bump|hit a pothole and now something clunks
+car|alarm|汽车警报器老是自己响
+car|alarm|car alarm keeps going off
+car|belt|安全带卡住拉不动
+car|service|换完机油保养灯还亮
+car|service|how do i reset the oil change light
+car|wiperdead|雨刮器完全不动
+car|wiperdead|windshield wipers stopped working
+car|beep|车子一直发出滴滴声
+car|beep|car keeps beeping and i dont know why
+car|cruise|定速巡航失灵了
+car|cruise|cruise control isnt working
+car|assist|提示前置摄像头不可用
+car|assist|lane assist not available message
+car|mirror|后视镜被撞坏了
+car|mirror|side mirror wont adjust
+car|smell|车里有奇怪的味道
+car|smell|strange smell in my car
+car|keyturn|钥匙卡在点火开关里
+car|domelight|车内顶灯一直亮着
+car|alllights|仪表盘好多灯一起亮
+car|alllights|all my dashboard lights came on
+car|battclean|电瓶桩头有白色粉末
+car|brakerust|刹车盘上有锈
+car|brakerust|my brake rotors are rusty
+car|garage|车载车库门遥控怎么配对
+car|garage|homelink wont open my garage door
+car|mice|车里进老鼠了怎么办
+car|mice|mice got into my car
+car|paint|how do i fix a scratch on my car
+car|startstop|auto start stop isnt working
+car|smog|年检排放没通过
+car|smog|my car failed emissions
+car|pumpclick|加油时油枪一直跳停
+car|pumpclick|gas pump keeps shutting off when i fill up
+car|wheellock|轮胎防盗螺丝套筒丢了
+car|gauges|油表显示不准
+car|gauges|speedometer isnt working
+car|reardefrost|后挡风玻璃加热不工作
+car|reardefrost|rear defroster doesnt work
+car|seatheat|座椅加热不热
+car|seatheat|heated seat stopped working
+car|squeak|开车门有吱吱声
+car|squeak|car door creaks when i open it
+car|doorclose|车门老是关不上
+car|doorclose|car door wont close
+car|towcar|need a tow, car wont move
+car|windnoise|高速行驶风声很大
+car|windnoise|whistling noise at high speed from the window
+car|remotestart|远程启动没有反应
+car|remotestart|remote start stopped working
+car|hazards|双闪灯不亮
+car|glovebox|glove box wont close
+car|codes|故障码怎么读
+car|codes|what does my trouble code mean
+car|quote|修车报价三千合理吗
+car|quote|is 800 a fair price for new brakes
+car|due|三万公里要做什么保养
+car|due|what service does my car need at 60k
+car|patch|轮胎扎了钉子要补还是换
+car|patch|nail in my tire can it be repaired
+car|newtires|可以只换两条轮胎吗
+car|newtires|do i have to replace all four tires
+car|sat|车很久没开了怎么启动
+car|sat|car sat for six months what should i check
+car|usedcar|买二手车要检查什么
+car|usedcar|what should i check when buying a used car
+car|recall|怎么查车辆召回
+car|recall|how do i find out if my car has a recall
+car|catgone|三元催化器被人偷了
+car|catgone|someone cut off my catalytic converter
+car|exhaustsmoke|blue smoke from my exhaust
+car|warmup|冬天需要热车多久
+car|warmup|should i warm up my car before driving
+car|lens|大灯灯罩发黄变模糊
+car|lens|my headlights are foggy and yellow
