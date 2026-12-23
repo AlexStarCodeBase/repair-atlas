@@ -504,7 +504,7 @@
     n.blades = { kind: 'ask', part: 'wiper', pic: 'wiperclean', why: ['glare.blade'], zh: ['看雨刮胶条。有裂口、变硬，或刮过留下水痕吗？', '关掉雨刮再看。'], en: ['Look at the wiper rubber. Is it split or hard, or does it leave streaks?', 'Switch the wipers off first.'],
       to: [['yes', '有', 'Yes', 'goto:wipers', ['雨刮胶条磨损了', 'worn wiper rubber']], ['no', '都没有', 'No', 'pits'], [...DUNNO, 'goto:wipers']] };
     n.pits = { kind: 'ask', part: 'body', pic: 'glasspits', why: ['glare.pits'], zh: ['白天对着光看玻璃。有很多小麻点、划痕或裂纹吗？', '麻点是小石子打出来的，擦不掉。'], en: ['By day, look at the glass against the light. Is it full of tiny pits, scratches or cracks?', 'Pits come from small stones and do not wipe off.'],
-      to: [['yes', '有', 'Yes', 'hand', ['玻璃磨损了，请玻璃店看要不要换', 'worn glass, which a glass shop should look at']], ['no', '没有', 'No', 'hand', ['玻璃和雨刮都查过了，请玻璃店或经销商看一下', 'glass and wipers that both look fine, so a glass shop or dealer should take a look']], [...DUNNO, 'hand', ['玻璃可能磨损了，请玻璃店看一下', 'possibly worn glass, which a glass shop should look at']]] };
+      to: [['yes', '有', 'Yes', 'hand', ['玻璃磨损了，请玻璃店看要不要换', 'worn glass, which a glass shop should look at']], ['no', '没有', 'No', 'hand', ['玻璃和雨刮都查过了，请玻璃店或经销商看一下', 'glass and wipers that both look fine, so a glass shop or dealer should take a look', 'all']], [...DUNNO, 'hand', ['玻璃可能磨损了，请玻璃店看一下', 'possibly worn glass, which a glass shop should look at']]] };
     return { start: 'inner', seen: ['body', '玻璃发花', 'The glass smears'], nodes: n };
   }
 
@@ -657,5 +657,5 @@
   const AGAIN = { crv: 10, civic: 10, accord: 10, mdx: 10, accordh: 10, crvh: 10, silverado: 10, sierra: 10, xt5: 10, encoregx: 10, elantra: 1, tucson: 1, gv70: 1, sportage: 1, q5: 1 }, NODIP = ['glc', 'x3', 'countryman', 'xc60', 'cayenne'], OILSTEPS = { q5: { screen: 1, level: [1], add: [2] }, defender: { level: [1, 2], add: [3] } };
   for (const id of [...Object.keys(engine), ...EVS]) F.add({ [id + '/brakelight']: [MAN(id), brakelamp()], [id + '/leaks']: [MAN(id), fit(id, puddle({ ev: !engine[id], screen: id === 'q5' || NODIP.includes(id) }))] });
   for (const id of Object.keys(engine)) { const m = A.modelOf(id); F.add({ [id + '/oillight']: [MAN(id), fit(id, oillamp({ nodip: NODIP.includes(id), again: AGAIN[id], wait: m.wait, oil: m.oilgrade || m.oil, ...OILSTEPS[id] }))] }); }
-  if (typeof module !== 'undefined') module.exports = F;
+  if (typeof module !== 'undefined') { module.exports = F; require('./sorts.js'); }   // the browser loads sorts.js by itself
 })(typeof self !== 'undefined' ? self : this);

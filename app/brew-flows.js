@@ -33,7 +33,7 @@
     if (o.test) n.test = { kind: 'ask', part: 'gauge', pic: 'pressure', why: [o.test[0]], zh: o.test[1], en: o.test[2], to: [['yes', o.test[3], o.test[4], 'hand', ['机器的压力正常，问题还在咖啡粉或粉碗上', 'the coffee or the basket, because the machine reaches its pressure']], ['no', '到不了', 'It does not get there', 'hand', MACHINE], [...DUNNO, 'hand']] };
     return { start: 'time', seen: ['porta', '流得太快', 'Pours too fast'], nodes: n };
   }
-  const MACHINE = ['咖啡粉都试过了，可能是机器的压力不够', 'the machine may not reach its pressure, now that the coffee has been ruled out'];
+  const MACHINE = ['咖啡粉都试过了，可能是机器的压力不够', 'the machine may not reach its pressure, now that the coffee has been ruled out', 'all'];
 
   // Too slow. With no coffee in the way, a normal flow points to the coffee; a poor one is the "no water" check.
   function slow(o) {
@@ -44,7 +44,7 @@
       ['less', 'porta', 'dose', o.dose ? [o.much, 'brew.dose'] : [o.much], [`少放一点粉，轻一点压，再做一杯。`, o.dose ? `${o.dose[0]}。压平就行，不要用全身的力气。` : '压平就行，不要用全身的力气。'], ['Use a little less coffee, press it more lightly and make another cup.', o.dose ? `${o.dose[1]}. Flat is enough. Do not lean on it.` : 'Flat is enough. Do not lean on it.']],
       ...(o.holes ? [['holes', 'porta', 'holes', [o.holes], ['等粉碗放凉，取出来冲净，再对着光看小孔。', '有小孔不透光，就用细针通开，再做一杯。'], ['Let the basket cool, take it out, rinse it and hold it up to the light.', 'Clear any hole that shows no light with a fine pin, then make another cup.']]] : []),
       ...(o.oils ? [['oils', 'group', 'blind', [o.oils], ['给冲煮头做一次反冲清洁，再做一杯。', '下面有完整步骤。水很烫，先把拨杆放到底，再慢慢取手柄。'], ['Backflush the group head once, then make another cup.', 'The full steps are below. The water is very hot. Put the lever fully down before you ease the portafilter off.'], 'clean']] : [])],
-      GOOD, STILL, ['hand', ['咖啡粉和粉碗都试过了，水路或水泵需要检查', 'the water path or the pump, now that the coffee and the basket have been ruled out']]);
+      GOOD, STILL, ['hand', ['咖啡粉和粉碗都试过了，水路或水泵需要检查', 'the water path or the pump, now that the coffee and the basket have been ruled out', 'all']]);
     return { start: 'bare', seen: ['porta', '流得太慢', 'Pours too slowly'], nodes: n };
   }
 

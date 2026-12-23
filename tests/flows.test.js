@@ -1,5 +1,5 @@
 // node tests/flows.test.js — guided checks: every path ends, nothing stale survives a changed answer, and each check has a source.
-const F = require('../app/cars-flows.js'), COFFEE = require('../app/models.js'), CAR = require('../app/cars-models.js'), X = require('../app/pics.js'), R = require('../app/relations.js');
+const F = require('../app/cars-flows.js'), COFFEE = require('../app/pod-models.js'), CAR = require('../app/cars-models.js'), X = require('../app/pics.js'), R = require('../app/relations.js');
 let n = 0, bad = 0, paths = 0; const ok = (c, ...x) => { n++; if (!c) { bad++; console.log('FAIL', ...x); } };
 // '/noflow' = the general check used when no model is chosen.
 for (const [key, f] of [...Object.entries(F.FLOWS), ...Object.entries(F.COMMON).map(([id, f]) => ['/' + id, f])]) {
@@ -11,7 +11,7 @@ for (const [key, f] of [...Object.entries(F.FLOWS), ...Object.entries(F.COMMON).
     ok(parts.includes(x.part), k, 'part not on machine'); ok(X.D[x.pic], k, 'no drawing'); ok(!x.from && x.why.length && F.whyOf(f, k).every(w => w && A.S[w.src] && parts.includes(w.from) && parts.includes(w.to)), key, k, 'no checked link for this manual'); ok(!x.list || kb.find(e => e.id === x.list), k, 'list');
     ok(x.zh.length === 2 && x.en.length === 2, k, 'text'); ok(new Set(x.to.map(o => o[0])).size === x.to.length && x.to.length <= (x.shots || !model ? 4 : 3) && (!x.shots || x.to.every(o => X.D[x.shots[o[0]]])), k, 'answers');
     ok(x.to.every(o => o[1] && o[2] && (f.nodes[o[3]] || ['solved', 'hand', 'stop', 'trip', 'tow', 'gas', 'danger'].includes(o[3]) || o[3].startsWith('goto:') && kb.some(e => 'goto:' + e.id === o[3]))), k, 'answer leads nowhere');
-    ok(x.to.every(o => !o[4] || o[4].length === 2), k, 'note text');
+    ok(x.to.every(o => !o[4] || o[4].length === 2 || o[4].length === 3 && o[4][2] === 'all'), k, 'note text');
     // Every question can be answered "not sure", and only something that was tried can be the fix.
     if (x.kind === 'ask') ok(x.to.some(o => o[0] === 'unsure') && x.to.every(o => o[3] !== 'solved'), k, 'question needs "not sure" and cannot end as fixed');
     ok(!/拆下分水网|打开机器|电磁阀|solenoid/.test(JSON.stringify([x.zh, x.en])), k, 'asks for something the manual does not give owners');
@@ -36,8 +36,27 @@ const f = F.flowOf('bes450', 'noflow'), long = [['tank', 'yes'], ['blink', 'yes'
 ok(F.walk(f, long).at === 'hand' && /没检测到/.test(F.facts(f, long, 0).maybe), 'no water detected');
 const cut = F.walk(f, [['tank', 'yes'], ['blink', 'no'], ['reseat', 'flash']]); ok(cut.at === 'bare' && cut.trail.length === 2 && F.facts(f, cut.trail, 0).maybe === null, 'stale answer kept');
 ok(F.flowOf('nosuch', 'noflow') === null && F.flowOf('silvia', 'nosuch') === null, 'flow used for an unknown machine');
+// "Everything else was ruled out" is not said when a step before it was skipped, and is said again once the step was done.
+{ const g = F.flowOf('bes450', 'fast'), done = [], left = []; for (let at = g.start; g.nodes[at];) { const n = g.nodes[at], o = n.kind === 'ask' ? n.to[0] : n.to.find(x => x[3] !== 'solved'); done.push([at, o[0]]); left.push([at, n.kind === 'do' && F.canSkip(n) && !left.some(x => x[1] === 'skip') ? 'skip' : o[0]]); at = o[3]; }
+  ok(/都试过了/.test(F.facts(g, done, 0).maybe) && /没做/.test(F.facts(g, left, 0).maybe) && /not done/.test(F.facts(g, left, 1).maybe), 'a conclusion that rests on skipped steps', JSON.stringify([done, left])); }
+// Problems every car or every machine with a portafilter has (sorts.js): danger comes first, "not sure" is never waved past it, and each answer leads on by itself.
+{ const end = (m, p, t) => { const f = F.flowOf(m, p); return f && F.walk(f, t).at; }, both = (m, p, k, to, before = []) => ['yes', 'unsure'].every(a => end(m, p, [...before, [k, a]]) === to);
+  for (const { id: m, ev, hev } of [...CAR.MODELS, { id: '' }]) {
+    ok(both(m, 'weak', 'bad', 'tow') !== !!ev && both(m, 'gearbox', 'bad', 'tow') !== !!ev, m, 'weak or shifting badly with a red light');
+    if (!ev) ok(end(m, 'smell', [['bad', 'gas']]) === 'gas' && end(m, 'smell', [['bad', 'fire']]) === 'danger' && end(m, 'smell', [['bad', 'unsure']]) === 'gas' && both(m, 'smell', 'smoke', 'danger', [['bad', 'no'], ['kind', 'unsure']]), m, 'smell');
+    ok(both(m, 'alllights', 'left', 'tow') && both(m, 'bump', 'under', 'tow', [['tire', 'no']]) && end(m, 'bump', [['tire', 'unsure']]) === 'tow' && end(m, 'bump', [['tire', 'yes']]) === 'goto:flat', m, 'lights or a hard bump');
+    ok(end(m, 'steering', [['when', 'drive'], ['restart', 'no']]) === 'tow' && end(m, 'steering', [['when', 'spot'], ['rest', 'no']]) === 'restart' && end(m, 'parkbrake', [['press', 'no'], ['dim', 'yes']]) === 'goto:jump' && end(m, 'parkbrake', [['press', 'no'], ['dim', 'no']]) === 'tow', m, 'steering or parking brake');
+    if (!ev) { ok(end(m, 'enginenoise', [['when', 'idle'], ['still', 'knock'], ['oil', 'no']]) === 'tow' || hev, m, 'an engine that knocks'); ok(!/undefined/.test(JSON.stringify(F.flowOf(m, 'enginenoise') || '')), m, 'waiting time'); }
+    ok(ev || ['cannot', 'no'].every(a => /不要上路/.test(F.facts(F.flowOf(m, 'taillight'), [['which', 'brake'], ['stops', a]], 0).maybe)), m, 'driving without brake lights');
+    if (ev) for (const p of ['steering', 'heater', 'alllights', 'wiperdead', 'beep']) ok(!/发动机|熄火|怠速|\bengine\b|\bidling\b/.test(JSON.stringify(F.flowOf(m, p).nodes)), m, p, 'engine advice on an electric car');
+  }
+  for (const { id: m } of [...COFFEE.MODELS, { id: '' }]) ok(both(m, 'trip', 'when', 'trip') && end(m, 'trip', [['when', 'no'], ['share', 'no']]) === 'trip', m, 'a breaker that trips');
+  for (const { id: m } of COFFEE.SEMI) { const g = F.flowOf(m, 'groupdrip'); ok(both(m, 'groupdrip', 'burst', 'hand') && /停/.test(F.facts(g, [['burst', 'yes']], 0).maybe) && !g.nodes.lime === !COFFEE.modelOf(m).home, m, 'pressure left in the group, or descaling'); }
+}
+// A car is never explained with a drawing of a coffee machine.
+for (const [k, f] of [...Object.entries(F.FLOWS), ...Object.entries(F.COMMON).map(([id, f]) => ['/' + id, f])]) { const [m, id] = k.split('/'); if (m ? CAR.modelOf(m) : CAR.KB.some(e => e.id === id)) for (const [n, x] of Object.entries(f.nodes)) for (const pic of [x.pic, ...Object.values(x.shots || {})]) ok(!/^(off|lock|switch|reset|tank.*|basket|gasket|group.*|seat|knob|knoboff|purge|strip|cold|descale)$/.test(pic), k, n, 'coffee drawing on a car', pic); }
 // Links: known kinds, both languages, a source for each manual named, and nothing unchecked gets out.
-ok(!COFFEE.MODELS.some(m => CAR.modelOf(m.id)), 'a coffee machine and a car share an id');
+ok(!COFFEE.SEMI.some(m => CAR.modelOf(m.id)), 'a coffee machine and a car share an id');
 for (const [id, r] of Object.entries(R.LINKS)) {
   const A = CAR.PARTS[r.from] && CAR.PARTS[r.to] ? CAR : COFFEE;
   ok(R.TYPES.includes(r.type) && A.PARTS[r.from] && A.PARTS[r.to] && r.zh && r.en && !r.tech, id, 'link'); ok(Object.keys(r.at).length || A.S[r.general], id, 'no source'); ok(Object.entries(r.at).every(([k, p]) => Array.isArray(p) ? p.length === 1 && A.S[p[0]] : A.S[k] && (p > 0 || /^(\d+[-–]\d+|§\d+|web)$/.test(p))), id, 'source or page');
@@ -48,12 +67,12 @@ ok(R.link4('x', 'BES450', { x: { ...R.LINKS['noflow.tank'], checked: null } }) =
 // Steam: strong steam with poor foam is not sent to the tank, and only machines with a listed cause are sent to descale.
 const s = F.flowOf('bes450', 'steam'); ok(F.walk(s, [['look', 'strong'], ['milk', 'no']]).at === 'purge' && F.walk(s, [['look', 'weak'], ['tank', 'yes']]).at === 'ready', 'steam order');
 ok(!F.flowOf('bes920', 'steam').nodes.scale && !F.flowOf('bes920', 'noflow').nodes.clean && !F.flowOf('e24', 'steam').nodes.scale, 'descale sent where the manual does not list it');
-ok(COFFEE.MODELS.every(m => F.flowOf(m.id, 'steam')), 'a coffee machine has no steam check');
+ok(COFFEE.SEMI.every(m => F.flowOf(m.id, 'steam')), 'a coffee machine has no steam check');
 const mx = F.flowOf('marax', 'steam'); ok(F.walk(mx, [['gauge', 'yes']]).at === 'tip' && F.walk(mx, [['gauge', 'no'], ['restart', 'no']]).at === 'hand', 'MaraX gauge');
 ok(F.whyOf(F.flowOf('ec685', 'steam'), 'open')[0].src === 'dlfroth' && R.link4('steam.open', ['arte', 'dlfroth']).page === null && R.link4('steam.open', 'arte') === null, 'second source');
 // No water: a high gauge on the Anna points to the coffee, not the tank; the Silvia manual gives too little to go on.
 const a = F.flowOf('anna', 'noflow'); ok(F.walk(a, [['gauge', 'high']]).at === 'coffee' && F.walk(a, [['gauge', 'unsure']]).at === 'tank' && /service centre/.test(F.facts(a, [['gauge', 'high'], ['coffee', 'no']], 1).maybe), 'Anna gauge');
-ok(COFFEE.MODELS.every(m => ['noflow', 'steam', 'gasketleak', 'under', 'nopower', 'noheat'].every(p => F.flowOf(m.id, p))), 'a coffee machine is missing one of the checks');
+ok(COFFEE.SEMI.every(m => ['noflow', 'steam', 'gasketleak', 'under', 'nopower', 'noheat'].every(p => F.flowOf(m.id, p))), 'a coffee machine is missing one of the checks');
 // Advice that is not from the model's own maker is marked, and what comes from its manual is not.
 const why = (m, p, k) => F.whyOf(F.flowOf(m, p), k); ok(why('marax', 'under', 'anytank').map(w => w.general).join() === 'true,false' && why('kes6403', 'under', 'anytank').every(w => w.general) && why('marax', 'gasketleak', 'padlock').every(w => !w.general && w.page) && why('silvia', 'under', 'hoses').map(w => w.general).join() === 'false,true', 'general advice not marked');
 ok(!/分水网刷|刷净分水网/.test(JSON.stringify(F.flowOf('silvia', 'noflow').nodes)) && F.flowOf('silvia', 'noflow').nodes.clean.list === 'clean', 'the Silvia manual says not to brush the screen');
@@ -62,7 +81,7 @@ ok(!F.flowOf('ec685', 'nopower').nodes.safe.why.includes('power.odd') && F.flowO
 // Machines that must be descaled by a technician are never told to do it in a check.
 ok(['marax', 'bianca', 'mini', 'appartamento', 'silvia', 'go'].every(m => ['noflow', 'steam', 'noheat'].every(p => !Object.values(F.flowOf(m, p).nodes).some(n => n.list === 'descale'))), 'owner sent to descale');
 // Leaks. Water near the plug stops the check before anything is touched.
-const has = id => COFFEE.MODELS.filter(m => F.flowOf(m.id, id)).map(m => m.id);
+const has = id => COFFEE.SEMI.filter(m => F.flowOf(m.id, id)).map(m => m.id);
 for (const m of has('under')) {
   const u = F.flowOf(m, 'under'); ok(u.start === 'wet' && ['yes', 'unsure'].every(a => F.walk(u, [['wet', a]]).at === 'stop') && F.walk(u, [['wet', 'no']]).at === 'where', m, 'a wet plug must stop the check first');
   ok(/拔电/.test(u.nodes.where.zh[0]) && /不要再插电/.test(F.facts(u, [['wet', 'no'], ['where', 'base'], ...Object.keys(u.nodes).filter(k => u.nodes[k].kind === 'do' && ['tank', 'own', 'full', 'hook', 'anytank', 'valve', 'anytray', 'often', 'over', 'hoses'].includes(k)).map(k => [k, 'no']), ['paper', 'no']], 0).maybe), m, 'inside leak must end with the machine unplugged');
@@ -70,14 +89,14 @@ for (const m of has('under')) {
 ok(F.walk(F.flowOf('bes450', 'under'), [['wet', 'no'], ['where', 'wand']]).at === 'purge' && F.walk(F.flowOf('bes500', 'under'), [['wet', 'no'], ['where', 'wand']]).at === 'goto:wanddrip', 'wand branch');
 ok(has('gasketleak').filter(m => F.flowOf(m, 'gasketleak').nodes.renew).join() === 'bes870,bes880,mini', 'gasket change offered where the maker does not show it');
 // Will not turn on, or stays cold. Danger is ruled out before anything is touched, and nothing asks for a cover off, a meter or a reset.
-for (const { id: m } of COFFEE.MODELS) for (const p of ['nopower', 'noheat']) {
+for (const { id: m } of COFFEE.SEMI) for (const p of ['nopower', 'noheat']) {
   const f = F.flowOf(m, p), text = JSON.stringify(f.nodes); ok(f.start === 'safe' && [['burn', 'danger'], ['trip', 'trip'], ['unsure', 'stop']].every(([a, to]) => F.walk(f, [['safe', a]]).at === to), m, p, 'danger must stop the check first');
   ok(!/万用表|电压|保险丝|合闸|复位|拆开外壳|multimeter|voltage|fuse|reset|remove the cover/i.test(text), m, p, 'asks for electrical work'); ok(p === 'nopower' || F.walk(f, [['safe', 'fine'], ['lamp', 'no']]).at === 'goto:nopower', m, 'no lights is another problem');
 }
 const cold = F.flowOf('bes450', 'noheat'); ok(F.walk(cold, [['safe', 'fine'], ['lamp', 'yes'], ['wait', 'no'], ['water', 'yes']]).at === 'goto:lukewarm' && F.walk(cold, [['safe', 'fine'], ['lamp', 'yes'], ['wait', 'no'], ['water', 'no'], ['rest', 'no'], ['scale', 'no']]).at === 'hand', 'BES450 heat order');
 ok(F.walk(F.flowOf('ec685', 'noheat'), [['safe', 'fine'], ['lamp', 'yes'], ['blink', 'yes']]).at === 'hand', 'the EC685 manual says to stop when all lights flash');
 // The coffee itself: too fast, too slow, tastes wrong. All 19 machines. A poor flow without coffee is the "no water" check, and a bitter cup that ran fast needs a finer grind.
-for (const { id: m } of COFFEE.MODELS) {
+for (const { id: m } of COFFEE.SEMI) {
   const [q, s, t] = ['fast', 'slow', 'taste'].map(p => F.flowOf(m, p)); ok(q && s && t, m, 'no check for the coffee itself'); if (!q || !s || !t) continue;
   ok(F.walk(q, [['time', 'short']]).at === 'finer' && F.walk(q, [['time', 'right']]).at === 'fresh', m, 'fast order');
   ok(s.start === 'bare' && /1–2 分钟.*取下手柄/.test(s.nodes.bare.zh[0]) && ['no', 'unsure'].every(a => F.walk(s, [['bare', a]]).at === 'goto:noflow') && F.walk(s, [['bare', 'yes']]).at === 'coarser', m, 'slow must wait before the portafilter comes off');
@@ -198,7 +217,7 @@ ok(again.length === 15 && again.every(m => F.whyOf(F.flowOf(m, 'oillight'), 'try
 // Fluid under the car: gasoline, a hit to the battery and brake fluid come before anything else, and electric cars are never asked about gasoline or engine oil.
 for (const m of CAR.MODELS) { const x = F.flowOf(m.id, 'leaks'), [first, end] = m.ev ? ['hit', 'danger'] : ['smell', 'gas']; ok(x.start === first && ['yes', 'unsure'].every(a => ends(m.id, 'leaks', [[first, a]]) === end && ends(m.id, 'leaks', [[first, 'no'], ['wheel', a]]) === 'tow') && (!m.ev || !/汽油|机油|发动机|gasoline|engine/i.test(JSON.stringify(x.nodes))), m.id, 'leaks: danger first'); }
 // Coffee not hot, and a loud machine: all 19, a cold machine goes to "not heating", a knock is never looked into, and only machines their owner may descale are sent there.
-for (const { id } of COFFEE.MODELS.filter(m => F.flowOf(m.id, 'noheat'))) { const x = F.flowOf(id, 'lukewarm'), y = F.flowOf(id, 'noise'), own = !!F.flowOf(id, 'noheat').nodes.scale;
+for (const { id } of COFFEE.SEMI.filter(m => F.flowOf(m.id, 'noheat'))) { const x = F.flowOf(id, 'lukewarm'), y = F.flowOf(id, 'noise'), own = !!F.flowOf(id, 'noheat').nodes.scale;
   ok(x && y && ends(id, 'lukewarm', [['which', 'shot'], ['water', 'cold']]) === 'goto:noheat' && ['hand', 'mill'].includes(ends(id, 'noise', [['when', 'harsh']])) && !!x.nodes.descale === own && !!y.nodes.descale === own, id, 'not hot / loud'); }
 
 console.log(paths + ' paths, ' + n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);

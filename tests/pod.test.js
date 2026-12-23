@@ -6,7 +6,7 @@ let n = 0, bad = 0; const ok = (v, ...m) => { n++; if (!v) { bad++; console.log(
 const M = A.MODELS.filter(m => m.pod), OTHER = /手柄|粉碗|压粉|冲煮头|分水网|磨豆|咖啡豆|冲泡组件|渣盒|portafilter|\btamp|group head|shower screen|basket|grinder|coffee beans|brew group/i;
 ok(M.length === 9 && A.SEMI.length === 19 && A.MODELS.filter(m => m.bean).length === 6 && A.MODELS.length === 34, 'which machines there are');
 ok(new Set(A.MODELS.map(m => m.id)).size === 34 && !A.SEMI.some(m => m.pod || m.bean), 'an id is used twice');
-const JOBS = ['plights', 'pneedle', 'pdescale', 'pclock', 'pnoclock', 'pclean', 'trip'], MUST = ['pnocoffee', 'ppartial', 'pcold', 'pweak', 'pstuck', 'pleak', 'ppower', 'ptaste', 'plights', 'pdescale', 'pclean', 'trip'];
+const JOBS = ['plights', 'pneedle', 'pdescale', 'pclock', 'pnoclock', 'pclean'], MUST = ['pnocoffee', 'ppartial', 'pcold', 'pweak', 'pstuck', 'pleak', 'ppower', 'ptaste', 'plights', 'pdescale', 'pclean', 'trip'];
 for (const m of M) {
   const kb = A.kbFor(m.id), parts = A.partsOf(m), has = id => kb.some(e => e.id === id), keurig = m.brand === 'Keurig';
   ok(m.specs.every(k => A.S[k]) && m.about.length === 2 && !han(m.about[1]) && (m.tank || m.missing), m.id, 'facts and sources');
@@ -23,7 +23,7 @@ for (const m of M) {
     ok(!!f === !JOBS.includes(e.id), at, 'guided check'); if (!f) continue;
     T.faults(A, m.id, e.id).forEach(x => ok(false, ...x)); ok(parts.includes(f.seen[0]), at, 'marks a missing part');
     const ends = new Set(); for (const [id, q] of Object.entries(f.nodes)) { q.to.forEach(o => { ends.add(o[3]); if (/^goto:/.test(o[3])) ok(has(o[3].slice(5)), at, id, 'opens a missing answer', o[3]); }); if (q.list) ok(has(q.list), at, id, 'missing list', q.list); ok(parts.includes(q.part), at, id, 'missing part', q.part); ok(X.D[q.pic], at, id, 'no drawing', q.pic); ok(!OTHER.test([q.zh, q.en].flat().join(' ')), at, id, 'another machine'); const why = F.whyOf(f, id); ok(why.length && why.every(w => w && w.src && A.S[w.src]), at, id, 'a reason without a source'); }
-    ok(ends.has('solved') && ends.has('hand'), at, 'has no way out', [...ends].join());
+    ok(ends.has('solved') && ends.has(e.id === 'trip' ? 'trip' : 'hand'), at, 'has no way out', [...ends].join());
   }
   // Water near electricity, a damaged cord or a burning smell is ruled out before anything is touched. The sharp and hot places are named.
   const first = id => { const f = F.flowOf(m.id, id); return f.nodes[f.start]; }, words = id => kb.find(e => e.id === id).zh.flat(3).join('');
