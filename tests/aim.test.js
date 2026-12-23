@@ -44,4 +44,13 @@ ok(kind(COFFEE, 'BES450', 'bes450') === 'own' && kind(COFFEE, 'BES450', 'bes500'
 for (const A of [CAR, COFFEE]) for (const k of Object.keys(A.S)) ok(O.KIND[O.kind(A.S[k], k, null)] && O.kind(A.S[k], k, null) !== 'own', k, 'without a model nothing is "this model"');
 for (const A of [CAR, COFFEE]) for (const m of A.MODELS) { const all = [...new Set([...A.kbFor(m.id).flatMap(e => e.src), ...(m.specs || []), m.man])].filter(k => A.S[k]); ok(all.some(k => ['own', 'copy'].includes(O.kind(A.S[k], k, m))), m.id, 'no source of its own'); ok(O.sorted(all, A.S, m).flatMap(g => g[1]).length === all.length, m.id, 'a source is lost in sorting'); }
 
+// Every question either shows a drawing for each answer or has its reason in NONE, and no reason is left over.
+{
+  require('../app/auto-flows.js'); require('../app/pod-flows.js'); const PR = require('../app/pairs.js'), FL = require('../app/cars-flows.js'), why = new Map(Object.values(PR.NONE).flatMap(v => v[1].split(' ').map(k => [k, 0])));
+  for (const [k, f] of [...Object.entries(FL.FLOWS), ...Object.entries(FL.COMMON).map(([i, f]) => ['/' + i, f])]) for (const [at, x] of Object.entries(f.nodes)) {
+    if (x.kind !== 'ask') continue; const id = k.split('/')[1], key = id + '/' + x.pic; if (PR.of(x, id)) continue;
+    ok(why.has(key), k, at, 'no drawing for each answer and no reason'); why.set(key, 1);
+  }
+  ok([...why.values()].every(Boolean), 'a reason that no question needs', [...why].filter(x => !x[1]).map(x => x[0]).join());
+}
 console.log(bad ? bad + ' of ' + n + ' failed' : 'ok: ' + n + ' checks, ' + pictured + ' questions with a drawing for every answer'); process.exit(bad ? 1 : 0);

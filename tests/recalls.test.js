@@ -1,0 +1,28 @@
+// node tests/recalls.test.js — recalls (app/recalls.js): each belongs to a model on the page, has years, words in both languages and a problem that exists.
+const fs = require('fs'), path = require('path'), R = require('../app/recalls.js'), C = require('../app/cars-models.js');
+let n = 0, bad = 0; const ok = (c, ...x) => { n++; if (!c) { bad++; console.log('FAIL', ...x); } };
+const ids = new Set(C.MODELS.flatMap(m => C.kbFor(m.id).map(e => e.id))), models = new Set(C.MODELS.map(m => m.id));
+for (const [k, [zh, en, on]] of Object.entries(R.T)) {
+  ok(/[一-龥]/.test(zh) && !/[一-龥]/.test(en) && zh.length < 40 && en.length < 110, k, 'words'); ok(on.split(' ').every(i => !i || ids.has(i)), k, 'unknown problem', on);
+  // A recall says what may happen to some cars of a model, never what is wrong with the reader's.
+  ok(/可能/.test(zh) && /\bmay\b/.test(en), k, 'must say "may"');
+}
+ok(R.ONLY.every(o => o.length === 2 && /[一-龥\d]/.test(o[0]) && /only$/.test(o[1])), 'versions');
+for (const id of Object.keys(R.NEAR)) {
+  const [a, b] = R.NEAR[id], list = R.all(id); ok(models.has(id) && list.length, id, 'model');
+  ok(new Set(list.map(r => r.no)).size === list.length, id, 'twice');
+  for (const r of list) {
+    ok(/^\d\dV\d{3}$/.test(r.no) && /^\d{4}([–, \d])*$/.test(r.years), id, r.no, r.years);
+    const ys = r.years.split(', ').map(x => x.split('–').map(Number)); ok(ys.some(([p, q = p]) => p <= b && q >= a), id, r.no, 'none of the years on the page');
+  }
+  ok(list.every((r, i) => !i || list[i - 1].flag >= r.flag), id, 'urgent ones first');
+}
+// Spot checks against the official file, and a hybrid never gets the recalls of the plain car.
+const has = (id, no) => R.all(id).find(r => r.no === no);
+ok(has('crv', '23V858') && has('crv', '23V858').years === '2013–2023' && R.about('crv', 'stall').some(r => r.no === '23V858'), 'CR-V fuel pump');
+ok(has('ioniq5', '26V432').flag === 1 && has('camry', '23V432').flag === 2, 'park outside, do not drive');
+ok(has('camryh', '25V869') && !has('camry', '25V869'), 'the hybrid Camry is a model of its own'); ok(!R.all('cx5').length && !R.all('').length, 'no model, no recalls');
+// The page's words.
+const app = fs.readFileSync(path.join(__dirname, '../app/app.js'), 'utf8'), words = app.slice(app.indexOf('RECALL = {'), app.indexOf('const recallsFor'));
+ok(/每个召回只涉及一部分车/.test(words) && /Each recall covers only some cars/.test(words) && !/你的车有召回|Your car has a recall/.test(words), 'only the VIN tells');
+console.log(n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);

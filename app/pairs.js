@@ -1,6 +1,6 @@
 // What each answer looks like. A question that needs eyes shows a drawing on every answer, the ordinary state beside the faulty one, so the reader
 // compares pictures instead of imagining a word. The answers themselves are always written out: without the drawings nothing is lost.
-// Questions answered by ear, by memory or by a yes/no fact have no pair here and keep their single picture.
+// Questions answered by ear, by memory or by a yes/no fact have no pair and keep their single picture; NONE says why for each.
 (function (root) {
   const node = typeof module !== 'undefined', X = node ? require('./pics.js') : root.AtlasPics, D = X.D, { p, c, r, t, g, arrow, turn, yes, bad, clock, drop, steam, wave, wheel, car, cup, tankBox, lamp, plug, wall, gauge } = X.H;
   const ground = p('M12 98H228', 'th'), dash = s => p('M20 94Q24 34 78 30H162Q216 34 220 94z') + s, panel = s => r(34, 22, 172, 64, 8, 'dark') + s;
@@ -15,6 +15,17 @@
   const spots = [[-16, -13], [0, -16], [16, -13], [-20, 2], [-7, 1], [7, 1], [20, 2], [-12, 16], [5, 17]], sieve = odd => c(120, 54, 42) + spots.map((q, i) => c(120 + q[0] * 1.2, 54 + q[1] * 1.2, odd && i === 5 ? 9 : 3, 'dark')).join('') + (odd ? p('M96 28l12 14-6 8', 'redl') + bad(196, 26) : yes(196, 26));
   const head = s => r(76, 12, 88, 20, 5, 'mid') + r(84, 32, 72, 8, 3, 'dark') + s, sill = low => r(34, 10, 72, 86, 6) + p(low ? 'M112 60h20' : 'M112 50h20', 'thick') + r(142, 44, 26, 14, 4, 'mid') + (low ? p('M104 70h24', 'redl') + arrow(150, 88, 150, 66) + bad(206, 24) : yes(206, 24));
   const grid = cut => r(40, 14, 160, 78, 12, 'glass') + [32, 46, 60, 74].map(y => p(`M58 ${y}H182`, 'th')).join('') + p('M58 28v50M182 28v50', 'thick') + (cut ? p('M182 52l22-14', 'redl') + bad(214, 78) : p('M182 52h26', 'thick') + yes(214, 78));
+  const eng = p('M-22 9V-9H-14V-15H6V-9H12L20-1V13H14L10 17H-12L-16 9z', 'lit'), screen = (s, off) => r(52, 14, 136, 72, 8, 'dark') + (off ? '' : r(60, 22, 120, 56, 3, 'glass') + s);
+  const pedal = (y, low) => p('M20 92H220', 'thick') + p(`M84 10Q96 ${y - 20} 112 ${y}`, 'thick') + r(100, y - 4, 44, 12, 4, 'dark') + (low ? p('M100 42h44', 'th') + arrow(170, 40, 170, y + 2) : p('M100 74h44', 'th')), bar = (w, k) => r(40, 40, 160, 22, 5) + r(43, 43, w, 16, 3, k);
+  // A window seen from its edge, with the fog on the cabin side (left, where the seat is) or on the outer side.
+  const pane = inside => p('M104 10L134 92', 'thick') + p('M36 92V58q0-8 8-8h6v26h28v16', 'mid') + [0, 1, 2, 3].map(i => c((inside ? 98 : 128) + i * 6, 24 + i * 17, 5, 'water')).join('') + (inside ? arrow(66, 32, 90, 40) : p('M186 40q10-12 20 0 14 0 10 12h-38q-6-12 8-12z', 'glass') + arrow(166, 40, 142, 42));
+  const keyIn = s => c(84, 52, 34, 'mid') + c(84, 52, 20) + r(82, 47, 60, 10, 3, 'dark') + r(138, 34, 34, 36, 8) + s, ringA = k => c(120, 60, 16, k) + p('M106 46a20 20 0 0 0 0 28M134 46a20 20 0 0 1 0 28') + t(120, 67, 'A', 20);
+  const hazard = on => r(76, 16, 88, 72, 10, 'dark') + p('M120 30L146 74H94z', on ? 'red' : 'mid') + p('M120 46L132 66H108z', 'w') + (on ? p('M64 34l-14-8M60 54H44M64 72l-14 8M176 34l14-8M180 54h16M176 72l14 8', 'redl') : '');
+  const seatPad = s => r(66, 8, 108, 42, 14, 'mid') + r(56, 48, 128, 44, 14) + p('M66 62h108M66 78h108', 'th') + s, doorArm = loose => r(22, 12, 40, 82, 5, 'mid') + p('M178 12h34v82h-34z') + (loose ? p('M62 52L178 44', 'thick') + p('M100 34q8 8 0 14M130 30q8 8 0 14', 'redl') + c(70, 40, 7, 'red') + bad(120, 84) : p('M62 52H178', 'thick') + c(70, 52, 7, 'dark') + yes(120, 84));
+  const fob = s => r(84, 8, 72, 88, 22, 'dark') + [[108, 32], [132, 32], [108, 52], [132, 52]].map(([x, y]) => c(x, y, 7, 'mid')).join('') + (s ? c(120, 76, 13) + s : ''), shots = at => at.map(([x, y], i) => c(48 + i * 72, 50, 28) + c(48 + i * 72, 50, 22, 'mid') + c(48 + i * 72 + x, 50 + y, 5, 'cof') + t(48 + i * 72, 98, i + 1, 14)).join('');
+  const unit = s => r(28, 8, 84, 88, 8) + r(66, 26, 74, 52, 8, 'mid') + c(92, 52, 13, 'dark') + s + bad(214, 24);
+  // The machine from the front: the brew head on the left, the steam wand on the right. 1 = no water comes out there.
+  const maker = (group, wand) => r(40, 8, 160, 26, 6, 'mid') + r(76, 34, 44, 12, 3, 'dark') + p('M172 34v18l8 20', 'thick') + p('M30 98H210', 'th') + (group ? bad(98, 68) : p('M88 48v40M98 48v40M108 48v40', 'flow')) + (wand ? bad(188, 86) : p('M182 74l4 18M178 76l0 18', 'flow'));
   const N = {
     latchShut: () => latch(true), latchOpen: () => latch(false), holesBad: () => sieve(true), holesGood: () => sieve(false), sagLow: () => sill(true), sagLevel: () => sill(false), tabOff: () => grid(true), tabOn: () => grid(false),
     evenNo: () => head(p('M94 42v50M104 42q-2 28-8 50M118 42q-6 30-18 50', 'flow') + bad(196, 30)), evenYes: () => head(p('M96 42v50M112 42v50M128 42v50M144 42v50', 'flow') + yes(196, 30)),
@@ -54,7 +65,23 @@
     domeOn: () => dome('lit'), domeDim: () => dome('mid') + bad(214, 24), domeDark: () => dome('b') + yes(214, 24), stopOn: () => p('M54 90V56Q60 24 90 20H150Q180 24 186 56V90z') + p('M76 48Q82 32 96 32H144Q158 32 164 48z', 'glass') + r(60, 58, 30, 12, 3, 'red') + r(150, 58, 30, 12, 3, 'red') + p('M44 56l-14-6M42 66H26M196 56l14-6M198 66h16', 'redl') + r(100, 72, 40, 12, 2), stopOff: () => p('M54 90V56Q60 24 90 20H150Q180 24 186 56V90z') + p('M76 48Q82 32 96 32H144Q158 32 164 48z', 'glass') + r(60, 58, 30, 12, 3) + r(150, 58, 30, 12, 3) + r(100, 72, 40, 12, 2) + bad(214, 28),
     matWet: () => r(62, 30, 116, 62, 8, 'mid') + p('M72 46h96M72 60h96M72 74h96', 'th') + p('M84 84q-6-24 22-22 24-14 44 4 16 2 8 18z', 'water') + bad(206, 26), matDry: () => r(62, 30, 116, 62, 8, 'mid') + p('M72 46h96M72 60h96M72 74h96', 'th') + yes(206, 26), paperClear: () => p('M70 12h100v86H70z') + p('M92 56q8-22 32-16 28 0 24 22-8 20-32 16-24 0-24-22z', 'glass'), paperColor: () => p('M70 12h100v86H70z') + p('M92 56q8-22 32-16 28 0 24 22-8 20-32 16-24 0-24-22z', 'cool'),
     bulbOne: () => c(120, 42, 28, 'lit') + p('M112 58l-4-16 12 8 12-8-4 16') + r(106, 68, 28, 24, 4, 'mid') + p('M106 76h28M106 84h28', 'th'), ledRow: () => r(48, 34, 144, 40, 10) + [0, 1, 2, 3, 4].map(i => r(60 + i * 25, 45, 17, 18, 3, 'lit')).join(''), battOld: () => r(70, 34, 100, 58, 5) + r(82, 26, 14, 8, 1, 'red') + r(144, 26, 14, 8, 1, 'dark') + t(120, 70, '5 +', 24), battNew: () => r(70, 34, 100, 58, 5) + r(82, 26, 14, 8, 1, 'red') + r(144, 26, 14, 8, 1, 'dark') + t(120, 70, '1–3', 24),
-    ice: () => car(48, 20, 1.55) + p('M196 14v28M184 21l24 14M208 21l-24 14', 'flow') + ground, trunk: () => car(48, 20, 1.55) + arrow(26, 62, 50, 54) + ground, wheelOff: () => g(120, 54, c(0, 0, 40) + c(0, 0, 32, 'glass') + p('M-32 0H32M0 0V32', 'thick') + c(0, 0, 9, 'dark'), 1, 28) + arrow(120, 104, 120, 98) + bad(196, 28), clunk: () => tire('').replace(/52/g, '46') + p('M30 98H92Q120 74 148 98H214', 'thick') + p('M176 52l14-6M178 64h16', 'warnl')
+    ice: () => car(48, 20, 1.55) + p('M196 14v28M184 21l24 14M208 21l-24 14', 'flow') + ground, trunk: () => car(48, 20, 1.55) + arrow(26, 62, 50, 54) + ground, wheelOff: () => g(120, 54, c(0, 0, 40) + c(0, 0, 32, 'glass') + p('M-32 0H32M0 0V32', 'thick') + c(0, 0, 9, 'dark'), 1, 28) + arrow(120, 104, 120, 98) + bad(196, 28), clunk: () => tire('').replace(/52/g, '46') + p('M30 98H92Q120 74 148 98H214', 'thick') + p('M176 52l14-6M178 64h16', 'warnl'),
+    // Cars: second look
+    pedalLow: () => pedal(74, true) + bad(206, 26), pedalOk: () => pedal(46, false) + yes(206, 26), badLamps: () => dash(warn(84, 62) + g(152, 66, eng) + p('M152 40v-7M178 46l5-6M126 46l-5-6', 'litl')), padsLow: () => bar(24, 'red') + bad(214, 70), padsOk: () => bar(128, 'cool') + yes(214, 70),
+    fogIn: () => pane(true), fogOut: () => pane(false), ventWeak: () => r(48, 30, 60, 40, 8, 'dark') + p('M56 42h44M56 50h44M56 58h44', 'w') + p('M118 50q8-6 16 0', 'th') + bad(206, 26),
+    phoneOnly: () => r(24, 20, 112, 62, 8, 'dark') + r(31, 27, 98, 48, 3, 'glass') + p('M44 42h44M44 56h32') + p('M146 52h26M154 44l10 16M164 44l-10 16', 'redl') + g(198, 52, r(-15, -30, 30, 60, 5, 'dark') + r(-11, -23, 22, 44, 2, 'glass')), screenDead: () => screen('', true) + bad(206, 26),
+    camBlur: () => screen(p('M76 72q-8-20 14-22 6-16 28-10 26-8 30 12 14 6 6 20z', 'mid')), camBlack: () => screen('', true) + t(120, 56, 'R', 24, 'inv'), camFlips: () => r(20, 24, 88, 56, 8, 'dark') + r(27, 31, 74, 42, 3, 'glass') + p('M44 66L56 42h18l12 24M40 54h50') + r(132, 24, 88, 56, 8, 'dark') + arrow(110, 14, 130, 14) + arrow(130, 90, 110, 90),
+    keyStuck: () => keyIn(p('M178 30a30 30 0 0 1 0 44M172 68l6 8 8-5M202 44l8 14M210 44l-8 14', 'redl') + bad(206, 26)), keyHeld: () => keyIn(p('M180 52h30M188 44l12 16M200 44l-12 16', 'redl') + bad(206, 26)),
+    stopA: () => dash(ringA('b') + t(120, 90, 'OFF', 15)), stopAmber: () => dash(ringA('lit') + t(164, 74, '!', 30)), hazStay: () => hazard(true), hazDead: () => hazard(false) + bad(206, 26),
+    turnDead: () => dash(p('M112 62H92V54L74 68 92 82V74h20zM128 62h20V54l18 14-18 14V74h-20z', 'b') + bad(214, 20)), turnFine: () => dash(p('M112 62H92V54L74 68 92 82V74h20z', 'cool') + p('M128 62h20V54l18 14-18 14V74h-20z', 'b') + p('M66 52l-8-6M62 68H52M66 84l-8 6', 'th')),
+    boxAjar: () => r(44, 20, 152, 70, 10) + p('M58 48H182L196 84H44z', 'mid') + p('M108 66h24', 'thick') + arrow(210, 84, 210, 52) + bad(24, 30), boxShut: () => r(44, 20, 152, 70, 10) + r(58, 42, 124, 40, 6, 'mid') + p('M108 54h24', 'thick') + arrow(120, 62, 120, 96) + bad(24, 30),
+    needleF: () => gauge(120, 50, 40, 118) + t(72, 92, 'E', 17) + t(168, 92, 'F', 17) + yes(206, 26), needleShort: () => gauge(120, 50, 40, 10) + t(72, 92, 'E', 17) + t(168, 92, 'F', 17) + p('M96 22q24-14 48 0', 'warnl') + bad(206, 26),
+    seatBurnt: () => seatPad(p('M98 70q8-12 22-6 16-4 16 8-2 12-20 8-18 2-18-10z', 'dark') + p('M108 54q-6-6 0-12M122 52q-6-6 0-12', 'warnl')) + bad(206, 26), seatFine: () => seatPad('') + yes(206, 26),
+    armLoose: () => doorArm(true), armFirm: () => doorArm(false), fobStart: () => fob(turn(120, 74, 9) ), fobPlain: () => fob(''),
+    // Coffee machines: second look
+    sameSpot: () => shots([[-10, 8], [-10, 8], [-10, 8]]), newSpot: () => shots([[-10, 8], [11, -4], [1, 12]]), shotFast: () => r(92, 8, 56, 16, 4) + r(107, 24, 8, 46, 2, 'cof') + r(125, 24, 8, 46, 2, 'cof') + cup(120, 72) + p('M58 40h20M54 52h24M58 64h20', 'th'),
+    stopsEarly: () => r(92, 4, 56, 12, 4) + p('M97 34h46l-5 58h-36z', 'glass') + p('M99.500 64h41l-2.500 28h-36z', 'cof') + p('M88 44h12M88 44l4-3M88 44l4 3', 'th') + bad(196, 30), unitHeld: () => unit(p('M150 52h44M182 42l12 10-12 10', 'go')), unitWont: () => unit(p('M194 52h-44M162 42l-12 10 12 10', 'go')),
+    noGroup: () => maker(1, 0), noWand: () => maker(0, 1), noWater: () => maker(1, 1),
   };
   for (const k in N) D['pair-' + k] = N[k];
   // By the question's own picture, then by its answers. A test in brackets chooses between questions that share a picture.
@@ -68,17 +95,34 @@
     wheeldrip: yn('wheelWet', 'wheelDry'), mats: yn('matWet', 'matDry'), millamp: { steady: 'milSteady', flash: 'milBlink', ...yn('milOn', 'redOff') }, offlights: yn('domeOn', 'domeDark'), portlook: yn('portDirty', 'portClean'), psbottle: yn('levelLow', 'levelOk'), readylamp: yn('ready', 'notReady'), reserve: yn('levelLow', 'levelOk'), sheet: { clear: 'paperClear', color: 'paperColor' },
     steamhood: yn('smoke', 'noSmoke'), tempgauge: yn('tempHot', 'tempOk'), tirelamp: { steady: 'tireOn', flash: 'tireBlink' }, treadbar: yn('treadWorn', 'treadEven'), wiperclean: yn('bladeBad', 'bladeOk'), halves: { key: 'noKey', dim: 'dimDash' }, latchflip: yn('latchShut', 'latchOpen'), holes: yn('holesBad', 'holesGood'), doorsag: yn('sagLow', 'sagLevel'), rearbreak: yn('tabOff', 'tabOn'), even: yn('evenNo', 'evenYes'), tray: yn('trayIn', 'trayOut'), warnlamp: { ...yn('milOn', 'redOff'), key: 'noKey', dim: 'dimDash', click: 'rapid' }, icedoor: { ice: 'ice', trunk: 'trunk' }, wheelbent: { off: 'wheelOff', clunk: 'clunk' }
   };
+  // Questions that share a picture with others, by problem and picture.
+  const ONE = {
+    'nostart/rangedrop': yn('barLow', 'barOk'), 'brakenoise/softpedal': yn('pedalLow', 'pedalOk'), 'brakelight/softpedal': yn('pedalLow', 'pedalOk'), 'brakenoise/padlife': yn('padsLow', 'padsOk'), 'weak/milshake': yn('badLamps', 'redOff'),
+    'foggy/glassin': { in: 'fogIn', out: 'fogOut' }, 'foggy/airweak': { wet: 'matWet', weak: 'ventWeak' }, 'phone/usbphone': { phone: 'phoneOnly', screen: 'screenDead' }, 'camera/camlens': { blur: 'camBlur', black: 'camBlack' }, 'camera/record': yn('camFlips', 'camBlack'),
+    'keyturn/keyslot': { turn: 'keyStuck', out: 'keyHeld' }, 'startstop/stopstart': { off: 'stopA', amber: 'stopAmber' }, 'hazards/hazardbtn': { on: 'hazStay', off: 'hazDead' }, 'hazards/behind': yn('turnDead', 'turnFine'), 'glovebox/glovelap': { close: 'boxAjar', open: 'boxShut' },
+    'gauges/tripmeter': yn('needleF', 'needleShort'), 'seatheat/seathot': yn('seatBurnt', 'seatFine'), 'squeak/checkarm': yn('armLoose', 'armFirm'), 'remotestart/fobstart': yn('fobStart', 'fobPlain'),
+    'channel/basket': yn('sameSpot', 'newSpot'), 'lowp/shottime': { fast: 'shotFast', slow: 'slowDrip' }, 'noflow/flush': { group: 'noGroup', wand: 'noWand', both: 'noWater' }, 'noise/pump': yn('flowBad', 'flowGood'),
+    'pnocoffee/podstate': { dead: 'ledsOff', stop: 'ledOn', all: 'ledsOn', hum: 'slowDrip' }, 'ppartial/podstate': { short: 'stopsEarly', slow: 'slowDrip' }, 'awater/autoair': { light: 'thirsty', air: 'noDrip' }, 'astuck/brewout': { out: 'unitHeld', in: 'unitWont' },
+  };
+  // Why the other questions have none. A test keeps this list complete, so that a new question is either drawn or explained.
+  const NONE = {
+    ear: ['Answered by ear', 'noise/stone anoise/autonoise pnoise/autonoise nostart/ignition nostart/startdial nostart/startknob window/winlisten wiperdead/winlisten2 washer/ear mirror/mirrorhear squeak/checkarm windnoise/windspeed hazards/alarmoff airlock/ear wetpuck/valve'],
+    sense: ['Felt, tasted or smelled', 'vibration/loosen vibration/shake pull/pulls pull/vbrake thirsty/fumes thirsty/hotwheel leaks/fumes gearbox/gear gearbox/record ataste/tsour acold/autoblack acold/autocup pcold/podwarm'],
+    memory: ['Only the reader knows: what happened or what was done before', 'tpms/spare tpms/nail range/rangedrop leaks/crash drain/shorttrip alllights/jumpred domelight/doorkey assist/crash startstop/battswap hazards/crash glovebox/glovefilter wrongfuel/fuelask lock/gasket trip/breaker sensor/water aweak/beans apucks/pucksout awetpucks/pucksout ppartial/podstate poverflow/podsize ptaste/podrinse'],
+    count: ['A number read off a clock or a code reader', 'fast/shottime taste/shottime codes/codelean codes/codecam'],
+    plain: ['It works or it does not, or the reader owns it or not: nothing to compare', 'key/twokeys window/winboth phone/btpair phone/app assist/wait garage/garagebtn wrongfuel/roadside'],
+  };
   const lampsOf = zh => /一起闪/.test(zh) ? yn('ledsBlink', 'ledsOne') : /闪/.test(zh) && !/亮着/.test(zh) ? yn('ledBlink', 'ledOn') : /提示/.test(zh) ? yn('thirsty', 'plain') : /缺水灯|“没有水”灯|水箱灯/.test(zh) ? yn('ledOn', 'ledOff') : yn('ledsOn', 'ledsOff');
   // A drawing for every answer of this question, or null. The flow's own choice always comes first.
   function of(n, id) {
     if (n.kind !== 'ask') return null; if (n.shots) return n.shots;
-    const zh = n.zh[0]; let m = MAP[n.pic];
+    const zh = n.zh[0], one = ONE[id + '/' + n.pic], own = one && fill(n, one); if (own) return own; let m = MAP[n.pic];
     if (n.pic === 'lamps') m = lampsOf(zh); else if (n.pic === 'fuelgauge' && /快用完/.test(zh)) m = yn('fuelLow', 'fuelOk'); else if (n.pic === 'screen') m = /等定时/.test(zh) ? yn('later', 'alert') : /故障提示/.test(zh) ? yn('alert', 'screenOn') : yn('screenOn', 'screenOff');
     else if (n.pic === 'drip') m = id === 'groupdrip' ? yn('spurt', 'drips') : yn('leakCool', 'noLeak'); else if (n.pic === 'fumes' || id === 'hazards') m = null; else if (id === 'slip' && n.pic === 'warnlamp') m = yn('redOn', 'redOff'); // hazards: about the turn signals, not the brake lights
-    if (!m) return null; const out = {};
-    for (const [a] of n.to) { if (a === 'unsure') out[a] = 'look'; else if (m[a]) out[a] = 'pair-' + m[a]; else return null; }
-    return out;
+    return m ? fill(n, m) : null;
   }
-  const API = { of, MAP, N };
+  // All answers or none: a row where one answer lacks its drawing would read as a hint.
+  function fill(n, m) { const out = {}; for (const [a] of n.to) { if (a === 'unsure') out[a] = 'look'; else if (m[a]) out[a] = 'pair-' + m[a]; else return null; } return out; }
+  const API = { of, MAP, ONE, NONE, N };
   if (node) module.exports = API; else root.AtlasPairs = API;
 })(typeof window !== 'undefined' ? window : globalThis);
