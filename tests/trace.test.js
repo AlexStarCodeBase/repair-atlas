@@ -30,7 +30,7 @@ for (const src of ['BES450', 'flow']) { const hit = users(src), before = T.flows
 
 // Gasoline and electric cars never share what only one of them has.
 const has = (m, id) => now.combos[m + '/' + id] !== 'none';
-for (const m of car.MODELS) { ok(has(m.id, 'flat') || m.ev, m.id); if (m.ev) { ok(!has(m.id, 'coolant') || !m.cool, m.id); const text = T.flowsOf(m.id).flatMap(e => T.check(m.id, e).steps.map(s => s.ask.en)).join(' '); ok(!/jump.?start the engine|fuel gauge|gas tank|engine oil/i.test(text), m.id + ' ' + text); } else ok(!T.flowsOf(m.id).includes('nocharge'), m.id); }
+for (const m of car.MODELS) { ok(has(m.id, 'flat') || m.ev, m.id); if (m.ev) { ok(!has(m.id, 'mil') && has(m.id, 'coolantlow'), m.id); const text = T.flowsOf(m.id).flatMap(e => T.check(m.id, e).steps.map(s => s.ask.en)).join(' '); ok(!/jump.?start the engine|fuel gauge|gas tank|engine oil/i.test(text), m.id + ' ' + text); } else ok(!T.flowsOf(m.id).includes('nocharge'), m.id); }
 
 // Counts: shown figures are the sums of the records behind them, and nothing covered goes missing without being named.
 const sum = o => ['fixed', 'later', 'gave', 'unknown'].reduce((a, k) => a + o[k], 0); ok(sum(D.read) === Object.values(D.groups).reduce((a, g) => a + sum(g), 0)); ok(D.cases.length < sum(D.read)); for (const l of ['en', 'zh']) { ok(REAL.T[l].shown(3).includes(String(D.cases.length)), 'the examples name their total'); ok(!/%|％/.test(JSON.stringify(REAL.T[l]))); }

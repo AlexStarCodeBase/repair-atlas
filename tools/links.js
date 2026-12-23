@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path'), APP = path.join(__dirname, '..
 // Address -> where it is used.
 function collect() {
   const out = new Map(), add = (url, where) => { url = url.split('#')[0]; out.set(url, [...(out.get(url) || []), where]); };
-  for (const [file, more] of [['kb.js', 'auto-models.js'], ['cars-kb.js', 'cars-models.js']]) {
+  for (const [file, more] of [['kb.js', 'pod-models.js'], ['cars-kb.js', 'cars-models.js']]) {
     const api = require(path.join(APP, file)); require(path.join(APP, more));
     for (const [key, [title, url]] of Object.entries(api.S)) add(url, `${file} ${key}: ${title}`);
   }
