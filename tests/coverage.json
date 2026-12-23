@@ -5,12 +5,12 @@
   "car": 48,
   "guided": 668,
   "combos": {
-   "mixed": 505,
+   "mixed": 508,
    "common": 1071,
    "model": 123,
    "steps": 322,
    "none": 342,
-   "general": 40
+   "general": 37
   },
   "records": 378,
   "examples": 45
@@ -832,7 +832,7 @@
   "crv/fuse": "common",
   "crv/key": "mixed",
   "crv/shift": "steps",
-  "crv/acwarm": "general",
+  "crv/acwarm": "mixed",
   "crv/cabinfilter": "steps",
   "crv/foggy": "common",
   "crv/leaks": "common",
@@ -1987,7 +1987,7 @@
   "q5/fuse": "common",
   "q5/key": "mixed",
   "q5/shift": "common",
-  "q5/acwarm": "general",
+  "q5/acwarm": "mixed",
   "q5/cabinfilter": "common",
   "q5/foggy": "common",
   "q5/leaks": "common",
@@ -2092,7 +2092,7 @@
   "defender/fuse": "common",
   "defender/key": "mixed",
   "defender/shift": "common",
-  "defender/acwarm": "general",
+  "defender/acwarm": "mixed",
   "defender/cabinfilter": "common",
   "defender/foggy": "common",
   "defender/leaks": "common",
@@ -2801,13 +2801,13 @@
   },
   "ec685/nopower": {
    "questions": 6,
-   "reasons": 7,
+   "reasons": 8,
    "general": 5,
    "withPage": 2
   },
   "ec685/noheat": {
    "questions": 6,
-   "reasons": 7,
+   "reasons": 8,
    "general": 3,
    "withPage": 4
   },
@@ -2855,13 +2855,13 @@
   },
   "ec9155/nopower": {
    "questions": 6,
-   "reasons": 7,
+   "reasons": 8,
    "general": 5,
    "withPage": 2
   },
   "ec9155/noheat": {
    "questions": 7,
-   "reasons": 8,
+   "reasons": 9,
    "general": 4,
    "withPage": 4
   },
@@ -3971,14 +3971,14 @@
   },
   "crv/acwarm": {
    "questions": 5,
-   "reasons": 7,
+   "reasons": 8,
    "general": 7,
    "withPage": 0
   },
   "crv/key": {
    "questions": 5,
    "reasons": 6,
-   "general": 5,
+   "general": 3,
    "withPage": 0
   },
   "crv/brakenoise": {
@@ -5094,7 +5094,7 @@
   "sportage/mil": {
    "questions": 8,
    "reasons": 9,
-   "general": 7,
+   "general": 6,
    "withPage": 0
   },
   "sportage/overheat": {
@@ -5754,7 +5754,7 @@
   "q5/acwarm": {
    "questions": 5,
    "reasons": 7,
-   "general": 7,
+   "general": 6,
    "withPage": 0
   },
   "q5/key": {
@@ -5908,15 +5908,15 @@
    "withPage": 0
   },
   "defender/overheat": {
-   "questions": 6,
-   "reasons": 11,
-   "general": 3,
+   "questions": 7,
+   "reasons": 12,
+   "general": 2,
    "withPage": 0
   },
   "defender/acwarm": {
    "questions": 5,
    "reasons": 7,
-   "general": 7,
+   "general": 6,
    "withPage": 0
   },
   "defender/key": {

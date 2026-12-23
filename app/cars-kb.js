@@ -4,6 +4,7 @@
   const base = typeof module !== 'undefined' ? require('./kb.js') : root.Atlas;
   const M = typeof module !== 'undefined' ? require('./match.js') : root.AtlasMatch;
   const HO = 'https://techinfo.honda.com/rjanisis/pubs/OM/AH/A3A02424IOM/enu/details/131240047-', TD = 'https://service.tesla.com/docs/Public/diy/modely/en_us/GUID-', ML = 'https://www.manualslib.com/manual/', Q5 = 'https://www.carmanualsonline.info/audi-q5-2021-owner/', CAY = ML + '2510686/Porsche-Cayenne-2020.html?page=', TY = 'https://assets.sia.toyota.com/publications/en/om-s/';
+  const NH = 'https://static.nhtsa.gov/odi/tsbs/', VO20 = 'https://www.volvocars.com/us/support/car/xc60/20w17/article/1f2a2f75c7fab5e2c0a81f6f0da34d7b/f40a54afc7fb5bf5c0a81f6f74c5b3b7/';
   const CI = 'https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT202424IOM/enu/details/131229047-', AC = 'https://techinfo.honda.com/rjanisis/pubs/OM/AH/A30A2323IOM/enu/details/131244047-', MO = 'https://vehicleinfo.mopar.com/assets/publications/en-us/', KI = 'https://ownersmanual.kia.com/full_webhelp/NQ5/2024/en_US/topics/', VO = 'https://www.volvocars.com/en-ca/support/car/xc60/';
   const GM = 'https://contentdelivery.ext.gm.com/content/dam/cope/en_us/public/pdf_assets/active/owners_manuals_browse/2023/', CR = HO.replace('131240047-', '');
   const CH = 'https://techinfo.honda.com/rjanisis/pubs/OM/AH/A3D42525IOM/enu/details/';
@@ -36,12 +37,6 @@
     tacoma: ['Toyota: Tacoma manual OM04051U', TY + 'OM04051U/pdf/OM04051U.pdf'],
     rogue: ['Nissan: Rogue 2024 manual', 'https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2024/2024-nissan-rogue-owner-manual.pdf'],
     ram: ['Ram: 1500 DT 2024 handbook', 'https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2024/1500_DT/5816357_24_DT_OH_EN_USC_DIGITAL_E4.pdf'],
-    gmspec: ['GMC Sierra 1500 2023 manual: Capacities (ManualsLib)', ML + '3328630/Gmc-Sierra-Denali-1500-2023.html?page=429'],
-    gmheat: ['GMC Sierra 1500 2023 manual: Overheating (ManualsLib)', ML + '3328630/Gmc-Sierra-Denali-1500-2023.html?page=351'],
-    gmair: ['GMC Sierra 1500 2023 manual: Air filter (ManualsLib)', ML + '3328630/Gmc-Sierra-Denali-1500-2023.html?page=346'],
-    gmwipe: ['GMC Sierra 1500 2023 manual: Wipers (ManualsLib)', ML + '3328630/Gmc-Sierra-Denali-1500-2023.html?page=359'],
-    gmoil: ['GMC Sierra 1500 2023 manual: Engine oil (ManualsLib)', ML + '3328630/Gmc-Sierra-Denali-1500-2023.html?page=342'],
-    silv: ['Chevrolet Silverado 1500 2022 manual: Capacities (ManualsLib)', ML + '2921852/Chevrolet-Gmc-Silverado-1500-2022.html?page=385'],
     fspec: ['Ford: F-150 2024 specifications', 'https://fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2024/specs/2024-Ford-F-150-Technical-Specs.pdf'],
     tlug: ['Tesla: Model Y wheels', 'https://www.tesla.com/ownersmanual/modely/en_ca/GUID-FDDB10EF-FFA9-46EB-B8CC-03614AE92B6B.html'], tkey: ['Tesla: Key fob battery', TD + 'D8453B26-9C94-4A46-8C1F-A8AB758A9057.html'],
     tjump: ['Tesla: Model Y jump starting', TD + '3567D5F4-A5F4-4323-8BE0-023D5438FFC6.html'], tcab: ['Tesla: Model Y cabin filters', TD + '1C689042-6645-4617-B270-7F2DA9A5624E.html'],
@@ -74,8 +69,6 @@
     jeepl: ['Jeep: Grand Cherokee L 2024 manual', MO + 'Jeep/2024/Grand_Cherokee_L/106033_24_WL_OM_EN_USC_DIGITAL_E2.pdf'],
     durango: ['Dodge: Durango 2024 manual', MO + 'Dodge/2024/Durango/101410_24_WD_OM_EN_USC_DIGITAL_E1_v1.pdf'],
     pacifica: ['Chrysler: Pacifica 2024 manual', MO + 'Chrysler/2024/Pacifica/5538911_24_RUP_OM_EN_USC_DIGITAL_E1.pdf'],
-    xt5heat: ['Cadillac XT5 2023 manual: Overheating (ManualsLib)', ML + '2597807/Gmc-Xt5-2023.html?page=358'],
-    xt5oil: ['Cadillac XT5 2023 manual: Engine oil (ManualsLib)', ML + '2597807/Gmc-Xt5-2023.html?page=348'], xt5spec: ['Cadillac XT5 2023 manual: Capacities (ManualsLib)', ML + '2597807/Gmc-Xt5-2023.html?page=440'],
     encore: ['Buick Encore GX 2023 manual: Vehicle care (Auto User Guide copy)', 'https://www.autouserguide.com/buick/encore-gx/buick-encore-gx-2023-vehicle-care-user-manual/'],
     encspec: ['Buick Encore GX 2023 manual: Technical data (Auto User Guide copy)', 'https://www.autouserguide.com/buick/buick-encore-gx-2023-technical-data-user-manual/'],
     enckey: ['Buick Encore GX 2024 manual (ManualMachine copy)', 'https://manualmachine.com/buick/encoregx2024/26967372-owner-manual'],
@@ -141,6 +134,14 @@
     lrtire: ['Land Rover Defender 2023 manual: Tires (third-party copy)', 'https://manual.dot.report/land-rover/defender/2023-land-rover-defender-tires-owners-manual/'],
     x3lug: ['BMW X3 2021 manual: Changing wheels (ManualsLib)', ML + '2549622/Bmw-X3.html?page=313'],
     vwlug: ['Volkswagen Tiguan 2023 manual: Changing a wheel (third-party copy)', 'https://www.mycarusermanual.com/vw/tiguan/4-door/2023/wheels-and-tires--wheel-change'],
+    q5schedule: ['Audi of America: 2021 maintenance schedule (NHTSA)', NH + '2021/MC-10199712-0001.pdf'], q5ac: ['Audi Q5 2021 manual: Climate control (Car Manuals Online)', 'https://www.carmanualsonline.info/audi-q5-2021-owner/?srch=cooling'], q5cell: ['Audi Great Neck (dealer): Key batteries by model', 'https://www.audigreatneck.com/en/blogs/how-to-change-the-battery-in-your-audi-key-fob/'],
+    cygrade: ['Porsche Cars North America: Approved engine oils 31/20 (NHTSA)', NH + '2020/MC-10180557-0001.pdf'], cyfill: ['LN Engineering (third party): Porsche oil capacities', 'https://docs.lnengineering.com/article/31-porsche-engine-oil-capacities-and-specifications'],
+    vwsheet: ['Volkswagen of America: 2021 Tiguan service sheet (NHTSA)', NH + '2021/MC-10198229-0001.pdf'], vwfill: ['AMSOIL (third party): 2023 Tiguan 2.0T fluids', 'https://www.amsoil.com/lookup/auto-and-light-truck/2023/volkswagen/tiguan/2-0l-4-cyl-engine-code-dtea-3-turbo/?volume=us-volume'], vwfluid: ['Volkswagen Tiguan 2023 manual: Checking and filling (copy)', 'https://www.mycarusermanual.com/vw/tiguan/4-door/2023/checking-and-filling'],
+    vwlevel: ['Volkswagen Tiguan 2023 manual: Checking the oil (ManualsLib)', ML + '3795351/Volkswagen-Tiguan-2023.html?page=453'], vwcell: ['Platinum Volkswagen (dealer): Key batteries', 'https://platinumvw.com/how-to-change-the-battery-in-a-vw-key-fob'],
+    vobrake: ['Volvo XC60 2021 manual: Brake fluid', VO20 + '4e3ed2407fe84f3bc0a8015171274f33/'], vocool: ['Volvo XC60 2021 manual: Coolant', VO20 + '6c8ec5d8f85af57bc0a801515eeaa977/'], tfluid: ['Tesla: Model Y 2020–2024 service manual, fluids', 'https://service.tesla.com/docs/ModelY/ServiceManual/en-us/GUID-E7469E86-090D-4A12-842C-7AAD00446096.html'],
+    lrgauge: ['Land Rover Defender 2023 manual: Instrument panel (third-party copy)', 'https://manual.dot.report/land-rover/defender/2023-land-rover-defender-instrument-panel-owners-manual/'], lrac: ['Land Rover Defender 2023 manual: Climate (third-party copy)', 'https://blownfuse.co/land-rover/defender/2023-land-rover-defender-climate-and-comfort-owners-manual/'],
+    hcell: ['Honda CR-V 2024 manual: Key battery', HO + '392820.html'], hclim: ['Honda CR-V 2024 manual: Climate control', HO + '376616.html'], kcap: ['Kia Sportage 2024 manual: Fuel requirements', KI + 't00003.html'],
+    x3fill: ['AMSOIL (third party): 2021 X3 30i fluids', 'https://www.amsoil.com/lookup/auto-and-light-truck/2021/bmw/x3/2-0l-4-cyl-engine-code-b46b20o0-d-turbo/?volume=us-volume'],
     q5fluid: ['Audi Q5 2021 manual: Oil, coolant and brake fluid (Car Manuals Online)', Q5 + '26'], q5fuel: ['Audi Q5 2021 manual: Refueling (Car Manuals Online)', Q5 + '25'],
     q5jump: ['Audi Q5 2021 manual: Wheel bolts and jump-starting (Car Manuals Online)', Q5 + '30'], q5label: ['Audi Q5 2021 manual: Tire pressure label (Car Manuals Online)', Q5 + '28'], q5tire: ['Audi Q5 2021 manual: Tire pressure monitoring (Car Manuals Online)', Q5 + '29'],
     q5start: ['Audi Q5 2021 manual: Starting the engine (Car Manuals Online)', Q5 + '10'], q5key: ['Audi Q5 2021 manual: Vehicle key (Car Manuals Online)', Q5 + '5'], q5wipe: ['Audi Q5 2021 manual: Wiper blades (Car Manuals Online)', Q5 + '7'],
@@ -272,7 +273,7 @@
       kw: '异响|怪声|发动机响|发动机声音|敲缸|皮带响|吱吱|嗡嗡|咯咯|轰鸣|排气声|排气+大声|转弯+响|转弯+咔|底盘响|strange noise|weird noise|engine noise|knocking|ticking|belt squeal|squeaky belt|rumbl|loud exhaust|exhaust+loud|exhaust+noise|clicking when turning|clicking+turn|humming|noise+engine|noise+hood',
       zh: ['发动机或底盘有异响', '记住声音什么时候出现，比声音本身更有用。', ['发动机有敲击声：停车熄火，等 {wait} 查机油。油位低就补，仍有声音就不要再开。', '启动或开空调时尖叫：多半是皮带老化或松了，预约更换。不要伸手碰皮带。', '转弯时连续咔哒：多半是传动轴球笼磨损，尽快送修。', '车速越快嗡嗡越响：可能是轮胎磨损或轮毂轴承。', '排气声突然变大：排气管可能漏了。车窗打开，尽快维修，废气进入车内很危险。', '用手机录下声音，带去给维修人员听。']],
       en: ['Noise from the engine or below', 'When it happens is more useful than how it sounds.', ['Knocking from the engine: stop, switch off, wait {wait} and check the oil. Top up if low. If it still knocks, do not drive.', 'Squeal at start or with the AC on: probably a worn or loose belt. Book a replacement and keep hands clear.', 'Repeated clicking in turns: probably a worn CV joint. Have it fixed soon.', 'Hum that rises with speed: maybe tire wear or a wheel bearing.', 'Exhaust suddenly loud: there may be a leak. Open the windows and repair it soon, because fumes in the cabin are dangerous.', 'Record it on your phone and play it to the technician.']] },
-    { id: 'airfilter', parts: ['airfilter', 'engine'], src: ['rogue', 'gmair'], gas: 1, hot: 1,
+    { id: 'airfilter', parts: ['airfilter', 'engine'], src: ['rogue', 'silvom'], gas: 1, hot: 1,
       kw: '空气滤芯|空滤|空气滤清器|进气滤芯|加速无力|加速没力|动力不足|没劲|油耗高|费油|engine air filter|air filter|air cleaner|sluggish|no power+accel|lack of power|poor acceleration|gas mileage|fuel economy',
       zh: ['检查和更换发动机空气滤芯', '滤芯太脏会影响进气。动力突然下降可能另有原因。', ['熄火并放凉，打开引擎盖，找到进气管连着的黑色滤芯盒。', '松开卡扣或螺丝，抬起盖子，取出滤芯。', '满是灰尘、树叶或破损就换新的。不要用水洗，也不要用压缩空气吹。', '用湿布擦净盒子内壁，不要让脏东西掉进进气管。', '按原方向装入同型号的新滤芯，盖子扣严。没有滤芯时不要启动发动机。', '换后仍没劲，或故障灯亮，用读码器读故障码并送检。']],
       en: ['Check and replace the engine air filter', 'A very dirty filter restricts air. A sudden loss of power may have another cause.', ['Switch off and let it cool. Open the hood and find the black box on the intake duct.', 'Undo the clips or screws, lift the lid and take the filter out.', 'Replace it if it is caked with dust, full of leaves or torn. Do not wash it or blow it out with compressed air.', 'Wipe the box with a damp cloth and keep dirt out of the duct.', 'Fit the same type the same way round and close the lid fully. Never run the engine without a filter.', 'If power is still low or the check engine light is on, read the code and have it checked.']] },
