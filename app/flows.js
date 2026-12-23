@@ -8,7 +8,8 @@
   const LOCK = ['水箱要向下压到底，锁到位。', 'Press down until it locks into place.'];
   // ask = something to look at, do = something to try. An answer is [name, 中文, English, where it leads].
   // why = the links in relations.js that make this part worth checking; the page shows them with their source.
-  // note = what an answer suggests; always shown as a possibility, never as a finding.
+  // note = what an answer suggests; always shown as a possibility, never as a finding. Leaving a step out suggests nothing: on 'cannot' a note is
+  // allowed only with 'until' as its third part, and then says how to stay safe until the check is done, never what may be broken.
   // null = the thing it pointed to has been tried and did not help.
   // seen = where the symptom shows, used until the reader points at a place: part, 中文, English. It is never called the cause.
 
@@ -457,14 +458,16 @@
   const FLOWS = {}, add = list => { for (const [key, [manual, f]] of Object.entries(list)) { Object.values(f.nodes).forEach(n => own(n, manual)); FLOWS[key] = Object.assign(f, { manual }); } };
   add(MACHINES);   // cars-flows.js adds the cars
   // A check with a reason that no longer has a source is not offered at all; the reader gets the ordinary steps instead.
-  const flowOf = (model, id) => { const f = model ? FLOWS[model + '/' + id] : COMMON[id]; return f && (!R.WITHDRAWN.size || Object.keys(f.nodes).every(k => whyOf(f, k).every(Boolean))) ? f : null; };
+  // cat = 'coffee' or 'car', for a problem that has the same name in both parts of the site.
+  const flowOf = (model, id, cat) => { const f = model ? FLOWS[model + '/' + id] : COMMON[id]; return f && !(cat === 'coffee' && f.car) && (!R.WITHDRAWN.size || Object.keys(f.nodes).every(k => whyOf(f, k).every(Boolean))) ? f : null; };
   // The links behind one check, and every source a whole guided check rests on.
   const whyOf = (f, id) => f.nodes[id].why.map(w => R.link4(w, f.manual));
   const sourcesOf = f => [...new Set(Object.keys(f.nodes).flatMap(id => whyOf(f, id).map(w => w.src)))];
   // Where the trail leads: a node name, 'solved', 'hand', a warning ('stop' = wet plug, 'trip', 'danger') or 'goto:id'. A trail that no longer fits is cut at the first answer that does not.
-  // 'skip' = the reader did not or could not do it. It leads where "did not help" leads, but is recorded as not done.
+  // 'skip' = the reader did not or could not do it. It is recorded as not done and leads where "no" leads, never where a result that nobody saw would lead.
+  // left = where it leads on a step without a plain "no", when going on as if it had been done would be wrong or unsafe.
   const SKIP = ['skip', '没做，或做不了', 'Not done, or cannot do it'];
-  const answer = (n, a) => a === 'skip' && n.kind === 'do' ? [...SKIP, n.to.find(o => o[3] !== 'solved')[3]] : n.to.find(o => o[0] === a);
+  const answer = (n, a) => a === 'skip' && n.kind === 'do' ? [...SKIP, n.left || (n.to.find(o => o[0] === 'no' && o[3] !== 'solved') || n.to.find(o => o[3] !== 'solved'))[3]] : n.to.find(o => o[0] === a);
   // On a step to do, "cannot" always means that it was not done. Such a step has its own words for that, so it does not get the general button as well.
   const undone = (n, a) => n.kind === 'do' && (a === 'skip' || a === 'cannot'), canSkip = n => n.kind === 'do' && !n.to.some(o => o[0] === 'cannot');
   function walk(f, trail) {
@@ -476,14 +479,17 @@
   // A conclusion marked 'all' holds only because everything before it was tried, so a skipped step takes it back.
   const UNCLEAR = ['还不能确定，因为前面有检查没做', 'not clear yet, because an earlier check was not done'];
   function facts(f, trail, L) {
-    const out = { seen: [], tried: [], skipped: [], maybe: null };
+    const out = { seen: [], tried: [], skipped: [], maybe: null, until: null };
     for (const [id, a] of walk(f, trail).trail) {
-      const n = f.nodes[id], o = answer(n, a); if (undone(n, a)) out.skipped.push((L ? n.en : n.zh)[0]); else (n.kind === 'ask' ? out.seen : out.tried).push([(L ? n.en : n.zh)[0], o[1 + L]]);
+      const n = f.nodes[id], o = answer(n, a);
+      // Not done: it is listed as such, and what the earlier answers point to stays exactly as it was.
+      if (undone(n, a)) { out.skipped.push((L ? n.en : n.zh)[0]); if (o[4] && o[4][2] === 'until') out.until = o[4][L]; continue; }
+      (n.kind === 'ask' ? out.seen : out.tried).push([(L ? n.en : n.zh)[0], o[1 + L]]);
       if (o.length > 4) out.maybe = o[4] && (o[4][2] === 'all' && out.skipped.length ? UNCLEAR : o[4])[L];
     }
     return out;
   }
   Object.values(COMMON).forEach(f => Object.values(f.nodes).forEach(n => own(n, f.manual)));
-  const api = { FLOWS, COMMON, SORTS, own, SKIP, canSkip, add, flowOf, whyOf, sourcesOf, walk, facts };
+  const api = { FLOWS, COMMON, SORTS, own, SKIP, answer, canSkip, add, flowOf, whyOf, sourcesOf, walk, facts };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasFlows = api;
 })(typeof self !== 'undefined' ? self : this);

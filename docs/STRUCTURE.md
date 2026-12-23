@@ -27,7 +27,7 @@ Every problem has these fields, in Chinese and English. The first group is requi
 | `watch` | A danger lies close by, so the danger buttons come first |
 | `own` | Written for this model from its own material |
 
-A guided check adds one question at a time. Each question names the part to look at, a picture, the answers and where each leads, and at least one link in `relations.js` that says why. "Not sure" is always one of the answers.
+A guided check adds one question at a time. Each question names the part to look at, a picture, the answers and where each leads, and at least one link in `relations.js` that says why. "Not sure" is always one of the answers. What was not done is listed as not done and never counts as evidence: a possible cause may only come from something seen or tried. A step left out may add one line on how to stay safe until it is checked.
 
 Three things are kept apart and never mixed: what the reader saw, what a source says, and what follows from the two. A cause is a possibility until the reader confirms that the problem is gone.
 
@@ -73,4 +73,4 @@ When a machine rightly lacks something, such as a brewer that owners cannot remo
 5. For a car, look up the five places in `app/places.js` in its manual and add them.
 6. Run `node tools/coverage.js --write`, then the tests, and open the pull request.
 
-A model of a known kind needs data only. `node tools/replay.js sentra` proves it: in a copy of the site it takes one model out completely, puts its data back file by file, and compares the result with the original. `tests/replay.test.js` does this for one car and one coffee machine. If adding a model means changing page logic, that is a gap in the framework, not a job for that model.
+A model of a known kind needs data only. `node tools/replay.js sentra` proves it: in a copy of the site it takes one model out completely, puts its data back file by file, and compares the result with the original. `tests/replay.test.js` does this for one model of each kind: a gasoline car, an electric car, a machine with a portafilter, a fully automatic one and a pod machine. The same command works for every other model. If adding a model means changing page logic, that is a gap in the framework, not a job for that model.
