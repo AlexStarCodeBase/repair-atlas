@@ -47,12 +47,24 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-save --no-audit --no-fund playwright@1.63.0 && npx playwright install --with-deps chromium
-      - run: node tests/browser/run.js risk web match replay carry works layout reach
+      - run: node tests/browser/run.js risk web match replay carry steady works layout reach
+  answers:
+    # Every answer of every check, clicked in the page. Nothing is published while one of them leads to an empty page.
+    if: ${{ !inputs.ref }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-audit --no-fund playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: node tests/browser/run.js answers
 
   deploy:
-    needs: [test, browser]
+    needs: [test, browser, answers]
     # GitHub Pages is turned on only once the repository is public.
-    if: ${{ !cancelled() && needs.test.result == 'success' && needs.browser.result != 'failure' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !github.event.repository.private }}
+    if: ${{ !cancelled() && needs.test.result == 'success' && needs.browser.result != 'failure' && contains(fromJSON('["success", "skipped"]'), needs.answers.result) && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !github.event.repository.private }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
