@@ -1,5 +1,6 @@
 // Repair Atlas knowledge base + local search. Steps are written in our own words; each entry links its source.
 (function (root) {
+  const ASK = typeof module !== 'undefined' ? require('./coffee-ask.js') : root.AtlasCoffeeAsk;   // everyday questions, not faults
   const G = 'https://www.seattlecoffeegear.com/blogs/learning-center/', W = 'https://wiki.wholelattelove.com/Gaggia%20Classic%20Pro/troubleshooting';
   const K = 'https://producthelp.kitchenaid.com/Countertop_Appliances/Coffee_and_Espresso/Espresso/Semi-Automatic_with_Burr_Grinder/Operation/';
   const S = {
@@ -228,7 +229,7 @@
         'Tap the pitcher once or twice to break big bubbles, swirl until glossy, and pour at once.',
         'Wipe the wand with a damp cloth right away and purge again. Dried milk blocks the holes.']] },
     { id: 'water', parts: ['tank'], src: ['hardwater', 'moldtank'],
-      kw: '用什么水|哪种水|什么水+好|纯净水|蒸馏水|自来水|矿泉水|过滤水|滤芯|滤水器|水箱+霉|水箱+发霉|水箱+绿|水箱+黏|水箱+臭|水箱+味|发霉|霉味|塑料味|水+有味|which water|what water|what kind of water|distilled|bottled water|tap water|water filter|filter+replace|filter+change|mold|mould|mildew|slime|algae|musty|plastic taste|tank+smell|reservoir+smell|reservoir+clean',
+      kw: 'metallic|metal taste|taste+metal|金属味|铁锈味|用什么水|哪种水|什么水+好|纯净水|蒸馏水|自来水|矿泉水|过滤水|滤芯|滤水器|水箱+霉|水箱+发霉|水箱+绿|水箱+黏|水箱+臭|水箱+味|发霉|霉味|塑料味|水+有味|which water|what water|what kind of water|distilled|bottled water|tap water|water filter|filter+replace|filter+change|mold|mould|mildew|slime|algae|musty|plastic taste|tank+smell|reservoir+smell|reservoir+clean',
       zh: ['水有异味、水箱发霉，或不知道用什么水', '咖啡大部分是水。水不对，味道会怪，机器也容易结垢。', [
         '关机拔电，倒掉剩水，取下水箱和滤芯。',
         '用温水加洗洁精刷水箱、盖子和角落，冲到没有泡沫，晾干再装回。机身里面不要泼水。',
@@ -438,7 +439,7 @@
         'If you use distilled or reverse-osmosis water, switch to filtered water with some minerals. Very pure water barely conducts and may go undetected.',
         'Still showing: the sensor or its wiring may be faulty. Contact the manufacturer. Give them the model and say that the tank is full, dry and reseated.']] },
     { id: 'descale', parts: ['boiler', 'tank'], src: ['scale'],
-      kw: '除垢|水垢|结垢|多久清洁|白色沉淀|除钙|descal|limescale|scale build|scale+remove|white deposits|calcium|mineral build|白色的东西|白色+壳|白垢|white crust|white stuff|vinegar|白醋|用醋|能用醋',
+      kw: '一次垢|除垢|水垢|结垢|多久清洁|白色沉淀|除钙|descal|limescale|scale build|scale+remove|white deposits|calcium|mineral build|白色的东西|白色+壳|白垢|white crust|white stuff|vinegar|白醋|用醋|能用醋',
       zh: ['怎么除垢，多久一次', '每天使用的家用机器，通常 2–3 个月一次；水硬可能要每月一次。有除垢提示灯就按提示做。', [
         '先看手册。热交换或双锅炉机器不适合在家除垢，应送专业人员处理。',
         '按说明稀释咖啡机专用除垢剂，倒进水箱。不要用醋或普通除垢剂。',
@@ -521,6 +522,7 @@
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   // English phrases must begin at a word boundary, so "dead" does not match inside other words.
   const has = (q, k) => /^[\x00-\x7f]+$/.test(k) ? new RegExp('(^|[^a-z0-9])' + esc(k)).test(q) : q.includes(k);
+  Object.assign(S, ASK.S); KB.push(...ASK.SEMI);
   KB.forEach(e => { e.keys = e.kw.split('|'); });
 
   const M = typeof module !== 'undefined' ? require('./match.js') : root.AtlasMatch;

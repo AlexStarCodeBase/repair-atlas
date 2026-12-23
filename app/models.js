@@ -350,6 +350,7 @@
       const o = own.get(e.id);
       if (o) { own.delete(e.id); out.push(Object.assign({}, e, { hot: 0, elec: e.elec, pro: 0 }, o, { kw: e.kw + (o.kw ? '|' + o.kw : ''), own: 1 })); continue; }
       if (!H.keeps(e)) continue;
+      if (e.by) { out.push(Object.assign({}, e, e.by(m))); continue; }
       const f = L => { const d = e[L ? 'en' : 'zh'], list = d[2].map(s => fit(s, m, L)).filter(Boolean); return [fit(d[0], m, L) && d[0], fit(d[1], m, L), list.filter((s, i) => list.indexOf(s) === i)]; };
       const lever = e.id === 'slip' && m.valve === 'lever', add = (d, s) => [d[0], d[1], d[2].map((x, i) => i ? x : s)];   // on these the pressure only drops once the lever is down
       out.push(Object.assign({}, e, { zh: lever ? add(f(0), '不要伸手去扶或拧手柄。脸和手离远，马上关机，够不到开关就拔电。能安全够到拨杆，就把它完全放到底，压力才会放掉。') : f(0), en: lever ? add(f(1), 'Do not hold or tighten the handle. Keep your face and hands away and switch off at once, or unplug if you cannot reach the switch. If you can reach the lever safely, lower it fully so the pressure can drop.') : f(1) }, e.id === 'slip' && HOLD[id] && !H.WITHDRAWN.has(HOLD[id]) ? { src: [HOLD[id], ...e.src] } : {}));
