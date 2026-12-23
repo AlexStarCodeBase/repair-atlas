@@ -262,6 +262,10 @@
     })
   };
 
+  // The less common problems stand in sorts-more.js, in the same form.
+  const MORE = (node ? require('./sorts-more.js') : root.AtlasSortsMore)({ ask, act, four, flow, to, yes, no, DUNNO, CANNOT, FIXED, STILL, HOT });
+  Object.assign(CARS, MORE.CARS); Object.assign(COFFEE, MORE.COFFEE);
+
   // Cars whose manual leaves the diagnostic port to a shop.
   const NOPORT = 'f150 explorer nautilus ram1500 grandcherokee durango pacifica silverado sierra xt5 encoregx outlander cx5 outback glc countryman x3'.split(' '), GAS = { wait: ['几分钟', 'a few minutes'], fuse: true };
   // Puts one check on one model, or on none. A check for a part the model lacks is shown at the dash or the panel.
@@ -281,7 +285,7 @@
   F.add(out);
   // A tripped breaker is the same question on every machine, with or without a portafilter.
   for (const m of A.MODELS.filter(m => m.bean || m.pod)) { const manual = m.specs[0], f = build(A, m, 'trip', COFFEE.trip, {}, manual); if (f) F.add({ [m.id + '/trip']: [manual, f] }); }
-  // No model chosen: the same questions, on what holds for most cars and most machines.
-  for (const [api, list, o, manual] of [[C, CARS, GAS, 'camry'], [A, COFFEE, { home: true }, 'BES450']]) for (const id in list) { const f = build(api, null, id, list[id], o, manual); if (f) { Object.values(f.nodes).forEach(n => F.own(n, manual)); F.COMMON[id] = f; } }
+  // No model chosen: the same questions, on what holds for most cars and most machines. "slip" is a problem of both; without a model only the car has the check.
+  for (const [api, list, o, manual] of [[C, CARS, GAS, 'camry'], [A, COFFEE, { home: true }, 'BES450']]) for (const id in list) { const f = !(api === A && CARS[id]) && build(api, null, id, list[id], o, manual); if (f) { f.car = api === C; Object.values(f.nodes).forEach(n => F.own(n, manual)); F.COMMON[id] = f; } }
   if (node) module.exports = { CARS, COFFEE };
 })(typeof self !== 'undefined' ? self : this);

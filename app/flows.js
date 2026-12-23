@@ -458,7 +458,8 @@
   const FLOWS = {}, add = list => { for (const [key, [manual, f]] of Object.entries(list)) { Object.values(f.nodes).forEach(n => own(n, manual)); FLOWS[key] = Object.assign(f, { manual }); } };
   add(MACHINES);   // cars-flows.js adds the cars
   // A check with a reason that no longer has a source is not offered at all; the reader gets the ordinary steps instead.
-  const flowOf = (model, id) => { const f = model ? FLOWS[model + '/' + id] : COMMON[id]; return f && (!R.WITHDRAWN.size || Object.keys(f.nodes).every(k => whyOf(f, k).every(Boolean))) ? f : null; };
+  // cat = 'coffee' or 'car', for a problem that has the same name in both parts of the site.
+  const flowOf = (model, id, cat) => { const f = model ? FLOWS[model + '/' + id] : COMMON[id]; return f && !(cat === 'coffee' && f.car) && (!R.WITHDRAWN.size || Object.keys(f.nodes).every(k => whyOf(f, k).every(Boolean))) ? f : null; };
   // The links behind one check, and every source a whole guided check rests on.
   const whyOf = (f, id) => f.nodes[id].why.map(w => R.link4(w, f.manual));
   const sourcesOf = f => [...new Set(Object.keys(f.nodes).flatMap(id => whyOf(f, id).map(w => w.src)))];
