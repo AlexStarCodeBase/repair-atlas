@@ -53,7 +53,7 @@
     zh: { sub: '点击出问题的零件，说说怎么了。', ex: '拆开', xr: '透视', rs: '复位', solo: '单独看', soloall: '显示全部', whole: s => s + '（整个系统）', sysn: '系统按零件的用途分组，不代表内部水路或接线。', pick: '选择零件', ql: '遇到了什么问题？', ph: '例如：手柄边上漏水', find: '查找解决方案', web: '联网查找', lang: 'English',
       common: '这个零件的常见问题', all: '常见问题', lampq: '有警告灯亮？点长得像的那个', every: '全部问题', done: '好了的样子', rightw: '全部做完的样子', upnext: '没解决的话，下一步：', wordsh: '这里用到的词', goto: '打开：', also: '也可能是', step: '第', stepx: '步', ok: '解决了', next: '没解决，下一步', back: '上一步', last: '都试过了，还没解决',
       hot: '机器和蒸汽可能很烫。拆零件前先关机、拔电，等它完全放凉并释放压力。', elec: '不要打开通电的机器。', pro: '如果需要打开机身，请交给维修人员。',
-      solved: '已解决', solvedt: '记下有效的一步，下次可以先试它。', hand: '转给维修人员', handt: '已有的检查没有解决问题。把下面的记录发给厂家或维修人员。', copy: '复制记录', copied: '已复制', copyno: '无法自动复制，请选中文字复制。', again: '重新查找',
+      solved: '已解决', solvedt: '记下有效的一步，下次可以先试它。', hand: '转给维修人员', handt: '已有的检查没有解决问题。把下面的记录发给厂家或维修人员。', copy: '复制记录', copied: '已复制', link: '复制这一页的链接', copyno: '无法自动复制，请选中文字复制。', again: '重新查找',
       swap: '换型号', anyt: '通用机型', specst: '常用规格', other2: '换一个问题', nextdo: '做好了，下一步', tagl: '标注', tagv: ['引线', '编号', '隐藏'], likely: '最可能的原因', allst: '看全部步骤', stepn: (i, n) => `第 ${i} 步，共 ${n} 步`,
       which: '你说的是哪一种？', maybe: '你是不是想问这个？', whicht: '这个说法对应好几种情况，选最像的一个。', whichl: '没有找到完全一样的说法，下面的意思最接近。都不像的话，换个说法或联网查找。', crosst: { coffee: '这像是咖啡机的问题', car: '这像是汽车的问题' },
       guess: '猜你想问的是这些', guesst: '没有找到完全对得上的答案，下面是最接近的猜测。先看看哪个像，再动手。', nothing: '没有找到相关的内容', nothingt: '可以加上零件和现象，例如“水泵不响”。也可以先看看这些常见问题，或联网查找。', crossg: { coffee: '“咖啡机”里也有接近的', car: '“汽车”里也有接近的' },
@@ -77,7 +77,7 @@
     en: { sub: 'Click the part that is acting up and say what is wrong.', ex: 'Take apart', xr: 'See through', rs: 'Reset', solo: 'Show only this', soloall: 'Show everything', whole: s => s + ' (whole system)', sysn: 'Systems group parts by what they do. They do not show how water or wiring runs inside.', pick: 'Choose a part', ql: 'What is going wrong?', ph: 'For example: water leaks around the handle', find: 'Find a fix', web: 'Search the web', lang: '中文',
       common: 'Common problems with this part', all: 'Common problems', lampq: 'Is a warning light on? Pick the one that looks like yours', every: 'All problems', done: 'When it is fixed', rightw: 'When finished', upnext: 'If not fixed, next: ', wordsh: 'Words used here', goto: 'Open: ', also: 'It could also be', step: 'Step ', stepx: '', ok: 'That fixed it', next: 'Not fixed, next step', back: 'Previous step', last: 'Tried everything, not fixed',
       hot: 'The machine and steam can be very hot. Before removing parts, switch off, unplug, let it cool fully and release any pressure.', elec: 'Never open the machine while it is plugged in.', pro: 'If the housing has to come off, leave it to a technician.',
-      solved: 'Fixed', solvedt: 'Note which step worked so you can try it first next time.', hand: 'Hand over to a technician', handt: 'The checks here did not solve it. Send this record to the manufacturer or a technician.', copy: 'Copy record', copied: 'Copied', copyno: 'Could not copy automatically. Select the text and copy it.', again: 'Start over',
+      solved: 'Fixed', solvedt: 'Note which step worked so you can try it first next time.', hand: 'Hand over to a technician', handt: 'The checks here did not solve it. Send this record to the manufacturer or a technician.', copy: 'Copy record', copied: 'Copied', link: 'Copy link to this page', copyno: 'Could not copy automatically. Select the text and copy it.', again: 'Start over',
       swap: 'Change model', anyt: 'Any model', specst: 'Common specs', other2: 'Different problem', nextdo: 'Done, next step', tagl: 'Labels', tagv: ['Lines', 'Numbers', 'Off'], likely: 'Most likely cause', allst: 'See all steps', stepn: (i, n) => `Step ${i} of ${n}`,
       which: 'Which one sounds right?', maybe: 'Is this what you mean?', whicht: 'That can mean several things. Pick the closest one.', whichl: 'We found no exact match. These are the closest in meaning. If none fits, try other words or search the web.', crosst: { coffee: 'This sounds like a coffee machine problem', car: 'This sounds like a car problem' },
       guess: 'Our best guesses', guesst: 'Nothing matches exactly. These are the closest guesses, so check that one fits before you act on it.', nothing: 'Nothing related found', nothingt: 'Try naming the part and what it does, such as "pump makes no sound". You can also look at these common problems, or search the web.', crossg: { coffee: 'Close matches in Coffee machines', car: 'Close matches in Cars' },
@@ -529,9 +529,10 @@
       const S = A().S, CHECKED = A().CHECKED, links = el('p', {}, el('b', { textContent: t('src') + (st.lang === 'zh' ? '：' : ': ') }));
       (f ? F.sourcesOf(f) : e.src).forEach((k, i) => links.append(i ? ' · ' : '', el('a', { href: S[k][1], target: '_blank', rel: 'noopener', textContent: S[k][0] })));
       links.append(st.lang === 'zh' ? '（' + t('chk') + ' ' + CHECKED + '）' : ' (' + t('chk') + ' ' + CHECKED + ')');
-      o.append(el('div', { className: 'src' }, links, el('p', { className: 'soft', textContent: t('legal2') + (st.lang === 'zh' ? '' : ' ') + t('srcn') }), btn(t('bad'), report)));
+      o.append(el('div', { className: 'src' }, links, el('p', { className: 'soft', textContent: t('legal2') + (st.lang === 'zh' ? '' : ' ') + t('srcn') }), el('div', { className: 'chips' }, btn(t('bad'), report), linkBtn())));
     }
   }
+  const linkBtn = () => { const url = 'https://alexstarcodebase.github.io/repair-atlas/' + R.make(st.cat, st.model, st.id), b = btn(t('link'), async () => { try { await navigator.clipboard.writeText(url); b.textContent = t('copied'); } catch (x) { b.replaceWith(el('span', { className: 'soft', textContent: url })); } }); return b; };
   // Back from the steps to the list the reader came from.
   function leave() {
     stopWeb(); const g = guided(), spot = st.spot; if (g && take()) return showStop();
@@ -598,7 +599,30 @@
     if (step && !narrow.matches) fitStep();
     const aim = st.cat + showing() + step; if (scene3 && aim !== aimed) { aimed = aim; scene3.focus(showing()); }
     if (failed) $('msg').textContent = t('noload'); else if (scene3) scene3.sync();
+    route();
   }
+  // Every model and every problem has its own address (route.js), so it can be sent to someone and the browser's Back button works.
+  // Side pages, such as how it works, keep the address of the answer they were opened from. A warning is never an address of its own.
+  const R = window.AtlasRoute; let going = false;
+  function route(first) {
+    if (['works', 'decide', 'real', 'web'].includes(st.view)) return;
+    const to = R.make(st.cat, st.model, inStep() ? st.id : null), name = [inStep() && entry()[st.lang][0], mod() ? mod().full : '', 'Repair Atlas'].filter(Boolean).join(' · ');
+    document.title = name; if (to === location.hash) return;
+    // A page inside a frame may not be allowed to change its address. It works the same without one.
+    try { history[first || going || st.view === 'danger' ? 'replaceState' : 'pushState'](null, '', to); } catch (x) { }
+  }
+  function visit() {
+    const to = R.read(location.hash, APIS); if (!to || location.hash === R.make(st.cat, st.model, inStep() ? st.id : null)) return;
+    going = true;
+    try {
+      shut(); if (st.held || ['works', 'decide', 'real', 'web', 'danger'].includes(st.view)) { stopWeb(); Object.assign(st, { view: 'list', id: null, held: null, work: null, show: null }); }
+      if (inStep() && !to.id && to.cat === st.cat && to.model === st.model) return leave();
+      if (guided() && take()) return showStop();
+      if (to.cat !== st.cat || to.model !== st.model) { $('q').value = st.q = ''; st.view = 'list'; st.id = null; setCat(to.cat); if (to.model !== st.model) setModel(to.model); }
+      if (to.id) openEntry(to.id); else draw();
+    } finally { route(); going = false; }
+  }
+  window.addEventListener('popstate', visit); window.addEventListener('hashchange', visit);
   // On a short screen the first step may not fit above the answer buttons. Put its picture beside the words, then the way
   // back beside the title and the words a little smaller. If that is still not enough let the buttons follow the words, so an answer never covers the question it belongs to.
   function fitStep() {
@@ -882,10 +906,11 @@
 
   function boot(d) {
     // English unless the reader has switched. The older 'atlas-lang' key was saved without a choice, so it is ignored.
-    try { st.lang = localStorage.getItem('atlas-language') === 'zh' ? 'zh' : 'en'; const c = location.hash === '#cars' ? 'car' : localStorage.getItem('atlas-cat'); if (PACKS[c]) st.cat = c; } catch (x) { }
+    try { st.lang = localStorage.getItem('atlas-language') === 'zh' ? 'zh' : 'en'; const c = localStorage.getItem('atlas-cat'); if (PACKS[c]) st.cat = c; } catch (x) { }
+    const to = !(d && d.st) && R.read(location.hash, APIS); if (to) { Object.assign(st, { cat: to.cat, model: to.model }); if (mod()) st.brand = mod().brand; }
     if (d && d.st) { Object.assign(st, d.st); if (!PACKS[st.cat]) st.cat = 'coffee'; if (st.view === 'web') st.view = 'list'; if (!mod()) st.model = st.brand = ''; if (st.view === 'works' && !(st.work && modes().includes(st.work.mode))) st.view = 'list'; if ((st.id && !entry()) || (st.part && !partsOf(mod()).includes(st.part))) Object.assign(st, { id: null, part: null, view: 'list' }); $('q').value = st.q; }
     try { scene3 = start3D(); window.atlas3d = scene3; } catch (x) { scene3 = null; console.error(x); flat(true); }
-    draw(); if (scene3 && showing()) scene3.focus(showing());
+    going = true; draw(); if (to && to.id) openEntry(to.id); going = false; if (scene3 && showing()) scene3.focus(showing());
   }
   // For tests and bug reports: a copy of what the page holds. Changing the copy changes nothing.
   window.atlasState = () => structuredClone({ ...st, version: VERSION });

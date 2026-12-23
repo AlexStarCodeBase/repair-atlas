@@ -2,7 +2,7 @@
 // Nothing is sent from here: the report opens, filled in, in a Google Form (no account needed) or on GitHub, and the reader submits it there.
 // FORM is the form's own "pre-filled link" up to and including "entry.<number>=". While it is empty, only GitHub is offered.
 (function (root) {
-  const FORM = '', ISSUE = 'https://github.com/AlexStarCodeBase/repair-atlas/issues/new';
+  const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSdPIGjROrWUHGVPj16Tjvl-2oZRtSwnsRAgb-s1i8n_JHCa6Q/viewform?usp=pp_url&entry.573462994=', ISSUE = 'https://github.com/AlexStarCodeBase/repair-atlas/issues/new';
   const WHY = ['harm', 'step', 'number', 'model', 'picture', 'source', 'search', 'other'];
   const T = {
     zh: { open: '网站内容有错？告诉我们', title: '哪里不对？', about: '关于', whole: '整个网站', close: '关闭', pick: '选最接近的一项',
