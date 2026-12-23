@@ -181,10 +181,11 @@
     draw(); scene3 && scene3.focus(showing(), swap);
   }
   function setModel(id) {
-    if (guided() && take()) return showStop(); commit();
+    if (guided() && take()) return showStop(); commit(); const id0 = inStep() && st.id;
     alone = null; stopWeb(); st.model = id; const m = mod(); st.brand = m ? m.brand : '';
     if (st.part && !partsOf(m).includes(st.part)) st.part = null; if (st.spot && !partsOf(m).includes(st.spot)) st.spot = null;
-    if (st.q.trim()) lookup(true); else Object.assign(st, { view: 'list', hits: [], id: null, step: 0 });
+    // The same problem on another model starts from its first question: answers about one car say nothing about the next.
+    if (st.q.trim()) lookup(true); else if (id0 && KB().some(e => e.id === id0)) openEntry(id0); else Object.assign(st, { view: 'list', hits: [], id: null, step: 0 });
     scene3 && scene3.build(); draw(); scene3 && scene3.focus(showing());
   }
   function specLine() {
@@ -236,7 +237,7 @@
       const some = f => groups.some(g => g.find.some(([, , m]) => f(m))), byName = m => named.some(x => x.cat === st.cat && x.id === m.id), fits = !q.length || some(has) ? has : some(byName) ? byName : gone ? () => false : near; let n = 0;
       for (const g of groups) { let k = 0; for (const [b, own, m] of g.find) { b.hidden = !fits(m) || !!kind && own !== kind; k += !b.hidden; } g.hidden = !k; n += k; }
       const c = Object.keys(PACKS).find(c => c !== st.cat), other = q.length && !some(fits) && !gone ? PACKS[c].api.MODELS.filter(m => named.some(x => x.cat === c && x.id === m.id) || has(m)).slice(0, 8) : [];
-      far.replaceChildren(el('b', { textContent: t('kinds')[c] }), el('div', {}, ...other.map(m => btn(m.full, () => { shut(true); switchTo(c, m.id); })))); far.hidden = !other.length;
+      far.replaceChildren(el('b', { textContent: t('kinds')[c] }), el('div', {}, ...other.map(m => btn(m.full, () => { shut(true); switchTo(c, m.id, inStep()); })))); far.hidden = !other.length;
       any.hidden = !!(n || other.length) && (!!q.length || !!kind); none.hidden = !!(n || other.length); none.textContent = gone ? t('x').absent(gone) : t('findno');
     }
     box.setAttribute('aria-label', t('findm')); $('menu').replaceChildren(box, kinds, none, any, ...groups, far);
@@ -304,7 +305,8 @@
   // A bare question of that kind, or how long such a machine lasts, has no danger in it for the page to rule out first.
   const BARE = /^\s*(is (it|this|my [\w' ]{2,20}) (even |still )?worth (repairing|fixing|repair)( it)?|how long (do|does|will|should) (it|this|these|they|([\w' ]{0,30} )?(machines?|makers?|keurigs?|brewers?|one|ones))( usually| typically)? last|(这|咖啡)?[^，。]{0,8}(能用几年|能用多久|用多少年|寿命[^，。]{0,5}))\s*[?？!.]*\s*$/i;
   const worth = () => st.cat === 'coffee' && ['guess', 'choose'].includes(st.view) && (!st.misfit || st.misfit.length < 5) && (BARE.test(st.q) || st.view === 'guess' && !st.wary && WORTH.test(st.q));
-  function switchTo(c, id) { commit(); const q = st.q; if (c !== st.cat) { setCat(c); $('q').value = st.q = q; } setModel(id); $('scroll').scrollTop = 0; }
+  // left = a check was open in the other section. Its question belongs to that car or machine, so it does not come along.
+  function switchTo(c, id, left) { commit(); const q = left ? '' : st.q; if (c !== st.cat) { setCat(c); $('q').value = st.q = q; } setModel(id); $('scroll').scrollTop = 0; }
   function openAlt(c, id) { commit(); const q = st.q; setCat(c); $('q').value = st.q = q; lookup(true); st.alt = null; if (st.view === 'danger') draw(); else openEntry(id); }
   // Results from the other section. Opening one switches to that section.
   const altBox = () => { if (!st.alt) return null; const { cat: c, ids } = st.alt, api = PACKS[c].api, m = (kept[c] || [])[1] || '', kb = api.kbFor(m);
@@ -588,9 +590,29 @@
   const reasons = f => Object.keys(f.nodes).flatMap(k => F.whyOf(f, k)), mixed = f => reasons(f).some(x => x.general), general = f => reasons(f).every(x => x.general);
   // Models read only from online copies of the manual (copy: 1): before a jack, a jump lead or a brake problem, say so in the line that is always in view.
   const COPY = ['flat', 'jump', 'brakelight', 'brakenoise'], copied = e => !!(mod() && mod().copy && COPY.includes(e.id));
+  // Recalls of this car that may explain the problem (recalls.js). The words are in RECALL. Never "your car has one": only the VIN tells.
+  const RC = window.CarRecalls, RECALL = {
+    zh: { cue: n => `有 ${n} 个相关召回`, stop: ['修好前先停在室外', '修好前先别开'], some: ['，有的要求先停在室外', '，有的要求先别开'], head: '可能和这个问题有关的召回', all: n => `这款车近几年的召回${n ? `（${n} 个）` : ''}`, more: n => `另外 ${n} 个`, years: y => y + ' 年款', only: x => '只限：' + x,
+      not: '每个召回只涉及一部分车。用 17 位车架号可以免费查到你的车有没有还没修的召回，修理也免费。', go: '用车架号免费查', src: (a, b, d) => `资料：NHTSA 召回文件（${d}），只列和 ${a}–${b} 年款有关的。`, none: '在 NHTSA 的召回文件里，没有查到这个型号近几年的记录。仍然可以用车架号查一次。' },
+    en: { cue: n => n === 1 ? '1 related recall' : `${n} related recalls`, stop: ['Park outside until repaired', 'Do not drive until repaired'], some: [', some say park outside', ', some say do not drive'], head: 'Recalls that may explain this', all: n => `Recalls of this model in recent years${n ? ` (${n})` : ''}`, more: n => `${n} more`, years: y => (/\D/.test(y) ? 'Model years ' : 'Model year ') + y, only: x => x[0].toUpperCase() + x.slice(1),
+      not: 'Each recall covers only some cars. Your 17-character VIN shows, free of charge, whether yours still has one open. The repair is free too.', go: 'Check your VIN for free', src: (a, b, d) => `From NHTSA's recall file (${d}). Only recalls that touch model years ${a} to ${b} are listed.`, none: 'NHTSA\'s recall file has no recent entry under this model name. A VIN check is still worth a minute.' } };
+  const recallsFor = e => st.cat !== 'car' || !mod() ? [] : e.id === 'recall' ? RC.all(st.model) : RC.about(st.model, e.id);
+  function recallBox(e) {
+    const w = RECALL[st.lang], list = recallsFor(e), every = e.id === 'recall'; if (!list.length && !(every && mod())) return null;
+    const row = r => el('li', {}, el('b', { textContent: r[st.lang] }), r.flag ? el('span', { className: 'urgent', textContent: w.stop[r.flag - 1] }) : null,
+      el('span', { className: 'soft' }, w.years(r.years) + ' · ' + (r.only ? w.only(r.only[li()]) + ' · ' : ''), el('a', { href: RC.link(r.no), target: '_blank', rel: 'noopener', textContent: r.no })));
+    const n = every ? 6 : 3, rest = list.slice(n), kids = [list.length ? el('ul', { className: 'recalls' }, ...list.slice(0, n).map(row)) : el('p', { textContent: w.none }), rest.length ? el('details', { className: 'all' }, el('summary', { textContent: w.more(rest.length) }), el('ul', { className: 'recalls' }, ...rest.map(row))) : null,
+      el('p', { textContent: w.not }), el('p', {}, el('a', { href: RC.LOOK, target: '_blank', rel: 'noopener', textContent: w.go })), list.length ? el('p', { className: 'soft', textContent: w.src(...RC.NEAR[st.model], RC.DATE) }) : null];
+    const box = fold('recalls', every ? w.all(list.length) : w.head + (st.lang === 'zh' ? `（${list.length}）` : ` (${list.length})`), kids); box.id = 'recalls'; if (every) box.open = true; return box;
+  }
+  // Under the title, next to the line about the steps, so that nobody works through a check the maker fixes for free.
+  function recallCue(e) {
+    const list = recallsFor(e), w = RECALL[st.lang]; if (!list.length || e.id === 'recall' || st.view !== 'entry') return null;
+    const top = Math.max(...list.map(r => r.flag)); return btn(w.cue(list.length) + (top ? w.some[top - 1] : ''), () => { const d = $('recalls'); d.open = true; d.scrollIntoView({ block: 'start' }); d.querySelector('summary').focus({ preventScroll: true }); }, 'text cue' + (top ? ' urgent' : ''));
+  }
   function scopeOf(e) {
     const f = flow(), k = !st.model ? 'any' : f && general(f) && !e.own ? 'gen' : f && mixed(f) || e.vary && e.tuned ? 'mixed' : f || e.own ? 'own' : 'gen';
-    const b = btn(t('scope')[k] + (copied(e) ? ' · ' + t('scope').copy : ''), () => { if (k === 'any') return $('swap').click(); const d = $('out').querySelector('.fold'); d.open = true; d.scrollIntoView({ block: 'start' }); d.querySelector('summary').focus({ preventScroll: true }); }, 'text scope'); b.dataset.scope = k; return b;
+    const b = btn(t('scope')[k] + (copied(e) ? ' · ' + t('scope').copy : ''), () => { if (k === 'any') return $('swap').click(); const d = [...$('out').querySelectorAll('.fold')].pop(); d.open = true; d.scrollIntoView({ block: 'start' }); d.querySelector('summary').focus({ preventScroll: true }); }, 'text scope'); b.dataset.scope = k; return b;
   }
   function drawOut() {
     const o = $('out'); o.textContent = ''; live = ''; $('found').textContent = '';
@@ -634,7 +656,7 @@
       // On the first step only: once a check has begun, the single button at the top is enough.
       const told = st.view === 'entry' && st.untold && !st.step && !st.trail.length;
       const alarm = btn(mod() && mod().ev ? ['冒烟、焦味或烧起来的味道？点这里', 'Smoke or a burning smell? Click here'][li()] : t('guide').danger, () => { if (guided() && take()) return showStop(); halt(st.cat, null); showStop(); }, 'alarm'), bar = el('div', { className: 'bar top' }, back, st.view === 'entry' && !told ? alarm : null), mine = st.q.trim() ? el('p', { className: 'said' }, el('span', { className: 'soft', textContent: t('x').said + (st.lang === 'zh' ? '：' : ': ') }), el('q', { textContent: st.q.trim() }), ' ', btn(t('x').edit, leave, 'text')) : null;
-      o.append(...[bar, mine, askedLine(e), told && firstBox(true), modelNote(), el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' ? scopeOf(e) : null, st.view === 'entry' && (st.step || st.trail.length) ? null : el('p', { className: 'basis' + (st.model && (e.own || flow() && !general(flow())) ? ' own' : ''), textContent: t(!st.model ? 'gen0' : flow() && general(flow()) && !e.own ? 'gen' : flow() && mixed(flow()) ? 'mixed' : e.own || flow() ? 'own' : e.filled ? 'genf' : 'gen') + (copied(e) ? t('copyt') : '') }), flow() || st.view === 'entry' && (st.step || low.matches) ? null : why].filter(Boolean));
+      o.append(...[bar, mine, askedLine(e), told && firstBox(true), modelNote(), el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' ? el('div', { className: 'scopes' }, scopeOf(e), recallCue(e)) : null, st.view === 'entry' && (st.step || st.trail.length) ? null : el('p', { className: 'basis' + (st.model && (e.own || flow() && !general(flow())) ? ' own' : ''), textContent: t(!st.model ? 'gen0' : flow() && general(flow()) && !e.own ? 'gen' : flow() && mixed(flow()) ? 'mixed' : e.own || flow() ? 'own' : e.filled ? 'genf' : 'gen') + (copied(e) ? t('copyt') : '') }), flow() || st.view === 'entry' && (st.step || low.matches) ? null : why].filter(Boolean));
       const f = flow(), go = f => () => { if (guided() && take()) return showStop(); f(); draw(); const s = document.querySelector('.step-card') || $('back'); s && s.focus({ preventScroll: true }); if (narrow.matches) { if (s && s.id !== 'back') s.scrollIntoView({ block: 'center' }); return; }
         // On a computer the answers stay at the bottom of the panel. Start at the top, and move on only if they would cover the question.
         $('scroll').scrollTop = 0; fitStep(); const bar = $('out').querySelector('.act'); if (bar && s.getBoundingClientRect().bottom > bar.getBoundingClientRect().top) s.scrollIntoView({ block: 'start' }); };
@@ -666,6 +688,7 @@
       if (st.view === 'entry') o.append(helpBox());
       const rest = st.hits.filter(x => x !== st.id);
       if (st.view === 'entry' && rest.length) o.append(el('div', { className: 'rest' }, el('h2', { textContent: t('also') }), listOf(rest)));
+      const rec = st.view === 'entry' && recallBox(e); if (rec) o.append(rec);
       const real = st.view === 'entry' && st.cat === 'coffee' && !(mod() && mod().pod) && Real.brief(e.id, st.lang, openReal); if (real) o.append(real);
       const S = A().S, CHECKED = A().CHECKED, links = el('p', {}, el('b', { textContent: t('src') + (st.lang === 'zh' ? '：' : ': ') }));
       // Grouped by who wrote them, this model's maker first.
@@ -1092,9 +1115,16 @@
     mount(); later();
     going = true; draw(); if (to && to.id) openEntry(to.id); going = false; if (scene3 && showing()) scene3.focus(showing());
   }
+  // Reloading the page, or coming back to it from a source, goes on where the reader was. This stays in the browser tab and is gone when the tab is closed.
+  // Another version of the page, or another address, starts clean.
+  const KEEP = 'atlas-state';
+  addEventListener('pagehide', () => { commit(); try { sessionStorage.setItem(KEEP, JSON.stringify({ version: VERSION, hash: location.hash, st })); } catch (x) { } });
+  function lastSeen() {
+    try { const nav = performance.getEntriesByType('navigation')[0], k = JSON.parse(sessionStorage.getItem(KEEP)); sessionStorage.removeItem(KEEP); return nav && ['reload', 'back_forward'].includes(nav.type) && k && k.version === VERSION && k.hash === location.hash ? { st: k.st } : null; } catch (x) { return null; }
+  }
   // For tests and bug reports: a copy of what the page holds. Changing the copy changes nothing.
   window.atlasState = () => structuredClone({ ...st, version: VERSION });
   const hot = window.claude && window.claude.hot;
   if (hot && hot.snapshot) hot.snapshot(() => { commit(); return { st }; });
-  if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
+  if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data || lastSeen());
 })();

@@ -29,7 +29,7 @@ for (const [id, parts] of Object.entries(P.P)) {
   for (const [part, p] of Object.entries(parts)) {
     ok(P.KINDS.includes(part) && P.WORDS[part][p[0]], id, part, 'unknown place', p[0]); ok(CAR.partsOf(m).includes(part), id, part, 'this car has no such part');
     const o = P.of(m, part), s = P.say(m, part, 0), e = P.say(m, part, 1);
-    ok(CAR.S[o.src] && (o.page > 0 || o.src === 'tjump'), id, part, 'no source or page', o.src, o.page); ok(s.text && e.text && !/[一-鿿]/.test(e.text) && !/undefined/.test(s.text + e.text), id, part, 'words');
+    ok(CAR.S[o.src] && (o.page > 0 || !/\.pdf($|\?)/i.test(CAR.S[o.src][1])), id, part, 'no source or page', o.src, o.page); ok(s.text && e.text && !/[一-鿿]/.test(e.text) && !/undefined/.test(s.text + e.text), id, part, 'words');
   }
 }
 for (const m of CAR.MODELS) for (const part of P.KINDS) if (CAR.partsOf(m).includes(part)) for (const li of [0, 1]) { const s = P.say(m, part, li); ok(s && s.text && (s.sure ? s.src : true), m.id, part); ok(P.P[m.id] && P.P[m.id][part] || !s.sure, m.id, part, 'claims a place nobody read'); }
@@ -44,4 +44,14 @@ ok(kind(COFFEE, 'BES450', 'bes450') === 'own' && kind(COFFEE, 'BES450', 'bes500'
 for (const A of [CAR, COFFEE]) for (const k of Object.keys(A.S)) ok(O.KIND[O.kind(A.S[k], k, null)] && O.kind(A.S[k], k, null) !== 'own', k, 'without a model nothing is "this model"');
 for (const A of [CAR, COFFEE]) for (const m of A.MODELS) { const all = [...new Set([...A.kbFor(m.id).flatMap(e => e.src), ...(m.specs || []), m.man])].filter(k => A.S[k]); ok(all.some(k => ['own', 'copy'].includes(O.kind(A.S[k], k, m))), m.id, 'no source of its own'); ok(O.sorted(all, A.S, m).flatMap(g => g[1]).length === all.length, m.id, 'a source is lost in sorting'); }
 
+// Every question either shows a drawing for each answer or has its reason in NONE, and no reason is left over.
+{
+  require('../app/auto-flows.js'); require('../app/pod-flows.js'); const PR = require('../app/pairs.js'), FL = require('../app/cars-flows.js'), one = new Set(Object.keys(PR.ONE)), why = new Map(Object.values(PR.NONE).flatMap(v => v[1].split(' ').map(k => [k, 0])));
+  for (const [k, f] of [...Object.entries(FL.FLOWS), ...Object.entries(FL.COMMON).map(([i, f]) => ['/' + i, f])]) for (const [at, x] of Object.entries(f.nodes)) {
+    const id = k.split('/')[1], key = id + '/' + x.pic; one.delete(key); if (x.kind !== 'ask' || PR.of(x, id)) continue;
+    ok(why.has(key), k, at, 'no drawing for each answer and no reason'); why.set(key, 1);
+  }
+  ok(!one.size, 'a drawing that no question uses', [...one].join());
+  ok([...why.values()].every(Boolean), 'a reason that no question needs', [...why].filter(x => !x[1]).map(x => x[0]).join());
+}
 console.log(bad ? bad + ' of ' + n + ' failed' : 'ok: ' + n + ' checks, ' + pictured + ' questions with a drawing for every answer'); process.exit(bad ? 1 : 0);

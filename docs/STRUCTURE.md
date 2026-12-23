@@ -33,12 +33,24 @@ Problems that every car has share one check (`sorts.js`, `sorts-more.js`). Where
 
 Three things are kept apart and never mixed: what the reader saw, what a source says, and what follows from the two. A cause is a possibility until the reader confirms that the problem is gone.
 
+### How long a check may be
+
+A check starts with the one try or look that tells the most causes apart, and offers everything it can show as an answer. Two steps become one when the reader does them in the same place at the same moment. "Not sure" and "none of these" go to the next most likely cause. `tests/flows.test.js` holds the longest way through the two checks people need at the roadside:
+
+- **Will not start**: at most 4 steps, or 6 on the two electric cars without a start button. One press of the button shows the lights, the key message, the sound and the fuel or charge level, so none of them has a question of its own. What is left are separate things to try: the key held close, a jump start, the maker's emergency start. The Model Y and R1S need 6 because the screens may be dead first (wake, restart, 12-volt supply) and the car may then still refuse to shift (key, restart).
+- **Engine overheating**: at most 7 steps. Three of them must stay apart, because skipping any one can burn someone or ruin the engine: steam or no steam, a full cool-down of at least 30 minutes before looking, and a few minutes parked before driving. In between, the makers that say so have the engine idle first. Adding coolant is a job of its own, and the last step is a short drive under watch.
+
+`tests/browser/answers.js` clicks every answer of every check in the real page before each publish, with leaving a step out, going back, changing an answer and "still not fixed". A page that is empty, throws an error or offers nothing to press stops the publish.
+
+A reload goes on where the reader was. `app.js` keeps that in the browser tab only (`atlas-state`), for the same address and the same version of the page.
+
 ### Where a step points, and what it shows
 
 - `part` is the part the reader looks at or touches. Never a sealed one (pump, boiler, valve, board), unless the step is done by ear.
 - `app/aim.js` lists the steps about something that is not on the machine, such as your own grinder or the wall outlet. The drawing then keeps the mark on the place of the symptom and the card names the thing.
 - `app/places.js` holds where the 12-volt battery, fuse box, washer tank, fuel door and charge port are on each car, with the page of its manual. A car without an entry is drawn the usual way and says "rough position". Never fill one in from memory.
-- `app/pairs.js` gives every answer to a question for the eyes its own drawing. The words must be enough without it.
+- `app/pairs.js` gives every answer to a question for the eyes its own drawing. The words must be enough without it. A question without drawings has its reason in `NONE` (by ear, by feel, from memory, a number, nothing to compare).
+- `app/recalls.js` lists the US recalls of each car, from NHTSA's public file. `tools/recalls.js` builds it: make and model must match exactly, and each recall is given a topic and our own words in `tools/recall-topics.txt`. A problem shows the recalls that may explain it. Only the VIN tells whether one car is included, so the page never claims it.
 
 ## A source
 

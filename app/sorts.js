@@ -13,7 +13,7 @@
   const flow = (seen, start, nodes) => ({ start, seen, nodes });
   const FIXED = ['yes', '好了', 'It works now'], STILL = ['no', '还是不行', 'Still not working'];
 
-  // o: ev, hev = the kind of car. fuse = this car has the "check the fuse" answer. noport = its manual leaves the diagnostic port to a shop. wait = how long before the oil can be read.
+  // o: ev, hev = the kind of car. fuse = this car has the "check the fuse" answer. noport = its manual leaves the diagnostic port to a shop. wait = how long before the oil can be read. paused = a yellow start-stop light only means that the conditions are not met.
   const CARS = {
     steering: o => flow(['dash', '灯亮或变重的地方', 'The light, or the heavy wheel'], 'when', {
       when: four('dash', 'steer.lamp', ['方向盘什么时候变重？', '还在路上，就先双手握紧方向盘，慢慢停到安全的地方。', 'When does the wheel get heavy?', 'If you are still on the road, hold the wheel with both hands, slow down gently and stop somewhere safe first.'],
@@ -301,7 +301,7 @@
   }
   const out = {};
   for (const m of C.MODELS) {
-    const has = id => C.kbFor(m.id).some(e => e.id === id), manual = (F.FLOWS[m.id + '/tpms'] || { manual: m.man }).manual, o = { ev: !!m.ev, hev: !!m.hev, fuse: has('fuse'), box: !!OWN.FUSES[manual], blown: has('fuse') || !!OWN.FUSES[manual], free: OWN.has(manual, 'shift/free'), noport: NOPORT.includes(m.id), wait: C.say(m, 'wait') };
+    const has = id => C.kbFor(m.id).some(e => e.id === id), manual = (F.FLOWS[m.id + '/tpms'] || { manual: m.man }).manual, o = { ev: !!m.ev, hev: !!m.hev, fuse: has('fuse'), box: !!OWN.FUSES[manual], blown: has('fuse') || !!OWN.FUSES[manual], free: OWN.has(manual, 'shift/free'), noport: NOPORT.includes(m.id), paused: manual === 'glc', wait: C.say(m, 'wait') };
     for (const id in CARS) { const f = build(C, m, id, CARS[id], o, manual); if (f) out[m.id + '/' + id] = [manual, f]; }
   }
   for (const m of A.SEMI) { const manual = (F.FLOWS[m.id + '/noflow'] || { manual: m.specs[0] }).manual; for (const id in COFFEE) { const f = build(A, m, id, COFFEE[id], { home: m.home && !m.dealerscale }, manual); if (f) out[m.id + '/' + id] = [manual, f]; } }
