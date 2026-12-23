@@ -11,7 +11,7 @@
   const NEXT = ['一次只改一样，再做一杯比较。', 'Change one thing at a time, then make a cup and compare.'];
   const fresh = why => ['fresh', 'porta', 'beans', [why], ['换一包新鲜的咖啡豆，再做一杯。', '看包装上的烘焙日期。豆子放得太久，咖啡会稀，味道也淡。'], ['Open a fresh bag of beans and make another cup.', 'Check the roast date on the bag. Beans kept too long give thin, dull coffee.']];
   // The one step that has the portafilter off with pressure possibly still behind it.
-  const OFF = ['先停止出水，等 1–2 分钟再慢慢取下。下面放一个杯子，水很烫。', 'Stop the water and wait 1–2 minutes before easing it off. Put a cup underneath. The water is very hot.'];
+  const OFF = ['下面放一个杯子，水很烫。', 'Put a cup underneath. The water is very hot.'];
 
   // o.dial = how to set the grinder built into this machine. o.dose = how much coffee its basket takes, with the link. o.wall = ready-ground coffee needs its other basket.
   // o.test = a test its manual gives to tell the machine from the coffee. says(link) = its own manual says it.
@@ -38,7 +38,7 @@
   // Too slow. With no coffee in the way, a normal flow points to the coffee; a poor one is the "no water" check.
   function slow(o) {
     const n = {}, GOOD = ['yes', '正常了', 'It pours well now'], STILL = ['no', '还是太慢', 'Still too slow'];
-    n.bare = { kind: 'ask', part: 'group', pic: 'flush', why: ['brew.bare', 'noflow.vent'], zh: ['取下手柄，像平时那样出水。水流正常吗？', OFF[0]], en: ['Take the portafilter off and run water as usual. Does it flow normally?', OFF[1]],
+    n.bare = { kind: 'ask', part: 'group', pic: 'flush', why: ['brew.bare', 'noflow.vent'], zh: ['先停水，等 1–2 分钟，慢慢取下手柄，再像平时那样出水。水流正常吗？', OFF[0]], en: ['Stop the water, wait 1–2 minutes and ease the portafilter off. Then run water as usual. Does it flow normally?', OFF[1]],
       to: [['yes', '正常', 'Yes, normally', 'coarser', ['咖啡粉太细、太多，或粉碗堵了', 'coffee too fine, too much of it, or a blocked basket']], ['no', '也很慢，或没有水', 'Also slow, or no water', 'goto:noflow'], [...DUNNO, 'goto:noflow']] };
     tries(n, [coarser(o),
       ['less', 'porta', 'dose', o.dose ? [o.much, 'brew.dose'] : [o.much], [`少放一点粉，轻一点压，再做一杯。`, o.dose ? `${o.dose[0]}。压平就行，不要用全身的力气。` : '压平就行，不要用全身的力气。'], ['Use a little less coffee, press it more lightly and make another cup.', o.dose ? `${o.dose[1]}. Flat is enough. Do not lean on it.` : 'Flat is enough. Do not lean on it.']],
@@ -77,7 +77,7 @@
       to: [['shot', '咖啡本身', 'The coffee itself', 'water'], ['milk', '加了奶才不热', 'Only once the milk is in', 'milk', ['牛奶没有打热', 'milk that was not heated enough']], [...DUNNO, 'water']] };
     n.milk = { kind: 'do', part: 'wand', pic: 'milk', why: ['mild.milk'], zh: [o.auto ? '把奶压在感应点上，再把奶温调高一档，重新打一杯。' : '重新打一杯奶，打到约 60–65°C 再停。', o.auto ? '奶壶要平稳地压住接水盘上的感应点。' : o.says('mild.milk') ? '没有温度计，就一手扶着奶壶，摸着烫手了就停。' : '用厨房温度计量最准。奶不要一次打太多，先放掉蒸汽棒里的水。'], en: [o.auto ? 'Set the jug on the sensor, raise the milk temperature one step and heat a fresh jug.' : 'Heat a fresh jug of milk to about 140–150°F (60–65°C).', o.auto ? 'The jug has to sit flat on the sensor in the drip tray.' : o.says('mild.milk') ? 'No thermometer? Keep a hand on the jug and stop when it feels hot.' : 'A kitchen thermometer is the surest way. Heat less milk at a time, and let the water out of the wand first.'],
       to: [[...GOOD, 'solved', ['牛奶没有打热', 'milk that was not heated enough']], [...COOL, 'water', null]] };
-    n.water = { kind: 'ask', part: 'group', pic: 'flush', why: ['mild.pour', 'noflow.vent'], zh: ['机器热好后，取下手柄，放半杯水。水冒热气吗？', '刚做过咖啡，先等 1–2 分钟再慢慢取手柄。不要用手试水，会烫伤。'], en: ['Once it has heated up, take the portafilter off and run half a cup of water. Does it steam?', 'If you have just made coffee, wait 1–2 minutes before easing it off. Do not test the water with your hand, it can burn you.'],
+    n.water = { kind: 'ask', part: 'group', pic: 'flush', why: ['mild.pour', 'noflow.vent'], zh: ['等机器热好。刚做过咖啡，先等 1–2 分钟。慢慢取下手柄，放半杯水。水冒热气吗？', '不要用手试水，会烫伤。'], en: ['Let it heat up. If you have just made coffee, wait 1–2 minutes. Ease the portafilter off and run half a cup of water. Does it steam?', 'Do not test the water with your hand, it can burn you.'],
       to: [['hot', '冒热气', 'Yes, it steams', 'warm', CUP], ['cold', '完全是凉的', 'No, it is cold', 'goto:noheat', ['机器没有加热', 'a machine that is not heating']], ['unsure', '只是温的，或不确定', 'Only warm, or not sure', 'ready', ['机器还没热好', 'a machine that is not fully heated']]] };
     tries(n, [['ready', 'panel', o.ready.pic, ['cold.warm', 'mild.ready'], o.ready.zh, o.ready.en]], GOOD, COOL, ['warm', null]);
     tries(n, [['warm', 'porta', 'warm', [o.says('taste.warm') ? 'taste.warm' : 'cold.cup'], [o.warm[0][0], '手柄是凉的，水一碰到就降温。'], [o.warm[1][0], 'A cold portafilter cools the water on contact.']],

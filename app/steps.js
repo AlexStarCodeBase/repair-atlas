@@ -12,6 +12,8 @@
   function part(zh, cat, list, own = []) {
     if (cat === 'car' && FILTERS.includes(own[0]) && list.includes(own[0]) && /滤芯/.test(zh)) return own[0];
     if (own[0] === 'grinder' && list.includes('grinder') && /磨/.test(zh)) return 'grinder';
+    // Washer fluid is what wipes the glass, not what is being worked on.
+    if (cat === 'car' && own[0] === 'wiper' && list.includes('wiper') && /玻璃水/.test(zh)) return 'wiper';
     let best = null, at = 1e9, len = 0;
     for (const id of list) { const m = PART[cat][id] && PART[cat][id].exec(zh); if (m && (m.index < at || m.index === at && m[0].length > len)) { best = id; at = m.index; len = m[0].length; } }
     return best;
