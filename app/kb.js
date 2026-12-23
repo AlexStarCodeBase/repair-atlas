@@ -540,7 +540,7 @@
   function search(question, part, list, names) {
     const r = find(question, part, list, names); if (r.danger || r.hurt || !norm(question)) return r;
     const parts = names || PARTS, said = M.said(question, list || api.KB, parts), odds = M.likely(question, list || api.KB, parts), sum = new Map(said.map(h => [h.e, odds.get(h.e) + h.score * .5 + (part && h.e.parts.includes(part) ? .1 : 0)]));
-    if (!said.length || FACT.test(question) && (said[0].score < .75 || M.wordy(question) < 3)) return { ...r, like: said.length ? said[0].score * .3 : 0 };
+    if (!said.length || odds.none > .5 && said[0].score < .75 || FACT.test(question) && (said[0].score < .75 || M.wordy(question) < 3)) return { ...r, like: said.length ? said[0].score * .3 : 0 };
     const more = (l, w) => l.forEach((h, i) => sum.set(h.e, (sum.get(h.e) || 0) + w(h, i)));
     more(r.guess || M.guess(question, list || api.KB, parts, part), h => .03 * h.score); more(r.hits, (h, i) => (r.loose ? .08 : .15) / (i + 1));
     const rank = [...sum].map(([e, score]) => ({ e, score })).sort((a, b) => b.score - a.score), top = rank[0], like = e => said.find(h => h.e === e).score;
