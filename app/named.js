@@ -4,32 +4,52 @@
 (function (root) {
   // [section, model ids, pattern]. The first match uses up its words, so the longer name stands before the shorter one.
   const NAMES = [
-    ['coffee', 'bes500', 'bambino plus|bes ?500'], ['coffee', 'bes450', 'bambino|bes ?450'], ['coffee', 'bes870', 'barista express(?! impress)|bes ?870'],
-    ['coffee', 'bes878', 'barista pro|bes ?878'], ['coffee', 'bes880', 'barista touch(?! impress)|bes ?880'], ['coffee', 'bes920', 'breville dual boiler|bes ?920'],
-    ['coffee', 'ec260', 'stilosa|ec ?260'], ['coffee', 'ec685', 'dedica|ec ?685'], ['coffee', 'ec9155', 'specialista arte|ec ?9155'],
+    ['coffee', 'bes500', 'bambino plus|bes ?500[a-z]{0,6}'], ['coffee', 'bes450', 'bambino|bes ?450[a-z]{0,6}'], ['coffee', 'bes870', 'barista express(?! impress)|bes ?870[a-z]{0,6}'],
+    ['coffee', 'bes878', 'barista pro|bes ?878[a-z]{0,6}'], ['coffee', 'bes880', 'barista touch(?! impress)|bes ?880[a-z]{0,6}'], ['coffee', 'bes920', 'breville dual boiler|bes ?920[a-z]{0,6}'],
+    ['coffee', 'ec260', 'stilosa|ec ?260[a-z]{0,6}'], ['coffee', 'ec685', 'dedica|ec ?685[a-z]{0,6}'], ['coffee', 'ec9155', 'specialista arte|ec ?9155[a-z]{0,6}'],
     ['coffee', 'e24', 'gaggia classic|gaggia e24'], ['coffee', 'silvia', 'rancilio silvia|silvia'], ['coffee', 'anna', 'lelit anna|pl41tem'], ['coffee', 'marax', 'mara ?x|pl62x'],
     ['coffee', 'bianca', 'lelit bianca|bianca|pl162t'], ['coffee', 'go', 'profitec go'], ['coffee', 'appartamento', 'appartamento'], ['coffee', 'mini', 'linea mini'],
-    ['coffee', 'kes6403', 'kes ?6403'], ['coffee', 'kes6551', 'kes ?6551'],
-    ['coffee', 'ep3241', 'philips 3200|飞利浦 ?3200|3200 lattego|ep ?3241'], ['coffee', 'ep2220', 'philips 2200|飞利浦 ?2200|ep ?2220'], ['coffee', 'ecam29043', 'magnifica evo|ecam ?29043'],
-    ['coffee', 'ecam35075', 'dinamica(?! plus)|ecam ?35075'], ['coffee', 'e8', 'jura e8|优瑞 ?e8'], ['coffee', 'magentaplus', 'magenta plus'],
+    ['coffee', 'kes6403', 'kes ?6403[a-z]{0,6}'], ['coffee', 'kes6551', 'kes ?6551[a-z]{0,6}'],
+    ['coffee', 'ep3241', 'philips 3200|飞利浦 ?3200|3200 lattego|ep ?3241'], ['coffee', 'ep2220', 'philips 2200|飞利浦 ?2200|ep ?2220'], ['coffee', 'ecam29043', 'magnifica evo|ecam ?290 ?43( ?[a-z]{1,3})?'],
+    ['coffee', 'ecam35075', 'dinamica(?! plus)|ecam ?350 ?75( ?[a-z]{1,3})?'], ['coffee', 'e8', 'jura e8|优瑞 ?e8'], ['coffee', 'magentaplus', 'magenta plus'],
     ['coffee', 'kminiplus', 'k ?mini plus'], ['coffee', 'kmini', 'k ?mini'], ['coffee', 'kslim', 'k ?slim'], ['coffee', 'kselect', 'k ?select'], ['coffee', 'kelite', 'k ?elite'],
-    ['coffee', 'ksupremeplus', 'k ?supreme plus'], ['coffee', 'vertuoplus', 'vertuo ?plus'], ['coffee', 'vertuonext', 'vertuo ?next'], ['coffee', 'essenzamini', 'essenza mini'],
-    ['car', 'camryh', 'camry hybrid|凯美瑞(混动|双擎)|混动凯美瑞'], ['car', 'accordh', 'accord hybrid|雅阁混动|混动雅阁'], ['car', 'crvh', 'cr ?v hybrid|cr ?v ?混动|混动 ?cr ?v'],
+    ['coffee', 'ksupremeplus', 'k ?supreme plus'], ['coffee', 'vertuoplus', 'vertuo ?plus|bnv ?220[a-z]{0,3}'], ['coffee', 'vertuonext', 'vertuo ?next|bnv ?520[a-z]{0,3}'], ['coffee', 'essenzamini', 'essenza mini|en ?85[a-z]{0,2}'],
+    ['car', 'camryh', 'camry (hybrid|hev)|凯美瑞 ?(混动|双擎)|(混动|双擎)版? ?(凯美瑞|camry)'], ['car', 'accordh', 'accord (hybrid|hev)|雅阁 ?(混动|锐 ?混动)|混动版? ?(雅阁|accord)'], ['car', 'crvh', 'cr ?v (e:? ?hev|hybrid)|cr ?v ?(混动|双擎|锐 ?混动)|混动版?的? ?cr ?v'],
     ['car', 'camry camryh', 'camry|凯美瑞'], ['car', 'accord accordh', '(?<!own )accord|雅阁'], ['car', 'crv crvh', 'cr ?v'], ['car', 'prius', 'prius(?! (prime|c|v)\\b)|普锐斯'],
-    ['car', 'f150', 'f ?150(?! lightning)'], ['car', 'silverado', 'silverado(?! (ev|2500|3500))|索罗德'], ['car', 'ram1500', 'ram ?1500'], ['car', 'modely', 'model ?y'],
-    ['car', 'sierra', 'gmc sierra(?! (ev|2500|3500))|sierra 1500'], ['car', 'rav4', 'rav ?4(?! prime)'], ['car', 'tacoma', 'tacoma|塔科马'], ['car', 'rogue', 'rogue(?! sport)'], ['car', 'corolla', 'corolla(?! cross)|卡罗拉'],
+    ['car', 'f150', 'f ?150(?! lightning)'], ['car', 'silverado', 'silverado(?! (ev|2500|3500))|索罗德|西尔维拉多'], ['car', 'ram1500', '(ram|公羊) ?1500'], ['car', 'modely', 'model ?y'],
+    ['car', 'sierra', 'gmc sierra(?! (ev|2500|3500))|sierra 1500'], ['car', 'rav4', 'rav ?4( ?荣放)?(?! prime)|荣放'], ['car', 'tacoma', 'tacoma|塔科马'], ['car', 'rogue', 'rogue(?! sport)'], ['car', 'corolla', 'corolla(?! cross)|卡罗拉'],
     ['car', 'civic', 'civic|思域'], ['car', 'sentra', 'sentra'], ['car', 'explorer', 'ford explorer|explorer|探险者'], ['car', 'nautilus', 'nautilus|航海家'], ['car', 'grandcherokee', 'grand cherokee|大切诺基'],
-    ['car', 'durango', 'durango'], ['car', 'pacifica', 'pacifica'], ['car', 'xt5', 'xt5'], ['car', 'encoregx', 'encore gx'], ['car', 'tucson', 'tucson|途胜'], ['car', 'elantra', 'elantra(?! n\\b)|伊兰特'],
-    ['car', 'sportage', 'sportage'], ['car', 'gv70', 'gv70'], ['car', 'rx350', 'rx ?350(?!h)'], ['car', 'mdx', 'mdx'], ['car', 'qx60', 'qx60'], ['car', 'outlander', 'outlander(?! phev)|欧蓝德'], ['car', 'cx5', 'cx ?5'],
+    ['car', 'durango', 'durango|杜兰戈'], ['car', 'pacifica', 'pacifica'], ['car', 'xt5', 'xt5'], ['car', 'encoregx', 'encore gx'], ['car', 'tucson', 'tucson|途胜'], ['car', 'elantra', 'elantra(?! n\\b)|伊兰特'],
+    ['car', 'sportage', 'sportage|智跑|狮跑'], ['car', 'gv70', 'gv70'], ['car', 'rx350', 'rx ?350(?!h)'], ['car', 'mdx', 'mdx'], ['car', 'qx60', 'qx60'], ['car', 'outlander', 'outlander(?! phev)|欧蓝德'], ['car', 'cx5', 'cx ?5'],
     ['car', 'outback', 'outback|傲虎'], ['car', 'glc', 'glc'], ['car', 'x3', 'bmw x3|宝马 ?x3'], ['car', 'countryman', 'countryman'], ['car', 'tiguan', 'tiguan|途观'], ['car', 'q5', 'audi s?q5|奥迪 ?q5'],
     ['car', 'cayenne', 'cayenne(?! pepper)|卡宴'], ['car', 'xc60', 'xc60'], ['car', 'defender', 'defender|路虎卫士'], ['car', 'r1s', 'r1s'], ['car', 'ioniq5', 'ioniq ?5(?! n\\b)'], ['car', 'bz4x', 'bz4x'],
     ['car', 'mache', 'mach ?e|mustang mach'], ['car', 'prologue', 'prologue']
   ].map(([cat, ids, re]) => [cat, ids.split(' '), new RegExp('(?<![a-z0-9])(' + re + ')(?![a-z0-9])', 'g')]);
+  // Close relatives that are not covered, though the plain name is: [words of the name, its endings, name]. Their steps and numbers differ, most of
+  // all on a hybrid, so such a car is never taken for the one in the list. HY = any hybrid or plug-in version.
+  const HY = '(?:plug ?in ?)?hybrid|phev|hev|e ?hev|插电?式?混动?|混动|双擎', KIN = [
+    ['tucson|途胜', HY, 'Hyundai Tucson Hybrid'], ['elantra|伊兰特', HY, 'Hyundai Elantra Hybrid'], ['elantra|伊兰特', 'n', 'Hyundai Elantra N'], ['ioniq ?5', 'n', 'Hyundai Ioniq 5 N'], ['sportage|智跑', HY, 'Kia Sportage Hybrid'],
+    ['pacifica', HY, 'Chrysler Pacifica Hybrid'], ['explorer|探险者', HY, 'Ford Explorer Hybrid'], ['nautilus|航海家', HY, 'Lincoln Nautilus Hybrid'], ['f ?150', 'lightning|闪电', 'Ford F-150 Lightning'], ['f ?150', HY + '|power ?boost', 'Ford F-150 Hybrid'],
+    ['corolla|卡罗拉', 'cross', 'Toyota Corolla Cross'], ['corolla|卡罗拉', HY, 'Toyota Corolla Hybrid'], ['rav ?4', 'prime|phev|plug ?in(?: hybrid)?', 'Toyota RAV4 Prime'], ['rav ?4|荣放', HY, 'Toyota RAV4 Hybrid'], ['tacoma|塔科马', HY + '|i ?force max', 'Toyota Tacoma Hybrid'],
+    ['prius|普锐斯', 'prime|phev|plug ?in(?: hybrid)?|插混|插电', 'Toyota Prius Prime'], ['prius', 'c', 'Toyota Prius c'], ['prius', 'v', 'Toyota Prius v'], ['civic|思域', HY, 'Honda Civic Hybrid'], ['civic|思域', 'type ?r', 'Honda Civic Type R'],
+    ['cr ?v', 'phev|plug ?in(?: hybrid)?|e ?fcev', 'Honda CR-V plug-in'], ['silverado', '2500(?: ?hd)?|3500(?: ?hd)?|hd', 'Chevrolet Silverado HD'], ['silverado', 'ev', 'Chevrolet Silverado EV'], ['sierra', '2500(?: ?hd)?|3500(?: ?hd)?|hd', 'GMC Sierra HD'], ['sierra', 'ev', 'GMC Sierra EV'],
+    ['ram', '2500|3500', 'Ram HD'], ['grand cherokee|大切诺基', HY + '|4xe', 'Jeep Grand Cherokee 4xe'], ['rogue', 'sport', 'Nissan Rogue Sport'], ['rogue', HY, 'Nissan Rogue Plug-in Hybrid'], ['outlander|欧蓝德', HY, 'Mitsubishi Outlander PHEV'], ['outlander', 'sport', 'Mitsubishi Outlander Sport'],
+    ['rx', '350h|450h ?\\+?|500h', 'Lexus RX Hybrid'], ['rx ?350', HY, 'Lexus RX Hybrid'], ['gv70', 'ev|electrified|纯电', 'Genesis Electrified GV70'], ['electrified', 'gv70', 'Genesis Electrified GV70'], ['glc', HY + '|350 ?e', 'Mercedes-Benz GLC plug-in hybrid'], ['x3', HY + '|30 ?e|xdrive ?30e', 'BMW X3 plug-in hybrid'],
+    ['countryman', HY + '|se|electric|纯电', 'MINI Countryman plug-in or electric'], ['q5', HY + '|55 ?tfsi ?e|e', 'Audi Q5 plug-in hybrid'], ['cayenne|卡宴', HY + '|e ?hybrid', 'Porsche Cayenne E-Hybrid'], ['xc60', HY + '|recharge|t8', 'Volvo XC60 plug-in hybrid'], ['defender|路虎卫士', HY + '|p400e|p300e', 'Land Rover Defender plug-in hybrid'],
+    ['outback', HY, 'Subaru Outback Hybrid'], ['cx ?5', HY, 'Mazda CX-5 Hybrid'], ['barista express', 'impress', 'Breville Barista Express Impress'], ['barista touch', 'impress', 'Breville Barista Touch Impress'], ['dinamica', 'plus', "De'Longhi Dinamica Plus"], ['magnifica', 's|start|plus', "De'Longhi Magnifica S, Start or Plus"]
+  ].map(([name, end, full]) => [new RegExp(`(?<![a-z0-9])(?:(?:${name})(?: (?:19|20)\\d\\d| awd| 4wd| suv)? ?(?:${end})(?![a-z0-9])|(?:${name === 'q5' || /^(c|v|n|s|hd|ev|e)$/.test(end) ? '(?!)' : end})版?的? ?(?:${name})(?![a-z0-9]))`, 'g'), full]);
+  // Other models people ask about under a Chinese name, or by a name that match.js does not know.
+  const ELSE = [['汉兰达', 'Toyota Highlander'], ['塞纳', 'Toyota Sienna'], ['坦途', 'Toyota Tundra'], ['红杉', 'Toyota Sequoia'], ['奥德赛', 'Honda Odyssey'], ['飞度', 'Honda Fit'], ['天籁', 'Nissan Altima'], ['胜达', 'Hyundai Santa Fe'], ['索纳塔', 'Hyundai Sonata'], ['森林人', 'Subaru Forester'], ['牧马人', 'Jeep Wrangler'], ['角斗士', 'Jeep Gladiator'], ['帕萨特', 'Volkswagen Passat'], ['捷达', 'Volkswagen Jetta'], ['野马(?! ?mach)', 'Ford Mustang'],
+    ['macan', 'Porsche Macan'], ['id ?4', 'Volkswagen ID.4'], ['nissan leaf', 'Nissan Leaf'], ['bolt (?:ev|euv)', 'Chevrolet Bolt'], ['breville oracle|oracle (?:touch|jet)', 'Breville Oracle'], ['infuser|bes ?840[a-z]{0,6}', 'Breville Infuser']].map(([re, full]) => [new RegExp('(?<![a-z0-9])(?:' + re + ')(?![a-z0-9])', 'g'), full]);
+  const flat = q => ' ' + String(q || '').toLowerCase().replace(/[-‐-―_.]+/g, ' ').replace(/ +/g, ' ') + ' ';
+  // The model a question names that is not covered, or null.
+  const missing = q => { const s = flat(q), hit = [...KIN, ...ELSE].find(([re]) => s.search(re) >= 0); return hit ? hit[1] : null; };
   function find(q) {
-    let s = ' ' + String(q || '').toLowerCase().replace(/[-‐-―_.]+/g, ' ').replace(/ +/g, ' ') + ' '; const out = [];
+    let s = flat(q); const out = [];
+    for (const [re] of KIN) s = s.replace(re, ' | ');
     for (const [cat, ids, re] of NAMES) { const t = s.replace(re, ' | '); if (t !== s) { s = t; for (const id of ids) if (!out.some(x => x.id === id)) out.push({ cat, id }); } }
     return out;
   }
-  const api = { find, NAMES };
+  const api = { find, missing, NAMES };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasNamed = api;
 })(typeof self !== 'undefined' ? self : this);

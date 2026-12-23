@@ -47,7 +47,7 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-save --no-audit --no-fund playwright@1.63.0 && npx playwright install --with-deps chromium
-      - run: node tests/browser/run.js risk web match replay works layout reach
+      - run: node tests/browser/run.js risk web match replay carry works layout reach
 
   deploy:
     needs: [test, browser]

@@ -509,9 +509,9 @@
    "wait": {
     "value": "about 3 minutes",
     "src": "civoil",
-    "page": null,
-    "how": "online",
-    "checked": "2026-12-21"
+    "page": "web",
+    "how": "original",
+    "checked": "2026-12-23"
    },
    "key": {
     "value": "CR2032",
@@ -553,9 +553,9 @@
    "wait": {
     "value": "about 3 minutes",
     "src": "accoil",
-    "page": null,
-    "how": "online",
-    "checked": "2026-12-21"
+    "page": "web",
+    "how": "original",
+    "checked": "2026-12-23"
    },
    "key": {
     "value": "CR2032",
@@ -1079,9 +1079,9 @@
    "wait": {
     "value": "about 15 minutes",
     "src": "koil",
-    "page": null,
-    "how": "online",
-    "checked": "2026-12-21"
+    "page": "web",
+    "how": "original",
+    "checked": "2026-12-23"
    },
    "key": {
     "value": "CR2032",

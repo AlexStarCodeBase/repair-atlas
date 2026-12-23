@@ -6,8 +6,8 @@
   "car": 48,
   "guided": 3386,
   "combos": {
-   "mixed": 798,
-   "general": 2416,
+   "mixed": 1200,
+   "general": 2014,
    "common": 2059,
    "model": 172,
    "steps": 432,
@@ -1205,9 +1205,9 @@
   "f150/brakelight": "mixed",
   "f150/srs": "common",
   "f150/wipers": "common",
-  "f150/washer": "general",
-  "f150/headlight": "general",
-  "f150/taillight": "general",
+  "f150/washer": "mixed",
+  "f150/headlight": "mixed",
+  "f150/taillight": "mixed",
   "f150/fuse": "common",
   "f150/key": "mixed",
   "f150/shift": "general",
@@ -1223,7 +1223,7 @@
   "f150/hoodopen": "common",
   "f150/wrongfuel": "general",
   "f150/lockedin": "common",
-  "f150/window": "general",
+  "f150/window": "mixed",
   "f150/doors": "general",
   "f150/heater": "general",
   "f150/drain": "general",
@@ -1240,11 +1240,11 @@
   "f150/alarm": "general",
   "f150/belt": "general",
   "f150/service": "common",
-  "f150/wiperdead": "general",
+  "f150/wiperdead": "mixed",
   "f150/beep": "general",
-  "f150/cruise": "general",
+  "f150/cruise": "mixed",
   "f150/assist": "general",
-  "f150/mirror": "general",
+  "f150/mirror": "mixed",
   "f150/steering": "general",
   "f150/smell": "general",
   "f150/keyturn": "general",
@@ -1259,15 +1259,15 @@
   "f150/smog": "general",
   "f150/pumpclick": "general",
   "f150/wheellock": "common",
-  "f150/gauges": "general",
-  "f150/reardefrost": "general",
-  "f150/seatheat": "general",
+  "f150/gauges": "mixed",
+  "f150/reardefrost": "mixed",
+  "f150/seatheat": "mixed",
   "f150/squeak": "general",
   "f150/doorclose": "general",
   "f150/towcar": "common",
   "f150/windnoise": "general",
   "f150/remotestart": "general",
-  "f150/hazards": "general",
+  "f150/hazards": "mixed",
   "f150/glovebox": "general",
   "f150/codes": "general",
   "f150/misfire": "common",
@@ -1314,9 +1314,9 @@
   "silverado/brakelight": "mixed",
   "silverado/srs": "common",
   "silverado/wipers": "steps",
-  "silverado/washer": "general",
-  "silverado/headlight": "general",
-  "silverado/taillight": "general",
+  "silverado/washer": "mixed",
+  "silverado/headlight": "mixed",
+  "silverado/taillight": "mixed",
   "silverado/fuse": "common",
   "silverado/key": "mixed",
   "silverado/shift": "general",
@@ -1332,7 +1332,7 @@
   "silverado/hoodopen": "common",
   "silverado/wrongfuel": "general",
   "silverado/lockedin": "common",
-  "silverado/window": "general",
+  "silverado/window": "mixed",
   "silverado/doors": "general",
   "silverado/heater": "general",
   "silverado/drain": "general",
@@ -1351,9 +1351,9 @@
   "silverado/service": "common",
   "silverado/wiperdead": "mixed",
   "silverado/beep": "general",
-  "silverado/cruise": "general",
+  "silverado/cruise": "mixed",
   "silverado/assist": "general",
-  "silverado/mirror": "general",
+  "silverado/mirror": "mixed",
   "silverado/steering": "general",
   "silverado/smell": "general",
   "silverado/keyturn": "general",
@@ -1368,15 +1368,15 @@
   "silverado/smog": "general",
   "silverado/pumpclick": "general",
   "silverado/wheellock": "common",
-  "silverado/gauges": "general",
-  "silverado/reardefrost": "general",
-  "silverado/seatheat": "general",
+  "silverado/gauges": "mixed",
+  "silverado/reardefrost": "mixed",
+  "silverado/seatheat": "mixed",
   "silverado/squeak": "general",
   "silverado/doorclose": "general",
   "silverado/towcar": "common",
   "silverado/windnoise": "general",
   "silverado/remotestart": "general",
-  "silverado/hazards": "general",
+  "silverado/hazards": "mixed",
   "silverado/glovebox": "general",
   "silverado/codes": "general",
   "silverado/misfire": "common",
@@ -1423,9 +1423,9 @@
   "crv/brakelight": "mixed",
   "crv/srs": "common",
   "crv/wipers": "steps",
-  "crv/washer": "general",
-  "crv/headlight": "general",
-  "crv/taillight": "general",
+  "crv/washer": "mixed",
+  "crv/headlight": "mixed",
+  "crv/taillight": "mixed",
   "crv/fuse": "common",
   "crv/key": "mixed",
   "crv/shift": "steps",
@@ -1441,7 +1441,7 @@
   "crv/hoodopen": "common",
   "crv/wrongfuel": "general",
   "crv/lockedin": "common",
-  "crv/window": "general",
+  "crv/window": "mixed",
   "crv/doors": "general",
   "crv/heater": "general",
   "crv/drain": "general",
@@ -1458,11 +1458,11 @@
   "crv/alarm": "general",
   "crv/belt": "general",
   "crv/service": "common",
-  "crv/wiperdead": "general",
+  "crv/wiperdead": "mixed",
   "crv/beep": "general",
-  "crv/cruise": "general",
+  "crv/cruise": "mixed",
   "crv/assist": "general",
-  "crv/mirror": "general",
+  "crv/mirror": "mixed",
   "crv/steering": "general",
   "crv/smell": "general",
   "crv/keyturn": "general",
@@ -1477,15 +1477,15 @@
   "crv/smog": "general",
   "crv/pumpclick": "general",
   "crv/wheellock": "common",
-  "crv/gauges": "general",
-  "crv/reardefrost": "general",
-  "crv/seatheat": "general",
+  "crv/gauges": "mixed",
+  "crv/reardefrost": "mixed",
+  "crv/seatheat": "mixed",
   "crv/squeak": "general",
   "crv/doorclose": "general",
   "crv/towcar": "common",
   "crv/windnoise": "general",
   "crv/remotestart": "general",
-  "crv/hazards": "general",
+  "crv/hazards": "mixed",
   "crv/glovebox": "general",
   "crv/codes": "general",
   "crv/misfire": "common",
@@ -1532,9 +1532,9 @@
   "ram1500/brakelight": "mixed",
   "ram1500/srs": "common",
   "ram1500/wipers": "common",
-  "ram1500/washer": "general",
-  "ram1500/headlight": "general",
-  "ram1500/taillight": "general",
+  "ram1500/washer": "mixed",
+  "ram1500/headlight": "mixed",
+  "ram1500/taillight": "mixed",
   "ram1500/fuse": "common",
   "ram1500/key": "mixed",
   "ram1500/shift": "steps",
@@ -1550,7 +1550,7 @@
   "ram1500/hoodopen": "common",
   "ram1500/wrongfuel": "general",
   "ram1500/lockedin": "common",
-  "ram1500/window": "general",
+  "ram1500/window": "mixed",
   "ram1500/doors": "general",
   "ram1500/heater": "general",
   "ram1500/drain": "general",
@@ -1567,11 +1567,11 @@
   "ram1500/alarm": "general",
   "ram1500/belt": "general",
   "ram1500/service": "common",
-  "ram1500/wiperdead": "general",
+  "ram1500/wiperdead": "mixed",
   "ram1500/beep": "general",
-  "ram1500/cruise": "general",
+  "ram1500/cruise": "mixed",
   "ram1500/assist": "general",
-  "ram1500/mirror": "general",
+  "ram1500/mirror": "mixed",
   "ram1500/steering": "general",
   "ram1500/smell": "general",
   "ram1500/keyturn": "general",
@@ -1586,15 +1586,15 @@
   "ram1500/smog": "general",
   "ram1500/pumpclick": "general",
   "ram1500/wheellock": "common",
-  "ram1500/gauges": "general",
-  "ram1500/reardefrost": "general",
-  "ram1500/seatheat": "general",
+  "ram1500/gauges": "mixed",
+  "ram1500/reardefrost": "mixed",
+  "ram1500/seatheat": "mixed",
   "ram1500/squeak": "general",
   "ram1500/doorclose": "general",
   "ram1500/towcar": "common",
   "ram1500/windnoise": "general",
   "ram1500/remotestart": "general",
-  "ram1500/hazards": "general",
+  "ram1500/hazards": "mixed",
   "ram1500/glovebox": "general",
   "ram1500/codes": "general",
   "ram1500/misfire": "common",
@@ -1785,11 +1785,11 @@
   "camry/alarm": "general",
   "camry/belt": "general",
   "camry/service": "common",
-  "camry/wiperdead": "general",
+  "camry/wiperdead": "mixed",
   "camry/beep": "general",
-  "camry/cruise": "general",
+  "camry/cruise": "mixed",
   "camry/assist": "general",
-  "camry/mirror": "general",
+  "camry/mirror": "mixed",
   "camry/steering": "general",
   "camry/smell": "general",
   "camry/keyturn": "general",
@@ -1804,15 +1804,15 @@
   "camry/smog": "general",
   "camry/pumpclick": "general",
   "camry/wheellock": "common",
-  "camry/gauges": "general",
-  "camry/reardefrost": "general",
-  "camry/seatheat": "general",
+  "camry/gauges": "mixed",
+  "camry/reardefrost": "mixed",
+  "camry/seatheat": "mixed",
   "camry/squeak": "general",
   "camry/doorclose": "general",
   "camry/towcar": "common",
   "camry/windnoise": "general",
   "camry/remotestart": "general",
-  "camry/hazards": "general",
+  "camry/hazards": "mixed",
   "camry/glovebox": "general",
   "camry/codes": "general",
   "camry/misfire": "common",
@@ -1859,9 +1859,9 @@
   "sierra/brakelight": "mixed",
   "sierra/srs": "common",
   "sierra/wipers": "steps",
-  "sierra/washer": "general",
-  "sierra/headlight": "general",
-  "sierra/taillight": "general",
+  "sierra/washer": "mixed",
+  "sierra/headlight": "mixed",
+  "sierra/taillight": "mixed",
   "sierra/fuse": "common",
   "sierra/key": "mixed",
   "sierra/shift": "general",
@@ -1877,7 +1877,7 @@
   "sierra/hoodopen": "common",
   "sierra/wrongfuel": "general",
   "sierra/lockedin": "common",
-  "sierra/window": "general",
+  "sierra/window": "mixed",
   "sierra/doors": "general",
   "sierra/heater": "general",
   "sierra/drain": "general",
@@ -1894,11 +1894,11 @@
   "sierra/alarm": "general",
   "sierra/belt": "general",
   "sierra/service": "common",
-  "sierra/wiperdead": "general",
+  "sierra/wiperdead": "mixed",
   "sierra/beep": "general",
-  "sierra/cruise": "general",
+  "sierra/cruise": "mixed",
   "sierra/assist": "general",
-  "sierra/mirror": "general",
+  "sierra/mirror": "mixed",
   "sierra/steering": "general",
   "sierra/smell": "general",
   "sierra/keyturn": "general",
@@ -1913,15 +1913,15 @@
   "sierra/smog": "general",
   "sierra/pumpclick": "general",
   "sierra/wheellock": "common",
-  "sierra/gauges": "general",
-  "sierra/reardefrost": "general",
-  "sierra/seatheat": "general",
+  "sierra/gauges": "mixed",
+  "sierra/reardefrost": "mixed",
+  "sierra/seatheat": "mixed",
   "sierra/squeak": "general",
   "sierra/doorclose": "general",
   "sierra/towcar": "common",
   "sierra/windnoise": "general",
   "sierra/remotestart": "general",
-  "sierra/hazards": "general",
+  "sierra/hazards": "mixed",
   "sierra/glovebox": "general",
   "sierra/codes": "general",
   "sierra/misfire": "common",
@@ -1968,9 +1968,9 @@
   "rav4/brakelight": "mixed",
   "rav4/srs": "common",
   "rav4/wipers": "steps",
-  "rav4/washer": "general",
-  "rav4/headlight": "general",
-  "rav4/taillight": "general",
+  "rav4/washer": "mixed",
+  "rav4/headlight": "mixed",
+  "rav4/taillight": "mixed",
   "rav4/fuse": "common",
   "rav4/key": "mixed",
   "rav4/shift": "steps",
@@ -1986,7 +1986,7 @@
   "rav4/hoodopen": "common",
   "rav4/wrongfuel": "general",
   "rav4/lockedin": "common",
-  "rav4/window": "general",
+  "rav4/window": "mixed",
   "rav4/doors": "general",
   "rav4/heater": "general",
   "rav4/drain": "general",
@@ -2003,11 +2003,11 @@
   "rav4/alarm": "general",
   "rav4/belt": "general",
   "rav4/service": "common",
-  "rav4/wiperdead": "general",
+  "rav4/wiperdead": "mixed",
   "rav4/beep": "general",
-  "rav4/cruise": "general",
+  "rav4/cruise": "mixed",
   "rav4/assist": "general",
-  "rav4/mirror": "general",
+  "rav4/mirror": "mixed",
   "rav4/steering": "general",
   "rav4/smell": "general",
   "rav4/keyturn": "general",
@@ -2022,15 +2022,15 @@
   "rav4/smog": "general",
   "rav4/pumpclick": "general",
   "rav4/wheellock": "common",
-  "rav4/gauges": "general",
-  "rav4/reardefrost": "general",
-  "rav4/seatheat": "general",
+  "rav4/gauges": "mixed",
+  "rav4/reardefrost": "mixed",
+  "rav4/seatheat": "mixed",
   "rav4/squeak": "general",
   "rav4/doorclose": "general",
   "rav4/towcar": "common",
   "rav4/windnoise": "general",
   "rav4/remotestart": "general",
-  "rav4/hazards": "general",
+  "rav4/hazards": "mixed",
   "rav4/glovebox": "general",
   "rav4/codes": "general",
   "rav4/misfire": "common",
@@ -2077,9 +2077,9 @@
   "tacoma/brakelight": "mixed",
   "tacoma/srs": "common",
   "tacoma/wipers": "common",
-  "tacoma/washer": "general",
-  "tacoma/headlight": "general",
-  "tacoma/taillight": "general",
+  "tacoma/washer": "mixed",
+  "tacoma/headlight": "mixed",
+  "tacoma/taillight": "mixed",
   "tacoma/fuse": "common",
   "tacoma/key": "mixed",
   "tacoma/shift": "steps",
@@ -2095,7 +2095,7 @@
   "tacoma/hoodopen": "common",
   "tacoma/wrongfuel": "general",
   "tacoma/lockedin": "common",
-  "tacoma/window": "general",
+  "tacoma/window": "mixed",
   "tacoma/doors": "general",
   "tacoma/heater": "general",
   "tacoma/drain": "general",
@@ -2112,11 +2112,11 @@
   "tacoma/alarm": "general",
   "tacoma/belt": "general",
   "tacoma/service": "common",
-  "tacoma/wiperdead": "general",
+  "tacoma/wiperdead": "mixed",
   "tacoma/beep": "general",
-  "tacoma/cruise": "general",
+  "tacoma/cruise": "mixed",
   "tacoma/assist": "general",
-  "tacoma/mirror": "general",
+  "tacoma/mirror": "mixed",
   "tacoma/steering": "general",
   "tacoma/smell": "general",
   "tacoma/keyturn": "general",
@@ -2131,15 +2131,15 @@
   "tacoma/smog": "general",
   "tacoma/pumpclick": "general",
   "tacoma/wheellock": "common",
-  "tacoma/gauges": "general",
-  "tacoma/reardefrost": "general",
-  "tacoma/seatheat": "general",
+  "tacoma/gauges": "mixed",
+  "tacoma/reardefrost": "mixed",
+  "tacoma/seatheat": "mixed",
   "tacoma/squeak": "general",
   "tacoma/doorclose": "general",
   "tacoma/towcar": "common",
   "tacoma/windnoise": "general",
   "tacoma/remotestart": "general",
-  "tacoma/hazards": "general",
+  "tacoma/hazards": "mixed",
   "tacoma/glovebox": "general",
   "tacoma/codes": "general",
   "tacoma/misfire": "common",
@@ -2186,9 +2186,9 @@
   "rogue/brakelight": "mixed",
   "rogue/srs": "common",
   "rogue/wipers": "common",
-  "rogue/washer": "general",
-  "rogue/headlight": "general",
-  "rogue/taillight": "general",
+  "rogue/washer": "mixed",
+  "rogue/headlight": "mixed",
+  "rogue/taillight": "mixed",
   "rogue/fuse": "common",
   "rogue/key": "mixed",
   "rogue/shift": "mixed",
@@ -2204,7 +2204,7 @@
   "rogue/hoodopen": "common",
   "rogue/wrongfuel": "general",
   "rogue/lockedin": "common",
-  "rogue/window": "general",
+  "rogue/window": "mixed",
   "rogue/doors": "mixed",
   "rogue/heater": "general",
   "rogue/drain": "general",
@@ -2223,9 +2223,9 @@
   "rogue/service": "common",
   "rogue/wiperdead": "mixed",
   "rogue/beep": "general",
-  "rogue/cruise": "general",
+  "rogue/cruise": "mixed",
   "rogue/assist": "general",
-  "rogue/mirror": "general",
+  "rogue/mirror": "mixed",
   "rogue/steering": "general",
   "rogue/smell": "general",
   "rogue/keyturn": "general",
@@ -2240,15 +2240,15 @@
   "rogue/smog": "general",
   "rogue/pumpclick": "general",
   "rogue/wheellock": "common",
-  "rogue/gauges": "general",
-  "rogue/reardefrost": "general",
-  "rogue/seatheat": "general",
+  "rogue/gauges": "mixed",
+  "rogue/reardefrost": "mixed",
+  "rogue/seatheat": "mixed",
   "rogue/squeak": "general",
   "rogue/doorclose": "general",
   "rogue/towcar": "common",
   "rogue/windnoise": "general",
   "rogue/remotestart": "general",
-  "rogue/hazards": "general",
+  "rogue/hazards": "mixed",
   "rogue/glovebox": "general",
   "rogue/codes": "general",
   "rogue/misfire": "common",
@@ -2295,9 +2295,9 @@
   "corolla/brakelight": "mixed",
   "corolla/srs": "common",
   "corolla/wipers": "common",
-  "corolla/washer": "general",
-  "corolla/headlight": "general",
-  "corolla/taillight": "general",
+  "corolla/washer": "mixed",
+  "corolla/headlight": "mixed",
+  "corolla/taillight": "mixed",
   "corolla/fuse": "common",
   "corolla/key": "mixed",
   "corolla/shift": "steps",
@@ -2313,7 +2313,7 @@
   "corolla/hoodopen": "common",
   "corolla/wrongfuel": "general",
   "corolla/lockedin": "common",
-  "corolla/window": "general",
+  "corolla/window": "mixed",
   "corolla/doors": "general",
   "corolla/heater": "general",
   "corolla/drain": "general",
@@ -2330,11 +2330,11 @@
   "corolla/alarm": "general",
   "corolla/belt": "general",
   "corolla/service": "common",
-  "corolla/wiperdead": "general",
+  "corolla/wiperdead": "mixed",
   "corolla/beep": "general",
-  "corolla/cruise": "general",
+  "corolla/cruise": "mixed",
   "corolla/assist": "general",
-  "corolla/mirror": "general",
+  "corolla/mirror": "mixed",
   "corolla/steering": "general",
   "corolla/smell": "general",
   "corolla/keyturn": "general",
@@ -2349,15 +2349,15 @@
   "corolla/smog": "general",
   "corolla/pumpclick": "general",
   "corolla/wheellock": "common",
-  "corolla/gauges": "general",
-  "corolla/reardefrost": "general",
-  "corolla/seatheat": "general",
+  "corolla/gauges": "mixed",
+  "corolla/reardefrost": "mixed",
+  "corolla/seatheat": "mixed",
   "corolla/squeak": "general",
   "corolla/doorclose": "general",
   "corolla/towcar": "common",
   "corolla/windnoise": "general",
   "corolla/remotestart": "general",
-  "corolla/hazards": "general",
+  "corolla/hazards": "mixed",
   "corolla/glovebox": "general",
   "corolla/codes": "general",
   "corolla/misfire": "common",
@@ -2404,12 +2404,12 @@
   "civic/brakelight": "mixed",
   "civic/srs": "common",
   "civic/wipers": "common",
-  "civic/washer": "general",
-  "civic/headlight": "general",
-  "civic/taillight": "general",
+  "civic/washer": "mixed",
+  "civic/headlight": "mixed",
+  "civic/taillight": "mixed",
   "civic/fuse": "common",
   "civic/key": "mixed",
-  "civic/shift": "general",
+  "civic/shift": "mixed",
   "civic/acwarm": "mixed",
   "civic/cabinfilter": "common",
   "civic/foggy": "general",
@@ -2422,7 +2422,7 @@
   "civic/hoodopen": "common",
   "civic/wrongfuel": "general",
   "civic/lockedin": "common",
-  "civic/window": "general",
+  "civic/window": "mixed",
   "civic/doors": "general",
   "civic/heater": "general",
   "civic/drain": "general",
@@ -2439,11 +2439,11 @@
   "civic/alarm": "general",
   "civic/belt": "general",
   "civic/service": "common",
-  "civic/wiperdead": "general",
+  "civic/wiperdead": "mixed",
   "civic/beep": "general",
-  "civic/cruise": "general",
+  "civic/cruise": "mixed",
   "civic/assist": "general",
-  "civic/mirror": "general",
+  "civic/mirror": "mixed",
   "civic/steering": "general",
   "civic/smell": "general",
   "civic/keyturn": "general",
@@ -2458,15 +2458,15 @@
   "civic/smog": "general",
   "civic/pumpclick": "general",
   "civic/wheellock": "common",
-  "civic/gauges": "general",
-  "civic/reardefrost": "general",
-  "civic/seatheat": "general",
+  "civic/gauges": "mixed",
+  "civic/reardefrost": "mixed",
+  "civic/seatheat": "mixed",
   "civic/squeak": "general",
   "civic/doorclose": "general",
   "civic/towcar": "common",
   "civic/windnoise": "general",
   "civic/remotestart": "general",
-  "civic/hazards": "general",
+  "civic/hazards": "mixed",
   "civic/glovebox": "general",
   "civic/codes": "general",
   "civic/misfire": "common",
@@ -2513,12 +2513,12 @@
   "accord/brakelight": "mixed",
   "accord/srs": "common",
   "accord/wipers": "common",
-  "accord/washer": "general",
-  "accord/headlight": "general",
-  "accord/taillight": "general",
+  "accord/washer": "mixed",
+  "accord/headlight": "mixed",
+  "accord/taillight": "mixed",
   "accord/fuse": "common",
   "accord/key": "mixed",
-  "accord/shift": "general",
+  "accord/shift": "mixed",
   "accord/acwarm": "mixed",
   "accord/cabinfilter": "common",
   "accord/foggy": "general",
@@ -2531,7 +2531,7 @@
   "accord/hoodopen": "common",
   "accord/wrongfuel": "general",
   "accord/lockedin": "common",
-  "accord/window": "general",
+  "accord/window": "mixed",
   "accord/doors": "general",
   "accord/heater": "general",
   "accord/drain": "general",
@@ -2548,11 +2548,11 @@
   "accord/alarm": "general",
   "accord/belt": "general",
   "accord/service": "common",
-  "accord/wiperdead": "general",
+  "accord/wiperdead": "mixed",
   "accord/beep": "general",
-  "accord/cruise": "general",
+  "accord/cruise": "mixed",
   "accord/assist": "general",
-  "accord/mirror": "general",
+  "accord/mirror": "mixed",
   "accord/steering": "general",
   "accord/smell": "general",
   "accord/keyturn": "general",
@@ -2567,15 +2567,15 @@
   "accord/smog": "general",
   "accord/pumpclick": "general",
   "accord/wheellock": "common",
-  "accord/gauges": "general",
-  "accord/reardefrost": "general",
-  "accord/seatheat": "general",
+  "accord/gauges": "mixed",
+  "accord/reardefrost": "mixed",
+  "accord/seatheat": "mixed",
   "accord/squeak": "general",
   "accord/doorclose": "general",
   "accord/towcar": "common",
   "accord/windnoise": "general",
   "accord/remotestart": "general",
-  "accord/hazards": "general",
+  "accord/hazards": "mixed",
   "accord/glovebox": "general",
   "accord/codes": "general",
   "accord/misfire": "common",
@@ -2622,9 +2622,9 @@
   "sentra/brakelight": "mixed",
   "sentra/srs": "common",
   "sentra/wipers": "steps",
-  "sentra/washer": "general",
-  "sentra/headlight": "general",
-  "sentra/taillight": "general",
+  "sentra/washer": "mixed",
+  "sentra/headlight": "mixed",
+  "sentra/taillight": "mixed",
   "sentra/fuse": "common",
   "sentra/key": "mixed",
   "sentra/shift": "model",
@@ -2640,7 +2640,7 @@
   "sentra/hoodopen": "common",
   "sentra/wrongfuel": "general",
   "sentra/lockedin": "common",
-  "sentra/window": "general",
+  "sentra/window": "mixed",
   "sentra/doors": "general",
   "sentra/heater": "general",
   "sentra/drain": "general",
@@ -2657,11 +2657,11 @@
   "sentra/alarm": "general",
   "sentra/belt": "general",
   "sentra/service": "common",
-  "sentra/wiperdead": "general",
+  "sentra/wiperdead": "mixed",
   "sentra/beep": "general",
-  "sentra/cruise": "general",
+  "sentra/cruise": "mixed",
   "sentra/assist": "general",
-  "sentra/mirror": "general",
+  "sentra/mirror": "mixed",
   "sentra/steering": "general",
   "sentra/smell": "general",
   "sentra/keyturn": "general",
@@ -2676,15 +2676,15 @@
   "sentra/smog": "general",
   "sentra/pumpclick": "general",
   "sentra/wheellock": "common",
-  "sentra/gauges": "general",
-  "sentra/reardefrost": "general",
-  "sentra/seatheat": "general",
+  "sentra/gauges": "mixed",
+  "sentra/reardefrost": "mixed",
+  "sentra/seatheat": "mixed",
   "sentra/squeak": "general",
   "sentra/doorclose": "general",
   "sentra/towcar": "common",
   "sentra/windnoise": "general",
   "sentra/remotestart": "general",
-  "sentra/hazards": "general",
+  "sentra/hazards": "mixed",
   "sentra/glovebox": "general",
   "sentra/codes": "general",
   "sentra/misfire": "common",
@@ -2731,9 +2731,9 @@
   "explorer/brakelight": "mixed",
   "explorer/srs": "common",
   "explorer/wipers": "steps",
-  "explorer/washer": "general",
-  "explorer/headlight": "general",
-  "explorer/taillight": "general",
+  "explorer/washer": "mixed",
+  "explorer/headlight": "mixed",
+  "explorer/taillight": "mixed",
   "explorer/fuse": "common",
   "explorer/key": "mixed",
   "explorer/shift": "general",
@@ -2749,7 +2749,7 @@
   "explorer/hoodopen": "common",
   "explorer/wrongfuel": "general",
   "explorer/lockedin": "common",
-  "explorer/window": "general",
+  "explorer/window": "mixed",
   "explorer/doors": "general",
   "explorer/heater": "general",
   "explorer/drain": "general",
@@ -2766,11 +2766,11 @@
   "explorer/alarm": "general",
   "explorer/belt": "general",
   "explorer/service": "common",
-  "explorer/wiperdead": "general",
+  "explorer/wiperdead": "mixed",
   "explorer/beep": "general",
-  "explorer/cruise": "general",
+  "explorer/cruise": "mixed",
   "explorer/assist": "general",
-  "explorer/mirror": "general",
+  "explorer/mirror": "mixed",
   "explorer/steering": "general",
   "explorer/smell": "general",
   "explorer/keyturn": "general",
@@ -2785,15 +2785,15 @@
   "explorer/smog": "general",
   "explorer/pumpclick": "general",
   "explorer/wheellock": "common",
-  "explorer/gauges": "general",
-  "explorer/reardefrost": "general",
-  "explorer/seatheat": "general",
+  "explorer/gauges": "mixed",
+  "explorer/reardefrost": "mixed",
+  "explorer/seatheat": "mixed",
   "explorer/squeak": "general",
   "explorer/doorclose": "general",
   "explorer/towcar": "common",
   "explorer/windnoise": "general",
   "explorer/remotestart": "general",
-  "explorer/hazards": "general",
+  "explorer/hazards": "mixed",
   "explorer/glovebox": "general",
   "explorer/codes": "general",
   "explorer/misfire": "common",
@@ -2840,9 +2840,9 @@
   "nautilus/brakelight": "mixed",
   "nautilus/srs": "common",
   "nautilus/wipers": "common",
-  "nautilus/washer": "general",
-  "nautilus/headlight": "general",
-  "nautilus/taillight": "general",
+  "nautilus/washer": "mixed",
+  "nautilus/headlight": "mixed",
+  "nautilus/taillight": "mixed",
   "nautilus/fuse": "common",
   "nautilus/key": "mixed",
   "nautilus/shift": "general",
@@ -2858,7 +2858,7 @@
   "nautilus/hoodopen": "common",
   "nautilus/wrongfuel": "general",
   "nautilus/lockedin": "common",
-  "nautilus/window": "general",
+  "nautilus/window": "mixed",
   "nautilus/doors": "general",
   "nautilus/heater": "general",
   "nautilus/drain": "general",
@@ -2875,11 +2875,11 @@
   "nautilus/alarm": "general",
   "nautilus/belt": "general",
   "nautilus/service": "common",
-  "nautilus/wiperdead": "general",
+  "nautilus/wiperdead": "mixed",
   "nautilus/beep": "general",
-  "nautilus/cruise": "general",
+  "nautilus/cruise": "mixed",
   "nautilus/assist": "general",
-  "nautilus/mirror": "general",
+  "nautilus/mirror": "mixed",
   "nautilus/steering": "general",
   "nautilus/smell": "general",
   "nautilus/keyturn": "general",
@@ -2894,15 +2894,15 @@
   "nautilus/smog": "general",
   "nautilus/pumpclick": "general",
   "nautilus/wheellock": "common",
-  "nautilus/gauges": "general",
-  "nautilus/reardefrost": "general",
-  "nautilus/seatheat": "general",
+  "nautilus/gauges": "mixed",
+  "nautilus/reardefrost": "mixed",
+  "nautilus/seatheat": "mixed",
   "nautilus/squeak": "general",
   "nautilus/doorclose": "general",
   "nautilus/towcar": "common",
   "nautilus/windnoise": "general",
   "nautilus/remotestart": "general",
-  "nautilus/hazards": "general",
+  "nautilus/hazards": "mixed",
   "nautilus/glovebox": "general",
   "nautilus/codes": "general",
   "nautilus/misfire": "common",
@@ -2949,9 +2949,9 @@
   "grandcherokee/brakelight": "mixed",
   "grandcherokee/srs": "common",
   "grandcherokee/wipers": "common",
-  "grandcherokee/washer": "general",
-  "grandcherokee/headlight": "general",
-  "grandcherokee/taillight": "general",
+  "grandcherokee/washer": "mixed",
+  "grandcherokee/headlight": "mixed",
+  "grandcherokee/taillight": "mixed",
   "grandcherokee/fuse": "common",
   "grandcherokee/key": "mixed",
   "grandcherokee/shift": "general",
@@ -2967,7 +2967,7 @@
   "grandcherokee/hoodopen": "common",
   "grandcherokee/wrongfuel": "general",
   "grandcherokee/lockedin": "common",
-  "grandcherokee/window": "general",
+  "grandcherokee/window": "mixed",
   "grandcherokee/doors": "general",
   "grandcherokee/heater": "general",
   "grandcherokee/drain": "general",
@@ -2984,11 +2984,11 @@
   "grandcherokee/alarm": "general",
   "grandcherokee/belt": "general",
   "grandcherokee/service": "common",
-  "grandcherokee/wiperdead": "general",
+  "grandcherokee/wiperdead": "mixed",
   "grandcherokee/beep": "general",
-  "grandcherokee/cruise": "general",
+  "grandcherokee/cruise": "mixed",
   "grandcherokee/assist": "general",
-  "grandcherokee/mirror": "general",
+  "grandcherokee/mirror": "mixed",
   "grandcherokee/steering": "general",
   "grandcherokee/smell": "general",
   "grandcherokee/keyturn": "general",
@@ -3003,15 +3003,15 @@
   "grandcherokee/smog": "general",
   "grandcherokee/pumpclick": "general",
   "grandcherokee/wheellock": "common",
-  "grandcherokee/gauges": "general",
-  "grandcherokee/reardefrost": "general",
-  "grandcherokee/seatheat": "general",
+  "grandcherokee/gauges": "mixed",
+  "grandcherokee/reardefrost": "mixed",
+  "grandcherokee/seatheat": "mixed",
   "grandcherokee/squeak": "general",
   "grandcherokee/doorclose": "general",
   "grandcherokee/towcar": "common",
   "grandcherokee/windnoise": "general",
   "grandcherokee/remotestart": "general",
-  "grandcherokee/hazards": "general",
+  "grandcherokee/hazards": "mixed",
   "grandcherokee/glovebox": "general",
   "grandcherokee/codes": "general",
   "grandcherokee/misfire": "common",
@@ -3058,9 +3058,9 @@
   "durango/brakelight": "mixed",
   "durango/srs": "common",
   "durango/wipers": "common",
-  "durango/washer": "general",
-  "durango/headlight": "general",
-  "durango/taillight": "general",
+  "durango/washer": "mixed",
+  "durango/headlight": "mixed",
+  "durango/taillight": "mixed",
   "durango/fuse": "common",
   "durango/key": "mixed",
   "durango/shift": "general",
@@ -3076,7 +3076,7 @@
   "durango/hoodopen": "common",
   "durango/wrongfuel": "general",
   "durango/lockedin": "common",
-  "durango/window": "general",
+  "durango/window": "mixed",
   "durango/doors": "general",
   "durango/heater": "general",
   "durango/drain": "general",
@@ -3093,11 +3093,11 @@
   "durango/alarm": "general",
   "durango/belt": "general",
   "durango/service": "common",
-  "durango/wiperdead": "general",
+  "durango/wiperdead": "mixed",
   "durango/beep": "general",
-  "durango/cruise": "general",
+  "durango/cruise": "mixed",
   "durango/assist": "general",
-  "durango/mirror": "general",
+  "durango/mirror": "mixed",
   "durango/steering": "general",
   "durango/smell": "general",
   "durango/keyturn": "general",
@@ -3112,15 +3112,15 @@
   "durango/smog": "general",
   "durango/pumpclick": "general",
   "durango/wheellock": "common",
-  "durango/gauges": "general",
-  "durango/reardefrost": "general",
-  "durango/seatheat": "general",
+  "durango/gauges": "mixed",
+  "durango/reardefrost": "mixed",
+  "durango/seatheat": "mixed",
   "durango/squeak": "general",
   "durango/doorclose": "general",
   "durango/towcar": "common",
   "durango/windnoise": "general",
   "durango/remotestart": "general",
-  "durango/hazards": "general",
+  "durango/hazards": "mixed",
   "durango/glovebox": "general",
   "durango/codes": "general",
   "durango/misfire": "common",
@@ -3167,9 +3167,9 @@
   "pacifica/brakelight": "mixed",
   "pacifica/srs": "common",
   "pacifica/wipers": "common",
-  "pacifica/washer": "general",
-  "pacifica/headlight": "general",
-  "pacifica/taillight": "general",
+  "pacifica/washer": "mixed",
+  "pacifica/headlight": "mixed",
+  "pacifica/taillight": "mixed",
   "pacifica/fuse": "common",
   "pacifica/key": "mixed",
   "pacifica/shift": "general",
@@ -3185,7 +3185,7 @@
   "pacifica/hoodopen": "common",
   "pacifica/wrongfuel": "general",
   "pacifica/lockedin": "common",
-  "pacifica/window": "general",
+  "pacifica/window": "mixed",
   "pacifica/doors": "general",
   "pacifica/heater": "general",
   "pacifica/drain": "general",
@@ -3202,11 +3202,11 @@
   "pacifica/alarm": "general",
   "pacifica/belt": "general",
   "pacifica/service": "common",
-  "pacifica/wiperdead": "general",
+  "pacifica/wiperdead": "mixed",
   "pacifica/beep": "general",
-  "pacifica/cruise": "general",
+  "pacifica/cruise": "mixed",
   "pacifica/assist": "general",
-  "pacifica/mirror": "general",
+  "pacifica/mirror": "mixed",
   "pacifica/steering": "general",
   "pacifica/smell": "general",
   "pacifica/keyturn": "general",
@@ -3221,15 +3221,15 @@
   "pacifica/smog": "general",
   "pacifica/pumpclick": "general",
   "pacifica/wheellock": "common",
-  "pacifica/gauges": "general",
-  "pacifica/reardefrost": "general",
-  "pacifica/seatheat": "general",
+  "pacifica/gauges": "mixed",
+  "pacifica/reardefrost": "mixed",
+  "pacifica/seatheat": "mixed",
   "pacifica/squeak": "general",
   "pacifica/doorclose": "general",
   "pacifica/towcar": "common",
   "pacifica/windnoise": "general",
   "pacifica/remotestart": "general",
-  "pacifica/hazards": "general",
+  "pacifica/hazards": "mixed",
   "pacifica/glovebox": "general",
   "pacifica/codes": "general",
   "pacifica/misfire": "common",
@@ -3276,9 +3276,9 @@
   "xt5/brakelight": "mixed",
   "xt5/srs": "common",
   "xt5/wipers": "common",
-  "xt5/washer": "general",
-  "xt5/headlight": "general",
-  "xt5/taillight": "general",
+  "xt5/washer": "mixed",
+  "xt5/headlight": "mixed",
+  "xt5/taillight": "mixed",
   "xt5/fuse": "common",
   "xt5/key": "mixed",
   "xt5/shift": "general",
@@ -3294,7 +3294,7 @@
   "xt5/hoodopen": "common",
   "xt5/wrongfuel": "general",
   "xt5/lockedin": "common",
-  "xt5/window": "general",
+  "xt5/window": "mixed",
   "xt5/doors": "general",
   "xt5/heater": "general",
   "xt5/drain": "general",
@@ -3311,11 +3311,11 @@
   "xt5/alarm": "general",
   "xt5/belt": "general",
   "xt5/service": "common",
-  "xt5/wiperdead": "general",
+  "xt5/wiperdead": "mixed",
   "xt5/beep": "general",
-  "xt5/cruise": "general",
+  "xt5/cruise": "mixed",
   "xt5/assist": "general",
-  "xt5/mirror": "general",
+  "xt5/mirror": "mixed",
   "xt5/steering": "general",
   "xt5/smell": "general",
   "xt5/keyturn": "general",
@@ -3330,15 +3330,15 @@
   "xt5/smog": "general",
   "xt5/pumpclick": "general",
   "xt5/wheellock": "common",
-  "xt5/gauges": "general",
-  "xt5/reardefrost": "general",
-  "xt5/seatheat": "general",
+  "xt5/gauges": "mixed",
+  "xt5/reardefrost": "mixed",
+  "xt5/seatheat": "mixed",
   "xt5/squeak": "general",
   "xt5/doorclose": "general",
   "xt5/towcar": "common",
   "xt5/windnoise": "general",
   "xt5/remotestart": "general",
-  "xt5/hazards": "general",
+  "xt5/hazards": "mixed",
   "xt5/glovebox": "general",
   "xt5/codes": "general",
   "xt5/misfire": "common",
@@ -3385,9 +3385,9 @@
   "encoregx/brakelight": "mixed",
   "encoregx/srs": "common",
   "encoregx/wipers": "steps",
-  "encoregx/washer": "general",
-  "encoregx/headlight": "general",
-  "encoregx/taillight": "general",
+  "encoregx/washer": "mixed",
+  "encoregx/headlight": "mixed",
+  "encoregx/taillight": "mixed",
   "encoregx/fuse": "common",
   "encoregx/key": "mixed",
   "encoregx/shift": "general",
@@ -3403,7 +3403,7 @@
   "encoregx/hoodopen": "common",
   "encoregx/wrongfuel": "general",
   "encoregx/lockedin": "common",
-  "encoregx/window": "general",
+  "encoregx/window": "mixed",
   "encoregx/doors": "general",
   "encoregx/heater": "general",
   "encoregx/drain": "general",
@@ -3420,11 +3420,11 @@
   "encoregx/alarm": "general",
   "encoregx/belt": "general",
   "encoregx/service": "common",
-  "encoregx/wiperdead": "general",
+  "encoregx/wiperdead": "mixed",
   "encoregx/beep": "general",
-  "encoregx/cruise": "general",
+  "encoregx/cruise": "mixed",
   "encoregx/assist": "general",
-  "encoregx/mirror": "general",
+  "encoregx/mirror": "mixed",
   "encoregx/steering": "general",
   "encoregx/smell": "general",
   "encoregx/keyturn": "general",
@@ -3439,15 +3439,15 @@
   "encoregx/smog": "general",
   "encoregx/pumpclick": "general",
   "encoregx/wheellock": "common",
-  "encoregx/gauges": "general",
-  "encoregx/reardefrost": "general",
-  "encoregx/seatheat": "general",
+  "encoregx/gauges": "mixed",
+  "encoregx/reardefrost": "mixed",
+  "encoregx/seatheat": "mixed",
   "encoregx/squeak": "general",
   "encoregx/doorclose": "general",
   "encoregx/towcar": "common",
   "encoregx/windnoise": "general",
   "encoregx/remotestart": "general",
-  "encoregx/hazards": "general",
+  "encoregx/hazards": "mixed",
   "encoregx/glovebox": "general",
   "encoregx/codes": "general",
   "encoregx/misfire": "common",
@@ -3494,9 +3494,9 @@
   "tucson/brakelight": "mixed",
   "tucson/srs": "common",
   "tucson/wipers": "steps",
-  "tucson/washer": "general",
-  "tucson/headlight": "general",
-  "tucson/taillight": "general",
+  "tucson/washer": "mixed",
+  "tucson/headlight": "mixed",
+  "tucson/taillight": "mixed",
   "tucson/fuse": "common",
   "tucson/key": "mixed",
   "tucson/shift": "general",
@@ -3512,7 +3512,7 @@
   "tucson/hoodopen": "common",
   "tucson/wrongfuel": "general",
   "tucson/lockedin": "common",
-  "tucson/window": "general",
+  "tucson/window": "mixed",
   "tucson/doors": "mixed",
   "tucson/heater": "general",
   "tucson/drain": "general",
@@ -3529,11 +3529,11 @@
   "tucson/alarm": "general",
   "tucson/belt": "general",
   "tucson/service": "common",
-  "tucson/wiperdead": "general",
+  "tucson/wiperdead": "mixed",
   "tucson/beep": "general",
-  "tucson/cruise": "general",
+  "tucson/cruise": "mixed",
   "tucson/assist": "general",
-  "tucson/mirror": "general",
+  "tucson/mirror": "mixed",
   "tucson/steering": "general",
   "tucson/smell": "general",
   "tucson/keyturn": "general",
@@ -3548,15 +3548,15 @@
   "tucson/smog": "general",
   "tucson/pumpclick": "general",
   "tucson/wheellock": "common",
-  "tucson/gauges": "general",
-  "tucson/reardefrost": "general",
-  "tucson/seatheat": "general",
+  "tucson/gauges": "mixed",
+  "tucson/reardefrost": "mixed",
+  "tucson/seatheat": "mixed",
   "tucson/squeak": "general",
   "tucson/doorclose": "general",
   "tucson/towcar": "common",
   "tucson/windnoise": "general",
   "tucson/remotestart": "general",
-  "tucson/hazards": "general",
+  "tucson/hazards": "mixed",
   "tucson/glovebox": "general",
   "tucson/codes": "general",
   "tucson/misfire": "common",
@@ -3603,12 +3603,12 @@
   "elantra/brakelight": "mixed",
   "elantra/srs": "common",
   "elantra/wipers": "steps",
-  "elantra/washer": "general",
-  "elantra/headlight": "general",
-  "elantra/taillight": "general",
+  "elantra/washer": "mixed",
+  "elantra/headlight": "mixed",
+  "elantra/taillight": "mixed",
   "elantra/fuse": "common",
   "elantra/key": "mixed",
-  "elantra/shift": "general",
+  "elantra/shift": "mixed",
   "elantra/acwarm": "mixed",
   "elantra/cabinfilter": "steps",
   "elantra/foggy": "general",
@@ -3621,7 +3621,7 @@
   "elantra/hoodopen": "common",
   "elantra/wrongfuel": "general",
   "elantra/lockedin": "common",
-  "elantra/window": "general",
+  "elantra/window": "mixed",
   "elantra/doors": "general",
   "elantra/heater": "general",
   "elantra/drain": "general",
@@ -3638,11 +3638,11 @@
   "elantra/alarm": "general",
   "elantra/belt": "general",
   "elantra/service": "common",
-  "elantra/wiperdead": "general",
+  "elantra/wiperdead": "mixed",
   "elantra/beep": "general",
-  "elantra/cruise": "general",
+  "elantra/cruise": "mixed",
   "elantra/assist": "general",
-  "elantra/mirror": "general",
+  "elantra/mirror": "mixed",
   "elantra/steering": "general",
   "elantra/smell": "general",
   "elantra/keyturn": "general",
@@ -3657,15 +3657,15 @@
   "elantra/smog": "general",
   "elantra/pumpclick": "general",
   "elantra/wheellock": "common",
-  "elantra/gauges": "general",
-  "elantra/reardefrost": "general",
-  "elantra/seatheat": "general",
+  "elantra/gauges": "mixed",
+  "elantra/reardefrost": "mixed",
+  "elantra/seatheat": "mixed",
   "elantra/squeak": "general",
   "elantra/doorclose": "general",
   "elantra/towcar": "common",
   "elantra/windnoise": "general",
   "elantra/remotestart": "general",
-  "elantra/hazards": "general",
+  "elantra/hazards": "mixed",
   "elantra/glovebox": "general",
   "elantra/codes": "general",
   "elantra/misfire": "common",
@@ -3712,12 +3712,12 @@
   "sportage/brakelight": "mixed",
   "sportage/srs": "common",
   "sportage/wipers": "steps",
-  "sportage/washer": "general",
-  "sportage/headlight": "general",
-  "sportage/taillight": "general",
+  "sportage/washer": "mixed",
+  "sportage/headlight": "mixed",
+  "sportage/taillight": "mixed",
   "sportage/fuse": "common",
   "sportage/key": "mixed",
-  "sportage/shift": "general",
+  "sportage/shift": "mixed",
   "sportage/acwarm": "mixed",
   "sportage/cabinfilter": "steps",
   "sportage/foggy": "general",
@@ -3730,7 +3730,7 @@
   "sportage/hoodopen": "common",
   "sportage/wrongfuel": "general",
   "sportage/lockedin": "common",
-  "sportage/window": "general",
+  "sportage/window": "mixed",
   "sportage/doors": "general",
   "sportage/heater": "general",
   "sportage/drain": "general",
@@ -3747,11 +3747,11 @@
   "sportage/alarm": "general",
   "sportage/belt": "general",
   "sportage/service": "common",
-  "sportage/wiperdead": "general",
+  "sportage/wiperdead": "mixed",
   "sportage/beep": "general",
-  "sportage/cruise": "general",
+  "sportage/cruise": "mixed",
   "sportage/assist": "general",
-  "sportage/mirror": "general",
+  "sportage/mirror": "mixed",
   "sportage/steering": "general",
   "sportage/smell": "general",
   "sportage/keyturn": "general",
@@ -3766,15 +3766,15 @@
   "sportage/smog": "general",
   "sportage/pumpclick": "general",
   "sportage/wheellock": "common",
-  "sportage/gauges": "general",
-  "sportage/reardefrost": "general",
-  "sportage/seatheat": "general",
+  "sportage/gauges": "mixed",
+  "sportage/reardefrost": "mixed",
+  "sportage/seatheat": "mixed",
   "sportage/squeak": "general",
   "sportage/doorclose": "general",
   "sportage/towcar": "common",
   "sportage/windnoise": "general",
   "sportage/remotestart": "general",
-  "sportage/hazards": "general",
+  "sportage/hazards": "mixed",
   "sportage/glovebox": "general",
   "sportage/codes": "general",
   "sportage/misfire": "common",
@@ -3821,9 +3821,9 @@
   "gv70/brakelight": "mixed",
   "gv70/srs": "common",
   "gv70/wipers": "steps",
-  "gv70/washer": "general",
-  "gv70/headlight": "general",
-  "gv70/taillight": "general",
+  "gv70/washer": "mixed",
+  "gv70/headlight": "mixed",
+  "gv70/taillight": "mixed",
   "gv70/fuse": "common",
   "gv70/key": "mixed",
   "gv70/shift": "general",
@@ -3839,7 +3839,7 @@
   "gv70/hoodopen": "common",
   "gv70/wrongfuel": "general",
   "gv70/lockedin": "common",
-  "gv70/window": "general",
+  "gv70/window": "mixed",
   "gv70/doors": "general",
   "gv70/heater": "general",
   "gv70/drain": "general",
@@ -3856,11 +3856,11 @@
   "gv70/alarm": "general",
   "gv70/belt": "general",
   "gv70/service": "common",
-  "gv70/wiperdead": "general",
+  "gv70/wiperdead": "mixed",
   "gv70/beep": "general",
-  "gv70/cruise": "general",
+  "gv70/cruise": "mixed",
   "gv70/assist": "general",
-  "gv70/mirror": "general",
+  "gv70/mirror": "mixed",
   "gv70/steering": "general",
   "gv70/smell": "general",
   "gv70/keyturn": "general",
@@ -3875,15 +3875,15 @@
   "gv70/smog": "general",
   "gv70/pumpclick": "general",
   "gv70/wheellock": "common",
-  "gv70/gauges": "general",
-  "gv70/reardefrost": "general",
-  "gv70/seatheat": "general",
+  "gv70/gauges": "mixed",
+  "gv70/reardefrost": "mixed",
+  "gv70/seatheat": "mixed",
   "gv70/squeak": "general",
   "gv70/doorclose": "general",
   "gv70/towcar": "common",
   "gv70/windnoise": "general",
   "gv70/remotestart": "general",
-  "gv70/hazards": "general",
+  "gv70/hazards": "mixed",
   "gv70/glovebox": "general",
   "gv70/codes": "general",
   "gv70/misfire": "common",
@@ -3930,9 +3930,9 @@
   "rx350/brakelight": "mixed",
   "rx350/srs": "common",
   "rx350/wipers": "common",
-  "rx350/washer": "general",
-  "rx350/headlight": "general",
-  "rx350/taillight": "general",
+  "rx350/washer": "mixed",
+  "rx350/headlight": "mixed",
+  "rx350/taillight": "mixed",
   "rx350/fuse": "common",
   "rx350/key": "mixed",
   "rx350/shift": "general",
@@ -3948,7 +3948,7 @@
   "rx350/hoodopen": "common",
   "rx350/wrongfuel": "general",
   "rx350/lockedin": "common",
-  "rx350/window": "general",
+  "rx350/window": "mixed",
   "rx350/doors": "general",
   "rx350/heater": "general",
   "rx350/drain": "general",
@@ -3965,11 +3965,11 @@
   "rx350/alarm": "general",
   "rx350/belt": "general",
   "rx350/service": "common",
-  "rx350/wiperdead": "general",
+  "rx350/wiperdead": "mixed",
   "rx350/beep": "general",
-  "rx350/cruise": "general",
+  "rx350/cruise": "mixed",
   "rx350/assist": "general",
-  "rx350/mirror": "general",
+  "rx350/mirror": "mixed",
   "rx350/steering": "general",
   "rx350/smell": "general",
   "rx350/keyturn": "general",
@@ -3984,15 +3984,15 @@
   "rx350/smog": "general",
   "rx350/pumpclick": "general",
   "rx350/wheellock": "common",
-  "rx350/gauges": "general",
-  "rx350/reardefrost": "general",
-  "rx350/seatheat": "general",
+  "rx350/gauges": "mixed",
+  "rx350/reardefrost": "mixed",
+  "rx350/seatheat": "mixed",
   "rx350/squeak": "general",
   "rx350/doorclose": "general",
   "rx350/towcar": "common",
   "rx350/windnoise": "general",
   "rx350/remotestart": "general",
-  "rx350/hazards": "general",
+  "rx350/hazards": "mixed",
   "rx350/glovebox": "general",
   "rx350/codes": "general",
   "rx350/misfire": "common",
@@ -4039,9 +4039,9 @@
   "mdx/brakelight": "mixed",
   "mdx/srs": "common",
   "mdx/wipers": "common",
-  "mdx/washer": "general",
-  "mdx/headlight": "general",
-  "mdx/taillight": "general",
+  "mdx/washer": "mixed",
+  "mdx/headlight": "mixed",
+  "mdx/taillight": "mixed",
   "mdx/fuse": "common",
   "mdx/key": "mixed",
   "mdx/shift": "general",
@@ -4057,7 +4057,7 @@
   "mdx/hoodopen": "common",
   "mdx/wrongfuel": "general",
   "mdx/lockedin": "common",
-  "mdx/window": "general",
+  "mdx/window": "mixed",
   "mdx/doors": "general",
   "mdx/heater": "general",
   "mdx/drain": "general",
@@ -4076,9 +4076,9 @@
   "mdx/service": "common",
   "mdx/wiperdead": "mixed",
   "mdx/beep": "general",
-  "mdx/cruise": "general",
+  "mdx/cruise": "mixed",
   "mdx/assist": "general",
-  "mdx/mirror": "general",
+  "mdx/mirror": "mixed",
   "mdx/steering": "general",
   "mdx/smell": "general",
   "mdx/keyturn": "general",
@@ -4093,15 +4093,15 @@
   "mdx/smog": "general",
   "mdx/pumpclick": "general",
   "mdx/wheellock": "common",
-  "mdx/gauges": "general",
-  "mdx/reardefrost": "general",
-  "mdx/seatheat": "general",
+  "mdx/gauges": "mixed",
+  "mdx/reardefrost": "mixed",
+  "mdx/seatheat": "mixed",
   "mdx/squeak": "general",
   "mdx/doorclose": "general",
   "mdx/towcar": "common",
   "mdx/windnoise": "general",
   "mdx/remotestart": "general",
-  "mdx/hazards": "general",
+  "mdx/hazards": "mixed",
   "mdx/glovebox": "general",
   "mdx/codes": "general",
   "mdx/misfire": "common",
@@ -4148,9 +4148,9 @@
   "qx60/brakelight": "mixed",
   "qx60/srs": "common",
   "qx60/wipers": "steps",
-  "qx60/washer": "general",
-  "qx60/headlight": "general",
-  "qx60/taillight": "general",
+  "qx60/washer": "mixed",
+  "qx60/headlight": "mixed",
+  "qx60/taillight": "mixed",
   "qx60/fuse": "common",
   "qx60/key": "mixed",
   "qx60/shift": "general",
@@ -4166,7 +4166,7 @@
   "qx60/hoodopen": "common",
   "qx60/wrongfuel": "general",
   "qx60/lockedin": "common",
-  "qx60/window": "general",
+  "qx60/window": "mixed",
   "qx60/doors": "general",
   "qx60/heater": "general",
   "qx60/drain": "general",
@@ -4183,11 +4183,11 @@
   "qx60/alarm": "general",
   "qx60/belt": "general",
   "qx60/service": "common",
-  "qx60/wiperdead": "general",
+  "qx60/wiperdead": "mixed",
   "qx60/beep": "general",
-  "qx60/cruise": "general",
+  "qx60/cruise": "mixed",
   "qx60/assist": "general",
-  "qx60/mirror": "general",
+  "qx60/mirror": "mixed",
   "qx60/steering": "general",
   "qx60/smell": "general",
   "qx60/keyturn": "general",
@@ -4202,15 +4202,15 @@
   "qx60/smog": "general",
   "qx60/pumpclick": "general",
   "qx60/wheellock": "common",
-  "qx60/gauges": "general",
-  "qx60/reardefrost": "general",
-  "qx60/seatheat": "general",
+  "qx60/gauges": "mixed",
+  "qx60/reardefrost": "mixed",
+  "qx60/seatheat": "mixed",
   "qx60/squeak": "general",
   "qx60/doorclose": "general",
   "qx60/towcar": "common",
   "qx60/windnoise": "general",
   "qx60/remotestart": "general",
-  "qx60/hazards": "general",
+  "qx60/hazards": "mixed",
   "qx60/glovebox": "general",
   "qx60/codes": "general",
   "qx60/misfire": "common",
@@ -4257,9 +4257,9 @@
   "outlander/brakelight": "mixed",
   "outlander/srs": "common",
   "outlander/wipers": "common",
-  "outlander/washer": "general",
-  "outlander/headlight": "general",
-  "outlander/taillight": "general",
+  "outlander/washer": "mixed",
+  "outlander/headlight": "mixed",
+  "outlander/taillight": "mixed",
   "outlander/fuse": "common",
   "outlander/key": "mixed",
   "outlander/shift": "general",
@@ -4275,7 +4275,7 @@
   "outlander/hoodopen": "common",
   "outlander/wrongfuel": "general",
   "outlander/lockedin": "common",
-  "outlander/window": "general",
+  "outlander/window": "mixed",
   "outlander/doors": "general",
   "outlander/heater": "general",
   "outlander/drain": "general",
@@ -4292,11 +4292,11 @@
   "outlander/alarm": "general",
   "outlander/belt": "general",
   "outlander/service": "common",
-  "outlander/wiperdead": "general",
+  "outlander/wiperdead": "mixed",
   "outlander/beep": "general",
-  "outlander/cruise": "general",
+  "outlander/cruise": "mixed",
   "outlander/assist": "general",
-  "outlander/mirror": "general",
+  "outlander/mirror": "mixed",
   "outlander/steering": "general",
   "outlander/smell": "general",
   "outlander/keyturn": "general",
@@ -4311,15 +4311,15 @@
   "outlander/smog": "general",
   "outlander/pumpclick": "general",
   "outlander/wheellock": "common",
-  "outlander/gauges": "general",
-  "outlander/reardefrost": "general",
-  "outlander/seatheat": "general",
+  "outlander/gauges": "mixed",
+  "outlander/reardefrost": "mixed",
+  "outlander/seatheat": "mixed",
   "outlander/squeak": "general",
   "outlander/doorclose": "general",
   "outlander/towcar": "common",
   "outlander/windnoise": "general",
   "outlander/remotestart": "general",
-  "outlander/hazards": "general",
+  "outlander/hazards": "mixed",
   "outlander/glovebox": "general",
   "outlander/codes": "general",
   "outlander/misfire": "common",
@@ -4366,12 +4366,12 @@
   "cx5/brakelight": "mixed",
   "cx5/srs": "common",
   "cx5/wipers": "steps",
-  "cx5/washer": "general",
-  "cx5/headlight": "general",
-  "cx5/taillight": "general",
+  "cx5/washer": "mixed",
+  "cx5/headlight": "mixed",
+  "cx5/taillight": "mixed",
   "cx5/fuse": "common",
   "cx5/key": "mixed",
-  "cx5/shift": "general",
+  "cx5/shift": "mixed",
   "cx5/acwarm": "mixed",
   "cx5/cabinfilter": "common",
   "cx5/foggy": "general",
@@ -4384,7 +4384,7 @@
   "cx5/hoodopen": "common",
   "cx5/wrongfuel": "general",
   "cx5/lockedin": "common",
-  "cx5/window": "general",
+  "cx5/window": "mixed",
   "cx5/doors": "general",
   "cx5/heater": "general",
   "cx5/drain": "general",
@@ -4403,9 +4403,9 @@
   "cx5/service": "common",
   "cx5/wiperdead": "mixed",
   "cx5/beep": "general",
-  "cx5/cruise": "general",
+  "cx5/cruise": "mixed",
   "cx5/assist": "general",
-  "cx5/mirror": "general",
+  "cx5/mirror": "mixed",
   "cx5/steering": "general",
   "cx5/smell": "general",
   "cx5/keyturn": "general",
@@ -4420,15 +4420,15 @@
   "cx5/smog": "general",
   "cx5/pumpclick": "general",
   "cx5/wheellock": "common",
-  "cx5/gauges": "general",
-  "cx5/reardefrost": "general",
-  "cx5/seatheat": "general",
+  "cx5/gauges": "mixed",
+  "cx5/reardefrost": "mixed",
+  "cx5/seatheat": "mixed",
   "cx5/squeak": "general",
   "cx5/doorclose": "general",
   "cx5/towcar": "common",
   "cx5/windnoise": "general",
   "cx5/remotestart": "general",
-  "cx5/hazards": "general",
+  "cx5/hazards": "mixed",
   "cx5/glovebox": "general",
   "cx5/codes": "general",
   "cx5/misfire": "common",
@@ -4475,12 +4475,12 @@
   "outback/brakelight": "mixed",
   "outback/srs": "common",
   "outback/wipers": "common",
-  "outback/washer": "general",
-  "outback/headlight": "general",
-  "outback/taillight": "general",
+  "outback/washer": "mixed",
+  "outback/headlight": "mixed",
+  "outback/taillight": "mixed",
   "outback/fuse": "common",
   "outback/key": "mixed",
-  "outback/shift": "general",
+  "outback/shift": "mixed",
   "outback/acwarm": "mixed",
   "outback/cabinfilter": "steps",
   "outback/foggy": "general",
@@ -4493,7 +4493,7 @@
   "outback/hoodopen": "common",
   "outback/wrongfuel": "general",
   "outback/lockedin": "common",
-  "outback/window": "general",
+  "outback/window": "mixed",
   "outback/doors": "general",
   "outback/heater": "general",
   "outback/drain": "general",
@@ -4510,11 +4510,11 @@
   "outback/alarm": "general",
   "outback/belt": "general",
   "outback/service": "common",
-  "outback/wiperdead": "general",
+  "outback/wiperdead": "mixed",
   "outback/beep": "general",
-  "outback/cruise": "general",
+  "outback/cruise": "mixed",
   "outback/assist": "general",
-  "outback/mirror": "general",
+  "outback/mirror": "mixed",
   "outback/steering": "general",
   "outback/smell": "general",
   "outback/keyturn": "general",
@@ -4529,15 +4529,15 @@
   "outback/smog": "general",
   "outback/pumpclick": "general",
   "outback/wheellock": "common",
-  "outback/gauges": "general",
-  "outback/reardefrost": "general",
-  "outback/seatheat": "general",
+  "outback/gauges": "mixed",
+  "outback/reardefrost": "mixed",
+  "outback/seatheat": "mixed",
   "outback/squeak": "general",
   "outback/doorclose": "general",
   "outback/towcar": "common",
   "outback/windnoise": "general",
   "outback/remotestart": "general",
-  "outback/hazards": "general",
+  "outback/hazards": "mixed",
   "outback/glovebox": "general",
   "outback/codes": "general",
   "outback/misfire": "common",
@@ -4820,7 +4820,7 @@
   "countryman/hoodopen": "common",
   "countryman/wrongfuel": "general",
   "countryman/lockedin": "common",
-  "countryman/window": "general",
+  "countryman/window": "mixed",
   "countryman/doors": "general",
   "countryman/heater": "general",
   "countryman/drain": "general",
@@ -5474,7 +5474,7 @@
   "r1s/hoodopen": "steps",
   "r1s/wrongfuel": "none",
   "r1s/lockedin": "common",
-  "r1s/window": "general",
+  "r1s/window": "mixed",
   "r1s/doors": "general",
   "r1s/heater": "general",
   "r1s/drain": "general",
@@ -5583,7 +5583,7 @@
   "ioniq5/hoodopen": "steps",
   "ioniq5/wrongfuel": "none",
   "ioniq5/lockedin": "common",
-  "ioniq5/window": "general",
+  "ioniq5/window": "mixed",
   "ioniq5/doors": "general",
   "ioniq5/heater": "general",
   "ioniq5/drain": "general",
@@ -5600,11 +5600,11 @@
   "ioniq5/alarm": "general",
   "ioniq5/belt": "general",
   "ioniq5/service": "none",
-  "ioniq5/wiperdead": "general",
+  "ioniq5/wiperdead": "mixed",
   "ioniq5/beep": "general",
-  "ioniq5/cruise": "general",
+  "ioniq5/cruise": "mixed",
   "ioniq5/assist": "general",
-  "ioniq5/mirror": "general",
+  "ioniq5/mirror": "mixed",
   "ioniq5/steering": "general",
   "ioniq5/smell": "none",
   "ioniq5/keyturn": "general",
@@ -5620,14 +5620,14 @@
   "ioniq5/pumpclick": "none",
   "ioniq5/wheellock": "common",
   "ioniq5/gauges": "none",
-  "ioniq5/reardefrost": "general",
-  "ioniq5/seatheat": "general",
+  "ioniq5/reardefrost": "mixed",
+  "ioniq5/seatheat": "mixed",
   "ioniq5/squeak": "general",
   "ioniq5/doorclose": "general",
   "ioniq5/towcar": "common",
   "ioniq5/windnoise": "general",
   "ioniq5/remotestart": "general",
-  "ioniq5/hazards": "general",
+  "ioniq5/hazards": "mixed",
   "ioniq5/glovebox": "general",
   "ioniq5/codes": "none",
   "ioniq5/misfire": "none",
@@ -5692,7 +5692,7 @@
   "bz4x/hoodopen": "steps",
   "bz4x/wrongfuel": "none",
   "bz4x/lockedin": "common",
-  "bz4x/window": "general",
+  "bz4x/window": "mixed",
   "bz4x/doors": "general",
   "bz4x/heater": "general",
   "bz4x/drain": "general",
@@ -5709,11 +5709,11 @@
   "bz4x/alarm": "general",
   "bz4x/belt": "general",
   "bz4x/service": "none",
-  "bz4x/wiperdead": "general",
+  "bz4x/wiperdead": "mixed",
   "bz4x/beep": "general",
-  "bz4x/cruise": "general",
+  "bz4x/cruise": "mixed",
   "bz4x/assist": "general",
-  "bz4x/mirror": "general",
+  "bz4x/mirror": "mixed",
   "bz4x/steering": "general",
   "bz4x/smell": "none",
   "bz4x/keyturn": "general",
@@ -5729,14 +5729,14 @@
   "bz4x/pumpclick": "none",
   "bz4x/wheellock": "common",
   "bz4x/gauges": "none",
-  "bz4x/reardefrost": "general",
-  "bz4x/seatheat": "general",
+  "bz4x/reardefrost": "mixed",
+  "bz4x/seatheat": "mixed",
   "bz4x/squeak": "general",
   "bz4x/doorclose": "general",
   "bz4x/towcar": "common",
   "bz4x/windnoise": "general",
   "bz4x/remotestart": "general",
-  "bz4x/hazards": "general",
+  "bz4x/hazards": "mixed",
   "bz4x/glovebox": "general",
   "bz4x/codes": "none",
   "bz4x/misfire": "none",
@@ -5801,7 +5801,7 @@
   "mache/hoodopen": "steps",
   "mache/wrongfuel": "none",
   "mache/lockedin": "common",
-  "mache/window": "general",
+  "mache/window": "mixed",
   "mache/doors": "general",
   "mache/heater": "general",
   "mache/drain": "general",
@@ -5818,11 +5818,11 @@
   "mache/alarm": "general",
   "mache/belt": "general",
   "mache/service": "none",
-  "mache/wiperdead": "general",
+  "mache/wiperdead": "mixed",
   "mache/beep": "general",
-  "mache/cruise": "general",
+  "mache/cruise": "mixed",
   "mache/assist": "general",
-  "mache/mirror": "general",
+  "mache/mirror": "mixed",
   "mache/steering": "general",
   "mache/smell": "none",
   "mache/keyturn": "general",
@@ -5838,14 +5838,14 @@
   "mache/pumpclick": "none",
   "mache/wheellock": "common",
   "mache/gauges": "none",
-  "mache/reardefrost": "general",
-  "mache/seatheat": "general",
+  "mache/reardefrost": "mixed",
+  "mache/seatheat": "mixed",
   "mache/squeak": "general",
   "mache/doorclose": "general",
   "mache/towcar": "common",
   "mache/windnoise": "general",
   "mache/remotestart": "general",
-  "mache/hazards": "general",
+  "mache/hazards": "mixed",
   "mache/glovebox": "general",
   "mache/codes": "none",
   "mache/misfire": "none",
@@ -5910,7 +5910,7 @@
   "prologue/hoodopen": "steps",
   "prologue/wrongfuel": "none",
   "prologue/lockedin": "common",
-  "prologue/window": "general",
+  "prologue/window": "mixed",
   "prologue/doors": "general",
   "prologue/heater": "general",
   "prologue/drain": "general",
@@ -5927,11 +5927,11 @@
   "prologue/alarm": "general",
   "prologue/belt": "general",
   "prologue/service": "none",
-  "prologue/wiperdead": "general",
+  "prologue/wiperdead": "mixed",
   "prologue/beep": "general",
-  "prologue/cruise": "general",
+  "prologue/cruise": "mixed",
   "prologue/assist": "general",
-  "prologue/mirror": "general",
+  "prologue/mirror": "mixed",
   "prologue/steering": "general",
   "prologue/smell": "none",
   "prologue/keyturn": "general",
@@ -5947,14 +5947,14 @@
   "prologue/pumpclick": "none",
   "prologue/wheellock": "common",
   "prologue/gauges": "none",
-  "prologue/reardefrost": "general",
-  "prologue/seatheat": "general",
+  "prologue/reardefrost": "mixed",
+  "prologue/seatheat": "mixed",
   "prologue/squeak": "general",
   "prologue/doorclose": "general",
   "prologue/towcar": "common",
   "prologue/windnoise": "general",
   "prologue/remotestart": "general",
-  "prologue/hazards": "general",
+  "prologue/hazards": "mixed",
   "prologue/glovebox": "general",
   "prologue/codes": "none",
   "prologue/misfire": "none",
@@ -6001,9 +6001,9 @@
   "camryh/brakelight": "mixed",
   "camryh/srs": "common",
   "camryh/wipers": "steps",
-  "camryh/washer": "general",
-  "camryh/headlight": "general",
-  "camryh/taillight": "general",
+  "camryh/washer": "mixed",
+  "camryh/headlight": "mixed",
+  "camryh/taillight": "mixed",
   "camryh/fuse": "common",
   "camryh/key": "mixed",
   "camryh/shift": "steps",
@@ -6019,7 +6019,7 @@
   "camryh/hoodopen": "common",
   "camryh/wrongfuel": "general",
   "camryh/lockedin": "common",
-  "camryh/window": "general",
+  "camryh/window": "mixed",
   "camryh/doors": "general",
   "camryh/heater": "general",
   "camryh/drain": "general",
@@ -6036,11 +6036,11 @@
   "camryh/alarm": "general",
   "camryh/belt": "general",
   "camryh/service": "common",
-  "camryh/wiperdead": "general",
+  "camryh/wiperdead": "mixed",
   "camryh/beep": "general",
-  "camryh/cruise": "general",
+  "camryh/cruise": "mixed",
   "camryh/assist": "general",
-  "camryh/mirror": "general",
+  "camryh/mirror": "mixed",
   "camryh/steering": "general",
   "camryh/smell": "general",
   "camryh/keyturn": "general",
@@ -6055,15 +6055,15 @@
   "camryh/smog": "general",
   "camryh/pumpclick": "general",
   "camryh/wheellock": "common",
-  "camryh/gauges": "general",
-  "camryh/reardefrost": "general",
-  "camryh/seatheat": "general",
+  "camryh/gauges": "mixed",
+  "camryh/reardefrost": "mixed",
+  "camryh/seatheat": "mixed",
   "camryh/squeak": "general",
   "camryh/doorclose": "general",
   "camryh/towcar": "common",
   "camryh/windnoise": "general",
   "camryh/remotestart": "general",
-  "camryh/hazards": "general",
+  "camryh/hazards": "mixed",
   "camryh/glovebox": "general",
   "camryh/codes": "general",
   "camryh/misfire": "common",
@@ -6110,9 +6110,9 @@
   "prius/brakelight": "mixed",
   "prius/srs": "common",
   "prius/wipers": "steps",
-  "prius/washer": "general",
-  "prius/headlight": "general",
-  "prius/taillight": "general",
+  "prius/washer": "mixed",
+  "prius/headlight": "mixed",
+  "prius/taillight": "mixed",
   "prius/fuse": "common",
   "prius/key": "mixed",
   "prius/shift": "steps",
@@ -6128,7 +6128,7 @@
   "prius/hoodopen": "common",
   "prius/wrongfuel": "general",
   "prius/lockedin": "common",
-  "prius/window": "general",
+  "prius/window": "mixed",
   "prius/doors": "general",
   "prius/heater": "general",
   "prius/drain": "general",
@@ -6145,11 +6145,11 @@
   "prius/alarm": "general",
   "prius/belt": "general",
   "prius/service": "common",
-  "prius/wiperdead": "general",
+  "prius/wiperdead": "mixed",
   "prius/beep": "general",
-  "prius/cruise": "general",
+  "prius/cruise": "mixed",
   "prius/assist": "general",
-  "prius/mirror": "general",
+  "prius/mirror": "mixed",
   "prius/steering": "general",
   "prius/smell": "general",
   "prius/keyturn": "general",
@@ -6164,15 +6164,15 @@
   "prius/smog": "general",
   "prius/pumpclick": "general",
   "prius/wheellock": "common",
-  "prius/gauges": "general",
-  "prius/reardefrost": "general",
-  "prius/seatheat": "general",
+  "prius/gauges": "mixed",
+  "prius/reardefrost": "mixed",
+  "prius/seatheat": "mixed",
   "prius/squeak": "general",
   "prius/doorclose": "general",
   "prius/towcar": "common",
   "prius/windnoise": "general",
   "prius/remotestart": "general",
-  "prius/hazards": "general",
+  "prius/hazards": "mixed",
   "prius/glovebox": "general",
   "prius/codes": "general",
   "prius/misfire": "common",
@@ -6219,9 +6219,9 @@
   "accordh/brakelight": "mixed",
   "accordh/srs": "common",
   "accordh/wipers": "steps",
-  "accordh/washer": "general",
-  "accordh/headlight": "general",
-  "accordh/taillight": "general",
+  "accordh/washer": "mixed",
+  "accordh/headlight": "mixed",
+  "accordh/taillight": "mixed",
   "accordh/fuse": "common",
   "accordh/key": "mixed",
   "accordh/shift": "steps",
@@ -6237,7 +6237,7 @@
   "accordh/hoodopen": "common",
   "accordh/wrongfuel": "general",
   "accordh/lockedin": "common",
-  "accordh/window": "general",
+  "accordh/window": "mixed",
   "accordh/doors": "general",
   "accordh/heater": "general",
   "accordh/drain": "general",
@@ -6254,11 +6254,11 @@
   "accordh/alarm": "general",
   "accordh/belt": "general",
   "accordh/service": "common",
-  "accordh/wiperdead": "general",
+  "accordh/wiperdead": "mixed",
   "accordh/beep": "general",
-  "accordh/cruise": "general",
+  "accordh/cruise": "mixed",
   "accordh/assist": "general",
-  "accordh/mirror": "general",
+  "accordh/mirror": "mixed",
   "accordh/steering": "general",
   "accordh/smell": "general",
   "accordh/keyturn": "general",
@@ -6273,15 +6273,15 @@
   "accordh/smog": "general",
   "accordh/pumpclick": "general",
   "accordh/wheellock": "common",
-  "accordh/gauges": "general",
-  "accordh/reardefrost": "general",
-  "accordh/seatheat": "general",
+  "accordh/gauges": "mixed",
+  "accordh/reardefrost": "mixed",
+  "accordh/seatheat": "mixed",
   "accordh/squeak": "general",
   "accordh/doorclose": "general",
   "accordh/towcar": "common",
   "accordh/windnoise": "general",
   "accordh/remotestart": "general",
-  "accordh/hazards": "general",
+  "accordh/hazards": "mixed",
   "accordh/glovebox": "general",
   "accordh/codes": "general",
   "accordh/misfire": "common",
@@ -6328,9 +6328,9 @@
   "crvh/brakelight": "mixed",
   "crvh/srs": "common",
   "crvh/wipers": "steps",
-  "crvh/washer": "general",
-  "crvh/headlight": "general",
-  "crvh/taillight": "general",
+  "crvh/washer": "mixed",
+  "crvh/headlight": "mixed",
+  "crvh/taillight": "mixed",
   "crvh/fuse": "common",
   "crvh/key": "mixed",
   "crvh/shift": "steps",
@@ -6346,7 +6346,7 @@
   "crvh/hoodopen": "common",
   "crvh/wrongfuel": "general",
   "crvh/lockedin": "common",
-  "crvh/window": "general",
+  "crvh/window": "mixed",
   "crvh/doors": "general",
   "crvh/heater": "general",
   "crvh/drain": "general",
@@ -6363,11 +6363,11 @@
   "crvh/alarm": "general",
   "crvh/belt": "general",
   "crvh/service": "common",
-  "crvh/wiperdead": "general",
+  "crvh/wiperdead": "mixed",
   "crvh/beep": "general",
-  "crvh/cruise": "general",
+  "crvh/cruise": "mixed",
   "crvh/assist": "general",
-  "crvh/mirror": "general",
+  "crvh/mirror": "mixed",
   "crvh/steering": "general",
   "crvh/smell": "general",
   "crvh/keyturn": "general",
@@ -6382,15 +6382,15 @@
   "crvh/smog": "general",
   "crvh/pumpclick": "general",
   "crvh/wheellock": "common",
-  "crvh/gauges": "general",
-  "crvh/reardefrost": "general",
-  "crvh/seatheat": "general",
+  "crvh/gauges": "mixed",
+  "crvh/reardefrost": "mixed",
+  "crvh/seatheat": "mixed",
   "crvh/squeak": "general",
   "crvh/doorclose": "general",
   "crvh/towcar": "common",
   "crvh/windnoise": "general",
   "crvh/remotestart": "general",
-  "crvh/hazards": "general",
+  "crvh/hazards": "mixed",
   "crvh/glovebox": "general",
   "crvh/codes": "general",
   "crvh/misfire": "common",
@@ -10318,21 +10318,21 @@
   },
   "f150/headlight": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "f150/taillight": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "f150/window": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 8,
+   "general": 5,
+   "withPage": 3
   },
   "f150/doors": {
    "questions": 6,
@@ -10354,15 +10354,15 @@
   },
   "f150/wiperdead": {
    "questions": 3,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "f150/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 3,
    "general": 2,
-   "withPage": 0
+   "withPage": 1
   },
   "f150/wetfloor": {
    "questions": 4,
@@ -10427,8 +10427,8 @@
   "f150/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "f150/assist": {
    "questions": 6,
@@ -10438,9 +10438,9 @@
   },
   "f150/mirror": {
    "questions": 6,
-   "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
   },
   "f150/keyturn": {
    "questions": 6,
@@ -10480,21 +10480,21 @@
   },
   "f150/gauges": {
    "questions": 6,
-   "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
   },
   "f150/reardefrost": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "f150/seatheat": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "f150/squeak": {
    "questions": 5,
@@ -10523,8 +10523,8 @@
   "f150/hazards": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "f150/glovebox": {
    "questions": 6,
@@ -10678,21 +10678,21 @@
   },
   "silverado/headlight": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "silverado/taillight": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "silverado/window": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "silverado/doors": {
    "questions": 6,
@@ -10714,15 +10714,15 @@
   },
   "silverado/wiperdead": {
    "questions": 3,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 4
+  },
+  "silverado/washer": {
+   "questions": 3,
    "reasons": 4,
    "general": 2,
    "withPage": 2
-  },
-  "silverado/washer": {
-   "questions": 2,
-   "reasons": 2,
-   "general": 2,
-   "withPage": 0
   },
   "silverado/wetfloor": {
    "questions": 4,
@@ -10787,8 +10787,8 @@
   "silverado/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "silverado/assist": {
    "questions": 6,
@@ -10799,8 +10799,8 @@
   "silverado/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "silverado/keyturn": {
    "questions": 6,
@@ -10841,20 +10841,20 @@
   "silverado/gauges": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "silverado/reardefrost": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "silverado/seatheat": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "silverado/squeak": {
    "questions": 5,
@@ -10883,8 +10883,8 @@
   "silverado/hazards": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "silverado/glovebox": {
    "questions": 6,
@@ -11039,18 +11039,18 @@
   "crv/headlight": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
+   "general": 3,
    "withPage": 0
   },
   "crv/taillight": {
    "questions": 5,
-   "reasons": 5,
-   "general": 5,
+   "reasons": 6,
+   "general": 3,
    "withPage": 0
   },
   "crv/window": {
-   "questions": 5,
-   "reasons": 6,
+   "questions": 6,
+   "reasons": 8,
    "general": 6,
    "withPage": 0
   },
@@ -11068,13 +11068,13 @@
   },
   "crv/wiperdead": {
    "questions": 3,
-   "reasons": 4,
-   "general": 4,
+   "reasons": 5,
+   "general": 3,
    "withPage": 0
   },
   "crv/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 4,
    "general": 2,
    "withPage": 0
   },
@@ -11141,7 +11141,7 @@
   "crv/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
+   "general": 4,
    "withPage": 0
   },
   "crv/assist": {
@@ -11153,7 +11153,7 @@
   "crv/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
+   "general": 6,
    "withPage": 0
   },
   "crv/keyturn": {
@@ -11194,20 +11194,20 @@
   },
   "crv/gauges": {
    "questions": 6,
-   "reasons": 7,
-   "general": 7,
+   "reasons": 8,
+   "general": 6,
    "withPage": 0
   },
   "crv/reardefrost": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
+   "reasons": 5,
+   "general": 3,
    "withPage": 0
   },
   "crv/seatheat": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
+   "reasons": 5,
+   "general": 3,
    "withPage": 0
   },
   "crv/squeak": {
@@ -11236,8 +11236,8 @@
   },
   "crv/hazards": {
    "questions": 8,
-   "reasons": 8,
-   "general": 8,
+   "reasons": 9,
+   "general": 7,
    "withPage": 0
   },
   "crv/glovebox": {
@@ -11392,21 +11392,21 @@
   },
   "ram1500/headlight": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "ram1500/taillight": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "ram1500/window": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "ram1500/doors": {
    "questions": 6,
@@ -11422,15 +11422,15 @@
   },
   "ram1500/wiperdead": {
    "questions": 3,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "ram1500/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 3,
    "general": 2,
-   "withPage": 0
+   "withPage": 1
   },
   "ram1500/wetfloor": {
    "questions": 4,
@@ -11495,8 +11495,8 @@
   "ram1500/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "ram1500/assist": {
    "questions": 6,
@@ -11507,8 +11507,8 @@
   "ram1500/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "ram1500/keyturn": {
    "questions": 6,
@@ -11548,21 +11548,21 @@
   },
   "ram1500/gauges": {
    "questions": 6,
-   "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
   },
   "ram1500/reardefrost": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "ram1500/seatheat": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "ram1500/squeak": {
    "questions": 5,
@@ -11591,8 +11591,8 @@
   "ram1500/hazards": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "ram1500/glovebox": {
    "questions": 6,
@@ -12015,10 +12015,10 @@
    "withPage": 5
   },
   "camry/window": {
-   "questions": 5,
-   "reasons": 6,
+   "questions": 6,
+   "reasons": 7,
    "general": 3,
-   "withPage": 3
+   "withPage": 4
   },
   "camry/doors": {
    "questions": 6,
@@ -12035,14 +12035,14 @@
   "camry/wiperdead": {
    "questions": 3,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "camry/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 3,
    "general": 1,
-   "withPage": 1
+   "withPage": 2
   },
   "camry/wetfloor": {
    "questions": 4,
@@ -12107,8 +12107,8 @@
   "camry/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "camry/assist": {
    "questions": 6,
@@ -12119,8 +12119,8 @@
   "camry/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "camry/keyturn": {
    "questions": 6,
@@ -12161,20 +12161,20 @@
   "camry/gauges": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "camry/reardefrost": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "camry/seatheat": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "camry/squeak": {
    "questions": 5,
@@ -12203,8 +12203,8 @@
   "camry/hazards": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "camry/glovebox": {
    "questions": 6,
@@ -12358,21 +12358,21 @@
   },
   "sierra/headlight": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "sierra/taillight": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "sierra/window": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "sierra/doors": {
    "questions": 6,
@@ -12394,15 +12394,15 @@
   },
   "sierra/wiperdead": {
    "questions": 3,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "sierra/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 4,
    "general": 2,
-   "withPage": 0
+   "withPage": 2
   },
   "sierra/wetfloor": {
    "questions": 4,
@@ -12467,8 +12467,8 @@
   "sierra/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "sierra/assist": {
    "questions": 6,
@@ -12479,8 +12479,8 @@
   "sierra/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "sierra/keyturn": {
    "questions": 6,
@@ -12521,20 +12521,20 @@
   "sierra/gauges": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "sierra/reardefrost": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "sierra/seatheat": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "sierra/squeak": {
    "questions": 5,
@@ -12563,8 +12563,8 @@
   "sierra/hazards": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "sierra/glovebox": {
    "questions": 6,
@@ -12719,20 +12719,20 @@
   "rav4/headlight": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "rav4/taillight": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "rav4/window": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "rav4/doors": {
    "questions": 6,
@@ -12749,14 +12749,14 @@
   "rav4/wiperdead": {
    "questions": 3,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "rav4/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 3,
    "general": 2,
-   "withPage": 0
+   "withPage": 1
   },
   "rav4/wetfloor": {
    "questions": 4,
@@ -12821,8 +12821,8 @@
   "rav4/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "rav4/assist": {
    "questions": 6,
@@ -12833,8 +12833,8 @@
   "rav4/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "rav4/keyturn": {
    "questions": 6,
@@ -12875,20 +12875,20 @@
   "rav4/gauges": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "rav4/reardefrost": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "rav4/seatheat": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "rav4/squeak": {
    "questions": 5,
@@ -12917,8 +12917,8 @@
   "rav4/hazards": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "rav4/glovebox": {
    "questions": 6,
@@ -13073,20 +13073,20 @@
   "tacoma/headlight": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "tacoma/taillight": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "tacoma/window": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "tacoma/doors": {
    "questions": 6,
@@ -13103,14 +13103,14 @@
   "tacoma/wiperdead": {
    "questions": 3,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "tacoma/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 3,
    "general": 2,
-   "withPage": 0
+   "withPage": 1
   },
   "tacoma/wetfloor": {
    "questions": 4,
@@ -13175,8 +13175,8 @@
   "tacoma/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "tacoma/assist": {
    "questions": 6,
@@ -13187,8 +13187,8 @@
   "tacoma/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "tacoma/keyturn": {
    "questions": 6,
@@ -13229,20 +13229,20 @@
   "tacoma/gauges": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "tacoma/reardefrost": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "tacoma/seatheat": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "tacoma/squeak": {
    "questions": 5,
@@ -13271,8 +13271,8 @@
   "tacoma/hazards": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "tacoma/glovebox": {
    "questions": 6,
@@ -13427,20 +13427,20 @@
   "rogue/headlight": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "rogue/taillight": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "rogue/window": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "rogue/doors": {
    "questions": 6,
@@ -13463,14 +13463,14 @@
   "rogue/wiperdead": {
    "questions": 3,
    "reasons": 4,
-   "general": 2,
-   "withPage": 2
+   "general": 1,
+   "withPage": 3
   },
   "rogue/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 3,
    "general": 2,
-   "withPage": 0
+   "withPage": 1
   },
   "rogue/wetfloor": {
    "questions": 4,
@@ -13535,8 +13535,8 @@
   "rogue/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "rogue/assist": {
    "questions": 6,
@@ -13547,8 +13547,8 @@
   "rogue/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "rogue/keyturn": {
    "questions": 6,
@@ -13589,20 +13589,20 @@
   "rogue/gauges": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "rogue/reardefrost": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "rogue/seatheat": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "rogue/squeak": {
    "questions": 5,
@@ -13631,8 +13631,8 @@
   "rogue/hazards": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "rogue/glovebox": {
    "questions": 6,
@@ -13787,20 +13787,20 @@
   "corolla/headlight": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "corolla/taillight": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "corolla/window": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "corolla/doors": {
    "questions": 6,
@@ -13817,14 +13817,14 @@
   "corolla/wiperdead": {
    "questions": 3,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "corolla/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 3,
    "general": 2,
-   "withPage": 0
+   "withPage": 1
   },
   "corolla/wetfloor": {
    "questions": 4,
@@ -13889,8 +13889,8 @@
   "corolla/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "corolla/assist": {
    "questions": 6,
@@ -13901,8 +13901,8 @@
   "corolla/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "corolla/keyturn": {
    "questions": 6,
@@ -13943,20 +13943,20 @@
   "corolla/gauges": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "corolla/reardefrost": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "corolla/seatheat": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "corolla/squeak": {
    "questions": 5,
@@ -13985,8 +13985,8 @@
   "corolla/hazards": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "corolla/glovebox": {
    "questions": 6,
@@ -14141,18 +14141,18 @@
   "civic/headlight": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
+   "general": 3,
    "withPage": 0
   },
   "civic/taillight": {
    "questions": 5,
-   "reasons": 5,
-   "general": 5,
+   "reasons": 6,
+   "general": 3,
    "withPage": 0
   },
   "civic/window": {
-   "questions": 5,
-   "reasons": 6,
+   "questions": 6,
+   "reasons": 8,
    "general": 6,
    "withPage": 0
   },
@@ -14169,20 +14169,20 @@
    "withPage": 0
   },
   "civic/shift": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 3,
    "general": 2,
    "withPage": 0
   },
   "civic/wiperdead": {
    "questions": 3,
-   "reasons": 4,
-   "general": 4,
+   "reasons": 5,
+   "general": 3,
    "withPage": 0
   },
   "civic/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 4,
    "general": 2,
    "withPage": 0
   },
@@ -14249,7 +14249,7 @@
   "civic/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
+   "general": 4,
    "withPage": 0
   },
   "civic/assist": {
@@ -14261,7 +14261,7 @@
   "civic/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
+   "general": 6,
    "withPage": 0
   },
   "civic/keyturn": {
@@ -14302,20 +14302,20 @@
   },
   "civic/gauges": {
    "questions": 6,
-   "reasons": 7,
-   "general": 7,
+   "reasons": 8,
+   "general": 6,
    "withPage": 0
   },
   "civic/reardefrost": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
+   "reasons": 5,
+   "general": 3,
    "withPage": 0
   },
   "civic/seatheat": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
+   "reasons": 5,
+   "general": 3,
    "withPage": 0
   },
   "civic/squeak": {
@@ -14344,8 +14344,8 @@
   },
   "civic/hazards": {
    "questions": 8,
-   "reasons": 8,
-   "general": 8,
+   "reasons": 9,
+   "general": 7,
    "withPage": 0
   },
   "civic/glovebox": {
@@ -14501,18 +14501,18 @@
   "accord/headlight": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
+   "general": 3,
    "withPage": 0
   },
   "accord/taillight": {
    "questions": 5,
-   "reasons": 5,
-   "general": 5,
+   "reasons": 6,
+   "general": 3,
    "withPage": 0
   },
   "accord/window": {
-   "questions": 5,
-   "reasons": 6,
+   "questions": 6,
+   "reasons": 8,
    "general": 6,
    "withPage": 0
   },
@@ -14529,20 +14529,20 @@
    "withPage": 0
   },
   "accord/shift": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 3,
    "general": 2,
    "withPage": 0
   },
   "accord/wiperdead": {
    "questions": 3,
-   "reasons": 4,
-   "general": 4,
+   "reasons": 5,
+   "general": 3,
    "withPage": 0
   },
   "accord/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 4,
    "general": 2,
    "withPage": 0
   },
@@ -14609,7 +14609,7 @@
   "accord/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
+   "general": 4,
    "withPage": 0
   },
   "accord/assist": {
@@ -14621,7 +14621,7 @@
   "accord/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
+   "general": 6,
    "withPage": 0
   },
   "accord/keyturn": {
@@ -14662,20 +14662,20 @@
   },
   "accord/gauges": {
    "questions": 6,
-   "reasons": 7,
-   "general": 7,
+   "reasons": 8,
+   "general": 6,
    "withPage": 0
   },
   "accord/reardefrost": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
+   "reasons": 5,
+   "general": 3,
    "withPage": 0
   },
   "accord/seatheat": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
+   "reasons": 5,
+   "general": 3,
    "withPage": 0
   },
   "accord/squeak": {
@@ -14704,8 +14704,8 @@
   },
   "accord/hazards": {
    "questions": 8,
-   "reasons": 8,
-   "general": 8,
+   "reasons": 9,
+   "general": 7,
    "withPage": 0
   },
   "accord/glovebox": {
@@ -14861,20 +14861,20 @@
   "sentra/headlight": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "sentra/taillight": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "sentra/window": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "sentra/doors": {
    "questions": 6,
@@ -14897,14 +14897,14 @@
   "sentra/wiperdead": {
    "questions": 3,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "sentra/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 3,
    "general": 2,
-   "withPage": 0
+   "withPage": 1
   },
   "sentra/wetfloor": {
    "questions": 4,
@@ -14969,8 +14969,8 @@
   "sentra/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "sentra/assist": {
    "questions": 6,
@@ -14981,8 +14981,8 @@
   "sentra/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "sentra/keyturn": {
    "questions": 6,
@@ -15023,20 +15023,20 @@
   "sentra/gauges": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "sentra/reardefrost": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "sentra/seatheat": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "sentra/squeak": {
    "questions": 5,
@@ -15065,8 +15065,8 @@
   "sentra/hazards": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "sentra/glovebox": {
    "questions": 6,
@@ -15220,21 +15220,21 @@
   },
   "explorer/headlight": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "explorer/taillight": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "explorer/window": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 8,
+   "general": 5,
+   "withPage": 3
   },
   "explorer/doors": {
    "questions": 6,
@@ -15256,15 +15256,15 @@
   },
   "explorer/wiperdead": {
    "questions": 3,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "explorer/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 4,
    "general": 2,
-   "withPage": 0
+   "withPage": 2
   },
   "explorer/wetfloor": {
    "questions": 4,
@@ -15329,8 +15329,8 @@
   "explorer/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "explorer/assist": {
    "questions": 6,
@@ -15341,8 +15341,8 @@
   "explorer/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "explorer/keyturn": {
    "questions": 6,
@@ -15382,21 +15382,21 @@
   },
   "explorer/gauges": {
    "questions": 6,
-   "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
   },
   "explorer/reardefrost": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "explorer/seatheat": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "explorer/squeak": {
    "questions": 5,
@@ -15425,8 +15425,8 @@
   "explorer/hazards": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "explorer/glovebox": {
    "questions": 6,
@@ -15580,21 +15580,21 @@
   },
   "nautilus/headlight": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "nautilus/taillight": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "nautilus/window": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 8,
+   "general": 5,
+   "withPage": 3
   },
   "nautilus/doors": {
    "questions": 6,
@@ -15616,15 +15616,15 @@
   },
   "nautilus/wiperdead": {
    "questions": 3,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "nautilus/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 4,
    "general": 2,
-   "withPage": 0
+   "withPage": 2
   },
   "nautilus/wetfloor": {
    "questions": 4,
@@ -15689,8 +15689,8 @@
   "nautilus/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "nautilus/assist": {
    "questions": 6,
@@ -15701,8 +15701,8 @@
   "nautilus/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "nautilus/keyturn": {
    "questions": 6,
@@ -15743,20 +15743,20 @@
   "nautilus/gauges": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "nautilus/reardefrost": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "nautilus/seatheat": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "nautilus/squeak": {
    "questions": 5,
@@ -15785,8 +15785,8 @@
   "nautilus/hazards": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "nautilus/glovebox": {
    "questions": 6,
@@ -15940,21 +15940,21 @@
   },
   "grandcherokee/headlight": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "grandcherokee/taillight": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "grandcherokee/window": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "grandcherokee/doors": {
    "questions": 6,
@@ -15976,15 +15976,15 @@
   },
   "grandcherokee/wiperdead": {
    "questions": 3,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "grandcherokee/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 3,
    "general": 2,
-   "withPage": 0
+   "withPage": 1
   },
   "grandcherokee/wetfloor": {
    "questions": 4,
@@ -16049,8 +16049,8 @@
   "grandcherokee/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "grandcherokee/assist": {
    "questions": 6,
@@ -16061,8 +16061,8 @@
   "grandcherokee/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "grandcherokee/keyturn": {
    "questions": 6,
@@ -16102,21 +16102,21 @@
   },
   "grandcherokee/gauges": {
    "questions": 6,
-   "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
   },
   "grandcherokee/reardefrost": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "grandcherokee/seatheat": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "grandcherokee/squeak": {
    "questions": 5,
@@ -16145,8 +16145,8 @@
   "grandcherokee/hazards": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "grandcherokee/glovebox": {
    "questions": 6,
@@ -16300,21 +16300,21 @@
   },
   "durango/headlight": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "durango/taillight": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "durango/window": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "durango/doors": {
    "questions": 6,
@@ -16336,15 +16336,15 @@
   },
   "durango/wiperdead": {
    "questions": 3,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "durango/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 3,
    "general": 2,
-   "withPage": 0
+   "withPage": 1
   },
   "durango/wetfloor": {
    "questions": 4,
@@ -16409,8 +16409,8 @@
   "durango/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "durango/assist": {
    "questions": 6,
@@ -16421,8 +16421,8 @@
   "durango/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "durango/keyturn": {
    "questions": 6,
@@ -16462,21 +16462,21 @@
   },
   "durango/gauges": {
    "questions": 6,
-   "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
   },
   "durango/reardefrost": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "durango/seatheat": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "durango/squeak": {
    "questions": 5,
@@ -16505,8 +16505,8 @@
   "durango/hazards": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "durango/glovebox": {
    "questions": 6,
@@ -16660,21 +16660,21 @@
   },
   "pacifica/headlight": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "pacifica/taillight": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "pacifica/window": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "pacifica/doors": {
    "questions": 6,
@@ -16696,15 +16696,15 @@
   },
   "pacifica/wiperdead": {
    "questions": 3,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "pacifica/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 3,
    "general": 2,
-   "withPage": 0
+   "withPage": 1
   },
   "pacifica/wetfloor": {
    "questions": 4,
@@ -16769,8 +16769,8 @@
   "pacifica/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "pacifica/assist": {
    "questions": 6,
@@ -16781,8 +16781,8 @@
   "pacifica/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "pacifica/keyturn": {
    "questions": 6,
@@ -16822,21 +16822,21 @@
   },
   "pacifica/gauges": {
    "questions": 6,
-   "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
   },
   "pacifica/reardefrost": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "pacifica/seatheat": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "pacifica/squeak": {
    "questions": 5,
@@ -16865,8 +16865,8 @@
   "pacifica/hazards": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "pacifica/glovebox": {
    "questions": 6,
@@ -17021,20 +17021,20 @@
   "xt5/headlight": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "xt5/taillight": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "xt5/window": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 8,
+   "general": 5,
+   "withPage": 3
   },
   "xt5/doors": {
    "questions": 6,
@@ -17056,15 +17056,15 @@
   },
   "xt5/wiperdead": {
    "questions": 3,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "xt5/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 4,
    "general": 2,
-   "withPage": 0
+   "withPage": 2
   },
   "xt5/wetfloor": {
    "questions": 4,
@@ -17129,8 +17129,8 @@
   "xt5/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "xt5/assist": {
    "questions": 6,
@@ -17141,8 +17141,8 @@
   "xt5/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "xt5/keyturn": {
    "questions": 6,
@@ -17183,20 +17183,20 @@
   "xt5/gauges": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "xt5/reardefrost": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "xt5/seatheat": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "xt5/squeak": {
    "questions": 5,
@@ -17225,8 +17225,8 @@
   "xt5/hazards": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "xt5/glovebox": {
    "questions": 6,
@@ -17381,20 +17381,20 @@
   "encoregx/headlight": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "encoregx/taillight": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "encoregx/window": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 8,
+   "general": 5,
+   "withPage": 3
   },
   "encoregx/doors": {
    "questions": 6,
@@ -17416,15 +17416,15 @@
   },
   "encoregx/wiperdead": {
    "questions": 3,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "encoregx/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 4,
    "general": 2,
-   "withPage": 0
+   "withPage": 2
   },
   "encoregx/wetfloor": {
    "questions": 4,
@@ -17489,8 +17489,8 @@
   "encoregx/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "encoregx/assist": {
    "questions": 6,
@@ -17500,9 +17500,9 @@
   },
   "encoregx/mirror": {
    "questions": 6,
-   "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
   },
   "encoregx/keyturn": {
    "questions": 6,
@@ -17543,20 +17543,20 @@
   "encoregx/gauges": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "encoregx/reardefrost": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "encoregx/seatheat": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "encoregx/squeak": {
    "questions": 5,
@@ -17585,8 +17585,8 @@
   "encoregx/hazards": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "encoregx/glovebox": {
    "questions": 6,
@@ -17741,20 +17741,20 @@
   "tucson/headlight": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "tucson/taillight": {
    "questions": 5,
-   "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "reasons": 6,
+   "general": 3,
+   "withPage": 3
   },
   "tucson/window": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 8,
+   "general": 5,
+   "withPage": 3
   },
   "tucson/doors": {
    "questions": 6,
@@ -17776,15 +17776,15 @@
   },
   "tucson/wiperdead": {
    "questions": 3,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "tucson/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 4,
    "general": 2,
-   "withPage": 0
+   "withPage": 2
   },
   "tucson/wetfloor": {
    "questions": 4,
@@ -17849,8 +17849,8 @@
   "tucson/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "tucson/assist": {
    "questions": 6,
@@ -17860,9 +17860,9 @@
   },
   "tucson/mirror": {
    "questions": 6,
-   "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
   },
   "tucson/keyturn": {
    "questions": 6,
@@ -17902,21 +17902,21 @@
   },
   "tucson/gauges": {
    "questions": 6,
-   "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
   },
   "tucson/reardefrost": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "tucson/seatheat": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "tucson/squeak": {
    "questions": 5,
@@ -17945,8 +17945,8 @@
   "tucson/hazards": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "tucson/glovebox": {
    "questions": 6,
@@ -18101,20 +18101,20 @@
   "elantra/headlight": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "elantra/taillight": {
    "questions": 5,
-   "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "reasons": 6,
+   "general": 3,
+   "withPage": 3
   },
   "elantra/window": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 8,
+   "general": 5,
+   "withPage": 3
   },
   "elantra/doors": {
    "questions": 6,
@@ -18129,22 +18129,22 @@
    "withPage": 0
   },
   "elantra/shift": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 3,
    "general": 2,
-   "withPage": 0
+   "withPage": 1
   },
   "elantra/wiperdead": {
    "questions": 3,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "elantra/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 4,
    "general": 2,
-   "withPage": 0
+   "withPage": 2
   },
   "elantra/wetfloor": {
    "questions": 4,
@@ -18209,8 +18209,8 @@
   "elantra/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "elantra/assist": {
    "questions": 6,
@@ -18221,8 +18221,8 @@
   "elantra/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "elantra/keyturn": {
    "questions": 6,
@@ -18262,21 +18262,21 @@
   },
   "elantra/gauges": {
    "questions": 6,
-   "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
   },
   "elantra/reardefrost": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "elantra/seatheat": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "elantra/squeak": {
    "questions": 5,
@@ -18305,8 +18305,8 @@
   "elantra/hazards": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "elantra/glovebox": {
    "questions": 6,
@@ -18461,19 +18461,19 @@
   "sportage/headlight": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
+   "general": 3,
    "withPage": 0
   },
   "sportage/taillight": {
    "questions": 5,
-   "reasons": 5,
-   "general": 5,
+   "reasons": 6,
+   "general": 3,
    "withPage": 0
   },
   "sportage/window": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
+   "questions": 6,
+   "reasons": 8,
+   "general": 5,
    "withPage": 0
   },
   "sportage/doors": {
@@ -18489,20 +18489,20 @@
    "withPage": 0
   },
   "sportage/shift": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 3,
    "general": 2,
    "withPage": 0
   },
   "sportage/wiperdead": {
    "questions": 3,
-   "reasons": 4,
-   "general": 4,
+   "reasons": 5,
+   "general": 3,
    "withPage": 0
   },
   "sportage/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 4,
    "general": 2,
    "withPage": 0
   },
@@ -18569,7 +18569,7 @@
   "sportage/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
+   "general": 4,
    "withPage": 0
   },
   "sportage/assist": {
@@ -18580,8 +18580,8 @@
   },
   "sportage/mirror": {
    "questions": 6,
-   "reasons": 7,
-   "general": 7,
+   "reasons": 8,
+   "general": 6,
    "withPage": 0
   },
   "sportage/keyturn": {
@@ -18622,20 +18622,20 @@
   },
   "sportage/gauges": {
    "questions": 6,
-   "reasons": 7,
-   "general": 7,
+   "reasons": 8,
+   "general": 6,
    "withPage": 0
   },
   "sportage/reardefrost": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
+   "reasons": 5,
+   "general": 3,
    "withPage": 0
   },
   "sportage/seatheat": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
+   "reasons": 5,
+   "general": 3,
    "withPage": 0
   },
   "sportage/squeak": {
@@ -18665,7 +18665,7 @@
   "sportage/hazards": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
+   "general": 7,
    "withPage": 0
   },
   "sportage/glovebox": {
@@ -18821,20 +18821,20 @@
   "gv70/headlight": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "gv70/taillight": {
    "questions": 5,
-   "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "reasons": 6,
+   "general": 3,
+   "withPage": 3
   },
   "gv70/window": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "gv70/doors": {
    "questions": 6,
@@ -18856,15 +18856,15 @@
   },
   "gv70/wiperdead": {
    "questions": 3,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "gv70/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 4,
    "general": 2,
-   "withPage": 0
+   "withPage": 2
   },
   "gv70/wetfloor": {
    "questions": 4,
@@ -18929,8 +18929,8 @@
   "gv70/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "gv70/assist": {
    "questions": 6,
@@ -18941,8 +18941,8 @@
   "gv70/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "gv70/keyturn": {
    "questions": 6,
@@ -18982,21 +18982,21 @@
   },
   "gv70/gauges": {
    "questions": 6,
-   "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
   },
   "gv70/reardefrost": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "gv70/seatheat": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "gv70/squeak": {
    "questions": 5,
@@ -19025,8 +19025,8 @@
   "gv70/hazards": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "gv70/glovebox": {
    "questions": 6,
@@ -19181,20 +19181,20 @@
   "rx350/headlight": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "rx350/taillight": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "rx350/window": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "rx350/doors": {
    "questions": 6,
@@ -19217,14 +19217,14 @@
   "rx350/wiperdead": {
    "questions": 3,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "rx350/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 3,
    "general": 2,
-   "withPage": 0
+   "withPage": 1
   },
   "rx350/wetfloor": {
    "questions": 4,
@@ -19289,8 +19289,8 @@
   "rx350/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "rx350/assist": {
    "questions": 6,
@@ -19301,8 +19301,8 @@
   "rx350/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "rx350/keyturn": {
    "questions": 6,
@@ -19343,20 +19343,20 @@
   "rx350/gauges": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "rx350/reardefrost": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "rx350/seatheat": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "rx350/squeak": {
    "questions": 5,
@@ -19385,8 +19385,8 @@
   "rx350/hazards": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "rx350/glovebox": {
    "questions": 6,
@@ -19541,20 +19541,20 @@
   "mdx/headlight": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "mdx/taillight": {
    "questions": 5,
-   "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "reasons": 6,
+   "general": 3,
+   "withPage": 3
   },
   "mdx/window": {
-   "questions": 5,
-   "reasons": 6,
+   "questions": 6,
+   "reasons": 8,
    "general": 6,
-   "withPage": 0
+   "withPage": 2
   },
   "mdx/doors": {
    "questions": 6,
@@ -19576,15 +19576,15 @@
   },
   "mdx/wiperdead": {
    "questions": 3,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 4
+  },
+  "mdx/washer": {
+   "questions": 3,
    "reasons": 4,
    "general": 2,
    "withPage": 2
-  },
-  "mdx/washer": {
-   "questions": 2,
-   "reasons": 2,
-   "general": 2,
-   "withPage": 0
   },
   "mdx/wetfloor": {
    "questions": 4,
@@ -19649,8 +19649,8 @@
   "mdx/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "mdx/assist": {
    "questions": 6,
@@ -19661,8 +19661,8 @@
   "mdx/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "mdx/keyturn": {
    "questions": 6,
@@ -19702,21 +19702,21 @@
   },
   "mdx/gauges": {
    "questions": 6,
-   "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
   },
   "mdx/reardefrost": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "mdx/seatheat": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "mdx/squeak": {
    "questions": 5,
@@ -19744,9 +19744,9 @@
   },
   "mdx/hazards": {
    "questions": 8,
-   "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "reasons": 9,
+   "general": 7,
+   "withPage": 2
   },
   "mdx/glovebox": {
    "questions": 6,
@@ -19901,20 +19901,20 @@
   "qx60/headlight": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "qx60/taillight": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "qx60/window": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "qx60/doors": {
    "questions": 6,
@@ -19937,14 +19937,14 @@
   "qx60/wiperdead": {
    "questions": 3,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "qx60/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 3,
    "general": 2,
-   "withPage": 0
+   "withPage": 1
   },
   "qx60/wetfloor": {
    "questions": 4,
@@ -20009,8 +20009,8 @@
   "qx60/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "qx60/assist": {
    "questions": 6,
@@ -20021,8 +20021,8 @@
   "qx60/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "qx60/keyturn": {
    "questions": 6,
@@ -20063,20 +20063,20 @@
   "qx60/gauges": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "qx60/reardefrost": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "qx60/seatheat": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "qx60/squeak": {
    "questions": 5,
@@ -20105,8 +20105,8 @@
   "qx60/hazards": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "qx60/glovebox": {
    "questions": 6,
@@ -20261,20 +20261,20 @@
   "outlander/headlight": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "outlander/taillight": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "outlander/window": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "outlander/doors": {
    "questions": 6,
@@ -20297,14 +20297,14 @@
   "outlander/wiperdead": {
    "questions": 3,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "outlander/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 3,
    "general": 2,
-   "withPage": 0
+   "withPage": 1
   },
   "outlander/wetfloor": {
    "questions": 4,
@@ -20369,8 +20369,8 @@
   "outlander/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "outlander/assist": {
    "questions": 6,
@@ -20381,8 +20381,8 @@
   "outlander/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "outlander/keyturn": {
    "questions": 6,
@@ -20423,20 +20423,20 @@
   "outlander/gauges": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "outlander/reardefrost": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "outlander/seatheat": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "outlander/squeak": {
    "questions": 5,
@@ -20465,8 +20465,8 @@
   "outlander/hazards": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "outlander/glovebox": {
    "questions": 6,
@@ -20620,21 +20620,21 @@
   },
   "cx5/headlight": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "cx5/taillight": {
    "questions": 5,
-   "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "reasons": 6,
+   "general": 3,
+   "withPage": 3
   },
   "cx5/window": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 8,
+   "general": 5,
+   "withPage": 3
   },
   "cx5/doors": {
    "questions": 6,
@@ -20649,22 +20649,22 @@
    "withPage": 0
   },
   "cx5/shift": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 3,
    "general": 2,
-   "withPage": 0
+   "withPage": 1
   },
   "cx5/wiperdead": {
+   "questions": 3,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 4
+  },
+  "cx5/washer": {
    "questions": 3,
    "reasons": 4,
    "general": 2,
    "withPage": 2
-  },
-  "cx5/washer": {
-   "questions": 2,
-   "reasons": 2,
-   "general": 2,
-   "withPage": 0
   },
   "cx5/wetfloor": {
    "questions": 4,
@@ -20729,8 +20729,8 @@
   "cx5/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "cx5/assist": {
    "questions": 6,
@@ -20741,8 +20741,8 @@
   "cx5/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "cx5/keyturn": {
    "questions": 6,
@@ -20782,21 +20782,21 @@
   },
   "cx5/gauges": {
    "questions": 6,
-   "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
   },
   "cx5/reardefrost": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "cx5/seatheat": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "cx5/squeak": {
    "questions": 5,
@@ -20824,9 +20824,9 @@
   },
   "cx5/hazards": {
    "questions": 8,
-   "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "reasons": 9,
+   "general": 7,
+   "withPage": 2
   },
   "cx5/glovebox": {
    "questions": 6,
@@ -20981,20 +20981,20 @@
   "outback/headlight": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "outback/taillight": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "outback/window": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "outback/doors": {
    "questions": 6,
@@ -21009,22 +21009,22 @@
    "withPage": 0
   },
   "outback/shift": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 3,
    "general": 2,
-   "withPage": 0
+   "withPage": 1
   },
   "outback/wiperdead": {
    "questions": 3,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "outback/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 3,
    "general": 2,
-   "withPage": 0
+   "withPage": 1
   },
   "outback/wetfloor": {
    "questions": 4,
@@ -21089,8 +21089,8 @@
   "outback/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "outback/assist": {
    "questions": 6,
@@ -21101,8 +21101,8 @@
   "outback/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "outback/keyturn": {
    "questions": 6,
@@ -21143,20 +21143,20 @@
   "outback/gauges": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "outback/reardefrost": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "outback/seatheat": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "outback/squeak": {
    "questions": 5,
@@ -21185,8 +21185,8 @@
   "outback/hazards": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "outback/glovebox": {
    "questions": 6,
@@ -22073,8 +22073,8 @@
   "countryman/window": {
    "questions": 5,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "countryman/doors": {
    "questions": 6,
@@ -24179,8 +24179,8 @@
   "r1s/window": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "r1s/doors": {
    "questions": 6,
@@ -24435,10 +24435,10 @@
    "withPage": 0
   },
   "ioniq5/window": {
-   "questions": 5,
-   "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 7,
+   "general": 4,
+   "withPage": 3
   },
   "ioniq5/doors": {
    "questions": 6,
@@ -24453,10 +24453,10 @@
    "withPage": 0
   },
   "ioniq5/wiperdead": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 4,
    "general": 2,
-   "withPage": 0
+   "withPage": 2
   },
   "ioniq5/wetfloor": {
    "questions": 4,
@@ -24513,10 +24513,10 @@
    "withPage": 0
   },
   "ioniq5/cruise": {
-   "questions": 4,
-   "reasons": 4,
+   "questions": 5,
+   "reasons": 5,
    "general": 4,
-   "withPage": 0
+   "withPage": 1
   },
   "ioniq5/assist": {
    "questions": 6,
@@ -24525,10 +24525,10 @@
    "withPage": 0
   },
   "ioniq5/mirror": {
-   "questions": 5,
-   "reasons": 6,
+   "questions": 6,
+   "reasons": 7,
    "general": 6,
-   "withPage": 0
+   "withPage": 1
   },
   "ioniq5/keyturn": {
    "questions": 6,
@@ -24549,16 +24549,16 @@
    "withPage": 0
   },
   "ioniq5/reardefrost": {
-   "questions": 3,
-   "reasons": 3,
+   "questions": 4,
+   "reasons": 4,
    "general": 3,
-   "withPage": 0
+   "withPage": 1
   },
   "ioniq5/seatheat": {
-   "questions": 3,
-   "reasons": 3,
+   "questions": 4,
+   "reasons": 5,
    "general": 3,
-   "withPage": 0
+   "withPage": 2
   },
   "ioniq5/squeak": {
    "questions": 5,
@@ -24585,10 +24585,10 @@
    "withPage": 0
   },
   "ioniq5/hazards": {
-   "questions": 7,
-   "reasons": 7,
+   "questions": 8,
+   "reasons": 8,
    "general": 7,
-   "withPage": 0
+   "withPage": 1
   },
   "ioniq5/glovebox": {
    "questions": 6,
@@ -24693,10 +24693,10 @@
    "withPage": 0
   },
   "bz4x/window": {
-   "questions": 5,
-   "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 2
   },
   "bz4x/doors": {
    "questions": 6,
@@ -24711,10 +24711,10 @@
    "withPage": 0
   },
   "bz4x/wiperdead": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 3,
    "general": 2,
-   "withPage": 0
+   "withPage": 1
   },
   "bz4x/wetfloor": {
    "questions": 4,
@@ -24771,10 +24771,10 @@
    "withPage": 0
   },
   "bz4x/cruise": {
-   "questions": 4,
-   "reasons": 4,
+   "questions": 5,
+   "reasons": 5,
    "general": 4,
-   "withPage": 0
+   "withPage": 1
   },
   "bz4x/assist": {
    "questions": 6,
@@ -24783,10 +24783,10 @@
    "withPage": 0
   },
   "bz4x/mirror": {
-   "questions": 5,
-   "reasons": 6,
+   "questions": 6,
+   "reasons": 7,
    "general": 6,
-   "withPage": 0
+   "withPage": 1
   },
   "bz4x/keyturn": {
    "questions": 6,
@@ -24807,16 +24807,16 @@
    "withPage": 0
   },
   "bz4x/reardefrost": {
-   "questions": 3,
-   "reasons": 3,
+   "questions": 4,
+   "reasons": 4,
    "general": 3,
-   "withPage": 0
+   "withPage": 1
   },
   "bz4x/seatheat": {
-   "questions": 3,
-   "reasons": 3,
+   "questions": 4,
+   "reasons": 4,
    "general": 3,
-   "withPage": 0
+   "withPage": 1
   },
   "bz4x/squeak": {
    "questions": 5,
@@ -24843,10 +24843,10 @@
    "withPage": 0
   },
   "bz4x/hazards": {
-   "questions": 7,
-   "reasons": 7,
+   "questions": 8,
+   "reasons": 8,
    "general": 7,
-   "withPage": 0
+   "withPage": 1
   },
   "bz4x/glovebox": {
    "questions": 6,
@@ -24951,10 +24951,10 @@
    "withPage": 0
   },
   "mache/window": {
-   "questions": 5,
-   "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 2
   },
   "mache/doors": {
    "questions": 6,
@@ -24969,10 +24969,10 @@
    "withPage": 0
   },
   "mache/wiperdead": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 4,
    "general": 2,
-   "withPage": 0
+   "withPage": 2
   },
   "mache/wetfloor": {
    "questions": 4,
@@ -25029,10 +25029,10 @@
    "withPage": 0
   },
   "mache/cruise": {
-   "questions": 4,
-   "reasons": 4,
+   "questions": 5,
+   "reasons": 5,
    "general": 4,
-   "withPage": 0
+   "withPage": 1
   },
   "mache/assist": {
    "questions": 6,
@@ -25041,10 +25041,10 @@
    "withPage": 0
   },
   "mache/mirror": {
-   "questions": 5,
-   "reasons": 6,
+   "questions": 6,
+   "reasons": 7,
    "general": 6,
-   "withPage": 0
+   "withPage": 1
   },
   "mache/keyturn": {
    "questions": 6,
@@ -25065,16 +25065,16 @@
    "withPage": 0
   },
   "mache/reardefrost": {
-   "questions": 3,
-   "reasons": 3,
+   "questions": 4,
+   "reasons": 5,
    "general": 3,
-   "withPage": 0
+   "withPage": 2
   },
   "mache/seatheat": {
-   "questions": 3,
-   "reasons": 3,
+   "questions": 4,
+   "reasons": 5,
    "general": 3,
-   "withPage": 0
+   "withPage": 2
   },
   "mache/squeak": {
    "questions": 5,
@@ -25101,10 +25101,10 @@
    "withPage": 0
   },
   "mache/hazards": {
-   "questions": 7,
-   "reasons": 7,
+   "questions": 8,
+   "reasons": 8,
    "general": 7,
-   "withPage": 0
+   "withPage": 1
   },
   "mache/glovebox": {
    "questions": 6,
@@ -25209,10 +25209,10 @@
    "withPage": 0
   },
   "prologue/window": {
-   "questions": 5,
-   "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 7,
+   "general": 4,
+   "withPage": 3
   },
   "prologue/doors": {
    "questions": 6,
@@ -25227,10 +25227,10 @@
    "withPage": 0
   },
   "prologue/wiperdead": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 4,
    "general": 2,
-   "withPage": 0
+   "withPage": 2
   },
   "prologue/wetfloor": {
    "questions": 4,
@@ -25287,10 +25287,10 @@
    "withPage": 0
   },
   "prologue/cruise": {
-   "questions": 4,
-   "reasons": 4,
+   "questions": 5,
+   "reasons": 5,
    "general": 4,
-   "withPage": 0
+   "withPage": 1
   },
   "prologue/assist": {
    "questions": 6,
@@ -25299,10 +25299,10 @@
    "withPage": 0
   },
   "prologue/mirror": {
-   "questions": 5,
-   "reasons": 6,
+   "questions": 6,
+   "reasons": 7,
    "general": 6,
-   "withPage": 0
+   "withPage": 1
   },
   "prologue/keyturn": {
    "questions": 6,
@@ -25323,16 +25323,16 @@
    "withPage": 0
   },
   "prologue/reardefrost": {
-   "questions": 3,
-   "reasons": 3,
+   "questions": 4,
+   "reasons": 5,
    "general": 3,
-   "withPage": 0
+   "withPage": 2
   },
   "prologue/seatheat": {
-   "questions": 3,
-   "reasons": 3,
+   "questions": 4,
+   "reasons": 5,
    "general": 3,
-   "withPage": 0
+   "withPage": 2
   },
   "prologue/squeak": {
    "questions": 5,
@@ -25359,10 +25359,10 @@
    "withPage": 0
   },
   "prologue/hazards": {
-   "questions": 7,
-   "reasons": 7,
+   "questions": 8,
+   "reasons": 8,
    "general": 7,
-   "withPage": 0
+   "withPage": 1
   },
   "prologue/glovebox": {
    "questions": 6,
@@ -25505,20 +25505,20 @@
   "camryh/headlight": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "camryh/taillight": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "camryh/window": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "camryh/doors": {
    "questions": 6,
@@ -25535,14 +25535,14 @@
   "camryh/wiperdead": {
    "questions": 3,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "camryh/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 3,
    "general": 2,
-   "withPage": 0
+   "withPage": 1
   },
   "camryh/wetfloor": {
    "questions": 4,
@@ -25601,8 +25601,8 @@
   "camryh/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "camryh/assist": {
    "questions": 6,
@@ -25613,8 +25613,8 @@
   "camryh/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "camryh/keyturn": {
    "questions": 6,
@@ -25655,20 +25655,20 @@
   "camryh/gauges": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "camryh/reardefrost": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "camryh/seatheat": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "camryh/squeak": {
    "questions": 5,
@@ -25697,8 +25697,8 @@
   "camryh/hazards": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "camryh/glovebox": {
    "questions": 6,
@@ -25847,20 +25847,20 @@
   "prius/headlight": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "prius/taillight": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "prius/window": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "prius/doors": {
    "questions": 6,
@@ -25877,14 +25877,14 @@
   "prius/wiperdead": {
    "questions": 3,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "prius/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 3,
    "general": 2,
-   "withPage": 0
+   "withPage": 1
   },
   "prius/wetfloor": {
    "questions": 4,
@@ -25943,8 +25943,8 @@
   "prius/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "prius/assist": {
    "questions": 6,
@@ -25955,8 +25955,8 @@
   "prius/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "prius/keyturn": {
    "questions": 6,
@@ -25997,20 +25997,20 @@
   "prius/gauges": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "prius/reardefrost": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "prius/seatheat": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "prius/squeak": {
    "questions": 5,
@@ -26039,8 +26039,8 @@
   "prius/hazards": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "prius/glovebox": {
    "questions": 6,
@@ -26189,20 +26189,20 @@
   "accordh/headlight": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "accordh/taillight": {
    "questions": 5,
-   "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "reasons": 6,
+   "general": 3,
+   "withPage": 3
   },
   "accordh/window": {
-   "questions": 5,
-   "reasons": 6,
+   "questions": 6,
+   "reasons": 8,
    "general": 6,
-   "withPage": 0
+   "withPage": 2
   },
   "accordh/doors": {
    "questions": 6,
@@ -26218,15 +26218,15 @@
   },
   "accordh/wiperdead": {
    "questions": 3,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "accordh/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 4,
    "general": 2,
-   "withPage": 0
+   "withPage": 2
   },
   "accordh/wetfloor": {
    "questions": 4,
@@ -26285,8 +26285,8 @@
   "accordh/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "accordh/assist": {
    "questions": 6,
@@ -26297,8 +26297,8 @@
   "accordh/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "general": 6,
+   "withPage": 1
   },
   "accordh/keyturn": {
    "questions": 6,
@@ -26338,21 +26338,21 @@
   },
   "accordh/gauges": {
    "questions": 6,
-   "reasons": 7,
-   "general": 7,
-   "withPage": 0
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
   },
   "accordh/reardefrost": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "accordh/seatheat": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "accordh/squeak": {
    "questions": 5,
@@ -26380,9 +26380,9 @@
   },
   "accordh/hazards": {
    "questions": 8,
-   "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "reasons": 9,
+   "general": 7,
+   "withPage": 2
   },
   "accordh/glovebox": {
    "questions": 6,
@@ -26531,18 +26531,18 @@
   "crvh/headlight": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
+   "general": 3,
    "withPage": 0
   },
   "crvh/taillight": {
    "questions": 5,
-   "reasons": 5,
-   "general": 5,
+   "reasons": 6,
+   "general": 3,
    "withPage": 0
   },
   "crvh/window": {
-   "questions": 5,
-   "reasons": 6,
+   "questions": 6,
+   "reasons": 8,
    "general": 6,
    "withPage": 0
   },
@@ -26560,13 +26560,13 @@
   },
   "crvh/wiperdead": {
    "questions": 3,
-   "reasons": 4,
-   "general": 4,
+   "reasons": 5,
+   "general": 3,
    "withPage": 0
   },
   "crvh/washer": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 4,
    "general": 2,
    "withPage": 0
   },
@@ -26627,7 +26627,7 @@
   "crvh/cruise": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
+   "general": 4,
    "withPage": 0
   },
   "crvh/assist": {
@@ -26639,7 +26639,7 @@
   "crvh/mirror": {
    "questions": 6,
    "reasons": 7,
-   "general": 7,
+   "general": 6,
    "withPage": 0
   },
   "crvh/keyturn": {
@@ -26680,20 +26680,20 @@
   },
   "crvh/gauges": {
    "questions": 6,
-   "reasons": 7,
-   "general": 7,
+   "reasons": 8,
+   "general": 6,
    "withPage": 0
   },
   "crvh/reardefrost": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
+   "reasons": 5,
+   "general": 3,
    "withPage": 0
   },
   "crvh/seatheat": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
+   "reasons": 5,
+   "general": 3,
    "withPage": 0
   },
   "crvh/squeak": {
@@ -26722,8 +26722,8 @@
   },
   "crvh/hazards": {
    "questions": 8,
-   "reasons": 8,
-   "general": 8,
+   "reasons": 9,
+   "general": 7,
    "withPage": 0
   },
   "crvh/glovebox": {
