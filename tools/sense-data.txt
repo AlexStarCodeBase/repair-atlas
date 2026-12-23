@@ -3348,3 +3348,24 @@ D:steer|car|i crank the wheel right and the car still goes straight
 D:steer|car|keeps going straight even though i am turning
 D:steer|car|cranking it to the left does nothing, car goes straight
 D:steer|car|the car keeps straight on even when i crank the wheel
+O|car|后轮挡泥板松了
+O|car|挡泥板掉了一块
+O|car|轮毂盖松了
+O|car|mud flap is loose
+O|car|hubcap fell off
+O|car|letters on the side of my tire
+O|car|what do the numbers on my tire mean
+O|car|轮胎侧面的字是什么意思
+O|car|车里要不要放灭火器
+O|car|which fire extinguisher for the car
+O|car|raise the steering wheel
+O|car|do new brakes need to be broken in
+O|car|car games for kids
+O|car|女儿想学开车
+O|car|kid friendly suv
+O|coffee|kid friendly drinks
+O|coffee|女儿想学做咖啡
+O|coffee|drinks for children without caffeine
+O|coffee|老婆喜欢喝拿铁
+O|coffee|steam knob feels stiff
+O|coffee|蒸汽旋钮有点紧
