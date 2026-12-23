@@ -317,7 +317,7 @@
   const TRIP = Object.assign({}, trip, { keys: trip.kw.split('|'), parts: ['power', 'boiler'] });
   const AUTO = /全自动|冲泡组件|冲泡器|渣盒|咖啡渣盒|super[- ]?automatic|fully automatic|bean[- ]to[- ]cup|grounds container|pucks container|brew(ing)? (unit|group)\b(?! head)|\binfuser\b|lattego|lattecrema|aquaclean|intenza|magnifica|dinamica|\bjura\b|优瑞|\bphilips\b|飞利浦/i, HANDLE = /手柄|粉碗|压粉|粉饼|冲煮头|分水网|\bporta ?filters?\b|\btamp(er|ing)?\b|\bgroup ?head\b|\bshower screen\b|\bfilter basket\b/i;
   // How people say it, for answers every fully automatic machine has.
-  const SAY = { ataste: '怎么调磨豆|磨豆+粗细|研磨+调|磨多细|grind setting|how fine|grind size|change+grind|adjust+grind', aclean: '霉味|发霉|有霉|滤芯|水箱+味|水箱+脏|mold|mould|musty|mildew|smells bad|water filter|filter+replace|filter+change|filter light', anocoffee: '做到一半|停在一半|一半就停|量太少|豆子不往下|豆子+不下|只有一边|stops halfway|stops mid|too small|only half|beans+not go|beans don\'t|one side|one spout' };
+  const SAY = { awater: '不冲洗|不能冲洗|won\'t rinse|not rinse|doesn\'t rinse|not rinsing|rinse+not working', apower: '触屏|触摸屏|屏幕+没反应|按键+没反应|屏幕+不亮|touch screen|touchscreen|screen+not responding|buttons+not responding|screen+blank|screen+black', ataste: '怎么调磨豆|磨豆+粗细|研磨+调|磨多细|grind setting|how fine|grind size|change+grind|adjust+grind', aclean: '霉味|发霉|有霉|滤芯|水箱+味|水箱+脏|mold|mould|musty|mildew|smells bad|water filter|filter+replace|filter+change|filter light', anocoffee: '做到一半|停在一半|一半就停|量太少|豆子不往下|豆子+不下|只有一边|stops halfway|stops mid|too small|only half|beans+not go|beans don\'t|one side|one spout' };
   const more = e => SAY[e.id] ? Object.assign({}, e, { kw: e.kw + '|' + SAY[e.id], keys: (e.kw + '|' + SAY[e.id]).split('|') }) : e;
   Object.assign(A, {
     AUTO: { GUIDED, V, FAMILIES: Object.fromEntries(M.map(m => [m.id, m.fam])) },

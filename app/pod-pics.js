@@ -65,14 +65,16 @@
     podpress: s => r(26, 26, 74, 48, 8, 'dark') + button(63, 50) + finger(60, 58) + (/3 次/.test(s) ? t(122, 58, '× 3', 24, 'v') : arrow(116, 50, 142, 50)) + r(168, 14, 44, 14, 4, 'mid') + run(190, 30) + p('M168 54h44l-4 40h-36z') + wave(171, 66, 38, 24),
     podpot: () => r(38, 12, 74, 20, 5, 'mid') + run(75, 34) + p('M46 56h58v44H46z', 'glass') + wave(49, 74, 52, 24) + steam(120, 58) + arrow(178, 78, 130, 78),
     poddishes: () => r(36, 10, 78, 88, 5) + p('M36 30h78') + c(48, 20, 3, 'act') + r(48, 40, 54, 22, 2, 'mid') + p('M46 66h58M46 86h58', 'th') + yes(140, 28) + tankBox(160, 24, 60),
+    podset: () => r(26, 22, 96, 60, 8, 'dark') + r(34, 30, 80, 32, 4, 'glass') + t(74, 53, '7:00', 20) + c(176, 52, 15, 'lit') + p('M176 28v-8M176 84v-8M200 52h8M144 52h8M193 35l6-6M153 75l6-6M193 69l6 6M153 29l6 6', 'warnl'),
     podsoak: () => pm(28, 12) + p('M42 44q6 8 0 16M50 40q6 10 0 20', 'flow') + clock(156, 46, '30 min', 30),
     podtwelve: s => cup(56, 44) + wave(47, 49, 18, 10) + arrow(82, 54, 108, 54) + t(140, 64, '× ' + ((/至少 (\d+) 次/.exec(s) || /冲(两)遍/.exec(s) || /重复(两)次/.exec(s) || ['', '2'])[1].replace('两', '2')), 28, 'v') + drop(200, 50, 1.300)
   });
 
   // Which drawing goes with a line of a plain list. The lines that the guided check also uses share its drawing.
-  const IDS = new Set(['plights', 'pneedle', 'pdescale', 'pclean']), LINE = {};
+  const IDS = new Set(['plights', 'pneedle', 'pdescale', 'pclock', 'pclean']), LINE = {};
   for (const [key, q] of Object.entries(A.PODS.GUIDED)) { IDS.add(key.split('/')[1]); for (const [, , pic, , head, more, , , o] of q.steps) LINE[(o && o.tag ? o.tag[0] : '') + head + (more || '')] = pic; }
   const RULES = [
+    [/^(按一下|再按一下|继续按)设置键/, 'podpress'], [/太阳图标/, 'podset'],
     [/^先看插头和插座/, 'wetplug'], [/^只有一点水/, 'podunplug'], [/^(还是不行|其他情况|灯乱闪|4 到 12)/, 'call'], [/^(有焦味)/, 'wetplug'], [/^只用/, 'descale'], [/连按 3 次|最大杯量。冲完|^(倒空水箱，加.*|冲泡键)一闪就按/, 'podpress'], [/^停下后/, 'autorefill'],
     // lights
     [/ICED 的灯一起亮/, 'podall'], [/小山图标/, 'podalt'], [/(交替)?闪三下|闪两下|闪一下、停/, 'podblink'], [/ADD WATER|加水灯/, 'podtank'], [/^除垢灯|^DESCALE|^提示除垢/, 'descale'], [/不认得胶囊/, 'podwifi'], [/不闪了/, 'podhandle'], [/自己灭|自动关机/, 'podon'], [/冲泡灯灭了/, 'podsteady'], [/正在出咖啡/, 'podbrew'], [/^停着不动/, 'podcool'], [/准备好了/, 'podsteady'], [/杯量键在闪/, 'podpress'], [/在加热|每秒闪|一明一暗/, 'podblink'],
@@ -103,6 +105,7 @@
     plights: [front(light(72, 'red') + light(60, 'lit') + light(48, 'lit')), front(light(72, 'b') + light(60, 'ok') + light(48, 'ok') + yes(56, 62)), '灯正常，能做咖啡', 'The light is normal and it brews'],
     pneedle: [r(20, 12, 80, 14, 4, 'mid') + p('M52 26l8 30 8-30z', 'red') + [[54, 34], [64, 38], [58, 46], [70, 30], [48, 40]].map(a => c(a[0], a[1], 3.500, 'cof')).join('') + p('M30 66h60l-6 26H36z', 'dark'), r(20, 12, 80, 14, 4, 'mid') + p('M52 26l8 30 8-30z', 'red') + p('M30 66h60l-6 26H36z', 'dark') + yes(98, 46), '针孔是通的，没有渣', 'The needle holes are clear'],
     pdescale: [g(4, 4, p('M4 20H60V72H4z') + p('M8 60l6-7 7 6 6-8 8 7 7-6 7 6 6-5v18H8z', 'mid')) + bottle(84, 34), g(6, 12, tankBox(0, 0, 16)) + yes(94, 50), '程序走完，清水也冲过了', 'The cycle is finished and rinsed with fresh water'],
+    pclock: [r(12, 24, 96, 52, 8, 'dark') + r(20, 32, 80, 36, 4, 'glass') + t(60, 57, '--:--', 20) + bad(102, 26), r(12, 24, 96, 52, 8, 'dark') + r(20, 32, 80, 36, 4, 'glass') + t(60, 57, '7:30', 20) + yes(102, 26), '屏幕显示现在的时间', 'The screen shows the right time'],
     pclean: [front([[50, 52], [62, 58], [54, 70], [66, 74], [44, 66]].map(a => c(a[0], a[1], 3, 'cof')).join('')) + cloth(76, 60), front(yes(56, 62)), '各处干净，没有旧胶囊', 'Everything is clean and no old pod is inside']
   });
 
