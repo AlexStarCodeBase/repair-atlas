@@ -1,6 +1,6 @@
 // Original procedural car models: a generic pickup, SUV and sedan. They are not copies of any brand's design. ev = electric, hev = hybrid. +Z is the front.
 window.buildCar = function (THREE, spec) {
-  const kind = spec && spec.body || 'suv', ev = !!(spec && spec.ev), hev = !!(spec && spec.hev), parts = {}, root = new THREE.Group(), H = Math.PI / 2;
+  const kind = spec && spec.body || 'suv', ev = !!(spec && spec.ev), hev = !!(spec && spec.hev), spotOf = id => window.CarPlaces ? window.CarPlaces.of(spec, id).at : null, parts = {}, root = new THREE.Group(), H = Math.PI / 2;
   // z: distance along the car, y: height. W is half the body width.
   const D = {
     sedan: { W: 9.2, front: 24, back: -24, zf: 14.6, zr: -14, r: 3.5, sill: 2.6, nose: 7.9, cowl: 9.6, belt: 9.9, tail: 10.2, roof: 14.9, ws: [9.2, 2.2], rear: [-9.6, -16.5] },
@@ -120,21 +120,25 @@ window.buildCar = function (THREE, spec) {
   const slope = Math.atan2(ws[0] - ws[1], roof - belt), up = k => [belt + .55 + (roof - belt) * k, ws[0] + .45 - (ws[0] - ws[1]) * k];
   for (const x of [-5.6, 1.6]) { const [y0, z0] = up(.02), [y1, z1] = up(.2); add(g, tube([[x, y0, z0], [x + 2.4, (y0 + y1) / 2 + .2, (z0 + z1) / 2 + .1], [x + 4, y1 + .1, z1 + .1]], .13), black); add(g, tube([[x + .4, y0 + .5, z0 - .15], [x + 3.8, y1 + .1, z1 - .02], [x + 7, y1 + .9, z1 - .75]], .16), rubber); add(g, cyl(.35, .35, .5, 16), black, x, y0, z0); }
   g = part('washer', 9, 8, 5);
-  add(g, box(2.4, 3.6, 2.6, .5), M(0xdfe9ee, 0, .3, { transparent: true, opacity: .8 }), W - 3.4, nose - 3.6, F - 5); add(g, cyl(.5, .5, 1.6, 20), M(0xdfe9ee, 0, .3), W - 3.4, nose - 1.4, F - 5); add(g, cyl(.8, .8, .35, 24), M(0x2b6fd0, 0, .4), W - 3.4, nose - .7, F - 5);
+  { const x = (spotOf('washer') === 'R' ? -1 : 1) * (W - 3.4), z = F - 4.4; add(g, box(2.4, 3.6, 2.6, .5), M(0xdfe9ee, 0, .3, { transparent: true, opacity: .8 }), x, nose - 3.6, z); add(g, cyl(.5, .5, 1.6, 20), M(0xdfe9ee, 0, .3), x, nose - 1.4, z); add(g, cyl(.8, .8, .35, 24), M(0x2b6fd0, 0, .4), x, nose - .7, z); if (x < 0) g.userData.off.x *= -1; }
 
   // Under the hood
   const bay = (ws[0] + F) / 2, ey = Math.min(nose - 3.6, 8.6);
-  g = part('battery', -8, 12, 2);
-  { const x = -(W - 3.6), y = nose - 2.2, z = ev ? ws[0] + 2.2 : bay - .6; add(g, box(3, 2.5, 4, .25), black, x, y, z); add(g, box(3.1, .5, 4.1, .2), M(0x3b4046, 0, .6), x, y + 1.3, z); add(g, cyl(.35, .4, .6, 16), M(0xc2351f, .3, .4), x - .7, y + 1.75, z + 1.3); add(g, cyl(.35, .4, .6, 16), steel, x - .7, y + 1.75, z - 1.3); add(g, tube([[x - .7, y + 1.9, z + 1.3], [x + 1, y + 2.1, z + 2.2], [x + 2.4, y + .6, z + 2.6]], .2), M(0xc2351f, 0, .5)); add(g, tube([[x - .7, y + 1.9, z - 1.3], [x + 1, y + 2, z - 1.9], [x + 2.4, y, z - 2]], .2), black); }
-  g = part('fuse', 7, 13, -2);
-  { const x = W - 3.6, y = nose - 1.9, z = ws[0] + 5.4; add(g, box(2.4, 1.6, 3.2, .25), black, x, y, z); for (let i = 0; i < 9; i++) label(g, .5, .7, x - .7 + (i % 3) * .7, y + .84, z - .95 + (i / 3 | 0) * .95, [0xd8372c, 0x2f6fd0, 0xe5c02c, 0x37a35a, 0xe8e4da][i % 5]); }
+  // Battery and fuse box where this car has them (places.js). On one side together, the fuse box stands behind the battery.
+  const cell = spotOf('battery'), fuses = spotOf('fuse'), port = cell === 'L' ? 1 : -1, both = fuses === 'LR' ? port : fuses === 'R' ? -1 : 1;
+  const [bx, by, bz, off] = { cargo: [0, sill + 2.6, B + 5, [0, 7, -7]], cargoR: [-(W - 3.4), sill + 2.6, B + 5.4, [-12, 5, -5]], spare: [0, sill + 1.7, B + 5.4, [0, -7, -8]], seat: [-(W - 5), sill + 1.4, 3, [-14, -2, 0]], frunk: [0, nose - 2.2, ws[0] + 2.2, [0, 12, 2]] }[cell]
+    || [port * (W - 3.6), nose - 2.2, ev ? ws[0] + 2.2 : ws[0] + 6, [port * 8, 12, 2]];
+  g = part('battery', ...off);
+  { const x = bx, y = by, z = bz; add(g, box(3, 2.5, 4, .25), black, x, y, z); add(g, box(3.1, .5, 4.1, .2), M(0x3b4046, 0, .6), x, y + 1.3, z); add(g, cyl(.35, .4, .6, 16), M(0xc2351f, .3, .4), x - .7, y + 1.75, z + 1.3); add(g, cyl(.35, .4, .6, 16), steel, x - .7, y + 1.75, z - 1.3); add(g, tube([[x - .7, y + 1.9, z + 1.3], [x + 1, y + 2.1, z + 2.2], [x + 2.4, y + .6, z + 2.6]], .2), M(0xc2351f, 0, .5)); add(g, tube([[x - .7, y + 1.9, z - 1.3], [x + 1, y + 2, z - 1.9], [x + 2.4, y, z - 2]], .2), black); }
+  g = part('fuse', fuses === 'R' || fuses === 'LR' && port < 0 ? -7 : 7, 13, -2);
+  for (const s of fuses === 'LR' ? [1, -1] : [both]) { const x = s * (W - 3.6), y = nose - 1.9, z = ws[0] + 2; add(g, box(2.4, 1.6, 3.2, .25), black, x, y, z); for (let i = 0; i < 9; i++) label(g, .5, .7, x - .7 + (i % 3) * .7, y + .84, z - .95 + (i / 3 | 0) * .95, [0xd8372c, 0x2f6fd0, 0xe5c02c, 0x37a35a, 0xe8e4da][i % 5]); }
   g = part('coolant', 0, 3, 13);
   add(g, box(W * 1.35, nose - sill - 2.4, .9, .2), alu, 0, (nose + sill) / 2 - .4, F - 2.7); for (let i = -9; i <= 9; i++) add(g, box(.08, nose - sill - 3, .1, .03), black, i * W * .068, (nose + sill) / 2 - .4, F - 2.22);
   add(g, box(1.9, 1.9, 1.9, .4), M(0xf3e7ee, 0, .3, { transparent: true, opacity: .82 }), W - 6, nose - 2.1, F - 5); add(g, box(1.7, .9, 1.7, .35), M(0xe07aa0, 0, .3), W - 6, nose - 2.5, F - 5); add(g, cyl(.6, .6, .4, 20), black, W - 6, nose - 1, F - 5);
   if (ev) {
     g = part('motor', 0, 10, 4); for (const z of [zf, zr]) { add(g, cyl(1.9, 1.9, 5, 36), alu, 0, R + .3, z, 0, 0, H); add(g, box(2.2, 2.8, 3, .5), iron, 2.6, R + .4, z); add(g, tube([[-W + 3, R, z], [0, R, z], [W - 3, R, z]], .3), steel); }
     g = part('hv', 0, -9, 0); add(g, box(W * 1.6, 1.2, zf - zr - 2 * arch, .4), M(0x4c545c, .5, .5), 0, sill - .1, (zf + zr) / 2); for (let i = 0; i < 4; i++) add(g, box(W * .36, .3, zf - zr - 2 * arch - 1.4, .1), M(0x5d6770, .5, .5), (i - 1.5) * W * .39, sill + .55, (zf + zr) / 2); add(g, tube([[0, sill, zf - arch], [1.5, sill + .5, zf - arch + 1.5], [2.6, R, zf - 1]], .28), M(0xf08a1d, 0, .5));
-    g = part('charge', 9, 2, -5); add(g, box(.3, 1.8, 2.2, .1), black, W * .985, belt - 2, zr - arch - 1.6); add(g, cyl(.6, .6, .3, 24), steel, W * .985 + .15, belt - 2, zr - arch - 1.6, 0, 0, H);
+    { const c = spotOf('charge'), s = c === 'RR' ? -1 : 1, front = c === 'LF' || c === 'NL', z = c === 'LF' ? zf - arch - 1.3 : c === 'NL' ? zf + arch + 1.3 : zr - arch - 1.6, y = front ? Math.min(belt, nose) - 1.2 : belt - 2; g = part('charge', s * 9, 2, front ? 0 : -5); add(g, box(.3, 1.8, 2.2, .1), black, s * W * .985, y, z); add(g, cyl(.6, .6, .3, 24), steel, s * (W * .985 + .15), y, z, 0, 0, H); }
   } else {
     g = part('engine', 0, 11, 0);
     add(g, box(6.4, 4.2, 5.4, .5), iron, 0, ey - 1.8, bay - .4); add(g, box(5.8, 1.6, 4.6, .4), alu, 0, ey + .9, bay - .4); add(g, box(5, .7, 3.8, .3), black, 0, ey + 1.9, bay - .4);
@@ -142,9 +146,10 @@ window.buildCar = function (THREE, spec) {
     add(g, cyl(1.3, 1.3, .5, 28), steel, 3.6, ey - 2.6, bay - .2, 0, 0, H); add(g, cyl(.8, .8, .5, 28), steel, 3.6, ey - .2, bay + 1.4, 0, 0, H); add(g, new THREE.TorusGeometry(1.7, .16, 8, 40), rubber, 3.65, ey - 1.5, bay + .5, 0, H, 0);
     add(g, box(5, 1.2, 4.4, .4), black, 0, Math.max(ey - 4.2, sill + .4), bay - .4);
     g = part('oil', 4, 17, 4); add(g, cyl(.85, .85, .5, 24), M(0xe5c02c, 0, .45), 1.6, ey + 2.6, bay + 1.6); add(g, new THREE.TorusGeometry(.5, .13, 10, 24), M(0xf08a1d, 0, .4), -2.7, ey + 3, bay + 2.4); add(g, cyl(.08, .08, 4, 8), steel, -2.7, ey + .5, bay + 2.4); add(g, cyl(.9, .9, 1.8, 28), M(0x2f6fd0, .2, .4), -2, ey - 1.6, bay + 3);
-    g = part('airfilter', -4, 17, -2); add(g, box(3.4, 1.8, 3, .4), black, -(W - 4.2), nose - 1.6, ws[0] + 2.2); add(g, box(3.1, .4, 2.7, .12), M(0xf1e3b8, 0, .9), -(W - 4.2), nose - .5, ws[0] + 2.2); add(g, tube([[-(W - 5.8), nose - 1.6, ws[0] + 2.6], [-2.6, nose - 1.4, ws[0] + 3], [-1, ey + 1.6, bay - 1.8]], .6), black);
+    // The air filter takes the side that is left free; its place is not claimed.
+    const a = fuses === 'R' || fuses === 'LR' && port < 0 ? 1 : -1; g = part('airfilter', a * 4, 17, -2); add(g, box(3.4, 1.8, 3, .4), black, a * (W - 4.2), nose - 1.6, ws[0] + 2.2); add(g, box(3.1, .4, 2.7, .12), M(0xf1e3b8, 0, .9), a * (W - 4.2), nose - .5, ws[0] + 2.2); add(g, tube([[a * (W - 5.8), nose - 1.6, ws[0] + 2.6], [a * 2.6, nose - 1.4, ws[0] + 3], [a, ey + 1.6, bay - 1.8]], .6), black);
     g = part('exhaust', 0, -8, -3); add(g, tube([[1.6, ey - 4.4, bay - 2], [2, sill - .3, ws[0] - 2], [2, sill - .5, 0], [2.6, sill - .3, zr + 4], [4.6, sill - .2, zr - arch - 1], [5.4, sill + .1, B + .1]], .38), steel); add(g, cyl(.95, .95, 3.4, 28), steel, 2, sill - .4, ws[0] - 5, H); add(g, box(5, 1.6, 3.4, .7), steel, 3.4, sill + .4, zr - arch - .4);
-    g = part('fuel', -9, 2, -4); add(g, box(.3, 2, 2.2, .3), paint, -W * .985, belt - 2.1, zr - arch - (bed ? 1.2 : 1.4)); add(g, cyl(.6, .6, .5, 24), black, -W * .985 - .2, belt - 2.1, zr - arch - (bed ? 1.2 : 1.4), 0, 0, H);
+    { const s = spotOf('fuel') === 'L' ? 1 : -1, z = zr - arch - (bed ? 1.2 : 1.4); g = part('fuel', s * 9, 2, -4); add(g, box(.3, 2, 2.2, .3), paint, s * W * .985, belt - 2.1, z); add(g, cyl(.6, .6, .5, 24), black, s * (W * .985 + .2), belt - 2.1, z, 0, 0, H); }
     if (hev) { // A motor beside the engine, driving the front wheels, and a small battery under the rear seat.
       g = part('motor', -7, 9, 3); add(g, cyl(1.7, 1.7, 2.6, 36), alu, -4.9, ey - 2.2, bay - .4, 0, 0, H); add(g, cyl(1.1, 1.1, .5, 28), iron, -6.4, ey - 2.2, bay - .4, 0, 0, H); add(g, tube([[-W + 3, R, zf], [-4.9, R, zf], [W - 3, R, zf]], .3), steel);
       g = part('hv', 0, -8, -3); add(g, box(W * 1.25, 1.7, 4.6, .4), M(0x4c545c, .5, .5), 0, sill + .5, -6.4); for (let i = 0; i < 4; i++) add(g, box(W * .27, .3, 3.8, .1), M(0x5d6770, .5, .5), (i - 1.5) * W * .3, sill + 1.5, -6.4);

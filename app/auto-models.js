@@ -83,7 +83,7 @@
   V.din.fine = V.evo.fine; V.din.coarse = V.evo.coarse; V.din.spout = V.evo.spout; V.din.chute = V.evo.chute;
 
   const pick = (id, part, pic, why, t, more) => [id, part, pic, [].concat(why), ...t, more];
-  const DESCALE = ['descale', 'boiler', 'descale', [], '做一次除垢。', '下面有完整步骤。先看一遍再开始。', 'Run a descale.', 'The full steps are below. Read them once before you start.', { list: 'adescale' }];
+  const DESCALE = ['descale', 'tank', 'descale', [], '做一次除垢。', '下面有完整步骤。先看一遍再开始。', 'Run a descale.', 'The full steps are below. Read them once before you start.', { list: 'adescale' }];
   const WASH = ['wash', 'brewer', 'brewrinse', [], '取出冲泡组件，用清水冲干净，晾干再装回。', '它在侧门里面。下面有完整步骤。', 'Take the brew group out, rinse it, let it dry and put it back.', 'It sits behind the service door. The full steps are below.', { list: 'abrewer' }];
   const why = (s, ...w) => [...s.slice(0, 3), w, ...s.slice(4)];
   const DUNNO = ['unsure', '不确定', 'Not sure'];
