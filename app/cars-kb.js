@@ -101,6 +101,11 @@
     glc: ['Mercedes-Benz: GLC SUV 2024 manual', 'https://www.mbusa.com/content/dam/mb-nafta/us/owners/manuals/2024/2024-owners-manuals/MY24_GLC%20SUV%20Owners%20Manual.pdf'],
     mini: ['MINI: Countryman (F60) 2024 manual', 'https://minipub-prod.bmwgroup.com/content/dam/mini/PDF/archiveownermanuals/2024/MY24_MINI_F60.pdf'],
     x3save: ['BMW X3 2021 manual: Saving fuel (ManualsLib)', ML + '2549622/Bmw-X3.html?page=275'], vosave: ['Volvo XC60 2019 manual: Economical driving', 'https://volvocars.com/en-ca/support/car/xc60/18w46/article/f472de9888c29096c0a8015126fc2140'],
+    // Read again on 2026-12-23 for the models without a stored manual: wheel changing and brake warnings.
+    x3flat: ['BMW X3 2021 manual: Driving with a damaged tire (ManualsLib)', ML + '2549622/Bmw-X3.html?page=307'], x3lamps: ['BMW X3 2021 manual: Warning lights (ManualsLib)', ML + '2549622/Bmw-X3.html?page=137'],
+    q5lamps: ['Audi Q5 2021 manual: Brake indicator lights (Car Manuals Online)', Q5 + '12'], cybrake: ['Porsche Cayenne 2020 manual: Brake fluid (ManualsLib)', CAY + '77'],
+    vowheel: ['Volvo XC60 2018 manual: Removing a wheel', VO + '17w46/article/73e14f8cc7f8d151c0a81f6f7932e5d8/45dffbb5c7f91239c0a81f6f36dce48d/12882562937910ddc0a8015168e0d715/'], volamps: ['Volvo XC60 2020 manual: Brake warnings', 'https://www.volvocars.com/az/support/car/xc60/article/dac4ef918985ac03c0a8015113b30c3d/'],
+    tstatus: ['Tesla: Indicator lights', 'https://www.tesla.com/ownersmanual/modely/en_ca/GUID-80B80D48-E3A9-4857-864B-F4CC9B56FD7E.html'], tbrake: ['Tesla: Braking and stopping', 'https://www.tesla.com/ownersmanual/modely/en_us/GUID-3DFFB071-C0F6-474D-8A45-17BE1A006365.html'],
     x3jump: ['BMW X3 2021 manual: Jump-starting (ManualsLib)', ML + '2549622/Bmw-X3.html?page=341'], x3oil: ['BMW X3 2021 manual: Engine oil (ManualsLib)', ML + '2549622/Bmw-X3.html?page=322'],
     x3cool: ['BMW X3 2021 manual: Coolant (ManualsLib)', ML + '2549622/Bmw-X3.html?page=325'], x3key: ['BMW X3 2021 manual: Key battery (ManualsLib)', ML + '2549622/Bmw-X3.html?page=75'],
     vwjump: ['Volkswagen Tiguan 2023 manual: Jump-starting (ManualsLib)', ML + '3795351/Volkswagen-Tiguan-2023.html?page=434'], vwoil: ['Volkswagen Tiguan 2023 manual: Engine oil (ManualsLib)', ML + '3795351/Volkswagen-Tiguan-2023.html?page=452'],

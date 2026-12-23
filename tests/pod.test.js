@@ -6,7 +6,7 @@ let n = 0, bad = 0; const ok = (v, ...m) => { n++; if (!v) { bad++; console.log(
 const M = A.MODELS.filter(m => m.pod), OTHER = /手柄|粉碗|压粉|冲煮头|分水网|磨豆|咖啡豆|冲泡组件|渣盒|portafilter|\btamp|group head|shower screen|basket|grinder|coffee beans|brew group/i;
 ok(M.length === 9 && A.SEMI.length === 19 && A.MODELS.filter(m => m.bean).length === 6 && A.MODELS.length === 34, 'which machines there are');
 ok(new Set(A.MODELS.map(m => m.id)).size === 34 && !A.SEMI.some(m => m.pod || m.bean), 'an id is used twice');
-const JOBS = ['plights', 'pneedle', 'pdescale', 'pclock', 'pclean', 'trip'], MUST = ['pnocoffee', 'ppartial', 'pcold', 'pweak', 'pstuck', 'pleak', 'ppower', 'ptaste', 'plights', 'pdescale', 'pclean', 'trip'];
+const JOBS = ['plights', 'pneedle', 'pdescale', 'pclock', 'pnoclock', 'pclean', 'trip'], MUST = ['pnocoffee', 'ppartial', 'pcold', 'pweak', 'pstuck', 'pleak', 'ppower', 'ptaste', 'plights', 'pdescale', 'pclean', 'trip'];
 for (const m of M) {
   const kb = A.kbFor(m.id), parts = A.partsOf(m), has = id => kb.some(e => e.id === id), keurig = m.brand === 'Keurig';
   ok(m.specs.every(k => A.S[k]) && m.about.length === 2 && !han(m.about[1]) && (m.tank || m.missing), m.id, 'facts and sources');
@@ -31,6 +31,8 @@ for (const m of M) {
   if (keurig) for (const id of ['pneedle', 'pgrounds']) ok(/拔掉插头/.test(words(id)) && /手指/.test(words(id)), m.id, id, 'does not warn about the needles'); ok(/手指/.test(words('pstuck')), m.id, 'a stuck capsule without a warning');
   const modes = W.modesOf(m.id); ok(modes.join() === 'coffee,descale', m.id, 'how it works', modes.join());
   for (const k of modes) { const w = W.modeOf(m.id, k); ok(w.steps.length >= 4 && w.steps.every(s => A.S[s.src]), m.id, k, 'steps'); ok(W.faultsOf(m.id, k).length, m.id, k, 'no simulation'); for (const x of W.faultsOf(m.id, k)) { ok(has(W.FAULTS[x].entry), m.id, x, 'opens a missing answer'); ok(W.simulate(m.id, x), m.id, x, 'simulation'); } }
+  ok(has('pclock') !== has('pnoclock'), m.id, 'the clock question has no answer, or two');
+  for (const q of ['怎么调时钟', 'how do I set the clock']) ok(A.search(q, null, kb).hits[0]?.e.id === (m.id === 'kelite' ? 'pclock' : 'pnoclock'), m.id, q, 'does not open the clock answer');
   const w = D.warrantyOf('coffee', m); ok(w.months === 12 && D.S[w.src] && w.phone, m.id, 'warranty');
   const ask = (q, id) => { const r = A.search(q, null, kb); ok(!r.danger && [...r.hits, ...(r.guess || [])].some(h => h.e.id === id), m.id, q, 'does not find', id, r.hits.map(h => h.e.id).join()); };
   for (const [q, id] of [['声音很大', 'pnoise'], ['makes a loud noise', 'pnoise'], ['杯子溢出来了', 'poverflow'], ['cup overflows', 'poverflow'], ['不出咖啡', 'pnocoffee'], ['no coffee comes out', 'pnocoffee'], ["it won't brew", 'pnocoffee'], ['only half a cup', 'ppartial'], ['咖啡只有半杯', 'ppartial'], ['咖啡很淡', 'pweak'], ['coffee is watery', 'pweak'], ['咖啡不热', 'pcold'], ['lukewarm coffee', 'pcold'], ['capsule is stuck', 'pstuck'], ['胶囊卡住了', 'pstuck'], ['pod stuck in the machine', 'pstuck'], ["lid won't close", 'pstuck'], ['机器漏水', 'pleak'], ['leaking water from the bottom', 'pleak'], ["won't turn on", 'ppower'], ['keeps turning off', 'ppower'], ['coffee tastes like plastic', 'ptaste'], ['blinking light', 'plights'], ['灯一直闪', 'plights'], ['how do I descale it', 'pdescale'], ['怎么除垢', 'pdescale'], ['how to clean it', 'pclean'], ['跳闸', 'trip']]) ask(q, id);
