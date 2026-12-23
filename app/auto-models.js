@@ -12,7 +12,6 @@
   src('jurae8', 'JURA: E8 manual', 'https://cdn.shopify.com/s/files/1/0131/2381/3434/files/jura-e8-user-manual.pdf');
   src('magenta', 'Gaggia: Magenta Plus manual', 'https://www.gaggia.com/app/uploads/2023/10/6420-010-27802-MAN.-GAG.-MAGENTA-Plus-OVERICE-120V-EN-FR-Rev-01-1.pdf');
 
-  src('dlgrind', "De'Longhi: noisy grinder, fully automatic machines", 'https://www.delonghi.com/en-us/faqs/The-grinder-is-noisy.-What-can-I-do/a/25958');
   src('kanoise', 'KitchenAid: noise, fully automatic machines', 'https://producthelp.kitchenaid.com/Countertop_Appliances/Coffee_and_Espresso/Espresso/Fully_Automatic_Espresso/Operation/Noise_During_Brewing');
   src('wllauto', 'Whole Latte Love: what a super-automatic is', 'https://www.wholelattelove.com/blogs/articles/what-is-a-super-automatic-espresso-machine');
   src('ecsauto', 'ECS Coffee: what happens when you press brew', 'https://ecscoffee.com/blogs/ecs/from-bean-to-button-what-actually-happens-when-you-press-brew-on-a-super-automatic-espresso-machine');

@@ -502,7 +502,8 @@
       const undo = () => btn(t('guide').back, f ? stepBack : go(() => { st.outcome = null; st.view = 'entry'; }), 'text');
       if (st.view === 'solved') verify(o, f, go, undo);
       else if (st.view === 'hand') {
-        o.append(el('p', {}, el('b', { textContent: t('hand') })), el('p', { textContent: t('handt') }), el('div', { className: 'chips dc-help' }, btn(QV.T[st.lang].openit, () => openDecide(), 'go')), ...recordBox(), f ? answers(f, go) : '', el('div', { className: 'chips' }, btn(t('again'), restart), undo() || ''));
+        const found = f && F.facts(f, st.trail, li()).maybe; // What the answers point to, and "do not start it" when that is the advice, comes before anything else.
+        o.append(el('p', {}, el('b', { textContent: t('hand') })), found ? el('div', { className: 'found' }, el('p', { className: 'soft', textContent: t('grec')[2] }), rows(G.cut(found[0].toUpperCase() + found.slice(1)))) : '', el('p', { textContent: t('handt') }), el('div', { className: 'chips dc-help' }, btn(QV.T[st.lang].openit, () => openDecide(), 'go')), ...recordBox(), f ? answers(f, go) : '', el('div', { className: 'chips' }, btn(t('again'), restart), undo() || ''));
       } else {
         const w = risks(e); if (w) o.append(w);
         if (f) drawGuide(o, f, go, stepBack); else {

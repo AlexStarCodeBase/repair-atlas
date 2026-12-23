@@ -1,9 +1,10 @@
-// Guided checks for the coffee itself, added to those in flows.js: it pours too fast, too slowly, or tastes wrong. All 19 machines
-// have the three. The order is the same for all of them; what a manual says differently is given per machine at the bottom.
+// Guided checks for the coffee itself, added to those in flows.js: it pours too fast, too slowly, tastes wrong or is not hot, and for a
+// loud machine. All 19 machines have the five. The order is the same for all of them; what a manual says differently is given per machine at the bottom.
 // Steps that its own manual does not cover use a general source, and the page says so. Nothing here opens the machine.
 (function (root) {
   const F = typeof module !== 'undefined' ? require('./flows.js') : root.AtlasFlows;
   const LINKS = (typeof module !== 'undefined' ? require('./relations.js') : root.AtlasLinks).LINKS;
+  const A = typeof module !== 'undefined' ? require('./models.js') : root.Atlas;
   const DUNNO = ['unsure', '不确定', 'Not sure'];
   // Steps tried in the order given: [name, part, drawing, links, [中文, 中文], [English, English], list]. A step that did not help leads to the next.
   const tries = (n, steps, good, still, last) => steps.forEach(([id, part, pic, why, zh, en, list], i) => { n[id] = { kind: 'do', part, pic, why, list, zh, en, to: [[...good, 'solved'], [...still, ...(i + 1 < steps.length ? [steps[i + 1][0], null] : last)]] }; });
@@ -68,6 +69,42 @@
     return { start: 'taste', seen: ['porta', '味道不对', 'Tastes wrong'], nodes: n };
   }
 
+  // The coffee is not hot. First coffee or milk, then whether the water itself steams: if it does, the cold parts take the heat away. A cold machine is the "not heating" check.
+  // ready / scale = the steps this machine already has in that check. auto = it heats the milk by itself and its milk temperature can be set.
+  function mild(o) {
+    const n = {}, GOOD = ['yes', '够热了', 'It is hot enough now'], COOL = ['no', '还是不够热', 'Still not hot enough'], HOT = ['温控器或加热部分可能不准，要由维修人员量温度', 'the temperature control or heater, which a technician can measure'], CUP = ['杯子和手柄是凉的', 'a cold cup and portafilter'];
+    n.which = { kind: 'ask', part: 'porta', pic: 'shotcool', shots: { shot: 'shotcool', milk: 'milkcool', unsure: 'look' }, why: ['mild.milk', 'mild.cup'], zh: ['哪一种不够热？', '不加奶先尝一口就知道。小心烫。'], en: ['Which one is not hot enough?', 'Taste a sip before the milk goes in. Mind the heat.'],
+      to: [['shot', '咖啡本身', 'The coffee itself', 'water'], ['milk', '加了奶才不热', 'Only once the milk is in', 'milk', ['牛奶没有打热', 'milk that was not heated enough']], [...DUNNO, 'water']] };
+    n.milk = { kind: 'do', part: 'wand', pic: 'milk', why: ['mild.milk'], zh: [o.auto ? '把奶压在感应点上，再把奶温调高一档，重新打一杯。' : '重新打一杯奶，打到约 60–65°C 再停。', o.auto ? '奶壶要平稳地压住接水盘上的感应点。' : o.says('mild.milk') ? '没有温度计，就一手扶着奶壶，摸着烫手了就停。' : '用厨房温度计量最准。奶不要一次打太多，先放掉蒸汽棒里的水。'], en: [o.auto ? 'Set the jug on the sensor, raise the milk temperature one step and heat a fresh jug.' : 'Heat a fresh jug of milk to about 140–150°F (60–65°C).', o.auto ? 'The jug has to sit flat on the sensor in the drip tray.' : o.says('mild.milk') ? 'No thermometer? Keep a hand on the jug and stop when it feels hot.' : 'A kitchen thermometer is the surest way. Heat less milk at a time, and let the water out of the wand first.'],
+      to: [[...GOOD, 'solved', ['牛奶没有打热', 'milk that was not heated enough']], [...COOL, 'water', null]] };
+    n.water = { kind: 'ask', part: 'group', pic: 'flush', why: ['mild.pour', 'noflow.vent'], zh: ['机器热好后，取下手柄，放半杯水。水冒热气吗？', '刚做过咖啡，先等 1–2 分钟再慢慢取手柄。不要用手试水，会烫伤。'], en: ['Once it has heated up, take the portafilter off and run half a cup of water. Does it steam?', 'If you have just made coffee, wait 1–2 minutes before easing it off. Do not test the water with your hand, it can burn you.'],
+      to: [['hot', '冒热气', 'Yes, it steams', 'warm', CUP], ['cold', '完全是凉的', 'No, it is cold', 'goto:noheat', ['机器没有加热', 'a machine that is not heating']], ['unsure', '只是温的，或不确定', 'Only warm, or not sure', 'ready', ['机器还没热好', 'a machine that is not fully heated']]] };
+    tries(n, [['ready', 'panel', o.ready.pic, ['cold.warm', 'mild.ready'], o.ready.zh, o.ready.en]], GOOD, COOL, ['warm', null]);
+    tries(n, [['warm', 'porta', 'warm', [o.says('taste.warm') ? 'taste.warm' : 'cold.cup'], [o.warm[0][0], '手柄是凉的，水一碰到就降温。'], [o.warm[1][0], 'A cold portafilter cools the water on contact.']],
+      ['cup', 'porta', 'warmcup', ['mild.cup'], ['往杯子里倒热水，等半分钟，倒掉，马上做一杯。', '厚杯子更吸热。做好就喝，不要放着。'], ['Fill the cup with hot water, wait half a minute, empty it and make the coffee right away.', 'Thick cups soak up more heat. Drink it soon after it is made.']],
+      ...(o.temp ? [['hotter', 'panel', 'temp', ['taste.set', '?mild.up'], ['把咖啡的水温调高一档，再做一杯。', o.temp[0]], ['Set the coffee temperature one step higher and make another cup.', o.temp[1]]]] : []),
+      ...(o.scale ? [['descale', 'boiler', 'descale', ['cold.scale'], ['很久没除垢，就除垢一次，再做一杯。', '下面有完整步骤。最近刚做过，就选“还是不够热”。'], ['If it has not been descaled for a long time, descale it once and make another cup.', 'The full steps are below. If you did it recently, choose "Still not hot enough".'], 'descale']] : [])], GOOD, COOL, ['hand', HOT]);
+    return { start: 'which', seen: ['porta', '咖啡不够热', 'Coffee not hot'], nodes: n };
+  }
+
+  // The machine is loud. A knock or a harsh noise is not looked into at home. A steady loud hum starts with water and air.
+  // mill = it has a grinder. entry = the library has the answer for a loud grinder.
+  function loud(o) {
+    const n = {}, GOOD = ['yes', '声音正常了', 'It sounds normal now'], STILL = ['no', '还是很响', 'Still loud'], LOOSE = ['水泵可能松了，或里面有零件坏了。先停用、拔电，送修', 'a loose pump or a broken part inside. Stop using it, unplug it and have it repaired'], WORN = ['水泵可能磨损了。出水也变小，就先停用，送修', 'a worn pump. If less water comes out as well, stop using it and have it repaired'], STONE = ['磨豆机里可能有异物。先停用、拔电，请维修人员清理', 'a foreign object in the grinder. Stop using it, unplug it and have it cleared'];
+    n.when = { kind: 'ask', part: 'pump', pic: 'humrun', shots: { run: 'humrun', brief: 'humbrief', harsh: 'humharsh', unsure: 'look' }, why: ['hum.fill', 'hum.loose'], zh: ['最像哪一种声音？', '有焦味、冒烟，或声音很吓人，就先关机、拔电。'], en: ['Which sound is it most like?', 'With a burning smell, smoke or an alarming noise, switch off and unplug it first.'],
+      to: [['run', '出水时一直嗡嗡大响', 'Loud humming while water runs', 'tank', ['水泵抽到了空气，或水路不畅', 'a pump that draws air, or a narrowed water path']], ['brief', '只响一阵，或打蒸汽时响', 'Only for a moment, or with steam', 'usual', ['多半是正常的抽水声', 'most likely the normal pump sound']], ['harsh', '金属敲击、刮擦或磨东西', 'Metal knocking, scraping or grinding', o.mill ? 'mill' : 'hand', LOOSE], [...DUNNO, 'tank']] };
+    if (o.mill) n.mill = { kind: 'ask', part: 'grinder', pic: 'stone', why: ['hum.stone'], zh: ['是磨咖啡豆的时候响吗？', '先停止研磨。不要把手指伸进去。'], en: ['Does it happen while grinding beans?', 'Stop grinding first, and keep your fingers out.'],
+      to: [['yes', '是', 'Yes', o.entry ? 'goto:grindnoise' : 'hand', STONE], ['no', '不是', 'No', 'hand', LOOSE], [...DUNNO, 'hand', LOOSE]] };
+    n.usual = { kind: 'do', part: 'pump', pic: 'ear', why: ['hum.fill', '?hum.steam'], zh: ['做一杯咖啡，从头听到尾。声音会自己停，咖啡也正常吗？', '刚开机、补水和打蒸汽时响一阵，是正常的。'], en: ['Make a cup and listen from start to finish. Does the noise stop by itself, and is the coffee normal?', 'A spell of noise at switch-on, while refilling or with steam is normal.'],
+      to: [['yes', '会停，咖啡也正常', 'It stops, and the coffee is normal', 'solved', ['正常的抽水声，机器没有坏', 'normal pump noise, not a fault']], ['no', '一直响，或流得比以前小', 'It goes on, or less comes out', 'tank', null]] };
+    tries(n, [['tank', 'tank', 'tank', ['hum.tank'], ['水箱装满冷水，放平，压到底，再听一次。', '底部的进水口要对准机器上的接口。'], ['Fill the tank with cold water, set it level, push it all the way in and listen again.', 'The outlet at the bottom has to line up with the machine.']],
+      ['air', 'wand', 'purge', ['hum.air'], ['把蒸汽棒对准空杯，放热水或蒸汽，流得稳了就关。', '水和蒸汽很烫，手离远一点。水箱用干过以后，最需要做这一步。'], ['Point the wand into an empty cup and run hot water or steam. Close it once the flow is steady.', 'It is very hot, so keep your hands clear. This matters most after the tank has run dry.']],
+      ...(o.scale ? [['descale', 'boiler', 'descale', ['hum.scale'], ['很久没除垢，就除垢一次，再听。', '下面有完整步骤。最近刚做过，就选“还是很响”。'], ['If it has not been descaled for a long time, descale it once and listen again.', 'The full steps are below. If you did it recently, choose "Still loud".'], 'descale']] : [])], GOOD, STILL, ['worn', null]);
+    n.worn = { kind: 'ask', part: 'pump', pic: 'pump', why: ['hum.worn', ...(o.scale ? [] : ['hum.scale'])], zh: ['出水比以前小，或做一杯更慢吗？', '凭感觉就行，不用拆。'], en: ['Does less water come out, or does a cup take longer than before?', 'Go by feel. Nothing needs to come apart.'],
+      to: [['yes', '是', 'Yes', 'hand', WORN], ['no', '和以前一样', 'No, same as before', 'hand', o.scale ? ['固定水泵的软垫可能松了或老化。还能用，但要找时间送修', 'worn or loose pump mounts. You can still use it, but have it looked at'] : ['水垢或固定水泵的软垫。还能用，但请经销商或维修点检查', 'scale, or worn pump mounts. You can still use it, but have a dealer or service shop check it']], [...DUNNO, 'hand', WORN]] };
+    return { start: 'when', seen: ['pump', '声音从里面来', 'The noise is in here'], nodes: n };
+  }
+
   // What differs between machines, as each manual has it.
   const RINSE = [['粉碗和手柄先用热水冲热，擦干，再做一杯。', '手柄是凉的，水一碰到就降温，咖啡容易酸。'], ['Warm the basket and portafilter with hot water, wipe them dry and make a cup.', 'A cold portafilter cools the water, and the coffee turns sour.']];
   const STAY = [['空手柄装在机器上，跟机器一起热透，再做一杯。', '手柄是凉的，水一碰到就降温，咖啡容易酸。'], ['Leave the empty portafilter in the machine until both are hot, then make a cup.', 'A cold portafilter cools the water, and the coffee turns sour.']];
@@ -105,6 +142,9 @@
   for (const [id, [manual, o]] of Object.entries(MACHINES)) {
     const says = link => !!LINKS[link] && [].concat(manual).some(m => LINKS[link].at[m]), first = (...links) => links.find(says);
     Object.assign(o, { says, fine: first('noflow.coffee', 'noflow.grind', 'noflow.fine'), much: first('noflow.coffee', 'noflow.full', 'noflow.grind') || 'brew.much', holes: first('noflow.coffee', 'noflow.basket', 'noflow.dirt', 'brew.clog'), oils: first('noflow.oils', 'noflow.foil') });
+    const cold = F.flowOf(id, 'noheat').nodes, kb = A.kbFor(id);
+    Object.assign(o, { ready: cold.wait, scale: !!cold.scale, auto: ['bes500', 'bes880'].includes(id), mill: A.partsOf(A.modelOf(id)).includes('grinder'), entry: kb.some(e => e.id === 'grindnoise') });
+    F.add({ [id + '/lukewarm']: [manual, mild(o)], [id + '/noise']: [manual, loud(o)] });
     F.add({ [id + '/fast']: [manual, fast(o)], [id + '/slow']: [manual, slow(o)], [id + '/taste']: [manual, taste(o)] });
   }
   if (typeof module !== 'undefined') module.exports = F;

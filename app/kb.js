@@ -7,6 +7,8 @@
     bflow: ['Breville: No or little water from brew head', 'https://www.breville.com/en-au/support/article/ka0QU000002koGnYAI'],
     prime: ['Clive Coffee: Vibratory pump re-priming', 'https://support.clivecoffee.com/en/articles/16427374-espresso-tech-101-vibratory-pump-re-priming?hsLang=en'],
     noise: ['Seattle Coffee Gear: Loud pump', G + 'espresso-machine-pump-loud-noisy'],
+    milkhot: ['Clive Coffee: Milk not hot enough', 'https://clivecoffee.com/blogs/learn/milk-not-hot-enough-when-steaming-how-to-fix-it'],
+    hotter: ['Seattle Coffee Gear: Keeping espresso hot', 'https://www.seattlecoffeegear.com/blogs/scg-blog/brew-tip-some-like-it-hot'],
     leak: ['Seattle Coffee Gear: Group head leaks', G + 'espresso-machine-leaking-from-group-head'],
     bottom: ['Seattle Coffee Gear: Leaks from the bottom', G + 'espresso-machine-leaking-from-bottom'],
     gasket: ['Seattle Coffee Gear: Gasket and shower screen', G + 'replacing-group-gasket-shower-screen'],
