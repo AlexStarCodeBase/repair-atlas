@@ -208,7 +208,24 @@ details.all li.at{color:var(--ink);font-weight:700}
 <div id="out" aria-live="polite"></div>
 <details id="foot"><summary id="legals"></summary><p class="soft" id="note"></p></details><button type="button" class="text" id="wrong"></button>
 </div><p id="legal"></p></main>
-<script src="held.js"></script><script src="match.js"></script><script src="steps.js"></script><script src="pics.js"></script><script src="looks.js"></script><script src="kb.js"></script><script src="models.js"></script><script src="auto-models.js"></script><script src="pod-models.js"></script><script src="relations.js"></script><script src="flows.js"></script><script src="brew-flows.js"></script><script src="auto-flows.js"></script><script src="pod-flows.js"></script><script src="auto-pics.js"></script><script src="pod-pics.js"></script><script src="works.js"></script><script src="auto-works.js"></script><script src="pod-works.js"></script><script src="works-view.js"></script><script src="decide.js"></script><script src="decide-view.js"></script><script src="model.js"></script><script src="auto-model.js"></script><script src="pod-model.js"></script><script src="cars-kb.js"></script><script src="cars-more.js"></script><script src="cars-daily.js"></script><script src="cars-models.js"></script><script src="cars-flows.js"></script><script src="sorts.js"></script><script src="cars-works.js"></script><script src="cars-model.js"></script><script src="named.js"></script>
+<script>
+// If a file the answers or the danger checks need did not arrive, the page must not look as if it works: it says so and offers to load again.
+// The drawing, the small models and the extra pictures may be missing; the rest works without them.
+(function () {
+  var lost = false, SPARE = /vendor\/|(sense|says|trace|sorts|decide|[a-z]+-(pics|works|model)|(pod|auto|brew)-flows)\.js/;
+  addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'SCRIPT' && !SPARE.test(t.getAttribute('src') || '')) lost = true; }, true);
+  addEventListener('load', function () {
+    var out = document.getElementById('out'), zh = false; if (!lost && (window.claude || window.atlasState && out.textContent.trim())) return;
+    try { zh = localStorage.getItem('atlas-language') === 'zh'; } catch (e) { /* English then */ }
+    document.querySelectorAll('#ask, #foot, #wrong, #pop, #tools, #lang, #cats').forEach(function (n) { n.hidden = true; n.style.display = 'none'; });
+    var add = function (tag, text) { var n = document.createElement(tag); n.textContent = text; out.append(n); return n; }; out.textContent = ''; document.getElementById('msg').textContent = '';
+    add('h2', zh ? '网页没有完整打开' : 'The page did not load completely'); add('p', zh ? '有文件没有下载下来，现在给不出可靠的答案。检查网络，再重新打开。' : 'Some files did not arrive, so it cannot give reliable answers now. Check your connection and load it again.');
+    var b = add('button', zh ? '重新打开' : 'Load again'); b.type = 'button'; b.className = 'go'; b.id = 'again'; b.onclick = function () { location.reload(); };
+    add('p', zh ? '如果有冒烟、着火、触电、漏油，或者刹车不管用，先停下来，离开危险，需要时打急救或报警电话。' : 'If there is smoke, fire, a shock, a fuel leak, or brakes that do not work, stop using it, get clear, and call your local emergency number if needed.');
+  });
+})();
+</script>
+<script src="held.js"></script><script src="says.js"></script><script src="match.js"></script><script src="steps.js"></script><script src="pics.js"></script><script src="looks.js"></script><script src="kb.js"></script><script src="models.js"></script><script src="auto-models.js"></script><script src="pod-models.js"></script><script src="relations.js"></script><script src="flows.js"></script><script src="brew-flows.js"></script><script src="auto-flows.js"></script><script src="pod-flows.js"></script><script src="auto-pics.js"></script><script src="pod-pics.js"></script><script src="works.js"></script><script src="auto-works.js"></script><script src="pod-works.js"></script><script src="works-view.js"></script><script src="decide.js"></script><script src="decide-view.js"></script><script src="model.js"></script><script src="auto-model.js"></script><script src="pod-model.js"></script><script src="cars-kb.js"></script><script src="cars-more.js"></script><script src="cars-daily.js"></script><script src="cars-models.js"></script><script src="cars-flows.js"></script><script src="sorts.js"></script><script src="cars-works.js"></script><script src="cars-model.js"></script><script src="named.js"></script>
 <script src="risk.js"></script><script src="sense.js"></script><script src="trace.js"></script>
 <script src="vendor/three.min.js"></script>
 <script src="vendor/OrbitControls.js"></script>

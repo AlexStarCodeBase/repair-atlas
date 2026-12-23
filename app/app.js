@@ -61,7 +61,7 @@
       swap: '换型号', anyt: '通用机型', specst: '常用规格', other2: '换一个问题', nextdo: '做好了，下一步', tagl: '标注', tagv: ['引线', '编号', '隐藏'], likely: '最可能的原因', allst: '看全部步骤', stepn: (i, n) => `第 ${i} 步，共 ${n} 步`,
       which: '你说的是哪一种？', maybe: '你是不是想问这个？', whicht: '这个说法对应好几种情况，选最像的一个。', whichl: '没有找到完全一样的说法，下面的意思最接近。都不像的话，换个说法或联网查找。', crosst: { coffee: '这像是咖啡机的问题', car: '这像是汽车的问题' },
       guess: '猜你想问的是这些', guesst: '没有找到完全对得上的答案，下面是最接近的猜测。先看看哪个像，再动手。', nothing: '没有找到相关的内容', nothingt: '可以加上零件和现象，例如“水泵不响”。也可以先看看这些常见问题，或联网查找。', crossg: { coffee: '“咖啡机”里也有接近的', car: '“汽车”里也有接近的' },
-      foldq: '有危险或有人受伤？点这里', injury: '有人受伤或叫不醒', injuryq: '是哪一种？', injuries: [['触电，手松不开', 'shock'], ['叫不醒、没有呼吸、触电倒下', 'out'], ['在流血', 'bleed'], ['烫伤', 'burn'], ['误吞、溅到眼睛', 'poison']], unlike: '都不是，看看可能的故障',
+      foldq: '有危险或有人受伤？点这里', injury: '有人受伤或叫不醒', injuryq: '是哪一种？', injuries: [['触电，手松不开', 'shock'], ['叫不醒、没有呼吸、触电倒下', 'out'], ['在流血', 'bleed'], ['烫伤', 'burn'], ['误吞、溅到眼睛', 'poison']], unlike: '都不是，看看可能的故障', like: '这是按你说的话猜的。不对的话，点这里继续：', notlike: '不是这种情况',
       aid: {
         shock: ['有人被电住、手松不开：先不要碰 TA', '电流会传到碰 TA 的人身上。马上拨打 911 或当地急救电话，或叫旁边的人打。旁边的人去配电箱断开这一路电源。断不了电：站在干的地方，用干的木头、塑料或硬纸板把电线或机器从 TA 身边推开。遇到高压线、充电桩或地上有水：不要靠近，等救援人员断电。离开电源后：看有没有正常呼吸。没有呼吸，或只是偶尔喘一下：在胸口正中用力、快速按压，一直按到急救人员接手。不要碰烧伤的地方。人醒着也要去医院检查。', [['CDC: electrical hazards', 'https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html'], ['Mayo Clinic: electrical shock', 'https://www.mayoclinic.org/first-aid/first-aid-electrical-shock/basics/art-20056695']]],
         out: ['有人叫不醒或倒下：立即拨打 911', '在美国拨打 911，其他地方拨打当地急救电话，照接线员说的做。先看你自己安不安全。可能触电：先别碰人。能安全断电就先断电，人离开电源之后才能碰。可能是废气中毒：自己先到外面空气新鲜的地方，告诉接线员里面有人。不要为了救人进入或留在有废气的车库或车里。没有呼吸，或只是偶尔喘一下：在胸口正中用力、快速按压，一直按到急救人员接手。旁边有除颤器（AED）就打开，照它的语音做。还有正常呼吸：让人侧躺，看着呼吸，等急救人员来。可能摔伤了头、颈或背：不要移动，保持原来的姿势。', [['Mayo Clinic: electrical shock', 'https://www.mayoclinic.org/first-aid/first-aid-electrical-shock/basics/art-20056695'], ['American Heart Association: CPR', 'https://www.heart.org/en/news/2026/06/01/when-is-the-right-time-to-perform-cpr'], ['CPSC: carbon monoxide', 'https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers'], ['American Red Cross: unresponsive but breathing', 'https://www.redcross.org/take-a-class/resources/learn-first-aid/unresponsive-and-breathing-person']]],
@@ -86,7 +86,7 @@
       swap: 'Change model', anyt: 'Any model', specst: 'Common specs', other2: 'Different problem', nextdo: 'Done, next step', tagl: 'Labels', tagv: ['Lines', 'Numbers', 'Off'], likely: 'Most likely cause', allst: 'See all steps', stepn: (i, n) => `Step ${i} of ${n}`,
       which: 'Which one sounds right?', maybe: 'Is this what you mean?', whicht: 'That can mean several things. Pick the closest one.', whichl: 'We found no exact match. These are the closest in meaning. If none fits, try other words or search the web.', crosst: { coffee: 'This sounds like a coffee machine problem', car: 'This sounds like a car problem' },
       guess: 'Our best guesses', guesst: 'Nothing matches exactly. These are the closest guesses, so check that one fits before you act on it.', nothing: 'Nothing related found', nothingt: 'Try naming the part and what it does, such as "pump makes no sound". You can also look at these common problems, or search the web.', crossg: { coffee: 'Close matches in Coffee machines', car: 'Close matches in Cars' },
-      foldq: 'Danger, or someone hurt? Click here', injury: 'Someone is hurt or will not wake up', injuryq: 'Which one is it?', injuries: [['Being shocked and cannot let go', 'shock'], ['Will not wake up, not breathing, or collapsed after a shock', 'out'], ['Bleeding', 'bleed'], ['Burned', 'burn'], ['Swallowed something, or something in the eyes', 'poison']], unlike: 'None of these. Show possible faults',
+      foldq: 'Danger, or someone hurt? Click here', injury: 'Someone is hurt or will not wake up', injuryq: 'Which one is it?', injuries: [['Being shocked and cannot let go', 'shock'], ['Will not wake up, not breathing, or collapsed after a shock', 'out'], ['Bleeding', 'bleed'], ['Burned', 'burn'], ['Swallowed something, or something in the eyes', 'poison']], unlike: 'None of these. Show possible faults', like: 'This is a guess from your words. If it is wrong, go on here:', notlike: 'That is not it',
       aid: {
         shock: ['Someone is held by the current: do not touch them', 'The current can pass through them into you. Call 911 or your local emergency number now, or have someone else call. Someone nearby should switch that circuit off at the breaker panel. If the power cannot be cut: stand somewhere dry and push the cord or machine away from them with dry wood, plastic or cardboard. High-voltage lines, a car charging station or water on the ground: stay back until rescuers have cut the power. Once they are clear: check for normal breathing. Not breathing, or only gasping: push hard and fast in the center of the chest until help takes over. Do not touch burns. See a doctor even if they seem fine.', [['CDC: electrical hazards', 'https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html'], ['Mayo Clinic: electrical shock', 'https://www.mayoclinic.org/first-aid/first-aid-electrical-shock/basics/art-20056695']]],
         out: ['Someone collapsed or will not wake up: call 911 now', 'Outside the US, call your local emergency number. Do what the dispatcher says. Check that you are safe first. If it could be an electric shock: do not touch the person yet. Cut the power first if you can do it safely, and touch them only once they are clear of it. If it could be exhaust poisoning: get yourself out into fresh air and tell the dispatcher someone is inside. Do not go into or stay in a garage or car full of fumes to move them. Not breathing, or only gasping: push hard and fast in the center of the chest, and do not stop until help takes over. If there is a defibrillator (AED), turn it on and follow its voice. Breathing normally: roll them onto their side, watch their breathing and wait for help. If the head, neck or back may be hurt: do not move them.', [['Mayo Clinic: electrical shock', 'https://www.mayoclinic.org/first-aid/first-aid-electrical-shock/basics/art-20056695'], ['American Heart Association: CPR', 'https://www.heart.org/en/news/2026/06/01/when-is-the-right-time-to-perform-cpr'], ['CPSC: carbon monoxide', 'https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers'], ['American Red Cross: unresponsive but breathing', 'https://www.redcross.org/take-a-class/resources/learn-first-aid/unresponsive-and-breathing-person']]],
@@ -121,16 +121,22 @@
   const t = k => { const own = P().text[st.lang][k], all = T[st.lang][k]; return own && all && own.constructor === Object ? { ...all, ...own } : own ?? all; }, li = () => st.lang === 'zh' ? 0 : 1, pn = id => A().PARTS[id][li()], KB = () => A().kbFor(st.model), mod = () => A().modelOf(st.model), entry = () => KB().find(e => e.id === st.id);
   // Every way to an answer asks this first: search, parts, lists, back and the web lookup. True = the warning is on screen instead.
   const APIS = Object.fromEntries(Object.entries(PACKS).map(([c, p]) => [c, p.api]));
-  function stopped() {
-    commit(); const r = window.AtlasRisk.check(st.q, st.cat, APIS), hurt = M.hurt(M.plain(st.q)); if (!r && !hurt) return false;
+  // note = something added on the way through a check: only the rules may end a check that is under way.
+  function stopped(note) {
+    commit(); const r = window.AtlasRisk.check(st.q, st.cat, APIS), hurt = M.hurt(M.plain(st.q)), like = !r && !hurt && !note && st.cleared !== st.q ? likely(st.q) : null; if (!r && !hurt && !like) return false;
     if (st.auto) { st.part = null; st.auto = false; }
+    if (like) { halt(...like); st.like = true; return true; }
     if (r) halt(r.from, r.kind); else { halt(st.cat, null); st.view = 'none'; }
     return true;
   }
   // The small model (sense.js) only brings the danger choices forward. Without it, or if it fails, the page works by the rules alone.
-  const sensed = q => { try { return !!window.AtlasSense && window.AtlasSense.wary(q); } catch (e) { return false; } };
+  const bare = q => { const p = M.plain(q), t = M.tailpipe(p); return t === p ? q : t; };
+  const sensed = q => { try { return !!window.AtlasSense && window.AtlasSense.wary(bare(q), st.cat); } catch (e) { return false; } };
+  const dangerous = q => { try { return window.AtlasSense && q.trim() ? window.AtlasSense.score(bare(q), st.cat) : 0; } catch (e) { return NaN; } };
+  // When it is sure which danger is meant, that warning opens as a guess, and one press sets it aside. Returns what halt() needs, or null.
+  const AID = ['burn', 'poison', 'out', 'bleed'], likely = q => { try { const k = window.AtlasSense ? window.AtlasSense.kind(bare(q), st.cat) : null; return !k ? null : k === 'gen' || k === 'wet' && st.cat === 'car' ? [st.cat, null] : k === 'wet' ? ['coffee', k] : AID.includes(k) ? [st.cat, 'aid-' + k] : ['car', k]; } catch (e) { return null; } };
   // Danger ends everything else. What was seen so far is kept only as text for a technician, never to carry on from.
-  function halt(from, kind) { const log = st.id && inStep() ? { text: record(true), lang: st.lang } : null; stopWeb(); Object.assign(st, { view: 'danger', from, kind, log, hits: [], alt: null, id: null, wary: false, misfit: null }, fresh()); }
+  function halt(from, kind) { const log = st.id && inStep() ? { text: record(true), lang: st.lang } : null; stopWeb(); Object.assign(st, { view: 'danger', from, kind, log, like: false, hits: [], alt: null, id: null, wary: false, misfit: null }, fresh()); }
   const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props || {}); n.append(...kids.filter(k => k != null)); return n; };
   const no = id => partsOf(mod()).indexOf(id) + 1, circle = n => el('span', { className: 'no', textContent: n || '–', ariaHidden: 'true' }), inStep = () => ['entry', 'solved', 'hand'].includes(st.view), narrow = matchMedia('(max-width:980px)'), low = matchMedia('(max-width:980px),(max-height:900px)'); // low: the cause goes below the step, so the step itself is in sight
   const G = window.AtlasSteps, X = window.AtlasPics, F = window.AtlasFlows, L = window.AtlasLooks, flow = () => st.id ? F.flowOf(st.model, st.id) : null, guided = () => inStep() && flow();
@@ -232,16 +238,16 @@
     let r = search(st.q, st.part, KB()), near = A().misfit ? A().misfit(st.q, st.model) : null; if (asis === 'keep' && near && near[5]) near = null; st.alt = null; st.loose = !!r.loose;
     // The question is about something this model does not have. Say so instead of guessing, and offer only what still fits the other words.
     // A question that names another kind of machine altogether (sixth item set) goes this way even when its words fit an answer here.
-    st.misfit = !r.hurt && (!r.hits.length || r.loose || near && near[5]) ? near : null;
+    st.misfit = !r.hurt && (!r.hits.length || r.loose || r.told || near && near[5]) ? near : null;
     st.wary = false; if (st.misfit) { if (!inStep()) keepView(0); Object.assign(st, fresh(), { id: null, hurt: false, loose: false, view: 'guess', hits: st.misfit[4] }); return; }
     // Nothing solid here: the question may belong to the other section.
     const open = !r.hits.length || r.loose;
     // The question names a part that only this section has, such as the engine: stay here.
     const named = M.read(st.q).set, has = p => Object.values(p.api.PARTS).some(n => [...M.read(n.join(' ')).set].some(x => /[A-Z]/.test(x) && named.has(x)));
-    const ours = PACKS[st.cat].api.OWN && PACKS[st.cat].api.OWN.test(M.plain(st.q)) || has(PACKS[st.cat]) && !Object.keys(PACKS).some(c => c !== st.cat && has(PACKS[c]));
+    const mineOnly = PACKS[st.cat].api.OWN && PACKS[st.cat].api.OWN.test(M.plain(st.q)) || has(PACKS[st.cat]) && !Object.keys(PACKS).some(c => c !== st.cat && has(PACKS[c]));
     for (const c in PACKS) if (c !== st.cat) {
       const o = PACKS[c].api.search(st.q, null, PACKS[c].api.kbFor(''));
-      const solid = o.hits.length && !o.loose;
+      const solid = o.hits.length && !o.loose, ours = mineOnly || r.like >= .45 && r.like >= (o.like || 0);   // said in almost these words about this section
       // Both sections answer, but the other one fits far better (a headlight asked about in the coffee section).
       if (!open && solid && !ours && o.hits[0].score >= 2 * r.hits[0].score) { st.alt = { cat: c, solid: true, ids: o.hits.slice(0, 3).map(h => h.e.id) }; r = { hits: [] }; break; }
       const near = solid ? o.hits : o.guess && o.guess.length ? o.guess : o.hits, mine = (r.hits[0] || (r.guess || [])[0] || { score: 0 }).score;
@@ -262,9 +268,9 @@
     const lead = st.view === 'choose' && !st.loose && F.flowOf(st.model, st.hits[0]), said = id => M.shared(st.q, KB().find(e => e.id === id), A().PARTS);
     if (lead && F.SORTS[st.hits[0]] && st.hits.slice(1).every(id => F.SORTS[st.hits[0]].includes(id) && said(id).every(w => said(st.hits[0]).includes(w)))) st.view = 'entry';
     st.untold = ['entry', 'choose'].includes(st.view) && !!st.q.trim() && (M.untold(st.q, r.hits.slice(0, 3).map(h => h.e)) || sensed(st.q));
-    // A pedal and the car's speed in one question, or the words of an accident: close to a danger, so rule that out before opening an answer.
+    // A pedal and the car's speed in one question, the words of an accident, or a high score from the model: close to a danger, so rule that out before opening an answer.
     if ((st.view === 'guess' || st.view === 'choose' && st.loose) && sensed(st.q)) st.wary = true;
-    if (['entry', 'choose', 'guess'].includes(st.view) && (M.uneasy(st.q) || A().unsure && A().unsure(st.q))) { st.wary = true; if (st.view === 'entry') { st.view = 'choose'; st.hits = st.hits.slice(0, 3); } }
+    if (['entry', 'choose', 'guess'].includes(st.view) && (M.uneasy(st.q) || A().unsure && A().unsure(st.q) || st.cleared !== st.q && dangerous(st.q) >= .3)) { st.wary = true; if (st.view === 'entry') { st.view = 'choose'; st.hits = st.hits.slice(0, 3); } }
     if (st.view === 'entry') { st.id = st.hits[0]; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } }
   }
   function switchTo(c, id) { commit(); const q = st.q; if (c !== st.cat) { setCat(c); $('q').value = st.q = q; } setModel(id); $('scroll').scrollTop = 0; }
@@ -335,7 +341,7 @@
   function take() {
     const s = st.draft.trim(), q = st.q; st.draft = ''; if (!s) return false;
     for (const x of [[q, ...st.notes, s].filter(w => w.trim()).join('\n'), s]) {
-      st.q = x; if (!stopped()) continue;
+      st.q = x; if (!stopped(true)) continue;
       stopWeb(); $('q').value = x; return true;
     }
     st.q = q; if (!st.notes.includes(s)) st.notes.push(s); return false;
@@ -475,7 +481,7 @@
   const firstBox = small => el('div', { className: small ? 'first small' + (sensed(st.q) ? '' : ' line') : 'first' }, el('p', { textContent: t('firstq') }), el('div', { className: 'chips' }, ...[...(small ? [] : [[t('injury'), 'injury']]), ...t('first')].map(([name, kind]) => btn(name, () => { halt(st.cat, kind); showStop(); }))));
   // On an ordinary question the same choices fold into one line. CALM is well below the score at which the model calls a question a danger;
   // without the model they stay open.
-  const CALM = .1, calm = q => { try { return !!window.AtlasSense && !!q.trim() && window.AtlasSense.score(q) < CALM; } catch (e) { return false; } };
+  const CALM = .03, calm = q => !!window.AtlasSense && !!q.trim() && dangerous(q) < CALM;
   const foldBox = () => calm(st.q) ? el('details', { className: 'every folded' }, el('summary', { textContent: t('foldq') }), firstBox()) : firstBox();
   // Things worth having but not needed to act go behind one line. What was opened stays open while the page is used.
   const opened = {};
@@ -519,7 +525,9 @@
     if (every && ['list', 'choose', 'guess', 'none', 'need'].includes(st.view)) return o.append(problems());
     if (st.view === 'danger') {
       if (st.kind === 'injury') return o.append(el('div', { className: 'warn', role: 'alert' }, el('h2', { textContent: t('injuryq') }), el('div', { className: 'chips' }, ...t('injuries').map(([name, k]) => btn(name, () => { st.kind = 'aid-' + k; showStop(); })))));
-      const aid = /^aid-/.test(st.kind || '') && st.kind.slice(4); o.append(...(aid ? [aidBox('', aid)] : M.hurt(M.plain(st.q)) === 'shock' ? [aidBox(st.q)] : [aidBox(st.q), warnBox(st.from, st.kind)]).filter(Boolean)); if (st.log) o.append(el('details', { className: 'all rest' }, el('summary', { textContent: t('x').note }), el('div', { className: 'ans', textContent: st.log.text }))); return;
+      const aid = /^aid-/.test(st.kind || '') && st.kind.slice(4); o.append(...(aid ? [aidBox('', aid)] : M.hurt(M.plain(st.q)) === 'shock' ? [aidBox(st.q)] : [aidBox(st.q), warnBox(st.from, st.kind)]).filter(Boolean)); if (st.log) o.append(el('details', { className: 'all rest' }, el('summary', { textContent: t('x').note }), el('div', { className: 'ans', textContent: st.log.text })));
+      if (st.like) o.append(el('div', { className: 'chips unlike' }, el('p', { className: 'soft', textContent: t('like') }), btn(t('notlike'), () => { st.cleared = st.q; lookup(); draw(); $('scroll').scrollTop = 0; })));
+      return;
     }
     if (st.view === 'decide') return drawDecide(o);
     if (st.view === 'none' && aidBox(st.q)) return o.append(aidBox(st.q));
@@ -638,7 +646,10 @@
     } catch (x) { if (me === run) fallback('weberr'); }
   }
 
+  // The search learns its sentences while the page is idle, so that the first question does not wait for it (match.js, likely).
+  let warming = 0; const warm = () => { clearTimeout(warming); warming = setTimeout(() => (window.requestIdleCallback || setTimeout)(() => { try { M.likely('', KB(), A().PARTS); } catch (e) { /* the search does it then */ } }), 600); };
   function draw() {
+    warm();
     // Steps, or a part outside what is shown alone, bring the whole machine back.
     if (alone && (inStep() || (alone.key === 'part' ? !st.part : st.part && !alone.ids.includes(st.part)))) endSolo();
     document.documentElement.lang = st.lang === 'zh' ? 'zh-CN' : 'en';

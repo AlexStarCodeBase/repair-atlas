@@ -1,0 +1,77 @@
+# Everyday questions that measure the search. Never add one of these to app/says.js. section|answer|question
+coffee|noflow|灯都正常，就是没有咖啡下来
+coffee|airlock|pump runs on and on but the tank never empties
+coffee|noise|泵突然响得厉害
+coffee|gasketleak|water runs out the sides of the portafilter
+coffee|lock|the portafilter is realy hard to turn
+coffee|fast|出液太快，咖啡没味儿
+coffee|slow|it takes ages to fill one espresso cup
+coffee|channel|只从一个嘴出咖啡
+coffee|dial|how much coffee goes in the double basket
+coffee|cupgrounds|咖啡喝到最后都是渣
+coffee|froth|milk foam looks like dish soap
+coffee|water|水箱发霉怎么洗
+coffee|taste|espresso tastes burnt and bitter
+coffee|lowp|萃取压力太低
+coffee|steam|steam wand has no presure
+coffee|wanddrip|蒸汽棒关紧了还滴水
+coffee|noheat|heater isnt working, water is cold
+coffee|lukewarm|咖啡温度不够高
+coffee|nopower|my espresso machine wont switch on
+coffee|trip|每次加热都跳闸
+coffee|traywater|drip tray gets full after one coffee
+coffee|groupdrip|出水口停了以后还滴水
+coffee|wetpuck|coffee puck comes out all watery
+coffee|under|早上看见机器下面有水
+coffee|sensor|tank is full but the light says empty
+coffee|descale|水垢怎么去掉
+coffee|buttons|panel lights keep flashing and it wont respond
+coffee|screen|冲煮头的网怎么清洗
+car|nostart|车子今天启动不起来
+car|jump|which terminal do jumper cables go on first
+car|battlight|开车时电瓶灯突然亮了
+car|mil|engine light came on after getting gas
+car|oilcheck|机油怎么加，加到哪条线
+car|overheat|temperature gauge keeps going up in traffic
+car|coolantlow|防冻液快没了
+car|tpms|tire presure light wont turn off
+car|flat|车胎瘪了
+car|tread|when do tires need to be replaced
+car|vibration|高速方向盘抖得厉害
+car|pull|car keeps pulling left
+car|brakenoise|刹车时候吱嘎吱嘎的
+car|wipers|wipers leave a blury film
+car|washer|喷水壶不出水
+car|taillight|turn signal clicks realy fast
+car|fuse|车里的插座都没电了
+car|key|my key remote only works up close
+car|acwarm|空调打到最低还是不冷
+car|cabinfilter|hardly any air from the ac vents
+car|foggy|冬天开车玻璃全是雾气
+car|leaks|theres an oil stain where i park
+car|enginenoise|发动机有咔哒咔哒的声音
+car|thirsty|im filling up way more often than before
+car|hoodopen|引擎盖怎么打开
+car|lockedin|left my keys in the car and its locked
+car|window|车窗降下去升不上来
+car|doors|the rear hatch wont open
+car|heater|暖风吹出来是冷的
+car|drain|battery is dead again after a couple days
+car|weak|车加速没力
+car|gearbox|car jerks when shifting gears
+car|chip|前挡风玻璃被石子打裂了
+car|phone|my iphone wont connect to the car
+car|camera|倒车影像黑屏
+car|bump|loud thump going over speed bumps
+car|alarm|防盗报警自己响
+car|service|how do i clear the maintenance reminder
+car|beep|车子不停地发出滴滴声
+car|steering|steering got realy stiff
+car|smell|空调之外车里也有怪味
+car|alllights|every light on my dashboard is on
+car|paint|车门上有划痕怎么处理
+car|smog|my car failed inspection for emissions
+car|gauges|车速表指针不走
+car|doorclose|my door doesnt close properly anymore
+car|remotestart|遥控启动没有反应
+car|glovebox|glove compartment is jammed

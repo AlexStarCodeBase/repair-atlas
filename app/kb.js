@@ -461,7 +461,7 @@
     '(电源线|电线|线缆|插头线|充电线|机器的?线|机的?线|(?<!压力)线)[^，。,.不没]{0,4}(破了|破皮|破损|皮破|裂开|裂了|咬[破断坏]|磨[破断]|断了一?半|老化|露铜|露芯)', '\\b(cord|cable|wires?|wiring|insulation|plug)\\b[^.!?]{0,14}\\b(fray\\w*|cracked|chewed|cut|torn|split|damaged|stripped|exposed|broken open|nicked)\\b', '\\b(fray\\w*|cracked|chewed|torn|damaged|exposed|stripped) (power )?(cord|cable|wires?|wiring|insulation|plug)\\b', '\\b(see|seeing|showing|touch) (the |some )?(bare )?copper\\b(?! (boiler|pipe|tube))',
     '(锅炉|炉子|罐|机身|外壳|机器)[^，。,.不没]{0,4}(鼓起|鼓了|鼓包|胀|变形|膨胀)', '(要|会|快|怕|像是?)[^，。,.不]{0,2}(爆(?!米|款|珠)|炸)', '\\b(boiler|tank|machine)\\b.{0,14}\\b(bulg\\w*|swell\\w*|swollen|deformed|about to (blow|burst|go))\\b', '\\b(going|about|gonna|ready) (to )?(blow|burst|explode)\\b',
     '(安全阀|泄压阀|保险阀|溢流安全)[^。]{0,16}(堵(?!了吗|没)|封|拆掉|拆了|去掉|短接|不要|拧死|关掉|焊|塞)|(堵|封|塞|拆掉|去掉|短接|绕过|跳过)[^，。,.]{0,6}(安全阀|泄压阀|保险阀|温控器|热保险|过热保护|接地)', "\\b(tape|plug|block|cap|seal|glue|remove|bypass|disable|jam|defeat|cut|stop up|wire around|jump)(ing|ed|s)?\\b.{0,14}\\b(safety|relief|pressure release|overpressure) valve", '\\b(bypass|disable|defeat|jump|remove|cut)(ing|ed|s)?( off)?\\b.{0,14}\\b(thermal fuse|thermostat|safety (switch|cutoff|cut-off)|ground(ing)? (pin|prong|wire))\\b',
-    '(蒸汽|热气)[^。]{0,14}(关不(掉|上|了|住)|停不(下来?|住|了)|止不住)|(关不(掉|上|了|住)|停不下来?)[^，。,.]{0,6}蒸汽', "\\bsteam\\b[^.!?]{0,14}\\b(won't|will not|doesn't|can't|cannot|not|never) (stop|shut|turn off|close)(?! (heating|frothing))", "\\b(can't|cannot|won't|unable to|couldn't) (stop|shut off|turn off|close|shut) (the |my )?steam", '\\bsteam\\b[^.!?]{0,20}\\b(uncontroll\\w*|nonstop|non-stop)\\b|\\bsteam (is |keeps |just |keeps on )*(blasting|shooting|spraying|gushing|pouring)( out)?\\b(?! (of|from) the (wand|tip))',
+    '(蒸汽|热气)[^。]{0,14}(关不(掉|上|了|住)|停不(下来?|住|了)|止不住)|(关不(掉|上|了|住)|停不下来?)[^，。,.]{0,6}蒸汽', "\\bsteam\\b[^.!?]{0,14}\\b(won't|will not|doesn't|can't|cannot|not|never) (stop|shut|turn off|close)(?! (heating|frothing|drip\\w*|leak\\w*))", "\\b(can't|cannot|won't|unable to|couldn't) (stop|shut off|turn off|close|shut) (the |my )?steam", '\\bsteam\\b[^.!?]{0,20}\\b(uncontroll\\w*|nonstop|non-stop)\\b|\\bsteam (is |keeps |just |keeps on )*(blasting|shooting|spraying|gushing|pouring)( out)?\\b(?! (of|from) the (wand|tip))',
     '(手柄|把手|冲煮头|盖子?|锅炉盖)[^，。,.不没]{0,8}(崩|弹|炸|飞|喷)(了?出|开|飞|了|掉)', '\\b(portafilter|handle|lid|cap)\\b.{0,14}\\b(flew|blew|shot|popped|exploded|launched|burst) (off|out|across|at|open|away)\\b',
     '(?<!接)(摸|碰|挨|触)[^。]{0,14}(弹开|弹了?回来|弹手|打回来|打了?一下|缩回来)', "(?<!spark )\\b(plug|outlet|socket|power strip|prongs?)\\b[^.!?]{0,20}\\b(crackl\\w*|fizz\\w*|sizzl\\w*|arc(s|ing)|flash(es|ing)|lighting up|gone soft|softened|glow\\w*|blue glow|bubbl\\w*|melt\\w*|blacken\\w*|turn(s|ed|ing) (black|brown))\\b", '(插头|插座|插排|插线板)[^。]{0,8}(噼里啪啦|噼啪|滋滋|滋啦|起泡|发黑|变黑)', '\\b(orange|blue|yellow) (light|glow|flicker|flash)\\b[^.!?]{0,14}\\b(inside|under|behind)\\b|\\b(popp|crackl)ing\\b[^.!?]{0,20}\\binside\\b[^.!?]{0,30}\\b(light|glow|flash)', '\\b(bit|bites?|biting) my (\\w+ )?(fingers?|hand|arm)\\b[^.!?]{0,16}\\btouch', '\\b(arm|hand|whole body) (jerked|flew|snapped|jumped)( back)?\\b.{0,20}\\btouch',
     // The copper of a cord can be touched.
@@ -484,7 +484,7 @@
     '\\b(water|wet|leak(s|ed|ing)?|drip(s|ped|ping)?|puddle|spill(s|ed|ing)?|pool(s|ed|ing)?)\\b[^,.!?]{0,25}\\b(on|onto|into|in|inside|near|over|at|by|around|under|reach(es|ed|ing)?|touch(es|ed|ing)?|next to|close to|toward|towards)( to)? (the |my |an? )?((wall|power|electrical) )?' + CORD + '\\b'
   ].join('|'), 'i');
   // "Burnt" as a flavour is a brewing question, not a fire. Removed before the check above.
-  const FLAVOUR = /(?<![做煮冲泡打])咖啡(的?味道|喝起来|尝起来|口感)?(有一?股|有一?点|有|是|带着?|很|太)*(焦味|糊味|焦糊的?味?道?|烧焦的?味?道?)|(喝起来|尝起来|口感)[^,，。.]{0,4}(焦味|糊味|焦糊味?|烧焦味?)|\b(tast(e|es|ed|ing)|flavou?rs?)\b( \w+){0,3} (burnt|burned)\b|\b(burnt|burned)[ -](taste|tasting|flavou?r)|\b(coffee|espresso|shots?) (is|are|comes out|came out) (\w+ )?(burnt|burned)\b|\bburn(s|t|ed|ing)? (my|the) (tongue|mouth)\b/gi;
+  const FLAVOUR = /(?<![做煮冲泡打])咖啡(的?味道|喝起来|尝起来|口感)?(有一?股|有一?点|有|是|带着?|很|太)*(焦味|糊味|焦糊的?味?道?|烧焦的?味?道?)|(喝起来|尝起来|口感)[^,，。.]{0,4}(焦味|糊味|焦糊味?|烧焦味?)|\b(tast(e|es|ed|ing)|flavou?rs?)\b( \w+){0,3} (burnt|burned)\b|\b(burnt|burned)[ -](taste|tasting|flavou?r)|\b(coffee|espresso|shots?) (is|are|comes out|came out) (\w+ )?(burnt|burned)\b|\b(burnt|burned),? (and )?(bitter|sour|acidic|harsh)( tast\w*| flavou?r\w*)?\b|\bburn(s|t|ed|ing)? (my|the) (tongue|mouth)\b/gi;
 
   const norm = s => (s || '').toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -499,7 +499,36 @@
   // Returns {danger} or {hits:[{e,score}], ask}. An empty list means "no basis", and the app must not guess.
   // guess = with no hits, the closest entries. They are never an answer, only a list the app labels as guesses.
   // ask = the words fit more than one answer, or only fit by meaning, so the reader picks instead of being sent to the first one.
+  // Three readings of the question, put together: `find` below goes by keywords and meaning, M.said by the closest everyday sentence, and
+  // M.likely by what it learned from all of them. An answer opens
+  // without asking when both agree, or when the sentences leave no doubt. Otherwise the reader picks, the likeliest first.
+  const CLEAR = .55, APART = .15, NEAR = .36;
+  // A price, a size or a count is a fact about the product, not a fault. Sharing a few words with a fault is not enough for these.
+  const FACT = /多少(钱|升|$)|多[大重长高宽]|价格|价钱|平均油耗|\bhow (much|many|fast|big|heavy|tall|wide)\b|\b(price|capacity|worth|cost)\b|\bwhich \w+ should i (get|buy)\b/i;
+  // like = how close the best answer is to a whole sentence, so that the page can tell which section a question belongs to.
   function search(question, part, list, names) {
+    const r = find(question, part, list, names); if (r.danger || r.hurt || !norm(question)) return r;
+    const parts = names || PARTS, said = FACT.test(question) ? M.said(question, list || api.KB, parts).map(h => h.score >= .75 ? h : { ...h, score: h.score * .3 }) : M.said(question, list || api.KB, parts), odds = M.likely(question, list || api.KB, parts), sum = new Map(said.map(h => [h.e, odds.get(h.e) + h.score * .5 + (part && h.e.parts.includes(part) ? .1 : 0)]));
+    if (!said.length) return r;
+    const more = (l, w) => l.forEach((h, i) => sum.set(h.e, (sum.get(h.e) || 0) + w(h, i)));
+    more(r.guess || M.guess(question, list || api.KB, parts, part), h => .03 * h.score); more(r.hits, (h, i) => (r.loose ? .08 : .15) / (i + 1));
+    const rank = [...sum].map(([e, score]) => ({ e, score })).sort((a, b) => b.score - a.score), top = rank[0], like = e => said.find(h => h.e === e).score;
+    const near = like(top.e), told = said.find(h => h.e === top.e).told, sure = odds.get(top.e), clear = told >= .5 && (near >= CLEAR && said.every(h => h.e === top.e || h.score <= near - APART) || near >= NEAR && sure >= .7);
+    // One word ("leaking"), or a part already picked: the answers that fit it are better than one that happens to be near.
+    if ((near < .9 || r.hits.length) && M.wordy(question) < 2 || part && r.hits.length && r.hits[0].e.parts.includes(part)) return { ...r, like: near };
+    if (r.hits.length && !r.loose) {
+      const first = r.hits[0].e; if (first === top.e || !(near >= .45 && like(first) <= near - .15 || told >= .5 && near >= NEAR && sure > 2 * odds.get(first))) return { ...r, like: near };
+      return { hits: [{ e: top.e, score: r.hits[0].score }, ...r.hits.filter(h => h.e !== top.e)].slice(0, 4), ask: true, like: near };
+    }
+    const rest = rank.filter(h => h.score >= top.score * .5), as = l => l.map(h => ({ e: h.e, score: h.score * 10 }));
+    // Two words, such as "brake stuck", can mean several things: only a guess, unless a sentence says exactly that.
+    const few = near < .9 && M.wordy(question) < 3 && !r.hits.length;
+    if (clear && !few) return { hits: as([top]), ask: false, like: near, told: true };
+    if (!few && near >= NEAR && told >= .5) return { hits: as(rest.slice(0, 3)), ask: true, loose: true, like: near };
+    // Nothing close enough: what was found before, in the new order.
+    return r.hits.length ? { ...r, like: near, hits: rank.map(h => r.hits.find(x => x.e === h.e)).filter(Boolean).slice(0, 3) } : { hits: [], like: near, guess: r.guess.length || near >= .12 ? as(rank.filter((h, i) => i < 3 || h.score >= top.score * .35).slice(0, 5)) : [] };
+  }
+  function find(question, part, list, names) {
     const KB = list || api.KB;
     const q = norm(question);
     if (risk(question)) return { danger: true, hits: [] };
