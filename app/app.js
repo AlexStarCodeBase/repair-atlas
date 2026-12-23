@@ -110,7 +110,7 @@
   // What stands in the question box is a draft. It becomes the question only here, when the reader does something with it, and every
   // such path then goes through stopped() before anything is shown or sent.
   const commit = () => { if (!$('ask').hidden) st.q = $('q').value; };
-  const kept = {}, M = window.AtlasMatch, P = () => PACKS[st.cat], A = () => P().api, partsOf = m => A().partsOf(m), search = (...a) => A().search(...a);
+  const kept = {}, M = window.AtlasMatch, N = window.AtlasNamed, P = () => PACKS[st.cat], A = () => P().api, partsOf = m => A().partsOf(m), search = (...a) => A().search(...a);
   // A section may reword only some lines of a group such as `guide`; the rest stay as they are.
   const t = k => { const own = P().text[st.lang][k], all = T[st.lang][k]; return own && all && own.constructor === Object ? { ...all, ...own } : own ?? all; }, li = () => st.lang === 'zh' ? 0 : 1, pn = id => A().PARTS[id][li()], KB = () => A().kbFor(st.model), mod = () => A().modelOf(st.model), entry = () => KB().find(e => e.id === st.id);
   // Every way to an answer asks this first: search, parts, lists, back and the web lookup. True = the warning is on screen instead.
@@ -148,6 +148,7 @@
   let views = []; const keepView = n => { endSolo(); if (scene3) views[n] = scene3.view(); }, backView = n => { if (scene3 && views[n]) scene3.restore(views[n]); };
   const btn = (text, fn, cls) => el('button', { type: 'button', textContent: text, onclick: fn, className: cls || '' });
 
+  const kindOf = m => m.pod ? 'pod' : m.bean ? 'bean' : m.ev ? 'ev' : m.hev ? 'hev' : m.brand && st.cat === 'car' ? 'gas' : 'semi';
   function setCat(c) {
     if (c === st.cat || !PACKS[c]) return;
     alone = null; stopWeb(); kept[st.cat] = [st.brand, st.model]; st.cat = c; [st.brand, st.model] = kept[c] || ['', ''];
@@ -165,7 +166,7 @@
     if (guided() && take()) return showStop(); commit();
     alone = null; stopWeb(); st.model = id; const m = mod(); st.brand = m ? m.brand : '';
     if (st.part && !partsOf(m).includes(st.part)) st.part = null; if (st.spot && !partsOf(m).includes(st.spot)) st.spot = null;
-    if (st.q.trim()) lookup(); else Object.assign(st, { view: 'list', hits: [], id: null, step: 0 });
+    if (st.q.trim()) lookup(true); else Object.assign(st, { view: 'list', hits: [], id: null, step: 0 });
     scene3 && scene3.build(); draw(); scene3 && scene3.focus(showing());
   }
   function specLine() {
@@ -194,22 +195,35 @@
     const row = (id, name, full) => { const b = btn(name, () => { shut(true); setModel(id); }); b.setAttribute('aria-pressed', id === st.model); if (full) b.setAttribute('aria-label', full); return b; };
     const by = new Map(); for (const m of A().MODELS.slice().sort((a, b) => a.full.localeCompare(b.full))) by.set(m.brand, [...by.get(m.brand) || [], m]);
     const none = el('p', { className: 'soft', textContent: t('findno'), hidden: true }), any = row('', t('any'));
-    const groups = [...by].map(([brand, list]) => { const g = el('div', { className: 'brand', role: 'group', ariaLabel: brand }, el('b', { textContent: brand }), el('div', {}, ...list.map(m => row(m.id, m.full.slice(brand.length).trim(), m.full)))); g.find = [...g.querySelectorAll('button')].map((b, i) => [b, (list[i].full + ' ' + (ALIAS[brand] || '')).toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')]); return g; });
-    const box = el('input', { type: 'search', placeholder: t('findm'), autocomplete: 'off', oninput: () => {
+    const groups = [...by].map(([brand, list]) => { const g = el('div', { className: 'brand', role: 'group', ariaLabel: brand }, el('b', { textContent: brand }), el('div', {}, ...list.map(m => row(m.id, m.full.slice(brand.length).trim(), m.full)))); g.find = [...g.querySelectorAll('button')].map((b, i) => [b, (list[i].full + ' ' + (ALIAS[brand] || '')).toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''), kindOf(list[i])]); return g; });
+    // Different kinds of machine under one brand: the kinds can be picked first.
+    const KINDS = st.cat === 'car' ? [['gas', '燃油', 'Gas'], ['hev', '混动', 'Hybrid'], ['ev', '纯电', 'Electric']] : [['semi', '带手柄', 'With a handle'], ['bean', '全自动', 'Fully automatic'], ['pod', '胶囊', 'Pods']]; let kind = '';
+    const kinds = el('div', { className: 'kinds', role: 'group', ariaLabel: st.lang === 'zh' ? '类型' : 'Type' }, ...[['', '全部', 'All'], ...KINDS].map(k => { const b = btn(k[1 + li()], () => { kind = k[0]; kinds.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); narrowTo(); }); b.setAttribute('aria-pressed', !k[0]); return b; }));
+    const box = el('input', { type: 'search', placeholder: t('findm'), autocomplete: 'off', oninput: () => narrowTo(), onkeydown: e => { if (e.key === 'Enter' && !e.isComposing && box.value.trim()) { e.preventDefault(); const left = groups.flatMap(g => g.find).filter(([b]) => !b.hidden), said = box.value.toLowerCase().trim().split(/\s+/), b = left.find(([b]) => { const own = (b.ariaLabel || '').toLowerCase().split(/\s+/); return said.every(x => own.includes(x)); }) || left[0]; if (b) b[0].click(); } } }); // "GO" means the model called GO, not the first name with those letters in it
+    function narrowTo() {
       const q = box.value.toLowerCase().split(/\s+/).map(w => w.replace(/[^\p{L}\p{N}]/gu, '')).filter(Boolean); let n = 0;
-      for (const g of groups) { let k = 0; for (const [b, w] of g.find) { b.hidden = !q.every(x => w.includes(x)); k += !b.hidden; } g.hidden = !k; n += k; }
-      any.hidden = !!q.length; none.hidden = !!n;
-    }, onkeydown: e => { if (e.key === 'Enter' && !e.isComposing && box.value.trim()) { e.preventDefault(); const left = groups.flatMap(g => g.find).filter(([b]) => !b.hidden), said = box.value.toLowerCase().trim().split(/\s+/), b = left.find(([b]) => { const own = (b.ariaLabel || '').toLowerCase().split(/\s+/); return said.every(x => own.includes(x)); }) || left[0]; if (b) b[0].click(); } } }); // "GO" means the model called GO, not the first name with those letters in it
-    box.setAttribute('aria-label', t('findm')); $('menu').replaceChildren(box, any, ...groups, none);
+      for (const g of groups) { let k = 0; for (const [b, w, own] of g.find) { b.hidden = !q.every(x => w.includes(x)) || !!kind && own !== kind; k += !b.hidden; } g.hidden = !k; n += k; }
+      any.hidden = !!q.length || !!kind; none.hidden = !!n;
+    }
+    box.setAttribute('aria-label', t('findm')); $('menu').replaceChildren(box, kinds, any, ...groups, none);
   }
   function shut(back) { if ($('menu').hidden) return; $('menu').hidden = true; $('swap').setAttribute('aria-expanded', 'false'); if (back) $('swap').focus(); }
   let waiting = false; // a web lookup has been sent or is about to be
   function stopWeb() { run++; waiting = false; V.stop(); if (ctl) { ctl.abort(); ctl = null; } }
-  function lookup() {
+  // asis = the reader has just chosen the model by hand, so a different model named in the question is not asked about again. 'keep' = the reader was asked and stays with this one.
+  function lookup(asis) {
     // A part the app picked while showing an earlier answer says nothing about this question.
     if (st.auto) { st.part = null; st.auto = false; }
     if (stopped()) return;
-    let r = search(st.q, st.part, KB()), near = A().misfit ? A().misfit(st.q, st.model) : null; st.alt = null; st.loose = !!r.loose;
+    const models = asis ? [] : N.find(st.q);
+    // Every model named belongs to the other section: go there first, so its dangers, drawing and answers are the ones shown.
+    if (models.length && models.every(x => x.cat !== st.cat)) { const q = st.q; setCat(models[0].cat); $('q').value = st.q = q; return lookup(); }
+    const other = models.length && !models.some(x => x.cat === st.cat && x.id === st.model);
+    // Nothing chosen and one model models: that is the choice. Otherwise ask before answering for the wrong machine.
+    if (other && !st.model && models.length === 1 && models[0].cat === st.cat) { alone = null; st.model = models[0].id; st.brand = mod().brand; if (st.part && !partsOf(mod()).includes(st.part)) st.part = null; scene3 && scene3.build(); }
+    else if (other) { const m = mod(), full = x => PACKS[x.cat].api.modelOf(x.id).full, zh = models.map(full).join('、'), en = models.map(full).join(', '); if (!inStep()) keepView(0);
+      return Object.assign(st, fresh(), { id: null, hurt: false, loose: false, wary: false, untold: false, alt: null, view: 'guess', hits: [], misfit: [models.length > 1 ? '你说的是哪一款？' : '你说的是 ' + zh + ' 吗？', models.length > 1 ? 'Which one do you mean?' : 'Do you mean the ' + en + '?', (m ? '现在选的是 ' + m.full + '。' : '') + '每款的查法不同，选对型号才能看到对的步骤。', (m ? 'The ' + m.full + ' is selected now. ' : '') + 'Each model is checked differently, so pick the right one to see the right steps.', [], true, models, !!m] }); }
+    let r = search(st.q, st.part, KB()), near = A().misfit ? A().misfit(st.q, st.model) : null; if (asis === 'keep' && near && near[5]) near = null; st.alt = null; st.loose = !!r.loose;
     // The question is about something this model does not have. Say so instead of guessing, and offer only what still fits the other words.
     // A question that names another kind of machine altogether (sixth item set) goes this way even when its words fit an answer here.
     st.misfit = !r.hurt && (!r.hits.length || r.loose || near && near[5]) ? near : null;
@@ -244,7 +258,8 @@
     if (['entry', 'choose', 'guess'].includes(st.view) && (M.uneasy(st.q) || A().unsure && A().unsure(st.q))) { st.wary = true; if (st.view === 'entry') { st.view = 'choose'; st.hits = st.hits.slice(0, 3); } }
     if (st.view === 'entry') { st.id = st.hits[0]; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } }
   }
-  function openAlt(c, id) { commit(); const q = st.q; setCat(c); $('q').value = st.q = q; lookup(); st.alt = null; if (st.view === 'danger') draw(); else openEntry(id); }
+  function switchTo(c, id) { commit(); const q = st.q; if (c !== st.cat) { setCat(c); $('q').value = st.q = q; } setModel(id); $('scroll').scrollTop = 0; }
+  function openAlt(c, id) { commit(); const q = st.q; setCat(c); $('q').value = st.q = q; lookup(true); st.alt = null; if (st.view === 'danger') draw(); else openEntry(id); }
   // Results from the other section. Opening one switches to that section.
   const altBox = () => { if (!st.alt) return null; const { cat: c, ids } = st.alt, api = PACKS[c].api, kb = api.kbFor((kept[c] || [])[1] || '');
     return el('div', {}, el('h2', { textContent: t(st.alt.solid ? 'crosst' : 'crossg')[c] }), el('div', { className: 'pick' }, ...ids.map(id => kb.find(e => e.id === id)).filter(Boolean).map(e => el('button', { type: 'button', onclick: () => openAlt(c, e.id) }, shot(c, e.id), el('span', { className: 'name', textContent: e[st.lang][0] }), el('span', { className: 'where', textContent: api.PARTS[e.parts[0]][li()] }))))); };
@@ -349,7 +364,7 @@
       el('div', { className: 'chips' }, st.trail.length ? btn(g.back, back, 'text') : null, st.trail.length ? btn(g.over, go(() => { st.trail = []; }), 'text') : null, howBtn()),
       addBox(),
       list ? el('details', { className: 'all rest', open: true }, el('summary', { textContent: list[st.lang][0] }), risks(list, entry()), el('ol', {}, ...(n.steps || list.zh[2].map((_, i) => i)).map((k, i) => el('li', {}, el('b', { textContent: i + 1 }), draws(list.zh[2][k], list.id), el('span', { textContent: list[st.lang][2][k] }))))) : null,
-      glossary(L.words(st.cat, [...d, ...(list ? list[st.lang][2] : [])].join(' '), li()))].filter(Boolean));
+      glossary(L.words(st.cat, [...d, ...(list ? list[st.lang][2] : [])].join(' '), li(), mod() && kindOf(mod())))].filter(Boolean));
   }
   // In words, where an answer leads: the next place to look, or the end it reaches.
   const leads = (f, to) => { const w = t('x'), n = f.nodes[to]; return n ? w.go + (st.lang === 'zh' ? '' : ' ') + pn(n.part) : to.startsWith('goto:') ? t('goto') + KB().find(e => e.id === to.slice(5))[st.lang][0] : w.to[to]; };
@@ -449,12 +464,12 @@
     if (st.view === 'decide') return drawDecide(o);
     if (st.view === 'none' && aidBox(st.q)) return o.append(aidBox(st.q));
     if (st.view === 'none') return o.append(el('h2', { textContent: t('none') }), el('p', { textContent: t('nonet') }));
-    if (['choose', 'guess'].includes(st.view)) { const n = modelNote(); if (n) o.append(n); }
+    if (['choose', 'guess'].includes(st.view) && !(st.misfit && st.misfit[6])) { const n = modelNote(); if (n) o.append(n); }
     if (['choose', 'guess'].includes(st.view) && st.wary && (st.hits.length || !st.alt)) return o.append(...[el('h2', { textContent: t('x').first }), el('p', { textContent: t('x').firstt }), firstBox(), el('details', { className: 'every unlike' }, el('summary', { textContent: t('unlike') }), st.hits.length ? listOf(st.hits, openEntry, '', true) : listOf(common()), altBox() || '')].filter(Boolean));
     if (st.view === 'choose') return o.append(...[el('h2', { textContent: t(st.hits.length > 1 ? 'which' : 'maybe') }), el('p', { textContent: t(st.loose ? 'whichl' : 'whicht') }), (st.loose || st.untold) && firstBox(), listOf(st.hits, openEntry, '', true), altBox()].filter(Boolean));
     if (st.view === 'guess') {
       const alt = altBox();
-      if (st.misfit) return o.append(...[el('h2', { textContent: st.misfit[li()] }), el('p', { textContent: st.misfit[2 + li()] }), firstBox(), st.hits.length && el('h2', { textContent: t('maybe') }), st.hits.length && listOf(st.hits), btn(t('swap'), () => $('swap').click())].filter(Boolean));
+      if (st.misfit) return o.append(...[el('h2', { textContent: st.misfit[li()] }), el('p', { textContent: st.misfit[2 + li()] }), st.misfit[6] && el('div', { className: 'chips' }, ...st.misfit[6].map(x => btn(PACKS[x.cat].api.modelOf(x.id).full, () => switchTo(x.cat, x.id), st.misfit[6].length === 1 ? 'go' : ''))), firstBox(), st.hits.length && el('h2', { textContent: t('maybe') }), st.hits.length && listOf(st.hits), st.misfit[7] && btn(st.lang === 'zh' ? '不换，就查 ' + mod().full : 'Keep the ' + mod().full, () => { commit(); lookup('keep'); draw(); }, 'text'), btn(t('swap'), () => $('swap').click(), st.misfit[6] ? 'text' : '')].filter(Boolean));
       if (alt && st.alt.solid) return o.append(alt);
       if (st.hits.length) return o.append(...[el('h2', { textContent: t('guess') }), el('p', { textContent: t('guesst') }), firstBox(), listOf(st.hits, openEntry, '', true), alt].filter(Boolean));
       if (alt) return o.append(el('p', { textContent: t('guesst') }), firstBox(), alt);
@@ -478,7 +493,7 @@
       // Every step keeps the reader's own words in view, a way to change them, and the way out for danger.
       // On the first step only: once a check has begun, the single button at the top is enough.
       const told = st.view === 'entry' && st.untold && !st.step && !st.trail.length;
-      const alarm = btn(t('guide').danger, () => { if (guided() && take()) return showStop(); halt(st.cat, null); showStop(); }, 'alarm'), bar = el('div', { className: 'bar top' }, back, st.view === 'entry' && !told ? alarm : null), mine = st.q.trim() ? el('p', { className: 'said' }, el('span', { className: 'soft', textContent: t('x').said + (st.lang === 'zh' ? '：' : ': ') }), el('q', { textContent: st.q.trim() }), ' ', btn(t('x').edit, leave, 'text')) : null;
+      const alarm = btn(mod() && mod().ev ? ['冒烟、焦味或烧起来的味道？点这里', 'Smoke or a burning smell? Click here'][li()] : t('guide').danger, () => { if (guided() && take()) return showStop(); halt(st.cat, null); showStop(); }, 'alarm'), bar = el('div', { className: 'bar top' }, back, st.view === 'entry' && !told ? alarm : null), mine = st.q.trim() ? el('p', { className: 'said' }, el('span', { className: 'soft', textContent: t('x').said + (st.lang === 'zh' ? '：' : ': ') }), el('q', { textContent: st.q.trim() }), ' ', btn(t('x').edit, leave, 'text')) : null;
       o.append(...[bar, mine, told && firstBox(true), modelNote(), el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' && (st.step || st.trail.length) ? null : el('p', { className: 'basis' + (e.own || flow() ? ' own' : ''), textContent: t(flow() && Object.keys(flow().nodes).some(k => F.whyOf(flow(), k).some(x => x.general)) ? 'mixed' : e.own || flow() ? 'own' : !st.model ? 'gen0' : e.filled ? 'genf' : 'gen') }), flow() || st.view === 'entry' && (st.step || low.matches) ? null : why].filter(Boolean));
       const f = flow(), go = f => () => { if (guided() && take()) return showStop(); f(); draw(); const s = document.querySelector('.step-card') || $('back'); s && s.focus({ preventScroll: true }); if (narrow.matches) { if (s && s.id !== 'back') s.scrollIntoView({ block: 'center' }); return; }
         // On a computer the answers stay at the bottom of the panel. Start at the top, and move on only if they would cover the question.
@@ -493,7 +508,7 @@
         if (f) drawGuide(o, f, go, stepBack); else {
         const zh = e.zh[2], [first, ...more] = G.cut(d[2][st.step]), kind = G.icon(zh[st.step]), on = showing();
         const all = el('details', { className: 'all rest', open: st.all, ontoggle: x => { st.all = x.target.open; } }, el('summary', { textContent: t('allst') }), el('ol', {}, ...d[2].map((s, i) => el('li', { className: i === st.step ? 'at' : '' }, el('b', { textContent: i + 1 }), draws(zh[i], e.id), el('span', { textContent: s })))));
-        const seq = SEQ.includes(e.id), doing = st.step + 1 < n && seq, goal = kind !== 'call' && L.right(st.cat, seen(st.cat, e.id), li()), goalw = t(seq || HOWTO.includes(e.id) ? 'rightw' : 'done'), to = L.next(st.cat, zh[st.step], e.id, id => KB().some(x => x.id === id)), toE = to && KB().find(x => x.id === to), terms = L.words(st.cat, d[2][st.step] + (st.step ? '' : ' ' + d[1]), li());
+        const seq = SEQ.includes(e.id), doing = st.step + 1 < n && seq, goal = kind !== 'call' && L.right(st.cat, seen(st.cat, e.id), li()), goalw = t(seq || HOWTO.includes(e.id) ? 'rightw' : 'done'), to = L.next(st.cat, zh[st.step], e.id, id => KB().some(x => x.id === id)), toE = to && KB().find(x => x.id === to), terms = L.words(st.cat, d[2][st.step] + (st.step ? '' : ' ' + d[1]), li(), mod() && kindOf(mod()));
         const next = btn(st.step + 1 < n ? t(doing ? 'nextdo' : 'next') : t('last'), go(() => { st.skipped = st.skipped.filter(x => x !== st.step); if (st.step + 1 < n) st.step++; else st.view = 'hand'; }), doing ? 'next go' : 'next'), skip = btn(F.SKIP[1 + li()], go(() => { if (!st.skipped.includes(st.step)) st.skipped = [...st.skipped, st.step].sort((a, b) => a - b); if (st.step + 1 < n) st.step++; else st.view = 'hand'; }), 'text skip');
         o.append(...[el('ol', { id: 'rail' }, ...zh.map((s, i) => { const b = btn('', go(() => { st.step = i; })); b.append(pic(i < st.step ? 'done' : G.icon(s), 20)); b.setAttribute('aria-label', t('stepn')(i + 1, n)); if (i === st.step) b.setAttribute('aria-current', 'step'); return el('li', { className: i < st.step ? 'was' : i === st.step ? 'now' : '' }, b); })),
           el('div', { className: 'step-card', tabIndex: -1 }, el('div', { className: 'show' + (goal ? ' two' : '') }, el('div', { className: 'pic ' + kind, ariaHidden: 'true' }, draws(zh[st.step], e.id)), goal ? el('div', { className: 'pic goal', ariaHidden: 'true' }, shot(st.cat, e.id, true), el('b', { textContent: goalw })) : null),
@@ -772,7 +787,7 @@
       if (sys) home = gutter;
       const cap = Math.max(1, Math.floor((Hh - 16) / tall));
       for (const L of shown) if (!L.side || Math.abs(L.x - cx) > 24) L.side = L.x < cx ? -1 : 1;
-      for (const s of [-1, 1]) { const col = shown.filter(L => L.side === s).sort((a, b) => Math.abs(a.x - cx) - Math.abs(b.x - cx)); while (col.length > cap || col.length > shown.length * .62 + 1) { col.shift().side = -s; if (shown.filter(L => L.side === -s).length >= cap) break; } }
+      for (const s of [-1, 1]) { const col = shown.filter(L => L.side === s).sort((a, b) => Math.abs(a.x - cx) - Math.abs(b.x - cx)); const over = () => shown.length - col.length; while (col.length > over() && (col.length > cap || col.length > shown.length * .62 + 1)) { col.shift().side = -s; if (over() >= cap && col.length <= over() + 1) break; } }
       for (const s of [-1, 1]) {
         const col = shown.filter(L => L.side === s).sort((a, b) => a.y - b.y); if (!col.length) continue;
         const edge = tall / 2 + 3, gap = Math.min(tall + 8, (Hh - 2 * edge) / Math.max(1, col.length - 1)), ys = []; let y = edge;

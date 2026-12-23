@@ -251,7 +251,7 @@
   JOBS.abrewer.din = JOBS.abrewer.evo;
 
   const KEYS = {
-    anocoffee: '不出咖啡|没有咖啡|没咖啡|咖啡+出不来|咖啡+不出来|不出水|咖啡+很慢|一滴一滴|几滴|drops come out|few drops|只磨豆|磨豆+不出|出得慢|咖啡出口+堵|出口+堵|咖啡豆+没有|不磨豆|磨豆机+堵|磨豆机+不|no coffee|coffee+not coming|coffee+won\'t come|nothing comes out|coffee+slow|drip by drip|only drips|grinds but|won\'t brew|not brewing|spout+block|spout+clog|not grinding|won\'t grind|grinder+not|grinder+block|grinder+jam|no water',
+    anocoffee: '不出咖啡|没有咖啡|没咖啡|咖啡+出不来|咖啡+不出来|不出水|咖啡+很慢|一滴一滴|几滴|drops come out|few drops|只磨豆|磨豆+不出|出得慢|咖啡出口+堵|出口+堵|咖啡豆+没有|不磨豆|磨豆机+堵|磨豆机+不|no coffee|coffee+not coming|coffee+won\'t come|nothing comes out|nothing came out|coffee+slow|drip by drip|only drips|grinds but|won\'t brew|not brewing|spout+block|spout+clog|not grinding|won\'t grind|grinder+not|grinder+block|grinder+jam|no water',
     aweak: '咖啡+稀|咖啡+淡|没有油脂|像水|太稀|太淡|没味道|watery|weak coffee|coffee+weak|coffee+thin|no crema|tastes like water',
     acold: '咖啡+不热|咖啡+不烫|咖啡+凉|咖啡+冷|温的|不够热|coffee+not hot|coffee+cold|lukewarm|not hot enough|coffee+cool',
     amilk: '奶泡|打奶|没有泡|牛奶+不出|奶+不出来|牛奶+不热|奶壶|奶管|奶+喷|蒸汽|froth|foam|milk+not|milk+no|lattego|lattecrema|milk container|milk carafe|steam|cappuccino maker|pannarello|milk+spray|milk pipe',
@@ -260,11 +260,11 @@
     apucks: '渣盒|渣盒+灯|咖啡渣盒|倒渣|咖啡渣+灯|咖啡渣+满|渣+提示|empty grounds|grounds container|grounds+light|pucks container|coffee grounds+full|dreg|empty the container',
     aleak: '漏水|下面有水|底下有水|台面+水|接水盘+水|接水盘+满|渗水|漏奶|leak|water under|water underneath|puddle|water on the counter|drip tray+full|drip tray+water|drip tray+fill|tray fills',
     apower: '开不了机|不开机|没反应|没有反应|按了+没反应|没电|不通电|won\'t turn on|not turning on|doesn\'t turn on|no power|dead|won\'t start|no response|won\'t power',
-    awater: 'no hot water|不出热水|没有热水|水箱+提示|水箱+有水|一直提示加水|提示加水|抽不上水|抽水|空气|滤芯|水箱灯|fill tank|fill water tank|water tank+light|add water|asks for water|tank+full+says|air in|airlock|water circuit|aquaclean|water filter|not drawing water|intenza',
+    awater: '缺水|no hot water|不出热水|没有热水|水箱+提示|水箱+有水|一直提示加水|提示加水|抽不上水|抽水|空气|滤芯|水箱灯|fill tank|fill water tank|water tank+light|add water|asks for water|tank+full+says|air in|airlock|water circuit|aquaclean|water filter|not drawing water|intenza',
     anoise: '声音很大|声音大|噪音|异响|很吵|响声|咔咔|磨豆机+响|磨豆机+声音|loud|noise|noisy|rattl|grinding sound|cracking|grinder+loud|squeak',
     ataste: '太酸|太苦|发酸|发苦|酸|苦|焦苦|sour|bitter|burnt taste|tastes burnt|tastes bad|acidic',
     alights: '指示灯|灯+闪|灯+亮|灯+意思|警示灯|报警|屏幕|提示|错误代码|错误码|故障码|三角|感叹号|error|warning light|light+flash|light+blink|lights+on|light+mean|alarm|message|code|triangle|please wait|general alarm',
-    adescale: '除垢|水垢|除水垢|calc|descal|limescale|scale',
+    adescale: '除垢|除垢灯|descale light|水垢|除水垢|calc|descal|limescale|scale',
     aclean: '怎么清洁|怎么清洗|清洁程序|清洁片|多久清洁|保养|清洁+机器|how+clean|cleaning tablet|cleaning program|clean the machine|maintenance|how often'
   };
   const PART1 = { anocoffee: ['spout', 'grinder', 'tank', 'chute', 'brewer'], aweak: ['grinder', 'chute', 'brewer'], acold: ['boiler', 'spout', 'panel'], amilk: ['milk'], astuck: ['brewer'], abrewer: ['brewer'], apucks: ['pucks', 'tray'], aleak: ['tray', 'tank', 'shell'], apower: ['power', 'board', 'panel'], awater: ['tank', 'pump'], anoise: ['pump', 'grinder', 'shell'], ataste: ['spout', 'grinder'], alights: ['panel', 'board'], adescale: ['boiler', 'tank'], aclean: ['tray', 'brewer', 'spout'] };
@@ -297,9 +297,12 @@
   const GUIDED = A.answersOf({ M, V, KIND: 'bean', PART1, ANSWERS, JOBS, KEYS, more: { grinder: 1, systems: SYSTEMS } });
 
   // The machines in models.js keep their own functions; these add an answer for a bean-to-cup machine and pass everything else on.
+  // Words that mean a machine with a handle and nothing else: the question is about another machine even if its other words fit an answer here.
+  const SURE = /粉碗|压粉|粉饼|冲煮头|分水网|\bporta ?filters?\b|\btamp(er|ing)?\b|\bgroup ?head\b|\bshower screen\b|\bfilter basket\b/i, chips = (list, q) => { const own = list.filter(m => new RegExp(m.brand, 'i').test(q)); return (own.length ? own : list).map(m => ({ cat: 'coffee', id: m.id })); };
+  A.sureHandle = SURE; A.chips = chips;
   const { partsOf, kbFor, systemsOf, misfit } = A, bean = id => M.find(m => m.id === id), SEMI = A.MODELS.slice(), trip = A.KB.find(e => e.id === 'trip');
   const TRIP = Object.assign({}, trip, { keys: trip.kw.split('|'), parts: ['power', 'boiler'] });
-  const AUTO = /全自动|冲泡组件|冲泡器|渣盒|咖啡渣盒|super[- ]?automatic|fully automatic|bean[- ]to[- ]cup|grounds container|pucks container|brew(ing)? (unit|group)\b(?! head)|\binfuser\b|lattego|lattecrema|aquaclean|intenza/i, HANDLE = /手柄|粉碗|压粉|粉饼|冲煮头|分水网|\bporta ?filters?\b|\btamp(er|ing)?\b|\bgroup ?head\b|\bshower screen\b|\bfilter basket\b/i;
+  const AUTO = /全自动|冲泡组件|冲泡器|渣盒|咖啡渣盒|super[- ]?automatic|fully automatic|bean[- ]to[- ]cup|grounds container|pucks container|brew(ing)? (unit|group)\b(?! head)|\binfuser\b|lattego|lattecrema|aquaclean|intenza|magnifica|dinamica|\bjura\b|优瑞|\bphilips\b|飞利浦/i, HANDLE = /手柄|粉碗|压粉|粉饼|冲煮头|分水网|\bporta ?filters?\b|\btamp(er|ing)?\b|\bgroup ?head\b|\bshower screen\b|\bfilter basket\b/i;
   Object.assign(A, {
     AUTO: { GUIDED, V, FAMILIES: Object.fromEntries(M.map(m => [m.id, m.fam])) },
     SEMI, MODELS: A.MODELS.concat(M), modelOf: id => bean(id) || SEMI.find(m => m.id === id) || null,
@@ -307,9 +310,9 @@
     kbFor: id => { const m = bean(id); return m ? m.all || (m.all = [...m.kb, TRIP]) : kbFor(id); },
     misfit(q, id) {
       const m = bean(id);
-      if (m) return HANDLE.test(q) ? [m.full + ' 没有手柄', 'The ' + m.full + ' has no portafilter', '全自动机自己磨豆、压粉和冲泡，里面做这件事的是冲泡组件。如果是另一台咖啡机，请换型号。', 'A bean-to-cup machine grinds, presses and brews by itself. The brew group inside does that job. If you mean another coffee machine, change the model.', ['anocoffee', 'aweak', 'astuck', 'abrewer'].filter(x => m.kb.some(e => e.id === x))] : null;
+      if (m) return HANDLE.test(q) ? [m.full + ' 没有手柄', 'The ' + m.full + ' has no portafilter', '全自动机自己磨豆、压粉和冲泡，里面做这件事的是冲泡组件。如果是另一台咖啡机，请换型号。', 'A bean-to-cup machine grinds, presses and brews by itself. The brew group inside does that job. If you mean another coffee machine, change the model.', ['anocoffee', 'aweak', 'astuck', 'abrewer'].filter(x => m.kb.some(e => e.id === x)), SURE.test(q)] : null;
       const near = misfit(q, id); if (near || !AUTO.test(q)) return near;
-      return ['这像是一台全自动咖啡机', 'This sounds like a bean-to-cup machine', '全自动机和带手柄的机器查法不同。请点上面的型号，选你的全自动机。现在有：' + M.map(x => x.full).join('、') + '。', 'Bean-to-cup machines are checked differently from ones with a handle. Tap the model at the top and pick yours. We have: ' + M.map(x => x.full).join(', ') + '.', [], true];
+      return ['这像是一台全自动咖啡机', 'This sounds like a bean-to-cup machine', '全自动机和带手柄的机器查法不同。选你的机器。没有你的型号时，请看它自己的说明书。', 'Bean-to-cup machines are checked differently from ones with a handle. Pick yours. If it is not here, follow its own manual.', [], true, chips(M, q)];
     }
   });
   if (node) module.exports = A;

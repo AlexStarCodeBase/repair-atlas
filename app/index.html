@@ -49,10 +49,11 @@ h1{margin:0;font-size:clamp(24px,2.4vw,34px);line-height:1.2;font-weight:900}
 #sub{margin:4px 0 0;font-size:15px}
 #pop{position:relative;flex:none}
 #swap{display:flex;align-items:center;gap:10px;border-color:var(--ink);font-weight:700;white-space:nowrap}
-#menu{position:absolute;right:0;top:52px;width:min(340px,calc(100vw - 32px));max-height:min(480px,60vh);overflow-y:auto;padding:0 8px 8px;background:var(--bg);border:1px solid var(--ink);border-radius:6px}
+#menu{position:absolute;right:0;top:52px;width:min(440px,calc(100vw - 32px));max-height:min(620px,calc(100vh - 150px));overflow-y:auto;padding:0 8px 8px;background:var(--bg);border:1px solid var(--ink);border-radius:6px}
 #menu button{width:100%;border:0;border-radius:4px;background:none;text-align:start;padding:6px 12px}
 #menu button[aria-pressed=true]{background:var(--fill);font-weight:700}
 #menu input{position:sticky;top:0;z-index:1;width:100%;min-height:44px;margin:0 0 6px;padding:8px 12px;border:1px solid var(--edge);border-radius:4px;background:var(--bg);box-shadow:0 -10px 0 10px var(--bg);margin-top:10px}
+#menu .kinds{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 8px}#menu .kinds button{width:auto;min-height:36px;padding:4px 12px;border:1px solid var(--edge);border-radius:18px;font-size:14px}#menu .kinds button[aria-pressed=true]{background:var(--ink);color:var(--bg)}#menu .brand>div{display:flex;flex-wrap:wrap}#menu .brand button{width:auto}
 #menu .brand{display:grid;grid-template-columns:112px 1fr;border-top:1px solid var(--line);padding:2px 0}#menu .brand b{padding:10px 0 0 12px;font-size:14px;line-height:1.5;color:var(--soft)}
 #view{position:relative;flex:1 0 360px;overflow:hidden;touch-action:none}
 #view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
@@ -207,7 +208,8 @@ details.all li.at{color:var(--ink);font-weight:700}
 <div id="out" aria-live="polite"></div>
 <p class="soft" id="note"></p><button type="button" class="text" id="wrong"></button>
 </div><p id="legal"></p></main>
-<script src="match.js"></script><script src="steps.js"></script><script src="pics.js"></script><script src="looks.js"></script><script src="kb.js"></script><script src="models.js"></script><script src="auto-models.js"></script><script src="pod-models.js"></script><script src="relations.js"></script><script src="flows.js"></script><script src="brew-flows.js"></script><script src="auto-flows.js"></script><script src="pod-flows.js"></script><script src="auto-pics.js"></script><script src="pod-pics.js"></script><script src="works.js"></script><script src="auto-works.js"></script><script src="pod-works.js"></script><script src="works-view.js"></script><script src="decide.js"></script><script src="decide-view.js"></script><script src="model.js"></script><script src="auto-model.js"></script><script src="pod-model.js"></script><script src="cars-kb.js"></script><script src="cars-models.js"></script><script src="cars-flows.js"></script><script src="cars-works.js"></script><script src="cars-model.js"></script><script src="risk.js"></script><script src="sense.js"></script><script src="trace.js"></script>
+<script src="match.js"></script><script src="steps.js"></script><script src="pics.js"></script><script src="looks.js"></script><script src="kb.js"></script><script src="models.js"></script><script src="auto-models.js"></script><script src="pod-models.js"></script><script src="relations.js"></script><script src="flows.js"></script><script src="brew-flows.js"></script><script src="auto-flows.js"></script><script src="pod-flows.js"></script><script src="auto-pics.js"></script><script src="pod-pics.js"></script><script src="works.js"></script><script src="auto-works.js"></script><script src="pod-works.js"></script><script src="works-view.js"></script><script src="decide.js"></script><script src="decide-view.js"></script><script src="model.js"></script><script src="auto-model.js"></script><script src="pod-model.js"></script><script src="cars-kb.js"></script><script src="cars-models.js"></script><script src="cars-flows.js"></script><script src="cars-works.js"></script><script src="cars-model.js"></script><script src="named.js"></script>
+<script src="risk.js"></script><script src="sense.js"></script><script src="trace.js"></script>
 <script src="vendor/three.min.js"></script>
 <script src="vendor/OrbitControls.js"></script>
 <script src="cases.js"></script><script src="real.js"></script><script src="report.js"></script><script src="app.js"></script></body></html>

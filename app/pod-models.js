@@ -210,18 +210,18 @@
   };
 
   const KEYS = {
-    pnocoffee: '不出咖啡|没有咖啡|没咖啡|咖啡+出不来|咖啡+不出来|不出水|不冲泡|不开始|不工作|按了+不动|只出清水|no coffee|coffee+not coming|coffee+won\'t come|nothing comes out|won\'t brew|not brewing|doesn\'t brew|won\'t start brewing|no water|not dispens|won\'t dispense|not pumping|not working|only water|just water|clear water',
+    pnocoffee: '不出咖啡|没有咖啡|没咖啡|咖啡+出不来|咖啡+不出来|不出水|不冲泡|不开始|不工作|按了+不动|只出清水|no coffee|coffee+not coming|coffee+won\'t come|nothing comes out|won\'t brew|not brewing|doesn\'t brew|won\'t start brewing|no water|nothing came out|not dispens|won\'t dispense|not pumping|not working|only water|just water|clear water',
     pwater: '提示加水|一直提示加水|加水灯|水箱+有水|水箱+提示|水箱灯|抽不上水|不认水箱|add water|asks for water|more water|water light|tank+full|reservoir+full|thinks+empty|not drawing water|fill tank',
-    ppartial: '半杯|不满|没装满|咖啡+少|水量+少|杯量+不对|很慢|流得慢|一滴一滴|几滴|half cup|half a cup|partial|short cup|less coffee|small amount|not full|not filling|coffee+slow|slow|drips|drops|trickl|spurt|sputter',
+    ppartial: '半杯|出来一半|只有一半|half full|half empty|halfway|tiny bit|only a little|流得+慢|不满|没装满|咖啡+少|水量+少|杯量+不对|很慢|流得慢|一滴一滴|几滴|half cup|half a cup|partial|short cup|less coffee|small amount|not full|not filling|coffee+slow|slow|drips|drops|trickl|spurt|sputter',
     pgrounds: '咖啡渣|渣子|咖啡粉+杯|杯子+渣|有渣|grounds in|grounds+cup|coffee grounds|sediment|gritty|grit',
     pcold: '咖啡+不热|咖啡+不烫|咖啡+凉|咖啡+冷|温的|不够热|不加热|coffee+not hot|coffee+cold|lukewarm|not hot enough|coffee+cool|not heating|won\'t heat|cold water',
     pweak: '咖啡+稀|咖啡+淡|没有油脂|像水|太稀|太淡|没味道|watery|weak|coffee+thin|no crema|tastes like water|not strong',
-    pstuck: '胶囊+卡|卡住|把手+压不|把手+转不|把手+锁不|把手+打不开|盖子+合不|盖子+关不|盖子+打不开|机头+打不开|合不上|关不上|锁不上|stuck|jammed|won\'t close|not closing|doesn\'t close|won\'t open|not open|handle+won\'t|lever+won\'t|handle+down|lid+won\'t|won\'t lock|not locking|won\'t eject|not eject|capsule+won\'t|pod+won\'t|my k-cup|reusable filter',
-    pleak: '漏水|下面有水|底下有水|台面+水|接水盘+水|接水盘+满|废胶囊盒+水|渗水|leak|water under|water underneath|puddle|water on the counter|drip tray+full|drip tray+water|capsule container+water',
-    ppower: '开不了机|不开机|没反应|没有反应|没电|不通电|自己关|自动关机|won\'t turn on|not turning on|doesn\'t turn on|no power|dead|no response|won\'t power|turns off|turning off|shuts off|shutting off|switches off|keeps turning off|no lights',
+    pstuck: '胶囊+卡|卡住|把手+压不|把手+转不|把手+锁不|把手+打不开|盖子+合不|盖子+关不|盖子+打不开|机头+打不开|合不上|关不上|锁不上|stuck|jammed|won\'t close|not closing|doesn\'t close|won\'t open|not open|handle+won\'t|lever+won\'t|handle+down|lid+won\'t|won\'t lock|not locking|弹不出|不弹出|退不出|won\'t eject|not eject|capsule+won\'t|pod+won\'t|my k-cup|reusable filter',
+    pleak: '漏水|下面有水|底下有水|台面+水|接水盘+水|接水盘+满|胶囊盒+水|渗水|leak|water under|water underneath|puddle|water on the counter|drip tray+full|drip tray+water|capsule container+water',
+    ppower: '开不了机|不开机|没反应|没有反应|没电|不通电|自己关|自动关机|won\'t turn on|not turning on|doesn\'t turn on|no power|dead|no response|won\'t power|turns off|turning off|shuts off|shuts itself off|shutting itself off|turns itself off|switches itself off|shutting off|switches off|keeps turning off|no lights',
     ptaste: '怪味|异味|难喝|塑料味|霉味|漂白|焦味+咖啡|太苦|发苦|太酸|发酸|苦|酸|taste|tastes bad|tastes odd|plastic taste|bitter|sour|burnt taste|stale|moldy|chlorine',
     plights: '指示灯|灯+闪|灯+亮|灯+意思|橙灯|橙色|屏幕|提示|报警|warning light|light+flash|light+blink|lights+on|light+mean|blinking|flashing|orange light|red light|error|message|not recognized|won\'t recognize|doesn\'t recognize',
-    pneedle: '刺针|针头|针+堵|针+清|清理针|回形针|needle|paper clip|paperclip|exit needle|entrance needle|clogged|unclog|blocked|堵',
+    pneedle: '刺针|clean+needle|针头|针+堵|针+清|清理针|回形针|needle|paper clip|paperclip|exit needle|entrance needle|clogged|unclog|blocked|堵',
     pdescale: '除垢|水垢|除水垢|除垢灯|descal|limescale|scale|vinegar|calcium',
     pclean: '怎么清洁|怎么清洗|清洁程序|多久清洁|保养|清洁+机器|清洗+机器|清洗+水箱|how+clean|cleaning cycle|clean the machine|clean+reservoir|clean+tank|maintenance|how often|rinse'
   };
@@ -252,10 +252,10 @@
     kbFor: id => { const m = pod(id); return m ? m.all || (m.all = [...m.kb, trip]) : kbFor(id); },
     misfit(q, id) {
       const m = pod(id), first = m ? ['pnocoffee', 'pweak', 'pstuck', 'pclean'] : [];
-      if (m) return OTHER.test(q) ? [m.full + ' 是胶囊机，没有这个零件', 'The ' + m.full + ' uses pods and has no such part', '胶囊机不磨豆，也没有手柄。咖啡装在胶囊里，机器把它刺破再冲水。如果是另一台咖啡机，请换型号。', 'A pod machine has no grinder and no portafilter. The coffee is in the pod, which the machine pierces and flushes with water. If you mean another coffee machine, change the model.', first]
+      if (m) return OTHER.test(q) ? [m.full + ' 是胶囊机，没有这个零件', 'The ' + m.full + ' uses pods and has no such part', '胶囊机不磨豆，也没有手柄。咖啡装在胶囊里，机器把它刺破再冲水。如果是另一台咖啡机，请换型号。', 'A pod machine has no grinder and no portafilter. The coffee is in the pod, which the machine pierces and flushes with water. If you mean another coffee machine, change the model.', first, A.sureHandle.test(q)]
         : MILK.test(q) ? [m.full + ' 没有打奶功能', 'The ' + m.full + ' does not froth milk', '这台机器只做咖啡。打奶泡要用另外的奶泡机。如果是另一台咖啡机，请换型号。', 'This machine makes coffee only. Milk is frothed in a separate frother. If you mean another coffee machine, change the model.', first] : null;
       const near = misfit(q, id); if (near && near[5] || !POD.test(q)) return near;
-      return ['这像是一台胶囊咖啡机', 'This sounds like a pod or capsule machine', '胶囊机和其他咖啡机查法不同。请点上面的型号，选你的胶囊机。现在有：' + M.map(x => x.full).join('、') + '。', 'Pod machines are checked differently from other coffee machines. Tap the model at the top and pick yours. We have: ' + M.map(x => x.full).join(', ') + '.', [], true];
+      return ['这像是一台胶囊咖啡机', 'This sounds like a pod or capsule machine', '胶囊机和其他咖啡机查法不同。选你的机器。没有你的型号时，请看它自己的说明书。', 'Pod machines are checked differently from other coffee machines. Pick yours. If it is not here, follow its own manual.', [], true, A.chips(M, q)];
     }
   });
   if (node) module.exports = A;

@@ -123,7 +123,7 @@
     ['coffee', /渣盒/, /grounds container/i, '渣盒', 'Grounds container', '装咖啡渣的盒子，在接水盘后面。', 'The box that catches used coffee, behind the drip tray.', () => small(box(0, 0, 1), .85, 4, 7)],
     ['coffee', /奶泡器/, /frother/i, '奶泡器', 'Milk frother', '把蒸汽打进牛奶、做出奶泡的部件。', 'The part that blows steam into milk to make foam.', () => small(frother(0, 0), .72, 30, 2)],
     ['coffee', /LatteGo/, /LatteGo/, 'LatteGo 奶壶', 'LatteGo container', '装在机器正面的奶壶，由两块组成，没有管子。', 'The milk container that clips onto the front. It is two pieces, with no tubes.', () => small(latte(0, 0), .75, 10, 7)],
-    ['coffee', /咖啡粉口|粉道/, /pre-ground|coffee (duct|chute|funnel)|chute\b/i, '咖啡粉口', 'Coffee chute', '咖啡粉掉进冲泡组件的通道，上面有盖子。', 'The channel that drops coffee into the brew group. It has a lid on top.', () => small(chute(0, 0), .7, 14, 2)],
+    ['coffee', /咖啡粉口|粉道/, /pre-ground|coffee (duct|chute|funnel)|chute\b/i, '咖啡粉口', 'Coffee chute', '咖啡粉掉下来的通道。', 'The channel that ground coffee falls through.', () => small(chute(0, 0), .7, 14, 2)],
     ['coffee', /润滑脂/, /\bgrease\b/i, '润滑脂', 'Grease', '厂家给冲泡组件用的食品级润滑脂，涂薄薄一层。不要用别的油。', "The maker's food-safe grease for the brew group. Use a thin layer, and no other oil.", () => p('M8 14h34v16H8z', 'mid') + p('M42 22h8') + c(54, 26, 3, 'lit')]
   );
   if (node) module.exports = X;
