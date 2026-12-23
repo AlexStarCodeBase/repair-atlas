@@ -8,8 +8,8 @@ An interactive 3D repair guide for coffee machines and cars. Pick a model, click
 
 ## What it covers
 
-- **Coffee machines:** 19 semi-automatic espresso machines from 9 brands
-- **Cars:** 48 models from 32 brands sold in the US, with the manual year shown for each. Where we could not find a figure, the page says so
+- **Coffee machines:** 19 semi-automatic espresso machines and 6 fully automatic (bean-to-cup) ones, from 11 brands
+- **Cars:** 40 models from 32 brands sold in the US, with the manual year shown for each. Where we could not find a figure, the page says so
 
 Coffee machine answers also show **real repairs**: what happened to 378 home espresso machines taken to community repair events, including the ones that could not be fixed. The records rarely name a model, so they are shown by problem, as plain counts, and never as a brand ranking.
 
@@ -45,11 +45,12 @@ To go back to an earlier version of the site: Actions, "Test and publish site", 
 - `app/cars-kb.js`, `app/cars-models.js`, `app/cars-model.js`: the same for cars
 - `app/match.js`: finds answers by meaning when the exact words do not match; the reader always picks
 - `app/steps.js`: turns each step into a picture, short lines and the part to light up, without changing the words
-- `app/flows.js`: guided checks that ask one question at a time: no water, weak steam, a leaking handle, water underneath, no power and no heat, on all 19 coffee machines. Steps rest on the model's own manual or its maker's help pages first. Where those say nothing, a general source is used and the page marks the step as general
-- `app/brew-flows.js`: three more for all 19 coffee machines: coffee runs too fast, too slow, or tastes sour or bitter
+- `app/flows.js`: guided checks that ask one question at a time: no water, weak steam, a leaking handle, water underneath, no power and no heat, on all 19 machines with a portafilter. Steps rest on the model's own manual or its maker's help pages first. Where those say nothing, a general source is used and the page marks the step as general
+- `app/brew-flows.js`: three more for the same 19 machines: coffee runs too fast, too slow, or tastes sour or bitter
 - `app/cars-flows.js`: the guided checks for cars: brake noise, shaking and pulling to one side (all 48; anything that could make the car unsafe ends at "do not drive, have it towed"), will not start (all 48 cars; the Tesla and the Rivian have their own version, "dead or will not shift to Drive", and the hybrids and the other electric cars start from the ready light), tire pressure light (all 48 cars, electric ones too), check engine light (42 cars with an engine; the six electric ones have no such light and get "does not charge" instead), and engine overheating (the same 42; the electric ones get "range drops faster than expected"), AC not cold (all 48), and a key fob that does nothing (all 48; the Tesla and the Rivian start with the key card); anything beyond owner steps goes to a shop
 - `app/relations.js`: why a check looks at a part, with the manual page that says so
-- `app/works.js`, `app/works-view.js`, `app/works.css`: how a machine works, step by step, and a "what if" simulation next to it, for all 19 coffee machines. Pipes inside are never drawn, and a simulation stops where the manual says nothing
+- `app/auto-*.js`: the fully automatic machines: their models and answers, guided checks, how they work, drawings and 3D shape. They load after the files for the other coffee machines and add to them
+- `app/works.js`, `app/works-view.js`, `app/works.css`: how a machine works, step by step, and a "what if" simulation next to it, for the same 19 machines. Pipes inside are never drawn, and a simulation stops where the manual says nothing
 - `app/cars-works.js`: the same for all 48 cars: how a gasoline car starts (38), how the hybrid version starts (the 21 of them that are also sold as a hybrid), how a hybrid starts (4), how an electric car drives off (6), and how the car knows a tire is low (48). A sentence from a general source says that it is not from the model's manual
 - `app/decide.js`, `app/decide-view.js`, `app/decide.css`: "Repair or replace?" for every machine and car. Danger comes first, then the warranty, then the free checks, then the costs the reader fills in. It also makes a repair record the reader can edit, copy, download or keep in the browser. Nothing is uploaded
 - `app/pics.js`: our own simple drawing for every step

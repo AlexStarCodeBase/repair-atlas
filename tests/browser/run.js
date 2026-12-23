@@ -27,7 +27,7 @@ const find = async (g, q) => { await g.fill('#q', q); await g.click('#find'); };
 const stops = async g => await g.locator('#out .warn[role=alert]').count() === 1 && !await g.locator('.step-card, #out .pick').count();
 const outside = g => g.evaluate(() => opened.length);
 const close = async (t, g, what) => { t.ok(!g.errs.length, what + ': no page errors', g.errs); await g.context().close(); };
-const API = require(path.join(APP, 'cars-models.js')), COFFEE = require(path.join(APP, 'models.js'));
+const API = require(path.join(APP, 'cars-models.js')), COFFEE = require(path.join(APP, 'models.js')), BEAN = fs.existsSync(path.join(NEW, 'auto-models.js')) ? require(path.join(NEW, 'auto-models.js')).MODELS.filter(m => m.bean) : [];
 
 const FOUR = ['脚都离开踏板了车速还在往上窜', '我把脚拿开了，车却越跑越快', '松开加速踏板后车速继续上升', '踩死了也停不下来'];
 const MOCK = hold => { const w = window; w.sent = []; w.gate = new Promise(r => { w.release = r; }); const at = k => hold === k ? (w.held = true, w.gate) : null;
@@ -162,6 +162,14 @@ const GROUPS = {
     for (const [cat, m, card] of [['coffee', 'BES450', 'No water'], ['coffee', 'silvia', 'steam'], ['car', 'camry', 'start'], ['car', 'model y', 'Dead or'], ['car', 'cx-5', 'ire pressure']]) { await g.goto(url); await g.waitForSelector('#out .pick button'); await g.click(`[data-cat=${cat}]`); await model(g, m); await g.locator('#out .pick button', { hasText: card }).first().click(); if (await g.locator('.pickone').count()) await g.locator('.pickone button').nth(1).click(); if (!await g.locator('.how').count()) { t.ok(false, m + ': no way to see how it works', await text(g)); continue; }
       await g.fill('#more', 'since last week'); await g.click('.more button'); const a = await state(g); await g.click('.how'); t.ok((await state(g)).view === 'works', m + ' opens'); const faults = await g.locator('.wk-faults button').count(); for (let i = 0; i < Math.min(faults, 3); i++) await g.locator('.wk-faults button').nth(i).click(); t.ok(await g.locator('.wk-badge').count() === 1, m + ' marked as a simulation'); if (await g.locator('.wk-tabs button').count() > 1) await g.locator('.wk-tabs button').last().click(); await g.click('#wk-play'); await g.click('#back'); const b = await state(g); t.ok(same(a, b) && b.work === null, m + ' check comes back unchanged', [a, b]); }
     await g.goto(url); await g.click('[data-cat=coffee]'); await model(g, 'BES450'); await g.locator('.wk-open button').first().click(); t.ok(/not known/.test(await g.locator('.wk-pic').first().innerHTML()), 'unknown pipes are said to be unknown'); const n = +(await text(g, '#wk-word .count')).match(/of (\d+)/)[1], steps = []; for (let i = 0; i < n; i++) { steps.push(await text(g, '#wk-word .head')); if (i < n - 1) await g.click('#wk-next'); } const list = await g.locator('details.all .wk-t').allTextContents(); t.ok(JSON.stringify(steps) === JSON.stringify(list), 'step by step and the written list agree', [steps, list]); await g.click('#wk-play'); await model(g, 'silvia'); const w = await text(g); await g.waitForTimeout(3600); t.ok(await text(g) === w, 'the clock stops with the model'); await close(t, g, 'works');
+  },
+  // The bean-to-cup machines: each one opens with its own drawing, an answer, how it works and the choice to repair or replace.
+  async auto(t) {
+    const g = await open(); await find(g, 'brew group stuck in my super automatic'); t.ok(/bean-to-cup/i.test(await text(g)) && !await g.locator('.step-card').count(), 'without a model, a bean-to-cup question asks for the model');
+    for (const m of BEAN) { await g.evaluate(() => sessionStorage.removeItem('atlas-state')); await g.reload(); await g.waitForSelector('#out'); if (await g.locator('#back').count()) await g.click('#back'); if (await g.locator('#q').isVisible()) await g.fill('#q', ''); await model(g, m.full); await idle(g);
+      t.ok(await g.innerText('#name') === m.full && await g.innerText('#sub') === m.about[1], m.id + ': name and facts'); t.ok(await g.locator('#part option').count() >= 15, m.id + ': its parts are listed'); await g.locator('.wk-open button').first().click(); t.ok(await g.locator('.wk-box, #out svg').count() > 0 && /When all is well/.test(await text(g)), m.id + ': how it works'); await g.click('#back');
+      await find(g, 'no coffee comes out'); t.ok(/No coffee comes out/.test(await text(g)) && await g.locator('.step-card').count() === 1, m.id + ': opens the check'); await g.click('#back'); await idle(g); }
+    await find(g, 'smoke is coming out'); t.ok(await stops(g), 'smoke stops everything'); await close(t, g, 'auto');
   },
   // 12 Time and growth.
   async speed(t) {

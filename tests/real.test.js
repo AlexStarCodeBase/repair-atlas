@@ -1,6 +1,6 @@
 // Real repair records: the counts add up, failures are kept, nothing personal or percentage-like is shown, and the licence is stated.
 const assert = require('assert'), fs = require('fs'), path = require('path'), read = f => fs.readFileSync(path.join(__dirname, '../app', f), 'utf8');
-const D = require('../app/cases.js'), { T, GROUP } = require('../app/real.js'), { KB } = require('../app/kb.js');
+const D = require('../app/cases.js'), { T, GROUP } = require('../app/real.js'), A = require('../app/auto-models.js'), KB = [...A.KB, ...A.MODELS.flatMap(m => A.kbFor(m.id))];
 const R = ['fixed', 'later', 'gave', 'unknown'], total = c => R.reduce((n, k) => n + c[k], 0), sum = o => Object.values(o).reduce((a, b) => a + b, 0);
 for (const k of R) assert.strictEqual(Object.values(D.groups).reduce((n, g) => n + g[k], 0), D.read[k], k + ' does not add up');
 assert(total(D.read) <= total(D.all)); assert(sum(D.all.why) <= D.all.gave);

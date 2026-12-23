@@ -127,7 +127,7 @@
     ['coffee', /密封圈|旧圈|新圈/, /gasket/i, '密封圈', 'Gasket', '冲煮头里的一圈橡胶，压住手柄，防止漏水。', 'The rubber ring in the group head that seals against the handle.', () => c(30, 22, 15, 'ring')],
     ['coffee', /盲碗|清洁垫/, /blind basket|blank|cleaning disc/i, '盲碗 / 清洁垫', 'Blind basket or cleaning disc', '没有小孔的粉碗，或盖住小孔的垫片。清洁时用它把水挡住。', 'A basket with no holes, or a disc that covers them. It holds the water back for cleaning.', () => p('M12 14H48L42 34H18z', 'mid')],
     ['coffee', /粉碗/, /basket/i, '粉碗', 'Basket', '手柄里装咖啡粉的金属杯，底部有很多小孔。', 'The metal cup inside the handle that holds the coffee. Its base has tiny holes.', () => p('M10 12H50L44 34H16z') + p('M20 30v.01M26 30v.01M32 30v.01M38 30v.01')],
-    ['coffee', /冲煮头/, /group head|\bgroup\b/i, '冲煮头', 'Group head', '热水出来的地方，手柄就锁在它下面。', 'Where hot water comes out. The handle locks in underneath.', () => r(10, 6, 40, 12, 3) + r(16, 18, 28, 7, 2, 'mid') + p('M22 28v10M30 28v10M38 28v10', 'flow')],
+    ['coffee', /冲煮头/, /group head|(?<!brew )\bgroup\b/i, '冲煮头', 'Group head', '热水出来的地方，手柄就锁在它下面。', 'Where hot water comes out. The handle locks in underneath.', () => r(10, 6, 40, 12, 3) + r(16, 18, 28, 7, 2, 'mid') + p('M22 28v10M30 28v10M38 28v10', 'flow')],
     ['coffee', /手柄/, /portafilter/i, '手柄', 'Portafilter', '带把手、装咖啡粉的部件，锁在冲煮头下面。', 'The part with a handle that holds the coffee and locks under the group head.', () => p('M4 14H34L31 24H7z') + p('M15 24v6M23 24v6') + r(34, 14, 23, 7, 3, 'dark')],
     ['coffee', /压粉|压平/, /\btamp/i, '压粉', 'Tamp', '用小压锤把粉碗里的咖啡粉压平压实。', 'Press the coffee flat and firm in the basket with a small hand press.', () => p('M10 22H50L45 40H15z') + p('M13 28H47L44 38H16z', 'cof') + r(16, 20, 28, 6, 2, 'mid') + r(26, 4, 8, 16, 3, 'dark')],
     ['coffee', /研磨/, /\bgrind (a|it|one|finer|coarser|is|too)|grind too|finer grind/i, '研磨粗细', 'Grind size', '咖啡粉颗粒的大小。越细，水流得越慢；越粗，水流得越快。', 'How big the coffee grains are. Finer slows the water, coarser speeds it up.', () => [[10, 16], [18, 26], [10, 30], [21, 14]].map(q => c(q[0], q[1], 5, 'cof')).join('') + Array.from({ length: 12 }, (_, i) => c(38 + i % 4 * 5, 14 + (i / 4 | 0) * 6, 1.700, 'cof')).join('')],
@@ -156,7 +156,7 @@
   const words = (cat, text, i) => WORD.map(w => [w, w[0] === cat ? text.search(w[1 + i]) : -1]).filter(x => x[1] >= 0).sort((a, b) => a[1] - b[1]).slice(0, 2)
     .map(([w]) => ({ name: w[3 + i], text: w[5 + i], pic: `<svg viewBox="0 0 60 44" aria-hidden="true">${w[7]()}</svg>` }));
   // A step that sends the reader to another answer: the Chinese words that do so, and the answer to open.
-  const GOTO = { coffee: [[/按“[^”]*不出[^”]*”检查/, 'noflow']], car: [[/照“搭电启动”/, 'jump'], [/按“爆胎或扎胎[^”]*”/, 'flat'], [/“[^”]*保险丝[^”]*”|保险丝步骤/, 'fuse']] };
+  const GOTO = { coffee: [[/照“怎么除垢”做|^做一次除垢/, 'adescale'], [/照“冲泡组件怎么取、洗、装”做/, 'abrewer'], [/按“[^”]*不出[^”]*”检查/, 'noflow']], car: [[/照“搭电启动”/, 'jump'], [/按“爆胎或扎胎[^”]*”/, 'flat'], [/“[^”]*保险丝[^”]*”|保险丝步骤/, 'fuse']] };
   const next = (cat, zh, id) => { const x = (GOTO[cat] || []).find(q => q[1] !== id && q[0].test(zh)); return x ? x[1] : null; };
   // Warning lights, in the order the page offers them.
   const LAMPS = ['mil', 'oillight', 'battlight', 'overheat', 'tpms', 'brakelight', 'srs'];

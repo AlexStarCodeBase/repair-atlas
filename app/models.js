@@ -55,6 +55,7 @@
   src('kes6551', 'KitchenAid: KES6551 manual', 'https://www.kitchenaid.com/content/dam/global/documents/202409/owners-manual-w11556263-revc.pdf');
 
   PARTS.grinder = ['磨豆机', 'Grinder'];
+  const OWN = Object.keys(PARTS);   // the parts of these machines. auto-models.js adds others later that none of them has.
 
   // Entry shapes that only make sense for some machines.
   const shape = {
@@ -286,8 +287,8 @@
 
   // Which parts to draw and offer. Unknown parts are left out rather than guessed.
   function partsOf(m) {
-    if (!m) return Object.keys(PARTS).filter(p => p !== 'grinder');
-    return Object.keys(PARTS).filter(p => p === 'grinder' ? m.grinder : p === 'gauge' ? m.gauge : p === 'valve' ? m.valve === true : p === 'knob' ? ['knob', 'dial', 'lever'].includes(m.steam) : true);
+    if (!m) return OWN.filter(p => p !== 'grinder');
+    return OWN.filter(p => p === 'grinder' ? m.grinder : p === 'gauge' ? m.gauge : p === 'valve' ? m.valve === true : p === 'knob' ? ['knob', 'dial', 'lever'].includes(m.steam) : true);
   }
 
   // General steps reworded or dropped so they never point at something this machine does not have.

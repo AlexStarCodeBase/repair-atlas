@@ -2,9 +2,9 @@
   const $ = id => document.getElementById(id);
   // One pack per category. api = data + search, build = 3D drawing, text = wording that differs from the shared T below.
   const PACKS = {
-    coffee: { api: window.Atlas, build: (THREE, m) => window.buildMachine(THREE, m), first: ['noflow', 'gasketleak', 'steam', 'fast', 'nopower'], ghost: ['shell'], hidden: ['pump', 'boiler', 'valve', 'board', 'tank'], far: ['shell', 'tank', 'power', 'tray'], rear: ['power'],
+    coffee: { api: window.Atlas, build: (THREE, m) => window.buildMachine(THREE, m), first: ['noflow', 'gasketleak', 'steam', 'fast', 'nopower'], ghost: ['shell'], hidden: ['pump', 'boiler', 'valve', 'board', 'tank', 'brewer', 'chute'], far: ['shell', 'tank', 'power', 'tray'], rear: ['power'],
       query: ['咖啡机 ', 'espresso machine '],
-      ask: { who: 'You help people troubleshoot a home semi-automatic espresso machine.', thing: 'Machine', stop: 'Say when to stop and call a technician. Never tell the user to open a plugged-in machine or bypass a safety device.', off: 'If the problem is not about a coffee machine, say this tool cannot help with it.' }, text: {
+      ask: { who: 'You help people troubleshoot a home espresso machine, either with a portafilter or fully automatic (bean-to-cup).', thing: 'Machine', stop: 'Say when to stop and call a technician. Never tell the user to open a plugged-in machine or bypass a safety device.', off: 'If the problem is not about a coffee machine, say this tool cannot help with it.' }, text: {
         zh: { alarm: { wet: ['水碰到电了：先不要碰', '不要碰湿的插头、插座、电线和机器，也不要站在水里。人站在干的地方，先在配电箱断开这一路电源，再拔插头。配电箱旁边有水或你没把握，就请电工来断电。机器和插座没有干透、没查清哪里漏之前，不要再通电。有人触电，先断电，再拨打急救电话。', ['CDC: electrical hazards', 'https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html']], trip: ['跳闸了：先停用这台机器', '插头发烫或沾了水，就不要碰。没有这些情况，就关掉机器，拔掉插头。不要反复合闸再试。不要换到没有漏电保护的插座上用。一开机就跳，或每次都跳，机器里面可能漏电，请维修人员检查。机器拔掉以后还是跳，就请电工来看。', ['Seattle Coffee Gear: Tripping the breaker', window.Atlas.S.trip[1]]] } },
         en: { alarm: { wet: ['Water has reached the electricity: do not touch it', 'Do not touch the wet plug, outlet, cord or machine, and do not stand in the water. From a dry spot, switch that circuit off at the breaker panel first, then unplug. If there is water by the panel or you are unsure, have an electrician switch it off. Do not power it on again until the machine and outlet are fully dry and the leak is found. If someone gets a shock, cut the power, then call your local emergency number.', ['CDC: electrical hazards', 'https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html']], trip: ['The breaker tripped: stop using the machine', 'If the plug is hot or wet, do not touch it. Otherwise switch the machine off and unplug it. Do not keep resetting the breaker to try again. Do not move the machine to an outlet without GFCI protection. If it trips as soon as you switch on, or every time, current may be leaking inside: have a technician check the machine. If the breaker trips with the machine unplugged, call an electrician.', ['Seattle Coffee Gear: Tripping the breaker', window.Atlas.S.trip[1]]] } } } },
     car: { api: window.CarAtlas, build: (THREE, m) => window.buildCar(THREE, m || { body: 'suv' }), first: ['nostart', 'mil', 'overheat', 'tpms', 'flat', 'brakenoise', 'acwarm', 'key'], ghost: ['body', 'hood'], hidden: ['battery', 'fuse', 'coolant', 'engine', 'oil', 'airfilter', 'washer', 'dash', 'cabin', 'brake', 'exhaust', 'motor', 'hv'], far: ['body', 'hood', 'hv', 'exhaust', 'tire'], rear: ['taillight', 'fuel'], left: ['fuel'],
@@ -176,12 +176,13 @@
       from.append(m.basis[li()] + (zh ? '。' : '. ') + t('other') + (zh ? '。' : '.'), el('br'), t('specs') + cl); links();
       o.append(el('div', { className: 'bar' }, el('h2', { textContent: t('specst') }), el('a', { href: 'https://www.nhtsa.gov/recalls', target: '_blank', rel: 'noopener', textContent: t('recall') })), dl, from); return;
     }
+    if (m.bean) { $('sub').textContent = m.about[li()]; if (m.missing) from.append(t('unk') + cl + m.missing.map(x => x[li()]).join(and), el('br')); links(); o.append(from); return; }
     const have = [m.heat ? t('heat')[m.heat] : (unk.push(f.heat), null), m.pf ? m.pf + ' ' + f.pf : (unk.push(f.pf), null), m.tank ? (zh ? f.tank + ' ' + m.tank : m.tank + ' ' + f.tank) : (unk.push(f.tank), null), m.grinder ? t('grinder') : null, m.gauge ? t('gauges')[m.gauge] : null, m.auto ? t('autom') : null].filter(Boolean);
     if (m.valve === null) unk.push(f.valve);
     $('sub').textContent = have.join(zh ? '，' : ', '); if (unk.length) from.append(t('unk') + cl + unk.join(and), el('br')); links(); o.append(from);
   }
   // Brands down the left, their models on the right, and a box to narrow a long list. Chinese brand names work too.
-  const ALIAS = { Ford: '福特', Chevrolet: '雪佛兰', Honda: '本田', Ram: '公羊 道奇', Tesla: '特斯拉', Toyota: '丰田', GMC: '吉姆西', Nissan: '日产 尼桑', Lincoln: '林肯', Jeep: '吉普', Dodge: '道奇', Chrysler: '克莱斯勒', Cadillac: '凯迪拉克', Buick: '别克', Hyundai: '现代', Kia: '起亚', Genesis: '捷尼赛思', Lexus: '雷克萨斯 凌志', Acura: '讴歌', Infiniti: '英菲尼迪', Mitsubishi: '三菱', Mazda: '马自达', Subaru: '斯巴鲁', 'Mercedes-Benz': '奔驰 梅赛德斯', BMW: '宝马', MINI: '迷你', Volkswagen: '大众', Audi: '奥迪', Porsche: '保时捷 波尔舍', Volvo: '沃尔沃', 'Land Rover': '路虎', Rivian: '里维安', Breville: '铂富', "De'Longhi": '德龙', Gaggia: '佳吉亚', Rancilio: '兰奇里奥', 'La Marzocco': '辣妈', KitchenAid: '凯膳怡' };
+  const ALIAS = { Ford: '福特', Chevrolet: '雪佛兰', Honda: '本田', Ram: '公羊 道奇', Tesla: '特斯拉', Toyota: '丰田', GMC: '吉姆西', Nissan: '日产 尼桑', Lincoln: '林肯', Jeep: '吉普', Dodge: '道奇', Chrysler: '克莱斯勒', Cadillac: '凯迪拉克', Buick: '别克', Hyundai: '现代', Kia: '起亚', Genesis: '捷尼赛思', Lexus: '雷克萨斯 凌志', Acura: '讴歌', Infiniti: '英菲尼迪', Mitsubishi: '三菱', Mazda: '马自达', Subaru: '斯巴鲁', 'Mercedes-Benz': '奔驰 梅赛德斯', BMW: '宝马', MINI: '迷你', Volkswagen: '大众', Audi: '奥迪', Porsche: '保时捷 波尔舍', Volvo: '沃尔沃', 'Land Rover': '路虎', Rivian: '里维安', Breville: '铂富', "De'Longhi": '德龙', Gaggia: '佳吉亚', Philips: '飞利浦', Jura: '优瑞', Rancilio: '兰奇里奥', 'La Marzocco': '辣妈', KitchenAid: '凯膳怡' };
   function menu() {
     const row = (id, name, full) => { const b = btn(name, () => { shut(true); setModel(id); }); b.setAttribute('aria-pressed', id === st.model); if (full) b.setAttribute('aria-label', full); return b; };
     const by = new Map(); for (const m of A().MODELS.slice().sort((a, b) => a.full.localeCompare(b.full))) by.set(m.brand, [...by.get(m.brand) || [], m]);
@@ -191,7 +192,7 @@
       const q = box.value.toLowerCase().split(/\s+/).map(w => w.replace(/[^\p{L}\p{N}]/gu, '')).filter(Boolean); let n = 0;
       for (const g of groups) { let k = 0; for (const [b, w] of g.find) { b.hidden = !q.every(x => w.includes(x)); k += !b.hidden; } g.hidden = !k; n += k; }
       any.hidden = !!q.length; none.hidden = !!n;
-    }, onkeydown: e => { if (e.key === 'Enter' && !e.isComposing && box.value.trim()) { e.preventDefault(); const b = groups.flatMap(g => g.find).find(([b]) => !b.hidden); if (b) b[0].click(); } } });
+    }, onkeydown: e => { if (e.key === 'Enter' && !e.isComposing && box.value.trim()) { e.preventDefault(); const left = groups.flatMap(g => g.find).filter(([b]) => !b.hidden), said = box.value.toLowerCase().trim().split(/\s+/), b = left.find(([b]) => { const own = (b.ariaLabel || '').toLowerCase().split(/\s+/); return said.every(x => own.includes(x)); }) || left[0]; if (b) b[0].click(); } } }); // "GO" means the model called GO, not the first name with those letters in it
     box.setAttribute('aria-label', t('findm')); $('menu').replaceChildren(box, any, ...groups, none);
   }
   function shut(back) { if ($('menu').hidden) return; $('menu').hidden = true; $('swap').setAttribute('aria-expanded', 'false'); if (back) $('swap').focus(); }
@@ -201,9 +202,10 @@
     // A part the app picked while showing an earlier answer says nothing about this question.
     if (st.auto) { st.part = null; st.auto = false; }
     if (stopped()) return;
-    let r = search(st.q, st.part, KB()); st.alt = null; st.loose = !!r.loose;
+    let r = search(st.q, st.part, KB()), near = A().misfit ? A().misfit(st.q, st.model) : null; st.alt = null; st.loose = !!r.loose;
     // The question is about something this model does not have. Say so instead of guessing, and offer only what still fits the other words.
-    st.misfit = !r.hurt && (!r.hits.length || r.loose) && A().misfit ? A().misfit(st.q, st.model) : null;
+    // A question that names another kind of machine altogether (sixth item set) goes this way even when its words fit an answer here.
+    st.misfit = !r.hurt && (!r.hits.length || r.loose || near && near[5]) ? near : null;
     st.wary = false; if (st.misfit) { if (!inStep()) keepView(0); Object.assign(st, fresh(), { id: null, hurt: false, loose: false, view: 'guess', hits: st.misfit[4] }); return; }
     // Nothing solid here: the question may belong to the other section.
     const open = !r.hits.length || r.loose;
@@ -242,18 +244,18 @@
   function openEntry(id) { stopWeb(); if (guided() && take()) return showStop(); if (stopped()) return draw(); st.untold = false; if (!inStep()) keepView(0); st.id = id; Object.assign(st, fresh()); st.view = 'entry'; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } draw(); }
 
   // How a machine works, and what would change if something failed (works.js). What is simulated stays in st.work and never reaches a check or its record.
-  const KS = { coffee: window.AtlasWorks, car: window.CarWorks }, V = window.AtlasWorksView, modes = () => KS[st.cat].modesOf(st.model), modeName = m => ((KS[st.cat].T || V.T)[st.lang]).modes[m];
+  const KS = () => st.cat === 'car' ? window.CarWorks : mod() && mod().bean ? window.AutoWorks : window.AtlasWorks, V = window.AtlasWorksView, modes = () => KS().modesOf(st.model), modeName = m => ((KS().T || V.T)[st.lang]).modes[m];
   // Opened from inside a check, the check is put aside untouched and comes back exactly as it was: nothing tried here can change an answer.
   const HELD = ['view', 'id', 'step', 'trail', 'notes', 'draft', 'skipped', 'outcome', 'spot', 'part', 'auto', 'q', 'hits', 'loose', 'wary', 'untold', 'misfit', 'alt'];
   const hold = () => structuredClone(Object.fromEntries(HELD.map(k => [k, st[k] ?? null])));
-  const modeFor = id => st.model ? modes().find(m => KS[st.cat].faultsOf(st.model, m).some(f => KS[st.cat].FAULTS[f].entry === id)) : null;
-  function openWorks(mode) { if (guided() && take()) return showStop(); stopWeb(); const held = inStep() ? hold() : null, n = st.trail.length + 1; if (!held && stopped()) return draw(); endSolo(); if (held) { keepView('held'); Object.assign(st, { view: 'works', held, work: { mode, at: 0, fault: null } }); draw(); $('back').focus({ preventScroll: true }); $('scroll').scrollTop = 0; if (narrow.matches) reveal(); return; } st.held = null; const at = st.part ? KS[st.cat].modeOf(st.model, mode).steps.findIndex(s => s.part === st.part) : 0; keepView(0); st.view = 'works'; st.work = { mode, at: Math.max(0, at), fault: null }; draw(); $('back').focus({ preventScroll: true }); $('scroll').scrollTop = 0; if (narrow.matches) reveal(); }
+  const modeFor = id => st.model ? modes().find(m => KS().faultsOf(st.model, m).some(f => KS().FAULTS[f].entry === id)) : null;
+  function openWorks(mode) { if (guided() && take()) return showStop(); stopWeb(); const held = inStep() ? hold() : null, n = st.trail.length + 1; if (!held && stopped()) return draw(); endSolo(); if (held) { keepView('held'); Object.assign(st, { view: 'works', held, work: { mode, at: 0, fault: null } }); draw(); $('back').focus({ preventScroll: true }); $('scroll').scrollTop = 0; if (narrow.matches) reveal(); return; } st.held = null; const at = st.part ? KS().modeOf(st.model, mode).steps.findIndex(s => s.part === st.part) : 0; keepView(0); st.view = 'works'; st.work = { mode, at: Math.max(0, at), fault: null }; draw(); $('back').focus({ preventScroll: true }); $('scroll').scrollTop = 0; if (narrow.matches) reveal(); }
   function closeWorks() { V.stop();
     if (st.held) { const h = st.held; Object.assign(st, h, { held: null, work: null, show: null }); draw(); backView('held'); const b = $('out').querySelector('.how'); b && b.focus({ preventScroll: true }); return; }
     Object.assign(st, { view: 'list', work: null, show: null }); draw(); backView(0); const b = $('out').querySelector('.wk-open button'); b && b.focus({ preventScroll: true }); }
   const worksBox = () => { const w = V.T[st.lang], list = st.model ? modes().map(m => { const b = btn(modeName(m), () => openWorks(m)); b.dataset.works = m; return b; }) : [btn(w.pick, () => $('swap').click())]; return list.length ? el('div', { className: 'chips wk-open' }, ...list) : null; };
   function drawWorks(o) {
-    V.draw(o, { ...st.work, works: KS[st.cat], lang: st.lang, model: st.model, el, svg, sources: A().S, back: closeWorks, has: id => KB().some(e => e.id === id), open: id => { if (st.held && st.held.id === id) return closeWorks(); if (st.held) { const q = st.held.q; st.held = null; st.q = q; } st.work = null; openEntry(id); },
+    V.draw(o, { ...st.work, works: KS(), lang: st.lang, model: st.model, el, svg, sources: A().S, back: closeWorks, has: id => KB().some(e => e.id === id), open: id => { if (st.held && st.held.id === id) return closeWorks(); if (st.held) { const q = st.held.q; st.held = null; st.q = q; } st.work = null; openEntry(id); },
       save: (w, again) => { st.work = w; if (again) { draw(); const b = $('out').querySelector('[data-mode=' + w.mode + ']'); b && b.focus({ preventScroll: true }); } },
       show: id => { const p = partsOf(mod()).includes(id) ? id : null; if (p === st.show) return; st.show = p; aimed = st.cat + showing() + false; if (scene3) { scene3.focus(showing()); scene3.sync(); } } });
   }
@@ -276,7 +278,7 @@
     return [r[0], t('model') + c + (mod() ? mod().full : t('any')), r[2] + c + (safe(st.q.trim()) || x.e[st.lang][0]), ...(st.spot || !x.f ? [g[5] + c + pn(st.spot || st.part || x.e.parts[0])] : []), '', ...block(g[0], x.seen), ...block(g[1], x.tried), ...block(w.skipped, x.skipped), ...(x.maybe ? [g[2] + c + x.maybe] : []), ...block(g[6], st.notes.map(safe)),
       QV.T[st.lang].k.result + c + result, ...(danger ? [g[3] + c + w.halted] : st.view === 'hand' ? [g[3] + c + (x.skipped.length ? w.gap : g[4])] : []), '', t('src') + c + (x.f ? F.sourcesOf(x.f) : x.e.src).map(k => S[k][0]).join(st.lang === 'zh' ? '；' : '; '), w.checked + ' ' + A().CHECKED + ' · Repair Atlas ' + w.version + ' ' + VERSION].join('\n');
   }
-  const common = () => mod() && st.cat === 'coffee' ? [...new Set([...['noflow', 'gasketleak', 'under', 'steam', 'nopower', 'noheat'].filter(id => F.flowOf(st.model, id)), ...mod().kb.map(e => e.id)])] : P().first.filter(id => KB().some(e => e.id === id)).concat(['charging', 'range', 'screen'].filter(id => mod() && mod().ev && KB().some(e => e.id === id)));
+  const common = () => mod() && st.cat === 'coffee' ? [...new Set([...['noflow', 'gasketleak', 'under', 'steam', 'nopower', 'noheat', 'anocoffee', 'aweak', 'amilk', 'aleak', 'apower', 'alights'].filter(id => F.flowOf(st.model, id)), ...mod().kb.map(e => e.id)])] : P().first.filter(id => KB().some(e => e.id === id)).concat(['charging', 'range', 'screen'].filter(id => mod() && mod().ev && KB().some(e => e.id === id)));
   const pic = (k, n) => { const s = svg(G.ICON[k], 24); s.setAttribute('width', n); s.setAttribute('height', n); s.setAttribute('stroke-width', n > 30 ? 1.6 : 1.9); return s; };
   // Amounts stand out so they can be found at a glance.
   function marked(tag, cls, s) {
@@ -288,9 +290,9 @@
   const draws = (s, id) => el('template', { innerHTML: X.draw(X.pick(s, id, st.cat) || 'look', s) }).content.firstChild;
   const rows = list => el('ul', { className: 'rows' }, ...list.map(r => el('li', { className: r.kind === 'care' ? 'care1' : r.kind }, pic(r.kind || 'dot', 20), marked('span', '', r.all))));
   // Jobs done in order from start to finish, rather than things to try one after another.
-  const SEQ = ['jump', 'flat', 'airfilter', 'cabinfilter', 'oilcheck', 'hoodopen', 'descale', 'clean', 'refill', 'coolflush'];
+  const SEQ = ['jump', 'flat', 'airfilter', 'cabinfilter', 'oilcheck', 'hoodopen', 'descale', 'clean', 'refill', 'coolflush', 'abrewer', 'adescale'];
   // Jobs rather than faults, though their steps are not one fixed order.
-  const HOWTO = ['oilcheck', 'tread'];
+  const HOWTO = ['oilcheck', 'tread', 'aclean'];
   // Something typed during a guided check. Danger is looked for first, in the new words alone and together with everything said before.
   // True = the check has ended and the warning, or the "get help" page, is what to show.
   function take() {
@@ -555,7 +557,7 @@
     if (alone && (inStep() || (alone.key === 'part' ? !st.part : st.part && !alone.ids.includes(st.part)))) endSolo();
     document.documentElement.lang = st.lang === 'zh' ? 'zh-CN' : 'en';
     for (const [id, k] of [['swapt', 'swap'], ['exl', 'ex'], ['xray', 'xr'], ['reset', 'rs'], ['ql', 'ql'], ['find', 'find'], ['web', 'web'], ['lang', 'lang'], ['note', 'note'], ['legal', 'legal']]) $(id).textContent = t(k); $('wrong').textContent = window.AtlasReport.T[st.lang].open;
-    $('web').textContent = t(canAsk() ? 'web' : 'openb'); $('web').hidden = !WEB; $('q').placeholder = t('ph');
+    $('web').textContent = t(canAsk() ? 'web' : 'openb'); $('web').hidden = !WEB; $('q').placeholder = mod() && mod().bean ? (st.lang === 'zh' ? '例如：咖啡一滴一滴地出' : 'For example: only a few drops come out') : t('ph');
     $('xray').setAttribute('aria-pressed', st.xray); $('explode').value = st.ex;
     document.querySelectorAll('#cats button').forEach(b => { b.textContent = t('kinds')[b.dataset.cat]; b.setAttribute('aria-pressed', b.dataset.cat === st.cat); }); $('cats').setAttribute('aria-label', t('kindl'));
     menu();
