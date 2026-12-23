@@ -60,7 +60,7 @@
     add(g, cyl(3.1, 3.1, 6.6, 40, true), M(0xe0b52d, .05, .5, { side: THREE.DoubleSide }), 6.6, 21.6, -6.2);
     add(g, cyl(2.8, 2.8, 1.6, 40), coffee(), 6.6, 20.8, -6.2); add(g, cyl(2.9, 2.9, .5, 40), steel(), 6.6, 25.2, -6.2); add(g, cyl(2.2, 2.2, 2.4, 32), M(0x8c9298, .2, .5), 6.6, 26.4, -6.2);
     add(g, cyl(1.1, 1.1, 6.4, 24), M(0x8c9298, .2, .5), 6.6, 15.8, -6.2);
-    if (m.id !== 'e8') { add(g, box(.9, 3.2, 5.4, .4), red(), 11, 21, -6.2); add(g, box(.5, 1.2, 2.6, .2), M(0xfffdf6), 11.5, 21, -6.2); add(g, box(1, .8, 8, .3), steel(), 10.6, 13, -6.2); }
+    if (!m.fixed) { add(g, box(.9, 3.2, 5.4, .4), red(), 11, 21, -6.2); add(g, box(.5, 1.2, 2.6, .2), M(0xfffdf6), 11.5, 21, -6.2); add(g, box(1, .8, 8, .3), steel(), 10.6, 13, -6.2); }
 
     // Pump
     g = part('pump', 0, -3, -14);
@@ -84,7 +84,7 @@
     const face = 10.25, glass = (x, y, w, h) => { add(g, box(w, h, .4, .3), dark(), x, y, face); add(g, box(w - .8, h - .8, .1, .15), M(0x9fe3ea, 0, .4, { emissive: 0x2aa7b5, emissiveIntensity: .5 }), x, y, face + .22); }, key = (x, y, r = .95) => add(g, cyl(r, r, .5, 28), M(0xf7f1e4, .1, .4), x, y, face, H), lamp = (x, y, on) => add(g, cyl(.3, .3, .3, 16), M(on ? 0xffc65a : 0x5b1b13, 0, .4, on ? { emissive: 0xffa520, emissiveIntensity: .9 } : {}), x, y, face + .05, H);
     if (['dinamica', 'jurae8', 'magenta'].includes(m.specs[0])) { glass(0, 30.6, m.specs[0] === 'dinamica' ? 8 : 10, 5.6); for (const s of [-1, 1]) for (let i = 0; i < 3; i++) key(s * (7.4 + i % 2 * 3), 32.6 - i * 2.2, .85); }
     else { for (let i = 0; i < 5; i++) key(-9.2 + i * 3.2, 31.2, 1.1); for (let i = 0; i < 4; i++) lamp(-9.2 + i * 1.6, 28.2, i === 1); key(9.6, 30.4, 1.5); }
-    if (m.id === 'ecam29043') { add(g, cyl(1.9, 2, 1.6, 36), dark(), 9.6, 27.8, 10.6, H); add(g, box(.3, 1.6, .2, .05), M(0xf7f1e4), 9.6, 28.3, 11.5); }
+    if (m.dial) { add(g, cyl(1.9, 2, 1.6, 36), dark(), 9.6, 27.8, 10.6, H); add(g, box(.3, 1.6, .2, .05), M(0xf7f1e4), 9.6, 28.3, 11.5); }
 
     // Coffee spout, sliding up and down on the front
     g = part('spout', 0, 2, 13);
@@ -110,7 +110,7 @@
 
     // Power cord, inlet and switch
     g = part('power', 6, -3, -17);
-    add(g, box(4, 3, 1, .3), dark(), 7, 6, -20); if (m.id === 'ecam35075') add(g, box(1.8, 1.6, .5, .15), M(0xc2351f, 0, .4), 6.4, 9, -20);
+    add(g, box(4, 3, 1, .3), dark(), 7, 6, -20); if (m.mains) add(g, box(1.8, 1.6, .5, .15), M(0xc2351f, 0, .4), 6.4, 9, -20);
     add(g, tube([[7.6, 6, -20.4], [8.4, 4, -22.6], [7.6, .7, -24.4], [3, .5, -25.4], [-2, .5, -24.6]], .4), dark()); add(g, box(2.4, 1.6, 2, .3), dark(), -3, .9, -24.6); for (const s of [-.45, .45]) add(g, box(1.2, .2, .4, .05), brass(), -4.7, .9, -24.6 + s);
 
     // The front wall behind the spout belongs to the housing.

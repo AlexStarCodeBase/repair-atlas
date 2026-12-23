@@ -283,12 +283,12 @@
   // The machines. about = the line under the name; missing = what the sources we read do not say; lacks = parts this machine does not have.
   const kc = { brand: 'Keurig', code: '', kind: 'k', lacks: ['spout', 'used'] }, TANKSIZE = [['水箱容量', 'tank size']];
   const M = [
-    { id: 'kmini', fam: 'mini', name: 'K-Mini', ...kc, tank: '12 oz', specs: ['kmini'], about: ['K-Cup 胶囊机，每次加一杯水（6–12 盎司），水箱不能取下，停用 90 秒自动关机', 'K-Cup pod machine, one cup of water at a time (6–12 oz), fixed tank, off after 90 seconds'] },
-    { id: 'kminiplus', fam: 'plus', name: 'K-Mini Plus', ...kc, tank: '12 oz', specs: ['kminiplus'], about: ['K-Cup 胶囊机，每次加一杯水（6–12 盎司），水箱可取下，有加浓键', 'K-Cup pod machine, one cup of water at a time (6–12 oz), removable tank, strong setting'] },
-    { id: 'kslim', fam: 'slim', name: 'K-Slim', ...kc, tank: null, specs: ['kslim'], about: ['K-Cup 胶囊机，8、10、12 盎司三种杯量，水箱可取下', 'K-Cup pod machine, 8, 10 and 12 oz cups, removable tank'], missing: TANKSIZE },
-    { id: 'kselect', fam: 'select', name: 'K-Select', ...kc, tank: null, specs: ['kselect'], about: ['K-Cup 胶囊机，6、8、10、12 盎司四种杯量，有加浓键', 'K-Cup pod machine, 6, 8, 10 and 12 oz cups, strong setting'], missing: TANKSIZE },
-    { id: 'kelite', fam: 'elite', name: 'K-Elite', ...kc, tank: null, specs: ['kelite'], about: ['K-Cup 胶囊机，4–12 盎司五种杯量，可做冰咖啡和热水，温度 187–192°F', 'K-Cup pod machine, five cup sizes from 4 to 12 oz, iced coffee and hot water, 187–192°F'], missing: TANKSIZE },
-    { id: 'ksupremeplus', fam: 'supreme', name: 'K-Supreme Plus Smart', ...kc, tank: null, specs: ['ksupreme'], about: ['K-Cup 胶囊机，屏幕和手机 App，5 档浓度，6 档温度', 'K-Cup pod machine, screen and phone app, 5 strengths, 6 temperatures'], missing: TANKSIZE },
+    { id: 'kmini', fam: 'mini', keys: 2, name: 'K-Mini', ...kc, tank: '12 oz', specs: ['kmini'], about: ['K-Cup 胶囊机，每次加一杯水（6–12 盎司），水箱不能取下，停用 90 秒自动关机', 'K-Cup pod machine, one cup of water at a time (6–12 oz), fixed tank, off after 90 seconds'] },
+    { id: 'kminiplus', fam: 'plus', keys: 3, name: 'K-Mini Plus', ...kc, tank: '12 oz', specs: ['kminiplus'], about: ['K-Cup 胶囊机，每次加一杯水（6–12 盎司），水箱可取下，有加浓键', 'K-Cup pod machine, one cup of water at a time (6–12 oz), removable tank, strong setting'] },
+    { id: 'kslim', fam: 'slim', keys: 4, slim: 1, name: 'K-Slim', ...kc, tank: null, specs: ['kslim'], about: ['K-Cup 胶囊机，8、10、12 盎司三种杯量，水箱可取下', 'K-Cup pod machine, 8, 10 and 12 oz cups, removable tank'], missing: TANKSIZE },
+    { id: 'kselect', fam: 'select', keys: 5, side: 1, name: 'K-Select', ...kc, tank: null, specs: ['kselect'], about: ['K-Cup 胶囊机，6、8、10、12 盎司四种杯量，有加浓键', 'K-Cup pod machine, 6, 8, 10 and 12 oz cups, strong setting'], missing: TANKSIZE },
+    { id: 'kelite', fam: 'elite', keys: 6, side: 1, name: 'K-Elite', ...kc, tank: null, specs: ['kelite'], about: ['K-Cup 胶囊机，4–12 盎司五种杯量，可做冰咖啡和热水，温度 187–192°F', 'K-Cup pod machine, five cup sizes from 4 to 12 oz, iced coffee and hot water, 187–192°F'], missing: TANKSIZE },
+    { id: 'ksupremeplus', fam: 'supreme', screen: 1, side: 1, name: 'K-Supreme Plus Smart', ...kc, tank: null, specs: ['ksupreme'], about: ['K-Cup 胶囊机，屏幕和手机 App，5 档浓度，6 档温度', 'K-Cup pod machine, screen and phone app, 5 strengths, 6 temperatures'], missing: TANKSIZE },
     { id: 'vertuoplus', fam: 'vplus', brand: 'Nespresso', name: 'VertuoPlus', code: 'BNV220', kind: 'v', lacks: ['needle'], tank: '1.2 L', specs: ['vertuoplus'], about: ['Vertuo 胶囊机，自动识别胶囊，水箱 1.2 L（40 盎司），1350 W', 'Vertuo capsule machine, reads the capsule by itself, 1.2 L (40 oz) tank, 1350 W'] },
     { id: 'vertuonext', fam: 'vnext', brand: 'Nespresso', name: 'Vertuo Next', code: 'BNV520', kind: 'v', lacks: ['needle'], tank: '1.1 L', specs: ['vertuonext'], about: ['Vertuo 胶囊机，自动识别胶囊，水箱 1.1 L（37 盎司），1500 W', 'Vertuo capsule machine, reads the capsule by itself, 1.1 L (37 oz) tank, 1500 W'] },
     { id: 'essenzamini', fam: 'ess', brand: 'Nespresso', name: 'Essenza Mini', code: 'EN85', kind: 'o', lacks: ['needle'], tank: '0.6 L', specs: ['essenza'], about: ['Original 胶囊机，两种杯量，水箱 0.6 L，19 bar', 'Original capsule machine, two cup sizes, 0.6 L tank, 19 bar'] }
@@ -302,7 +302,7 @@
   for (const m of M) if (!m.off) for (const e of m.kb) if (['plights', 'pnoclock'].includes(e.id)) for (const [i, k] of ['zh', 'en'].entries()) e[k] = JSON.parse(JSON.stringify(e[k]).split(A.figure(m.id, 'off').value[i]).join(WHILE[i]));
 
   // Added on top of auto-models.js in the same way: an answer for a pod machine, everything else is passed on.
-  const { partsOf, kbFor, systemsOf, misfit, modelOf } = A, pod = id => M.find(m => m.id === id), trip = A.kbFor('e8').find(e => e.id === 'trip');
+  const { partsOf, kbFor, systemsOf, misfit, modelOf } = A, pod = id => M.find(m => m.id === id), trip = A.kbFor(A.MODELS.find(m => m.bean).id).find(e => e.id === 'trip');
   const POD = /胶囊|\bk-?cups?\b|\bkeurig\b|\bnespresso\b|\bvertuo\b|\bcoffee pods?\b|\bcapsules?\b|\bpod (coffee|machine|holder)/i;
   const OTHER = /手柄|粉碗|压粉|粉饼|冲煮头|分水网|磨豆|咖啡豆|冲泡组件|渣盒|\bporta ?filters?\b|\btamp(er|ing)?\b|\bgroup ?head\b|\bshower screen\b|\bfilter basket\b|\bgrinder\b|\bbrew(ing)? group\b|\bcoffee beans\b/i, MILK = /奶泡|打奶|牛奶|蒸汽(棒|管)|\bfroth|\bmilk\b|\bsteam wand\b|\bcappuccino\b|\blatte\b/i;
   // How people say it, for answers every pod machine has.
