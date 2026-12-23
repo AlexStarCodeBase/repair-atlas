@@ -87,8 +87,8 @@
   function tpms(o) {
     const n = {}, OUT = ['yes', '灯灭了', 'The light is off'], ON = ['no', '灯还亮着', 'The light is still on'], END = ['某个轮胎在漏气，或胎压监测系统有故障', 'a leaking tire, or a fault in the monitoring system'];
     const FAULT = ['胎压监测系统可能有故障', 'a fault in the tire pressure monitoring system'], next = o.first ? 'reset' : 'drive';
-    n.light = { kind: 'ask', part: 'dash', pic: 'tirelamp', why: ['tpms.low', 'tpms.flash'], zh: ['启动后看胎压灯：一直亮着，还是先闪一分钟左右？', '一直亮：有轮胎缺气。先闪再常亮：监测系统有问题。'], en: ['Start the car and watch the tire light. Does it stay on, or flash for about a minute first?', 'Steady means a tire is low. Flashing first means the monitoring system has a problem.'],
-      to: [['steady', '一直亮着', 'It stays on', 'look'], ['flash', '先闪，再常亮', 'It flashes, then stays on', o.spare === 0 ? 'hand' : 'wheels', FAULT], [...DUNNO, 'look']] };
+    n.light = { kind: 'ask', part: 'dash', pic: 'tirelamp', why: ['tpms.low', 'tpms.flash'], zh: ['启动后，胎压灯是怎么亮的？', '盯着仪表看大约一分钟。'], en: ['After you start the car, how does the tire light come on?', 'Watch the dash for about a minute.'],
+      to: [['steady', '一直亮', 'It stays on', 'look'], ['flash', '先闪约一分钟，再常亮', 'It flashes for about a minute, then stays on', o.spare === 0 ? 'hand' : 'wheels', FAULT], [...DUNNO, 'look']] };
     if (o.spare !== 0) n.wheels = { kind: 'ask', part: 'tire', pic: 'spare', why: ['tpms.spare'], zh: ['最近换过轮胎、轮圈，或装着备胎吗？', '这时灯不能提醒你胎压低，要自己用胎压计量。'], en: ['Were the tires or wheels changed lately, or is the spare on?', 'For now the light cannot warn you about low pressure, so check the tires with a gauge.'],
       to: [['yes', '是', 'Yes', 'hand', ['换上的车轮没有传感器，或没有和车配对', 'a wheel without a sensor, or one the car does not know yet']], ['no', '没有', 'No', 'hand', FAULT], [...DUNNO, 'hand', FAULT]] };
     n.look = { kind: 'ask', part: 'tire', pic: 'flat', why: ['tpms.low'], zh: ['停在安全的地方，绕车看一圈。有轮胎瘪了、裂了或扎了东西吗？', '看着不瘪也可能缺气，下一步会用胎压计量。'], en: ['Park somewhere safe and walk around the car. Is a tire flat, cut or pierced?', 'A tire can be low without looking flat. The next step measures it.'],
