@@ -6,7 +6,7 @@ let n = 0, bad = 0; const ok = (v, ...m) => { n++; if (!v) { bad++; console.log(
 const M = A.MODELS.filter(m => m.pod), OTHER = /手柄|粉碗|压粉|冲煮头|分水网|磨豆|咖啡豆|冲泡组件|渣盒|portafilter|\btamp|group head|shower screen|basket|grinder|coffee beans|brew group/i;
 ok(M.length === 9 && A.SEMI.length === 19 && A.MODELS.filter(m => m.bean).length === 6 && A.MODELS.length === 34, 'which machines there are');
 ok(new Set(A.MODELS.map(m => m.id)).size === 34 && !A.SEMI.some(m => m.pod || m.bean), 'an id is used twice');
-const JOBS = ['plights', 'pneedle', 'pdescale', 'pclock', 'pnoclock', 'pstore', 'pclean'], MUST = ['pnocoffee', 'ppartial', 'pcold', 'pweak', 'pstuck', 'pleak', 'ppower', 'ptaste', 'plights', 'pdescale', 'pclean', 'trip'];
+const JOBS = ['plights', 'pneedle', 'pdescale', 'pclock', 'pnoclock', 'pstore', 'pclean', 'pfit', 'phot', 'pidle', 'pused'], MUST = ['pnocoffee', 'ppartial', 'pcold', 'pweak', 'pstuck', 'pleak', 'ppower', 'ptaste', 'plights', 'pdescale', 'pclean', 'trip'];
 for (const m of M) {
   const kb = A.kbFor(m.id), parts = A.partsOf(m), has = id => kb.some(e => e.id === id), keurig = m.brand === 'Keurig';
   ok(m.specs.every(k => A.S[k]) && m.about.length === 2 && !han(m.about[1]) && (m.tank || m.missing), m.id, 'facts and sources');
@@ -17,7 +17,7 @@ for (const m of M) {
     const at = m.id + '/' + e.id, all = e.zh.flat(3).join(' ') + e.en.flat(3).join(' '), f = F.flowOf(m.id, e.id);
     ok(e.zh[2].length === e.en[2].length && !han(e.en.flat(3).join('')) && e.src.every(k => A.S[k]) && e.parts.length && e.parts.every(p => parts.includes(p)), at, 'text, sources or parts');
     if (e.id !== 'trip') ok(!OTHER.test(all), at, 'talks about another kind of machine', OTHER.exec(all)); ok(!/undefined|null/.test(all), at, 'odd word');
-    if (!keurig && e.id !== 'trip') ok(!/刺针|K-Cup|Keurig/.test(all), at, 'talks about a Keurig'); if (keurig) ok(!/Nespresso|Vertuo|Lungo|废胶囊盒/.test(all), at, 'talks about a Nespresso');
+    if (!keurig && !['trip', 'pfit'].includes(e.id)) ok(!/刺针|K-Cup|Keurig/.test(all), at, 'talks about a Keurig'); if (keurig && e.id !== 'pfit') ok(!/Nespresso|Vertuo|Lungo|废胶囊盒/.test(all), at, 'talks about a Nespresso');
     ok(L.look('coffee', e.id) && L.look('coffee', e.id, true), at, 'no picture of the problem');
     for (const s of e.zh[2]) { ok(X.D[X.pick(s, e.id, 'coffee')], at, 'no drawing for', s); const p = G.part(s, 'coffee', parts, e.parts); ok(!p || parts.includes(p), at, 'lights up a missing part', p); }
     ok(!!f === !JOBS.includes(e.id), at, 'guided check'); if (!f) continue;

@@ -272,13 +272,15 @@
     ptaste: '怪味|异味|难喝|塑料味|霉味|漂白|焦味+咖啡|太苦|发苦|太酸|发酸|苦|酸|taste|tastes bad|tastes odd|plastic taste|bitter|sour|burnt taste|stale|moldy|chlorine',
     plights: '指示灯|灯+闪|灯+亮|灯+意思|橙灯|橙色|屏幕|提示|报警|warning light|light+flash|light+blink|lights+on|light+mean|blinking|flashing|orange light|red light|error|message|not recognized|won\'t recognize|doesn\'t recognize',
     pneedle: '刺针|clean+needle|针头|针+堵|针+清|清理针|回形针|needle|paper clip|paperclip|exit needle|entrance needle|clogged|unclog|blocked|堵',
-    pdescale: '除垢|水垢|除水垢|除垢灯|descal|limescale|scale|vinegar|calcium',
+    pdescale: '一次垢|除垢|水垢|除水垢|除垢灯|descal|limescale|scale|vinegar|calcium',
     pclock: '时钟|时间+不对|时间+不准|调时间|定时开机|定时+开|clock|set the time|wrong time|time is wrong|auto on|timer',
     pnoclock: '时钟|时间+不对|时间+不准|调时间|定时开机|定时+开|clock|set the time|wrong time|time is wrong|auto on|timer|自动关机+取消|自动关机+关闭|auto off|自动关机+时间|schedule|定时冲泡|定时+咖啡',
     pstore: '长期不用|很久不用|一段时间不用|几个月不用|月不用|月+不用|周不用|怎么收|going away|收起来|存放|收纳|出远门|度假|过冬|结冰|冻坏|搬家|排空|store it|storing|storage|put it away|not using it for|for months|long time+not used|vacation|on holiday|winterize|freez|frozen|moving house|empty the system|drain the machine',
     pclean: '怎么清洁|怎么清洗|清洁程序|多久清洁|保养|清洁+机器|清洗+机器|清洗+水箱|how+clean|cleaning cycle|clean the machine|clean+reservoir|clean+tank|maintenance|how often|rinse'
   };
   const PART1 = { pnocoffee: ['pod', 'tank', 'pump', 'lever'], pwater: ['tank', 'panel'], ppartial: ['pump', 'needle', 'spout', 'tank'], poverflow: ['pod', 'tank', 'panel', 'pump'], pnoise: ['pump', 'tank', 'shell'], pgrounds: ['pod', 'needle', 'spout'], pcold: ['boiler', 'pod'], pweak: ['pod', 'panel'], pstuck: ['lever', 'pod', 'used'], pleak: ['tray', 'tank', 'shell', 'used'], ppower: ['power', 'board', 'panel'], ptaste: ['tank', 'pod'], plights: ['panel', 'board'], pneedle: ['needle', 'pod'], pdescale: ['boiler', 'tank'], pclock: ['panel'], pnoclock: ['panel'], pstore: ['tank', 'tray'], pclean: ['pod', 'tray', 'tank', 'used'] };
+  // Everyday questions. pidle gives the time after which a machine switches itself off, from V.
+  const ASK = (node ? require('./coffee-ask.js') : root.AtlasCoffeeAsk).POD; Object.assign(JOBS, ASK.JOBS(k => V[k].off)); Object.assign(KEYS, ASK.KEYS); Object.assign(PART1, ASK.PART1);
 
   // The machines. about = the line under the name; missing = what the sources we read do not say; lacks = parts this machine does not have.
   const kc = { brand: 'Keurig', code: '', kind: 'k', lacks: ['spout', 'used'] }, TANKSIZE = [['水箱容量', 'tank size']];
@@ -299,14 +301,14 @@
   for (const m of M) if (!m.off) V[m.fam].off = WHILE;
   const partsFor = m => LIST.filter(p => !m.lacks.includes(p)), GUIDED = A.answersOf({ M, V, KIND: 'pod', PART1, ANSWERS, JOBS, KEYS });
 
-  for (const m of M) if (!m.off) for (const e of m.kb) if (['plights', 'pnoclock'].includes(e.id)) for (const [i, k] of ['zh', 'en'].entries()) e[k] = JSON.parse(JSON.stringify(e[k]).split(A.figure(m.id, 'off').value[i]).join(WHILE[i]));
+  for (const m of M) if (!m.off) for (const e of m.kb) if (['plights', 'pnoclock', 'pidle'].includes(e.id)) for (const [i, k] of ['zh', 'en'].entries()) e[k] = JSON.parse(JSON.stringify(e[k]).split(A.figure(m.id, 'off').value[i]).join(WHILE[i]));
 
   // Added on top of auto-models.js in the same way: an answer for a pod machine, everything else is passed on.
   const { partsOf, kbFor, systemsOf, misfit, modelOf } = A, pod = id => M.find(m => m.id === id), trip = A.kbFor(A.MODELS.find(m => m.bean).id).find(e => e.id === 'trip');
   const POD = /胶囊|\bk-?cups?\b|\bkeurig\b|\bnespresso\b|\bvertuo\b|\bcoffee pods?\b|\bcapsules?\b|\bpod (coffee|machine|holder)/i;
   const OTHER = /手柄|粉碗|压粉|粉饼|冲煮头|分水网|磨豆|咖啡豆|冲泡组件|渣盒|\bporta ?filters?\b|\btamp(er|ing)?\b|\bgroup ?head\b|\bshower screen\b|\bfilter basket\b|\bgrinder\b|\bbrew(ing)? group\b|\bcoffee beans\b/i, MILK = /奶泡|打奶|牛奶|蒸汽(棒|管)|\bfroth|\bmilk\b|\bsteam wand\b|\bcappuccino\b|\blatte\b/i;
   // How people say it, for answers every pod machine has.
-  const SAY = { pleak: '喷水|水喷|喷出来|shoots out|sprays|spraying|water everywhere', pstuck: 'reusable pod|reusable k-cup|refillable', pnocoffee: 'prime|priming', ptaste: '用什么水|哪种水|which water|what water|distilled', pclean: '发霉|有霉|霉+水箱|滤芯|虫|蟑螂|mold|mould|mildew|bugs|roach|ants in|water filter|filter+replace|filter+change', ppartial: 'coffee+too small|cup+too small|太慢|很久才|takes forever|takes too long' };
+  const SAY = { pleak: '喷水|水喷|喷出来|shoots out|sprays|spraying|water everywhere', pstuck: 'reusable pod|reusable k-cup|refillable', pnocoffee: 'prime|priming', ptaste: 'metallic|金属味|用什么水|哪种水|which water|what water|distilled', pclean: '发霉|有霉|霉+水箱|滤芯|虫|蟑螂|mold|mould|mildew|bugs|roach|ants in|water filter|filter+replace|filter+change', ppartial: 'coffee+too small|cup+too small|太慢|很久才|takes forever|takes too long' };
   const more = e => SAY[e.id] ? Object.assign({}, e, { kw: e.kw + '|' + SAY[e.id], keys: (e.kw + '|' + SAY[e.id]).split('|') }) : e;
   Object.assign(A, {
     PODS: { GUIDED, V }, MODELS: A.MODELS.concat(M), modelOf: id => pod(id) || modelOf(id), partsOf: m => m && m.pod ? partsFor(m) : partsOf(m),

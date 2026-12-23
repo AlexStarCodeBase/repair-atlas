@@ -17,5 +17,5 @@ const risk = require(at('app/risk.js')), stop = (c, q) => !!risk.check(q, c, API
 for (const q of ['shop quoted me 1200 for brakes is that fair', '刹车报价合不合理', '排气管冒白烟', 'white smoke from exhaust', 'black smoke from tailpipe when accelerating', '手套箱卡住了', 'brake pedal cover fell off']) assert(!stop('car', q), 'stops: ' + q);
 for (const q of ['刹车失灵修一下报价多少', 'is 1200 fair my brakes failed', '排气管冒火', '排气管冒白烟而且水温很高', 'exhaust smoke coming into the cabin', 'smoke from under the hood', '冒白烟', 'white smoke coming from my car', 'exhaust smoke and burning smell']) assert(stop('car', q), 'does not stop: ' + q);
 // The two sections do not claim each other's questions, and learning the sentences is quick.
-assert(API.car.search('grinding noise when reversing', null, API.car.kbFor('')).hits.some(h => h.e.id === 'enginenoise'));
+assert(API.car.search('grinding noise when reversing', null, API.car.kbFor('')).hits.some(h => h.e.id === 'revgrind'));
 console.log(`says ok: first ${first}/${rows.length}, first three ${three}/${rows.length}`);
