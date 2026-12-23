@@ -46,11 +46,12 @@ for (const A of [CAR, COFFEE]) for (const m of A.MODELS) { const all = [...new S
 
 // Every question either shows a drawing for each answer or has its reason in NONE, and no reason is left over.
 {
-  require('../app/auto-flows.js'); require('../app/pod-flows.js'); const PR = require('../app/pairs.js'), FL = require('../app/cars-flows.js'), why = new Map(Object.values(PR.NONE).flatMap(v => v[1].split(' ').map(k => [k, 0])));
+  require('../app/auto-flows.js'); require('../app/pod-flows.js'); const PR = require('../app/pairs.js'), FL = require('../app/cars-flows.js'), one = new Set(Object.keys(PR.ONE)), why = new Map(Object.values(PR.NONE).flatMap(v => v[1].split(' ').map(k => [k, 0])));
   for (const [k, f] of [...Object.entries(FL.FLOWS), ...Object.entries(FL.COMMON).map(([i, f]) => ['/' + i, f])]) for (const [at, x] of Object.entries(f.nodes)) {
-    if (x.kind !== 'ask') continue; const id = k.split('/')[1], key = id + '/' + x.pic; if (PR.of(x, id)) continue;
+    const id = k.split('/')[1], key = id + '/' + x.pic; one.delete(key); if (x.kind !== 'ask' || PR.of(x, id)) continue;
     ok(why.has(key), k, at, 'no drawing for each answer and no reason'); why.set(key, 1);
   }
+  ok(!one.size, 'a drawing that no question uses', [...one].join());
   ok([...why.values()].every(Boolean), 'a reason that no question needs', [...why].filter(x => !x[1]).map(x => x[0]).join());
 }
 console.log(bad ? bad + ' of ' + n + ' failed' : 'ok: ' + n + ' checks, ' + pictured + ' questions with a drawing for every answer'); process.exit(bad ? 1 : 0);

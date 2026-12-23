@@ -485,6 +485,7 @@
     'idle.cond': link('causes', 'dash', 'engine', '很冷、很热、空调开得大，或门没关、安全带没系，发动机都不会停。', 'Heat, cold, a strong AC, an open door or an unbuckled belt all keep the engine running.', {}, { general: 'pacifica' }),
     'idle.short': link('causes', 'battery', 'engine', '一直只开短途，电瓶充不满，启停就不工作。', 'Short trips never fill the battery, so start-stop stays off.', {}, { general: 'varta' }),
     'idle.agm': link('causes', 'battery', 'engine', '启停车要用 AGM 或 EFB 电瓶，换完还要在车里登记。', 'A start-stop car needs an AGM or EFB battery, and a new one has to be registered in the car.', {}, { general: 'varta' }),
+    'idle.settle': link('causes', 'battery', 'engine', '换过或断过电瓶后，车要重新认识它，启停过一阵才恢复。', 'After a new or disconnected battery the car learns it again, and start-stop comes back later.', {}, { general: 'rogue' }),
     'test.lamp': link('signals', 'dash', 'engine', '故障灯亮着，在很多地方直接算不合格。', 'A lit check engine light fails the test in many places.', {}, { general: 'smogcars' }),
     'test.cap': link('causes', 'fuel', 'dash', '油箱盖没拧紧，或密封圈裂了，会让故障灯亮。', 'A loose fuel cap or a cracked seal can turn the check engine light on.', {}, { general: 'smogcars' }),
     'test.ready': link('causes', 'engine', 'dash', '刚断过电瓶或清过故障码，车的自检还没做完，就会显示“未就绪”。', 'After a disconnected battery or a cleared code, the self-tests are not finished, so the car reads "not ready".', {}, { general: 'nysready' }),

@@ -6,10 +6,10 @@
   "car": 48,
   "guided": 3386,
   "combos": {
-   "mixed": 1200,
-   "general": 2014,
+   "mixed": 1381,
+   "general": 1829,
    "common": 2059,
-   "model": 172,
+   "model": 176,
    "steps": 432,
    "none": 526
   },
@@ -1229,12 +1229,12 @@
   "f150/drain": "general",
   "f150/weak": "general",
   "f150/gearbox": "general",
-  "f150/slip": "general",
+  "f150/slip": "mixed",
   "f150/chip": "common",
   "f150/wetfloor": "general",
   "f150/phone": "general",
   "f150/camera": "general",
-  "f150/parkbrake": "general",
+  "f150/parkbrake": "mixed",
   "f150/nofuel": "common",
   "f150/bump": "general",
   "f150/alarm": "general",
@@ -1243,7 +1243,7 @@
   "f150/wiperdead": "mixed",
   "f150/beep": "general",
   "f150/cruise": "mixed",
-  "f150/assist": "general",
+  "f150/assist": "mixed",
   "f150/mirror": "mixed",
   "f150/steering": "general",
   "f150/smell": "general",
@@ -1252,10 +1252,10 @@
   "f150/alllights": "general",
   "f150/battclean": "common",
   "f150/brakerust": "common",
-  "f150/garage": "general",
+  "f150/garage": "mixed",
   "f150/mice": "common",
   "f150/paint": "common",
-  "f150/startstop": "general",
+  "f150/startstop": "mixed",
   "f150/smog": "general",
   "f150/pumpclick": "general",
   "f150/wheellock": "common",
@@ -1266,7 +1266,7 @@
   "f150/doorclose": "general",
   "f150/towcar": "common",
   "f150/windnoise": "general",
-  "f150/remotestart": "general",
+  "f150/remotestart": "mixed",
   "f150/hazards": "mixed",
   "f150/glovebox": "general",
   "f150/codes": "general",
@@ -1338,7 +1338,7 @@
   "silverado/drain": "general",
   "silverado/weak": "general",
   "silverado/gearbox": "general",
-  "silverado/slip": "general",
+  "silverado/slip": "mixed",
   "silverado/chip": "common",
   "silverado/wetfloor": "general",
   "silverado/phone": "general",
@@ -1352,7 +1352,7 @@
   "silverado/wiperdead": "mixed",
   "silverado/beep": "general",
   "silverado/cruise": "mixed",
-  "silverado/assist": "general",
+  "silverado/assist": "mixed",
   "silverado/mirror": "mixed",
   "silverado/steering": "general",
   "silverado/smell": "general",
@@ -1361,10 +1361,10 @@
   "silverado/alllights": "general",
   "silverado/battclean": "common",
   "silverado/brakerust": "common",
-  "silverado/garage": "general",
+  "silverado/garage": "mixed",
   "silverado/mice": "common",
   "silverado/paint": "common",
-  "silverado/startstop": "general",
+  "silverado/startstop": "mixed",
   "silverado/smog": "general",
   "silverado/pumpclick": "general",
   "silverado/wheellock": "common",
@@ -1375,7 +1375,7 @@
   "silverado/doorclose": "general",
   "silverado/towcar": "common",
   "silverado/windnoise": "general",
-  "silverado/remotestart": "general",
+  "silverado/remotestart": "mixed",
   "silverado/hazards": "mixed",
   "silverado/glovebox": "general",
   "silverado/codes": "general",
@@ -1447,12 +1447,12 @@
   "crv/drain": "general",
   "crv/weak": "general",
   "crv/gearbox": "general",
-  "crv/slip": "general",
+  "crv/slip": "mixed",
   "crv/chip": "common",
   "crv/wetfloor": "general",
   "crv/phone": "general",
   "crv/camera": "general",
-  "crv/parkbrake": "general",
+  "crv/parkbrake": "mixed",
   "crv/nofuel": "common",
   "crv/bump": "general",
   "crv/alarm": "general",
@@ -1461,7 +1461,7 @@
   "crv/wiperdead": "mixed",
   "crv/beep": "general",
   "crv/cruise": "mixed",
-  "crv/assist": "general",
+  "crv/assist": "mixed",
   "crv/mirror": "mixed",
   "crv/steering": "general",
   "crv/smell": "general",
@@ -1473,7 +1473,7 @@
   "crv/garage": "general",
   "crv/mice": "common",
   "crv/paint": "common",
-  "crv/startstop": "general",
+  "crv/startstop": "mixed",
   "crv/smog": "general",
   "crv/pumpclick": "general",
   "crv/wheellock": "common",
@@ -1484,7 +1484,7 @@
   "crv/doorclose": "general",
   "crv/towcar": "common",
   "crv/windnoise": "general",
-  "crv/remotestart": "general",
+  "crv/remotestart": "mixed",
   "crv/hazards": "mixed",
   "crv/glovebox": "general",
   "crv/codes": "general",
@@ -1556,12 +1556,12 @@
   "ram1500/drain": "general",
   "ram1500/weak": "general",
   "ram1500/gearbox": "general",
-  "ram1500/slip": "general",
+  "ram1500/slip": "mixed",
   "ram1500/chip": "common",
   "ram1500/wetfloor": "general",
   "ram1500/phone": "general",
   "ram1500/camera": "general",
-  "ram1500/parkbrake": "general",
+  "ram1500/parkbrake": "mixed",
   "ram1500/nofuel": "common",
   "ram1500/bump": "general",
   "ram1500/alarm": "general",
@@ -1570,7 +1570,7 @@
   "ram1500/wiperdead": "mixed",
   "ram1500/beep": "general",
   "ram1500/cruise": "mixed",
-  "ram1500/assist": "general",
+  "ram1500/assist": "mixed",
   "ram1500/mirror": "mixed",
   "ram1500/steering": "general",
   "ram1500/smell": "general",
@@ -1579,10 +1579,10 @@
   "ram1500/alllights": "general",
   "ram1500/battclean": "common",
   "ram1500/brakerust": "common",
-  "ram1500/garage": "general",
+  "ram1500/garage": "mixed",
   "ram1500/mice": "common",
   "ram1500/paint": "common",
-  "ram1500/startstop": "general",
+  "ram1500/startstop": "mixed",
   "ram1500/smog": "general",
   "ram1500/pumpclick": "general",
   "ram1500/wheellock": "common",
@@ -1593,7 +1593,7 @@
   "ram1500/doorclose": "general",
   "ram1500/towcar": "common",
   "ram1500/windnoise": "general",
-  "ram1500/remotestart": "general",
+  "ram1500/remotestart": "mixed",
   "ram1500/hazards": "mixed",
   "ram1500/glovebox": "general",
   "ram1500/codes": "general",
@@ -1774,7 +1774,7 @@
   "camry/drain": "general",
   "camry/weak": "general",
   "camry/gearbox": "general",
-  "camry/slip": "general",
+  "camry/slip": "mixed",
   "camry/chip": "common",
   "camry/wetfloor": "general",
   "camry/phone": "general",
@@ -1788,7 +1788,7 @@
   "camry/wiperdead": "mixed",
   "camry/beep": "general",
   "camry/cruise": "mixed",
-  "camry/assist": "general",
+  "camry/assist": "mixed",
   "camry/mirror": "mixed",
   "camry/steering": "general",
   "camry/smell": "general",
@@ -1883,12 +1883,12 @@
   "sierra/drain": "general",
   "sierra/weak": "general",
   "sierra/gearbox": "general",
-  "sierra/slip": "general",
+  "sierra/slip": "mixed",
   "sierra/chip": "common",
   "sierra/wetfloor": "general",
   "sierra/phone": "general",
   "sierra/camera": "general",
-  "sierra/parkbrake": "general",
+  "sierra/parkbrake": "mixed",
   "sierra/nofuel": "common",
   "sierra/bump": "general",
   "sierra/alarm": "general",
@@ -1897,7 +1897,7 @@
   "sierra/wiperdead": "mixed",
   "sierra/beep": "general",
   "sierra/cruise": "mixed",
-  "sierra/assist": "general",
+  "sierra/assist": "mixed",
   "sierra/mirror": "mixed",
   "sierra/steering": "general",
   "sierra/smell": "general",
@@ -1906,10 +1906,10 @@
   "sierra/alllights": "general",
   "sierra/battclean": "common",
   "sierra/brakerust": "common",
-  "sierra/garage": "general",
+  "sierra/garage": "mixed",
   "sierra/mice": "common",
   "sierra/paint": "common",
-  "sierra/startstop": "general",
+  "sierra/startstop": "mixed",
   "sierra/smog": "general",
   "sierra/pumpclick": "general",
   "sierra/wheellock": "common",
@@ -1920,7 +1920,7 @@
   "sierra/doorclose": "general",
   "sierra/towcar": "common",
   "sierra/windnoise": "general",
-  "sierra/remotestart": "general",
+  "sierra/remotestart": "mixed",
   "sierra/hazards": "mixed",
   "sierra/glovebox": "general",
   "sierra/codes": "general",
@@ -1992,12 +1992,12 @@
   "rav4/drain": "general",
   "rav4/weak": "general",
   "rav4/gearbox": "general",
-  "rav4/slip": "general",
+  "rav4/slip": "mixed",
   "rav4/chip": "common",
   "rav4/wetfloor": "general",
   "rav4/phone": "general",
   "rav4/camera": "general",
-  "rav4/parkbrake": "general",
+  "rav4/parkbrake": "mixed",
   "rav4/nofuel": "common",
   "rav4/bump": "general",
   "rav4/alarm": "general",
@@ -2006,7 +2006,7 @@
   "rav4/wiperdead": "mixed",
   "rav4/beep": "general",
   "rav4/cruise": "mixed",
-  "rav4/assist": "general",
+  "rav4/assist": "mixed",
   "rav4/mirror": "mixed",
   "rav4/steering": "general",
   "rav4/smell": "general",
@@ -2015,10 +2015,10 @@
   "rav4/alllights": "general",
   "rav4/battclean": "common",
   "rav4/brakerust": "common",
-  "rav4/garage": "general",
+  "rav4/garage": "mixed",
   "rav4/mice": "common",
   "rav4/paint": "common",
-  "rav4/startstop": "general",
+  "rav4/startstop": "mixed",
   "rav4/smog": "general",
   "rav4/pumpclick": "general",
   "rav4/wheellock": "common",
@@ -2101,12 +2101,12 @@
   "tacoma/drain": "general",
   "tacoma/weak": "general",
   "tacoma/gearbox": "general",
-  "tacoma/slip": "general",
+  "tacoma/slip": "mixed",
   "tacoma/chip": "common",
   "tacoma/wetfloor": "general",
   "tacoma/phone": "general",
   "tacoma/camera": "general",
-  "tacoma/parkbrake": "general",
+  "tacoma/parkbrake": "mixed",
   "tacoma/nofuel": "common",
   "tacoma/bump": "general",
   "tacoma/alarm": "general",
@@ -2115,7 +2115,7 @@
   "tacoma/wiperdead": "mixed",
   "tacoma/beep": "general",
   "tacoma/cruise": "mixed",
-  "tacoma/assist": "general",
+  "tacoma/assist": "mixed",
   "tacoma/mirror": "mixed",
   "tacoma/steering": "general",
   "tacoma/smell": "general",
@@ -2124,10 +2124,10 @@
   "tacoma/alllights": "general",
   "tacoma/battclean": "common",
   "tacoma/brakerust": "common",
-  "tacoma/garage": "general",
+  "tacoma/garage": "mixed",
   "tacoma/mice": "common",
   "tacoma/paint": "common",
-  "tacoma/startstop": "general",
+  "tacoma/startstop": "mixed",
   "tacoma/smog": "general",
   "tacoma/pumpclick": "general",
   "tacoma/wheellock": "common",
@@ -2210,12 +2210,12 @@
   "rogue/drain": "general",
   "rogue/weak": "general",
   "rogue/gearbox": "general",
-  "rogue/slip": "general",
+  "rogue/slip": "mixed",
   "rogue/chip": "common",
   "rogue/wetfloor": "general",
   "rogue/phone": "general",
   "rogue/camera": "general",
-  "rogue/parkbrake": "general",
+  "rogue/parkbrake": "mixed",
   "rogue/nofuel": "common",
   "rogue/bump": "general",
   "rogue/alarm": "general",
@@ -2224,7 +2224,7 @@
   "rogue/wiperdead": "mixed",
   "rogue/beep": "general",
   "rogue/cruise": "mixed",
-  "rogue/assist": "general",
+  "rogue/assist": "mixed",
   "rogue/mirror": "mixed",
   "rogue/steering": "general",
   "rogue/smell": "general",
@@ -2236,7 +2236,7 @@
   "rogue/garage": "general",
   "rogue/mice": "common",
   "rogue/paint": "common",
-  "rogue/startstop": "general",
+  "rogue/startstop": "mixed",
   "rogue/smog": "general",
   "rogue/pumpclick": "general",
   "rogue/wheellock": "common",
@@ -2247,7 +2247,7 @@
   "rogue/doorclose": "general",
   "rogue/towcar": "common",
   "rogue/windnoise": "general",
-  "rogue/remotestart": "general",
+  "rogue/remotestart": "mixed",
   "rogue/hazards": "mixed",
   "rogue/glovebox": "general",
   "rogue/codes": "general",
@@ -2319,12 +2319,12 @@
   "corolla/drain": "general",
   "corolla/weak": "general",
   "corolla/gearbox": "general",
-  "corolla/slip": "general",
+  "corolla/slip": "mixed",
   "corolla/chip": "common",
   "corolla/wetfloor": "general",
   "corolla/phone": "general",
   "corolla/camera": "general",
-  "corolla/parkbrake": "general",
+  "corolla/parkbrake": "mixed",
   "corolla/nofuel": "common",
   "corolla/bump": "general",
   "corolla/alarm": "general",
@@ -2333,7 +2333,7 @@
   "corolla/wiperdead": "mixed",
   "corolla/beep": "general",
   "corolla/cruise": "mixed",
-  "corolla/assist": "general",
+  "corolla/assist": "mixed",
   "corolla/mirror": "mixed",
   "corolla/steering": "general",
   "corolla/smell": "general",
@@ -2428,12 +2428,12 @@
   "civic/drain": "general",
   "civic/weak": "general",
   "civic/gearbox": "general",
-  "civic/slip": "general",
+  "civic/slip": "mixed",
   "civic/chip": "common",
   "civic/wetfloor": "general",
   "civic/phone": "general",
   "civic/camera": "general",
-  "civic/parkbrake": "general",
+  "civic/parkbrake": "mixed",
   "civic/nofuel": "common",
   "civic/bump": "general",
   "civic/alarm": "general",
@@ -2442,7 +2442,7 @@
   "civic/wiperdead": "mixed",
   "civic/beep": "general",
   "civic/cruise": "mixed",
-  "civic/assist": "general",
+  "civic/assist": "mixed",
   "civic/mirror": "mixed",
   "civic/steering": "general",
   "civic/smell": "general",
@@ -2454,7 +2454,7 @@
   "civic/garage": "general",
   "civic/mice": "common",
   "civic/paint": "common",
-  "civic/startstop": "general",
+  "civic/startstop": "mixed",
   "civic/smog": "general",
   "civic/pumpclick": "general",
   "civic/wheellock": "common",
@@ -2465,7 +2465,7 @@
   "civic/doorclose": "general",
   "civic/towcar": "common",
   "civic/windnoise": "general",
-  "civic/remotestart": "general",
+  "civic/remotestart": "mixed",
   "civic/hazards": "mixed",
   "civic/glovebox": "general",
   "civic/codes": "general",
@@ -2537,12 +2537,12 @@
   "accord/drain": "general",
   "accord/weak": "general",
   "accord/gearbox": "general",
-  "accord/slip": "general",
+  "accord/slip": "mixed",
   "accord/chip": "common",
   "accord/wetfloor": "general",
   "accord/phone": "general",
   "accord/camera": "general",
-  "accord/parkbrake": "general",
+  "accord/parkbrake": "mixed",
   "accord/nofuel": "common",
   "accord/bump": "general",
   "accord/alarm": "general",
@@ -2551,7 +2551,7 @@
   "accord/wiperdead": "mixed",
   "accord/beep": "general",
   "accord/cruise": "mixed",
-  "accord/assist": "general",
+  "accord/assist": "mixed",
   "accord/mirror": "mixed",
   "accord/steering": "general",
   "accord/smell": "general",
@@ -2563,7 +2563,7 @@
   "accord/garage": "general",
   "accord/mice": "common",
   "accord/paint": "common",
-  "accord/startstop": "general",
+  "accord/startstop": "mixed",
   "accord/smog": "general",
   "accord/pumpclick": "general",
   "accord/wheellock": "common",
@@ -2574,7 +2574,7 @@
   "accord/doorclose": "general",
   "accord/towcar": "common",
   "accord/windnoise": "general",
-  "accord/remotestart": "general",
+  "accord/remotestart": "mixed",
   "accord/hazards": "mixed",
   "accord/glovebox": "general",
   "accord/codes": "general",
@@ -2646,12 +2646,12 @@
   "sentra/drain": "general",
   "sentra/weak": "general",
   "sentra/gearbox": "general",
-  "sentra/slip": "general",
+  "sentra/slip": "mixed",
   "sentra/chip": "common",
   "sentra/wetfloor": "general",
   "sentra/phone": "general",
   "sentra/camera": "general",
-  "sentra/parkbrake": "general",
+  "sentra/parkbrake": "mixed",
   "sentra/nofuel": "common",
   "sentra/bump": "general",
   "sentra/alarm": "general",
@@ -2660,7 +2660,7 @@
   "sentra/wiperdead": "mixed",
   "sentra/beep": "general",
   "sentra/cruise": "mixed",
-  "sentra/assist": "general",
+  "sentra/assist": "mixed",
   "sentra/mirror": "mixed",
   "sentra/steering": "general",
   "sentra/smell": "general",
@@ -2672,7 +2672,7 @@
   "sentra/garage": "general",
   "sentra/mice": "common",
   "sentra/paint": "common",
-  "sentra/startstop": "general",
+  "sentra/startstop": "mixed",
   "sentra/smog": "general",
   "sentra/pumpclick": "general",
   "sentra/wheellock": "common",
@@ -2683,7 +2683,7 @@
   "sentra/doorclose": "general",
   "sentra/towcar": "common",
   "sentra/windnoise": "general",
-  "sentra/remotestart": "general",
+  "sentra/remotestart": "mixed",
   "sentra/hazards": "mixed",
   "sentra/glovebox": "general",
   "sentra/codes": "general",
@@ -2755,12 +2755,12 @@
   "explorer/drain": "general",
   "explorer/weak": "general",
   "explorer/gearbox": "general",
-  "explorer/slip": "general",
+  "explorer/slip": "mixed",
   "explorer/chip": "common",
   "explorer/wetfloor": "general",
   "explorer/phone": "general",
   "explorer/camera": "general",
-  "explorer/parkbrake": "general",
+  "explorer/parkbrake": "mixed",
   "explorer/nofuel": "common",
   "explorer/bump": "general",
   "explorer/alarm": "general",
@@ -2769,7 +2769,7 @@
   "explorer/wiperdead": "mixed",
   "explorer/beep": "general",
   "explorer/cruise": "mixed",
-  "explorer/assist": "general",
+  "explorer/assist": "mixed",
   "explorer/mirror": "mixed",
   "explorer/steering": "general",
   "explorer/smell": "general",
@@ -2778,10 +2778,10 @@
   "explorer/alllights": "general",
   "explorer/battclean": "common",
   "explorer/brakerust": "common",
-  "explorer/garage": "general",
+  "explorer/garage": "mixed",
   "explorer/mice": "common",
   "explorer/paint": "common",
-  "explorer/startstop": "general",
+  "explorer/startstop": "mixed",
   "explorer/smog": "general",
   "explorer/pumpclick": "general",
   "explorer/wheellock": "common",
@@ -2792,7 +2792,7 @@
   "explorer/doorclose": "general",
   "explorer/towcar": "common",
   "explorer/windnoise": "general",
-  "explorer/remotestart": "general",
+  "explorer/remotestart": "mixed",
   "explorer/hazards": "mixed",
   "explorer/glovebox": "general",
   "explorer/codes": "general",
@@ -2864,12 +2864,12 @@
   "nautilus/drain": "general",
   "nautilus/weak": "general",
   "nautilus/gearbox": "general",
-  "nautilus/slip": "general",
+  "nautilus/slip": "mixed",
   "nautilus/chip": "common",
   "nautilus/wetfloor": "general",
   "nautilus/phone": "general",
   "nautilus/camera": "general",
-  "nautilus/parkbrake": "general",
+  "nautilus/parkbrake": "mixed",
   "nautilus/nofuel": "common",
   "nautilus/bump": "general",
   "nautilus/alarm": "general",
@@ -2878,7 +2878,7 @@
   "nautilus/wiperdead": "mixed",
   "nautilus/beep": "general",
   "nautilus/cruise": "mixed",
-  "nautilus/assist": "general",
+  "nautilus/assist": "mixed",
   "nautilus/mirror": "mixed",
   "nautilus/steering": "general",
   "nautilus/smell": "general",
@@ -2887,10 +2887,10 @@
   "nautilus/alllights": "general",
   "nautilus/battclean": "common",
   "nautilus/brakerust": "common",
-  "nautilus/garage": "general",
+  "nautilus/garage": "mixed",
   "nautilus/mice": "common",
   "nautilus/paint": "common",
-  "nautilus/startstop": "general",
+  "nautilus/startstop": "mixed",
   "nautilus/smog": "general",
   "nautilus/pumpclick": "general",
   "nautilus/wheellock": "common",
@@ -2901,7 +2901,7 @@
   "nautilus/doorclose": "general",
   "nautilus/towcar": "common",
   "nautilus/windnoise": "general",
-  "nautilus/remotestart": "general",
+  "nautilus/remotestart": "mixed",
   "nautilus/hazards": "mixed",
   "nautilus/glovebox": "general",
   "nautilus/codes": "general",
@@ -2973,7 +2973,7 @@
   "grandcherokee/drain": "general",
   "grandcherokee/weak": "general",
   "grandcherokee/gearbox": "general",
-  "grandcherokee/slip": "general",
+  "grandcherokee/slip": "mixed",
   "grandcherokee/chip": "common",
   "grandcherokee/wetfloor": "general",
   "grandcherokee/phone": "general",
@@ -2987,7 +2987,7 @@
   "grandcherokee/wiperdead": "mixed",
   "grandcherokee/beep": "general",
   "grandcherokee/cruise": "mixed",
-  "grandcherokee/assist": "general",
+  "grandcherokee/assist": "mixed",
   "grandcherokee/mirror": "mixed",
   "grandcherokee/steering": "general",
   "grandcherokee/smell": "general",
@@ -2999,7 +2999,7 @@
   "grandcherokee/garage": "general",
   "grandcherokee/mice": "common",
   "grandcherokee/paint": "common",
-  "grandcherokee/startstop": "general",
+  "grandcherokee/startstop": "mixed",
   "grandcherokee/smog": "general",
   "grandcherokee/pumpclick": "general",
   "grandcherokee/wheellock": "common",
@@ -3010,7 +3010,7 @@
   "grandcherokee/doorclose": "general",
   "grandcherokee/towcar": "common",
   "grandcherokee/windnoise": "general",
-  "grandcherokee/remotestart": "general",
+  "grandcherokee/remotestart": "mixed",
   "grandcherokee/hazards": "mixed",
   "grandcherokee/glovebox": "general",
   "grandcherokee/codes": "general",
@@ -3082,12 +3082,12 @@
   "durango/drain": "general",
   "durango/weak": "general",
   "durango/gearbox": "general",
-  "durango/slip": "general",
+  "durango/slip": "mixed",
   "durango/chip": "common",
   "durango/wetfloor": "general",
   "durango/phone": "general",
   "durango/camera": "general",
-  "durango/parkbrake": "general",
+  "durango/parkbrake": "mixed",
   "durango/nofuel": "common",
   "durango/bump": "general",
   "durango/alarm": "general",
@@ -3096,7 +3096,7 @@
   "durango/wiperdead": "mixed",
   "durango/beep": "general",
   "durango/cruise": "mixed",
-  "durango/assist": "general",
+  "durango/assist": "mixed",
   "durango/mirror": "mixed",
   "durango/steering": "general",
   "durango/smell": "general",
@@ -3108,7 +3108,7 @@
   "durango/garage": "general",
   "durango/mice": "common",
   "durango/paint": "common",
-  "durango/startstop": "general",
+  "durango/startstop": "mixed",
   "durango/smog": "general",
   "durango/pumpclick": "general",
   "durango/wheellock": "common",
@@ -3119,7 +3119,7 @@
   "durango/doorclose": "general",
   "durango/towcar": "common",
   "durango/windnoise": "general",
-  "durango/remotestart": "general",
+  "durango/remotestart": "mixed",
   "durango/hazards": "mixed",
   "durango/glovebox": "general",
   "durango/codes": "general",
@@ -3191,12 +3191,12 @@
   "pacifica/drain": "general",
   "pacifica/weak": "general",
   "pacifica/gearbox": "general",
-  "pacifica/slip": "general",
+  "pacifica/slip": "mixed",
   "pacifica/chip": "common",
   "pacifica/wetfloor": "general",
   "pacifica/phone": "general",
   "pacifica/camera": "general",
-  "pacifica/parkbrake": "general",
+  "pacifica/parkbrake": "mixed",
   "pacifica/nofuel": "common",
   "pacifica/bump": "general",
   "pacifica/alarm": "general",
@@ -3205,7 +3205,7 @@
   "pacifica/wiperdead": "mixed",
   "pacifica/beep": "general",
   "pacifica/cruise": "mixed",
-  "pacifica/assist": "general",
+  "pacifica/assist": "mixed",
   "pacifica/mirror": "mixed",
   "pacifica/steering": "general",
   "pacifica/smell": "general",
@@ -3214,10 +3214,10 @@
   "pacifica/alllights": "general",
   "pacifica/battclean": "common",
   "pacifica/brakerust": "common",
-  "pacifica/garage": "general",
+  "pacifica/garage": "mixed",
   "pacifica/mice": "common",
   "pacifica/paint": "common",
-  "pacifica/startstop": "general",
+  "pacifica/startstop": "mixed",
   "pacifica/smog": "general",
   "pacifica/pumpclick": "general",
   "pacifica/wheellock": "common",
@@ -3228,7 +3228,7 @@
   "pacifica/doorclose": "general",
   "pacifica/towcar": "common",
   "pacifica/windnoise": "general",
-  "pacifica/remotestart": "general",
+  "pacifica/remotestart": "mixed",
   "pacifica/hazards": "mixed",
   "pacifica/glovebox": "general",
   "pacifica/codes": "general",
@@ -3300,12 +3300,12 @@
   "xt5/drain": "general",
   "xt5/weak": "general",
   "xt5/gearbox": "general",
-  "xt5/slip": "general",
+  "xt5/slip": "mixed",
   "xt5/chip": "common",
   "xt5/wetfloor": "general",
   "xt5/phone": "general",
   "xt5/camera": "general",
-  "xt5/parkbrake": "general",
+  "xt5/parkbrake": "mixed",
   "xt5/nofuel": "common",
   "xt5/bump": "general",
   "xt5/alarm": "general",
@@ -3314,7 +3314,7 @@
   "xt5/wiperdead": "mixed",
   "xt5/beep": "general",
   "xt5/cruise": "mixed",
-  "xt5/assist": "general",
+  "xt5/assist": "mixed",
   "xt5/mirror": "mixed",
   "xt5/steering": "general",
   "xt5/smell": "general",
@@ -3323,10 +3323,10 @@
   "xt5/alllights": "general",
   "xt5/battclean": "common",
   "xt5/brakerust": "common",
-  "xt5/garage": "general",
+  "xt5/garage": "mixed",
   "xt5/mice": "common",
   "xt5/paint": "common",
-  "xt5/startstop": "general",
+  "xt5/startstop": "mixed",
   "xt5/smog": "general",
   "xt5/pumpclick": "general",
   "xt5/wheellock": "common",
@@ -3337,7 +3337,7 @@
   "xt5/doorclose": "general",
   "xt5/towcar": "common",
   "xt5/windnoise": "general",
-  "xt5/remotestart": "general",
+  "xt5/remotestart": "mixed",
   "xt5/hazards": "mixed",
   "xt5/glovebox": "general",
   "xt5/codes": "general",
@@ -3409,12 +3409,12 @@
   "encoregx/drain": "general",
   "encoregx/weak": "general",
   "encoregx/gearbox": "general",
-  "encoregx/slip": "general",
+  "encoregx/slip": "mixed",
   "encoregx/chip": "common",
   "encoregx/wetfloor": "general",
   "encoregx/phone": "general",
   "encoregx/camera": "general",
-  "encoregx/parkbrake": "general",
+  "encoregx/parkbrake": "mixed",
   "encoregx/nofuel": "common",
   "encoregx/bump": "general",
   "encoregx/alarm": "general",
@@ -3423,7 +3423,7 @@
   "encoregx/wiperdead": "mixed",
   "encoregx/beep": "general",
   "encoregx/cruise": "mixed",
-  "encoregx/assist": "general",
+  "encoregx/assist": "mixed",
   "encoregx/mirror": "mixed",
   "encoregx/steering": "general",
   "encoregx/smell": "general",
@@ -3432,10 +3432,10 @@
   "encoregx/alllights": "general",
   "encoregx/battclean": "common",
   "encoregx/brakerust": "common",
-  "encoregx/garage": "general",
+  "encoregx/garage": "mixed",
   "encoregx/mice": "common",
   "encoregx/paint": "common",
-  "encoregx/startstop": "general",
+  "encoregx/startstop": "mixed",
   "encoregx/smog": "general",
   "encoregx/pumpclick": "general",
   "encoregx/wheellock": "common",
@@ -3446,7 +3446,7 @@
   "encoregx/doorclose": "general",
   "encoregx/towcar": "common",
   "encoregx/windnoise": "general",
-  "encoregx/remotestart": "general",
+  "encoregx/remotestart": "mixed",
   "encoregx/hazards": "mixed",
   "encoregx/glovebox": "general",
   "encoregx/codes": "general",
@@ -3477,7 +3477,7 @@
   "encoregx/screen": "none",
   "encoregx/range": "none",
   "encoregx/hvinfo": "none",
-  "tucson/nostart": "mixed",
+  "tucson/nostart": "model",
   "tucson/jump": "steps",
   "tucson/battlight": "general",
   "tucson/mil": "mixed",
@@ -3518,12 +3518,12 @@
   "tucson/drain": "general",
   "tucson/weak": "general",
   "tucson/gearbox": "general",
-  "tucson/slip": "general",
+  "tucson/slip": "mixed",
   "tucson/chip": "common",
   "tucson/wetfloor": "general",
   "tucson/phone": "general",
   "tucson/camera": "general",
-  "tucson/parkbrake": "general",
+  "tucson/parkbrake": "mixed",
   "tucson/nofuel": "common",
   "tucson/bump": "general",
   "tucson/alarm": "general",
@@ -3532,7 +3532,7 @@
   "tucson/wiperdead": "mixed",
   "tucson/beep": "general",
   "tucson/cruise": "mixed",
-  "tucson/assist": "general",
+  "tucson/assist": "mixed",
   "tucson/mirror": "mixed",
   "tucson/steering": "general",
   "tucson/smell": "general",
@@ -3541,10 +3541,10 @@
   "tucson/alllights": "general",
   "tucson/battclean": "common",
   "tucson/brakerust": "common",
-  "tucson/garage": "general",
+  "tucson/garage": "mixed",
   "tucson/mice": "common",
   "tucson/paint": "common",
-  "tucson/startstop": "general",
+  "tucson/startstop": "mixed",
   "tucson/smog": "general",
   "tucson/pumpclick": "general",
   "tucson/wheellock": "common",
@@ -3555,7 +3555,7 @@
   "tucson/doorclose": "general",
   "tucson/towcar": "common",
   "tucson/windnoise": "general",
-  "tucson/remotestart": "general",
+  "tucson/remotestart": "mixed",
   "tucson/hazards": "mixed",
   "tucson/glovebox": "general",
   "tucson/codes": "general",
@@ -3586,7 +3586,7 @@
   "tucson/screen": "none",
   "tucson/range": "none",
   "tucson/hvinfo": "none",
-  "elantra/nostart": "mixed",
+  "elantra/nostart": "model",
   "elantra/jump": "steps",
   "elantra/battlight": "general",
   "elantra/mil": "mixed",
@@ -3627,12 +3627,12 @@
   "elantra/drain": "general",
   "elantra/weak": "general",
   "elantra/gearbox": "general",
-  "elantra/slip": "general",
+  "elantra/slip": "mixed",
   "elantra/chip": "common",
   "elantra/wetfloor": "general",
   "elantra/phone": "general",
   "elantra/camera": "general",
-  "elantra/parkbrake": "general",
+  "elantra/parkbrake": "mixed",
   "elantra/nofuel": "common",
   "elantra/bump": "general",
   "elantra/alarm": "general",
@@ -3641,7 +3641,7 @@
   "elantra/wiperdead": "mixed",
   "elantra/beep": "general",
   "elantra/cruise": "mixed",
-  "elantra/assist": "general",
+  "elantra/assist": "mixed",
   "elantra/mirror": "mixed",
   "elantra/steering": "general",
   "elantra/smell": "general",
@@ -3650,10 +3650,10 @@
   "elantra/alllights": "general",
   "elantra/battclean": "common",
   "elantra/brakerust": "common",
-  "elantra/garage": "general",
+  "elantra/garage": "mixed",
   "elantra/mice": "common",
   "elantra/paint": "common",
-  "elantra/startstop": "general",
+  "elantra/startstop": "mixed",
   "elantra/smog": "general",
   "elantra/pumpclick": "general",
   "elantra/wheellock": "common",
@@ -3664,7 +3664,7 @@
   "elantra/doorclose": "general",
   "elantra/towcar": "common",
   "elantra/windnoise": "general",
-  "elantra/remotestart": "general",
+  "elantra/remotestart": "mixed",
   "elantra/hazards": "mixed",
   "elantra/glovebox": "general",
   "elantra/codes": "general",
@@ -3736,12 +3736,12 @@
   "sportage/drain": "general",
   "sportage/weak": "general",
   "sportage/gearbox": "general",
-  "sportage/slip": "general",
+  "sportage/slip": "mixed",
   "sportage/chip": "common",
   "sportage/wetfloor": "general",
   "sportage/phone": "general",
   "sportage/camera": "general",
-  "sportage/parkbrake": "general",
+  "sportage/parkbrake": "mixed",
   "sportage/nofuel": "common",
   "sportage/bump": "general",
   "sportage/alarm": "general",
@@ -3750,7 +3750,7 @@
   "sportage/wiperdead": "mixed",
   "sportage/beep": "general",
   "sportage/cruise": "mixed",
-  "sportage/assist": "general",
+  "sportage/assist": "mixed",
   "sportage/mirror": "mixed",
   "sportage/steering": "general",
   "sportage/smell": "general",
@@ -3762,7 +3762,7 @@
   "sportage/garage": "general",
   "sportage/mice": "common",
   "sportage/paint": "common",
-  "sportage/startstop": "general",
+  "sportage/startstop": "mixed",
   "sportage/smog": "general",
   "sportage/pumpclick": "general",
   "sportage/wheellock": "common",
@@ -3773,7 +3773,7 @@
   "sportage/doorclose": "general",
   "sportage/towcar": "common",
   "sportage/windnoise": "general",
-  "sportage/remotestart": "general",
+  "sportage/remotestart": "mixed",
   "sportage/hazards": "mixed",
   "sportage/glovebox": "general",
   "sportage/codes": "general",
@@ -3804,7 +3804,7 @@
   "sportage/screen": "none",
   "sportage/range": "none",
   "sportage/hvinfo": "none",
-  "gv70/nostart": "mixed",
+  "gv70/nostart": "model",
   "gv70/jump": "steps",
   "gv70/battlight": "general",
   "gv70/mil": "mixed",
@@ -3845,12 +3845,12 @@
   "gv70/drain": "general",
   "gv70/weak": "general",
   "gv70/gearbox": "general",
-  "gv70/slip": "general",
+  "gv70/slip": "mixed",
   "gv70/chip": "common",
   "gv70/wetfloor": "general",
   "gv70/phone": "general",
   "gv70/camera": "general",
-  "gv70/parkbrake": "general",
+  "gv70/parkbrake": "mixed",
   "gv70/nofuel": "common",
   "gv70/bump": "general",
   "gv70/alarm": "general",
@@ -3859,7 +3859,7 @@
   "gv70/wiperdead": "mixed",
   "gv70/beep": "general",
   "gv70/cruise": "mixed",
-  "gv70/assist": "general",
+  "gv70/assist": "mixed",
   "gv70/mirror": "mixed",
   "gv70/steering": "general",
   "gv70/smell": "general",
@@ -3868,10 +3868,10 @@
   "gv70/alllights": "general",
   "gv70/battclean": "common",
   "gv70/brakerust": "common",
-  "gv70/garage": "general",
+  "gv70/garage": "mixed",
   "gv70/mice": "common",
   "gv70/paint": "common",
-  "gv70/startstop": "general",
+  "gv70/startstop": "mixed",
   "gv70/smog": "general",
   "gv70/pumpclick": "general",
   "gv70/wheellock": "common",
@@ -3882,7 +3882,7 @@
   "gv70/doorclose": "general",
   "gv70/towcar": "common",
   "gv70/windnoise": "general",
-  "gv70/remotestart": "general",
+  "gv70/remotestart": "mixed",
   "gv70/hazards": "mixed",
   "gv70/glovebox": "general",
   "gv70/codes": "general",
@@ -3954,12 +3954,12 @@
   "rx350/drain": "general",
   "rx350/weak": "general",
   "rx350/gearbox": "general",
-  "rx350/slip": "general",
+  "rx350/slip": "mixed",
   "rx350/chip": "common",
   "rx350/wetfloor": "general",
   "rx350/phone": "general",
   "rx350/camera": "general",
-  "rx350/parkbrake": "general",
+  "rx350/parkbrake": "mixed",
   "rx350/nofuel": "common",
   "rx350/bump": "general",
   "rx350/alarm": "general",
@@ -3968,7 +3968,7 @@
   "rx350/wiperdead": "mixed",
   "rx350/beep": "general",
   "rx350/cruise": "mixed",
-  "rx350/assist": "general",
+  "rx350/assist": "mixed",
   "rx350/mirror": "mixed",
   "rx350/steering": "general",
   "rx350/smell": "general",
@@ -3980,7 +3980,7 @@
   "rx350/garage": "general",
   "rx350/mice": "common",
   "rx350/paint": "common",
-  "rx350/startstop": "general",
+  "rx350/startstop": "mixed",
   "rx350/smog": "general",
   "rx350/pumpclick": "general",
   "rx350/wheellock": "common",
@@ -4063,12 +4063,12 @@
   "mdx/drain": "general",
   "mdx/weak": "general",
   "mdx/gearbox": "general",
-  "mdx/slip": "general",
+  "mdx/slip": "mixed",
   "mdx/chip": "common",
   "mdx/wetfloor": "general",
   "mdx/phone": "general",
   "mdx/camera": "general",
-  "mdx/parkbrake": "general",
+  "mdx/parkbrake": "mixed",
   "mdx/nofuel": "common",
   "mdx/bump": "general",
   "mdx/alarm": "general",
@@ -4077,7 +4077,7 @@
   "mdx/wiperdead": "mixed",
   "mdx/beep": "general",
   "mdx/cruise": "mixed",
-  "mdx/assist": "general",
+  "mdx/assist": "mixed",
   "mdx/mirror": "mixed",
   "mdx/steering": "general",
   "mdx/smell": "general",
@@ -4089,7 +4089,7 @@
   "mdx/garage": "general",
   "mdx/mice": "common",
   "mdx/paint": "common",
-  "mdx/startstop": "general",
+  "mdx/startstop": "mixed",
   "mdx/smog": "general",
   "mdx/pumpclick": "general",
   "mdx/wheellock": "common",
@@ -4100,7 +4100,7 @@
   "mdx/doorclose": "general",
   "mdx/towcar": "common",
   "mdx/windnoise": "general",
-  "mdx/remotestart": "general",
+  "mdx/remotestart": "mixed",
   "mdx/hazards": "mixed",
   "mdx/glovebox": "general",
   "mdx/codes": "general",
@@ -4172,12 +4172,12 @@
   "qx60/drain": "general",
   "qx60/weak": "general",
   "qx60/gearbox": "general",
-  "qx60/slip": "general",
+  "qx60/slip": "mixed",
   "qx60/chip": "common",
   "qx60/wetfloor": "general",
   "qx60/phone": "general",
   "qx60/camera": "general",
-  "qx60/parkbrake": "general",
+  "qx60/parkbrake": "mixed",
   "qx60/nofuel": "common",
   "qx60/bump": "general",
   "qx60/alarm": "general",
@@ -4186,7 +4186,7 @@
   "qx60/wiperdead": "mixed",
   "qx60/beep": "general",
   "qx60/cruise": "mixed",
-  "qx60/assist": "general",
+  "qx60/assist": "mixed",
   "qx60/mirror": "mixed",
   "qx60/steering": "general",
   "qx60/smell": "general",
@@ -4198,7 +4198,7 @@
   "qx60/garage": "general",
   "qx60/mice": "common",
   "qx60/paint": "common",
-  "qx60/startstop": "general",
+  "qx60/startstop": "mixed",
   "qx60/smog": "general",
   "qx60/pumpclick": "general",
   "qx60/wheellock": "common",
@@ -4209,7 +4209,7 @@
   "qx60/doorclose": "general",
   "qx60/towcar": "common",
   "qx60/windnoise": "general",
-  "qx60/remotestart": "general",
+  "qx60/remotestart": "mixed",
   "qx60/hazards": "mixed",
   "qx60/glovebox": "general",
   "qx60/codes": "general",
@@ -4286,7 +4286,7 @@
   "outlander/wetfloor": "general",
   "outlander/phone": "general",
   "outlander/camera": "general",
-  "outlander/parkbrake": "general",
+  "outlander/parkbrake": "mixed",
   "outlander/nofuel": "common",
   "outlander/bump": "general",
   "outlander/alarm": "general",
@@ -4295,7 +4295,7 @@
   "outlander/wiperdead": "mixed",
   "outlander/beep": "general",
   "outlander/cruise": "mixed",
-  "outlander/assist": "general",
+  "outlander/assist": "mixed",
   "outlander/mirror": "mixed",
   "outlander/steering": "general",
   "outlander/smell": "general",
@@ -4304,7 +4304,7 @@
   "outlander/alllights": "general",
   "outlander/battclean": "common",
   "outlander/brakerust": "common",
-  "outlander/garage": "general",
+  "outlander/garage": "mixed",
   "outlander/mice": "common",
   "outlander/paint": "common",
   "outlander/startstop": "general",
@@ -4390,12 +4390,12 @@
   "cx5/drain": "general",
   "cx5/weak": "general",
   "cx5/gearbox": "general",
-  "cx5/slip": "general",
+  "cx5/slip": "mixed",
   "cx5/chip": "common",
   "cx5/wetfloor": "general",
   "cx5/phone": "general",
   "cx5/camera": "general",
-  "cx5/parkbrake": "general",
+  "cx5/parkbrake": "mixed",
   "cx5/nofuel": "common",
   "cx5/bump": "general",
   "cx5/alarm": "general",
@@ -4404,7 +4404,7 @@
   "cx5/wiperdead": "mixed",
   "cx5/beep": "general",
   "cx5/cruise": "mixed",
-  "cx5/assist": "general",
+  "cx5/assist": "mixed",
   "cx5/mirror": "mixed",
   "cx5/steering": "general",
   "cx5/smell": "general",
@@ -4416,7 +4416,7 @@
   "cx5/garage": "general",
   "cx5/mice": "common",
   "cx5/paint": "common",
-  "cx5/startstop": "general",
+  "cx5/startstop": "mixed",
   "cx5/smog": "general",
   "cx5/pumpclick": "general",
   "cx5/wheellock": "common",
@@ -4499,12 +4499,12 @@
   "outback/drain": "general",
   "outback/weak": "general",
   "outback/gearbox": "general",
-  "outback/slip": "general",
+  "outback/slip": "mixed",
   "outback/chip": "common",
   "outback/wetfloor": "general",
   "outback/phone": "general",
   "outback/camera": "general",
-  "outback/parkbrake": "general",
+  "outback/parkbrake": "mixed",
   "outback/nofuel": "common",
   "outback/bump": "general",
   "outback/alarm": "general",
@@ -4522,10 +4522,10 @@
   "outback/alllights": "general",
   "outback/battclean": "common",
   "outback/brakerust": "common",
-  "outback/garage": "general",
+  "outback/garage": "mixed",
   "outback/mice": "common",
   "outback/paint": "common",
-  "outback/startstop": "general",
+  "outback/startstop": "mixed",
   "outback/smog": "general",
   "outback/pumpclick": "general",
   "outback/wheellock": "common",
@@ -4536,7 +4536,7 @@
   "outback/doorclose": "general",
   "outback/towcar": "common",
   "outback/windnoise": "general",
-  "outback/remotestart": "general",
+  "outback/remotestart": "mixed",
   "outback/hazards": "mixed",
   "outback/glovebox": "general",
   "outback/codes": "general",
@@ -4613,7 +4613,7 @@
   "glc/wetfloor": "general",
   "glc/phone": "general",
   "glc/camera": "general",
-  "glc/parkbrake": "general",
+  "glc/parkbrake": "mixed",
   "glc/nofuel": "common",
   "glc/bump": "general",
   "glc/alarm": "general",
@@ -4622,7 +4622,7 @@
   "glc/wiperdead": "general",
   "glc/beep": "general",
   "glc/cruise": "general",
-  "glc/assist": "general",
+  "glc/assist": "mixed",
   "glc/mirror": "general",
   "glc/steering": "general",
   "glc/smell": "general",
@@ -4634,7 +4634,7 @@
   "glc/garage": "general",
   "glc/mice": "common",
   "glc/paint": "common",
-  "glc/startstop": "general",
+  "glc/startstop": "mixed",
   "glc/smog": "general",
   "glc/pumpclick": "general",
   "glc/wheellock": "common",
@@ -4831,7 +4831,7 @@
   "countryman/wetfloor": "general",
   "countryman/phone": "general",
   "countryman/camera": "general",
-  "countryman/parkbrake": "general",
+  "countryman/parkbrake": "mixed",
   "countryman/nofuel": "common",
   "countryman/bump": "general",
   "countryman/alarm": "general",
@@ -4840,7 +4840,7 @@
   "countryman/wiperdead": "general",
   "countryman/beep": "general",
   "countryman/cruise": "general",
-  "countryman/assist": "general",
+  "countryman/assist": "mixed",
   "countryman/mirror": "general",
   "countryman/steering": "general",
   "countryman/smell": "general",
@@ -4852,7 +4852,7 @@
   "countryman/garage": "general",
   "countryman/mice": "common",
   "countryman/paint": "common",
-  "countryman/startstop": "general",
+  "countryman/startstop": "mixed",
   "countryman/smog": "general",
   "countryman/pumpclick": "general",
   "countryman/wheellock": "common",
@@ -5494,7 +5494,7 @@
   "r1s/wiperdead": "general",
   "r1s/beep": "general",
   "r1s/cruise": "general",
-  "r1s/assist": "general",
+  "r1s/assist": "mixed",
   "r1s/mirror": "general",
   "r1s/steering": "general",
   "r1s/smell": "none",
@@ -5589,12 +5589,12 @@
   "ioniq5/drain": "general",
   "ioniq5/weak": "none",
   "ioniq5/gearbox": "none",
-  "ioniq5/slip": "general",
+  "ioniq5/slip": "mixed",
   "ioniq5/chip": "common",
   "ioniq5/wetfloor": "general",
   "ioniq5/phone": "general",
   "ioniq5/camera": "general",
-  "ioniq5/parkbrake": "general",
+  "ioniq5/parkbrake": "mixed",
   "ioniq5/nofuel": "none",
   "ioniq5/bump": "general",
   "ioniq5/alarm": "general",
@@ -5603,7 +5603,7 @@
   "ioniq5/wiperdead": "mixed",
   "ioniq5/beep": "general",
   "ioniq5/cruise": "mixed",
-  "ioniq5/assist": "general",
+  "ioniq5/assist": "mixed",
   "ioniq5/mirror": "mixed",
   "ioniq5/steering": "general",
   "ioniq5/smell": "none",
@@ -5612,7 +5612,7 @@
   "ioniq5/alllights": "general",
   "ioniq5/battclean": "common",
   "ioniq5/brakerust": "common",
-  "ioniq5/garage": "general",
+  "ioniq5/garage": "mixed",
   "ioniq5/mice": "common",
   "ioniq5/paint": "common",
   "ioniq5/startstop": "none",
@@ -5626,7 +5626,7 @@
   "ioniq5/doorclose": "general",
   "ioniq5/towcar": "common",
   "ioniq5/windnoise": "general",
-  "ioniq5/remotestart": "general",
+  "ioniq5/remotestart": "mixed",
   "ioniq5/hazards": "mixed",
   "ioniq5/glovebox": "general",
   "ioniq5/codes": "none",
@@ -5698,12 +5698,12 @@
   "bz4x/drain": "general",
   "bz4x/weak": "none",
   "bz4x/gearbox": "none",
-  "bz4x/slip": "general",
+  "bz4x/slip": "mixed",
   "bz4x/chip": "common",
   "bz4x/wetfloor": "general",
   "bz4x/phone": "general",
   "bz4x/camera": "general",
-  "bz4x/parkbrake": "general",
+  "bz4x/parkbrake": "mixed",
   "bz4x/nofuel": "none",
   "bz4x/bump": "general",
   "bz4x/alarm": "general",
@@ -5712,7 +5712,7 @@
   "bz4x/wiperdead": "mixed",
   "bz4x/beep": "general",
   "bz4x/cruise": "mixed",
-  "bz4x/assist": "general",
+  "bz4x/assist": "mixed",
   "bz4x/mirror": "mixed",
   "bz4x/steering": "general",
   "bz4x/smell": "none",
@@ -5721,7 +5721,7 @@
   "bz4x/alllights": "general",
   "bz4x/battclean": "common",
   "bz4x/brakerust": "common",
-  "bz4x/garage": "general",
+  "bz4x/garage": "mixed",
   "bz4x/mice": "common",
   "bz4x/paint": "common",
   "bz4x/startstop": "none",
@@ -5807,7 +5807,7 @@
   "mache/drain": "general",
   "mache/weak": "none",
   "mache/gearbox": "none",
-  "mache/slip": "general",
+  "mache/slip": "mixed",
   "mache/chip": "common",
   "mache/wetfloor": "general",
   "mache/phone": "general",
@@ -5821,7 +5821,7 @@
   "mache/wiperdead": "mixed",
   "mache/beep": "general",
   "mache/cruise": "mixed",
-  "mache/assist": "general",
+  "mache/assist": "mixed",
   "mache/mirror": "mixed",
   "mache/steering": "general",
   "mache/smell": "none",
@@ -5830,7 +5830,7 @@
   "mache/alllights": "general",
   "mache/battclean": "common",
   "mache/brakerust": "common",
-  "mache/garage": "general",
+  "mache/garage": "mixed",
   "mache/mice": "common",
   "mache/paint": "common",
   "mache/startstop": "none",
@@ -5844,7 +5844,7 @@
   "mache/doorclose": "general",
   "mache/towcar": "common",
   "mache/windnoise": "general",
-  "mache/remotestart": "general",
+  "mache/remotestart": "mixed",
   "mache/hazards": "mixed",
   "mache/glovebox": "general",
   "mache/codes": "none",
@@ -5916,12 +5916,12 @@
   "prologue/drain": "general",
   "prologue/weak": "none",
   "prologue/gearbox": "none",
-  "prologue/slip": "general",
+  "prologue/slip": "mixed",
   "prologue/chip": "common",
   "prologue/wetfloor": "general",
   "prologue/phone": "general",
   "prologue/camera": "general",
-  "prologue/parkbrake": "general",
+  "prologue/parkbrake": "mixed",
   "prologue/nofuel": "none",
   "prologue/bump": "general",
   "prologue/alarm": "general",
@@ -5930,7 +5930,7 @@
   "prologue/wiperdead": "mixed",
   "prologue/beep": "general",
   "prologue/cruise": "mixed",
-  "prologue/assist": "general",
+  "prologue/assist": "mixed",
   "prologue/mirror": "mixed",
   "prologue/steering": "general",
   "prologue/smell": "none",
@@ -5939,7 +5939,7 @@
   "prologue/alllights": "general",
   "prologue/battclean": "common",
   "prologue/brakerust": "common",
-  "prologue/garage": "general",
+  "prologue/garage": "mixed",
   "prologue/mice": "common",
   "prologue/paint": "common",
   "prologue/startstop": "none",
@@ -5953,7 +5953,7 @@
   "prologue/doorclose": "general",
   "prologue/towcar": "common",
   "prologue/windnoise": "general",
-  "prologue/remotestart": "general",
+  "prologue/remotestart": "mixed",
   "prologue/hazards": "mixed",
   "prologue/glovebox": "general",
   "prologue/codes": "none",
@@ -6025,12 +6025,12 @@
   "camryh/drain": "general",
   "camryh/weak": "general",
   "camryh/gearbox": "general",
-  "camryh/slip": "general",
+  "camryh/slip": "mixed",
   "camryh/chip": "common",
   "camryh/wetfloor": "general",
   "camryh/phone": "general",
   "camryh/camera": "general",
-  "camryh/parkbrake": "general",
+  "camryh/parkbrake": "mixed",
   "camryh/nofuel": "common",
   "camryh/bump": "general",
   "camryh/alarm": "general",
@@ -6039,7 +6039,7 @@
   "camryh/wiperdead": "mixed",
   "camryh/beep": "general",
   "camryh/cruise": "mixed",
-  "camryh/assist": "general",
+  "camryh/assist": "mixed",
   "camryh/mirror": "mixed",
   "camryh/steering": "general",
   "camryh/smell": "general",
@@ -6134,12 +6134,12 @@
   "prius/drain": "general",
   "prius/weak": "general",
   "prius/gearbox": "general",
-  "prius/slip": "general",
+  "prius/slip": "mixed",
   "prius/chip": "common",
   "prius/wetfloor": "general",
   "prius/phone": "general",
   "prius/camera": "general",
-  "prius/parkbrake": "general",
+  "prius/parkbrake": "mixed",
   "prius/nofuel": "common",
   "prius/bump": "general",
   "prius/alarm": "general",
@@ -6148,7 +6148,7 @@
   "prius/wiperdead": "mixed",
   "prius/beep": "general",
   "prius/cruise": "mixed",
-  "prius/assist": "general",
+  "prius/assist": "mixed",
   "prius/mirror": "mixed",
   "prius/steering": "general",
   "prius/smell": "general",
@@ -6157,7 +6157,7 @@
   "prius/alllights": "general",
   "prius/battclean": "common",
   "prius/brakerust": "common",
-  "prius/garage": "general",
+  "prius/garage": "mixed",
   "prius/mice": "common",
   "prius/paint": "common",
   "prius/startstop": "general",
@@ -6248,7 +6248,7 @@
   "accordh/wetfloor": "general",
   "accordh/phone": "general",
   "accordh/camera": "general",
-  "accordh/parkbrake": "mixed",
+  "accordh/parkbrake": "model",
   "accordh/nofuel": "common",
   "accordh/bump": "general",
   "accordh/alarm": "general",
@@ -6257,7 +6257,7 @@
   "accordh/wiperdead": "mixed",
   "accordh/beep": "general",
   "accordh/cruise": "mixed",
-  "accordh/assist": "general",
+  "accordh/assist": "mixed",
   "accordh/mirror": "mixed",
   "accordh/steering": "general",
   "accordh/smell": "general",
@@ -6280,7 +6280,7 @@
   "accordh/doorclose": "general",
   "accordh/towcar": "common",
   "accordh/windnoise": "general",
-  "accordh/remotestart": "general",
+  "accordh/remotestart": "mixed",
   "accordh/hazards": "mixed",
   "accordh/glovebox": "general",
   "accordh/codes": "general",
@@ -10179,10 +10179,10 @@
    "withPage": 2
   },
   "f150/nostart": {
-   "questions": 8,
-   "reasons": 11,
-   "general": 3,
-   "withPage": 8
+   "questions": 6,
+   "reasons": 9,
+   "general": 2,
+   "withPage": 7
   },
   "f150/tpms": {
    "questions": 9,
@@ -10197,7 +10197,7 @@
    "withPage": 4
   },
   "f150/overheat": {
-   "questions": 9,
+   "questions": 8,
    "reasons": 17,
    "general": 7,
    "withPage": 10
@@ -10343,8 +10343,8 @@
   "f150/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "f150/shift": {
    "questions": 2,
@@ -10391,8 +10391,8 @@
   "f150/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "f150/foggy": {
    "questions": 5,
@@ -10433,8 +10433,8 @@
   "f150/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "f150/mirror": {
    "questions": 6,
@@ -10457,14 +10457,14 @@
   "f150/garage": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "f150/startstop": {
-   "questions": 5,
-   "reasons": 6,
+   "questions": 6,
+   "reasons": 7,
    "general": 6,
-   "withPage": 0
+   "withPage": 1
   },
   "f150/smog": {
    "questions": 4,
@@ -10517,8 +10517,8 @@
   "f150/remotestart": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 2,
+   "withPage": 4
   },
   "f150/hazards": {
    "questions": 8,
@@ -10539,10 +10539,10 @@
    "withPage": 0
   },
   "silverado/nostart": {
-   "questions": 8,
-   "reasons": 12,
-   "general": 4,
-   "withPage": 8
+   "questions": 6,
+   "reasons": 10,
+   "general": 3,
+   "withPage": 7
   },
   "silverado/tpms": {
    "questions": 7,
@@ -10557,10 +10557,10 @@
    "withPage": 7
   },
   "silverado/overheat": {
-   "questions": 10,
-   "reasons": 21,
+   "questions": 8,
+   "reasons": 20,
    "general": 2,
-   "withPage": 19
+   "withPage": 18
   },
   "silverado/acwarm": {
    "questions": 5,
@@ -10751,8 +10751,8 @@
   "silverado/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "silverado/foggy": {
    "questions": 5,
@@ -10793,8 +10793,8 @@
   "silverado/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "silverado/mirror": {
    "questions": 6,
@@ -10817,14 +10817,14 @@
   "silverado/garage": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "silverado/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "silverado/smog": {
    "questions": 4,
@@ -10877,8 +10877,8 @@
   "silverado/remotestart": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 3,
+   "withPage": 3
   },
   "silverado/hazards": {
    "questions": 8,
@@ -10899,8 +10899,8 @@
    "withPage": 0
   },
   "crv/nostart": {
-   "questions": 8,
-   "reasons": 10,
+   "questions": 6,
+   "reasons": 9,
    "general": 1,
    "withPage": 0
   },
@@ -10917,8 +10917,8 @@
    "withPage": 0
   },
   "crv/overheat": {
-   "questions": 10,
-   "reasons": 17,
+   "questions": 8,
+   "reasons": 16,
    "general": 2,
    "withPage": 0
   },
@@ -11063,7 +11063,7 @@
   "crv/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
+   "general": 1,
    "withPage": 0
   },
   "crv/wiperdead": {
@@ -11105,7 +11105,7 @@
   "crv/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
+   "general": 7,
    "withPage": 0
   },
   "crv/foggy": {
@@ -11147,7 +11147,7 @@
   "crv/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
+   "general": 5,
    "withPage": 0
   },
   "crv/mirror": {
@@ -11175,9 +11175,9 @@
    "withPage": 0
   },
   "crv/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
+   "questions": 6,
+   "reasons": 7,
+   "general": 4,
    "withPage": 0
   },
   "crv/smog": {
@@ -11231,7 +11231,7 @@
   "crv/remotestart": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
+   "general": 4,
    "withPage": 0
   },
   "crv/hazards": {
@@ -11253,10 +11253,10 @@
    "withPage": 0
   },
   "ram1500/nostart": {
-   "questions": 8,
-   "reasons": 12,
-   "general": 4,
-   "withPage": 8
+   "questions": 6,
+   "reasons": 10,
+   "general": 3,
+   "withPage": 7
   },
   "ram1500/tpms": {
    "questions": 9,
@@ -11271,7 +11271,7 @@
    "withPage": 6
   },
   "ram1500/overheat": {
-   "questions": 6,
+   "questions": 5,
    "reasons": 13,
    "general": 3,
    "withPage": 10
@@ -11417,8 +11417,8 @@
   "ram1500/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "ram1500/wiperdead": {
    "questions": 3,
@@ -11459,8 +11459,8 @@
   "ram1500/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "ram1500/foggy": {
    "questions": 5,
@@ -11500,9 +11500,9 @@
   },
   "ram1500/assist": {
    "questions": 6,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "ram1500/mirror": {
    "questions": 6,
@@ -11525,14 +11525,14 @@
   "ram1500/garage": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "ram1500/startstop": {
-   "questions": 5,
-   "reasons": 6,
+   "questions": 6,
+   "reasons": 7,
    "general": 6,
-   "withPage": 0
+   "withPage": 1
   },
   "ram1500/smog": {
    "questions": 4,
@@ -11585,8 +11585,8 @@
   "ram1500/remotestart": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 3,
+   "withPage": 3
   },
   "ram1500/hazards": {
    "questions": 8,
@@ -11607,8 +11607,8 @@
    "withPage": 0
   },
   "modely/nostart": {
-   "questions": 7,
-   "reasons": 8,
+   "questions": 6,
+   "reasons": 7,
    "general": 0,
    "withPage": 0
   },
@@ -11865,10 +11865,10 @@
    "withPage": 0
   },
   "camry/nostart": {
-   "questions": 9,
-   "reasons": 13,
+   "questions": 7,
+   "reasons": 12,
    "general": 0,
-   "withPage": 13
+   "withPage": 12
   },
   "camry/tpms": {
    "questions": 10,
@@ -11883,7 +11883,7 @@
    "withPage": 7
   },
   "camry/overheat": {
-   "questions": 8,
+   "questions": 7,
    "reasons": 16,
    "general": 2,
    "withPage": 14
@@ -12071,8 +12071,8 @@
   "camry/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "camry/foggy": {
    "questions": 5,
@@ -12112,9 +12112,9 @@
   },
   "camry/assist": {
    "questions": 6,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "camry/mirror": {
    "questions": 6,
@@ -12141,9 +12141,9 @@
    "withPage": 0
   },
   "camry/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
    "withPage": 0
   },
   "camry/smog": {
@@ -12219,10 +12219,10 @@
    "withPage": 0
   },
   "sierra/nostart": {
-   "questions": 8,
-   "reasons": 12,
-   "general": 4,
-   "withPage": 8
+   "questions": 6,
+   "reasons": 10,
+   "general": 3,
+   "withPage": 7
   },
   "sierra/tpms": {
    "questions": 7,
@@ -12237,10 +12237,10 @@
    "withPage": 7
   },
   "sierra/overheat": {
-   "questions": 10,
-   "reasons": 21,
+   "questions": 8,
+   "reasons": 20,
    "general": 2,
-   "withPage": 19
+   "withPage": 18
   },
   "sierra/acwarm": {
    "questions": 5,
@@ -12383,8 +12383,8 @@
   "sierra/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "sierra/shift": {
    "questions": 2,
@@ -12431,8 +12431,8 @@
   "sierra/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "sierra/foggy": {
    "questions": 5,
@@ -12473,8 +12473,8 @@
   "sierra/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "sierra/mirror": {
    "questions": 6,
@@ -12497,14 +12497,14 @@
   "sierra/garage": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "sierra/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "sierra/smog": {
    "questions": 4,
@@ -12557,8 +12557,8 @@
   "sierra/remotestart": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 3,
+   "withPage": 3
   },
   "sierra/hazards": {
    "questions": 8,
@@ -12579,10 +12579,10 @@
    "withPage": 0
   },
   "rav4/nostart": {
-   "questions": 9,
-   "reasons": 13,
+   "questions": 7,
+   "reasons": 12,
    "general": 0,
-   "withPage": 13
+   "withPage": 12
   },
   "rav4/tpms": {
    "questions": 10,
@@ -12597,7 +12597,7 @@
    "withPage": 7
   },
   "rav4/overheat": {
-   "questions": 8,
+   "questions": 7,
    "reasons": 16,
    "general": 1,
    "withPage": 15
@@ -12743,8 +12743,8 @@
   "rav4/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "rav4/wiperdead": {
    "questions": 3,
@@ -12785,8 +12785,8 @@
   "rav4/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "rav4/foggy": {
    "questions": 5,
@@ -12826,9 +12826,9 @@
   },
   "rav4/assist": {
    "questions": 6,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "rav4/mirror": {
    "questions": 6,
@@ -12851,14 +12851,14 @@
   "rav4/garage": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "rav4/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 8,
+   "general": 4,
+   "withPage": 4
   },
   "rav4/smog": {
    "questions": 4,
@@ -12933,10 +12933,10 @@
    "withPage": 0
   },
   "tacoma/nostart": {
-   "questions": 9,
-   "reasons": 13,
+   "questions": 7,
+   "reasons": 12,
    "general": 0,
-   "withPage": 13
+   "withPage": 12
   },
   "tacoma/tpms": {
    "questions": 10,
@@ -12951,7 +12951,7 @@
    "withPage": 7
   },
   "tacoma/overheat": {
-   "questions": 8,
+   "questions": 7,
    "reasons": 16,
    "general": 1,
    "withPage": 15
@@ -13097,8 +13097,8 @@
   "tacoma/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "tacoma/wiperdead": {
    "questions": 3,
@@ -13139,8 +13139,8 @@
   "tacoma/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "tacoma/foggy": {
    "questions": 5,
@@ -13180,9 +13180,9 @@
   },
   "tacoma/assist": {
    "questions": 6,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "tacoma/mirror": {
    "questions": 6,
@@ -13205,14 +13205,14 @@
   "tacoma/garage": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "tacoma/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 8,
+   "general": 5,
+   "withPage": 3
   },
   "tacoma/smog": {
    "questions": 4,
@@ -13287,10 +13287,10 @@
    "withPage": 0
   },
   "rogue/nostart": {
-   "questions": 8,
-   "reasons": 12,
-   "general": 4,
-   "withPage": 8
+   "questions": 6,
+   "reasons": 10,
+   "general": 3,
+   "withPage": 7
   },
   "rogue/tpms": {
    "questions": 9,
@@ -13305,10 +13305,10 @@
    "withPage": 8
   },
   "rogue/overheat": {
-   "questions": 10,
-   "reasons": 20,
+   "questions": 8,
+   "reasons": 19,
    "general": 3,
-   "withPage": 17
+   "withPage": 16
   },
   "rogue/acwarm": {
    "questions": 5,
@@ -13451,8 +13451,8 @@
   "rogue/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "rogue/shift": {
    "questions": 2,
@@ -13499,8 +13499,8 @@
   "rogue/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "rogue/foggy": {
    "questions": 5,
@@ -13541,8 +13541,8 @@
   "rogue/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "rogue/mirror": {
    "questions": 6,
@@ -13569,10 +13569,10 @@
    "withPage": 0
   },
   "rogue/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 8,
+   "general": 5,
+   "withPage": 3
   },
   "rogue/smog": {
    "questions": 4,
@@ -13625,8 +13625,8 @@
   "rogue/remotestart": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 3,
+   "withPage": 3
   },
   "rogue/hazards": {
    "questions": 8,
@@ -13647,10 +13647,10 @@
    "withPage": 0
   },
   "corolla/nostart": {
-   "questions": 9,
-   "reasons": 13,
+   "questions": 7,
+   "reasons": 12,
    "general": 0,
-   "withPage": 13
+   "withPage": 12
   },
   "corolla/tpms": {
    "questions": 10,
@@ -13665,7 +13665,7 @@
    "withPage": 7
   },
   "corolla/overheat": {
-   "questions": 8,
+   "questions": 7,
    "reasons": 16,
    "general": 2,
    "withPage": 14
@@ -13811,8 +13811,8 @@
   "corolla/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "corolla/wiperdead": {
    "questions": 3,
@@ -13853,8 +13853,8 @@
   "corolla/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "corolla/foggy": {
    "questions": 5,
@@ -13894,9 +13894,9 @@
   },
   "corolla/assist": {
    "questions": 6,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "corolla/mirror": {
    "questions": 6,
@@ -13923,9 +13923,9 @@
    "withPage": 0
   },
   "corolla/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
    "withPage": 0
   },
   "corolla/smog": {
@@ -14001,8 +14001,8 @@
    "withPage": 0
   },
   "civic/nostart": {
-   "questions": 9,
-   "reasons": 11,
+   "questions": 7,
+   "reasons": 10,
    "general": 1,
    "withPage": 0
   },
@@ -14019,8 +14019,8 @@
    "withPage": 0
   },
   "civic/overheat": {
-   "questions": 10,
-   "reasons": 17,
+   "questions": 8,
+   "reasons": 16,
    "general": 2,
    "withPage": 0
   },
@@ -14165,7 +14165,7 @@
   "civic/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
+   "general": 1,
    "withPage": 0
   },
   "civic/shift": {
@@ -14213,7 +14213,7 @@
   "civic/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
+   "general": 7,
    "withPage": 0
   },
   "civic/foggy": {
@@ -14255,7 +14255,7 @@
   "civic/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
+   "general": 5,
    "withPage": 0
   },
   "civic/mirror": {
@@ -14283,9 +14283,9 @@
    "withPage": 0
   },
   "civic/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
+   "questions": 6,
+   "reasons": 7,
+   "general": 4,
    "withPage": 0
   },
   "civic/smog": {
@@ -14339,7 +14339,7 @@
   "civic/remotestart": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
+   "general": 4,
    "withPage": 0
   },
   "civic/hazards": {
@@ -14361,8 +14361,8 @@
    "withPage": 0
   },
   "accord/nostart": {
-   "questions": 9,
-   "reasons": 11,
+   "questions": 7,
+   "reasons": 10,
    "general": 1,
    "withPage": 0
   },
@@ -14379,8 +14379,8 @@
    "withPage": 0
   },
   "accord/overheat": {
-   "questions": 10,
-   "reasons": 17,
+   "questions": 8,
+   "reasons": 16,
    "general": 2,
    "withPage": 0
   },
@@ -14525,7 +14525,7 @@
   "accord/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
+   "general": 1,
    "withPage": 0
   },
   "accord/shift": {
@@ -14573,7 +14573,7 @@
   "accord/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
+   "general": 7,
    "withPage": 0
   },
   "accord/foggy": {
@@ -14615,7 +14615,7 @@
   "accord/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
+   "general": 5,
    "withPage": 0
   },
   "accord/mirror": {
@@ -14643,9 +14643,9 @@
    "withPage": 0
   },
   "accord/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
+   "questions": 6,
+   "reasons": 7,
+   "general": 4,
    "withPage": 0
   },
   "accord/smog": {
@@ -14699,7 +14699,7 @@
   "accord/remotestart": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
+   "general": 4,
    "withPage": 0
   },
   "accord/hazards": {
@@ -14721,10 +14721,10 @@
    "withPage": 0
   },
   "sentra/nostart": {
-   "questions": 8,
-   "reasons": 12,
-   "general": 4,
-   "withPage": 8
+   "questions": 6,
+   "reasons": 10,
+   "general": 3,
+   "withPage": 7
   },
   "sentra/tpms": {
    "questions": 9,
@@ -14739,10 +14739,10 @@
    "withPage": 7
   },
   "sentra/overheat": {
-   "questions": 10,
-   "reasons": 20,
+   "questions": 8,
+   "reasons": 19,
    "general": 3,
-   "withPage": 17
+   "withPage": 16
   },
   "sentra/acwarm": {
    "questions": 5,
@@ -14885,8 +14885,8 @@
   "sentra/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "sentra/shift": {
    "questions": 2,
@@ -14933,8 +14933,8 @@
   "sentra/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "sentra/foggy": {
    "questions": 5,
@@ -14975,8 +14975,8 @@
   "sentra/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "sentra/mirror": {
    "questions": 6,
@@ -15003,10 +15003,10 @@
    "withPage": 0
   },
   "sentra/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 8,
+   "general": 5,
+   "withPage": 3
   },
   "sentra/smog": {
    "questions": 4,
@@ -15059,8 +15059,8 @@
   "sentra/remotestart": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 4,
+   "withPage": 2
   },
   "sentra/hazards": {
    "questions": 8,
@@ -15081,10 +15081,10 @@
    "withPage": 0
   },
   "explorer/nostart": {
-   "questions": 8,
-   "reasons": 11,
-   "general": 3,
-   "withPage": 8
+   "questions": 6,
+   "reasons": 9,
+   "general": 2,
+   "withPage": 7
   },
   "explorer/tpms": {
    "questions": 9,
@@ -15099,7 +15099,7 @@
    "withPage": 6
   },
   "explorer/overheat": {
-   "questions": 9,
+   "questions": 8,
    "reasons": 17,
    "general": 7,
    "withPage": 10
@@ -15245,8 +15245,8 @@
   "explorer/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "explorer/shift": {
    "questions": 2,
@@ -15293,8 +15293,8 @@
   "explorer/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "explorer/foggy": {
    "questions": 5,
@@ -15335,8 +15335,8 @@
   "explorer/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "explorer/mirror": {
    "questions": 6,
@@ -15359,14 +15359,14 @@
   "explorer/garage": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "explorer/startstop": {
-   "questions": 5,
-   "reasons": 6,
+   "questions": 6,
+   "reasons": 7,
    "general": 6,
-   "withPage": 0
+   "withPage": 1
   },
   "explorer/smog": {
    "questions": 4,
@@ -15419,8 +15419,8 @@
   "explorer/remotestart": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 2,
+   "withPage": 4
   },
   "explorer/hazards": {
    "questions": 8,
@@ -15441,10 +15441,10 @@
    "withPage": 0
   },
   "nautilus/nostart": {
-   "questions": 8,
-   "reasons": 11,
-   "general": 3,
-   "withPage": 8
+   "questions": 6,
+   "reasons": 9,
+   "general": 2,
+   "withPage": 7
   },
   "nautilus/tpms": {
    "questions": 10,
@@ -15459,7 +15459,7 @@
    "withPage": 6
   },
   "nautilus/overheat": {
-   "questions": 9,
+   "questions": 8,
    "reasons": 15,
    "general": 7,
    "withPage": 8
@@ -15605,8 +15605,8 @@
   "nautilus/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "nautilus/shift": {
    "questions": 2,
@@ -15653,8 +15653,8 @@
   "nautilus/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "nautilus/foggy": {
    "questions": 5,
@@ -15695,8 +15695,8 @@
   "nautilus/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "nautilus/mirror": {
    "questions": 6,
@@ -15719,14 +15719,14 @@
   "nautilus/garage": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "nautilus/startstop": {
-   "questions": 5,
-   "reasons": 6,
+   "questions": 6,
+   "reasons": 8,
    "general": 6,
-   "withPage": 0
+   "withPage": 2
   },
   "nautilus/smog": {
    "questions": 4,
@@ -15779,8 +15779,8 @@
   "nautilus/remotestart": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 2,
+   "withPage": 4
   },
   "nautilus/hazards": {
    "questions": 8,
@@ -15801,10 +15801,10 @@
    "withPage": 0
   },
   "grandcherokee/nostart": {
-   "questions": 8,
-   "reasons": 12,
-   "general": 4,
-   "withPage": 8
+   "questions": 6,
+   "reasons": 10,
+   "general": 3,
+   "withPage": 7
   },
   "grandcherokee/tpms": {
    "questions": 9,
@@ -15819,7 +15819,7 @@
    "withPage": 6
   },
   "grandcherokee/overheat": {
-   "questions": 6,
+   "questions": 5,
    "reasons": 13,
    "general": 3,
    "withPage": 10
@@ -16013,8 +16013,8 @@
   "grandcherokee/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "grandcherokee/foggy": {
    "questions": 5,
@@ -16055,8 +16055,8 @@
   "grandcherokee/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "grandcherokee/mirror": {
    "questions": 6,
@@ -16083,10 +16083,10 @@
    "withPage": 0
   },
   "grandcherokee/startstop": {
-   "questions": 5,
-   "reasons": 6,
+   "questions": 6,
+   "reasons": 7,
    "general": 6,
-   "withPage": 0
+   "withPage": 1
   },
   "grandcherokee/smog": {
    "questions": 4,
@@ -16139,8 +16139,8 @@
   "grandcherokee/remotestart": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 3,
+   "withPage": 3
   },
   "grandcherokee/hazards": {
    "questions": 8,
@@ -16161,10 +16161,10 @@
    "withPage": 0
   },
   "durango/nostart": {
-   "questions": 8,
-   "reasons": 12,
-   "general": 4,
-   "withPage": 8
+   "questions": 6,
+   "reasons": 10,
+   "general": 3,
+   "withPage": 7
   },
   "durango/tpms": {
    "questions": 9,
@@ -16179,7 +16179,7 @@
    "withPage": 6
   },
   "durango/overheat": {
-   "questions": 6,
+   "questions": 5,
    "reasons": 13,
    "general": 3,
    "withPage": 10
@@ -16325,8 +16325,8 @@
   "durango/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "durango/shift": {
    "questions": 2,
@@ -16373,8 +16373,8 @@
   "durango/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "durango/foggy": {
    "questions": 5,
@@ -16415,8 +16415,8 @@
   "durango/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "durango/mirror": {
    "questions": 6,
@@ -16443,10 +16443,10 @@
    "withPage": 0
   },
   "durango/startstop": {
-   "questions": 5,
-   "reasons": 6,
+   "questions": 6,
+   "reasons": 7,
    "general": 6,
-   "withPage": 0
+   "withPage": 1
   },
   "durango/smog": {
    "questions": 4,
@@ -16499,8 +16499,8 @@
   "durango/remotestart": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 3,
+   "withPage": 3
   },
   "durango/hazards": {
    "questions": 8,
@@ -16521,10 +16521,10 @@
    "withPage": 0
   },
   "pacifica/nostart": {
-   "questions": 8,
-   "reasons": 12,
-   "general": 4,
-   "withPage": 8
+   "questions": 6,
+   "reasons": 10,
+   "general": 3,
+   "withPage": 7
   },
   "pacifica/tpms": {
    "questions": 9,
@@ -16539,7 +16539,7 @@
    "withPage": 6
   },
   "pacifica/overheat": {
-   "questions": 6,
+   "questions": 5,
    "reasons": 13,
    "general": 3,
    "withPage": 10
@@ -16685,8 +16685,8 @@
   "pacifica/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "pacifica/shift": {
    "questions": 2,
@@ -16733,8 +16733,8 @@
   "pacifica/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "pacifica/foggy": {
    "questions": 5,
@@ -16775,8 +16775,8 @@
   "pacifica/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "pacifica/mirror": {
    "questions": 6,
@@ -16799,14 +16799,14 @@
   "pacifica/garage": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "pacifica/startstop": {
-   "questions": 5,
-   "reasons": 6,
+   "questions": 6,
+   "reasons": 7,
    "general": 6,
-   "withPage": 0
+   "withPage": 1
   },
   "pacifica/smog": {
    "questions": 4,
@@ -16859,8 +16859,8 @@
   "pacifica/remotestart": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 3,
+   "withPage": 3
   },
   "pacifica/hazards": {
    "questions": 8,
@@ -16881,10 +16881,10 @@
    "withPage": 0
   },
   "xt5/nostart": {
-   "questions": 8,
-   "reasons": 12,
-   "general": 4,
-   "withPage": 8
+   "questions": 6,
+   "reasons": 10,
+   "general": 3,
+   "withPage": 7
   },
   "xt5/tpms": {
    "questions": 7,
@@ -16899,10 +16899,10 @@
    "withPage": 7
   },
   "xt5/overheat": {
-   "questions": 10,
-   "reasons": 21,
+   "questions": 8,
+   "reasons": 20,
    "general": 2,
-   "withPage": 19
+   "withPage": 18
   },
   "xt5/acwarm": {
    "questions": 5,
@@ -17045,8 +17045,8 @@
   "xt5/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "xt5/shift": {
    "questions": 2,
@@ -17093,8 +17093,8 @@
   "xt5/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "xt5/foggy": {
    "questions": 5,
@@ -17135,8 +17135,8 @@
   "xt5/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "xt5/mirror": {
    "questions": 6,
@@ -17159,14 +17159,14 @@
   "xt5/garage": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "xt5/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "xt5/smog": {
    "questions": 4,
@@ -17219,8 +17219,8 @@
   "xt5/remotestart": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 3,
+   "withPage": 3
   },
   "xt5/hazards": {
    "questions": 8,
@@ -17241,10 +17241,10 @@
    "withPage": 0
   },
   "encoregx/nostart": {
-   "questions": 8,
-   "reasons": 12,
-   "general": 4,
-   "withPage": 8
+   "questions": 6,
+   "reasons": 10,
+   "general": 3,
+   "withPage": 7
   },
   "encoregx/tpms": {
    "questions": 7,
@@ -17259,10 +17259,10 @@
    "withPage": 7
   },
   "encoregx/overheat": {
-   "questions": 10,
-   "reasons": 21,
+   "questions": 8,
+   "reasons": 20,
    "general": 2,
-   "withPage": 19
+   "withPage": 18
   },
   "encoregx/acwarm": {
    "questions": 5,
@@ -17405,8 +17405,8 @@
   "encoregx/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "encoregx/shift": {
    "questions": 2,
@@ -17453,8 +17453,8 @@
   "encoregx/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "encoregx/foggy": {
    "questions": 5,
@@ -17495,8 +17495,8 @@
   "encoregx/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "encoregx/mirror": {
    "questions": 6,
@@ -17519,14 +17519,14 @@
   "encoregx/garage": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "encoregx/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "encoregx/smog": {
    "questions": 4,
@@ -17579,8 +17579,8 @@
   "encoregx/remotestart": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 3,
+   "withPage": 3
   },
   "encoregx/hazards": {
    "questions": 8,
@@ -17601,10 +17601,10 @@
    "withPage": 0
   },
   "tucson/nostart": {
-   "questions": 7,
-   "reasons": 11,
-   "general": 1,
-   "withPage": 10
+   "questions": 5,
+   "reasons": 9,
+   "general": 0,
+   "withPage": 9
   },
   "tucson/tpms": {
    "questions": 9,
@@ -17619,10 +17619,10 @@
    "withPage": 4
   },
   "tucson/overheat": {
-   "questions": 10,
-   "reasons": 17,
+   "questions": 8,
+   "reasons": 16,
    "general": 1,
-   "withPage": 16
+   "withPage": 15
   },
   "tucson/acwarm": {
    "questions": 5,
@@ -17765,8 +17765,8 @@
   "tucson/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "tucson/shift": {
    "questions": 2,
@@ -17813,8 +17813,8 @@
   "tucson/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "tucson/foggy": {
    "questions": 5,
@@ -17855,8 +17855,8 @@
   "tucson/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "tucson/mirror": {
    "questions": 6,
@@ -17879,14 +17879,14 @@
   "tucson/garage": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "tucson/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 7,
+   "general": 4,
+   "withPage": 3
   },
   "tucson/smog": {
    "questions": 4,
@@ -17939,8 +17939,8 @@
   "tucson/remotestart": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "tucson/hazards": {
    "questions": 8,
@@ -17961,10 +17961,10 @@
    "withPage": 0
   },
   "elantra/nostart": {
-   "questions": 7,
-   "reasons": 11,
-   "general": 1,
-   "withPage": 10
+   "questions": 5,
+   "reasons": 9,
+   "general": 0,
+   "withPage": 9
   },
   "elantra/tpms": {
    "questions": 9,
@@ -17979,10 +17979,10 @@
    "withPage": 4
   },
   "elantra/overheat": {
-   "questions": 10,
-   "reasons": 17,
+   "questions": 8,
+   "reasons": 16,
    "general": 1,
-   "withPage": 16
+   "withPage": 15
   },
   "elantra/acwarm": {
    "questions": 5,
@@ -18125,8 +18125,8 @@
   "elantra/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "elantra/shift": {
    "questions": 3,
@@ -18173,8 +18173,8 @@
   "elantra/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "elantra/foggy": {
    "questions": 5,
@@ -18215,8 +18215,8 @@
   "elantra/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "elantra/mirror": {
    "questions": 6,
@@ -18239,14 +18239,14 @@
   "elantra/garage": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "elantra/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 8,
+   "general": 5,
+   "withPage": 3
   },
   "elantra/smog": {
    "questions": 4,
@@ -18299,8 +18299,8 @@
   "elantra/remotestart": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 4,
+   "withPage": 2
   },
   "elantra/hazards": {
    "questions": 8,
@@ -18321,8 +18321,8 @@
    "withPage": 0
   },
   "sportage/nostart": {
-   "questions": 7,
-   "reasons": 11,
+   "questions": 5,
+   "reasons": 10,
    "general": 0,
    "withPage": 0
   },
@@ -18339,8 +18339,8 @@
    "withPage": 0
   },
   "sportage/overheat": {
-   "questions": 10,
-   "reasons": 17,
+   "questions": 8,
+   "reasons": 16,
    "general": 1,
    "withPage": 0
   },
@@ -18485,7 +18485,7 @@
   "sportage/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
+   "general": 1,
    "withPage": 0
   },
   "sportage/shift": {
@@ -18533,7 +18533,7 @@
   "sportage/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
+   "general": 7,
    "withPage": 0
   },
   "sportage/foggy": {
@@ -18575,7 +18575,7 @@
   "sportage/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
+   "general": 5,
    "withPage": 0
   },
   "sportage/mirror": {
@@ -18603,9 +18603,9 @@
    "withPage": 0
   },
   "sportage/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
+   "questions": 6,
+   "reasons": 7,
+   "general": 4,
    "withPage": 0
   },
   "sportage/smog": {
@@ -18659,7 +18659,7 @@
   "sportage/remotestart": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
+   "general": 5,
    "withPage": 0
   },
   "sportage/hazards": {
@@ -18681,10 +18681,10 @@
    "withPage": 0
   },
   "gv70/nostart": {
-   "questions": 7,
-   "reasons": 11,
-   "general": 1,
-   "withPage": 10
+   "questions": 5,
+   "reasons": 9,
+   "general": 0,
+   "withPage": 9
   },
   "gv70/tpms": {
    "questions": 9,
@@ -18699,10 +18699,10 @@
    "withPage": 4
   },
   "gv70/overheat": {
-   "questions": 10,
-   "reasons": 17,
+   "questions": 8,
+   "reasons": 16,
    "general": 1,
-   "withPage": 16
+   "withPage": 15
   },
   "gv70/acwarm": {
    "questions": 5,
@@ -18845,8 +18845,8 @@
   "gv70/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "gv70/shift": {
    "questions": 2,
@@ -18893,8 +18893,8 @@
   "gv70/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "gv70/foggy": {
    "questions": 5,
@@ -18934,9 +18934,9 @@
   },
   "gv70/assist": {
    "questions": 6,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "gv70/mirror": {
    "questions": 6,
@@ -18959,14 +18959,14 @@
   "gv70/garage": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "gv70/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "gv70/smog": {
    "questions": 4,
@@ -19019,8 +19019,8 @@
   "gv70/remotestart": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "gv70/hazards": {
    "questions": 8,
@@ -19041,10 +19041,10 @@
    "withPage": 0
   },
   "rx350/nostart": {
-   "questions": 9,
-   "reasons": 13,
+   "questions": 7,
+   "reasons": 12,
    "general": 0,
-   "withPage": 13
+   "withPage": 12
   },
   "rx350/tpms": {
    "questions": 10,
@@ -19059,7 +19059,7 @@
    "withPage": 7
   },
   "rx350/overheat": {
-   "questions": 8,
+   "questions": 7,
    "reasons": 15,
    "general": 1,
    "withPage": 14
@@ -19205,8 +19205,8 @@
   "rx350/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "rx350/shift": {
    "questions": 2,
@@ -19253,8 +19253,8 @@
   "rx350/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "rx350/foggy": {
    "questions": 5,
@@ -19294,9 +19294,9 @@
   },
   "rx350/assist": {
    "questions": 6,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "reasons": 8,
+   "general": 5,
+   "withPage": 3
   },
   "rx350/mirror": {
    "questions": 6,
@@ -19323,10 +19323,10 @@
    "withPage": 0
   },
   "rx350/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 9,
+   "general": 5,
+   "withPage": 4
   },
   "rx350/smog": {
    "questions": 4,
@@ -19401,10 +19401,10 @@
    "withPage": 0
   },
   "mdx/nostart": {
-   "questions": 9,
-   "reasons": 13,
+   "questions": 7,
+   "reasons": 12,
    "general": 1,
-   "withPage": 12
+   "withPage": 11
   },
   "mdx/tpms": {
    "questions": 9,
@@ -19419,10 +19419,10 @@
    "withPage": 5
   },
   "mdx/overheat": {
-   "questions": 10,
-   "reasons": 17,
+   "questions": 8,
+   "reasons": 16,
    "general": 2,
-   "withPage": 15
+   "withPage": 14
   },
   "mdx/acwarm": {
    "questions": 5,
@@ -19565,8 +19565,8 @@
   "mdx/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "mdx/shift": {
    "questions": 2,
@@ -19613,8 +19613,8 @@
   "mdx/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "mdx/foggy": {
    "questions": 5,
@@ -19655,8 +19655,8 @@
   "mdx/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "mdx/mirror": {
    "questions": 6,
@@ -19683,10 +19683,10 @@
    "withPage": 0
   },
   "mdx/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 8,
+   "general": 4,
+   "withPage": 4
   },
   "mdx/smog": {
    "questions": 4,
@@ -19739,8 +19739,8 @@
   "mdx/remotestart": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "mdx/hazards": {
    "questions": 8,
@@ -19761,10 +19761,10 @@
    "withPage": 0
   },
   "qx60/nostart": {
-   "questions": 8,
-   "reasons": 12,
-   "general": 4,
-   "withPage": 8
+   "questions": 6,
+   "reasons": 10,
+   "general": 3,
+   "withPage": 7
   },
   "qx60/tpms": {
    "questions": 9,
@@ -19779,10 +19779,10 @@
    "withPage": 8
   },
   "qx60/overheat": {
-   "questions": 10,
-   "reasons": 18,
+   "questions": 8,
+   "reasons": 17,
    "general": 3,
-   "withPage": 15
+   "withPage": 14
   },
   "qx60/acwarm": {
    "questions": 5,
@@ -19925,8 +19925,8 @@
   "qx60/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "qx60/shift": {
    "questions": 2,
@@ -19973,8 +19973,8 @@
   "qx60/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "qx60/foggy": {
    "questions": 5,
@@ -20015,8 +20015,8 @@
   "qx60/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "qx60/mirror": {
    "questions": 6,
@@ -20043,10 +20043,10 @@
    "withPage": 0
   },
   "qx60/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 8,
+   "general": 5,
+   "withPage": 3
   },
   "qx60/smog": {
    "questions": 4,
@@ -20099,8 +20099,8 @@
   "qx60/remotestart": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 4,
+   "withPage": 2
   },
   "qx60/hazards": {
    "questions": 8,
@@ -20121,10 +20121,10 @@
    "withPage": 0
   },
   "outlander/nostart": {
-   "questions": 8,
-   "reasons": 12,
-   "general": 4,
-   "withPage": 8
+   "questions": 6,
+   "reasons": 10,
+   "general": 3,
+   "withPage": 7
   },
   "outlander/tpms": {
    "questions": 9,
@@ -20139,10 +20139,10 @@
    "withPage": 8
   },
   "outlander/overheat": {
-   "questions": 10,
-   "reasons": 20,
+   "questions": 8,
+   "reasons": 19,
    "general": 3,
-   "withPage": 17
+   "withPage": 16
   },
   "outlander/acwarm": {
    "questions": 5,
@@ -20285,8 +20285,8 @@
   "outlander/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "outlander/shift": {
    "questions": 2,
@@ -20375,8 +20375,8 @@
   "outlander/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "outlander/mirror": {
    "questions": 6,
@@ -20399,13 +20399,13 @@
   "outlander/garage": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "outlander/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
    "withPage": 0
   },
   "outlander/smog": {
@@ -20481,10 +20481,10 @@
    "withPage": 0
   },
   "cx5/nostart": {
-   "questions": 8,
-   "reasons": 12,
-   "general": 4,
-   "withPage": 8
+   "questions": 6,
+   "reasons": 10,
+   "general": 3,
+   "withPage": 7
   },
   "cx5/tpms": {
    "questions": 9,
@@ -20499,10 +20499,10 @@
    "withPage": 6
   },
   "cx5/overheat": {
-   "questions": 10,
-   "reasons": 17,
+   "questions": 8,
+   "reasons": 16,
    "general": 2,
-   "withPage": 15
+   "withPage": 14
   },
   "cx5/acwarm": {
    "questions": 5,
@@ -20645,8 +20645,8 @@
   "cx5/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "cx5/shift": {
    "questions": 3,
@@ -20693,8 +20693,8 @@
   "cx5/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "cx5/foggy": {
    "questions": 5,
@@ -20735,8 +20735,8 @@
   "cx5/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "cx5/mirror": {
    "questions": 6,
@@ -20763,10 +20763,10 @@
    "withPage": 0
   },
   "cx5/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "cx5/smog": {
    "questions": 4,
@@ -20841,10 +20841,10 @@
    "withPage": 0
   },
   "outback/nostart": {
-   "questions": 8,
-   "reasons": 12,
-   "general": 4,
-   "withPage": 8
+   "questions": 6,
+   "reasons": 10,
+   "general": 3,
+   "withPage": 7
   },
   "outback/tpms": {
    "questions": 9,
@@ -20859,10 +20859,10 @@
    "withPage": 7
   },
   "outback/overheat": {
-   "questions": 10,
-   "reasons": 15,
+   "questions": 8,
+   "reasons": 14,
    "general": 5,
-   "withPage": 10
+   "withPage": 9
   },
   "outback/acwarm": {
    "questions": 5,
@@ -21005,8 +21005,8 @@
   "outback/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "outback/shift": {
    "questions": 3,
@@ -21053,8 +21053,8 @@
   "outback/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "outback/foggy": {
    "questions": 5,
@@ -21119,14 +21119,14 @@
   "outback/garage": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "outback/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "questions": 6,
+   "reasons": 7,
+   "general": 4,
+   "withPage": 3
   },
   "outback/smog": {
    "questions": 4,
@@ -21179,8 +21179,8 @@
   "outback/remotestart": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 4,
+   "withPage": 2
   },
   "outback/hazards": {
    "questions": 8,
@@ -21201,10 +21201,10 @@
    "withPage": 0
   },
   "glc/nostart": {
-   "questions": 7,
-   "reasons": 11,
-   "general": 4,
-   "withPage": 7
+   "questions": 5,
+   "reasons": 9,
+   "general": 3,
+   "withPage": 6
   },
   "glc/tpms": {
    "questions": 10,
@@ -21365,8 +21365,8 @@
   "glc/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "glc/shift": {
    "questions": 2,
@@ -21455,8 +21455,8 @@
   "glc/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "glc/mirror": {
    "questions": 6,
@@ -21483,10 +21483,10 @@
    "withPage": 0
   },
   "glc/startstop": {
-   "questions": 5,
-   "reasons": 6,
+   "questions": 6,
+   "reasons": 7,
    "general": 6,
-   "withPage": 0
+   "withPage": 1
   },
   "glc/smog": {
    "questions": 4,
@@ -21561,9 +21561,9 @@
    "withPage": 0
   },
   "x3/nostart": {
-   "questions": 7,
-   "reasons": 9,
-   "general": 4,
+   "questions": 5,
+   "reasons": 7,
+   "general": 3,
    "withPage": 0
   },
   "x3/tpms": {
@@ -21579,7 +21579,7 @@
    "withPage": 0
   },
   "x3/overheat": {
-   "questions": 8,
+   "questions": 7,
    "reasons": 14,
    "general": 8,
    "withPage": 0
@@ -21843,9 +21843,9 @@
    "withPage": 0
   },
   "x3/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
    "withPage": 0
   },
   "x3/smog": {
@@ -21921,10 +21921,10 @@
    "withPage": 0
   },
   "countryman/nostart": {
-   "questions": 7,
-   "reasons": 11,
-   "general": 4,
-   "withPage": 7
+   "questions": 5,
+   "reasons": 9,
+   "general": 3,
+   "withPage": 6
   },
   "countryman/tpms": {
    "questions": 7,
@@ -21939,7 +21939,7 @@
    "withPage": 4
   },
   "countryman/overheat": {
-   "questions": 8,
+   "questions": 7,
    "reasons": 14,
    "general": 8,
    "withPage": 6
@@ -22085,8 +22085,8 @@
   "countryman/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "countryman/shift": {
    "questions": 2,
@@ -22175,8 +22175,8 @@
   "countryman/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "countryman/mirror": {
    "questions": 6,
@@ -22203,10 +22203,10 @@
    "withPage": 0
   },
   "countryman/startstop": {
-   "questions": 5,
-   "reasons": 6,
+   "questions": 6,
+   "reasons": 7,
    "general": 6,
-   "withPage": 0
+   "withPage": 1
   },
   "countryman/smog": {
    "questions": 4,
@@ -22281,9 +22281,9 @@
    "withPage": 0
   },
   "tiguan/nostart": {
-   "questions": 8,
-   "reasons": 10,
-   "general": 4,
+   "questions": 6,
+   "reasons": 8,
+   "general": 3,
    "withPage": 0
   },
   "tiguan/tpms": {
@@ -22299,7 +22299,7 @@
    "withPage": 0
   },
   "tiguan/overheat": {
-   "questions": 8,
+   "questions": 7,
    "reasons": 13,
    "general": 5,
    "withPage": 0
@@ -22563,9 +22563,9 @@
    "withPage": 0
   },
   "tiguan/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
    "withPage": 0
   },
   "tiguan/smog": {
@@ -22641,9 +22641,9 @@
    "withPage": 0
   },
   "q5/nostart": {
-   "questions": 8,
-   "reasons": 10,
-   "general": 3,
+   "questions": 6,
+   "reasons": 8,
+   "general": 2,
    "withPage": 0
   },
   "q5/tpms": {
@@ -22659,7 +22659,7 @@
    "withPage": 0
   },
   "q5/overheat": {
-   "questions": 9,
+   "questions": 8,
    "reasons": 17,
    "general": 4,
    "withPage": 0
@@ -22923,9 +22923,9 @@
    "withPage": 0
   },
   "q5/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
    "withPage": 0
   },
   "q5/smog": {
@@ -23001,9 +23001,9 @@
    "withPage": 0
   },
   "cayenne/nostart": {
-   "questions": 8,
-   "reasons": 10,
-   "general": 4,
+   "questions": 6,
+   "reasons": 8,
+   "general": 3,
    "withPage": 0
   },
   "cayenne/tpms": {
@@ -23019,7 +23019,7 @@
    "withPage": 0
   },
   "cayenne/overheat": {
-   "questions": 9,
+   "questions": 8,
    "reasons": 14,
    "general": 6,
    "withPage": 0
@@ -23283,9 +23283,9 @@
    "withPage": 0
   },
   "cayenne/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
    "withPage": 0
   },
   "cayenne/smog": {
@@ -23361,9 +23361,9 @@
    "withPage": 0
   },
   "xc60/nostart": {
-   "questions": 8,
-   "reasons": 10,
-   "general": 4,
+   "questions": 6,
+   "reasons": 8,
+   "general": 3,
    "withPage": 0
   },
   "xc60/tpms": {
@@ -23379,7 +23379,7 @@
    "withPage": 0
   },
   "xc60/overheat": {
-   "questions": 9,
+   "questions": 8,
    "reasons": 13,
    "general": 12,
    "withPage": 0
@@ -23643,9 +23643,9 @@
    "withPage": 0
   },
   "xc60/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
    "withPage": 0
   },
   "xc60/smog": {
@@ -23721,9 +23721,9 @@
    "withPage": 0
   },
   "defender/nostart": {
-   "questions": 7,
-   "reasons": 11,
-   "general": 4,
+   "questions": 5,
+   "reasons": 9,
+   "general": 3,
    "withPage": 0
   },
   "defender/tpms": {
@@ -23739,7 +23739,7 @@
    "withPage": 0
   },
   "defender/overheat": {
-   "questions": 6,
+   "questions": 5,
    "reasons": 11,
    "general": 3,
    "withPage": 0
@@ -24003,9 +24003,9 @@
    "withPage": 0
   },
   "defender/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
    "withPage": 0
   },
   "defender/smog": {
@@ -24081,10 +24081,10 @@
    "withPage": 0
   },
   "r1s/nostart": {
-   "questions": 7,
-   "reasons": 8,
+   "questions": 6,
+   "reasons": 7,
    "general": 0,
-   "withPage": 8
+   "withPage": 7
   },
   "r1s/tpms": {
    "questions": 7,
@@ -24263,8 +24263,8 @@
   "r1s/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "r1s/mirror": {
    "questions": 5,
@@ -24339,7 +24339,7 @@
    "withPage": 0
   },
   "ioniq5/nostart": {
-   "questions": 8,
+   "questions": 5,
    "reasons": 11,
    "general": 0,
    "withPage": 11
@@ -24449,8 +24449,8 @@
   "ioniq5/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "ioniq5/wiperdead": {
    "questions": 3,
@@ -24479,8 +24479,8 @@
   "ioniq5/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "ioniq5/foggy": {
    "questions": 5,
@@ -24521,8 +24521,8 @@
   "ioniq5/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "ioniq5/mirror": {
    "questions": 6,
@@ -24545,8 +24545,8 @@
   "ioniq5/garage": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "ioniq5/reardefrost": {
    "questions": 4,
@@ -24581,8 +24581,8 @@
   "ioniq5/remotestart": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "ioniq5/hazards": {
    "questions": 8,
@@ -24597,7 +24597,7 @@
    "withPage": 0
   },
   "bz4x/nostart": {
-   "questions": 9,
+   "questions": 6,
    "reasons": 12,
    "general": 0,
    "withPage": 12
@@ -24707,8 +24707,8 @@
   "bz4x/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "bz4x/wiperdead": {
    "questions": 3,
@@ -24737,8 +24737,8 @@
   "bz4x/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "bz4x/foggy": {
    "questions": 5,
@@ -24778,9 +24778,9 @@
   },
   "bz4x/assist": {
    "questions": 6,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "reasons": 8,
+   "general": 5,
+   "withPage": 3
   },
   "bz4x/mirror": {
    "questions": 6,
@@ -24803,8 +24803,8 @@
   "bz4x/garage": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "bz4x/reardefrost": {
    "questions": 4,
@@ -24855,7 +24855,7 @@
    "withPage": 0
   },
   "mache/nostart": {
-   "questions": 6,
+   "questions": 4,
    "reasons": 9,
    "general": 0,
    "withPage": 9
@@ -24995,8 +24995,8 @@
   "mache/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "mache/foggy": {
    "questions": 5,
@@ -25037,8 +25037,8 @@
   "mache/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "mache/mirror": {
    "questions": 6,
@@ -25061,8 +25061,8 @@
   "mache/garage": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "mache/reardefrost": {
    "questions": 4,
@@ -25097,8 +25097,8 @@
   "mache/remotestart": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "mache/hazards": {
    "questions": 8,
@@ -25113,7 +25113,7 @@
    "withPage": 0
   },
   "prologue/nostart": {
-   "questions": 6,
+   "questions": 4,
    "reasons": 9,
    "general": 0,
    "withPage": 9
@@ -25223,8 +25223,8 @@
   "prologue/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "prologue/wiperdead": {
    "questions": 3,
@@ -25253,8 +25253,8 @@
   "prologue/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "prologue/foggy": {
    "questions": 5,
@@ -25295,8 +25295,8 @@
   "prologue/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "prologue/mirror": {
    "questions": 6,
@@ -25319,8 +25319,8 @@
   "prologue/garage": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "prologue/reardefrost": {
    "questions": 4,
@@ -25355,8 +25355,8 @@
   "prologue/remotestart": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 4,
+   "withPage": 2
   },
   "prologue/hazards": {
    "questions": 8,
@@ -25371,7 +25371,7 @@
    "withPage": 0
   },
   "camryh/nostart": {
-   "questions": 9,
+   "questions": 6,
    "reasons": 12,
    "general": 0,
    "withPage": 12
@@ -25389,7 +25389,7 @@
    "withPage": 7
   },
   "camryh/overheat": {
-   "questions": 8,
+   "questions": 7,
    "reasons": 16,
    "general": 2,
    "withPage": 14
@@ -25529,8 +25529,8 @@
   "camryh/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "camryh/wiperdead": {
    "questions": 3,
@@ -25565,8 +25565,8 @@
   "camryh/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "camryh/foggy": {
    "questions": 5,
@@ -25606,9 +25606,9 @@
   },
   "camryh/assist": {
    "questions": 6,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "camryh/mirror": {
    "questions": 6,
@@ -25635,9 +25635,9 @@
    "withPage": 0
   },
   "camryh/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
    "withPage": 0
   },
   "camryh/smog": {
@@ -25713,7 +25713,7 @@
    "withPage": 0
   },
   "prius/nostart": {
-   "questions": 9,
+   "questions": 6,
    "reasons": 12,
    "general": 0,
    "withPage": 12
@@ -25731,7 +25731,7 @@
    "withPage": 7
   },
   "prius/overheat": {
-   "questions": 8,
+   "questions": 7,
    "reasons": 16,
    "general": 2,
    "withPage": 14
@@ -25871,8 +25871,8 @@
   "prius/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "prius/wiperdead": {
    "questions": 3,
@@ -25907,8 +25907,8 @@
   "prius/slip": {
    "questions": 7,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "prius/foggy": {
    "questions": 5,
@@ -25948,9 +25948,9 @@
   },
   "prius/assist": {
    "questions": 6,
-   "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "prius/mirror": {
    "questions": 6,
@@ -25973,13 +25973,13 @@
   "prius/garage": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "prius/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
    "withPage": 0
   },
   "prius/smog": {
@@ -26055,7 +26055,7 @@
    "withPage": 0
   },
   "accordh/nostart": {
-   "questions": 9,
+   "questions": 6,
    "reasons": 12,
    "general": 2,
    "withPage": 10
@@ -26073,10 +26073,10 @@
    "withPage": 7
   },
   "accordh/overheat": {
-   "questions": 10,
-   "reasons": 17,
+   "questions": 8,
+   "reasons": 16,
    "general": 2,
-   "withPage": 15
+   "withPage": 14
   },
   "accordh/acwarm": {
    "questions": 5,
@@ -26213,8 +26213,8 @@
   "accordh/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 1,
-   "withPage": 1
+   "general": 0,
+   "withPage": 2
   },
   "accordh/wiperdead": {
    "questions": 3,
@@ -26291,8 +26291,8 @@
   "accordh/assist": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "accordh/mirror": {
    "questions": 6,
@@ -26319,9 +26319,9 @@
    "withPage": 0
   },
   "accordh/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
    "withPage": 0
   },
   "accordh/smog": {
@@ -26375,8 +26375,8 @@
   "accordh/remotestart": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 3,
+   "withPage": 3
   },
   "accordh/hazards": {
    "questions": 8,
@@ -26397,7 +26397,7 @@
    "withPage": 0
   },
   "crvh/nostart": {
-   "questions": 9,
+   "questions": 6,
    "reasons": 12,
    "general": 2,
    "withPage": 0
@@ -26415,8 +26415,8 @@
    "withPage": 0
   },
   "crvh/overheat": {
-   "questions": 10,
-   "reasons": 17,
+   "questions": 8,
+   "reasons": 16,
    "general": 2,
    "withPage": 0
   },
@@ -26661,9 +26661,9 @@
    "withPage": 0
   },
   "crvh/startstop": {
-   "questions": 5,
-   "reasons": 6,
-   "general": 6,
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
    "withPage": 0
   },
   "crvh/smog": {

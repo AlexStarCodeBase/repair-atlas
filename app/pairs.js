@@ -26,6 +26,7 @@
   const unit = s => r(28, 8, 84, 88, 8) + r(66, 26, 74, 52, 8, 'mid') + c(92, 52, 13, 'dark') + s + bad(214, 24);
   // The machine from the front: the brew head on the left, the steam wand on the right. 1 = no water comes out there.
   const maker = (group, wand) => r(40, 8, 160, 26, 6, 'mid') + r(76, 34, 44, 12, 3, 'dark') + p('M172 34v18l8 20', 'thick') + p('M30 98H210', 'th') + (group ? bad(98, 68) : p('M88 48v40M98 48v40M108 48v40', 'flow')) + (wand ? bad(188, 86) : p('M182 74l4 18M178 76l0 18', 'flow'));
+  const block = k => p('M76 80V42H92V30H132V42H148L160 54V86H148L140 94H96L88 86z', k) + p('M60 46V78M60 62H76', 'thick');
   const N = {
     latchShut: () => latch(true), latchOpen: () => latch(false), holesBad: () => sieve(true), holesGood: () => sieve(false), sagLow: () => sill(true), sagLevel: () => sill(false), tabOff: () => grid(true), tabOn: () => grid(false),
     evenNo: () => head(p('M94 42v50M104 42q-2 28-8 50M118 42q-6 30-18 50', 'flow') + bad(196, 30)), evenYes: () => head(p('M96 42v50M112 42v50M128 42v50M144 42v50', 'flow') + yes(196, 30)),
@@ -52,6 +53,7 @@
     tireOn: () => dash(p('M100 82Q90 60 104 46M140 82Q150 60 136 46M100 82h40M120 50v16', 'litl') + c(120, 74, 2, 'lit') + p('M84 104h72', 'litl')), tireBlink: () => dash(p('M100 82Q90 60 104 46M140 82Q150 60 136 46M100 82h40M120 50v16', 'litl') + c(120, 74, 2, 'lit')) + p('M40 106v-9h12v9h12v-9h12v9h12v-9h12v9h12h76', 'litl'),
     fuelOk: () => gauge(120, 50, 40, 30) + t(72, 92, 'E', 17) + t(168, 92, 'F', 17), fuelLow: () => gauge(120, 50, 40, -118) + t(72, 92, 'E', 17) + t(168, 92, 'F', 17), tempOk: () => gauge(120, 50, 40, 0) + t(72, 92, 'C', 17) + t(168, 92, 'H', 17) + yes(200, 24), tempHot: () => gauge(120, 50, 40, 118) + t(72, 92, 'C', 17) + t(168, 92, 'H', 17) + bad(200, 24),
     ready: () => dash(t(120, 72, 'READY', 26, 'v')), notReady: () => dash(p('M92 60h56M92 72h56', 'th')), noKey: () => dash(r(92, 46, 22, 36, 8, 'dark') + p('M84 40L124 88', 'redl') + t(150, 74, '?', 28)), dimDash: () => dash('') + p('M84 62h28M128 62h28', 'th') + bad(192, 24), rapid: () => dash('') + p('M92 48v28M106 48v28M120 48v28M134 48v28M148 48v28', 'go'),
+    engineOn: () => block('ok') + p('M70 104q50 8 100 0', 'go') + yes(206, 28), engineTurns: () => block('mid') + turn(120, 56, 16) + bad(206, 28), engineOff: () => block('mid') + bad(206, 28), battEmpty: () => r(58, 30, 116, 48, 7) + r(174, 44, 9, 20, 2, 'dark') + r(63, 35, 9, 38, 2, 'red') + t(122, 63, '0 %', 24),
     screenOn: () => r(52, 14, 136, 72, 8, 'dark') + r(60, 22, 120, 56, 3, 'glass') + p('M74 40h50M74 56h72'), screenOff: () => r(52, 14, 136, 72, 8, 'dark'), alert: () => r(52, 14, 136, 72, 8, 'dark') + r(60, 22, 120, 56, 3, 'glass') + warn(120, 52), later: () => r(52, 14, 136, 72, 8, 'dark') + r(60, 22, 120, 56, 3, 'glass') + clock(92, 50, '', 18) + p('M148 34l-12 18h10l-4 16 14-20h-10z', 'lit'),
     // Cars: levels, leaks and wear
     levelLow: () => jar(82) + bad(48, 34), levelOk: () => jar(54) + yes(48, 34), dipLow: () => stick(80) + bad(66, 34), dipOk: () => stick(52) + yes(66, 34), barLow: () => r(40, 40, 160, 22, 5) + r(43, 43, 22, 16, 3, 'red') + p('M74 32v38M174 32v38', 'thick') + t(74, 88, 'MIN', 13) + t(174, 88, 'MAX', 13), barOk: () => r(40, 40, 160, 22, 5) + r(43, 43, 92, 16, 3, 'ok') + p('M74 32v38M174 32v38', 'thick') + t(74, 88, 'MIN', 13) + t(174, 88, 'MAX', 13),
@@ -97,7 +99,7 @@
   };
   // Questions that share a picture with others, by problem and picture.
   const ONE = {
-    'nostart/rangedrop': yn('barLow', 'barOk'), 'brakenoise/softpedal': yn('pedalLow', 'pedalOk'), 'brakelight/softpedal': yn('pedalLow', 'pedalOk'), 'brakenoise/padlife': yn('padsLow', 'padsOk'), 'weak/milshake': yn('badLamps', 'redOff'),
+    'brakenoise/softpedal': yn('pedalLow', 'pedalOk'), 'brakelight/softpedal': yn('pedalLow', 'pedalOk'), 'brakenoise/padlife': yn('padsLow', 'padsOk'), 'weak/milshake': yn('badLamps', 'redOff'),
     'foggy/glassin': { in: 'fogIn', out: 'fogOut' }, 'foggy/airweak': { wet: 'matWet', weak: 'ventWeak' }, 'phone/usbphone': { phone: 'phoneOnly', screen: 'screenDead' }, 'camera/camlens': { blur: 'camBlur', black: 'camBlack' }, 'camera/record': yn('camFlips', 'camBlack'),
     'keyturn/keyslot': { turn: 'keyStuck', out: 'keyHeld' }, 'startstop/stopstart': { off: 'stopA', amber: 'stopAmber' }, 'hazards/hazardbtn': { on: 'hazStay', off: 'hazDead' }, 'hazards/behind': yn('turnDead', 'turnFine'), 'glovebox/glovelap': { close: 'boxAjar', open: 'boxShut' },
     'gauges/tripmeter': yn('needleF', 'needleShort'), 'seatheat/seathot': yn('seatBurnt', 'seatFine'), 'squeak/checkarm': yn('armLoose', 'armFirm'), 'remotestart/fobstart': yn('fobStart', 'fobPlain'),
@@ -106,7 +108,7 @@
   };
   // Why the other questions have none. A test keeps this list complete, so that a new question is either drawn or explained.
   const NONE = {
-    ear: ['Answered by ear', 'noise/stone anoise/autonoise pnoise/autonoise nostart/ignition nostart/startdial nostart/startknob window/winlisten wiperdead/winlisten2 washer/ear mirror/mirrorhear squeak/checkarm windnoise/windspeed hazards/alarmoff airlock/ear wetpuck/valve'],
+    ear: ['Answered by ear', 'noise/stone anoise/autonoise pnoise/autonoise window/winlisten wiperdead/winlisten2 washer/ear mirror/mirrorhear squeak/checkarm windnoise/windspeed hazards/alarmoff airlock/ear wetpuck/valve'],
     sense: ['Felt, tasted or smelled', 'vibration/loosen vibration/shake pull/pulls pull/vbrake thirsty/fumes thirsty/hotwheel leaks/fumes gearbox/gear gearbox/record ataste/tsour acold/autoblack acold/autocup pcold/podwarm'],
     memory: ['Only the reader knows: what happened or what was done before', 'tpms/spare tpms/nail range/rangedrop leaks/crash drain/shorttrip alllights/jumpred domelight/doorkey assist/crash startstop/battswap hazards/crash glovebox/glovefilter wrongfuel/fuelask lock/gasket trip/breaker sensor/water aweak/beans apucks/pucksout awetpucks/pucksout ppartial/podstate poverflow/podsize ptaste/podrinse'],
     count: ['A number read off a clock or a code reader', 'fast/shottime taste/shottime codes/codelean codes/codecam'],
@@ -115,7 +117,7 @@
   const lampsOf = zh => /一起闪/.test(zh) ? yn('ledsBlink', 'ledsOne') : /闪/.test(zh) && !/亮着/.test(zh) ? yn('ledBlink', 'ledOn') : /提示/.test(zh) ? yn('thirsty', 'plain') : /缺水灯|“没有水”灯|水箱灯/.test(zh) ? yn('ledOn', 'ledOff') : yn('ledsOn', 'ledsOff');
   // A drawing for every answer of this question, or null. The flow's own choice always comes first.
   function of(n, id) {
-    if (n.kind !== 'ask') return null; if (n.shots) return n.shots;
+    if (n.shots) return n.shots; if (n.kind !== 'ask') return null;
     const zh = n.zh[0], one = ONE[id + '/' + n.pic], own = one && fill(n, one); if (own) return own; let m = MAP[n.pic];
     if (n.pic === 'lamps') m = lampsOf(zh); else if (n.pic === 'fuelgauge' && /快用完/.test(zh)) m = yn('fuelLow', 'fuelOk'); else if (n.pic === 'screen') m = /等定时/.test(zh) ? yn('later', 'alert') : /故障提示/.test(zh) ? yn('alert', 'screenOn') : yn('screenOn', 'screenOff');
     else if (n.pic === 'drip') m = id === 'groupdrip' ? yn('spurt', 'drips') : yn('leakCool', 'noLeak'); else if (n.pic === 'fumes' || id === 'hazards') m = null; else if (id === 'slip' && n.pic === 'warnlamp') m = yn('redOn', 'redOff'); // hazards: about the turn signals, not the brake lights

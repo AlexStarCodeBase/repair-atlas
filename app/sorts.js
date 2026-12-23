@@ -13,7 +13,7 @@
   const flow = (seen, start, nodes) => ({ start, seen, nodes });
   const FIXED = ['yes', '好了', 'It works now'], STILL = ['no', '还是不行', 'Still not working'];
 
-  // o: ev, hev = the kind of car. fuse = this car has the "check the fuse" answer. noport = its manual leaves the diagnostic port to a shop. wait = how long before the oil can be read.
+  // o: ev, hev = the kind of car. fuse = this car has the "check the fuse" answer. noport = its manual leaves the diagnostic port to a shop. wait = how long before the oil can be read. paused = a yellow start-stop light only means that the conditions are not met.
   const CARS = {
     steering: o => flow(['dash', '灯亮或变重的地方', 'The light, or the heavy wheel'], 'when', {
       when: four('dash', 'steer.lamp', ['方向盘什么时候变重？', '还在路上，就先双手握紧方向盘，慢慢停到安全的地方。', 'When does the wheel get heavy?', 'If you are still on the road, hold the wheel with both hands, slow down gently and stop somewhere safe first.'],
@@ -178,7 +178,7 @@
         [to(FIXED, 'solved', '后备箱没有解锁', 'a trunk that was still locked'), to(['dim', '灯很暗或不亮', 'Lights dim or dead'], 'goto:jump'), to(STILL, 'hand', '后备箱的锁或开关坏了', 'a faulty trunk latch or switch')])
     }),
     parkbrake: () => flow(['brake', '驻车制动松不开', 'Parking brake stuck'], 'press', {
-      press: act('dash', 'pbutton', 'epb.release', ['启动车，用力踩住刹车，松开驻车制动。红灯灭了吗？', '电子的：按下带 P 的开关。手拉的：先提一点，按住按钮再放到底。脚踩的：再踩一下，或拉仪表台下的手柄。', 'Start the car, press the brake pedal hard and release the parking brake. Did the red light go out?', 'Electric: press the P switch. Hand lever: pull up slightly, hold the button and lower it. Foot type: press it again, or pull the handle under the dash.'],
+      press: act('dash', 'pbdown', 'epb.release', ['启动车，用力踩住刹车，松开驻车制动。红灯灭了吗？', '电子的：按下带 P 的开关。手拉的：先提一点，按住按钮再放到底。脚踩的：再踩一下，或拉仪表台下的手柄。', 'Start the car, press the brake pedal hard and release the parking brake. Did the red light go out?', 'Electric: press the P switch. Hand lever: pull up slightly, hold the button and lower it. Foot type: press it again, or pull the handle under the dash.'],
         [to(yes('红灯灭了', 'Yes, it went out'), 'solved', '刚才没踩住刹车，或车没通电', 'the brake pedal not pressed, or the power off'), to(no('还亮着', 'Still on'), 'dim')]),
       dim: ask('battery', 'battlamp', 'epb.flat', ['车里的灯很暗，或仪表不亮吗？', '红灯不灭就不要硬开，刹车会很烫，可能冒烟。', 'Are the cabin lights dim, or is the dash dead?', 'Do not force the car to move with the red light on. The brakes get very hot and can smoke.'],
         [to(yes('是', 'Yes'), 'goto:jump'), to(no('灯都正常', 'No, all bright'), 'tow', '驻车制动卡住了。叫平板拖车，说明车轮锁着', 'a jammed parking brake. Ask for a flatbed and say that the wheels are locked'), to(DUNNO, 'tow', '驻车制动松不开。叫平板拖车，说明车轮锁着', 'a parking brake that will not let go. Ask for a flatbed and say that the wheels are locked')])
@@ -301,7 +301,7 @@
   }
   const out = {};
   for (const m of C.MODELS) {
-    const has = id => C.kbFor(m.id).some(e => e.id === id), manual = (F.FLOWS[m.id + '/tpms'] || { manual: m.man }).manual, o = { ev: !!m.ev, hev: !!m.hev, fuse: has('fuse'), box: !!OWN.FUSES[manual], blown: has('fuse') || !!OWN.FUSES[manual], free: OWN.has(manual, 'shift/free'), noport: NOPORT.includes(m.id), wait: C.say(m, 'wait') };
+    const has = id => C.kbFor(m.id).some(e => e.id === id), manual = (F.FLOWS[m.id + '/tpms'] || { manual: m.man }).manual, o = { ev: !!m.ev, hev: !!m.hev, fuse: has('fuse'), box: !!OWN.FUSES[manual], blown: has('fuse') || !!OWN.FUSES[manual], free: OWN.has(manual, 'shift/free'), noport: NOPORT.includes(m.id), paused: manual === 'glc', wait: C.say(m, 'wait') };
     for (const id in CARS) { const f = build(C, m, id, CARS[id], o, manual); if (f) out[m.id + '/' + id] = [manual, f]; }
   }
   for (const m of A.SEMI) { const manual = (F.FLOWS[m.id + '/noflow'] || { manual: m.specs[0] }).manual; for (const id in COFFEE) { const f = build(A, m, id, COFFEE[id], { home: m.home && !m.dealerscale }, manual); if (f) out[m.id + '/' + id] = [manual, f]; } }
