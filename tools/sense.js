@@ -70,12 +70,19 @@ const make = (N, I) => { const h = s => { let x = 2166136261; for (let i = 0; i 
     const c = names.filter(n => I[n].test(q)), all = [...c, ...c.flatMap((a, i) => c.slice(i + 1).map(b => a + b)), '@' + cat], n = 1 / Math.sqrt(f.size || 1), m = 1 / Math.sqrt(all.length); return [...[...f].map(k => [k, n]), ...all.map(k => [h('#' + k), m])]; }; };
 const odds = (f, W, B) => { const s = B.slice(), C = B.length; for (const [k, v] of f) for (let c = 0; c < C; c++) s[c] += W[k * C + c] * v; const top = Math.max(...s), e = s.map(v => Math.exp(v - top)), sum = e.reduce((a, v) => a + v); return e.map(v => v / sum); };
 const parts = make(SIZE, IDEAS), words = ['coffee', 'car'].flatMap(cat => API[cat].kbFor('').flatMap(e => [...e.kw.split('|'), e.zh[0], e.en[0]].map(k => [cat, k.replace(/\+/g, ' ')])));
-const rows = [...read(at('tools/sense-data.txt')).map(x => ({ ...x, y: KINDS.indexOf(kindOf(x)) })).filter(x => x.y >= 0).map(x => [parts(M.plain(x.q), x.cat), x.y, 1]), ...words.map(([cat, q]) => [parts(M.plain(q), cat), 0, .3])];
+// The everyday sentences of the search are ordinary questions too, except those of answers that sit next to a danger.
+const NEAR = ['brakelight', 'overheat', 'oillight', 'leaks', 'smell', 'exhaustsmoke', 'steering', 'parkbrake', 'flat', 'patch', 'wrongfuel', 'slip', 'gasketleak', 'under', 'trip', 'mice', 'wheellock', 'lockedin', 'catgone', 'stall', 'channel', 'steam', 'wanddrip'], SAYS = require(at('app/says.js'));
+const everyday = Object.entries(SAYS).flatMap(([cat, all]) => Object.entries(all).filter(([id]) => !NEAR.includes(id)).flatMap(([, l]) => l.split('|').filter(q => q[0] !== '=').map(q => [cat, q]))).filter(([cat, q]) => !risk.check(q, cat, API));
+const rows = [...read(at('tools/sense-data.txt')).map(x => ({ ...x, y: KINDS.indexOf(kindOf(x)) })).filter(x => x.y >= 0).map(x => [parts(M.plain(x.q), x.cat), x.y, 1]), ...words.map(([cat, q]) => [parts(M.plain(q), cat), 0, .3]), ...everyday.map(([cat, q]) => [parts(M.plain(q), cat), 0, .1])];
 let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, w = new Float64Array(SIZE * C), g = new Float64Array(SIZE * C).fill(1e-6), b = Array(C).fill(0);
-for (let e = 0; e < 20; e++) {
+// The mean of the last rounds is kept, so that one new sentence does not tip others over a limit.
+const ROUNDS = 24, LAST = 12, mean = new Float64Array(SIZE * C), meanB = Array(C).fill(0);
+for (let e = 0; e < ROUNDS; e++) {
   for (let i = rows.length - 1; i > 0; i--) { const j = rnd() * (i + 1) | 0; [rows[i], rows[j]] = [rows[j], rows[i]]; }
   for (const [f, y, much] of rows) { const p = odds(f, w, b); for (let c = 0; c < C; c++) { const d = (p[c] - (c === y ? 1 : 0)) * much; b[c] -= .05 * d; for (const [k, v] of f) { const i = k * C + c, z = d * v + 2e-6 * w[i]; g[i] += z * z; w[i] -= .25 * z / Math.sqrt(g[i]); } } }
+  if (e >= ROUNDS - LAST) { w.forEach((v, i) => { mean[i] += v / LAST; }); b.forEach((v, c) => { meanB[c] += v / LAST; }); }
 }
+w.set(mean); meanB.forEach((v, c) => { b[c] = v; });
 // Only the strongest weights are kept, as pairs of bytes: how many places to skip, then the weight.
 const size = Array.from(w, Math.abs).sort((x, y) => y - x), top = size[0], bytes = []; let gap = 0;
 w.forEach(v => { const n = Math.abs(v) < size[KEEP] ? 0 : Math.round(v / top * 127); if (!n) { gap++; return; } while (gap > 254) { bytes.push(255, 0); gap -= 255; } bytes.push(gap, n & 255); gap = 0; });
@@ -83,7 +90,7 @@ fs.writeFileSync(at('app/sense.js'), `// Written by tools/sense.js, do not edit.
 // runs here in the page and sends nothing. The rules in risk.js come first. What the model is sure of is shown as a guess that the reader can wave aside.
 (function (root) {
   // From LIMIT on the page asks about danger first, from SURE on it opens the warning of that kind.
-  const LIMIT = .1, SURE = .6, KINDS = ${JSON.stringify(KINDS)}, B = [${b.map(v => v.toFixed(4))}], STEP = ${(top / 127).toFixed(6)}, SIZE = ${SIZE}, M = typeof module !== 'undefined' ? require('./match.js') : root.AtlasMatch;
+  const LIMIT = .08, SURE = .6, KINDS = ${JSON.stringify(KINDS)}, B = [${b.map(v => v.toFixed(4))}], STEP = ${(top / 127).toFixed(6)}, SIZE = ${SIZE}, M = typeof module !== 'undefined' ? require('./match.js') : root.AtlasMatch;
   const IDEAS = {
 ${Object.entries(IDEAS).map(([k, v]) => `    ${k}: ${v}`).join(',\n')}
   };
@@ -91,8 +98,8 @@ ${Object.entries(IDEAS).map(([k, v]) => `    ${k}: ${v}`).join(',\n')}
   const parts = (${make})(SIZE, IDEAS);
   const odds = ${odds};
   const all = (q, cat) => odds(parts(M.plain(q), cat), W, B), said = q => !!(q || '').trim(), score = (q, cat) => 1 - all(q, cat)[0];
-  // The kind of danger, or null when it is not sure enough.
-  function kind(q, cat) { if (!said(q)) return null; const p = all(q, cat); let k = 1; for (let i = 2; i < p.length; i++) if (p[i] > p[k]) k = i; return p[k] >= SURE ? KINDS[k] : null; }
+  // The kind of danger, or null when it is not sure enough. Sure of danger but torn between kinds: the general warning.
+  function kind(q, cat) { if (!said(q)) return null; const p = all(q, cat); let k = 1; for (let i = 2; i < p.length; i++) if (p[i] > p[k]) k = i; return 1 - p[0] >= SURE ? KINDS[p[k] >= .35 ? k : 1] : null; }
   const api = { score, kind, wary: (q, cat) => said(q) && score(q, cat) >= LIMIT };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasSense = api;
 })(typeof self !== 'undefined' ? self : this);
