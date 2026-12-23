@@ -67,17 +67,21 @@
   const GOOD = { anocoffee: ['出咖啡了', 'Coffee flows now'], aweak: ['浓了', 'Stronger now'], acold: ['够热了', 'Hot enough now'], amilk: ['有奶泡了', 'It froths now'], astuck: ['好了', 'That worked'], apucks: ['灯灭了', 'The light is off'], aleak: ['不漏了', 'It is dry now'], apower: ['能开机了', 'It turns on now'], awater: ['出水了', 'Water flows now'], anoise: ['正常了', 'It sounds normal'], ataste: ['好喝了', 'It tastes right'] };
   const BAD = { anocoffee: ['还是不出，或很慢', 'Still nothing, or slow'], aweak: ['还是很稀', 'Still weak'], acold: ['还是不够热', 'Still not hot enough'], amilk: ['还是没有奶泡', 'Still no foam'], astuck: ['还是不行', 'Still stuck'], apucks: ['灯还亮着', 'Still on'], aleak: ['还在漏', 'Still leaking'], apower: ['还是没反应', 'Still nothing'], awater: ['还是不行', 'Still no water'], anoise: ['还是很响', 'Still loud'], ataste: ['还是不对', 'Still off'] };
   const SEEN = { anocoffee: ['spout', '咖啡从这里出来', 'Coffee comes out here'], aweak: ['spout', '咖啡从这里出来', 'Coffee comes out here'], acold: ['spout', '咖啡从这里出来', 'Coffee comes out here'], amilk: ['milk', '奶泡在这里打', 'Milk is frothed here'], astuck: ['brewer', '冲泡组件在这里', 'The brew group is here'], apucks: ['pucks', '咖啡渣掉在这里', 'Used coffee drops here'], aleak: ['tray', '先看这里有没有水', 'Look for water here first'], apower: ['panel', '按了没反应', 'No response here'], awater: ['tank', '水箱在这里', 'The water tank is here'], anoise: ['shell', '声音从里面来', 'The noise is inside'], ataste: ['spout', '咖啡从这里出来', 'Coffee comes out here'] };
-  const flows = {};
-  for (const [key, { manual, steps }] of Object.entries(A.AUTO.GUIDED)) {
-    const id = key.split('/')[1], nodes = {};
-    steps.forEach(([name, part, pic, why, zh, zd, en, ed, more = {}], i) => {
-      const next = more.still || (steps[i + 1] ? steps[i + 1][0] : 'hand');
-      nodes[name] = { kind: more.ask ? 'ask' : 'do', part, pic, why, zh: [zh, zd], en: [en, ed], ...(more.list && { list: more.list }),
-        to: more.ask || (more.end ? [['quiet', '已经停用', 'I have stopped using it', 'hand']] : [more.good ? [...more.good, 'solved'] : ['yes', ...GOOD[id], 'solved'], [...(more.bad || ['no', ...BAD[id]]), next, null]]) };
-    });
-    // A tested part that did not help is not blamed any more, except when a question first pointed to it.
-    flows[key] = [manual, { start: steps[0][0], seen: SEEN[id], nodes }];
-  }
-  F.add(flows);
+  // The same steps as the plain list, as a guided check. pod-flows.js uses it too.
+  F.fromSteps = (guided, { GOOD, BAD, SEEN }) => {
+    const flows = {};
+    for (const [key, { manual, steps }] of Object.entries(guided)) {
+      const id = key.split('/')[1], nodes = {};
+      steps.forEach(([name, part, pic, why, zh, zd, en, ed, more = {}], i) => {
+        const next = more.still || (steps[i + 1] ? steps[i + 1][0] : 'hand');
+        nodes[name] = { kind: more.ask ? 'ask' : 'do', part, pic, why, zh: [zh, zd], en: [en, ed], ...(more.list && { list: more.list }),
+          to: more.ask || (more.end ? [['quiet', '已经停用', 'I have stopped using it', 'hand']] : [more.good ? [...more.good, 'solved'] : ['yes', ...GOOD[id], 'solved'], [...(more.bad || ['no', ...BAD[id]]), next, null]]) };
+      });
+      // A tested part that did not help is not blamed any more, except when a question first pointed to it.
+      flows[key] = [manual, { start: steps[0][0], seen: SEEN[id], nodes }];
+    }
+    return flows;
+  };
+  F.add(F.fromSteps(A.AUTO.GUIDED, { GOOD, BAD, SEEN }));
   if (node) module.exports = F;
 })(typeof self !== 'undefined' ? self : this);

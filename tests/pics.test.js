@@ -1,5 +1,5 @@
 // Every step of every model needs a drawing, and the drawing must agree with the words, above all where safety is concerned.
-const X = require('../app/pics.js'), C = require('../app/kb.js'), A = require('../app/cars-kb.js'); require('../app/auto-pics.js'); require('../app/cars-models.js');
+const X = require('../app/pics.js'), C = require('../app/kb.js'), A = require('../app/cars-kb.js'); require('../app/pod-pics.js'); require('../app/cars-models.js');
 // Words that forbid something, and the drawings that would show it being done.
 const FORBID = [[/不要换到没有/, ['strip', 'plugin', 'off']], [/不要用最冷/, ['defrost', 'ac', 'vent']], [/不要(再)?(开|启动|上路)([，。、]|$)/, ['fan', 'obd', 'drive', 'ignition', 'jumprun', 'gear', 'fobstart']], [/不要再通电/, ['plugin', 'strip', 'switch']], [/不要用针/, ['nozzle', 'spray']], [/不要开引擎盖/, ['frunk', 'latch', 'lever', 'hoodcool']], [/^不要.*除垢剂/, ['descale', 'container', 'vinegar']], [/汽油味.*(不要|联系救援)/, ['obd', 'gascap', 'warnlamp', 'drive']], [/不要混用/, ['refill']], [/不要打开副水箱盖/, ['reserve', 'refill']], [/^[^。]*不要自己补/, ['sealant', 'swap']]];
 let n = 0, bad = 0; const no = (...a) => { bad++; console.log('FAIL', ...a); }, seen = new Set();

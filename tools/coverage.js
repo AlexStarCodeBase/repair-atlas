@@ -3,9 +3,9 @@
 // node tools/coverage.js --write   accept the present state as the new count
 const fs = require('fs'), path = require('path'), FILE = path.join(__dirname, '../tests/coverage.json');
 const T = require('../app/trace.js'), W = require('../app/works.js'), CW = require('../app/cars-works.js'), D = require('../app/cases.js');
-// The bean-to-cup machines join the same list on the page, but have their own problems, so they are counted apart.
-const A = require('../app/auto-models.js'), AW = require('../app/auto-works.js'); require('../app/auto-pics.js');
-const SECTIONS = { coffee: [Object.assign({}, A, { MODELS: A.SEMI }), W], auto: [Object.assign({}, A, { MODELS: A.MODELS.filter(m => m.bean) }), AW], car: [require('../app/cars-models.js'), CW] };
+// The bean-to-cup and the pod machines join the same list on the page, but have their own problems, so they are counted apart.
+const A = require('../app/pod-models.js'), AW = require('../app/auto-works.js'), PW = require('../app/pod-works.js'); require('../app/pod-pics.js');
+const SECTIONS = { coffee: [Object.assign({}, A, { MODELS: A.SEMI }), W], auto: [Object.assign({}, A, { MODELS: A.MODELS.filter(m => m.bean) }), AW], pod: [Object.assign({}, A, { MODELS: A.MODELS.filter(m => m.pod) }), PW], car: [require('../app/cars-models.js'), CW] };
 // combos: "model/problem" -> how it is answered. "model", "mixed" and "general" are guided checks (see basis() in app/trace.js); "steps" is
 // a plain list of steps written for this model and "common" one that is the same for every model; "none" = this model does not have that part.
 function count() {
@@ -20,7 +20,7 @@ function count() {
     }
   }
   const total = o => ['fixed', 'later', 'gave', 'unknown'].reduce((n, k) => n + o[k], 0), tally = {}; for (const v of Object.values(combos)) tally[v] = (tally[v] || 0) + 1;
-  return { totals: { coffee: models.coffee.length, auto: models.auto.length, car: models.car.length, guided: Object.keys(sources).length, combos: tally, records: total(D.read), examples: D.cases.length }, combos, guided: sources, demos, noPicture, faults, circles: T.circles() };
+  return { totals: { coffee: models.coffee.length, auto: models.auto.length, pod: models.pod.length, car: models.car.length, guided: Object.keys(sources).length, combos: tally, records: total(D.read), examples: D.cases.length }, combos, guided: sources, demos, noPicture, faults, circles: T.circles() };
 }
 function compare(old, now) {
   const a = old.combos, b = now.combos; return { added: Object.keys(b).filter(k => !(k in a) || a[k] === 'none' && b[k] !== 'none'), removed: Object.keys(a).filter(k => !(k in b) || b[k] === 'none' && a[k] !== 'none'), changed: Object.keys(b).filter(k => k in a && a[k] !== b[k] && a[k] !== 'none' && b[k] !== 'none').map(k => `${k}: ${a[k]} -> ${b[k]}`), demos: Object.keys({ ...old.demos, ...now.demos }).filter(k => JSON.stringify(old.demos[k]) !== JSON.stringify(now.demos[k])), examples: now.totals.examples - old.totals.examples, records: now.totals.records - old.totals.records };

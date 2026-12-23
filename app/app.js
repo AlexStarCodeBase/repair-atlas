@@ -2,9 +2,9 @@
   const $ = id => document.getElementById(id);
   // One pack per category. api = data + search, build = 3D drawing, text = wording that differs from the shared T below.
   const PACKS = {
-    coffee: { api: window.Atlas, build: (THREE, m) => window.buildMachine(THREE, m), first: ['noflow', 'gasketleak', 'steam', 'fast', 'nopower'], ghost: ['shell'], hidden: ['pump', 'boiler', 'valve', 'board', 'tank', 'brewer', 'chute'], far: ['shell', 'tank', 'power', 'tray'], rear: ['power'],
+    coffee: { api: window.Atlas, build: (THREE, m) => window.buildMachine(THREE, m), first: ['noflow', 'gasketleak', 'steam', 'fast', 'nopower'], ghost: ['shell'], hidden: ['pump', 'boiler', 'valve', 'board', 'tank', 'brewer', 'chute', 'needle', 'used'], far: ['shell', 'tank', 'power', 'tray'], rear: ['power'],
       query: ['咖啡机 ', 'espresso machine '],
-      ask: { who: 'You help people troubleshoot a home espresso machine, either with a portafilter or fully automatic (bean-to-cup).', thing: 'Machine', stop: 'Say when to stop and call a technician. Never tell the user to open a plugged-in machine or bypass a safety device.', off: 'If the problem is not about a coffee machine, say this tool cannot help with it.' }, text: {
+      ask: { who: 'You help people troubleshoot a home espresso machine, with a portafilter, fully automatic (bean-to-cup), or a pod or capsule machine such as Keurig or Nespresso.', thing: 'Machine', stop: 'Say when to stop and call a technician. Never tell the user to open a plugged-in machine or bypass a safety device.', off: 'If the problem is not about a coffee machine, say this tool cannot help with it.' }, text: {
         zh: { alarm: { wet: ['水碰到电了：先不要碰', '不要碰湿的插头、插座、电线和机器，也不要站在水里。人站在干的地方，先在配电箱断开这一路电源，再拔插头。配电箱旁边有水或你没把握，就请电工来断电。机器和插座没有干透、没查清哪里漏之前，不要再通电。有人触电，先断电，再拨打急救电话。', ['CDC: electrical hazards', 'https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html']], trip: ['跳闸了：先停用这台机器', '插头发烫或沾了水，就不要碰。没有这些情况，就关掉机器，拔掉插头。不要反复合闸再试。不要换到没有漏电保护的插座上用。一开机就跳，或每次都跳，机器里面可能漏电，请维修人员检查。机器拔掉以后还是跳，就请电工来看。', ['Seattle Coffee Gear: Tripping the breaker', window.Atlas.S.trip[1]]] } },
         en: { alarm: { wet: ['Water has reached the electricity: do not touch it', 'Do not touch the wet plug, outlet, cord or machine, and do not stand in the water. From a dry spot, switch that circuit off at the breaker panel first, then unplug. If there is water by the panel or you are unsure, have an electrician switch it off. Do not power it on again until the machine and outlet are fully dry and the leak is found. If someone gets a shock, cut the power, then call your local emergency number.', ['CDC: electrical hazards', 'https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html']], trip: ['The breaker tripped: stop using the machine', 'If the plug is hot or wet, do not touch it. Otherwise switch the machine off and unplug it. Do not keep resetting the breaker to try again. Do not move the machine to an outlet without GFCI protection. If it trips as soon as you switch on, or every time, current may be leaking inside: have a technician check the machine. If the breaker trips with the machine unplugged, call an electrician.', ['Seattle Coffee Gear: Tripping the breaker', window.Atlas.S.trip[1]]] } } } },
     car: { api: window.CarAtlas, build: (THREE, m) => window.buildCar(THREE, m || { body: 'suv' }), first: ['nostart', 'mil', 'overheat', 'tpms', 'flat', 'brakenoise', 'acwarm', 'key'], ghost: ['body', 'hood'], hidden: ['battery', 'fuse', 'coolant', 'engine', 'oil', 'airfilter', 'washer', 'dash', 'cabin', 'brake', 'exhaust', 'motor', 'hv'], far: ['body', 'hood', 'hv', 'exhaust', 'tire'], rear: ['taillight', 'fuel'], left: ['fuel'],
@@ -183,13 +183,13 @@
       from.append(m.basis[li()] + (zh ? '。' : '. ') + t('other') + (zh ? '。' : '.'), el('br'), t('specs') + cl); links();
       o.append(el('div', { className: 'bar' }, el('h2', { textContent: t('specst') }), el('a', { href: 'https://www.nhtsa.gov/recalls', target: '_blank', rel: 'noopener', textContent: t('recall') })), dl, from); return;
     }
-    if (m.bean) { $('sub').textContent = m.about[li()]; if (m.missing) from.append(t('unk') + cl + m.missing.map(x => x[li()]).join(and), el('br')); links(); o.append(from); return; }
+    if (m.about) { $('sub').textContent = m.about[li()]; if (m.missing) from.append(t('unk') + cl + m.missing.map(x => x[li()]).join(and), el('br')); links(); o.append(from); return; }
     const have = [m.heat ? t('heat')[m.heat] : (unk.push(f.heat), null), m.pf ? m.pf + ' ' + f.pf : (unk.push(f.pf), null), m.tank ? (zh ? f.tank + ' ' + m.tank : m.tank + ' ' + f.tank) : (unk.push(f.tank), null), m.grinder ? t('grinder') : null, m.gauge ? t('gauges')[m.gauge] : null, m.auto ? t('autom') : null].filter(Boolean);
     if (m.valve === null) unk.push(f.valve);
     $('sub').textContent = have.join(zh ? '，' : ', '); if (unk.length) from.append(t('unk') + cl + unk.join(and), el('br')); links(); o.append(from);
   }
   // Brands down the left, their models on the right, and a box to narrow a long list. Chinese brand names work too.
-  const ALIAS = { Ford: '福特', Chevrolet: '雪佛兰', Honda: '本田', Ram: '公羊 道奇', Tesla: '特斯拉', Toyota: '丰田', GMC: '吉姆西', Nissan: '日产 尼桑', Lincoln: '林肯', Jeep: '吉普', Dodge: '道奇', Chrysler: '克莱斯勒', Cadillac: '凯迪拉克', Buick: '别克', Hyundai: '现代', Kia: '起亚', Genesis: '捷尼赛思', Lexus: '雷克萨斯 凌志', Acura: '讴歌', Infiniti: '英菲尼迪', Mitsubishi: '三菱', Mazda: '马自达', Subaru: '斯巴鲁', 'Mercedes-Benz': '奔驰 梅赛德斯', BMW: '宝马', MINI: '迷你', Volkswagen: '大众', Audi: '奥迪', Porsche: '保时捷 波尔舍', Volvo: '沃尔沃', 'Land Rover': '路虎', Rivian: '里维安', Breville: '铂富', "De'Longhi": '德龙', Gaggia: '佳吉亚', Philips: '飞利浦', Jura: '优瑞', Rancilio: '兰奇里奥', 'La Marzocco': '辣妈', KitchenAid: '凯膳怡' };
+  const ALIAS = { Ford: '福特', Chevrolet: '雪佛兰', Honda: '本田', Ram: '公羊 道奇', Tesla: '特斯拉', Toyota: '丰田', GMC: '吉姆西', Nissan: '日产 尼桑', Lincoln: '林肯', Jeep: '吉普', Dodge: '道奇', Chrysler: '克莱斯勒', Cadillac: '凯迪拉克', Buick: '别克', Hyundai: '现代', Kia: '起亚', Genesis: '捷尼赛思', Lexus: '雷克萨斯 凌志', Acura: '讴歌', Infiniti: '英菲尼迪', Mitsubishi: '三菱', Mazda: '马自达', Subaru: '斯巴鲁', 'Mercedes-Benz': '奔驰 梅赛德斯', BMW: '宝马', MINI: '迷你', Volkswagen: '大众', Audi: '奥迪', Porsche: '保时捷 波尔舍', Volvo: '沃尔沃', 'Land Rover': '路虎', Rivian: '里维安', Breville: '铂富', "De'Longhi": '德龙', Gaggia: '佳吉亚', Philips: '飞利浦', Jura: '优瑞', Rancilio: '兰奇里奥', 'La Marzocco': '辣妈', KitchenAid: '凯膳怡', Keurig: '克里格 库瑞格', Nespresso: '奈斯派索 浓遇' };
   function menu() {
     const row = (id, name, full) => { const b = btn(name, () => { shut(true); setModel(id); }); b.setAttribute('aria-pressed', id === st.model); if (full) b.setAttribute('aria-label', full); return b; };
     const by = new Map(); for (const m of A().MODELS.slice().sort((a, b) => a.full.localeCompare(b.full))) by.set(m.brand, [...by.get(m.brand) || [], m]);
@@ -251,7 +251,7 @@
   function openEntry(id) { stopWeb(); if (guided() && take()) return showStop(); if (stopped()) return draw(); st.untold = false; if (!inStep()) keepView(0); st.id = id; Object.assign(st, fresh()); st.view = 'entry'; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } draw(); }
 
   // How a machine works, and what would change if something failed (works.js). What is simulated stays in st.work and never reaches a check or its record.
-  const KS = () => st.cat === 'car' ? window.CarWorks : mod() && mod().bean ? window.AutoWorks : window.AtlasWorks, V = window.AtlasWorksView, modes = () => KS().modesOf(st.model), modeName = m => ((KS().T || V.T)[st.lang]).modes[m];
+  const KS = () => st.cat === 'car' ? window.CarWorks : mod() && mod().bean ? window.AutoWorks : mod() && mod().pod ? window.PodWorks : window.AtlasWorks, V = window.AtlasWorksView, modes = () => KS().modesOf(st.model), modeName = m => ((KS().T || V.T)[st.lang]).modes[m];
   // Opened from inside a check, the check is put aside untouched and comes back exactly as it was: nothing tried here can change an answer.
   const HELD = ['view', 'id', 'step', 'trail', 'notes', 'draft', 'skipped', 'outcome', 'spot', 'part', 'auto', 'q', 'hits', 'loose', 'wary', 'untold', 'misfit', 'alt'];
   const hold = () => structuredClone(Object.fromEntries(HELD.map(k => [k, st[k] ?? null])));
@@ -285,7 +285,7 @@
     return [r[0], t('model') + c + (mod() ? mod().full : t('any')), r[2] + c + (safe(st.q.trim()) || x.e[st.lang][0]), ...(st.spot || !x.f ? [g[5] + c + pn(st.spot || st.part || x.e.parts[0])] : []), '', ...block(g[0], x.seen), ...block(g[1], x.tried), ...block(w.skipped, x.skipped), ...(x.maybe ? [g[2] + c + x.maybe] : []), ...block(g[6], st.notes.map(safe)),
       QV.T[st.lang].k.result + c + result, ...(danger ? [g[3] + c + w.halted] : st.view === 'hand' ? [g[3] + c + (x.skipped.length ? w.gap : g[4])] : []), '', t('src') + c + (x.f ? F.sourcesOf(x.f) : x.e.src).map(k => S[k][0]).join(st.lang === 'zh' ? '；' : '; '), w.checked + ' ' + A().CHECKED + ' · Repair Atlas ' + w.version + ' ' + VERSION].join('\n');
   }
-  const common = () => mod() && st.cat === 'coffee' ? [...new Set([...['noflow', 'gasketleak', 'under', 'steam', 'nopower', 'noheat', 'anocoffee', 'aweak', 'amilk', 'aleak', 'apower', 'alights'].filter(id => F.flowOf(st.model, id)), ...mod().kb.map(e => e.id)])] : P().first.filter(id => KB().some(e => e.id === id)).concat(['charging', 'range', 'screen'].filter(id => mod() && mod().ev && KB().some(e => e.id === id)));
+  const common = () => mod() && st.cat === 'coffee' ? [...new Set([...['noflow', 'gasketleak', 'under', 'steam', 'nopower', 'noheat', 'anocoffee', 'aweak', 'amilk', 'aleak', 'apower', 'alights', 'pnocoffee', 'ppartial', 'pwater', 'pgrounds', 'pleak', 'ppower', 'pcold'].filter(id => F.flowOf(st.model, id)), ...mod().kb.map(e => e.id)])] : P().first.filter(id => KB().some(e => e.id === id)).concat(['charging', 'range', 'screen'].filter(id => mod() && mod().ev && KB().some(e => e.id === id)));
   const pic = (k, n) => { const s = svg(G.ICON[k], 24); s.setAttribute('width', n); s.setAttribute('height', n); s.setAttribute('stroke-width', n > 30 ? 1.6 : 1.9); return s; };
   // Amounts stand out so they can be found at a glance.
   function marked(tag, cls, s) {
@@ -297,7 +297,7 @@
   const draws = (s, id) => el('template', { innerHTML: X.draw(X.pick(s, id, st.cat) || 'look', s) }).content.firstChild;
   const rows = list => el('ul', { className: 'rows' }, ...list.map(r => el('li', { className: r.kind === 'care' ? 'care1' : r.kind }, pic(r.kind || 'dot', 20), marked('span', '', r.all))));
   // Jobs done in order from start to finish, rather than things to try one after another.
-  const SEQ = ['jump', 'flat', 'airfilter', 'cabinfilter', 'oilcheck', 'hoodopen', 'descale', 'clean', 'refill', 'coolflush', 'abrewer', 'adescale'];
+  const SEQ = ['jump', 'flat', 'airfilter', 'cabinfilter', 'oilcheck', 'hoodopen', 'descale', 'clean', 'refill', 'coolflush', 'abrewer', 'adescale', 'pneedle', 'pdescale'];
   // Jobs rather than faults, though their steps are not one fixed order.
   const HOWTO = ['oilcheck', 'tread', 'aclean'];
   // Something typed during a guided check. Danger is looked for first, in the new words alone and together with everything said before.
@@ -469,7 +469,7 @@
       // Warning lights are picked by their symbol. Everything else is one tap further, so nothing depends on finding the right words.
       const has = id => KB().some(e => e.id === id), lamps = st.cat === 'car' ? L.LAMPS.filter(has) : [], top = ids.filter(id => !lamps.includes(id)), rest = KB().map(e => e.id).filter(id => !lamps.includes(id) && !top.includes(id));
       return o.append(...[worksBox(), lamps.length && el('h2', { textContent: t('lampq') }), lamps.length && listOf(lamps, openEntry, 'lamps'), el('h2', { textContent: t('all') }), listOf(top),
-        rest.length && el('details', { className: 'every', open: !!st.every, ontoggle: x => { st.every = x.target.open; } }, el('summary', { textContent: t('every') + (st.lang === 'zh' ? '（还有 ' + rest.length + ' 个）' : ' (' + rest.length + ' more)') }), listOf(rest)), st.cat === 'coffee' && Real.entry(st.lang, openReal), helpBox(), savedBox()].filter(Boolean));
+        rest.length && el('details', { className: 'every', open: !!st.every, ontoggle: x => { st.every = x.target.open; } }, el('summary', { textContent: t('every') + (st.lang === 'zh' ? '（还有 ' + rest.length + ' 个）' : ' (' + rest.length + ' more)') }), listOf(rest)), st.cat === 'coffee' && !(mod() && mod().pod) && Real.entry(st.lang, openReal), helpBox(), savedBox()].filter(Boolean));
     }
     if (st.view === 'entry' || st.view === 'solved' || st.view === 'hand') {
       const e = entry(), d = e[st.lang], n = d[2].length;
@@ -493,7 +493,7 @@
         if (f) drawGuide(o, f, go, stepBack); else {
         const zh = e.zh[2], [first, ...more] = G.cut(d[2][st.step]), kind = G.icon(zh[st.step]), on = showing();
         const all = el('details', { className: 'all rest', open: st.all, ontoggle: x => { st.all = x.target.open; } }, el('summary', { textContent: t('allst') }), el('ol', {}, ...d[2].map((s, i) => el('li', { className: i === st.step ? 'at' : '' }, el('b', { textContent: i + 1 }), draws(zh[i], e.id), el('span', { textContent: s })))));
-        const seq = SEQ.includes(e.id), doing = st.step + 1 < n && seq, goal = kind !== 'call' && L.right(st.cat, seen(st.cat, e.id), li()), goalw = t(seq || HOWTO.includes(e.id) ? 'rightw' : 'done'), to = L.next(st.cat, zh[st.step], e.id), toE = to && KB().find(x => x.id === to), terms = L.words(st.cat, d[2][st.step] + (st.step ? '' : ' ' + d[1]), li());
+        const seq = SEQ.includes(e.id), doing = st.step + 1 < n && seq, goal = kind !== 'call' && L.right(st.cat, seen(st.cat, e.id), li()), goalw = t(seq || HOWTO.includes(e.id) ? 'rightw' : 'done'), to = L.next(st.cat, zh[st.step], e.id, id => KB().some(x => x.id === id)), toE = to && KB().find(x => x.id === to), terms = L.words(st.cat, d[2][st.step] + (st.step ? '' : ' ' + d[1]), li());
         const next = btn(st.step + 1 < n ? t(doing ? 'nextdo' : 'next') : t('last'), go(() => { st.skipped = st.skipped.filter(x => x !== st.step); if (st.step + 1 < n) st.step++; else st.view = 'hand'; }), doing ? 'next go' : 'next'), skip = btn(F.SKIP[1 + li()], go(() => { if (!st.skipped.includes(st.step)) st.skipped = [...st.skipped, st.step].sort((a, b) => a - b); if (st.step + 1 < n) st.step++; else st.view = 'hand'; }), 'text skip');
         o.append(...[el('ol', { id: 'rail' }, ...zh.map((s, i) => { const b = btn('', go(() => { st.step = i; })); b.append(pic(i < st.step ? 'done' : G.icon(s), 20)); b.setAttribute('aria-label', t('stepn')(i + 1, n)); if (i === st.step) b.setAttribute('aria-current', 'step'); return el('li', { className: i < st.step ? 'was' : i === st.step ? 'now' : '' }, b); })),
           el('div', { className: 'step-card', tabIndex: -1 }, el('div', { className: 'show' + (goal ? ' two' : '') }, el('div', { className: 'pic ' + kind, ariaHidden: 'true' }, draws(zh[st.step], e.id)), goal ? el('div', { className: 'pic goal', ariaHidden: 'true' }, shot(st.cat, e.id, true), el('b', { textContent: goalw })) : null),
@@ -509,7 +509,7 @@
       if (st.view === 'entry') o.append(helpBox());
       const rest = st.hits.filter(x => x !== st.id);
       if (st.view === 'entry' && rest.length) o.append(el('div', { className: 'rest' }, el('h2', { textContent: t('also') }), listOf(rest)));
-      const real = st.view === 'entry' && st.cat === 'coffee' && Real.brief(e.id, st.lang, openReal); if (real) o.append(real);
+      const real = st.view === 'entry' && st.cat === 'coffee' && !(mod() && mod().pod) && Real.brief(e.id, st.lang, openReal); if (real) o.append(real);
       const S = A().S, CHECKED = A().CHECKED, links = el('p', {}, el('b', { textContent: t('src') + (st.lang === 'zh' ? '：' : ': ') }));
       (f ? F.sourcesOf(f) : e.src).forEach((k, i) => links.append(i ? ' · ' : '', el('a', { href: S[k][1], target: '_blank', rel: 'noopener', textContent: S[k][0] })));
       links.append(st.lang === 'zh' ? '（' + t('chk') + ' ' + CHECKED + '）' : ' (' + t('chk') + ' ' + CHECKED + ')');
@@ -563,7 +563,7 @@
     if (alone && (inStep() || (alone.key === 'part' ? !st.part : st.part && !alone.ids.includes(st.part)))) endSolo();
     document.documentElement.lang = st.lang === 'zh' ? 'zh-CN' : 'en';
     for (const [id, k] of [['swapt', 'swap'], ['exl', 'ex'], ['xray', 'xr'], ['reset', 'rs'], ['ql', 'ql'], ['find', 'find'], ['web', 'web'], ['lang', 'lang'], ['note', 'note'], ['legal', 'legal']]) $(id).textContent = t(k); $('wrong').textContent = window.AtlasReport.T[st.lang].open;
-    $('web').textContent = t(canAsk() ? 'web' : 'openb'); $('web').hidden = !WEB; $('q').placeholder = mod() && mod().bean ? (st.lang === 'zh' ? '例如：咖啡一滴一滴地出' : 'For example: only a few drops come out') : t('ph');
+    $('web').textContent = t(canAsk() ? 'web' : 'openb'); $('web').hidden = !WEB; $('q').placeholder = mod() && mod().about ? (st.lang === 'zh' ? '例如：咖啡一滴一滴地出' : 'For example: only a few drops come out') : t('ph');
     $('xray').setAttribute('aria-pressed', st.xray); $('explode').value = st.ex;
     document.querySelectorAll('#cats button').forEach(b => { b.textContent = t('kinds')[b.dataset.cat]; b.setAttribute('aria-pressed', b.dataset.cat === st.cat); }); $('cats').setAttribute('aria-label', t('kindl'));
     menu();

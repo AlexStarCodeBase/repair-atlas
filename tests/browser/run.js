@@ -27,7 +27,7 @@ const find = async (g, q) => { await g.fill('#q', q); await g.click('#find'); };
 const stops = async g => await g.locator('#out .warn[role=alert]').count() === 1 && !await g.locator('.step-card, #out .pick').count();
 const outside = g => g.evaluate(() => opened.length);
 const close = async (t, g, what) => { t.ok(!g.errs.length, what + ': no page errors', g.errs); await g.context().close(); };
-const API = require(path.join(APP, 'cars-models.js')), COFFEE = require(path.join(APP, 'models.js')), BEAN = fs.existsSync(path.join(NEW, 'auto-models.js')) ? require(path.join(NEW, 'auto-models.js')).MODELS.filter(m => m.bean) : [];
+const API = require(path.join(APP, 'cars-models.js')), COFFEE = require(path.join(APP, 'models.js')), BEAN = fs.existsSync(path.join(NEW, 'auto-models.js')) ? require(path.join(NEW, 'auto-models.js')).MODELS.filter(m => m.bean) : [], POD = fs.existsSync(path.join(NEW, 'pod-models.js')) ? require(path.join(NEW, 'pod-models.js')).MODELS.filter(m => m.pod) : [];
 
 const FOUR = ['脚都离开踏板了车速还在往上窜', '我把脚拿开了，车却越跑越快', '松开加速踏板后车速继续上升', '踩死了也停不下来'];
 const MOCK = hold => { const w = window; w.sent = []; w.gate = new Promise(r => { w.release = r; }); const at = k => hold === k ? (w.held = true, w.gate) : null;
@@ -176,6 +176,14 @@ const GROUPS = {
       t.ok(await g.innerText('#name') === m.full && await g.innerText('#sub') === m.about[1], m.id + ': name and facts'); t.ok(await g.locator('#part option').count() >= 15, m.id + ': its parts are listed'); await g.locator('.wk-open button').first().click(); t.ok(await g.locator('.wk-box, #out svg').count() > 0 && /When all is well/.test(await text(g)), m.id + ': how it works'); await g.click('#back');
       await find(g, 'no coffee comes out'); t.ok(/No coffee comes out/.test(await text(g)) && await g.locator('.step-card').count() === 1, m.id + ': opens the check'); await g.click('#back'); await idle(g); }
     await find(g, 'smoke is coming out'); t.ok(await stops(g), 'smoke stops everything'); await close(t, g, 'auto');
+  },
+  // The capsule and pod machines: the same, and nothing about beans or a portafilter.
+  async pod(t) {
+    const g = await open(); await find(g, 'my keurig is leaking'); t.ok(/pod or capsule machine/i.test(await text(g)) && !await g.locator('.step-card').count(), 'without a model, a Keurig question asks for the model');
+    for (const m of POD) { await g.evaluate(() => sessionStorage.removeItem('atlas-state')); await g.reload(); await g.waitForSelector('#out'); if (await g.locator('#back').count()) await g.click('#back'); if (await g.locator('#q').isVisible()) await g.fill('#q', ''); await model(g, m.full); await idle(g);
+      t.ok(await g.innerText('#name') === m.full && (await g.innerText('#sub')).startsWith(m.about[1]), m.id + ': name and facts'); t.ok(await g.locator('#part option').count() >= 12, m.id + ': its parts are listed'); await g.locator('.wk-open button').first().click(); t.ok(await g.locator('#out svg').count() > 0 && /When all is well/.test(await text(g)), m.id + ': how it works'); await g.click('#back');
+      await find(g, 'no coffee comes out'); t.ok(/No coffee, or it will not start/.test(await text(g)) && await g.locator('.step-card').count() === 1, m.id + ': opens the check'); await g.click('#back'); await idle(g); }
+    await find(g, 'the milk frother makes no foam'); t.ok(/does not froth milk/.test(await text(g)), 'a milk question is answered plainly'); await find(g, 'smoke is coming out'); t.ok(await stops(g), 'smoke stops everything'); await close(t, g, 'pod');
   },
   // 12 Time and growth.
   async speed(t) {
