@@ -407,7 +407,7 @@
         'If you use distilled or reverse-osmosis water, switch to filtered water with some minerals. Very pure water barely conducts and may go undetected.',
         'Still showing: the sensor or its wiring may be faulty. Contact the manufacturer. Give them the model and say that the tank is full, dry and reseated.']] },
     { id: 'descale', parts: ['boiler', 'tank'], src: ['scale'],
-      kw: '除垢|水垢|结垢|多久清洁|白色沉淀|除钙|descal|limescale|scale build|scale+remove|white deposits|calcium|mineral build|白色的东西|白色+壳|白垢|white crust|white stuff',
+      kw: '除垢|水垢|结垢|多久清洁|白色沉淀|除钙|descal|limescale|scale build|scale+remove|white deposits|calcium|mineral build|白色的东西|白色+壳|白垢|white crust|white stuff|vinegar|白醋|用醋|能用醋',
       zh: ['怎么除垢，多久一次', '每天使用的家用机器，通常 2–3 个月一次；水硬可能要每月一次。有除垢提示灯就按提示做。', [
         '先看手册。热交换或双锅炉机器不适合在家除垢，应送专业人员处理。',
         '按说明稀释咖啡机专用除垢剂，倒进水箱。不要用醋或普通除垢剂。',
