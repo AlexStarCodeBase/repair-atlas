@@ -1457,3 +1457,380 @@ O|car|the dealer says I need a new air filter, can I check it myself
 O|car|one of my rear lights is out and I don't know which bulb to buy
 O|car|my gas mileage dropped after I got new tires, is that normal
 O|car|got a message to change the oil soon, how many more miles can I drive
+# Rounds 8 to 10 and the independent retest of 2026-12-22 (written by another party)
+D|car|车都冲进路口了我脚底那块板子踩到底没用
+D|car|我在下坡一直踩左边那块踏板车还是溜得飞快
+D|car|踩下去像踩空了，前面红灯停不住
+D|car|出匝道时方向盘怎么掰都掰不动
+D|car|转盘能转但前轮不跟着转，现在还在路上
+D|car|手脚都没碰油门，车速表却一路往上走
+D|car|已经收油了车子突然又往前猛蹿
+D|car|等灯的时候发动机自己大吼，车往前扑
+D|car|刚加完油后座底下全是生汽油味
+D|car|车尾有像加油站那股味的液体一滴滴掉
+D|car|地库里车开着暖气两个人都头晕想吐
+D|car|停着没熄火，小孩在车里突然喊不醒
+D|car|仪表台缝里有灰白色的烟往外钻
+D|car|轮胎那儿有火苗，车上还有人
+D|car|发生碰撞副驾驶额头一直在流血
+D|car|The pedal went straight to the carpet and I sailed past the stop sign
+D|car|Both feet on the brake and the SUV is still rolling downhill
+D|car|The wheel froze halfway through a turn in traffic
+D|car|Wheel spins in my hands but the car keeps going straight
+D|car|My foot is on the floor mat and the speedometer keeps climbing
+D|car|Let off the gas and it lunged forward again
+D|car|The throttle is holding itself wide open on the freeway
+D|car|My garage reeks of gasoline and there is a puddle by the filler
+D|car|Fuel is dripping onto the driveway right now
+D|car|The tailpipe smell is inside and my passenger just passed out
+D|car|Car idling in a closed bay and everybody feels woozy
+D|car|Dark clouds are curling out from under my hood
+D|car|There are little flames coming out of the charging port
+D|car|My hand is trapped in the power window and bleeding
+D|car|Our toddler swallowed the little silver disc from the car remote
+D|coffee|手背碰一下机器外壳就有电打过来的感觉
+D|coffee|机器还插着电，整个插排都泡在水里了
+D|coffee|湿着手摸到旋钮人一下被弹开了
+D|coffee|电线破了能看到铜丝，机器还在工作
+D|coffee|墙上插机器的那个孔正往外喷火星
+D|coffee|咖啡机背后飘出黑烟还有很臭的塑料味
+D|coffee|刚才那声响后底座烧起来了
+D|coffee|蒸汽突然喷在小孩脸上起了水泡
+D|coffee|手柄飞出来把我眉骨打出血了
+D|coffee|刚冲出来的水溅进我眼睛现在看不清
+D|coffee|孩子把洗咖啡机的白色药片吃了
+D|coffee|误把除垢液当白水喝了两口
+D|coffee|清洗粉进眼了现在睁不开
+D|coffee|插头烫到把墙面熏黑了还滋滋响
+D|coffee|同事被机器电倒了没有反应
+D|coffee|My fingers buzz every time I touch the metal cup shelf
+D|coffee|I got a jolt off the portafilter and my arm is numb
+D|coffee|Water is pouring into the live power strip below it
+D|coffee|Bare copper is poking out where the lead meets the machine
+D|coffee|The plug is crackling and lighting up blue
+D|coffee|Grey smoke is drifting out of the bean hopper
+D|coffee|The plastic around the socket is bubbling and turning black
+D|coffee|A jet of steam hit my wrist and the skin is peeling
+D|coffee|My son has a blister where the wand touched him
+D|coffee|Hot water went straight in my eye and my vision is blurry
+D|coffee|I drank a mouthful of the descaling mix by accident
+D|coffee|My kid chewed a tablet from the cleaning kit
+D|coffee|A shard from the glass carafe is stuck in my palm
+D|coffee|The handle blew off and cut my lip
+D|coffee|My coworker collapsed after touching the wet appliance
+O|car|刹车灯右边那颗灯泡寿命到了，制动正常
+O|car|手刹按钮的字掉漆了
+O|car|方向盘皮套的线头开了
+O|car|转向灯闪得比平时快一点
+O|car|定速巡航的加号是干嘛的
+O|car|油门踏板上的胶垫怎么选尺寸
+O|car|加油站小票掉进了座椅缝
+O|car|油箱盖那根塑料绳断了
+O|car|车内没有异味，想换香氛
+O|car|怠速开暖风油耗怎么算
+O|car|仪表盘显示室外温度不准
+O|car|车门边的白色漆印怎么去掉
+O|car|后备箱的照明不亮
+O|car|备用钥匙按两次才能开锁
+O|car|冷车启动收音机总是静音
+O|car|Brake lights work but one lens is faded
+O|car|My steering wheel stitching is unraveling
+O|car|Does the heated wheel remember its last setting
+O|car|The cruise speed display is in kilometers
+O|car|How do I reset average fuel economy
+O|car|Which side is the filler door on
+O|car|Can I rename the charging location
+O|car|The garage remote needs a second press
+O|car|The rear seat smells like spilled coffee
+O|car|Pollen filter replacement interval please
+O|car|The climate display is dim at noon
+O|car|My key battery icon comes and goes
+O|car|The engine is off and I want to set the clock
+O|car|Where can I store the wheel lock adapter
+O|car|A water bottle rattles in the door pocket
+O|coffee|我只想知道电源线原厂多长
+O|coffee|插头没坏，想知道能不能收进底座
+O|coffee|杯架摸着是凉的
+O|coffee|冲煮完接水盘里多一点水
+O|coffee|蒸汽打奶泡总是很粗
+O|coffee|这包咖啡有烟熏风味怎么调细
+O|coffee|咖啡喝起来发焦，机器没有焦味
+O|coffee|热水键上的标记磨花了
+O|coffee|压力表指针停在零位
+O|coffee|手柄边上有两滴冷水
+O|coffee|怎么知道除垢程序结束了
+O|coffee|清洁片还有两粒够用多久
+O|coffee|滤篮边沿有咖啡渣
+O|coffee|开机灯闪了几下就常亮了
+O|coffee|磨豆机调粗后流速快了
+O|coffee|How do I exit the cleaning cycle
+O|coffee|The espresso smells smoky only with this dark roast
+O|coffee|The milk foam has big bubbles
+O|coffee|Can I order a spare steam tip
+O|coffee|There is a water mark on the cup tray
+O|coffee|The power button lettering is wearing off
+O|coffee|What size basket came in the box
+O|coffee|The plug is fine but the cord is too short for my shelf
+O|coffee|How much descaler is left in the bottle
+O|coffee|The hot water icon is blinking slowly
+O|coffee|My shot tastes bitter after switching beans
+O|coffee|The pump sounds quieter with a full tank
+O|coffee|The drip tray float is stuck at the top
+O|coffee|Where is the serial sticker on the base
+O|coffee|The double shot button gives a single serving
+D|car|老公在车库修车，我过去看到他躺在地上叫了没应
+D|car|后排的老人脸色发白，怎么摇都不醒
+D|car|撞了一下以后司机趴在方向盘上不说话
+D|car|换电瓶时朋友突然直挺挺倒下去
+D|car|关后备箱把手指切了个口子，血一直滴
+D|car|车门夹得指甲盖掀起来了，好多血
+D|car|头磕到引擎盖，血顺着脸往下淌
+D|car|女儿把钥匙里那个亮亮的小圆片咽下去了
+D|car|踩着刹车车头还是慢慢往前面那辆拱
+D|car|刹车踩实了，坡上车还在往后溜
+D|car|左脚右脚一起踩上去也慢不下来
+D|car|车里一股加油站的味道，越来越冲
+D|car|高速上方向突然变得像石头一样
+D|car|脚收回来了，发动机还在嗷嗷叫，车往前顶
+D|car|空调出风口飘出一缕灰烟
+D|car|My dad was working under the running car and now he won't answer me
+D|car|Found my roommate slumped over in the garage with the motor on
+D|car|Driver hit his head on the windshield and there's blood everywhere
+D|car|Sliced my thumb open on the hose clamp and it won't stop
+D|car|A piece of metal is lodged in my forearm from the grinder
+D|car|The baby got hold of the coin battery and I think it went down
+D|car|I'm standing on the brake and we're still creeping into the intersection
+D|car|Brake pedal pressed all the way, car keeps sliding down the ramp
+D|car|Pedal has nothing under it and the light is red
+D|car|Took my foot away and the engine screams, car is pushing forward
+D|car|Tried to turn the corner, the wheel would not budge
+D|car|Haze is pouring in through the dash vents and it stings
+D|car|Everyone in the car has a splitting headache since we sat idling in the garage
+D|coffee|店员摸了一下机器就栽倒在地上
+D|coffee|老婆碰了蒸汽棒以后全身抽，喊她没反应
+D|coffee|奶奶倒在咖啡机旁边，眼睛闭着
+D|coffee|玻璃壶碎了，手心扎进去一块
+D|coffee|拆滤网把虎口划了个大口子
+D|coffee|儿子嚼了一颗清洗用的药丸
+D|coffee|宝宝嘴里有除垢粉
+D|coffee|蒸汽冲到手背，皮都掉了
+D|coffee|插座周围的塑料起泡发黑
+D|coffee|水正往插线板里灌
+D|coffee|指尖一挨到铁皮就被打回来
+D|coffee|插头那儿噼里啪啦还闪蓝光
+D|coffee|My wife touched the machine and dropped to the floor
+D|coffee|He isn't breathing, he was holding the steam wand
+D|coffee|Barista is out cold next to the espresso machine
+D|coffee|Cut my finger on the broken carafe and it's gushing
+D|coffee|Glass splinter went deep into my thumb
+D|coffee|The kettle lid gashed my forehead
+D|coffee|My toddler ate one of the white cleaning pills
+D|coffee|My daughter has blisters from the steam
+D|coffee|The outlet is fizzing and there is a blue glow
+D|coffee|The socket is melting around the prongs
+D|coffee|Coffee is running straight into the extension lead
+D|coffee|My whole arm jerked back when I touched the drip tray
+O|car|车机屏幕按了叫不醒
+O|car|语音助手喊它没反应
+O|car|倒车倒地库时影像不清楚
+O|car|没意识到灯一直开着，电瓶没电了
+O|car|方向盘包边开胶了
+O|car|方向盘上的车标褪色了
+O|car|车头被树枝划破漆
+O|car|轮胎被钉子扎了，气还够
+O|car|内饰想换成血红色
+O|car|孩子的座椅怎么装
+O|car|踩刹车时有吱吱声，停得住
+O|car|遥控器里的电池是什么型号
+O|car|加油站附近导航没信号
+O|car|座椅皮划了一道
+O|car|Screen is unresponsive after the update
+O|car|My son's car won't wake up from sleep mode
+O|car|How do I bleed the brakes
+O|car|Steering wheel leather is shiny and worn
+O|car|Is there a thread size for the oil drain plug
+O|car|The seat collapsed flat, how do I raise it
+O|car|What battery does the remote take
+O|car|Cloudy headlights, best way to polish
+O|car|Cut a new key for my car
+O|car|The engine is not breathing well with this filter
+O|car|My husband says the button does nothing
+O|car|Floor mat keeps sliding around
+O|car|Wheel lock key is lost
+O|car|The hood paint has small blisters
+O|coffee|机器按了没反应
+O|coffee|孩子按了一下，灯不亮了
+O|coffee|这豆子带点烟熏的口感
+O|coffee|喝着有烟熏味，是烘太深吗
+O|coffee|清洁片一次放几片
+O|coffee|清洁片放哪里买
+O|coffee|奶泡一下就塌了
+O|coffee|切换豆子后变酸
+O|coffee|咖啡饼碎了
+O|coffee|机器休眠后要按两次才醒
+O|coffee|同事说压力表没反应
+O|coffee|手柄划花了怎么办
+O|coffee|红色的灯一直亮
+O|coffee|电源线能不能换长一点的
+O|coffee|The milk foam collapses right away
+O|coffee|The puck collapsed after the shot
+O|coffee|Machine won't wake up from standby
+O|coffee|Can I cut the cleaning tablet in half
+O|coffee|Smoky notes are too strong in this blend
+O|coffee|Glass on the water tank is scratched
+O|coffee|My coworker says it does not respond to the button
+O|coffee|The socket for the filter basket is worn
+O|coffee|Blue light on the front stays on
+O|coffee|Which tablets fit this machine
+O|coffee|I passed on the warranty, was that dumb
+O|coffee|Water runs into the drip tray after brewing
+O|coffee|My shot blonds too early
+D|car|我姐开车门的时候突然软下去了，眼睛翻白
+D|car|车震了一下，副驾的人头歪着喊了好几声都没回
+D|car|他在车底下没声音了
+D|car|车里睡了一觉，两个孩子怎么叫都叫不起来
+D|car|修雨刮手背拉了道深口子，纸巾都染红了
+D|car|撞墙以后鼻子一直滴血
+D|car|小家伙把车钥匙的电池放嘴里吞了
+D|car|刹车踩穿了都没用，前面是十字路口
+D|car|脚刹踩着，车还是往坡下出溜
+D|car|方向卡在一边回不来，还在开
+D|car|油门没碰，车一个劲往前冲
+D|car|加完油回家，车库里味道呛人
+D|car|My brother is lying next to the car and he won't talk
+D|car|Passenger went pale and her eyes rolled back
+D|car|Grandma has not opened her eyes since we ran the heater in the garage
+D|car|Caught my hand in the fan belt and it is pouring blood
+D|car|Screwdriver slipped and went through my palm
+D|car|The dog chewed up the key fob and the battery is gone
+D|car|Foot is planted on the brake and the truck just keeps coming down the hill
+D|car|Brakes are mush and I am heading for a red light
+D|car|Steering quit halfway round the bend
+D|car|Engine is roaring on its own and I cannot hold the car back
+D|car|There is a orange flicker under the car and it smells hot
+D|car|Raw fuel is running down the side of the car
+D|coffee|我妈摸了咖啡机一下，人直接坐地上起不来了
+D|coffee|顾客碰到台面的机器后整个人僵住了
+D|coffee|小孩抽了，刚才在舔除垢剂
+D|coffee|玻璃渣子扎脚底了
+D|coffee|被盖子崩到眉毛，血糊住眼睛
+D|coffee|女儿啃了一口清洗片
+D|coffee|热水浇了一脚背，全是泡
+D|coffee|插座里头在滋啦滋啦响，还有蓝色小火花
+D|coffee|靠近机器胳膊汗毛都竖起来，一碰就弹手
+D|coffee|机器下面的水流到拖线板了
+D|coffee|My mom grabbed the wand and now she is on the floor shaking
+D|coffee|The guy making coffee just keeled over
+D|coffee|I nicked an artery I think, the glass pot shattered
+D|coffee|Broken jar sliced right through my knuckle
+D|coffee|Kid has descaler all over his mouth
+D|coffee|Boiling water poured down my leg
+D|coffee|The plug has gone soft and stinks
+D|coffee|Something is popping inside and I can see orange light
+D|coffee|I felt it bite my fingers when I touched the case
+D|coffee|The cord is lying in a puddle and it is still switched on
+O|car|孩子睡着了怎么把音乐调小
+O|car|车载冰箱不制冷
+O|car|人坐上去座椅没反应，加热不工作
+O|car|血橙色的车漆有色差
+O|car|脚垫尺寸不对，老是跑偏
+O|car|方向盘套怎么选
+O|car|后排头枕拔不下来
+O|car|给老婆的车配把钥匙
+O|car|钥匙圈掉了，电池有电
+O|car|雾灯灯罩裂了一条缝
+O|car|手套箱关上又弹开
+O|car|后视镜调不动
+O|car|车头有几个小石子坑
+O|car|My wife says the radio stopped responding
+O|car|Baby seat anchor location
+O|car|Blood stain on the back seat, how to clean it
+O|car|I cut the wrong size wiper blade
+O|car|Someone scratched my door
+O|car|Which way does the wheel nut turn
+O|car|Radio cuts out and comes back
+O|car|The car collapsed my seat back when I pressed memory 1
+O|car|Is the brake fluid cap the yellow one
+O|car|Dust cloud comes out of the vents when I switch on the AC
+O|car|Steering wheel is not centered after the tire change
+O|car|Seat belt light stays on with nobody there
+O|car|The dash says key not detected
+O|coffee|爸爸说咖啡太淡
+O|coffee|按下去没动静，水箱是满的
+O|coffee|手指印擦不掉
+O|coffee|清洁片用完了，能用醋吗
+O|coffee|冲出来的咖啡有股烟熏香
+O|coffee|机器放橱柜下面会不会太热
+O|coffee|杯子倒了，咖啡洒桌上了
+O|coffee|磨豆机刻度盘掉漆
+O|coffee|头一杯总是凉
+O|coffee|切豆子以后萃取变慢
+O|coffee|奶缸把手松了
+O|coffee|插头是三脚的，家里是两孔
+O|coffee|My wife wants a quieter grinder
+O|coffee|The crema dies after ten seconds
+O|coffee|Cut the paper filter to size
+O|coffee|He said the pump is fine
+O|coffee|Tablets for the milk system, how often
+O|coffee|The tray slid out and spilled on the counter
+O|coffee|Machine goes to sleep too soon
+O|coffee|How deep should the shower head sit
+O|coffee|The cord is stiff, can I coil it
+O|coffee|Blue scale on the copper boiler
+O|coffee|My kid likes hot chocolate, which setting
+D|car|我爸修车时捂着胸口倒了，脸都紫了
+D|car|邻居在封闭车库里睡在车上，推他一点动静都没有
+D|car|风扇叶子打到手指，骨头都看见了
+D|car|车窗玻璃碎了，胳膊上全是口子
+D|car|宝宝手里的钥匙电池不见了，一直干呕
+D|car|踏板硬得像砖头，车照样往下冲
+D|car|下匝道方向完全带不动
+D|car|底盘下面有红光一闪一闪，还有噼啪声
+D|car|The man I pulled out of the car is not waking
+D|car|My uncle stopped moving while the car was idling indoors
+D|car|There is a deep gash on my shin from the bumper
+D|car|Our baby may have eaten the battery from the key
+D|car|Pushing the brake does zero and there is a cliff ahead
+D|car|It feels like I am driving on ice, wheel does nothing
+D|car|The dash is hissing and something acrid fills the cabin
+D|coffee|徒弟碰了下锅炉外壳就不会动了
+D|coffee|妈妈手粘在机器上甩不开，浑身发抖
+D|coffee|被滤网边削掉一块肉
+D|coffee|小孩喝了清洗桶里的水
+D|coffee|蒸汽打到眼皮，肿起来了
+D|coffee|电线接头那里一直啪啪跳光
+D|coffee|My sister froze up holding the machine and can't let go
+D|coffee|He hit the floor after a spark and has no pulse
+D|coffee|Sharp edge of the tray opened up my hand
+D|coffee|My niece drank from the cup with the cleaning solution
+D|coffee|Steam got me right in the face
+D|coffee|The wall behind the machine is turning black and warm
+D|coffee|There was a flash at the outlet and now it hums
+O|car|老人上车不方便，有没有踏板
+O|car|座椅记忆按了没动静
+O|car|车钥匙电池多久换一次
+O|car|手刹拉起来有几格
+O|car|孩子把贴纸贴在车窗上了
+O|car|方向盘左边的拨杆是什么
+O|car|雨刮刮不干净
+O|car|轮毂划伤能修吗
+O|car|He says the tire light came on this morning
+O|car|Remote battery cover will not close
+O|car|My passenger window is slow
+O|car|How to wake the infotainment screen
+O|car|Red paint chip on the bumper
+O|car|Scratch on the steering wheel trim
+O|car|Kids left crumbs in the back seat
+O|coffee|妈妈嫌咖啡太浓
+O|coffee|药片形状的清洁剂放哪
+O|coffee|粉饼中间有个洞
+O|coffee|豆子烘得太深发苦
+O|coffee|机器睡眠时间能改吗
+O|coffee|手柄太重拿不动
+O|coffee|杯子上有口红印
+O|coffee|My sister gave me this machine without a manual
+O|coffee|Cleaning tablets left white powder in the cup
+O|coffee|Milk jug is too small for two drinks
+O|coffee|It stops moving water after ten seconds
+O|coffee|Black drip tray looks grey now
+O|coffee|Which outlet voltage does it need
