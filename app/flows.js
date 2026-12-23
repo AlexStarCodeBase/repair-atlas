@@ -440,9 +440,10 @@
   const own = (n, manual) => { n.why = n.why.map(w => w[0] !== '?' ? w : R.link4(w.slice(1), manual) ? w.slice(1) : '').filter(Boolean); };
   // No model chosen. COMMON holds checks that rest on what holds for most machines; they are used only then, and the page calls them general steps.
   // The first question sorts out where the water is missing, so nobody has to choose between problems that sound alike.
-  // sorts = the problems its first question tells apart.
   const RUN = ['像做咖啡那样放水', 'run water as if making coffee'];
-  const COMMON = { noflow: { manual: 'BES450', sorts: ['airlock', 'steam', 'sensor'], ...dry('where', {
+  // Problems that people describe with the same words, and whose causes the check named first goes through anyway.
+  const SORTS = { noflow: ['airlock', 'steam', 'sensor'] };
+  const COMMON = { noflow: { manual: 'BES450', ...dry('where', {
     where: look('group', 'flush', ['noflow.split'], ['哪里没有水？', '先看冲煮头（装手柄的地方），再看热水口或蒸汽棒。凭记忆回答就行。'], ['Where is there no water?', 'Think of the group head, where the portafilter goes, and then the hot water outlet or steam wand. Answering from memory is fine.'],
       [['group', '只有冲煮头不出水', 'Only at the group head', 'bare', ['冲煮头这一侧的水路堵了，或咖啡粉太细', 'a blockage on the group head side, or coffee ground too fine']], ['wand', '只有蒸汽棒不出', 'Only at the steam wand', 'goto:steam'], ['both', '两处都不出', 'At both', 'tank', ['水箱没装好，或水泵里有空气', 'a badly seated tank, or air in the pump']], ['unsure', '说不清', 'Not sure', 'tank']]),
     tank: look('tank', 'seat', ['noflow.tank'], ['水箱里有水，而且装到底了吗？', '用力按一下，水箱和机身之间没有缝才算到底。'], ['Is there water in the tank, and is it pushed all the way in?', 'Press it firmly. There should be no gap between the tank and the machine.'], [[...YES, 'air'], [...NO, 'fill'], [...DUNNO, 'fill']]),
@@ -480,6 +481,6 @@
     return out;
   }
   Object.values(COMMON).forEach(f => Object.values(f.nodes).forEach(n => own(n, f.manual)));
-  const api = { FLOWS, COMMON, own, SKIP, add, flowOf, whyOf, sourcesOf, walk, facts };
+  const api = { FLOWS, COMMON, SORTS, own, SKIP, add, flowOf, whyOf, sourcesOf, walk, facts };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasFlows = api;
 })(typeof self !== 'undefined' ? self : this);

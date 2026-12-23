@@ -1,0 +1,10 @@
+/* What stays in sight and what waits behind one line. */
+#probs{width:100%;min-height:48px;border:1px solid var(--edge);border-radius:6px;background:var(--bg);padding:8px 12px}
+#swap.go{border-color:var(--act)}#web{border:0;background:none;color:var(--act);text-decoration:underline;font-weight:500}
+#tools:not(.open)>:is(#xray,#solo,#reset,.seg){display:none}#more3{margin-inline-start:auto}#tools.flat>#part{display:block}
+.lab.sys span{display:none}
+.area{margin:0 0 2px;font-size:15px;color:var(--soft)}.area b{color:var(--act)}
+.fold{margin:20px 0 0;border-top:1px solid var(--line);padding-top:6px}.fold>summary{color:var(--soft);font-size:15px}.fold>summary~*{margin-top:12px}
+#foot{margin-top:24px}#foot summary{color:var(--soft);font-size:15px}
+#spec.line details dl{margin:8px 0}
+@media(max-width:980px){#more3{flex:1 1 130px}}
