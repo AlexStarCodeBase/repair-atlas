@@ -472,24 +472,46 @@
   const undone = (n, a) => n.kind === 'do' && (a === 'skip' || a === 'cannot'), canSkip = n => n.kind === 'do' && !n.to.some(o => o[0] === 'cannot');
   function walk(f, trail) {
     let at = f.start; const good = [];
-    for (const [id, a] of trail || []) { const o = id === at && f.nodes[id] && answer(f.nodes[id], a); if (!o) break; good.push([id, a]); at = o[3]; }
+    for (const [id, a, again] of trail || []) { const o = id === at && f.nodes[id] && answer(f.nodes[id], a); if (!o) break; good.push([id, a, ...(again ? [again] : [])]); at = o[3]; }
     return { at, trail: good };
   }
+  // The same thing asked in other words in two checks: what was answered in the first, and what that is called in the second.
+  const SAME = { 'noheat.water=yes': 'lukewarm.water=hot', 'lukewarm.water=cold': 'noheat.water=no', 'noheat.wait=no': 'lukewarm.ready=no', 'slow.bare=no': 'noflow.bare=no', 'mil.red=oil': 'oillight.which=red' };
+  // of = the check of this model with a given id. Answers from earlier checks (past = [{ id, trail }]) that this one would ask for again are filled in, marked true. Only an answer that goes on
+  // to another question here is taken over: nothing ends, stops or changes check without a click. A step that was left out is asked again.
+  function fill(of, id, trail, past) {
+    const f = of(id), had = new Map(); let { at, trail: out } = walk(f, trail);
+    for (const p of past || []) {
+      const g = of(p.id);
+      for (const [k, a] of g ? walk(g, p.trail).trail : []) {
+        if (undone(g.nodes[k], a)) continue;
+        const [same, b] = (SAME[p.id + '.' + k + '=' + a] || '').split('=');
+        had.set(g.nodes[k].zh[0], a); if (b) had.set(same, b);
+      }
+    }
+    for (let n; (n = f.nodes[at]);) { const a = had.get(n.zh[0]) ?? had.get(id + '.' + at), o = a && n.to.find(o => o[0] === a); if (!o || !f.nodes[o[3]] || out.some(x => x[0] === at)) break; out = [...out, [at, a, true]]; at = o[3]; }
+    return out;
+  }
+  // "It is still not fixed", said after the end: the one answer that means just that, or none when the step has to be asked again.
+  const unsolved = (f, n) => { const rest = n.to.filter(o => o[3] !== 'solved' && o[0] !== 'cannot'), [o] = rest; return rest.length === 1 && ['no', 'on', 'done'].includes(o[0]) && (f.nodes[o[3]] || o[3] === 'hand') ? o : null; };
   // What the person saw, what they tried, and what it may point to. L: 0 = 中文, 1 = English.
   // A conclusion marked 'all' holds only because everything before it was tried, so a skipped step takes it back.
   const UNCLEAR = ['还不能确定，因为前面有检查没做', 'not clear yet, because an earlier check was not done'];
   function facts(f, trail, L) {
-    const out = { seen: [], tried: [], skipped: [], maybe: null, until: null };
-    for (const [id, a] of walk(f, trail).trail) {
+    const out = { seen: [], unsure: [], tried: [], skipped: [], maybe: null, until: null };
+    for (const [id, a, again] of walk(f, trail).trail) {
       const n = f.nodes[id], o = answer(n, a);
+      // Answered in an earlier check already, which is where it is listed.
+      if (again) { if (o.length > 4 && o[4]) out.maybe = o[4][L]; continue; }
       // Not done: it is listed as such, and what the earlier answers point to stays exactly as it was.
       if (undone(n, a)) { out.skipped.push((L ? n.en : n.zh)[0]); if (o[4] && o[4][2] === 'until') out.until = o[4][L]; continue; }
-      (n.kind === 'ask' ? out.seen : out.tried).push([(L ? n.en : n.zh)[0], o[1 + L]]);
+      // Looked, but could not tell: that is not something that was seen, so it has a list of its own.
+      (n.kind !== 'ask' ? out.tried : a === 'unsure' && /不确定|不清|看不/.test(o[1]) ? out.unsure : out.seen).push([(L ? n.en : n.zh)[0], o[1 + L]]);
       if (o.length > 4) out.maybe = o[4] && (o[4][2] === 'all' && out.skipped.length ? UNCLEAR : o[4])[L];
     }
     return out;
   }
   Object.values(COMMON).forEach(f => Object.values(f.nodes).forEach(n => own(n, f.manual)));
-  const api = { FLOWS, COMMON, SORTS, own, SKIP, answer, canSkip, add, flowOf, whyOf, sourcesOf, walk, facts };
+  const api = { FLOWS, COMMON, SORTS, own, SKIP, answer, canSkip, add, flowOf, whyOf, sourcesOf, walk, fill, unsolved, facts };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasFlows = api;
 })(typeof self !== 'undefined' ? self : this);
