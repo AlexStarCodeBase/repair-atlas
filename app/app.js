@@ -374,7 +374,7 @@
     o.append(...[el('div', { className: 'step-card', tabIndex: -1 }, n.shots ? null : el('div', { className: 'show' + (goal ? ' two' : '') }, el('div', { className: 'pic', ariaHidden: 'true' }, el('template', { innerHTML: X.draw(n.pic, d[0]) }).content.firstChild), goal ? el('div', { className: 'pic goal', ariaHidden: 'true' }, shot(st.cat, st.id, true), el('b', { textContent: t('done') })) : null),
         el('div', {}, el('p', { className: 'count' }, g[n.kind](st.trail.length + 1)), el('ul', { className: 'spots' }, ...[shownAt() !== n.part && el('li', { className: 'saw' }, seenAs(), el('b', {}, circle(no(shownAt())), pn(shownAt()))), el('li', {}, g.now, el('b', {}, circle(no(n.part)), pn(n.part)))].filter(Boolean)), marked('p', 'head', d[0]), rows(G.cut(d[1])))),
       el('div', { className: 'chips act pickone' + (n.shots ? ' shots' : '') }, ...n.to.map(a => { const b = btn(a[1 + li()], pick(a)); if (n.shots) b.prepend(drawn(X.draw(n.shots[a[0]], ''), 'shot')); return b; }), el('p', { className: 'short', textContent: t('legal2') })),
-      F.canSkip(n) ? btn(F.SKIP[1 + li()], pick([...F.SKIP, n.to.find(a => a[3] !== 'solved')[3]]), 'text skip') : null,
+      F.canSkip(n) ? btn(F.SKIP[1 + li()], pick(F.answer(n, 'skip')), 'text skip') : null,
       // Why this part, though the problem shows somewhere else.
       el('p', { className: 'soft why-here' }, el('b', { textContent: g.why }), ...why.flatMap(x => [x.text[li()] + (st.lang === 'zh' ? '（' : ' ('), el('a', { href: S[x.src][1], target: '_blank', rel: 'noopener', textContent: S[x.src][0] + (x.page ? g.page(x.page) : '') }), x.general && st.cat === 'car' ? V.T[st.lang].general : '', st.lang === 'zh' ? '）' : ') '])),
       // Say so when the reason does not come from this model's own maker.
