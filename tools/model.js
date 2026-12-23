@@ -4,6 +4,7 @@
 const T = require('../app/trace.js'), N = require('../app/named.js'), L = require('../app/looks.js'), D = require('../app/decide.js');
 const A = require('../app/pod-models.js'), C = require('../app/cars-models.js'); require('../app/auto-pics.js'); require('../app/pod-pics.js');
 const W = { semi: require('../app/works.js'), bean: require('../app/auto-works.js'), pod: require('../app/pod-works.js'), car: require('../app/cars-works.js') };
+const REG = require('./figures.json').cars;
 const KIND = m => m.body ? m.ev ? 'ev' : m.hev ? 'hev' : 'gas' : m.pod ? 'pod' : m.bean ? 'bean' : 'semi', isCar = m => !!m.body, api = m => isCar(m) ? C : A;
 const ALL = [...A.MODELS, ...C.MODELS], two = v => Array.isArray(v) && v.length === 2 && v.every(s => typeof s === 'string' && s.trim());
 // The guided checks that every other model of the same kind has: a new one is held to the same list.
@@ -31,6 +32,7 @@ function check(m) {
     { what: 'guided checks without a fault', file: list('app/', 'flows.js'), missing: guided.flatMap(id => T.faults(a, m.id, id)).map(x => x.join(' ')) },
     { what: 'how it works, and what if', file: list('app/', 'works.js'), missing: (w => w.length ? w.filter(x => !W[cat === 'car' ? 'car' : k].faultsOf(m.id, x).length && !MEANT[m.id + '/' + x]) : ['none'])(W[cat === 'car' ? 'car' : k].modesOf(m.id)) },
     { what: 'warranty for "Repair or replace?"', file: 'app/decide.js', missing: isCar(m) || D.BRAND[m.brand] || MEANT[m.id + '/warranty'] ? [] : [m.brand] },
+    { what: 'key figures found in their source, with page and date', file: 'tools/figures.json', missing: isCar(m) ? C.FIGURES.filter(f => m[f] && !(REG[m.id] || {})[f] && /\d+ (miles|qt|lb)|minute|CR\d|DOT|cool/.test(m[f][1])) : [] },
     { what: 'a picture for every problem', file: 'app/looks.js', soft: 1, missing: kb.filter(e => !L.look(cat, e.id)).map(e => e.id) },
     { what: 'figures the sources give', file: list('app/', 'models.js'), soft: 1, missing: FIGURES[cat === 'car' ? 'car' : k].filter(x => m[x] == null && !(m.ev && ['oil', 'cool'].includes(x))) }
   ];

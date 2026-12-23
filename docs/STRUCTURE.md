@@ -35,6 +35,12 @@ Three things are kept apart and never mixed: what the reader saw, what a source 
 
 A source is `[title, https address]`. Each link in `relations.js` names the source and its page, and the day the two were compared. `general` marks advice that is not from this model's maker, and the page says so. A figure nobody could find is `null` and shows as "not in the sources". It is never guessed.
 
+The key figures of the cars (oil, wheel nut torque, the note on tightening, the wait after a cold start, key battery, coolant, brake fluid) are listed in `tools/figures.json` with their source, page and the day they were compared. `online` means read on the maker's site, with no saved copy.
+
+`node tools/source.js camry` shows them for one model. `node tools/source.js --hit <source>` lists everything that rests on a source, and `--hit camry/lug` everything that uses one figure.
+
+When a source is withdrawn, or two sources disagree, write it in `app/held.js`. The figure is then shown as "not in the sources", answers and checks that rest on it alone fall back to the general version or disappear, and nothing else changes. Take the line out once a new source is found. `tests/held.test.js` tries this for every source and every figure.
+
 ## A model
 
 `node tools/model.js <id>` checks all of this and names the file for whatever is missing. The tests refuse a model that is not finished.
@@ -54,4 +60,7 @@ When a machine rightly lacks something, such as a brewer that owners cannot remo
 1. Save its manual in the private library and note the page for each statement.
 2. Add its line to the models file of its kind: `models.js` (with a portafilter), `auto-models.js` (fully automatic), `pod-models.js` (pods) or `cars-models.js`.
 3. Run `node tools/model.js <id>` and work through what it lists, until every line says `ok`.
-4. Run `node tools/coverage.js --write`, then the tests, and open the pull request.
+4. Compare its key figures with the manual and add them to `tools/figures.json`.
+5. Run `node tools/coverage.js --write`, then the tests, and open the pull request.
+
+A model of a known kind needs data only. `node tools/replay.js sentra` proves it: in a copy of the site it takes one model out completely, puts its data back file by file, and compares the result with the original. `tests/replay.test.js` does this for one car and one coffee machine. If adding a model means changing page logic, that is a gap in the framework, not a job for that model.

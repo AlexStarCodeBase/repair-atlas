@@ -51,7 +51,7 @@ ok(F.flowOf('nosuch', 'noflow') === null && F.flowOf('silvia', 'nosuch') === nul
     if (ev) for (const p of ['steering', 'heater', 'alllights', 'wiperdead', 'beep']) ok(!/发动机|熄火|怠速|\bengine\b|\bidling\b/.test(JSON.stringify(F.flowOf(m, p).nodes)), m, p, 'engine advice on an electric car');
   }
   for (const { id: m } of [...COFFEE.MODELS, { id: '' }]) ok(both(m, 'trip', 'when', 'trip') && end(m, 'trip', [['when', 'no'], ['share', 'no']]) === 'trip', m, 'a breaker that trips');
-  for (const { id: m } of COFFEE.SEMI) { const g = F.flowOf(m, 'groupdrip'); ok(both(m, 'groupdrip', 'burst', 'hand') && /停/.test(F.facts(g, [['burst', 'yes']], 0).maybe) && !g.nodes.lime === !COFFEE.modelOf(m).home, m, 'pressure left in the group, or descaling'); }
+  for (const { id: m } of COFFEE.SEMI) { const g = F.flowOf(m, 'groupdrip'); ok(both(m, 'groupdrip', 'burst', 'hand') && /停/.test(F.facts(g, [['burst', 'yes']], 0).maybe) && !g.nodes.lime === !(COFFEE.modelOf(m).home && m !== 'anna'), m, 'pressure left in the group, or descaling'); }
 }
 // A car is never explained with a drawing of a coffee machine.
 for (const [k, f] of [...Object.entries(F.FLOWS), ...Object.entries(F.COMMON).map(([id, f]) => ['/' + id, f])]) { const [m, id] = k.split('/'); if (m ? CAR.modelOf(m) : CAR.KB.some(e => e.id === id)) for (const [n, x] of Object.entries(f.nodes)) for (const pic of [x.pic, ...Object.values(x.shots || {})]) ok(!/^(off|lock|switch|reset|tank.*|basket|gasket|group.*|seat|knob|knoboff|purge|strip|cold|descale)$/.test(pic), k, n, 'coffee drawing on a car', pic); }

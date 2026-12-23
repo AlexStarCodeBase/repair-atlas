@@ -142,7 +142,7 @@
   for (const [id, [manual, o]] of Object.entries(MACHINES)) {
     const says = link => !!LINKS[link] && [].concat(manual).some(m => LINKS[link].at[m]), first = (...links) => links.find(says);
     Object.assign(o, { says, fine: first('noflow.coffee', 'noflow.grind', 'noflow.fine'), much: first('noflow.coffee', 'noflow.full', 'noflow.grind') || 'brew.much', holes: first('noflow.coffee', 'noflow.basket', 'noflow.dirt', 'brew.clog'), oils: first('noflow.oils', 'noflow.foil') });
-    const cold = F.flowOf(id, 'noheat').nodes, kb = A.kbFor(id);
+    const cold = F.FLOWS[id + '/noheat'].nodes, kb = A.kbFor(id);
     Object.assign(o, { ready: cold.wait, scale: !!cold.scale, auto: ['bes500', 'bes880'].includes(id), mill: A.partsOf(A.modelOf(id)).includes('grinder'), entry: kb.some(e => e.id === 'grindnoise') });
     F.add({ [id + '/lukewarm']: [manual, mild(o)], [id + '/noise']: [manual, loud(o)] });
     F.add({ [id + '/fast']: [manual, fast(o)], [id + '/slow']: [manual, slow(o)], [id + '/taste']: [manual, taste(o)] });

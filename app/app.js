@@ -364,7 +364,7 @@
     const w = F.walk(f, st.trail); st.trail = w.trail;
     const n = f.nodes[w.at], d = n[st.lang], g = t('guide'), S = A().S, why = F.whyOf(f, w.at), list = n.list && KB().find(e => e.id === n.list);
     const HALT = { stop: 'wet', trip: 'trip', tow: 'tow', gas: 'fuel', danger: null };
-    const pick = a => a[3] in HALT ? () => { if (take()) showStop(); else { st.trail = [...st.trail, [w.at, a[0]]]; halt(st.cat, HALT[a[3]]); showStop(); } } : a[3].startsWith('goto:') ? () => { openEntry(a[3].slice(5)); const s = document.querySelector('.step-card'); s && s.focus({ preventScroll: true }); } : go(() => { keepView(st.trail.length + 1); st.trail = [...st.trail, [w.at, a[0]]]; if (['solved', 'hand'].includes(a[3])) st.view = a[3]; });
+    const pick = b => pickTo([b[0], b[1], b[2], there(b[3])]), pickTo = a => a[3] in HALT ? () => { if (take()) showStop(); else { st.trail = [...st.trail, [w.at, a[0]]]; halt(st.cat, HALT[a[3]]); showStop(); } } : a[3].startsWith('goto:') ? () => { openEntry(a[3].slice(5)); const s = document.querySelector('.step-card'); s && s.focus({ preventScroll: true }); } : go(() => { keepView(st.trail.length + 1); st.trail = [...st.trail, [w.at, a[0]]]; if (['solved', 'hand'].includes(a[3])) st.view = a[3]; });
     const goal = n.kind === 'do' && L.look(st.cat, seen(st.cat, st.id), true);
     o.append(...[el('div', { className: 'step-card', tabIndex: -1 }, n.shots ? null : el('div', { className: 'show' + (goal ? ' two' : '') }, el('div', { className: 'pic', ariaHidden: 'true' }, el('template', { innerHTML: X.draw(n.pic, d[0]) }).content.firstChild), goal ? el('div', { className: 'pic goal', ariaHidden: 'true' }, shot(st.cat, st.id, true), el('b', { textContent: t('done') })) : null),
         el('div', {}, el('p', { className: 'count' }, g[n.kind](st.trail.length + 1)), el('ul', { className: 'spots' }, ...[shownAt() !== n.part && el('li', { className: 'saw' }, seenAs(), el('b', {}, circle(no(shownAt())), pn(shownAt()))), el('li', {}, g.now, el('b', {}, circle(no(n.part)), pn(n.part)))].filter(Boolean)), marked('p', 'head', d[0]), rows(G.cut(d[1])))),
@@ -378,11 +378,13 @@
       st.trail.length ? answers(f, go) : null,
       el('div', { className: 'chips' }, st.trail.length ? btn(g.back, back, 'text') : null, st.trail.length ? btn(g.over, go(() => { st.trail = []; }), 'text') : null, howBtn()),
       addBox(),
-      list ? el('details', { className: 'all rest', open: true }, el('summary', { textContent: list[st.lang][0] }), risks(list, entry()), el('ol', {}, ...(n.steps || list.zh[2].map((_, i) => i)).map((k, i) => el('li', {}, el('b', { textContent: i + 1 }), draws(list.zh[2][k], list.id), el('span', { textContent: list[st.lang][2][k] }))))) : null,
+      list ? el('details', { className: 'all rest', open: true }, el('summary', { textContent: list[st.lang][0] }), risks(list, entry()), el('ol', {}, ...(!list.fell && n.steps || list.zh[2].map((_, i) => i)).map((k, i) => el('li', {}, el('b', { textContent: i + 1 }), draws(list.zh[2][k], list.id), el('span', { textContent: list[st.lang][2][k] }))))) : null,
       glossary(L.words(st.cat, [...d, ...(list ? list[st.lang][2] : [])].join(' '), li(), mod() && kindOf(mod())))].filter(Boolean));
   }
   // In words, where an answer leads: the next place to look, or the end it reaches.
-  const leads = (f, to) => { const w = t('x'), n = f.nodes[to]; return n ? w.go + (st.lang === 'zh' ? '' : ' ') + pn(n.part) : to.startsWith('goto:') ? t('goto') + KB().find(e => e.id === to.slice(5))[st.lang][0] : w.to[to]; };
+  // An answer whose sources were withdrawn (held.js) is gone. A check that pointed to it then ends at "get help".
+  const there = to => to.startsWith('goto:') && !KB().some(e => e.id === to.slice(5)) ? 'hand' : to;
+  const leads = (f, at) => { const to = there(at); const w = t('x'), n = f.nodes[to]; return n ? w.go + (st.lang === 'zh' ? '' : ' ') + pn(n.part) : to.startsWith('goto:') ? t('goto') + KB().find(e => e.id === to.slice(5))[st.lang][0] : w.to[to]; };
   // Every answer given so far. Changing one drops that answer and all that rested on it.
   function answers(f, go) {
     const w = t('x'), given = F.walk(f, st.trail).trail;

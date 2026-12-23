@@ -220,7 +220,8 @@
         ['Backflush the group head', 'A blind basket, the one without holes, and espresso machine cleaner push coffee oils out of the group. The water is hot, so go slowly.', ['With no portafilter on, run a little water with the coffee switch, then switch it off.', 'Brush the gasket inside the group head clean. The manual says not to brush the shower screen.', 'Fit the blind basket, add the cleaner and lock the portafilter in.', 'Switch the coffee switch on for 5 seconds, then off for 10. Repeat until the water in the drip tray is clear.', 'Take the portafilter and blind basket off, rinse them, refit them and do the same a few times with water only.', 'Empty the drip tray and wash the coffee basket in hot water.']], { hot: 1 }),
       E('buttons', 'silvia', ['两个指示灯怎么看', 'Silvia 只有两个灯。', ['绿灯：已通电。', '橙灯：锅炉正在加热。灭了表示到温度了，之后会时亮时灭，属正常。', '绿灯不亮：检查总开关、插头和水箱。', '绿灯亮、橙灯一直不亮而且水是凉的，看“Silvia 不加热”。']],
         ['What the two lights mean', 'Silvia has only two lights.', ['Green: power is on.', 'Orange: the boiler is heating. It goes off at temperature and cycles on and off, which is normal.', 'Green off: check the main switch, plug and tank.', 'Green on, orange never on and water cold: see "Silvia does not heat".']])] },
-    { id: 'anna', brand: 'Lelit', name: 'Anna', code: 'PL41TEM', heat: 'single', pf: '57 mm', tank: '2.7 L', grinder: 0, gauge: 1, steam: 'knob', valve: true, ctl: 'pid', specs: ['anna', 'annaspec'], home: 1, kb: [
+    { id: 'anna', brand: 'Lelit', name: 'Anna', code: 'PL41TEM', heat: 'single', pf: '57 mm', tank: '2.7 L', grinder: 0, gauge: 1, steam: 'knob', valve: true, ctl: 'pid', specs: ['anna', 'annaspec'], home: 1, dealerscale: 1,   // its maker names no home descaling steps
+      kb: [
       E('gasketleak', 'anna', ['手柄周围漏水', '常见原因是手柄没装到位、粉太多，或边缘有咖啡渣。', ['取下手柄重新装，转到位锁紧。', '减少一点粉量再试。', '擦净粉碗边缘和密封圈上的咖啡渣。', '仍然漏，密封圈可能磨损了，联系 Lelit 维修点更换。']],
         ['Leaking around the portafilter', 'Usually the portafilter is not seated, the basket is overfilled, or there is coffee on the rim.', ['Take the portafilter out, refit it and turn it until it locks.', 'Try slightly less coffee.', 'Wipe coffee off the basket rim and the gasket.', 'Still leaking: the gasket may be worn. Have a Lelit service centre replace it.']], { hot: 1 }),
       brushed('anna', ['再用湿布擦净，然后用盲碗反冲一次。', '仍然堵，联系 Lelit 维修点，不要自己拆。'], ['Wipe with a damp cloth, then backflush once with the blind basket.', 'Still blocked: contact a Lelit service centre rather than taking it apart.']),
@@ -292,6 +293,11 @@
       E('stops', 'kes6551', ['用着用着停了', '多半是过热或过载保护。', ['磨豆灯快闪：停 10 分钟。所有灯常亮：放凉 5 分钟。', '所有灯都闪：拔电，放凉 10 分钟。', '磨豆机卡住时，拔电后清掉硬物。', '反复出现，联系 KitchenAid 客服。']],
         ['Stops partway through', 'This is usually overheat or overload protection.', ['Grinder light flashes fast: wait 10 minutes. All lights on: cool for 5 minutes.', 'All lights flashing: unplug and cool for 10 minutes.', 'If the grinder has jammed, unplug and remove the hard object.', 'If it keeps happening, contact KitchenAid.']], { elec: 1 })] }
   ];
+  // Sources that were withdrawn and figures that are held back (held.js) go before any answer is built from them.
+  const H = typeof module !== 'undefined' ? require('./held.js') : root.AtlasHeld;
+  const EVERY = KB.slice();   // an answer of a model's own still takes its words and parts from the general one
+  for (let i = KB.length; i--;) if (H.keeps(KB[i])) KB[i].src = H.left(KB[i].src); else KB.splice(i, 1);
+  for (const m of M) { m.kb = m.kb.filter(e => H.keeps(e, true)); for (const k of ['tank', 'pf']) if (m[k] && !H.shows(m.id, k, m.specs)) m[k] = null; m.specs = H.left(m.specs); }
   M.forEach(m => { m.full = m.brand + ' ' + m.name + (m.code && m.code !== m.name && !m.name.includes(m.code) ? ' ' + m.code : ''); });
 
   // Which parts to draw and offer. Unknown parts are left out rather than guessed.
@@ -308,7 +314,7 @@
     if (m.boilerGauge) t = t.replace('，再看压力表', '，再计时对比').replace(', then watch the gauge', ', then time the shot');
     if (m.steam !== 'knob') t = t.replace('打开蒸汽旋钮或热水出口', '打开蒸汽或热水').replace('Open the steam knob or hot water outlet', 'Turn on steam or hot water').replace('确认旋钮已完全关紧，但不要用力过猛。', '确认蒸汽已经完全关闭。').replace('Check that the knob is fully closed, without forcing it.', 'Check that steam is fully off.').replace('after the knob is closed', 'after steam is off');
     if (m.steamGauge) t = t.replace('等蒸汽指示灯显示就绪。', '等蒸汽压力表升到平时的位置。').replace('Wait for the steam-ready light.', 'Wait until the steam gauge climbs to its usual reading.');
-    if (m.id === 'anna' && /除垢一次|descale once/i.test(t)) return zh ? '一直滴的话可能有水垢。怎么除垢先问 Lelit 经销商或维修点。' : 'If it is constant, scale is possible. Ask a Lelit dealer or service centre how to descale it.';
+    if (m.dealerscale && /除垢一次|descale once/i.test(t)) return zh ? '一直滴的话可能有水垢。怎么除垢先问 Lelit 经销商或维修点。' : 'If it is constant, scale is possible. Ask a Lelit dealer or service centre how to descale it.';
     if (m.heat !== 'single') t = t.replace('单锅炉机器从冲煮温度升到蒸汽温度需要时间。', '').replace(' A single-boiler machine needs time to climb from brew to steam temperature.', '');
     if (['hx', 'dual', 'single'].includes(m.heat) === false) t = t.replace('或锅炉还没到蒸汽温度', '或还没到蒸汽温度').replace('a boiler that has not reached steam temperature', 'the heater has not reached steam temperature').replace('，锅炉可能裂了', '，内部可能裂了').replace('because the boiler may have cracked', 'because something inside may have cracked').replace('，锅炉和温控部分不要自己拆', '，加热和温控部分不要自己拆').replace('the boiler area', 'the heater area');
     if (m.home) t = t.replace('，而且手册允许自行除垢', '').replace('手册允许自行除垢的话，除垢一次', '该除垢了就除垢一次').replace(' and your manual allows it at home', '').replace(' and your manual allows home descaling', '').replace('If your manual allows home descaling, descale once', 'If descaling is due, descale once');
@@ -327,15 +333,16 @@
     const m = M.find(x => x.id === id); if (!m) return KB;
     if (cache[id]) return cache[id];
     const has = partsOf(m), own = new Map(m.kb.map(e => [e.id, e])), out = [];
-    for (const e of KB) {
+    for (const e of EVERY) {
       const o = own.get(e.id);
       if (o) { own.delete(e.id); out.push(Object.assign({}, e, { hot: 0, elec: e.elec, pro: 0 }, o, { kw: e.kw + (o.kw ? '|' + o.kw : ''), own: 1 })); continue; }
+      if (!H.keeps(e)) continue;
       const f = L => { const d = e[L ? 'en' : 'zh'], list = d[2].map(s => fit(s, m, L)).filter(Boolean); return [fit(d[0], m, L) && d[0], fit(d[1], m, L), list.filter((s, i) => list.indexOf(s) === i)]; };
       const lever = e.id === 'slip' && m.valve === 'lever', add = (d, s) => [d[0], d[1], d[2].map((x, i) => i ? x : s)];   // on these the pressure only drops once the lever is down
-      out.push(Object.assign({}, e, { zh: lever ? add(f(0), '不要伸手去扶或拧手柄。脸和手离远，马上关机，够不到开关就拔电。能安全够到拨杆，就把它完全放到底，压力才会放掉。') : f(0), en: lever ? add(f(1), 'Do not hold or tighten the handle. Keep your face and hands away and switch off at once, or unplug if you cannot reach the switch. If you can reach the lever safely, lower it fully so the pressure can drop.') : f(1) }, e.id === 'slip' && HOLD[id] ? { src: [HOLD[id], ...e.src] } : {}));
+      out.push(Object.assign({}, e, { zh: lever ? add(f(0), '不要伸手去扶或拧手柄。脸和手离远，马上关机，够不到开关就拔电。能安全够到拨杆，就把它完全放到底，压力才会放掉。') : f(0), en: lever ? add(f(1), 'Do not hold or tighten the handle. Keep your face and hands away and switch off at once, or unplug if you cannot reach the switch. If you can reach the lever safely, lower it fully so the pressure can drop.') : f(1) }, e.id === 'slip' && HOLD[id] && !H.WITHDRAWN.has(HOLD[id]) ? { src: [HOLD[id], ...e.src] } : {}));
     }
     own.forEach(e => out.push(Object.assign({}, e, { own: 1 })));
-    const light = out.find(e => e.id === 'buttons'); if (light.own) light.kw += '|指示灯|灯+闪|灯+意思|灯+亮|屏幕|light+mean|light+flash|lights+on|message+screen';
+    const light = out.find(e => e.id === 'buttons'); if (light && light.own) light.kw += '|指示灯|灯+闪|灯+意思|灯+亮|屏幕|light+mean|light+flash|lights+on|message+screen';
     out.forEach(e => { e.parts = e.parts.filter(p => has.includes(p)); if (!e.parts.length) e.parts = ['group']; e.keys = e.kw.split('|'); });
     return cache[id] = out;
   }

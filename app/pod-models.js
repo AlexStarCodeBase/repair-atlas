@@ -279,7 +279,8 @@
   const partsFor = m => LIST.filter(p => !m.lacks.includes(p)), GUIDED = A.answersOf({ M, V, KIND: 'pod', PART1, ANSWERS, JOBS, KEYS });
 
   // Added on top of auto-models.js in the same way: an answer for a pod machine, everything else is passed on.
-  const { partsOf, kbFor, systemsOf, misfit, modelOf } = A, pod = id => M.find(m => m.id === id), trip = Object.assign({}, A.kbFor('e8').find(e => e.id === 'trip'), { parts: ['power', 'boiler'] });
+  const { partsOf, kbFor, systemsOf, misfit, modelOf } = A, pod = id => M.find(m => m.id === id), trip = A.kbFor('e8').find(e => e.id === 'trip');
+  const H = node ? require('./held.js') : root.AtlasHeld; A.hold(M);
   const POD = /胶囊|\bk-?cups?\b|\bkeurig\b|\bnespresso\b|\bvertuo\b|\bcoffee pods?\b|\bcapsules?\b|\bpod (coffee|machine|holder)/i;
   const OTHER = /手柄|粉碗|压粉|粉饼|冲煮头|分水网|磨豆|咖啡豆|冲泡组件|渣盒|\bporta ?filters?\b|\btamp(er|ing)?\b|\bgroup ?head\b|\bshower screen\b|\bfilter basket\b|\bgrinder\b|\bbrew(ing)? group\b|\bcoffee beans\b/i, MILK = /奶泡|打奶|牛奶|蒸汽(棒|管)|\bfroth|\bmilk\b|\bsteam wand\b|\bcappuccino\b|\blatte\b/i;
   // How people say it, for answers every pod machine has.
@@ -288,7 +289,7 @@
   Object.assign(A, {
     PODS: { GUIDED, V }, MODELS: A.MODELS.concat(M), modelOf: id => pod(id) || modelOf(id), partsOf: m => m && m.pod ? partsFor(m) : partsOf(m),
     systemsOf: m => m && m.pod ? SYSTEMS.map(s => Object.assign({}, s, { parts: s.parts.filter(p => !m.lacks.includes(p)) })) : systemsOf(m),
-    kbFor: id => { const m = pod(id); return m ? m.all || (m.all = [...m.kb.map(more), trip]) : kbFor(id); },
+    kbFor: id => { const m = pod(id); return m ? m.all || (m.all = [...m.kb.filter(e => H.keeps(e, true)).map(more), trip].filter(Boolean)) : kbFor(id); },
     misfit(q, id) {
       const m = pod(id), first = m ? ['pnocoffee', 'pweak', 'pstuck', 'pclean'] : [];
       if (m) return OTHER.test(q) ? [m.full + ' 是胶囊机，没有这个零件', 'The ' + m.full + ' uses pods and has no such part', '胶囊机不磨豆，也没有手柄。咖啡装在胶囊里，机器把它刺破再冲水。如果是另一台咖啡机，请换型号。', 'A pod machine has no grinder and no portafilter. The coffee is in the pod, which the machine pierces and flushes with water. If you mean another coffee machine, change the model.', first, A.sureHandle.test(q)]
