@@ -636,7 +636,9 @@
   for (const id of [...Object.keys(engine), ...EVS]) F.add({ [id + '/acwarm']: [MAN(id), fit(id, acool({ ev: !engine[id], recirc: says('cool.fast', id), cold: says('cool.cold', id), gas: says('cool.amount', id) && 'cool.amount', quit: id === 'tiguan', mode: id === 'r1s' && 'cool.mode' }))] });
   // The key does nothing: every car. Starting without the fob is worded as in "will not start".
   const SHOP = ['corolla', 'rx350', 'tacoma', 'outback', 'glc', 'camryh', 'prius', 'bz4x'], PRO = ['ram1500', 'tiguan'], STEPS = { cayenne: [3, 4, 5], crv: [3, 4, 5] };
-  for (const id of [...Object.keys(engine), ...EVS.slice(2)]) F.add({ [id + '/key']: [MAN(id), fob({ start: F.FLOWS[id + '/nostart'].nodes.key, pro: PRO.includes(id), shop: SHOP.includes(id), steps: STEPS[id] || [2, 3, 4], alarm: says('fob.alarm', id) })] });
+  // These two open with a card or a phone and have a check of their own below.
+  const CARD = ['modely', 'r1s'];
+  for (const id of [...Object.keys(engine), ...EVS.filter(id => !CARD.includes(id))]) F.add({ [id + '/key']: [MAN(id), fob({ start: F.FLOWS[id + '/nostart'].nodes.key, pro: PRO.includes(id), shop: SHOP.includes(id), steps: STEPS[id] || [2, 3, 4], alarm: says('fob.alarm', id) })] });
   F.add({
     'modely/key': ['modely', evkey({ steps: [2, 3], card: ['把钥匙卡贴在驾驶侧前后门之间的立柱上，停一两秒。', '感应处大约在立柱从下往上三分之一的高度。', 'Hold the key card against the pillar between the driver\'s door and the rear door for a second or two.', 'The reader is about one third of the way up the pillar.'],
       phone: ['看手机还有没有电。打开蓝牙和 Tesla App，再试一次。', '很多手机电量低时会自动关掉蓝牙。让 App 留在后台，不要划掉。', 'Check that the phone has charge. Turn Bluetooth on, open the Tesla app and try again.', 'Many phones switch Bluetooth off when they run low. Leave the app running in the background.'] })],

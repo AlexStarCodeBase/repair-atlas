@@ -20,7 +20,7 @@
     const cyl = (r1, r2, h, n = 36, open = false) => new THREE.CylinderGeometry(r1, r2, h, n, 1, open), cone = (r, h) => new THREE.ConeGeometry(r, h, 20), half = r => new THREE.SphereGeometry(r, 32, 16, 0, Math.PI * 2, H, H);
     const tube = (pts, r) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))), 40, r, 10);
     // W wide, deep to -B at the back and +F at the front, T tall. The head hangs over the mug from y = L up.
-    const [W, B, F, T, L] = { k: m.tank ? [11.5, 14, 13, 29, 19] : m.id === 'kslim' ? [12, 18, 14, 30, 19.5] : [16, 14, 15, 31, 20], v: [14.5, 17, 15, 28, 17], o: [8.8, 16, 14, 20.5, 12] }[m.kind], x1 = W / 2, side = ['kselect', 'kelite', 'ksupremeplus'].includes(m.id), top = F - 6.4;
+    const [W, B, F, T, L] = { k: m.tank ? [11.5, 14, 13, 29, 19] : m.slim ? [12, 18, 14, 30, 19.5] : [16, 14, 15, 31, 20], v: [14.5, 17, 15, 28, 17], o: [8.8, 16, 14, 20.5, 12] }[m.kind], x1 = W / 2, side = !!m.side, top = F - 6.4;
     let g;
 
     // Housing: open on the right, so the inside can be seen
@@ -76,8 +76,8 @@
     const key = (x, y, z, r = .75, rx = H, on) => add(g, cyl(r, r, .5, 28), on ? M(0xffc65a, 0, .4, { emissive: 0xffa520, emissiveIntensity: .9 }) : M(0xf7f1e4, .1, .4), x, y, z, rx);
     if (m.kind === 'k') {
       const y = L + 3; add(g, box(W, 4.8, 1, .5), red(), 0, y, F);
-      if (m.id === 'ksupremeplus') { add(g, box(8.4, 3.4, .4, .3), dark(), 0, y, F + .5); add(g, box(7.6, 2.6, .1, .15), M(0x9fe3ea, 0, .4, { emissive: 0x2aa7b5, emissiveIntensity: .5 }), 0, y, F + .74); for (const s of [-1, 1]) key(s * 5.9, y, F + .6); }
-      else { const n = { mini: 2, plus: 3, slim: 4, select: 5, elite: 6 }[m.fam], d = Math.min(2.6, (W - 3) / (n - 1)); for (let i = 0; i < n; i++) key((i - (n - 1) / 2) * d, y - .4, F + .6, .85, H, i === n - 1); }
+      if (m.screen) { add(g, box(8.4, 3.4, .4, .3), dark(), 0, y, F + .5); add(g, box(7.6, 2.6, .1, .15), M(0x9fe3ea, 0, .4, { emissive: 0x2aa7b5, emissiveIntensity: .5 }), 0, y, F + .74); for (const s of [-1, 1]) key(s * 5.9, y, F + .6); }
+      else { const n = m.keys || 4, d = Math.min(2.6, (W - 3) / (n - 1)); for (let i = 0; i < n; i++) key((i - (n - 1) / 2) * d, y - .4, F + .6, .85, H, i === n - 1); }
     } else if (m.kind === 'v') { add(g, cyl(1.7, 1.7, .5, 36), red(), 0, 26.6, 13.1, H); key(0, 26.6, 13.5, 1.1, H, true); }
     else { add(g, box(6.4, .7, 3.6, .3), red(), 0, T + .3, -8); key(-1.5, T + .8, -8, 1, 0, true); key(1.5, T + .8, -8, 1.3, 0); }
 

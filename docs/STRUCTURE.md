@@ -63,4 +63,4 @@ When a machine rightly lacks something, such as a brewer that owners cannot remo
 4. Compare its key figures with the manual and add them to `tools/figures.json`.
 5. Run `node tools/coverage.js --write`, then the tests, and open the pull request.
 
-A model of a known kind needs data only. `node tools/replay.js sentra` proves it: in a copy of the site it takes one model out completely, puts its data back file by file, and compares the result with the original. `tests/replay.test.js` does this for one car and one coffee machine. If adding a model means changing page logic, that is a gap in the framework, not a job for that model.
+A model of a known kind needs data only. `node tools/replay.js sentra` proves it: in a copy of the site it takes one model out completely, puts its data back file by file, and compares the result with the original. `tests/replay.test.js` does this for one model of each kind: a gasoline car, an electric car, a machine with a portafilter, a fully automatic one and a pod machine. The same command works for every other model. If adding a model means changing page logic, that is a gap in the framework, not a job for that model.

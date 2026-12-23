@@ -133,7 +133,7 @@
   function halt(from, kind) { const log = st.id && inStep() ? { text: record(true), lang: st.lang } : null; stopWeb(); Object.assign(st, { view: 'danger', from, kind, log, hits: [], alt: null, id: null, wary: false, misfit: null }, fresh()); }
   const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props || {}); n.append(...kids.filter(k => k != null)); return n; };
   const no = id => partsOf(mod()).indexOf(id) + 1, circle = n => el('span', { className: 'no', textContent: n || '–', ariaHidden: 'true' }), inStep = () => ['entry', 'solved', 'hand'].includes(st.view), narrow = matchMedia('(max-width:980px)'), low = matchMedia('(max-width:980px),(max-height:900px)'); // low: the cause goes below the step, so the step itself is in sight
-  const G = window.AtlasSteps, X = window.AtlasPics, F = window.AtlasFlows, L = window.AtlasLooks, flow = () => st.id ? F.flowOf(st.model, st.id) : null, guided = () => inStep() && flow();
+  const G = window.AtlasSteps, X = window.AtlasPics, F = window.AtlasFlows, L = window.AtlasLooks, flow = () => st.id ? F.flowOf(st.model, st.id, st.cat) : null, guided = () => inStep() && flow();
   // In a guided check two places matter: where the problem shows (what the reader picked, or else the place the symptom is about) and
   // the part being checked now. They are kept apart because the first is seldom the cause.
   const shownAt = () => { const f = guided(); return f ? st.spot || f.seen[0] : null; }, seenAs = () => st.spot ? t('guide').seen : flow().seen[1 + li()];
@@ -259,7 +259,7 @@
     // A match by meaning only, or a guess: three at most, so there is one short choice to make.
     if (st.view === 'guess' || st.view === 'choose' && st.loose) st.hits = st.hits.slice(0, 3);
     // Several answers fit the same words, and the first question of one of them is what tells them apart: ask that instead of showing a row of look-alikes.
-    const lead = st.view === 'choose' && !st.loose && F.flowOf(st.model, st.hits[0]), said = id => M.shared(st.q, KB().find(e => e.id === id), A().PARTS);
+    const lead = st.view === 'choose' && !st.loose && F.flowOf(st.model, st.hits[0], st.cat), said = id => M.shared(st.q, KB().find(e => e.id === id), A().PARTS);
     if (lead && F.SORTS[st.hits[0]] && st.hits.slice(1).every(id => F.SORTS[st.hits[0]].includes(id) && said(id).every(w => said(st.hits[0]).includes(w)))) st.view = 'entry';
     st.untold = ['entry', 'choose'].includes(st.view) && !!st.q.trim() && (M.untold(st.q, r.hits.slice(0, 3).map(h => h.e)) || sensed(st.q));
     // A pedal and the car's speed in one question, or the words of an accident: close to a danger, so rule that out before opening an answer.
@@ -296,8 +296,8 @@
   // A machine with no pressure gauge is shown thin, fast coffee instead of a needle.
   const seen = (c, id) => c === 'coffee' && id === 'lowp' && c === st.cat && mod() && !partsOf(mod()).includes('gauge') ? 'fast' : c === 'car' && id === 'nostart' && c === st.cat && mod() && mod().ev ? 'evstart' : c === 'car' && id === 'nostart' && c === st.cat && mod() && mod().hev ? 'hevstart' : id;
   // Where a problem shows, never the part that is suspected: a car that will not start is not yet a battery problem.
-  const whereOf = (e, model = st.model, parts = partsOf(mod())) => { const f = F.flowOf(model, e.id), p = f && f.seen && f.seen[0]; return parts.includes(p) ? p : e.parts[0]; };
-  const listOf = (ids, open = openEntry, cls = '', why = false) => el('div', { className: 'pick ' + cls }, ...ids.map(id => { const e = KB().find(x => x.id === id); return el('button', { type: 'button', onclick: () => open(id) }, ...[shot(st.cat, id), el('span', { className: 'name', textContent: e[st.lang][0] }), why && el('span', { className: 'match' }, ...[(w => w.length ? t('x').word + w.join(st.lang === 'zh' ? '、' : ', ') : '')(M.shared(st.q, e, A().PARTS)), t('x')[st.model && (e.own || F.flowOf(st.model, id)) ? 'own' : 'general']].filter(Boolean).map(s => el('span', { textContent: s }))), el('span', { className: 'where' }, circle(no(whereOf(e))), pn(whereOf(e)))].filter(Boolean)); }));
+  const whereOf = (e, model = st.model, parts = partsOf(mod())) => { const f = F.flowOf(model, e.id, st.cat), p = f && f.seen && f.seen[0]; return parts.includes(p) ? p : e.parts[0]; };
+  const listOf = (ids, open = openEntry, cls = '', why = false) => el('div', { className: 'pick ' + cls }, ...ids.map(id => { const e = KB().find(x => x.id === id); return el('button', { type: 'button', onclick: () => open(id) }, ...[shot(st.cat, id), el('span', { className: 'name', textContent: e[st.lang][0] }), why && el('span', { className: 'match' }, ...[(w => w.length ? t('x').word + w.join(st.lang === 'zh' ? '、' : ', ') : '')(M.shared(st.q, e, A().PARTS)), t('x')[st.model && (e.own || F.flowOf(st.model, id, st.cat)) ? 'own' : 'general']].filter(Boolean).map(s => el('span', { textContent: s }))), el('span', { className: 'where' }, circle(no(whereOf(e))), pn(whereOf(e)))].filter(Boolean)); }));
   const searchLink = () => el('a', { href: 'https://www.google.com/search?q=' + encodeURIComponent((mod() ? mod().full + ' ' : '') + P().query[li()] + (st.part ? pn(st.part) + ' ' : '') + st.q), target: '_blank', rel: 'noopener', textContent: t('open') });
   // From a plain list of steps the reader only says "next", so the record keeps what each step they finished asked them to do and leaves out its guesses, its "if" sentences and the advice to call someone.
   // A step counts only when the reader moved on from it. Opening a later one from the row of steps says nothing about those in between.
@@ -315,7 +315,7 @@
     return [r[0], t('model') + c + (mod() ? mod().full : t('any')), r[2] + c + (safe(st.q.trim()) || x.e[st.lang][0]), ...(st.spot || !x.f ? [g[5] + c + pn(st.spot || st.part || x.e.parts[0])] : []), '', ...block(g[0], x.seen), ...block(x.f ? g[1] : w.went, x.tried), ...block(w.skipped, x.skipped), ...(x.maybe ? [g[2] + c + x.maybe] : []), ...block(g[6], st.notes.map(safe)),
       QV.T[st.lang].k.result + c + result, ...(danger ? [g[3] + c + w.halted] : st.view === 'hand' ? [g[3] + c + (x.skipped.length ? w.gap : g[4])] : []), '', t('src') + c + (x.f ? F.sourcesOf(x.f) : x.e.src).map(k => S[k][0]).join(st.lang === 'zh' ? '；' : '; '), w.checked + ' ' + A().CHECKED + ' · Repair Atlas ' + w.version + ' ' + VERSION].join('\n');
   }
-  const common = () => mod() && st.cat === 'coffee' ? [...new Set([...['noflow', 'gasketleak', 'under', 'steam', 'nopower', 'noheat', 'anocoffee', 'aweak', 'amilk', 'aleak', 'apower', 'alights', 'pnocoffee', 'ppartial', 'pwater', 'pgrounds', 'pleak', 'ppower', 'pcold'].filter(id => F.flowOf(st.model, id)), ...mod().kb.map(e => e.id)])] : P().first.filter(id => KB().some(e => e.id === id)).concat(['charging', 'range', 'screen'].filter(id => mod() && mod().ev && KB().some(e => e.id === id)));
+  const common = () => mod() && st.cat === 'coffee' ? [...new Set([...['noflow', 'gasketleak', 'under', 'steam', 'nopower', 'noheat', 'anocoffee', 'aweak', 'amilk', 'aleak', 'apower', 'alights', 'pnocoffee', 'ppartial', 'pwater', 'pgrounds', 'pleak', 'ppower', 'pcold'].filter(id => F.flowOf(st.model, id, st.cat)), ...mod().kb.map(e => e.id)])] : P().first.filter(id => KB().some(e => e.id === id)).concat(['charging', 'range', 'screen'].filter(id => mod() && mod().ev && KB().some(e => e.id === id)));
   const pic = (k, n) => { const s = svg(G.ICON[k], 24); s.setAttribute('width', n); s.setAttribute('height', n); s.setAttribute('stroke-width', n > 30 ? 1.6 : 1.9); return s; };
   // Amounts stand out so they can be found at a glance.
   function marked(tag, cls, s) {
@@ -433,7 +433,7 @@
   const saved = () => { try { const v = JSON.parse(localStorage.getItem(STORE)); return Array.isArray(v) ? v.filter(r => r && r.d && r.facts && PACKS[r.cat]) : []; } catch (x) { return []; } }, store = v => { try { localStorage.setItem(STORE, JSON.stringify(v.slice(0, 20))); return true; } catch (x) { return false; } };
   // What the reader did up to now, in the words of this language.
   function decideFacts(id, view, step, trail, notes, spot, q) {
-    const e = id && KB().find(x => x.id === id), f = e ? F.flowOf(st.model, id) : null, x = f ? F.facts(f, trail, li()) : null, line = ([a, b]) => a + ' ' + b, S = A().S;
+    const e = id && KB().find(x => x.id === id), f = e ? F.flowOf(st.model, id, st.cat) : null, x = f ? F.facts(f, trail, li()) : null, line = ([a, b]) => a + ' ' + b, S = A().S;
     const end = view === 'solved' ? st.outcome || 'unknown' : view === 'hand' ? 'still' : '', skips = x ? x.skipped : e ? left(e, view) : [];
     return { skipped: skips, result: end ? t('x').result[end] : '', stop: view === 'hand' ? skips.length ? t('x').gap : t('grec')[4] : '', checked: A().CHECKED, entry: !!e, pro: !!(e && e.pro), done: view === 'hand' && !skips.length, problem: q.trim(), where: spot ? pn(spot) : '', seen: [...(x ? x.seen.map(line) : []), ...notes], tried: x ? x.tried.map(line) : e ? went(e) : [], maybe: x && x.maybe || '', src: e ? (f ? F.sourcesOf(f) : e.src).map(k => S[k]) : [] };
   }
