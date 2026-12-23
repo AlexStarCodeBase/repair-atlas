@@ -12,7 +12,7 @@ const same = m => { const like = ALL.filter(x => x !== m && KIND(x) === KIND(m))
 // Gaps that are right for that machine, each with its reason. A gap without a reason here holds the model back.
 const MEANT = {
   'marax/wanddrip': 'its own manual gives other steps, so its plain list is kept',
-  'bianca/sensor': 'the same', 'kes6551/airlock': 'the same',
+  'bianca/sensor': 'the same', 'kes6551/airlock': 'the same', 'bes870/traywater': 'the same', 'e24/channel': 'the same',
   'e8/astuck': 'its brewer cannot be taken out by the owner', 'essenzamini/pgrounds': 'its manual says nothing about grounds in the cup',
   'ec9155/steam': 'its manual names no cause of weak steam that could be shown',
   'silvia/warranty': 'the maker publishes no terms for home machines, so the page sends the reader to the seller', 'go/warranty': 'the same'

@@ -77,8 +77,8 @@
       kinds: { coffee: '咖啡机', car: '汽车' }, kindl: '种类', jack: '千斤顶只能在平整坚硬的地面上用。不要钻到车下，车里不要留人。', jump: '接错线会产生火花、损坏车辆或伤人。不要在电瓶旁抽烟。', burn: '发动机热的时候，绝对不要打开水箱盖或副水箱盖。', coin: '纽扣电池被误吞会致命，请远离儿童。', oilw: '机油', lugw: '车轮螺母扭矩', coolw: '冷却液', brakew: '制动液', keyw: '钥匙电池', pressw: ['胎压', '看驾驶座门框标签'], basis: '数据来自哪一年的手册', other: '其他年份请以自己的手册为准',
       brand: '品牌', model: '型号', any: '通用（不限型号）', findm: '找品牌或型号', findno: '没有收录这个型号。可以选“通用”。', own: '按这个型号的资料整理', mixed: '按这个型号的资料整理；通用做法会注明', gen: '通用步骤，已按这台机器的结构调整', gen0: '通用步骤。选择品牌和型号，可以看到更准确的答案。', specs: '规格来源', unk: '资料未写明',
       legal: '这是一个维修知识库，由我们根据注明的来源整理，可能有错漏。仅供参考，不是专业维修建议。风险由你自行承担，在法律允许的范围内我们不承担责任。以你自己的手册为准，没有把握就找专业人员。', legal2: '仅供参考，我们不承担法律责任。',
-      x: { said: '你说的', edit: '修改', verify: '原来的问题还在吗？', verifyt: '按你现在看到的回答。', opts: { fixed: '已经好了', still: '还在', unknown: '还没确认' }, result: { fixed: '用户报告：已恢复正常', still: '用户报告：问题仍在', unknown: '未确认是否恢复' }, wait: '先记为“未确认”。这几天多看一眼原来的地方。', notyet: '还没好，继续查', later: '过几天再确认', sure: '已经好了', went: '走过的步骤（没有逐条确认结果）', skipped: '没做的检查', gap: '有检查没有做，问题也没有解决。', answers: n => `你的回答（${n}）`, change: '改', changeof: q => '改这一项：' + q, effect: '这个回答会决定什么', to: { solved: '看原来的问题还在不在', hand: '停下来，转给维修人员', stop: '马上停下，先处理触电危险', trip: '马上停下，这台机器先别用', tow: '不要再开，叫拖车', danger: '马上停下，先保证安全' }, go: '接着看', same: '“不确定”会照样记成“不确定”，不会当成“不是”。', how: '正常时怎么工作？', facts: '资料里怎么说这个零件', nofacts: '资料里没有单独说明这个零件和问题的关系。', used: '排查这些问题时会看它', word: '对上的词：', own: '按这个型号整理', general: '通用步骤', other: (a, b) => `你写的是 ${a}，现在选的是 ${b}。`, none: '通用', swap: a => '换成 ' + a, missing: (a, b) => `没有收录 ${a}。下面是“${b}”的内容，里面的数值不要用在 ${a} 上。`, asked: '查找的问题：', halted: '出现危险情况，排查已停止。', note: '给维修人员的记录', checked: '资料查阅于', version: '版本', first: '先确认没有危险', firstt: '你说的可能有危险。先看有没有下面的情况。' },
-      heat: { jet: 'ThermoJet 快速加热', coil: '盘管加热', block: '加热块', single: '单锅炉', hx: '热交换锅炉', dual: '双锅炉' }, spec: { pf: '手柄', tank: '水箱', heat: '加热方式', valve: '三通阀' }, grinder: '内置磨豆机', gauges: ['', '压力表', '两个压力表'], autom: '自动奶泡', grec: ['看到的情况（用户自己观察）', '试过的处理', '可能的方向（未确认）', '停下的原因', '用户能做的检查都做完了，仍未解决，需要维修人员检查。', '用户看到问题的位置', '用户补充'], guide: { ask: n => `第 ${n} 项 · 看一看`, do: n => `第 ${n} 项 · 试一试`, back: '返回上一项', over: '从头开始', seen: '你看到问题的位置', now: '现在检查', add: '还看到别的情况？', addph: '例如：底下在漏水', addb: '补充', added: '你补充的情况', drop: '删除这条补充', other: '你补充的像是另一个问题。点开会离开当前检查：', danger: '冒烟、焦味或触电？点这里', why: '为什么查这里：', all: '这一步是通用做法，不是来自这款机器的说明书。', some: '这一步有一部分是通用做法，不是来自这款机器的说明书。', page: n => /^§/.test(n) ? `，第 ${n.slice(1)} 节` : `，第 ${n} 页` }, noload: '3D 模型没能加载。仍然可以在旁边选择零件并查找。', rec: ['Repair Atlas 检查记录', '零件', '问题', '可能原因', '已检查'] },
+      x: { said: '你说的', edit: '修改', verify: '原来的问题还在吗？', verifyt: '按你现在看到的回答。', opts: { fixed: '已经好了', still: '还在', unknown: '还没确认' }, result: { fixed: '用户报告：已恢复正常', still: '用户报告：问题仍在', unknown: '未确认是否恢复' }, wait: '先记为“未确认”。这几天多看一眼原来的地方。', notyet: '还没好，继续查', later: '过几天再确认', sure: '已经好了', went: '走过的步骤（没有逐条确认结果）', skipped: '没做的检查', gap: '有检查没有做，问题也没有解决。', until: '没查完之前', answers: n => `你的回答（${n}）`, change: '改', changeof: q => '改这一项：' + q, effect: '这个回答会决定什么', to: { solved: '看原来的问题还在不在', hand: '停下来，转给维修人员', stop: '马上停下，先处理触电危险', trip: '马上停下，这台机器先别用', tow: '不要再开，叫拖车', danger: '马上停下，先保证安全' }, go: '接着看', same: '“不确定”会照样记成“不确定”，不会当成“不是”。', how: '正常时怎么工作？', facts: '资料里怎么说这个零件', nofacts: '资料里没有单独说明这个零件和问题的关系。', used: '排查这些问题时会看它', word: '对上的词：', own: '按这个型号整理', general: '通用步骤', other: (a, b) => `你写的是 ${a}，现在选的是 ${b}。`, none: '通用', swap: a => '换成 ' + a, missing: (a, b) => `没有收录 ${a}。下面是“${b}”的内容，里面的数值不要用在 ${a} 上。`, asked: '查找的问题：', halted: '出现危险情况，排查已停止。', note: '给维修人员的记录', checked: '资料查阅于', version: '版本', first: '先确认没有危险', firstt: '你说的可能有危险。先看有没有下面的情况。' },
+      heat: { jet: 'ThermoJet 快速加热', coil: '盘管加热', block: '加热块', single: '单锅炉', hx: '热交换锅炉', dual: '双锅炉' }, spec: { pf: '手柄', tank: '水箱', heat: '加热方式', valve: '三通阀' }, grinder: '内置磨豆机', gauges: ['', '压力表', '两个压力表'], autom: '自动奶泡', grec: ['看到的情况（用户自己观察）', '试过的处理', '可能的方向（未确认）', '停下的原因', '用户能做的检查都做完了，仍未解决，需要维修人员检查。', '用户看到问题的位置', '用户补充'], guide: { ask: n => `第 ${n} 项 · 看一看`, do: n => `第 ${n} 项 · 试一试`, back: '返回上一项', over: '从头开始', seen: '你看到问题的位置', now: '现在检查', add: '还看到别的情况？', addph: '例如：底下在漏水', addb: '补充', added: '你补充的情况', drop: '删除这条补充', other: '你补充的像是另一个问题。点开会离开当前检查：', danger: '冒烟、焦味或触电？点这里', why: '为什么查这里：', all: '这一步是通用做法，不是来自这款机器的说明书。', some: '这一步有一部分是通用做法，不是来自这款机器的说明书。', page: n => /^§/.test(n) ? `，第 ${n.slice(1)} 节` : `，第 ${n} 页` }, noload: '3D 模型没能加载。仍然可以在旁边选择零件并查找。', again: '重试', simple: '浏览器的图形加速没有开，现在显示的是简化的 3D 图。重启浏览器通常能恢复。', rec: ['Repair Atlas 检查记录', '零件', '问题', '可能原因', '已检查'] },
     en: { sub: 'Click the part that is acting up and say what is wrong.', ex: 'Take apart', xr: 'See through', rs: 'Reset', solo: 'Show only this', soloall: 'Show everything', whole: s => s + ' (whole system)', sysn: 'Systems group parts by what they do. They do not show how water or wiring runs inside.', pick: 'Choose a part', ql: 'What is going wrong?', ph: 'For example: water leaks around the handle', find: 'Find a fix', web: 'Search the web', lang: '中文',
       common: 'Common problems with this part', all: 'Common problems', lampq: 'Is a warning light on? Pick the one that looks like yours', every: 'All problems', done: 'When it is fixed', rightw: 'When finished', upnext: 'If not fixed, next: ', wordsh: 'Words used here', goto: 'Open: ', also: 'It could also be', step: 'Step ', stepx: '', ok: 'That fixed it', next: 'Not fixed, next step', back: 'Previous step', last: 'Tried everything, not fixed',
       hot: 'The machine and steam can be very hot. Before removing parts, switch off, unplug, let it cool fully and release any pressure.', elec: 'Never open the machine while it is plugged in.', pro: 'If the housing has to come off, leave it to a technician.',
@@ -102,8 +102,8 @@
       kinds: { coffee: 'Coffee machines', car: 'Cars' }, kindl: 'Category', jack: 'Use a jack only on firm, level ground. Never get under the car, and leave nobody inside.', jump: 'A wrong connection can cause sparks, damage or injury. No smoking near the battery.', burn: 'Never open a radiator or reservoir cap while the engine is hot.', coin: 'Swallowed coin batteries can kill. Keep them away from children.', oilw: 'Oil', lugw: 'Wheel nut torque', coolw: 'Coolant', brakew: 'Brake fluid', keyw: 'Key battery', pressw: ['Tire pressure', 'see the driver\'s door label'], basis: 'Which manual and year this comes from', other: 'For other years, follow your own manual',
       brand: 'Brand', model: 'Model', any: 'Generic (any model)', findm: 'Find a brand or model', findno: 'This model is not covered yet. You can use Generic.', own: 'Based on material for this model', mixed: 'Based on material for this model. General steps are marked', gen: 'General steps, adjusted to this machine\'s structure', gen0: 'General steps. Choose a brand and model for a closer answer.', specs: 'Spec sources', unk: 'Not stated in our sources',
       legal: 'A knowledge base we put together from the sources shown. It may contain mistakes. For information only, not professional repair advice. You act on it at your own risk and, as far as the law allows, we accept no liability. Your own manual comes first. If unsure, use a professional.', legal2: 'For information only. We accept no legal liability.',
-      x: { said: 'You said', edit: 'Edit', verify: 'Is the original problem still there?', verifyt: 'Go by what you see now.', opts: { fixed: 'It is gone', still: 'Still there', unknown: 'Not checked yet' }, result: { fixed: 'Reported by the user: back to normal', still: 'Reported by the user: still there', unknown: 'Not confirmed' }, wait: 'Noted as not confirmed. Keep an eye on the same spot for a few days.', notyet: 'Not fixed, keep checking', later: 'Check again in a few days', sure: 'It is fixed', went: 'Steps gone through (results not confirmed one by one)', skipped: 'Checks not done', gap: 'Some checks were not done, and the problem is not solved.', answers: n => `Your answers (${n})`, change: 'Change', changeof: q => 'Change this answer: ' + q, effect: 'What your answer decides', to: { solved: 'see whether the original problem is gone', hand: 'stop and hand over to a technician', stop: 'stop at once because of the shock risk', trip: 'stop at once and leave the machine off', tow: 'do not drive it, have it towed', danger: 'stop at once and stay safe' }, go: 'next, look at', same: '"Not sure" is recorded as "not sure", never as "no".', how: 'How does it work normally?', facts: 'What the sources say about this part', nofacts: 'The sources do not link this part to a problem.', used: 'Checked when looking into', word: 'Matches: ', own: 'For this model', general: 'General steps', other: (a, b) => `You wrote ${a}, but ${b} is selected.`, none: 'Generic', swap: a => 'Switch to ' + a, missing: (a, b) => `${a} is not covered. This page is for "${b}", so do not use its numbers on your ${a}.`, asked: 'Searched for: ', halted: 'A danger came up, so the checks were stopped.', note: 'Record for a technician', checked: 'Sources checked', version: 'Version', first: 'First, rule out danger', firstt: 'What you describe could be dangerous. Check for these first.' },
-      heat: { jet: 'ThermoJet fast heater', coil: 'thermocoil', block: 'thermoblock', single: 'single boiler', hx: 'heat exchanger', dual: 'dual boiler' }, spec: { pf: 'portafilter', tank: 'tank', heat: 'heater', valve: 'three-way valve' }, grinder: 'built-in grinder', gauges: ['', 'pressure gauge', 'two pressure gauges'], autom: 'automatic milk frothing', grec: ['Seen by the user', 'Tried', 'May point to (not confirmed)', 'Why it stopped', 'Every check an owner can do is finished and it is not fixed. It needs a technician.', 'Where the user saw it', 'Added by the user'], guide: { ask: n => `Check ${n} · Look`, do: n => `Check ${n} · Try`, back: 'Go back one', over: 'Start over', seen: 'You saw it here', now: 'Checking now', add: 'Noticed something else?', addph: 'For example: water under the machine', addb: 'Add', added: 'You added', drop: 'Remove this note', other: 'What you added sounds like a different problem. Opening it leaves this check:', danger: 'Smoke, burning smell, shock?', why: 'Why check this: ', all: 'This is a general step, not from the manual for this model.', some: 'Part of this step is general advice, not from the manual for this model.', page: n => /^§/.test(n) ? `, section ${n.slice(1)}` : `, p. ${n}` }, noload: 'The 3D model could not load. You can still choose a part here and search.', rec: ['Repair Atlas check record', 'Part', 'Problem', 'Possible cause', 'Checked'] }
+      x: { said: 'You said', edit: 'Edit', verify: 'Is the original problem still there?', verifyt: 'Go by what you see now.', opts: { fixed: 'It is gone', still: 'Still there', unknown: 'Not checked yet' }, result: { fixed: 'Reported by the user: back to normal', still: 'Reported by the user: still there', unknown: 'Not confirmed' }, wait: 'Noted as not confirmed. Keep an eye on the same spot for a few days.', notyet: 'Not fixed, keep checking', later: 'Check again in a few days', sure: 'It is fixed', went: 'Steps gone through (results not confirmed one by one)', skipped: 'Checks not done', gap: 'Some checks were not done, and the problem is not solved.', until: 'Until it is checked', answers: n => `Your answers (${n})`, change: 'Change', changeof: q => 'Change this answer: ' + q, effect: 'What your answer decides', to: { solved: 'see whether the original problem is gone', hand: 'stop and hand over to a technician', stop: 'stop at once because of the shock risk', trip: 'stop at once and leave the machine off', tow: 'do not drive it, have it towed', danger: 'stop at once and stay safe' }, go: 'next, look at', same: '"Not sure" is recorded as "not sure", never as "no".', how: 'How does it work normally?', facts: 'What the sources say about this part', nofacts: 'The sources do not link this part to a problem.', used: 'Checked when looking into', word: 'Matches: ', own: 'For this model', general: 'General steps', other: (a, b) => `You wrote ${a}, but ${b} is selected.`, none: 'Generic', swap: a => 'Switch to ' + a, missing: (a, b) => `${a} is not covered. This page is for "${b}", so do not use its numbers on your ${a}.`, asked: 'Searched for: ', halted: 'A danger came up, so the checks were stopped.', note: 'Record for a technician', checked: 'Sources checked', version: 'Version', first: 'First, rule out danger', firstt: 'What you describe could be dangerous. Check for these first.' },
+      heat: { jet: 'ThermoJet fast heater', coil: 'thermocoil', block: 'thermoblock', single: 'single boiler', hx: 'heat exchanger', dual: 'dual boiler' }, spec: { pf: 'portafilter', tank: 'tank', heat: 'heater', valve: 'three-way valve' }, grinder: 'built-in grinder', gauges: ['', 'pressure gauge', 'two pressure gauges'], autom: 'automatic milk frothing', grec: ['Seen by the user', 'Tried', 'May point to (not confirmed)', 'Why it stopped', 'Every check an owner can do is finished and it is not fixed. It needs a technician.', 'Where the user saw it', 'Added by the user'], guide: { ask: n => `Check ${n} · Look`, do: n => `Check ${n} · Try`, back: 'Go back one', over: 'Start over', seen: 'You saw it here', now: 'Checking now', add: 'Noticed something else?', addph: 'For example: water under the machine', addb: 'Add', added: 'You added', drop: 'Remove this note', other: 'What you added sounds like a different problem. Opening it leaves this check:', danger: 'Smoke, burning smell, shock?', why: 'Why check this: ', all: 'This is a general step, not from the manual for this model.', some: 'Part of this step is general advice, not from the manual for this model.', page: n => /^§/.test(n) ? `, section ${n.slice(1)}` : `, p. ${n}` }, noload: 'The 3D model could not load. You can still choose a part here and search.', again: 'Try again', simple: 'Simpler 3D drawing: graphics acceleration is off in this browser. Restarting the browser usually helps.', rec: ['Repair Atlas check record', 'Part', 'Problem', 'Possible cause', 'Checked'] }
   };
   // How far the drawing is taken apart to begin with: enough to see and label the inner parts.
   const EX = 60;
@@ -139,7 +139,7 @@
   function halt(from, kind) { const log = st.id && inStep() ? { text: record(true), lang: st.lang } : null; stopWeb(); Object.assign(st, { view: 'danger', from, kind, log, like: false, hits: [], alt: null, id: null, wary: false, misfit: null }, fresh()); }
   const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props || {}); n.append(...kids.filter(k => k != null)); return n; };
   const no = id => partsOf(mod()).indexOf(id) + 1, circle = n => el('span', { className: 'no', textContent: n || '–', ariaHidden: 'true' }), inStep = () => ['entry', 'solved', 'hand'].includes(st.view), narrow = matchMedia('(max-width:980px)'), low = matchMedia('(max-width:980px),(max-height:900px)'); // low: the cause goes below the step, so the step itself is in sight
-  const G = window.AtlasSteps, X = window.AtlasPics, F = window.AtlasFlows, L = window.AtlasLooks, flow = () => st.id ? F.flowOf(st.model, st.id) : null, guided = () => inStep() && flow();
+  const G = window.AtlasSteps, X = window.AtlasPics, F = window.AtlasFlows, L = window.AtlasLooks, flow = () => st.id ? F.flowOf(st.model, st.id, st.cat) : null, guided = () => inStep() && flow();
   // In a guided check two places matter: where the problem shows (what the reader picked, or else the place the symptom is about) and
   // the part being checked now. They are kept apart because the first is seldom the cause.
   const shownAt = () => { const f = guided(); return f ? st.spot || f.seen[0] : null; }, seenAs = () => st.spot ? t('guide').seen : flow().seen[1 + li()];
@@ -265,7 +265,7 @@
     // A match by meaning only, or a guess: three at most, so there is one short choice to make.
     if (st.view === 'guess' || st.view === 'choose' && st.loose) st.hits = st.hits.slice(0, 3);
     // Several answers fit the same words, and the first question of one of them is what tells them apart: ask that instead of showing a row of look-alikes.
-    const lead = st.view === 'choose' && !st.loose && F.flowOf(st.model, st.hits[0]), said = id => M.shared(st.q, KB().find(e => e.id === id), A().PARTS);
+    const lead = st.view === 'choose' && !st.loose && F.flowOf(st.model, st.hits[0], st.cat), said = id => M.shared(st.q, KB().find(e => e.id === id), A().PARTS);
     if (lead && F.SORTS[st.hits[0]] && st.hits.slice(1).every(id => F.SORTS[st.hits[0]].includes(id) && said(id).every(w => said(st.hits[0]).includes(w)))) st.view = 'entry';
     st.untold = ['entry', 'choose'].includes(st.view) && !!st.q.trim() && (M.untold(st.q, r.hits.slice(0, 3).map(h => h.e)) || sensed(st.q));
     // A pedal and the car's speed in one question, the words of an accident, or a high score from the model: close to a danger, so rule that out before opening an answer.
@@ -302,8 +302,8 @@
   // A machine with no pressure gauge is shown thin, fast coffee instead of a needle.
   const seen = (c, id) => c === 'coffee' && id === 'lowp' && c === st.cat && mod() && !partsOf(mod()).includes('gauge') ? 'fast' : c === 'car' && id === 'nostart' && c === st.cat && mod() && mod().ev ? 'evstart' : c === 'car' && id === 'nostart' && c === st.cat && mod() && mod().hev ? 'hevstart' : id;
   // Where a problem shows, never the part that is suspected: a car that will not start is not yet a battery problem.
-  const whereOf = (e, model = st.model, parts = partsOf(mod())) => { const f = F.flowOf(model, e.id), p = f && f.seen && f.seen[0]; return parts.includes(p) ? p : e.parts[0]; };
-  const listOf = (ids, open = openEntry, cls = '', why = false) => el('div', { className: 'pick ' + cls }, ...ids.map(id => { const e = KB().find(x => x.id === id); return el('button', { type: 'button', onclick: () => open(id) }, ...[shot(st.cat, id), el('span', { className: 'name', textContent: e[st.lang][0] }), why && el('span', { className: 'match' }, ...[(w => w.length ? t('x').word + w.join(st.lang === 'zh' ? '、' : ', ') : '')(M.shared(st.q, e, A().PARTS)), t('x')[st.model && (e.own || F.flowOf(st.model, id)) ? 'own' : 'general']].filter(Boolean).map(s => el('span', { textContent: s }))), el('span', { className: 'where' }, circle(no(whereOf(e))), pn(whereOf(e)))].filter(Boolean)); }));
+  const whereOf = (e, model = st.model, parts = partsOf(mod())) => { const f = F.flowOf(model, e.id, st.cat), p = f && f.seen && f.seen[0]; return parts.includes(p) ? p : e.parts[0]; };
+  const listOf = (ids, open = openEntry, cls = '', why = false) => el('div', { className: 'pick ' + cls }, ...ids.map(id => { const e = KB().find(x => x.id === id); return el('button', { type: 'button', onclick: () => open(id) }, ...[shot(st.cat, id), el('span', { className: 'name', textContent: e[st.lang][0] }), why && el('span', { className: 'match' }, ...[(w => w.length ? t('x').word + w.join(st.lang === 'zh' ? '、' : ', ') : '')(M.shared(st.q, e, A().PARTS)), t('x')[st.model && (e.own || F.flowOf(st.model, id, st.cat)) ? 'own' : 'general']].filter(Boolean).map(s => el('span', { textContent: s }))), el('span', { className: 'where' }, circle(no(whereOf(e))), pn(whereOf(e)))].filter(Boolean)); }));
   const searchLink = () => el('a', { href: 'https://www.google.com/search?q=' + encodeURIComponent((mod() ? mod().full + ' ' : '') + P().query[li()] + (st.part ? pn(st.part) + ' ' : '') + st.q), target: '_blank', rel: 'noopener', textContent: t('open') });
   // From a plain list of steps the reader only says "next", so the record keeps what each step they finished asked them to do and leaves out its guesses, its "if" sentences and the advice to call someone.
   // A step counts only when the reader moved on from it. Opening a later one from the row of steps says nothing about those in between.
@@ -313,15 +313,15 @@
   // The record of one check: what was seen, done, not done, and how it ended. Nothing is called fixed unless the reader said so.
   function facts() {
     const e = entry(), f = flow(), x = f ? F.facts(f, st.trail, li()) : null, line = ([q, a]) => q + ' ' + a;
-    return { e, f, seen: x ? x.seen.map(line) : [], tried: x ? x.tried.map(line) : went(e), skipped: x ? x.skipped : left(e, st.view), maybe: x ? x.maybe : '' };
+    return { e, f, seen: x ? x.seen.map(line) : [], tried: x ? x.tried.map(line) : went(e), skipped: x ? x.skipped : left(e, st.view), maybe: x ? x.maybe : '', until: x ? x.until : '' };
   }
   function record(danger) {
     const x = facts(), r = t('rec'), c = st.lang === 'zh' ? '：' : ': ', g = t('grec'), w = t('x'), S = A().S, safe = s => Q.clean(s, QV.T[st.lang].rec.gone), block = (head, list) => list.length ? [head + c, ...list.map(s => '- ' + s)] : [];
     const result = danger ? w.result.unknown : st.view === 'solved' ? w.result[st.outcome || 'unknown'] : st.view === 'hand' ? w.result.still : w.result.unknown;
-    return [r[0], t('model') + c + (mod() ? mod().full : t('any')), r[2] + c + (safe(st.q.trim()) || x.e[st.lang][0]), ...(st.spot || !x.f ? [g[5] + c + pn(st.spot || st.part || x.e.parts[0])] : []), '', ...block(g[0], x.seen), ...block(x.f ? g[1] : w.went, x.tried), ...block(w.skipped, x.skipped), ...(x.maybe ? [g[2] + c + x.maybe] : []), ...block(g[6], st.notes.map(safe)),
+    return [r[0], t('model') + c + (mod() ? mod().full : t('any')), r[2] + c + (safe(st.q.trim()) || x.e[st.lang][0]), ...(st.spot || !x.f ? [g[5] + c + pn(st.spot || st.part || x.e.parts[0])] : []), '', ...block(g[0], x.seen), ...block(x.f ? g[1] : w.went, x.tried), ...block(w.skipped, x.skipped), ...(x.maybe ? [g[2] + c + x.maybe] : []), ...(x.until ? [w.until + c + x.until] : []), ...block(g[6], st.notes.map(safe)),
       QV.T[st.lang].k.result + c + result, ...(danger ? [g[3] + c + w.halted] : st.view === 'hand' ? [g[3] + c + (x.skipped.length ? w.gap : g[4])] : []), '', t('src') + c + (x.f ? F.sourcesOf(x.f) : x.e.src).map(k => S[k][0]).join(st.lang === 'zh' ? '；' : '; '), w.checked + ' ' + A().CHECKED + ' · Repair Atlas ' + w.version + ' ' + VERSION].join('\n');
   }
-  const common = () => mod() && st.cat === 'coffee' ? [...new Set([...['noflow', 'gasketleak', 'under', 'steam', 'nopower', 'noheat', 'anocoffee', 'aweak', 'amilk', 'aleak', 'apower', 'alights', 'pnocoffee', 'ppartial', 'pwater', 'pgrounds', 'pleak', 'ppower', 'pcold'].filter(id => F.flowOf(st.model, id)), ...mod().kb.map(e => e.id)])] : P().first.filter(id => KB().some(e => e.id === id)).concat(['charging', 'range', 'screen'].filter(id => mod() && mod().ev && KB().some(e => e.id === id)));
+  const common = () => mod() && st.cat === 'coffee' ? [...new Set([...['noflow', 'gasketleak', 'under', 'steam', 'nopower', 'noheat', 'anocoffee', 'aweak', 'amilk', 'aleak', 'apower', 'alights', 'pnocoffee', 'ppartial', 'pwater', 'pgrounds', 'pleak', 'ppower', 'pcold'].filter(id => F.flowOf(st.model, id, st.cat)), ...mod().kb.map(e => e.id)])] : P().first.filter(id => KB().some(e => e.id === id)).concat(['charging', 'range', 'screen'].filter(id => mod() && mod().ev && KB().some(e => e.id === id)));
   const pic = (k, n) => { const s = svg(G.ICON[k], 24); s.setAttribute('width', n); s.setAttribute('height', n); s.setAttribute('stroke-width', n > 30 ? 1.6 : 1.9); return s; };
   // Amounts stand out so they can be found at a glance.
   function marked(tag, cls, s) {
@@ -375,7 +375,7 @@
     o.append(...[el('div', { className: 'step-card', tabIndex: -1 }, n.shots ? null : el('div', { className: 'show' + (goal ? ' two' : '') }, el('div', { className: 'pic', ariaHidden: 'true' }, el('template', { innerHTML: X.draw(n.pic, d[0]) }).content.firstChild), goal ? el('div', { className: 'pic goal', ariaHidden: 'true' }, shot(st.cat, st.id, true), el('b', { textContent: t('done') })) : null),
         el('div', {}, el('p', { className: 'count' }, g[n.kind](st.trail.length + 1)), el('ul', { className: 'spots' }, ...[shownAt() !== n.part && el('li', { className: 'saw' }, seenAs(), el('b', {}, circle(no(shownAt())), pn(shownAt()))), el('li', {}, g.now, el('b', {}, circle(no(n.part)), pn(n.part)))].filter(Boolean)), marked('p', 'head', d[0]), rows(G.cut(d[1])))),
       el('div', { className: 'chips act pickone' + (n.shots ? ' shots' : '') }, ...n.to.map(a => { const b = btn(a[1 + li()], pick(a)); if (n.shots) b.prepend(drawn(X.draw(n.shots[a[0]], ''), 'shot')); return b; }), el('p', { className: 'short', textContent: t('legal2') })),
-      F.canSkip(n) ? btn(F.SKIP[1 + li()], pick([...F.SKIP, n.to.find(a => a[3] !== 'solved')[3]]), 'text skip') : null,
+      F.canSkip(n) ? btn(F.SKIP[1 + li()], pick(F.answer(n, 'skip')), 'text skip') : null,
       // Why this part, though the problem shows somewhere else.
       el('p', { className: 'soft why-here' }, el('b', { textContent: g.why }), ...why.flatMap(x => [x.text[li()] + (st.lang === 'zh' ? '（' : ' ('), el('a', { href: S[x.src][1], target: '_blank', rel: 'noopener', textContent: S[x.src][0] + (x.page ? g.page(x.page) : '') }), x.general && st.cat === 'car' ? V.T[st.lang].general : '', st.lang === 'zh' ? '）' : ') '])),
       // Say so when the reason does not come from this model's own maker.
@@ -439,9 +439,9 @@
   const saved = () => { try { const v = JSON.parse(localStorage.getItem(STORE)); return Array.isArray(v) ? v.filter(r => r && r.d && r.facts && PACKS[r.cat]) : []; } catch (x) { return []; } }, store = v => { try { localStorage.setItem(STORE, JSON.stringify(v.slice(0, 20))); return true; } catch (x) { return false; } };
   // What the reader did up to now, in the words of this language.
   function decideFacts(id, view, step, trail, notes, spot, q) {
-    const e = id && KB().find(x => x.id === id), f = e ? F.flowOf(st.model, id) : null, x = f ? F.facts(f, trail, li()) : null, line = ([a, b]) => a + ' ' + b, S = A().S;
+    const e = id && KB().find(x => x.id === id), f = e ? F.flowOf(st.model, id, st.cat) : null, x = f ? F.facts(f, trail, li()) : null, line = ([a, b]) => a + ' ' + b, S = A().S;
     const end = view === 'solved' ? st.outcome || 'unknown' : view === 'hand' ? 'still' : '', skips = x ? x.skipped : e ? left(e, view) : [];
-    return { skipped: skips, result: end ? t('x').result[end] : '', stop: view === 'hand' ? skips.length ? t('x').gap : t('grec')[4] : '', checked: A().CHECKED, entry: !!e, pro: !!(e && e.pro), done: view === 'hand' && !skips.length, problem: q.trim(), where: spot ? pn(spot) : '', seen: [...(x ? x.seen.map(line) : []), ...notes], tried: x ? x.tried.map(line) : e ? went(e) : [], maybe: x && x.maybe || '', src: e ? (f ? F.sourcesOf(f) : e.src).map(k => S[k]) : [] };
+    return { skipped: skips, result: end ? t('x').result[end] : '', stop: view === 'hand' ? skips.length ? t('x').gap : t('grec')[4] : '', checked: A().CHECKED, entry: !!e, pro: !!(e && e.pro), done: view === 'hand' && !skips.length, problem: q.trim(), where: spot ? pn(spot) : '', seen: [...(x ? x.seen.map(line) : []), ...notes], tried: x ? x.tried.map(line) : e ? went(e) : [], maybe: x && x.maybe || '', until: x && x.until || '', src: e ? (f ? F.sourcesOf(f) : e.src).map(k => S[k]) : [] };
   }
   function openDecide(page) {
     stopWeb(); if (guided() && take()) return showStop(); if (stopped()) return draw();
@@ -511,17 +511,17 @@
     // The list of search words is wide, so it only fills in while the names themselves say little.
     return (ids.length > 1 ? ids : [...new Set([...ids, ...kb.filter(e => e.kw.split('|').some(k => starts(k.toLowerCase()))).map(e => e.id)])]).slice(0, 4);
   }
-  const narrowDown = () => { const now = every ? '' : matches().join(); if (now === live) return; drawOut(); $('found').textContent = now ? t('found')(now.split(',').length) : ''; };
+  const narrowDown = () => { const now = every ? '' : matches().join(); if (now !== live) drawOut(); };
   // One line on how far these steps fit the machine. Clicking it shows the reasons and pages, or the models when none is chosen.
-  const mixed = f => Object.keys(f.nodes).some(k => F.whyOf(f, k).some(x => x.general));
+  const reasons = f => Object.keys(f.nodes).flatMap(k => F.whyOf(f, k)), mixed = f => reasons(f).some(x => x.general), general = f => reasons(f).every(x => x.general);
   // Models read only from online copies of the manual (copy: 1): before a jack, a jump lead or a brake problem, say so in the line that is always in view.
   const COPY = ['flat', 'jump', 'brakelight', 'brakenoise'], copied = e => !!(mod() && mod().copy && COPY.includes(e.id));
   function scopeOf(e) {
-    const f = flow(), k = !st.model ? 'any' : f && mixed(f) ? 'mixed' : f || e.own ? 'own' : 'gen';
+    const f = flow(), k = !st.model ? 'any' : f && general(f) && !e.own ? 'gen' : f && mixed(f) ? 'mixed' : f || e.own ? 'own' : 'gen';
     const b = btn(t('scope')[k] + (copied(e) ? ' · ' + t('scope').copy : ''), () => { if (k === 'any') return $('swap').click(); const d = $('out').querySelector('.fold'); d.open = true; d.scrollIntoView({ block: 'start' }); d.querySelector('summary').focus({ preventScroll: true }); }, 'text scope'); b.dataset.scope = k; return b;
   }
   function drawOut() {
-    const o = $('out'); o.textContent = ''; live = '';
+    const o = $('out'); o.textContent = ''; live = ''; $('found').textContent = '';
     if (every && ['list', 'choose', 'guess', 'none', 'need'].includes(st.view)) return o.append(problems());
     if (st.view === 'danger') {
       if (st.kind === 'injury') return o.append(el('div', { className: 'warn', role: 'alert' }, el('h2', { textContent: t('injuryq') }), el('div', { className: 'chips' }, ...t('injuries').map(([name, k]) => btn(name, () => { st.kind = 'aid-' + k; showStop(); })))));
@@ -551,7 +551,7 @@
       if (st.part) return o.append(...[el('h2', { textContent: pn(st.part) }), L.about(st.cat, st.part, li()) && el('p', { textContent: L.about(st.cat, st.part, li()) }), ids.length && el('h2', { textContent: t('common') }), ids.length && listOf(ids), fold('part', t('extra'), [factsBox(), worksBox()])].filter(Boolean));
       // Warning lights are picked by their symbol. After them, four pictures at most: every other problem is behind "All problems", sorted by area.
       const lamps = st.cat === 'car' ? L.LAMPS.filter(id => KB().some(e => e.id === id)) : [], extra = [worksBox(), helpBox(), st.cat === 'coffee' && !(mod() && mod().pod) && Real.entry(st.lang, openReal), savedBox()];
-      const now = matches(); live = now.join(); if (now.length) return o.append(el('h2', { textContent: t('hits') }), listOf(now));
+      const now = matches(); live = now.join(); $('found').textContent = now.length ? t('found')(now.length) : ''; if (now.length) return o.append(el('h2', { textContent: t('hits') }), listOf(now));
       return o.append(...[lamps.length && el('h2', { textContent: t('lampq') }), lamps.length && listOf(lamps, openEntry, 'lamps'), el('h2', { textContent: t('all') }), listOf(ids.filter(id => !lamps.includes(id)).slice(0, 4)), fold('home', t('extra'), extra)].filter(Boolean));
     }
     if (st.view === 'entry' || st.view === 'solved' || st.view === 'hand') {
@@ -562,7 +562,7 @@
       // On the first step only: once a check has begun, the single button at the top is enough.
       const told = st.view === 'entry' && st.untold && !st.step && !st.trail.length;
       const alarm = btn(mod() && mod().ev ? ['冒烟、焦味或烧起来的味道？点这里', 'Smoke or a burning smell? Click here'][li()] : t('guide').danger, () => { if (guided() && take()) return showStop(); halt(st.cat, null); showStop(); }, 'alarm'), bar = el('div', { className: 'bar top' }, back, st.view === 'entry' && !told ? alarm : null), mine = st.q.trim() ? el('p', { className: 'said' }, el('span', { className: 'soft', textContent: t('x').said + (st.lang === 'zh' ? '：' : ': ') }), el('q', { textContent: st.q.trim() }), ' ', btn(t('x').edit, leave, 'text')) : null;
-      o.append(...[bar, mine, told && firstBox(true), modelNote(), el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' ? scopeOf(e) : null, st.view === 'entry' && (st.step || st.trail.length) ? null : el('p', { className: 'basis' + (st.model && (e.own || flow()) ? ' own' : ''), textContent: t(!st.model ? 'gen0' : flow() && mixed(flow()) ? 'mixed' : e.own || flow() ? 'own' : e.filled ? 'genf' : 'gen') + (copied(e) ? t('copyt') : '') }), flow() || st.view === 'entry' && (st.step || low.matches) ? null : why].filter(Boolean));
+      o.append(...[bar, mine, told && firstBox(true), modelNote(), el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' ? scopeOf(e) : null, st.view === 'entry' && (st.step || st.trail.length) ? null : el('p', { className: 'basis' + (st.model && (e.own || flow() && !general(flow())) ? ' own' : ''), textContent: t(!st.model ? 'gen0' : flow() && general(flow()) && !e.own ? 'gen' : flow() && mixed(flow()) ? 'mixed' : e.own || flow() ? 'own' : e.filled ? 'genf' : 'gen') + (copied(e) ? t('copyt') : '') }), flow() || st.view === 'entry' && (st.step || low.matches) ? null : why].filter(Boolean));
       const f = flow(), go = f => () => { if (guided() && take()) return showStop(); f(); draw(); const s = document.querySelector('.step-card') || $('back'); s && s.focus({ preventScroll: true }); if (narrow.matches) { if (s && s.id !== 'back') s.scrollIntoView({ block: 'center' }); return; }
         // On a computer the answers stay at the bottom of the panel. Start at the top, and move on only if they would cover the question.
         $('scroll').scrollTop = 0; fitStep(); const bar = $('out').querySelector('.act'); if (bar && s.getBoundingClientRect().bottom > bar.getBoundingClientRect().top) s.scrollIntoView({ block: 'start' }); };
@@ -570,8 +570,9 @@
       const undo = () => btn(t('guide').back, f ? stepBack : go(() => { mark(); st.outcome = null; st.view = 'entry'; }), 'text');
       if (st.view === 'solved') verify(o, f, go, undo);
       else if (st.view === 'hand') {
-        const found = f && F.facts(f, st.trail, li()).maybe; // What the answers point to, and "do not start it" when that is the advice, comes before anything else.
-        o.append(el('p', {}, el('b', { textContent: t('hand') })), found ? el('div', { className: 'found' }, el('p', { className: 'soft', textContent: t('grec')[2] }), rows(G.cut(found[0].toUpperCase() + found.slice(1)))) : '', el('p', { textContent: t('handt') }), el('div', { className: 'chips dc-help' }, btn(QV.T[st.lang].openit, () => openDecide(), 'go')), ...recordBox(), f ? answers(f, go) : '', el('div', { className: 'chips' }, btn(t('again'), restart), undo() || ''));
+        // What the answers point to, and "do not start it" when that is the advice, comes before anything else.
+        const x = f ? F.facts(f, st.trail, li()) : {}, box = (head, s) => s ? el('div', { className: 'found' }, el('p', { className: 'soft', textContent: head }), rows(G.cut(s[0].toUpperCase() + s.slice(1)))) : '';
+        o.append(el('p', {}, el('b', { textContent: t('hand') })), box(t('x').until, x.until), box(t('grec')[2], x.maybe), el('p', { textContent: t('handt') }), el('div', { className: 'chips dc-help' }, btn(QV.T[st.lang].openit, () => openDecide(), 'go')), ...recordBox(), f ? answers(f, go) : '', el('div', { className: 'chips' }, btn(t('again'), restart), undo() || ''));
       } else {
         const w = risks(e); if (w) o.append(w);
         if (f) drawGuide(o, f, go, stepBack); else {
@@ -672,7 +673,7 @@
     if (step !== was) { $('scroll').scrollTop = 0; if (narrow.matches && step) scrollTo(0, 0); }
     if (step && !narrow.matches) fitStep();
     const aim = st.cat + showing() + step; if (scene3 && aim !== aimed) { aimed = aim; scene3.focus(showing()); }
-    if (failed) $('msg').textContent = t('noload'); else if (scene3) scene3.sync();
+    note(); if (!failed && scene3) scene3.sync();
     route();
   }
   // Every model and every problem has its own address (route.js), so it can be sent to someone and the browser's Back button works.
@@ -742,24 +743,51 @@
     $('tools').classList.remove('moved');
     alone = null; st.apart = false; st.ex = EX; st.xray = false; st.part = null; stopWeb(); if (!stopped()) Object.assign(st, { view: 'list', hits: [], id: null, step: 0 }); draw(); scene3 && scene3.focus(null, true); };
 
-  function flat(on) { failed = on; $('tools').classList.toggle('flat', on); $('view').classList.toggle('gone', on); $('msg').hidden = !on; if (on) $('msg').textContent = t('noload'); }
-  function start3D() {
-    const THREE = window.THREE; THREE.ColorManagement.legacyMode = false;
-    const box = $('view'), renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  function note() {
+    const say = (box, text) => { const k = text + t('again'); if (box.dataset.k === k) return; box.dataset.k = k; box.replaceChildren(el('span', { textContent: text }), el('button', { type: 'button', textContent: t('again'), onclick: () => retry(true) })); };
+    $('msg').hidden = !failed; if (failed) say($('msg'), t('noload')); $('plain').hidden = failed || !scene3 || !scene3.plain; if (!$('plain').hidden) say($('plain'), t('simple'));
+  }
+  function flat(on) { failed = on; $('tools').classList.toggle('flat', on); $('view').classList.toggle('gone', on); note(); }
+  // The drawing is made with the graphics card if the browser allows it, else without (plain3d.js). Only when neither works does the part list stand alone.
+  let undo = [], losses = 0, tries = 0;
+  const clear3D = () => { undo.splice(0).forEach(f => f()); scene3 = null; };
+  const card = () => { const g = document.createElement('canvas').getContext('webgl'); if (!g) return false; const x = g.getExtension('WEBGL_lose_context'); x && x.loseContext(); return true; };
+  function mount(only) {
+    const was = scene3 && scene3.view(); clear3D();
+    for (const plain of only === undefined ? [false, true] : [only]) try { scene3 = start3D(plain); break; } catch (x) { clear3D(); console.error(x); }
+    window.atlas3d = scene3; flat(!scene3); if (scene3 && was) scene3.restore(was); return !!scene3;
+  }
+  // A drawing file that did not arrive is asked for again.
+  function library(done) {
+    const next = names => { if (!names.length) return done(); const old = [...document.scripts].find(x => (x.getAttribute('src') || '').includes(names[0])); if (!old) return; const n = el('script', { src: old.src }); n.onload = () => next(names.slice(1)); n.onerror = () => { }; old.replaceWith(n); };
+    if (window.THREE && THREE.OrbitControls) done(); else next(window.THREE ? ['OrbitControls.js'] : ['three.min.js', 'OrbitControls.js']);
+  }
+  function retry(asked) {
+    if (scene3 && !scene3.plain && !failed) return; if (asked) losses = 0;
+    if (scene3 && scene3.plain) { if (losses < 2 && card()) { mount(); draw(); } return; }
+    library(() => { if (scene3 && !failed) return; mount(); draw(); if (scene3 && !(showing() === null && alone)) scene3.focus(showing()); });
+  }
+  const later = () => { if (failed && tries < 3) setTimeout(() => { if (failed) { retry(); later(); } }, 2000 * 3 ** tries++); };
+  addEventListener('online', () => retry()); document.addEventListener('visibilitychange', () => { if (!document.hidden) retry(); });
+  function start3D(plain) {
+    const THREE = window.THREE, ends = new AbortController(), { signal } = ends; let dead = false; undo.push(() => { dead = true; ends.abort(); }); THREE.ColorManagement.legacyMode = false;
+    const box = $('view'), renderer = plain ? window.AtlasPlain(THREE) : new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    undo.push(() => { renderer.dispose(); renderer.domElement.remove(); });
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     box.prepend(renderer.domElement);
-    const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, 1, 1000), orbit = new THREE.OrbitControls(cam, renderer.domElement);
+    const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, 1, 1000), orbit = new THREE.OrbitControls(cam, renderer.domElement); undo.push(() => orbit.dispose());
     // A small painted room gives the metal something to reflect.
     const env = new THREE.Scene(); env.add(new THREE.Mesh(new THREE.SphereGeometry(50, 24, 16), new THREE.MeshBasicMaterial({ color: 0x8d979c, side: THREE.BackSide })));
     for (const [x, y, z, w, h, c] of [[0, 35, 0, 50, 50, 0xffffff], [-35, 10, 15, 14, 40, 0xfff3e2], [35, 5, 10, 8, 40, 0xffffff]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); }
-    const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(env, .03).texture;
+    if (!plain) { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(env, .03).texture; }
     const key = new THREE.DirectionalLight(0xfff4e6, 1.5); key.position.set(-28, 60, 45); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0006; key.shadow.normalBias = .06;
     Object.assign(key.shadow.camera, { left: -50, right: 50, top: 60, bottom: -40, near: 10, far: 160 }); scene.add(key, new THREE.HemisphereLight(0xffffff, 0xdfe6ea, .35));
     const floor = new THREE.Mesh(new THREE.CircleGeometry(120, 48), new THREE.ShadowMaterial({ opacity: .28 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -.02; floor.receiveShadow = true; scene.add(floor);
-    // The browser can take the drawing away at any time. The part list stays, and the drawing comes back when the browser gives it back.
-    renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); if (alone) { alone = null; } flat(true); draw(); });
-    renderer.domElement.addEventListener('webglcontextrestored', () => { flat(false); draw(); scene3.focus(showing(), true); });
+    // The browser can take the drawing away at any time. The part list stays. If the browser does not give it back soon, the plain drawing takes over.
+    let wait = 0; undo.push(() => clearTimeout(wait));
+    renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); if (dead) return; losses++; if (alone) { alone = null; } flat(true); draw(); wait = setTimeout(() => { mount(true); draw(); }, 1500); });
+    renderer.domElement.addEventListener('webglcontextrestored', () => { clearTimeout(wait); if (dead) return; flat(false); draw(); scene3.focus(showing(), true); });
     let root = null, parts = {}, meshes = [], slide = null;
     function load() {
       if (root) { scene.remove(root); root.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } }); }
@@ -769,7 +797,7 @@
     }
     load();
     const calm = matchMedia('(prefers-reduced-motion: reduce)'), ray = new THREE.Raycaster(), v = new THREE.Vector3();
-    orbit.enablePan = false; const touch = () => { renderer.domElement.style.touchAction = narrow.matches ? 'pan-y' : 'none'; }; touch(); narrow.addEventListener('change', touch); orbit.minDistance = 25; orbit.maxDistance = 400; orbit.maxPolarAngle = 1.62; orbit.enableDamping = true;
+    orbit.enablePan = false; const touch = () => { renderer.domElement.style.touchAction = narrow.matches ? 'pan-y' : 'none'; }; touch(); narrow.addEventListener('change', touch, { signal }); orbit.minDistance = 25; orbit.maxDistance = 400; orbit.maxPolarAngle = 1.62; orbit.enableDamping = true;
     let gutter = 165; // room kept free on each side for the part names
     let ex = 0, hover = null, want = null, pending = false, W = 1, Hh = 1;
     const dir = new THREE.Vector3(.62, .34, 1).normalize(), box3 = new THREE.Box3(); let way = dir; // the side it is looked at from, so that what sticks out there, such as the power cord, is framed too
@@ -784,7 +812,7 @@
     const kick = () => { if (!pending) { pending = true; requestAnimationFrame(frame); } };
     function place() { for (const id in parts) parts[id].position.copy(parts[id].userData.off).multiplyScalar(ex); if (slide) slide(ex); root.updateMatrixWorld(true); }
     function frame() {
-      pending = false; if (renderer.getContext().isContextLost()) return; let busy = false; // the graphics card dropped the drawing; the list takes over (webglcontextlost)
+      pending = false; if (dead || renderer.getContext().isContextLost()) return; let busy = false; // the graphics card dropped the drawing; the list takes over (webglcontextlost)
       const target = lamps() ? 0 : st.ex / 100, d = target - ex;
       if (Math.abs(d) > .001) { ex = calm.matches ? target : ex + d * .16; place(); busy = true; } else if (d) { ex = target; place(); }
       if (want) {
@@ -937,7 +965,7 @@
       orbit.target.add(move); cam.position.add(move); cam.updateMatrixWorld(); kick();
     }
     // Names lie over the drawing; turning the wheel on one still zooms.
-    $('labs').addEventListener('wheel', e => { e.preventDefault(); renderer.domElement.dispatchEvent(new WheelEvent('wheel', e)); }, { passive: false });
+    $('labs').addEventListener('wheel', e => { e.preventDefault(); renderer.domElement.dispatchEvent(new WheelEvent('wheel', e)); }, { passive: false, signal });
     orbit.addEventListener('change', kick);
     // While the drawing is being turned the lines step back; they are worked out afresh and return when it is let go.
     orbit.addEventListener('start', () => { $('view').classList.add('drag'); if (!$('tools').classList.contains('moved')) { turned = view(); $('tools').classList.add('moved'); } }); orbit.addEventListener('end', () => { $('view').classList.remove('drag'); kick(); });
@@ -947,7 +975,7 @@
     const soloWant = () => { const only = alone.ids.length === 1 && alone.ids[0], w = { ids: alone.ids, dist: () => Math.max(fit(alone.ids) * 1.1, fit() * .4), dir: P().rear.includes(only) ? back(only) : cam.position.z < orbit.target.z ? dir : want && want.dir }; return w; };
     const frameAll = () => { if (alone) { want = soloWant(); return; } const near = showing() && inStep() && !apart(); want = { id: near ? showing() : null, dist: () => fit() * (near ? .8 : 1), dir: want && want.dir }; };
     const size = () => { W = box.clientWidth; Hh = box.clientHeight; if (!W || !Hh) return; renderer.setSize(W, Hh, false); cam.aspect = W / Hh; cam.updateProjectionMatrix(); if (!moved) frameAll(); kick(); };
-    const ro = new ResizeObserver(size); size(); ro.observe(box);
+    const ro = new ResizeObserver(size); size(); ro.observe(box); undo.push(() => ro.disconnect());
     // True when other parts cover nearly all of this one from where the drawing will be seen, such as the fuel tank behind the body.
     function unseen(id, turn) {
       const away = (turn || cam.position.clone().sub(orbit.target)).clone().normalize(), from = mid().addScaledVector(away, fit()), solid = meshes.filter(m => m.visible), p = new THREE.Vector3(); let n = 0, seen = 0;
@@ -977,10 +1005,9 @@
       sync();
     }
     place(); anchor(); orbit.target.copy(mid()); cam.position.copy(orbit.target).addScaledVector(dir, fit());
-    $('msg').hidden = true;
     // Slider moves also re-frame the whole machine unless a part is in focus.
-    $('explode').addEventListener('input', () => { frameAll(); kick(); });
-    return { build(fresh) { load(); hover = hoverSys = null; level = 1; anchor(); if (fresh) { ex = 0; autoX = false; orbit.target.copy(mid()); cam.position.copy(orbit.target).addScaledVector(dir, fit()); } place(); if (fresh) focus(showing()); else sync(); }, sync, focus, view, restore, screen: id => { const c = centre(id).project(cam), r = renderer.domElement.getBoundingClientRect(); return [r.left + (c.x + 1) / 2 * W, r.top + (1 - c.y) / 2 * Hh]; }, pickAt: (x, y) => pick({ clientX: x, clientY: y }), info: () => renderer.info, idle: () => !pending, level: () => level };
+    $('explode').addEventListener('input', () => { frameAll(); kick(); }, { signal });
+    return { plain: !!plain, build(fresh) { load(); hover = hoverSys = null; level = 1; anchor(); if (fresh) { ex = 0; autoX = false; orbit.target.copy(mid()); cam.position.copy(orbit.target).addScaledVector(dir, fit()); } place(); if (fresh) focus(showing()); else sync(); }, sync, focus, view, restore, screen: id => { const c = centre(id).project(cam), r = renderer.domElement.getBoundingClientRect(); return [r.left + (c.x + 1) / 2 * W, r.top + (1 - c.y) / 2 * Hh]; }, pickAt: (x, y) => pick({ clientX: x, clientY: y }), info: () => renderer.info, idle: () => !pending, level: () => level };
   }
 
   function boot(d) {
@@ -988,7 +1015,7 @@
     try { st.lang = localStorage.getItem('atlas-language') === 'zh' ? 'zh' : 'en'; const c = localStorage.getItem('atlas-cat'); if (PACKS[c]) st.cat = c; } catch (x) { }
     const to = !(d && d.st) && R.read(location.hash, APIS); if (to) { Object.assign(st, { cat: to.cat, model: to.model }); if (mod()) st.brand = mod().brand; }
     if (d && d.st) { Object.assign(st, d.st); if (!PACKS[st.cat]) st.cat = 'coffee'; if (st.view === 'web') st.view = 'list'; if (!mod()) st.model = st.brand = ''; if (st.view === 'works' && !(st.work && modes().includes(st.work.mode))) st.view = 'list'; if ((st.id && !entry()) || (st.part && !partsOf(mod()).includes(st.part))) Object.assign(st, { id: null, part: null, view: 'list' }); $('q').value = st.q; }
-    try { scene3 = start3D(); window.atlas3d = scene3; } catch (x) { scene3 = null; console.error(x); flat(true); }
+    mount(); later();
     going = true; draw(); if (to && to.id) openEntry(to.id); going = false; if (scene3 && showing()) scene3.focus(showing());
   }
   // For tests and bug reports: a copy of what the page holds. Changing the copy changes nothing.

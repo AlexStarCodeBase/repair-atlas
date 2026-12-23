@@ -11,7 +11,7 @@ for (const [key, f] of [...Object.entries(F.FLOWS), ...Object.entries(F.COMMON).
     ok(parts.includes(x.part), k, 'part not on machine'); ok(X.D[x.pic], k, 'no drawing'); ok(!x.from && x.why.length && F.whyOf(f, k).every(w => w && A.S[w.src] && parts.includes(w.from) && parts.includes(w.to)), key, k, 'no checked link for this manual'); ok(!x.list || kb.find(e => e.id === x.list), k, 'list');
     ok(x.zh.length === 2 && x.en.length === 2, k, 'text'); ok(new Set(x.to.map(o => o[0])).size === x.to.length && x.to.length <= (x.shots || !model ? 4 : 3) && (!x.shots || x.to.every(o => X.D[x.shots[o[0]]])), k, 'answers');
     ok(x.to.every(o => o[1] && o[2] && (f.nodes[o[3]] || ['solved', 'hand', 'stop', 'trip', 'tow', 'gas', 'danger'].includes(o[3]) || o[3].startsWith('goto:') && kb.some(e => 'goto:' + e.id === o[3]))), k, 'answer leads nowhere');
-    ok(x.to.every(o => !o[4] || o[4].length === 2 || o[4].length === 3 && o[4][2] === 'all'), k, 'note text');
+    ok(x.to.every(o => !o[4] || o[4].length === 2 || o[4].length === 3 && ['all', 'until'].includes(o[4][2])), k, 'note text');
     // Every question can be answered "not sure", and only something that was tried can be the fix.
     if (x.kind === 'ask') ok(x.to.some(o => o[0] === 'unsure') && x.to.every(o => o[3] !== 'solved'), k, 'question needs "not sure" and cannot end as fixed');
     ok(!/拆下分水网|打开机器|电磁阀|solenoid/.test(JSON.stringify([x.zh, x.en])), k, 'asks for something the manual does not give owners');
@@ -29,6 +29,28 @@ ok(F.walk(s0, [['turns', 'no'], ['park', 'no'], ['look', 'dim']]).at === 'jump' 
 // What was not done is never listed as tried, and a step with its own words for that does not get a second button for it.
 const nj = F.facts(s0, [['turns', 'no'], ['park', 'no'], ['look', 'dim'], ['jump', 'cannot']], 0); ok(nj.tried.length === 1 && /启动键/.test(nj.tried[0][0]) && nj.skipped.length === 1 && /搭电/.test(nj.skipped[0]) && /电瓶/.test(nj.maybe) && !F.canSkip(s0.nodes.jump) && F.canSkip(s0.nodes.park), 'a jump-start that was not done', nj);
 for (const [k, f] of [...Object.entries(F.FLOWS), ['/nostart', s0]]) for (const n of Object.values(f.nodes)) for (const o of n.to) ok(o[0] !== 'cannot' || n.kind === 'do' && !/充不进|换了/.test(o[1]), k, '"cannot" is only for a step that was not done', o);
+// Leaving a step out is no evidence: what the answers point to is the same before and after it, on every step of every check. All it may add is how to stay safe.
+for (const [k, f] of [...Object.entries(F.FLOWS), ...Object.entries(F.COMMON).map(([id, f]) => ['/' + id, f])]) {
+  const seen = new Set(), at = [[f.start, []]];
+  for (const n of Object.values(f.nodes)) for (const o of n.to) ok(o[0] === 'cannot' ? o.length === 4 || o[4][2] === 'until' : !o[4] || o[4][2] !== 'until', k, 'a note on a step that was not done', o);
+  while (at.length) {
+    const [id, trail] = at.pop(), n = f.nodes[id]; if (!n) continue; const was = F.facts(f, trail, 0).maybe; if (seen.has(id + was)) continue; seen.add(id + was);
+    for (const a of [...n.to.map(o => o[0]), ...(F.canSkip(n) ? ['skip'] : [])]) { const next = [...trail, [id, a]]; if (n.kind === 'do' && (a === 'skip' || a === 'cannot')) ok(F.facts(f, next, 0).maybe === was, k, id, 'a skipped step changed the possible cause'); at.push([F.walk(f, next).at, next]); }
+  }
+}
+// The same for the jump-start, answer by answer: only lights that were seen to go dim point to the 12 V battery, and a jump that did not help takes that back.
+for (const m of ['', ...CAR.MODELS.map(m => m.id)]) {
+  const f = F.flowOf(m, 'nostart'); if (!f || !f.nodes.look) continue;
+  const head = f.nodes.turns ? [['turns', 'no'], ['park', 'no']] : [['light', 'no'], ['press', 'no']], dim = f.nodes.look.to.find(o => /^(dim|click)$/.test(o[0]))[0], to = t => { const w = F.walk(f, t); ok(w.trail.length === t.length, m, 'path', t); return F.facts(f, t, 0).maybe; };
+  const key = [...head, ['look', 'unsure'], ['key', 'no']], on = f.nodes.level ? [['level', 'unsure']] : f.nodes.fuel && !f.nodes.turns ? [['fuel', 'yes']] : [];
+  ok(/电瓶/.test(to([...head, ['look', dim], ['jump', 'cannot']])), m, 'dim lights, no jump-start'); ok(to([...key, ...on, ['jump', 'cannot']]) === null && to([...head, ['look', 'unsure'], ['key', 'skip'], ...on, ['jump', 'cannot']]) === null, m, 'nothing seen, no jump-start');
+  ok(!/电瓶/.test(to([...head, ['look', dim], ['jump', 'no']]) || ''), m, 'a jump-start that did not help');
+}
+// Nor does it lead on as if something had been seen: a step with a plain "no" goes on there, and an engine that nobody has seen cool down is neither looked into nor driven.
+for (const [k, f] of [...Object.entries(F.FLOWS), ...Object.entries(F.COMMON).map(([id, f]) => ['/' + id, f])]) for (const [id, n] of Object.entries(f.nodes)) if (F.canSkip(n)) {
+  const to = F.walk({ start: id, nodes: f.nodes }, [[id, 'skip']]).at, no = n.to.find(o => o[0] === 'no' && o[3] !== 'solved'); ok(to !== 'solved' && (f.nodes[to] || /^(hand|tow|stop|trip|gas|danger|goto:.+)$/.test(to)) && (!no || to === no[3]), k, id, 'where a skipped step leads', to);
+  if (/overheat$/.test(k) && ['steamoff', 'restart'].includes(id)) ok(to === 'hand', k, id, 'a hot engine', to); if (/nostart$/.test(k) && ['park', 'press'].includes(id)) ok(to === 'look', k, id, 'starting was not tried', to);
+}
 // Waiting for the pressure to drop is said before taking the portafilter off, never after it.
 for (const [k, f] of [...Object.entries(F.FLOWS), ['/noflow', g0]]) for (const n of Object.values(f.nodes)) { const at = n.zh.join('').search(/取下手柄/), w = n.zh.join('').search(/等 1–2 分钟/); ok(at < 0 || w < 0 || w < at, k, 'waiting comes after the action', n.zh); const e = n.en.join(' '), a = e.search(/(take|ease) the portafilter off/i), b = e.search(/wait 1–2 minutes/i); ok(a < 0 || b < 0 || b < a, k, 'waiting comes after the action', n.en); }
 // A changed answer drops what depended on it.
