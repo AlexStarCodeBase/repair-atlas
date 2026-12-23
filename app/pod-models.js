@@ -275,7 +275,7 @@
     pdescale: '除垢|水垢|除水垢|除垢灯|descal|limescale|scale|vinegar|calcium',
     pclock: '时钟|时间+不对|时间+不准|调时间|定时开机|定时+开|clock|set the time|wrong time|time is wrong|auto on|timer',
     pnoclock: '时钟|时间+不对|时间+不准|调时间|定时开机|定时+开|clock|set the time|wrong time|time is wrong|auto on|timer|自动关机+取消|自动关机+关闭|auto off|自动关机+时间|schedule|定时冲泡|定时+咖啡',
-    pstore: '长期不用|很久不用|一段时间不用|几个月不用|收起来|存放|收纳|出远门|度假|过冬|结冰|冻坏|搬家|排空|store it|storing|storage|put it away|not using it for|for months|long time+not used|vacation|on holiday|winterize|freez|frozen|moving house|empty the system|drain the machine',
+    pstore: '长期不用|很久不用|一段时间不用|几个月不用|月不用|月+不用|周不用|怎么收|going away|收起来|存放|收纳|出远门|度假|过冬|结冰|冻坏|搬家|排空|store it|storing|storage|put it away|not using it for|for months|long time+not used|vacation|on holiday|winterize|freez|frozen|moving house|empty the system|drain the machine',
     pclean: '怎么清洁|怎么清洗|清洁程序|多久清洁|保养|清洁+机器|清洗+机器|清洗+水箱|how+clean|cleaning cycle|clean the machine|clean+reservoir|clean+tank|maintenance|how often|rinse'
   };
   const PART1 = { pnocoffee: ['pod', 'tank', 'pump', 'lever'], pwater: ['tank', 'panel'], ppartial: ['pump', 'needle', 'spout', 'tank'], poverflow: ['pod', 'tank', 'panel', 'pump'], pnoise: ['pump', 'tank', 'shell'], pgrounds: ['pod', 'needle', 'spout'], pcold: ['boiler', 'pod'], pweak: ['pod', 'panel'], pstuck: ['lever', 'pod', 'used'], pleak: ['tray', 'tank', 'shell', 'used'], ppower: ['power', 'board', 'panel'], ptaste: ['tank', 'pod'], plights: ['panel', 'board'], pneedle: ['needle', 'pod'], pdescale: ['boiler', 'tank'], pclock: ['panel'], pnoclock: ['panel'], pstore: ['tank', 'tray'], pclean: ['pod', 'tray', 'tank', 'used'] };

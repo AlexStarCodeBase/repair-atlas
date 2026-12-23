@@ -244,7 +244,7 @@
         'Run a full tank through without coffee, then taste the plain water. No odd taste means it is done. A new machine that tastes of plastic needs the same rinse a few times.',
         'From now on use fresh water daily. If it will sit for days, empty it and leave the lid open. Hard water means descaling more often.']] },
     { id: 'beans', info: [], parts: ['porta'], src: ['brevman', 'dialin'], sure: /豆|\b(beans?|roast\w*|inconsistent|every day|different each)\b/i,
-      kw: '买什么豆|选什么豆|什么豆子|哪种豆|咖啡豆+选|咖啡豆+买|豆子+新鲜|豆子+放多久|咖啡豆+保存|豆子+保存|烘焙日期|每天+不一样|每次+不一样|味道不稳定|不稳定|时好时坏|which beans|what beans|best beans|beans+buy|buy beans|good beans|store beans|beans+fresh|old beans|beans+last|roast date|dark roast|light roast|inconsistent|different every|every day+different|sometimes good',
+      kw: '买什么豆|选什么豆|什么豆子|哪种豆|咖啡豆+选|咖啡豆+买|豆子+新鲜|豆子+放多久|咖啡豆+保存|豆子+保存|烘焙日期|每天+不一样|每天做出来|每天+味道|味道+不一样|每次+不一样|味道不稳定|不稳定|时好时坏|which beans|what beans|best beans|beans+buy|buy beans|good beans|store beans|beans+fresh|old beans|beans+last|roast date|dark roast|light roast|inconsistent|different every|every day+different|sometimes good',
       zh: ['选什么豆子，为什么每天做出来不一样', '机器没变，变的多半是豆子。豆子一天天变老，同样的刻度会流得越来越快。', [
         '买袋子上印着“烘焙日期”的豆子，不要只看保质期。烘好后 5–20 天最好用，超过 4 周就难做出油脂。',
         '一次只买两周左右喝得完的量，密封、避光、常温放。',
@@ -260,7 +260,7 @@
         'A new bag means dialing in again. Note the old setting and start from there.',
         'Fresh beans, same dose, and the time still jumps around: look for old coffee packed in the grinder, then check the shower screen.']] },
     { id: 'store', topic: 1, parts: ['tank', 'tray'], src: ['brevman', 'gagman'], sure: /收起来|存放|过冬|冻坏|\b(stor(e|ing|age)|put it away|winteri\w+|vacation)\b/i,
-      kw: '长期不用|很久不用|一段时间不用|几个月不用|收起来|存放|出远门|度假|过冬|结冰|冻坏|搬家|store it|store my|storing|storage|put it away|not using it for|for months|vacation|on holiday|winterize|freez|frozen|moving house|drain the machine',
+      kw: '长期不用|很久不用|一段时间不用|几个月不用|月不用|月+不用|周不用|怎么收|going away|收起来|存放|出远门|度假|过冬|结冰|冻坏|搬家|store it|store my|storing|storage|put it away|not using it for|for months|vacation|on holiday|winterize|freez|frozen|moving house|drain the machine',
       zh: ['长期不用，怎么收起来', '最怕两件事：旧水和咖啡渣发霉，或水在里面结冰冻坏机器。', [
         '先放一杯清水冲干净，再擦净冲煮头、分水网和蒸汽棒。',
         '关机，拔掉插头，等它完全放凉。',
