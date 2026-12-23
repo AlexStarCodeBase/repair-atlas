@@ -165,15 +165,17 @@
         cell: act('dash', 'coin', 'gate.pair', ['给遥控器换新电池，再配一次。', '电池弱，车上的按键学不会。', 'Put a new battery in the remote and pair again.', 'With a weak battery the car cannot learn the signal.'],
           [to(yes('门动了', 'The door moves'), 'solved', '遥控器的电池弱', 'a weak battery in the remote'), to(no('门还是不动', 'The door does not move'), 'hand', '开门机和车不兼容，或车上没有这个功能。打 HomeLink 客服 1-800-355-3515，准备好开门机的牌子和型号', 'an opener that does not match, or a car without this function. Call HomeLink at 1-800-355-3515 with the make and model of the opener')])
       }),
-      startstop: () => flow(['dash', '启停不工作', 'Start-stop is idle'], 'lamp', {
+      startstop: o => flow(['dash', '启停不工作', 'Start-stop is idle'], 'lamp', {
         lamp: ask('dash', 'stopstart', ['idle.lampoff', 'idle.amber'], ['仪表上带圈的 A 是什么样子？', '没有 A 灯，就选“不确定”。', 'What does the circled A on the dash look like?', 'If there is none, choose "Not sure".'],
-          [to(['off', '写着 OFF 或划掉', 'It says OFF or is crossed out'], 'press'), to(['amber', '黄色，或写着要检修', 'Yellow, or asks for service'], 'hand', '启停系统有故障。请维修店读故障码。车还能开，但不要在路中间等它自动启动', 'a fault in the start-stop system. Have the code read. You can drive, but do not count on it restarting in traffic'), to(DUNNO, 'warm')]),
+          [to(['off', '写着 OFF 或划掉', 'It says OFF or is crossed out'], 'press'), ...(o.paused ? [to(['amber', '停稳时是黄色', 'Yellow while stopped'], 'warm')] : [to(['amber', '黄色，或写着要检修', 'Yellow, or asks for service'], 'hand', '启停系统有故障。请维修店读故障码。车还能开，但不要在路中间等它自动启动', 'a fault in the start-stop system. Have the code read. You can drive, but do not count on it restarting in traffic')]), to(DUNNO, 'warm')]),
         press: act('dash', 'stopstart', 'idle.lampoff', ['按一下带圈 A 的按键，打开它，再开一段。', '有的车每次启动后都要重新选。', 'Press the button with the circled A to switch it on, then drive for a while.', 'Some cars need this after every start.'],
           [to(yes('会停机了', 'It stops the engine now'), 'solved', '有人把它关掉了', 'a system that someone had switched off'), to(no('还是不停机', 'Still does not'), 'warm')]),
         warm: act('dash', 'heatset', 'idle.cond', ['发动机热了以后，把空调和除雾调小，系好安全带、关好门，再停一次。', '很冷、很热时不停机，是正常的。', 'With the engine warm, turn the AC and defroster down, buckle up, shut the doors and stop once more.', 'Not stopping in very hot or cold weather is normal.'],
           [to(yes('会停机了', 'It stops the engine now'), 'solved', '刚才的条件不合适', 'conditions that were not right'), to(no('还是不停机', 'Still does not'), 'swap')]),
-        swap: ask('battery', 'battswap', 'idle.agm', ['是刚换过电瓶以后才这样的吗？', '看收据，或看电瓶上的日期。', 'Did it start after the battery was replaced?', 'Check the receipt or the date on the battery.'],
-          [to(yes('是', 'Yes'), 'hand', '电瓶不是启停车专用的（AGM 或 EFB），或没在车里登记。请维修店检查', 'a battery that is not made for start-stop (AGM or EFB), or was not registered in the car. Have a shop check it'), to(no('不是', 'No'), 'long'), to(DUNNO, 'long')]),
+        swap: ask('battery', 'battswap', 'idle.agm', ['是换过或断过电瓶以后才这样的吗？', '看收据，或看电瓶上的日期。', 'Did it start after the battery was replaced or disconnected?', 'Check the receipt or the date on the battery.'],
+          [to(yes('是', 'Yes'), 'settle'), to(no('不是', 'No'), 'long'), to(DUNNO, 'long')]),
+        settle: act('battery', 'drive', 'idle.settle', ['先正常开几天，其中跑一段长的。', '换过或断过电瓶后，车要重新认识它，启停会停一阵。', 'Drive normally for some days, with one longer trip.', 'After a new or disconnected battery the car has to learn it again, and start-stop pauses meanwhile.'],
+          [to(yes('会停机了', 'It stops the engine now'), 'solved', '换过或断过电瓶，系统要重新认识它', 'a new or disconnected battery that the car had to learn again'), to(no('还是不停机', 'Still does not'), 'hand', '电瓶不是启停车专用的（AGM 或 EFB），或没在车里登记。请维修店检查', 'a battery that is not made for start-stop (AGM or EFB), or was not registered in the car. Have a shop check it')]),
         long: act('battery', 'drive', 'idle.short', ['连续开半小时以上，再看几天。', '一直只开短途，电瓶充不满，它就不停机。', 'Drive for more than half an hour in one go, then watch it for a few days.', 'With only short trips the battery never fills up, so the engine is kept running.'],
           [to(yes('会停机了', 'It stops the engine now'), 'solved', '短途开太多，电瓶没充满', 'too many short trips to fill the battery'), to(no('还是不停机', 'Still does not'), 'hand', '电瓶多半老了。请配件店测一下', 'an old battery, most likely. Have a parts store test it')])
       }),
