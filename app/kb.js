@@ -62,13 +62,13 @@
         '打开蒸汽棒或热水。它有水而冲煮头没水，问题在冲煮水路；两边都没水，先看水泵和空气堵塞。',
         '先停止出水，等 1–2 分钟让压力放掉，再慢慢取下手柄，空放一次水。水流正常，说明是粉太细、太多或粉碗堵了。',
         '用湿布或软刷清洁分水网，再空放热水冲洗。手册写明可以自己拆，才放凉、拔电后拆下来洗。',
-        '仍然没水，可能是电磁阀或内部管路堵塞。请按机型手册处理，或送修。']],
+        '仍然没水，可能是电磁阀或内部管路堵塞。请按机型手册处理，或送修。告诉他们水泵有没有声音、热水口出不出水、上次除垢是什么时候。']],
       en: ['No water or coffee comes out', 'Usually a badly seated tank, trapped air, or a water path blocked by scale or coffee.', [
         'Fill the tank and push it in firmly. If it has a filter, try once without it.',
         'Open the steam wand or hot water. If that flows but the group does not, the brew path is blocked. If neither flows, look at the pump and trapped air.',
         'Stop the water, wait 1–2 minutes for the pressure to drop, ease the handle (portafilter) off and run water. If it flows normally now, the coffee is too fine, there is too much of it, or the basket is clogged.',
         'Clean the shower screen with a damp cloth or soft brush, then flush with hot water. Take it out only if your manual says owners can, with the machine cool and unplugged.',
-        'Still dry: the solenoid valve or an internal passage may be blocked. Follow your model\'s service manual or have it repaired.']] },
+        'Still dry: the solenoid valve or an internal passage may be blocked. Follow your model\'s service manual or have it repaired. Tell them whether the pump makes a sound, whether hot water still comes out and when you last descaled.']] },
     { id: 'airlock', parts: ['pump', 'tank'], src: ['prime', 'flow'], hot: 1,
       kw: '气堵|空气堵|有空气|进了空气|抽不上水|抽不到水|吸不上水|不抽水|空转|水箱的水不减少|水箱+没少|airlock|air lock|air in|prime|priming|pump+no water|pump+not pulling|pump+dry|ran dry|run dry|not drawing water',
       zh: ['水泵在响，却抽不上水', '水箱用干、机器久放后，水泵里会留有空气。声音很大，但水箱里的水不减少。', [
@@ -90,13 +90,13 @@
         '打开蒸汽或热水出口排气，直到水流稳定，再听声音。',
         '很久没除垢，而且手册允许自行除垢，就除垢一次再试。',
         '有金属敲击声，多半是水泵从减震座上松脱。需要拆机，建议送修。',
-        '声音继续变大，或同时水流、压力下降，停止使用并送修。']],
+        '声音继续变大，或同时水流、压力下降，停止使用并送修。用手机录下声音给他们听。']],
       en: ['Pump suddenly louder', 'Vibratory pumps always buzz. A sudden change, a knock, or noise that keeps growing needs a check.', [
         'Check the tank level and top it up.',
         'Open the steam or hot water to let trapped air out until the flow is steady, then listen again.',
         'If descaling is overdue and your manual allows it at home, descale and try again.',
         'A metallic knock usually means the pump has come off its mount. That needs opening the machine, so consider service.',
-        'If it keeps getting louder, or flow and pressure drop too, stop and have it serviced.']] },
+        'If it keeps getting louder, or flow and pressure drop too, stop and have it serviced. Play them a phone recording of the sound.']] },
     { id: 'gasketleak', parts: ['gasket', 'porta', 'group'], src: ['leak', 'gasket'], hot: 1,
       kw: '手柄漏水|手柄边|手柄旁边漏|手柄周围|手柄+漏|冲煮头漏水|冲煮头+漏|密封圈|垫圈|胶圈|边缘漏|portafilter+leak|leak+around the handle|leak+group|leaks from the group|gasket|water+around the rim|drips down the handle|leak+sides',
       zh: ['手柄周围漏水', '最常见的是密封圈老化变硬，其次是分水网脏了或粉碗边缘变形。', [
@@ -153,7 +153,7 @@
         'Level the grounds and tamp flat. Tamping harder does not replace a finer grind.',
         'Check the roast date. Beans more than 3–4 weeks old tend to run fast and taste dull.']] },
     { id: 'slow', parts: ['porta', 'gauge'], src: ['shots', 'high', 'bflow', 'bvent'], hot: 1, watch: 1,
-      kw: '流得很慢|流得好慢|流得慢|出得很慢|出得慢|coffee+really slow|coffee+very slow|coffee+so slow|流得太慢|流太慢|太慢|一滴一滴|滴几滴|滴得很慢|压力太高|压力过高|压力爆表|粉太细|too slow|drips slowly|dripping slowly|only drips|choking|choked|pressure too high|too much pressure|over-extract|takes forever|few drops|coffee+slowly|out slowly',
+      kw: '流得很慢|流得好慢|流得慢|出得很慢|出得慢|coffee+really slow|coffee+very slow|coffee+so slow|流得太慢|流太慢|太慢|一滴一滴|滴几滴|滴得很慢|压力太高|压力过高|压力爆表|粉太细|too slow|drips slowly|dripping slowly|only drips|choking|choked|pressure too high|too much pressure|over-extract|takes forever|few drops|coffee+slowly|out slowly|gauge+high|gauge+max|pressure+high|压力表+高|指针+到顶|压力+太高',
       zh: ['咖啡流得太慢或压力过高', '粉太细、太多，或粉碗堵住，水很难通过。', [
         '先停止出水，等 1–2 分钟让压力放掉，再慢慢取下手柄，空放水。水流正常，问题就在咖啡粉或粉碗。',
         '把研磨调粗一点，再计时。目标是 25–35 秒。',
@@ -261,13 +261,13 @@
         '确认用的粉碗和粉量匹配。',
         '加满水箱并排气，避免水泵吸入空气。',
         '很久没除垢，就按手册除垢。',
-        '换了细粉仍没有压力，水泵或内部阀门可能有问题，建议送修。']],
+        '换了细粉仍没有压力，水泵或内部阀门可能有问题，建议送修。告诉他们换过什么粉、流一杯要多少秒。']],
       en: ['Pressure stays low', 'Most often the grind is too coarse or the dose too small. After that, look at scale and the pump.', [
         'Grind finer, level and tamp evenly, then watch the gauge.',
         'Check that the dose suits the basket you are using.',
         'Fill the tank and let trapped air out through the steam or hot water, so the pump is not sucking bubbles.',
         'If descaling is overdue, descale as your manual describes.',
-        'Still no pressure with a fine grind: the pump or an internal valve may be faulty. Have it serviced.']] },
+        'Still no pressure with a fine grind: the pump or an internal valve may be faulty. Have it serviced. Tell them which coffee you tried and how many seconds a cup takes.']] },
     { id: 'steam', parts: ['wand', 'knob', 'boiler'], src: ['steam', 'kwand'], hot: 1,
       kw: 'steam+won\'t turn on|steam+doesn\'t turn on|steam+won\'t come on|蒸汽+弱|蒸汽+小|蒸汽小|蒸汽很小|蒸汽弱|没蒸汽|没有蒸汽|不出蒸汽|蒸汽不足|蒸汽+堵|蒸汽棒堵|打不出奶泡|奶泡|weak steam|no steam|steam+weak|steam+clog|steam+block|won\'t steam|doesn\'t steam|can\'t froth|won\'t froth|milk+froth|not enough steam|没有泡|打不出泡|出不了泡|不起泡|no foam|foamy|won\'t foam|milk+foam|stick+milk',
       zh: ['蒸汽很小或没有蒸汽', '多数是干掉的牛奶堵住喷嘴，或锅炉还没到蒸汽温度。', [
@@ -275,13 +275,13 @@
         '对着接水盘放 1–2 秒蒸汽，排掉冷凝水。小心烫伤。',
         '关机放凉后拆下喷嘴，用奶渍清洁剂泡 15–20 分钟，再用细针通每个小孔。',
         '蒸汽是慢慢变弱的，而且很久没除垢，就按手册除垢。',
-        '仍然很弱，可能是蒸汽阀或温控故障，建议送修。']],
+        '仍然很弱，可能是蒸汽阀或温控故障，建议送修。告诉他们热水口出水正不正常、蒸汽一直弱还是越来越弱。']],
       en: ['Weak or no steam', 'Usually dried milk in the tip, or a boiler that has not reached steam temperature.', [
         'Wait for the steam-ready light. A single-boiler machine needs time to climb from brew to steam temperature.',
         'Point the wand into the drip tray and open the steam for 1–2 seconds to clear the water inside. Mind the heat.',
         'Switch off and let it cool. Remove the tip, soak it in milk cleaner for 15–20 minutes, then clear each hole with a fine pin.',
         'If steam faded gradually and descaling is overdue, descale as your manual describes.',
-        'Still weak: the steam valve or temperature control may be faulty. Have it serviced.']] },
+        'Still weak: the steam valve or temperature control may be faulty. Have it serviced. Tell them whether hot water still flows normally, and whether the steam was always weak or got worse.']] },
     { id: 'wanddrip', parts: ['knob', 'wand'], src: ['wll'], hot: 1,
       kw: '蒸汽棒+一直滴|蒸汽棒+还在滴|wand+keeps dripping|wand+still drip|wand+won\'t stop dripping|蒸汽棒滴水|蒸汽棒漏|蒸汽棒+滴|蒸汽棒+漏|蒸汽关不|旋钮+漏|关不紧|wand+drip|wand+leak|steam+leak|won\'t shut off|doesn\'t close|knob+leak',
       zh: ['蒸汽棒一直滴水', '关掉蒸汽后还在滴，通常是蒸汽阀关不严。', [
@@ -300,12 +300,12 @@
         '确认插座有电、电源开关打开，断路器没有跳闸。',
         '看有没有错误代码，按机型手册查。',
         '很久没除垢，而且手册允许自行除垢，就完整除垢一次。',
-        '仍然不热就送修。过热保护断开后不会自动恢复，锅炉和温控部分不要自己拆。']],
+        '仍然不热就送修。过热保护断开后不会自动恢复，锅炉和温控部分不要自己拆。告诉他们灯亮不亮、水泵响不响、上次除垢是什么时候。']],
       en: ['Machine is not heating', 'It may be power, scale, or a failed thermostat or tripped thermal cutoff.', [
         'Check that the outlet works, the power switch is on and the breaker has not tripped.',
         'Look for an error code and check it in your manual.',
         'If descaling is overdue and your manual allows it at home, run a full descale.',
-        'Still cold: have it serviced. A tripped thermal cutoff does not reset itself, and the boiler area is not safe to open at home.']] },
+        'Still cold: have it serviced. A tripped thermal cutoff does not reset itself, and the boiler area is not safe to open at home. Tell them whether the lights come on, whether the pump runs and when you last descaled.']] },
     { id: 'lukewarm', parts: ['boiler', 'group'], src: ['wll', 'brev'],
       kw: '不够热|不够烫|温的|有点凉|温度低|温度不够|偏凉|lukewarm|not hot enough|coffee+cold|too cold|warm not hot|isn\'t hot|not very hot',
       zh: ['咖啡不够热', '如果出水本身是热的，多半是杯子和手柄太凉。', [
@@ -400,12 +400,12 @@
         '加水到最高线，取下水箱再用力装回。',
         '擦净水箱底部和机身的接触处。',
         '如果用的是蒸馏水或反渗透纯水，换成含少量矿物质的过滤水。这类水几乎不导电，可能检测不到。',
-        '仍然提示，感应器或接线可能有问题，请联系厂家。']],
+        '仍然提示，感应器或接线可能有问题，请联系厂家。告诉他们型号，以及水箱已经装满、擦干、重新放过。']],
       en: ['Says the tank is empty when it is full', 'The tank is not seated, or the sensor cannot detect the water. Some sensors rely on the water conducting electricity.', [
         'Fill to the max line, remove the tank and push it firmly back in.',
         'Wipe the base of the tank and the contact area on the machine.',
         'If you use distilled or reverse-osmosis water, switch to filtered water with some minerals. Very pure water barely conducts and may go undetected.',
-        'Still showing: the sensor or its wiring may be faulty. Contact the manufacturer.']] },
+        'Still showing: the sensor or its wiring may be faulty. Contact the manufacturer. Give them the model and say that the tank is full, dry and reseated.']] },
     { id: 'descale', parts: ['boiler', 'tank'], src: ['scale'],
       kw: '除垢|水垢|结垢|多久清洁|白色沉淀|除钙|descal|limescale|scale build|scale+remove|white deposits|calcium|mineral build|白色的东西|白色+壳|白垢|white crust|white stuff',
       zh: ['怎么除垢，多久一次', '每天使用的家用机器，通常 2–3 个月一次；水硬可能要每月一次。有除垢提示灯就按提示做。', [

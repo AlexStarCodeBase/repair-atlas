@@ -189,10 +189,12 @@
   // Where the general source of a car is a fact sheet rather than its owner's manual.
   const MAN = { f150: 'f150om', ram1500: 'ramom' };
 
-  for (const e of MORE) { e.keys = e.kw.split('|'); A.KB.push(e); }
   // Each step has its drawing by position, so the wording can change without moving the picture.
   const seen = new Map(), show = (steps, see, id) => steps.forEach((s, i) => seen.set(id + '|' + s, see[i]));
-  for (const e of MORE) { show(e.zh[2], e.see, e.id); if (VARY[e.id]) for (const s of [...Object.values(VARY[e.id][0]), VARY[e.id][1]]) seen.set(e.id + '|' + s[0], e.see[e.zh[2].indexOf('{' + e.id + '}')]); }
+  // Used by cars-daily.js too. looks = what each problem looks like now and once it is right.
+  const addCar = (list, looks) => { for (const e of list) { e.keys = e.kw.split('|'); A.KB.push(e); show(e.zh[2], e.see, e.id); } Object.assign(L.LOOKS.car, looks); };
+  addCar(MORE);
+  for (const e of MORE) { if (VARY[e.id]) for (const s of [...Object.values(VARY[e.id][0]), VARY[e.id][1]]) seen.set(e.id + '|' + s[0], e.see[e.zh[2].indexOf('{' + e.id + '}')]); }
   show(EVHEAT.zh[2], EVHEAT.see, 'heater');
   const pick = X.pick; X.pick = (s, id, cat) => cat === 'car' && seen.get(id + '|' + s) || pick(s, id, cat);
 
@@ -225,6 +227,8 @@
   // A flooded car has its own first action: never start it. Checked before the general warning.
   const FLOOD = /(车|车子|汽车|底盘)[^。，,.]{0,8}(水淹|泡水|泡了水|被水泡|泡在水|淹水|淹了|水泡了|进了?深水)|水淹车|泡水车|涉水[^。，,.]{0,4}(熄火|后|了)|(开|冲|驶)[^。，,.]{0,4}(过|进)[^。，,.]{0,4}(深水|积水|水坑|洪水|水里)[^。]{0,12}(熄|不|打|响|灯|坏|停)|\b(car|truck|suv|van|vehicle|it)\b[^.!?]{0,24}\b(flooded|submerged|under ?water|in (a )?flood)\b|\b(drove|drive|went|driven|driving|stalled)\b[^.!?]{0,20}\b(through|into|in) (the |a |some )?(deep |high |flood ?|standing )(water|waters)\b|\bflood(ed)? (car|vehicle|truck)\b|\bflood damage\b/i;
   A.KINDS.push(['flood', FLOOD]);
-  Object.assign(A, { tune, MORE: MORE.map(e => e.id) });
+  // A sentence added to a step keeps the drawing that step had.
+  const extend = (id, step, more) => { const x = step + more; if (!seen.has(id + '|' + x)) seen.set(id + '|' + x, X.pick(step, id, 'car')); return x; };
+  Object.assign(A, { tune, addCar, extend, MORE: MORE.map(e => e.id) });
   if (node) module.exports = A;
 })(typeof self !== 'undefined' ? self : this);

@@ -17,6 +17,13 @@
     'pod.punctured': link('causes', 'pod', 'pod', '已经刺破的胶囊，咖啡渣会从盖子上的洞跑出来。', 'With a pod that is already pierced, grounds escape through the holes in its lid.', { ksupreme: 7 }),
     'pod.purge': link('operates', 'panel', 'pump', '按住按键把里面的水放完，机器才能重新开始。', 'Holding the button empties the water left inside, so it can start afresh.', only(fix, 'kmini', 'kminiplus', 'kslim')),
     'pod.seat': link('causes', 'tank', 'pump', '水箱没放好，或冲泡时被动过，水就会不够。', 'If the tank is not seated, or was moved during a brew, the cup comes up short.', { ...only(fix, 'kselect', 'kelite', 'ksupreme'), vertuoplus: 21, vertuonext: 30 }, 'kramount'),
+    'pod.overcup': link('causes', 'panel', 'pod', '水比杯子能装的多，就会溢出来。', 'If the brew is larger than the cup, it runs over.', { kmini: 19, vertuoplus: 12, vertuonext: 18, essenza: 12 }, 'ttsize'),
+    'pod.overseat': link('causes', 'needle', 'pod', '水箱没放好、刺针堵了或水垢多，出水量会不准。', 'A badly seated tank, a clogged needle or scale can throw the amount off.', {}, 'kover'),
+    'pod.shake': link('causes', 'pump', 'shell', '水泵会震动，松动的水箱和旁边的东西会跟着响。', 'The pump vibrates, so a loose tank or anything it touches rattles.', {}, 'kloud'),
+    'pod.noiserinse': link('causes', 'pump', 'pod', '新机器里可能有包装碎屑，冲几次清水会安静一些。', 'A new machine can hold bits of packing. A few rinses can quieten it.', {}, 'kloud'),
+    'pod.noisescale': link('causes', 'boiler', 'pump', '水垢多了，水泵更吃力，声音更大。', 'With scale inside, the pump works harder and gets louder.', {}, 'kloud'),
+    'pod.noiseair': link('causes', 'pump', 'spout', '水路里有空气，水泵会响，却不出水。', 'With air in the water path the pump is loud but no water comes.', {}, 'nesair'),
+    'pod.noiseclean': link('operates', 'spout', 'shell', '有人清洁里面以后，声音变小了。', 'Cleaning the inside has made some machines quieter.', {}, 'ttnoise'),
     'pod.holder': link('causes', 'pod', 'pod', '胶囊座脏了，咖啡就流不畅。', 'A dirty pod holder slows the coffee.', only(fix, 'kmini', 'kminiplus', 'kslim', 'ksupreme'), 'kramount'),
     'pod.funnel': link('causes', 'pod', 'pod', '漏斗经常洗，咖啡才新鲜。', 'Washing the funnel often keeps the coffee fresh.', only(care, 'kmini', 'kminiplus', 'kslim', 'ksupreme')),
     'pod.scale': link('causes', 'boiler', 'pump', '水垢堵住水路，咖啡就出得少、出得慢。', 'Limescale narrows the water path, so less coffee comes and it comes slowly.', { ...scale, ksupreme: 7, vertuoplus: 21, vertuonext: 30, essenza: 16 }),
@@ -66,9 +73,9 @@
     'pod.lungo': link('operates', 'panel', 'pump', '不放胶囊按 Lungo 键，可以冲洗机器。', 'Pressing Lungo without a capsule rinses the machine.', { essenza: 10 })
   });
 
-  const GOOD = { pnocoffee: ['出咖啡了', 'Coffee flows now'], pwater: ['提示消失了', 'The warning is gone'], ppartial: ['杯子满了', 'The cup is full now'], pgrounds: ['没有渣了', 'No more grounds'], pcold: ['够热了', 'Hot enough now'], pweak: ['浓了', 'Stronger now'], pstuck: ['好了', 'That worked'], pleak: ['不漏了', 'It is dry now'], ppower: ['能开机了', 'It turns on now'], ptaste: ['没有怪味了', 'It tastes fine now'] };
-  const BAD = { pnocoffee: ['还是不行', 'Still no coffee'], pwater: ['还在提示', 'It still asks for water'], ppartial: ['还是不满', 'Still short'], pgrounds: ['还是有渣', 'Still grounds'], pcold: ['还是不够热', 'Still not hot enough'], pweak: ['还是很淡', 'Still weak'], pstuck: ['还是不行', 'Still stuck'], pleak: ['还在漏', 'Still leaking'], ppower: ['还是没反应', 'Still nothing'], ptaste: ['还有怪味', 'Still tastes odd'] };
-  const HERE = ['pod', '胶囊放在这里', 'The pod goes here'], SEEN = { pnocoffee: HERE, pwater: ['tank', '水箱在这里', 'The water tank is here'], ppartial: HERE, pgrounds: HERE, pcold: HERE, pweak: HERE, pstuck: ['lever', '把手在这里', 'The handle is here'], pleak: ['tray', '先看这里有没有水', 'Look for water here first'], ppower: ['panel', '按了没反应', 'No response here'], ptaste: ['tank', '水箱在这里', 'The water tank is here'] };
+  const GOOD = { pnocoffee: ['出咖啡了', 'Coffee flows now'], pwater: ['提示消失了', 'The warning is gone'], ppartial: ['杯子满了', 'The cup is full now'], poverflow: ['不溢了', 'No more overflow'], pnoise: ['不吵了', 'It is quiet again'], pgrounds: ['没有渣了', 'No more grounds'], pcold: ['够热了', 'Hot enough now'], pweak: ['浓了', 'Stronger now'], pstuck: ['好了', 'That worked'], pleak: ['不漏了', 'It is dry now'], ppower: ['能开机了', 'It turns on now'], ptaste: ['没有怪味了', 'It tastes fine now'] };
+  const BAD = { pnocoffee: ['还是不行', 'Still no coffee'], pwater: ['还在提示', 'It still asks for water'], ppartial: ['还是不满', 'Still short'], poverflow: ['还是溢出来', 'Still overflows'], pnoise: ['还是很响', 'Still loud'], pgrounds: ['还是有渣', 'Still grounds'], pcold: ['还是不够热', 'Still not hot enough'], pweak: ['还是很淡', 'Still weak'], pstuck: ['还是不行', 'Still stuck'], pleak: ['还在漏', 'Still leaking'], ppower: ['还是没反应', 'Still nothing'], ptaste: ['还有怪味', 'Still tastes odd'] };
+  const HERE = ['pod', '胶囊放在这里', 'The pod goes here'], SEEN = { pnocoffee: HERE, pwater: ['tank', '水箱在这里', 'The water tank is here'], ppartial: HERE, poverflow: HERE, pnoise: ['shell', '声音从里面来', 'The noise is inside'], pgrounds: HERE, pcold: HERE, pweak: HERE, pstuck: ['lever', '把手在这里', 'The handle is here'], pleak: ['tray', '先看这里有没有水', 'Look for water here first'], ppower: ['panel', '按了没反应', 'No response here'], ptaste: ['tank', '水箱在这里', 'The water tank is here'] };
   F.add(F.fromSteps(A.PODS.GUIDED, { GOOD, BAD, SEEN }));
   if (node) module.exports = F;
 })(typeof self !== 'undefined' ? self : this);

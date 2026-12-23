@@ -91,6 +91,8 @@
     pnocoffee: [front(cup(56, 64) + bad(56, 54)), good, '咖啡流进杯子', 'Coffee runs into the cup'],
     pwater: [g(6, 12, tankBox(0, 0, 14)) + lamp(94, 34, 1) + drop(94, 66, 1.100, 'b') + p('M82 54l24 24', 'warnl'), g(6, 12, tankBox(0, 0, 14)) + yes(94, 44), '提示消失，能正常做咖啡', 'The warning goes away and it brews'],
     ppartial: [front(drop(56, 54, .5, 'cof') + cup(56, 64) + p('M47 78h18l-1 3h-16z', 'cof')), good, '咖啡连续流，杯子装满', 'Coffee runs steadily and fills the cup'],
+    poverflow: [front(pour + mug(56, 64) + p('M42 66q-8 8-6 18M70 66q8 8 6 18', 'oill') + bad(100, 60)), good, '杯子装满就停，不流到外面', 'It stops when the cup is full'],
+    pnoise: [front(p('M96 24q8 12 0 24M106 16q14 20 0 40', 'redl')), front(p('M98 44q5 8 0 16', 'go')), '只有平常的水泵声', 'Only the usual hum of the pump'],
     pgrounds: [c(60, 50, 40) + c(60, 50, 32, 'cof') + [[44, 40], [58, 34], [74, 44], [50, 60], [66, 64], [78, 58], [60, 50]].map(a => c(a[0], a[1], 3, 'dark')).join(''), c(60, 50, 40) + c(60, 50, 32, 'cof') + yes(98, 20), '杯子里没有渣', 'No grounds in the cup'],
     pcold: [front(pour + mug(56, 64) + p('M108 34v28M98 41l20 14M118 41L98 55', 'flow')), front(pour + mug(56, 64) + g(72, 62, steam(0, 0), .8)), '咖啡端起来是热的', 'The coffee is hot in the cup'],
     pweak: [front(p('M52 46v16M60 46v16', 'flow') + mug(56, 64, 'glass')), good, '颜色变深，味道不再像水', 'It is darker and no longer watery'],
