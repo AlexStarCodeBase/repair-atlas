@@ -16,7 +16,7 @@
   src('dlcord', 'De\'Longhi: EC685 manual (hosted by AVXperten)', 'https://www.avxperten.dk/files/48114/manual-52405-18260511.pdf');
   src('dlartecord', 'De\'Longhi: EC9155MB manual (hosted by ManualsFile)', 'https://manualsfile.com/product/k2yltnza22s.html?page=5');
   src('gosize', 'Clive Coffee (retailer): Profitec GO', 'https://clivecoffee.com/products/profitec-go-espresso-machine');
-  src('minisize', 'Prima Coffee (retailer): Linea Mini', 'https://prima-coffee.com/equipment/la-marzocco/linea-mini?aff=511');
+  src('minisize', 'Prima Coffee (retailer): Linea Mini', 'https://prima-coffee.com/equipment/la-marzocco/linea-mini');
   src('minicare', 'La Marzocco Home: Keeping the machine clean', 'https://home.lamarzoccousa.com/la-marzocco-home-machine-maintenance-turning-your-machine-on-off-and-keeping-it-clean/');
   src('kafaq', 'KitchenAid: Burr grinder model questions', 'https://producthelp.kitchenaid.com/Countertop_Appliances/Coffee_and_Espresso/Espresso/Semi-Automatic_with_Burr_Grinder/Operation/Semi-Automatic_w%2F%2FBurr_Grinder_FAQ');
   src('dedicaspec', 'De\'Longhi: EC685', 'https://delonghi.com/en-us/dedica-deluxe-espresso-machine/p/EC685M');
