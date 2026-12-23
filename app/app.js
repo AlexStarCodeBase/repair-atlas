@@ -261,12 +261,17 @@
     // Several answers fit the same words, and the first question of one of them is what tells them apart: ask that instead of showing a row of look-alikes.
     const lead = st.view === 'choose' && !st.loose && F.flowOf(st.model, st.hits[0], st.cat), said = id => M.shared(st.q, KB().find(e => e.id === id), A().PARTS);
     if (lead && F.SORTS[st.hits[0]] && st.hits.slice(1).every(id => F.SORTS[st.hits[0]].includes(id) && said(id).every(w => said(st.hits[0]).includes(w)))) st.view = 'entry';
-    st.untold = ['entry', 'choose'].includes(st.view) && !!st.q.trim() && (M.untold(st.q, r.hits.slice(0, 3).map(h => h.e)) || sensed(st.q));
+    st.untold = ['entry', 'choose'].includes(st.view) && !!st.q.trim() && (M.untold(st.q, r.hits.slice(0, 3).map(h => h.e)) && !asksOnly(r.hits[0].e) || sensed(st.q));
     // A pedal and the car's speed in one question, or the words of an accident: close to a danger, so rule that out before opening an answer.
     if ((st.view === 'guess' || st.view === 'choose' && st.loose) && sensed(st.q)) st.wary = true;
     if (['entry', 'choose', 'guess'].includes(st.view) && (M.uneasy(st.q) || A().unsure && A().unsure(st.q))) { st.wary = true; if (st.view === 'entry') { st.view = 'choose'; st.hits = st.hits.slice(0, 3); } }
     if (st.view === 'entry') { st.id = st.hits[0]; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } }
   }
+  // The question names a topic outright, such as a quote or a recall: words left over there are no sign of a hidden danger.
+  const asksOnly = e => !!(e.info || e.topic) && !!e.sure && e.sure.test(st.q);
+  // "What does it cost to fix?" about a coffee machine, with no fault named: the page that helps to weigh repair against a new one answers that.
+  const WORTH = /修[^，。]{0,6}(多少钱|划算|值不值)|值得修|修还是(换|买)|要不要换(一台)?新|\b(cost|price|expensive|worth)\b.{0,16}\b(fix\w*|repair\w*)\b|\b(fix|repair)\b.{0,16}\b(cost|worth|or (buy|replace))\b/i;
+  const worth = () => st.cat === 'coffee' && st.view === 'guess' && !st.wary && (!st.misfit || st.misfit.length < 5) && WORTH.test(st.q);
   function switchTo(c, id) { commit(); const q = st.q; if (c !== st.cat) { setCat(c); $('q').value = st.q = q; } setModel(id); $('scroll').scrollTop = 0; }
   function openAlt(c, id) { commit(); const q = st.q; setCat(c); $('q').value = st.q = q; lookup(true); st.alt = null; if (st.view === 'danger') draw(); else openEntry(id); }
   // Results from the other section. Opening one switches to that section.
@@ -327,9 +332,9 @@
   const draws = (s, id) => el('template', { innerHTML: X.draw(X.pick(s, id, st.cat) || 'look', s) }).content.firstChild;
   const rows = list => el('ul', { className: 'rows' }, ...list.map(r => el('li', { className: r.kind === 'care' ? 'care1' : r.kind }, pic(r.kind || 'dot', 20), marked('span', '', r.all))));
   // Jobs done in order from start to finish, rather than things to try one after another.
-  const SEQ = ['jump', 'flat', 'airfilter', 'cabinfilter', 'oilcheck', 'hoodopen', 'descale', 'clean', 'refill', 'coolflush', 'abrewer', 'adescale', 'pneedle', 'pdescale', 'dial', 'froth', 'water', 'service'];
+  const SEQ = ['jump', 'flat', 'airfilter', 'cabinfilter', 'oilcheck', 'hoodopen', 'descale', 'clean', 'refill', 'coolflush', 'abrewer', 'adescale', 'pneedle', 'pdescale', 'dial', 'froth', 'water', 'service', 'sat', 'catgone', 'lens', 'recall', 'store', 'pstore'];
   // Jobs rather than faults, though their steps are not one fixed order.
-  const HOWTO = ['oilcheck', 'tread', 'aclean'];
+  const HOWTO = ['oilcheck', 'tread', 'aclean', 'sat', 'store', 'pstore', 'recall'];
   // Something typed during a guided check. Danger is looked for first, in the new words alone and together with everything said before.
   // True = the check has ended and the warning, or the "get help" page, is what to show.
   function take() {
@@ -488,9 +493,21 @@
   }
   // Which year and version the answers are for, cut from the longer note about the manual. It stays in sight because another version can need other steps.
   const yearOf = m => { const zh = st.lang === 'zh', b = m.basis[li()], head = (zh ? /^(?:\d{4} 款|第.代)/ : /^(?:\d{4}|\w+-generation) /).test(b) ? b.split(zh ? /在线手册|用户手册|手册|（/ : / (?:online |owner's )?manual| \(/)[0].replace(/，.*/, '').trim() : (b.match(zh ? /\d{4} 款/ : /\b20\d\d\b/) || [''])[0], not = (b.match(zh ? /[^。；，]*不适用/ : /Not for[^.;]*/) || [''])[0]; return [head, not].filter(Boolean).join(zh ? '。' : '. '); };
-  // Every problem this model can have, by area. Car warning lights come first, since they are what people see.
+  // A question that wants an answer, not a repair: everything on one page, with the line that was asked about on top.
+  function whole(e, d) {
+    const x = (e.info.length ? e.info : []).find(q => q[0].test(M.tidy(st.q))), at = x ? x[1] : -1, zh = e.zh[2];
+    return [el('div', { className: 'step-card full', tabIndex: -1 }, marked('p', 'head', at < 0 ? d[1] : d[2][at])),
+      el('ol', { className: 'full' }, ...d[2].map((s, i) => { if (i === at) return null; const [first, ...more] = G.cut(s), to = L.next(st.cat, zh[i], e.id, id => KB().some(k => k.id === id)), toE = to && KB().find(k => k.id === to), up = x => first.tag ? x[0].toUpperCase() + x.slice(1) : x; return el('li', {}, draws(zh[i], e.id), el('div', {}, first.tag ? el('b', { className: 'when', textContent: first.tag }) : null, marked('p', '', up([first.text, ...more.map(m => m.all || m.text)].join(st.lang === 'zh' ? '' : ' '))), toE ? btn(t('goto') + toE[st.lang][0], () => openEntry(to), 'goto') : null)); }).filter(Boolean))];
+  }
+  // "Can I still drive it?" and "what does it cost?" get a short reply of their own, right under the question, and only when they were asked.
+  function askedLine(e) {
+    const x = st.view === 'entry' && !st.step && !st.trail.length && A().asked && A().asked(e.id, st.q, st.lang === 'zh'); if (!x) return null;
+    return el('div', { className: 'asked ' + x.kind, role: 'note' }, el('p', { textContent: x.text }), x.to ? btn(t('goto') + KB().find(k => k.id === x.to)[st.lang][0], () => openEntry(x.to), 'text') : null);
+  }
+  // Every problem this model can have, by area. Car warning lights come first, since they are what people see. Answers that belong under another one (sub), such as
+  // each kind of fault code, are reached from there or by typing.
   function problems() {
-    const zh = st.lang === 'zh', kb = KB(), lamps = st.cat === 'car' ? L.LAMPS.filter(id => kb.some(e => e.id === id)) : [], used = new Set(lamps);
+    const zh = st.lang === 'zh', kb = KB(), lamps = st.cat === 'car' ? L.LAMPS.filter(id => kb.some(e => e.id === id)) : [], used = new Set([...lamps, ...kb.filter(e => e.sub).map(e => e.id)]);
     const group = (label, list) => { list.forEach(e => used.add(e.id)); return list.length ? [el('h3', { textContent: label }), el('div', { className: 'names' }, ...list.map(e => btn(e[st.lang][0], () => openEntry(e.id))))] : []; };
     return el('div', { id: 'all' }, ...group(t('lampg'), lamps.map(id => kb.find(e => e.id === id))), ...(systems() || []).flatMap(s => group(s[st.lang], kb.filter(e => !used.has(e.id) && s.parts.includes(whereOf(e))))), ...group(zh ? '其他' : 'Other', kb.filter(e => !used.has(e.id))));
   }
@@ -511,7 +528,7 @@
   // Models read only from online copies of the manual (copy: 1): before a jack, a jump lead or a brake problem, say so in the line that is always in view.
   const COPY = ['flat', 'jump', 'brakelight', 'brakenoise'], copied = e => !!(mod() && mod().copy && COPY.includes(e.id));
   function scopeOf(e) {
-    const f = flow(), k = !st.model ? 'any' : f && general(f) && !e.own ? 'gen' : f && mixed(f) ? 'mixed' : f || e.own ? 'own' : 'gen';
+    const f = flow(), k = !st.model ? 'any' : f && general(f) && !e.own ? 'gen' : f && mixed(f) || e.vary && e.tuned ? 'mixed' : f || e.own ? 'own' : 'gen';
     const b = btn(t('scope')[k] + (copied(e) ? ' · ' + t('scope').copy : ''), () => { if (k === 'any') return $('swap').click(); const d = $('out').querySelector('.fold'); d.open = true; d.scrollIntoView({ block: 'start' }); d.querySelector('summary').focus({ preventScroll: true }); }, 'text scope'); b.dataset.scope = k; return b;
   }
   function drawOut() {
@@ -554,7 +571,7 @@
       // On the first step only: once a check has begun, the single button at the top is enough.
       const told = st.view === 'entry' && st.untold && !st.step && !st.trail.length;
       const alarm = btn(mod() && mod().ev ? ['冒烟、焦味或烧起来的味道？点这里', 'Smoke or a burning smell? Click here'][li()] : t('guide').danger, () => { if (guided() && take()) return showStop(); halt(st.cat, null); showStop(); }, 'alarm'), bar = el('div', { className: 'bar top' }, back, st.view === 'entry' && !told ? alarm : null), mine = st.q.trim() ? el('p', { className: 'said' }, el('span', { className: 'soft', textContent: t('x').said + (st.lang === 'zh' ? '：' : ': ') }), el('q', { textContent: st.q.trim() }), ' ', btn(t('x').edit, leave, 'text')) : null;
-      o.append(...[bar, mine, told && firstBox(true), modelNote(), el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' ? scopeOf(e) : null, st.view === 'entry' && (st.step || st.trail.length) ? null : el('p', { className: 'basis' + (st.model && (e.own || flow() && !general(flow())) ? ' own' : ''), textContent: t(!st.model ? 'gen0' : flow() && general(flow()) && !e.own ? 'gen' : flow() && mixed(flow()) ? 'mixed' : e.own || flow() ? 'own' : e.filled ? 'genf' : 'gen') + (copied(e) ? t('copyt') : '') }), flow() || st.view === 'entry' && (st.step || low.matches) ? null : why].filter(Boolean));
+      o.append(...[bar, mine, askedLine(e), told && firstBox(true), modelNote(), el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' ? scopeOf(e) : null, st.view === 'entry' && (st.step || st.trail.length) ? null : el('p', { className: 'basis' + (st.model && (e.own || flow() && !general(flow())) ? ' own' : ''), textContent: t(!st.model ? 'gen0' : flow() && general(flow()) && !e.own ? 'gen' : flow() && mixed(flow()) ? 'mixed' : e.own || flow() ? 'own' : e.filled ? 'genf' : 'gen') + (copied(e) ? t('copyt') : '') }), flow() || st.view === 'entry' && (st.step || low.matches) ? null : why].filter(Boolean));
       const f = flow(), go = f => () => { if (guided() && take()) return showStop(); f(); draw(); const s = document.querySelector('.step-card') || $('back'); s && s.focus({ preventScroll: true }); if (narrow.matches) { if (s && s.id !== 'back') s.scrollIntoView({ block: 'center' }); return; }
         // On a computer the answers stay at the bottom of the panel. Start at the top, and move on only if they would cover the question.
         $('scroll').scrollTop = 0; fitStep(); const bar = $('out').querySelector('.act'); if (bar && s.getBoundingClientRect().bottom > bar.getBoundingClientRect().top) s.scrollIntoView({ block: 'start' }); };
@@ -567,7 +584,7 @@
         o.append(el('p', {}, el('b', { textContent: t('hand') })), box(t('x').until, x.until), box(t('grec')[2], x.maybe), el('p', { textContent: t('handt') }), el('div', { className: 'chips dc-help' }, btn(QV.T[st.lang].openit, () => openDecide(), 'go')), ...recordBox(), f ? answers(f, go) : '', el('div', { className: 'chips' }, btn(t('again'), restart), undo() || ''));
       } else {
         const w = risks(e); if (w) o.append(w);
-        if (f) drawGuide(o, f, go, stepBack); else {
+        if (f) drawGuide(o, f, go, stepBack); else if (e.info) o.append(...whole(e, d)); else {
         const zh = e.zh[2], [first, ...more] = G.cut(d[2][st.step]), kind = G.icon(zh[st.step]), on = showing();
         const all = el('details', { className: 'all rest', open: st.all, ontoggle: x => { st.all = x.target.open; } }, el('summary', { textContent: t('allst') }), el('ol', {}, ...d[2].map((s, i) => el('li', { className: i === st.step ? 'at' : '' }, el('b', { textContent: i + 1 }), draws(zh[i], e.id), el('span', { textContent: s })))));
         const seq = SEQ.includes(e.id), doing = st.step + 1 < n && seq, goal = kind !== 'call' && L.right(st.cat, seen(st.cat, e.id), li()), goalw = t(seq || HOWTO.includes(e.id) ? 'rightw' : 'done'), to = L.next(st.cat, zh[st.step], e.id, id => KB().some(x => x.id === id)), toE = to && KB().find(x => x.id === to), terms = L.words(st.cat, d[2][st.step] + (st.step ? '' : ' ' + d[1]), li(), mod() && kindOf(mod()));
@@ -705,7 +722,7 @@
       at: { machine: mod() ? mod().full : t('kinds')[st.cat], title: d ? d[0] : '', id: e ? e.id : '', step: !e ? '' : n ? n[st.lang][0] : st.view === 'entry' && !f ? t('stepn')(st.step + 1, d[2].length) : '', q: st.q.trim(), lang: st.lang } });
   }
   $('wrong').onclick = report;
-  $('ask').onsubmit = e => { e.preventDefault(); every = false; stopWeb(); st.q = $('q').value; if (!st.q.trim() && !st.part) st.view = 'need'; else lookup(); draw(); if (!inStep()) reveal(); };
+  $('ask').onsubmit = e => { e.preventDefault(); every = false; stopWeb(); st.q = $('q').value; if (!st.q.trim() && !st.part) st.view = 'need'; else { lookup(); if (worth()) return openDecide(); } draw(); if (!inStep()) reveal(); };
   // A changed question ends the lookup that was running for the old one, so an old answer cannot appear under new words.
   $('q').oninput = e => { if (!waiting) { if (e.isComposing) return; if (every) { every = false; draw(); } else narrowDown(); return; } stopWeb(); Object.assign(st, { view: 'list', hits: [], id: null, step: 0 }); draw(); };
   $('q').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('ask').requestSubmit(); } };

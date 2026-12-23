@@ -292,6 +292,8 @@
   const R = [
     // --- changing the group gasket, and emptying a dripping hot water wand
     // --- making a good cup, grounds in it, foam and water
+    ['coffee', 'beanbag', /^买袋子上/, /^beans$/], ['coffee', 'beanjar', /^一次只买/, /^beans$/], ['coffee', 'dose', /^每次称/, /^beans$/], ['coffee', 'finer', /^同一袋/, /^beans$/], ['coffee', 'note', /^换了一袋/, /^beans$/], ['coffee', 'burr', /^新鲜豆子/, /^beans$/],
+    ['coffee', 'flush', /^先放一杯/, /^store$/], ['coffee', 'off', /^关机，拔掉/, /^store$/], ['coffee', 'tray', /^倒空水箱/, /^store$/], ['coffee', 'nofreeze', /^直立放/, /^store$/], ['coffee', 'tank', /^再用时/, /^store$/],
     ['coffee', 'warm', /^预热机器/, /^dial$/], ['coffee', 'dose', /^用双份粉碗/, /^dial$/], ['coffee', 'tamp', /^把粉铺平/, /^dial$/], ['coffee', 'shottime', /^按开始的同时/, /^dial$/], ['coffee', 'finer', /^看时间：25/, /^dial$/], ['coffee', 'tbitter', /^时间对了再尝/, /^dial$/], ['coffee', 'groupbrush', /^不装手柄，放水几秒/, /^cupgrounds$/], ['coffee', 'cloth', /^擦净粉碗边缘/, /^cupgrounds$/], ['coffee', 'dose', /^粉放少一点/, /^cupgrounds$/], ['coffee', 'holes', /^把粉碗对着灯/, /^cupgrounds$/], ['coffee', 'coarser', /^还有渣，研磨/, /^cupgrounds$/], ['coffee', 'milk', /^奶缸倒冷牛奶/, /^froth$/], ['coffee', 'milktip', /^喷嘴刚好没入/, /^froth$/], ['coffee', 'milkspin', /^奶涨起来/, /^froth$/], ['coffee', 'milkhot', /^缸底烫手/, /^froth$/], ['coffee', 'milktap', /^在桌上轻敲/, /^froth$/], ['coffee', 'cloth', /^立刻用湿布/, /^froth$/], ['coffee', 'off', /^关机拔电，倒掉/, /^water$/], ['coffee', 'tankwipe', /^用温水加洗洁精/, /^water$/], ['coffee', 'tankfilter', /^滤芯到期/, /^water$/], ['coffee', 'water', /^用过滤后的/, /^water$/], ['coffee', 'rinse', /^不装咖啡放掉/, /^water$/], ['coffee', 'tank', /^以后每天换新水/, /^water$/],
     ['coffee', 'pry', /^用竹签清掉/, /seal/], ['coffee', 'soapwash', /温肥皂水/, /seal/], ['coffee', 'worn', /取出旧密封圈/, /seal/], ['coffee', 'gasket', /^装回分水网/, /seal/], ['coffee', 'atwand', /^热水棒在滴/, /wanddrip/], ['coffee', 'purge', /让热水全部流完/, /wanddrip/],
     // --- never show the thing the words forbid
@@ -380,6 +382,9 @@
   D.dimlights = () => r(16, 28, 36, 44, 16) + c(34, 50, 10, 'lit') + p('M58 40L92 32M58 50H94M58 60L92 68', 'litl') + yes(34, 90) + r(118, 28, 36, 44, 16) + c(136, 50, 10, 'mid') + p('M160 44l8-2M160 50h8M160 56l8 2', 'th') + bad(136, 90) + p('M174 50h10', 'go') + r(188, 38, 42, 28) + r(193, 32, 8, 6, 1, 'red') + r(217, 32, 8, 6, 1, 'dark') + r(192, 57, 7, 6, 1, 'red');
   D.normal2 = () => c(76, 50, 32, 'mid') + c(76, 50, 10) + drop(124, 30, 1) + drop(140, 48, 1) + drop(122, 62, 1) + c(190, 50, 22, 'ok') + p('M179 50l8 9 14-18', 'w3');
   D.groupwipe = () => group(82, 14) + cloth(116, 52) + p('M112 48q26-14 54 0', 'go') + drop(196, 60, 1);
+  D.beanbag = () => p('M60 18h60l6 12v64H54V30z', 'mid') + r(66, 44, 48, 26, 3) + t(90, 62, 'ROAST', 12) + arrow(134, 56, 160, 56) + clock(196, 48, '5–20', 24);
+  D.beanjar = () => r(48, 26, 60, 66, 8, 'glass') + r(44, 16, 68, 12, 4, 'dark') + [[62, 78], [76, 82], [92, 78], [70, 66], [86, 66]].map(a => c(a[0], a[1], 6, 'cof')).join('') + clock(180, 48, '', 26);
+  D.nofreeze = () => r(36, 22, 58, 70, 7) + r(44, 30, 42, 14, 3, 'dark') + p('M170 24v48M149 36l42 24M191 36l-42 24', 'flow') + c(170, 48, 33, 'ban') + p('M147 25L193 71', 'banl');
   D.soapwash = () => bowl(88, 54, 100) + wave(46, 62, 84, 6, 'water') + r(62, 64, 52, 7, 3, 'mid') + c(72, 40, 4, 'glass') + c(92, 32, 6, 'glass') + c(108, 42, 3, 'glass') + cloth(168, 50);
   D.nodescale = () => bottle(54, 30) + tankBox(130, 20, 26) + ban(94, 52, 36);
   D.steamlow = () => p('M92 8V24Q92 40 78 58L70 72', 'thick') + p('M60 96q-3-5 0-10', 'th') + gauge(166, 48, 26, -60);
