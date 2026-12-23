@@ -33,7 +33,16 @@ Problems that every car has share one check (`sorts.js`, `sorts-more.js`). Where
 
 Three things are kept apart and never mixed: what the reader saw, what a source says, and what follows from the two. A cause is a possibility until the reader confirms that the problem is gone.
 
+### Where a step points, and what it shows
+
+- `part` is the part the reader looks at or touches. Never a sealed one (pump, boiler, valve, board), unless the step is done by ear.
+- `app/aim.js` lists the steps about something that is not on the machine, such as your own grinder or the wall outlet. The drawing then keeps the mark on the place of the symptom and the card names the thing.
+- `app/places.js` holds where the 12-volt battery, fuse box, washer tank, fuel door and charge port are on each car, with the page of its manual. A car without an entry is drawn the usual way and says "rough position". Never fill one in from memory.
+- `app/pairs.js` gives every answer to a question for the eyes its own drawing. The words must be enough without it.
+
 ## A source
+
+`app/origins.js` works out what kind each source is from its title and address: this model's maker, the maker in general, a maker's manual on a third-party site, government, or third party. The page groups sources that way. Repair records and answers searched on the web carry their own labels.
 
 A source is `[title, https address]`. Each link in `relations.js` names the source and its page, and the day the two were compared. `general` marks advice that is not from this model's maker, and the page says so. A figure nobody could find is `null` and shows as "not in the sources". It is never guessed.
 
@@ -63,6 +72,7 @@ When a machine rightly lacks something, such as a brewer that owners cannot remo
 2. Add its line to the models file of its kind: `models.js` (with a portafilter), `auto-models.js` (fully automatic), `pod-models.js` (pods) or `cars-models.js`.
 3. Run `node tools/model.js <id>` and work through what it lists, until every line says `ok`.
 4. Compare its key figures with the manual and add them to `tools/figures.json`.
-5. Run `node tools/coverage.js --write`, then the tests, and open the pull request.
+5. For a car, look up the five places in `app/places.js` in its manual and add them.
+6. Run `node tools/coverage.js --write`, then the tests, and open the pull request.
 
 A model of a known kind needs data only. `node tools/replay.js sentra` proves it: in a copy of the site it takes one model out completely, puts its data back file by file, and compares the result with the original. `tests/replay.test.js` does this for one model of each kind: a gasoline car, an electric car, a machine with a portafilter, a fully automatic one and a pod machine. The same command works for every other model. If adding a model means changing page logic, that is a gap in the framework, not a job for that model.
