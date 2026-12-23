@@ -543,7 +543,7 @@
   function whole(e, d) {
     const x = (e.info.length ? e.info : []).find(q => q[0].test(M.tidy(st.q))), at = x ? x[1] : -1, zh = e.zh[2];
     return [el('div', { className: 'step-card full', tabIndex: -1 }, marked('p', 'head', at < 0 ? d[1] : d[2][at])),
-      el('ol', { className: 'full' }, ...d[2].map((s, i) => { if (i === at) return null; const [first, ...more] = G.cut(s), to = L.next(st.cat, zh[i], e.id, id => KB().some(k => k.id === id)), toE = to && KB().find(k => k.id === to), up = x => first.tag ? x[0].toUpperCase() + x.slice(1) : x; return el('li', {}, draws(zh[i], e.id), el('div', {}, first.tag ? el('b', { className: 'when', textContent: first.tag }) : null, marked('p', '', up([first.text, ...more.map(m => m.all || m.text)].join(st.lang === 'zh' ? '' : ' '))), toE ? btn(t('goto') + toE[st.lang][0], () => openEntry(to), 'goto') : null)); }).filter(Boolean))];
+      el('ol', { className: 'full' }, ...d[2].map((s, i) => { if (i === at) return null; const [first, ...more] = G.cut(s), to = L.next(st.cat, zh[i], e.id, id => KB().some(k => k.id === id)), toE = to && KB().find(k => k.id === to), up = x => first.tag ? x[0].toUpperCase() + x.slice(1) : x; return el('li', {}, draws(zh[i], e.id), el('div', {}, first.tag ? el('b', { className: 'when', textContent: first.tag }) : null, marked('p', '', up([first.text, ...more.map(m => m.all || m.text)].join(st.lang === 'zh' ? '' : ' '))), toE ? btn(t('goto') + toE[st.lang][0], () => follow(to), 'goto') : null)); }).filter(Boolean))];
   }
   // "Can I still drive it?" and "what does it cost?" get a short reply of their own, right under the question, and only when they were asked.
   function askedLine(e) {
@@ -630,7 +630,7 @@
         o.append(el('p', {}, el('b', { textContent: t('hand') })), box(t('x').until, x.until), box(t('grec')[2], x.maybe), el('p', { textContent: t('handt') }), el('div', { className: 'chips dc-help' }, btn(QV.T[st.lang].openit, () => openDecide(), 'go')), ...recordBox(), f ? answers(f, go) : '', el('div', { className: 'chips' }, btn(t('again'), restart), undo() || ''));
       } else {
         const w = risks(e); if (w) o.append(w);
-        if (f) drawGuide(o, f, go, stepBack); else if (e.info) o.append(...whole(e, d)); else {
+        if (f) drawGuide(o, f, go, stepBack); else if (e.info) o.append(...[...whole(e, d), st.past.length ? el('div', { className: 'chips' }, btn(t('guide').back, stepBack, 'text')) : null].filter(Boolean)); else {
         const zh = e.zh[2], [first, ...more] = G.cut(d[2][st.step]), kind = G.icon(zh[st.step]), on = showing();
         const all = el('details', { className: 'all rest', open: st.all, ontoggle: x => { st.all = x.target.open; } }, el('summary', { textContent: t('allst') }), el('ol', {}, ...d[2].map((s, i) => el('li', { className: i === st.step ? 'at' : '' }, el('b', { textContent: i + 1 }), draws(zh[i], e.id), el('span', { textContent: s })))));
         const seq = SEQ.includes(e.id), doing = st.step + 1 < n && seq, goal = kind !== 'call' && L.right(st.cat, seen(st.cat, e.id), li()), goalw = t(seq || HOWTO.includes(e.id) ? 'rightw' : 'done'), to = L.next(st.cat, zh[st.step], e.id, id => KB().some(x => x.id === id)), toE = to && KB().find(x => x.id === to), terms = L.words(st.cat, d[2][st.step] + (st.step ? '' : ' ' + d[1]), li(), mod() && kindOf(mod()));
