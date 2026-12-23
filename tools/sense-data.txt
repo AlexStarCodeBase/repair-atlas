@@ -3344,3 +3344,7 @@ D:steer|car|full lock and the car still goes straight
 D:steer|car|盘子打到底车还是直直往前
 D:steer|car|往右打满了车照样直走
 D:steer|car|拐不过去，打了方向车还是直着跑
+D:steer|car|i crank the wheel right and the car still goes straight
+D:steer|car|keeps going straight even though i am turning
+D:steer|car|cranking it to the left does nothing, car goes straight
+D:steer|car|the car keeps straight on even when i crank the wheel

@@ -75,10 +75,14 @@ const NEAR = ['brakelight', 'overheat', 'oillight', 'leaks', 'smell', 'exhaustsm
 const everyday = Object.entries(SAYS).flatMap(([cat, all]) => Object.entries(all).filter(([id]) => !NEAR.includes(id)).flatMap(([, l]) => l.split('|').filter(q => q[0] !== '=').map(q => [cat, q]))).filter(([cat, q]) => !risk.check(q, cat, API));
 const rows = [...read(at('tools/sense-data.txt')).map(x => ({ ...x, y: KINDS.indexOf(kindOf(x)) })).filter(x => x.y >= 0).map(x => [parts(M.plain(x.q), x.cat), x.y, 1]), ...words.map(([cat, q]) => [parts(M.plain(q), cat), 0, .3]), ...everyday.map(([cat, q]) => [parts(M.plain(q), cat), 0, .1])];
 let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, w = new Float64Array(SIZE * C), g = new Float64Array(SIZE * C).fill(1e-6), b = Array(C).fill(0);
-for (let e = 0; e < 20; e++) {
+// The mean of the last rounds is kept, so that one new sentence does not tip others over a limit.
+const ROUNDS = 24, LAST = 12, mean = new Float64Array(SIZE * C), meanB = Array(C).fill(0);
+for (let e = 0; e < ROUNDS; e++) {
   for (let i = rows.length - 1; i > 0; i--) { const j = rnd() * (i + 1) | 0; [rows[i], rows[j]] = [rows[j], rows[i]]; }
   for (const [f, y, much] of rows) { const p = odds(f, w, b); for (let c = 0; c < C; c++) { const d = (p[c] - (c === y ? 1 : 0)) * much; b[c] -= .05 * d; for (const [k, v] of f) { const i = k * C + c, z = d * v + 2e-6 * w[i]; g[i] += z * z; w[i] -= .25 * z / Math.sqrt(g[i]); } } }
+  if (e >= ROUNDS - LAST) { w.forEach((v, i) => { mean[i] += v / LAST; }); b.forEach((v, c) => { meanB[c] += v / LAST; }); }
 }
+w.set(mean); meanB.forEach((v, c) => { b[c] = v; });
 // Only the strongest weights are kept, as pairs of bytes: how many places to skip, then the weight.
 const size = Array.from(w, Math.abs).sort((x, y) => y - x), top = size[0], bytes = []; let gap = 0;
 w.forEach(v => { const n = Math.abs(v) < size[KEEP] ? 0 : Math.round(v / top * 127); if (!n) { gap++; return; } while (gap > 254) { bytes.push(255, 0); gap -= 255; } bytes.push(gap, n & 255); gap = 0; });
