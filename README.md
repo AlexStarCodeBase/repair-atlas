@@ -9,7 +9,7 @@ An interactive 3D repair guide for coffee machines and cars. Pick a model, click
 ## What it covers
 
 - **Coffee machines:** 19 semi-automatic espresso machines and 6 fully automatic (bean-to-cup) ones, from 11 brands
-- **Cars:** 40 models from 32 brands sold in the US, with the manual year shown for each. Where we could not find a figure, the page says so
+- **Cars:** 48 models from 32 brands sold in the US, with the manual year shown for each. Where we could not find a figure, the page says so
 
 Coffee machine answers also show **real repairs**: what happened to 378 home espresso machines taken to community repair events, including the ones that could not be fixed. The records rarely name a model, so they are shown by problem, as plain counts, and never as a brand ranking.
 
