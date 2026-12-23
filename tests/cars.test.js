@@ -79,6 +79,9 @@ for (const m of [null, ...A.MODELS]) {
 for (const k in A.S) if (!used.has(k)) console.log('unused source', k);
 // Brakes and tires: a red light that stays on means stop, and every tire change starts by looking for a spare and never oils the threads.
 for (const m of A.MODELS) { n++; const g = id => A.kbFor(m.id).find(e => e.id === id), b = g('brakelight').en[2].join(' '), f = g('flat'); if (!/red light stays on[^.]*do not drive/.test(b)) no(m.id, 'brakelight'); if (!f.own && (!/for a spare/.test(f.en[2][1]) || !/No oil or grease/.test(f.en[2].join(' ')))) no(m.id, 'flat'); if (m.lugnote && /螺栓/.test(m.lugnote[0]) && /每颗螺母|\bnuts? half|each nut/.test(f.zh[2].join('') + f.en[2].join(' '))) no(m.id, 'flat says nuts on a car with bolts'); }
+// Models read only from online copies carry the "check your own manual" line; every one of them has its own wheel steps, not just the torque.
+{ const copies = A.MODELS.filter(m => m.copy).map(m => m.id); n++; if (copies.join() !== 'x3,tiguan,q5,cayenne,xc60,defender') no('copy', 'which models are read from copies', copies);
+  for (const id of copies) { n++; const f = A.kbFor(id).find(e => e.id === 'flat'), m = A.modelOf(id); if (!f.own && !(m.turn || m.lift)) no(id, 'flat has nothing of its own'); } }
 // Systems for the zoomed-out drawing: every part of the car in exactly one group, both names there, nothing the car does not have.
 for (const m of [null, ...A.MODELS]) { n++; const a = SEEN(m), b = A.partsOf(m); if (a.length !== b.length || new Set(a).size !== a.length || b.some(p => !a.includes(p)) || A.systemsOf(m).some(s => !s.zh || !s.en)) no(m && m.id, 'systems', a); }
 console.log(A.MODELS.length + ' models, ' + n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);

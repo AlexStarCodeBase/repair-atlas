@@ -71,9 +71,10 @@
   });
 
   // Which drawing goes with a line of a plain list. The lines that the guided check also uses share its drawing.
-  const IDS = new Set(['plights', 'pneedle', 'pdescale', 'pclock', 'pclean']), LINE = {};
+  const IDS = new Set(['plights', 'pneedle', 'pdescale', 'pclock', 'pnoclock', 'pclean']), LINE = {};
   for (const [key, q] of Object.entries(A.PODS.GUIDED)) { IDS.add(key.split('/')[1]); for (const [, , pic, , head, more, , , o] of q.steps) LINE[(o && o.tag ? o.tag[0] : '') + head + (more || '')] = pic; }
   const RULES = [
+    [/^要用的时候再开机/, 'podon'], [/^(停用 |平时它停用).*自己关机/, 'podcool'], [/^想改成 30 分钟|^不想让它自动关机/, 'podhold'], [/^先把机器连上/, 'podwifi'], [/^打开 Keurig App/, 'podset'], [/^到时间之前/, 'podfill'],
     [/^(按一下|再按一下|继续按)设置键/, 'podpress'], [/太阳图标/, 'podset'],
     [/^先看插头和插座/, 'wetplug'], [/^只有一点水/, 'podunplug'], [/^(还是不行|其他情况|灯乱闪|4 到 12)/, 'call'], [/^(有焦味)/, 'wetplug'], [/^只用/, 'descale'], [/连按 3 次|最大杯量。冲完|^(倒空水箱，加.*|冲泡键)一闪就按/, 'podpress'], [/^停下后/, 'autorefill'],
     // lights
@@ -106,6 +107,7 @@
     pneedle: [r(20, 12, 80, 14, 4, 'mid') + p('M52 26l8 30 8-30z', 'red') + [[54, 34], [64, 38], [58, 46], [70, 30], [48, 40]].map(a => c(a[0], a[1], 3.500, 'cof')).join('') + p('M30 66h60l-6 26H36z', 'dark'), r(20, 12, 80, 14, 4, 'mid') + p('M52 26l8 30 8-30z', 'red') + p('M30 66h60l-6 26H36z', 'dark') + yes(98, 46), '针孔是通的，没有渣', 'The needle holes are clear'],
     pdescale: [g(4, 4, p('M4 20H60V72H4z') + p('M8 60l6-7 7 6 6-8 8 7 7-6 7 6 6-5v18H8z', 'mid')) + bottle(84, 34), g(6, 12, tankBox(0, 0, 16)) + yes(94, 50), '程序走完，清水也冲过了', 'The cycle is finished and rinsed with fresh water'],
     pclock: [r(12, 24, 96, 52, 8, 'dark') + r(20, 32, 80, 36, 4, 'glass') + t(60, 57, '--:--', 20) + bad(102, 26), r(12, 24, 96, 52, 8, 'dark') + r(20, 32, 80, 36, 4, 'glass') + t(60, 57, '7:30', 20) + yes(102, 26), '屏幕显示现在的时间', 'The screen shows the right time'],
+    pnoclock: [r(12, 24, 96, 52, 8, 'dark') + r(20, 32, 80, 36, 4, 'glass') + t(60, 57, '--:--', 20) + bad(102, 26), front(light(72, 'lit') + light(60, 'lit') + yes(56, 62)), '要用时，机器能开起来', 'The machine comes on when you need it'],
     pclean: [front([[50, 52], [62, 58], [54, 70], [66, 74], [44, 66]].map(a => c(a[0], a[1], 3, 'cof')).join('')) + cloth(76, 60), front(yes(56, 62)), '各处干净，没有旧胶囊', 'Everything is clean and no old pod is inside']
   });
 
