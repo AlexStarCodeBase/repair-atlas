@@ -1,6 +1,6 @@
 // Car models: specs and model-specific steps, in our own words, from the linked manuals. null = the sources we read do not say.
 (function (root) {
-  const A = typeof module !== 'undefined' ? require('./cars-daily.js') : root.CarAtlas, { KB, PARTS, GAS, EV } = A;
+  const A = typeof module !== 'undefined' ? require('./cars-ask.js') : root.CarAtlas, { KB, PARTS, GAS, EV } = A;
   const both = s => [s, s], nm = (n, lb) => [n + ' N·m（' + lb + ' lb·ft）', lb + ' lb·ft (' + n + ' N·m)'], min = (n, zh, en) => [(zh || '约') + ' ' + n + ' 分钟', (en || 'about') + ' ' + n + ' minutes'];
   const E = (id, src, zh, en, more) => Object.assign({ id, src, zh, en }, more);
 
@@ -511,6 +511,7 @@
   const cache = {};
   // Check engine light: cars without a fuel cap to tighten, and cars whose manual leaves the diagnostic port to a shop. Kept the same as the guided checks in cars-flows.js by tests/cars.test.js.
   const NOPORT = 'f150 explorer nautilus ram1500 grandcherokee durango pacifica silverado sierra xt5 encoregx outlander cx5 outback glc countryman x3'.split(' '), NOCAP = 'crv crvh civic accord accordh mdx f150 explorer nautilus ram1500 grandcherokee durango pacifica silverado sierra xt5 encoregx rogue qx60 outlander xc60'.split(' ');
+  A.NOCAP = NOCAP;
   function milFor(e, m) {
     const steps = L => { const s = e[L ? 'en' : 'zh'][2], out = [s[0]];
       if (NOCAP.includes(m.id)) out.push(L ? 'Steady and the car drives normally: drive gently and have it checked soon.' : '灯常亮而车开起来正常：开慢一点，尽快送去检查。'); else out.push(s[1], s[2]);

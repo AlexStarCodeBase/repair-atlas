@@ -145,7 +145,7 @@
     if (o.cap || o.adapter || o.low || o.oil || o.stay) n.trips = { kind: 'do', part: 'dash', pic: 'drive', why: [o.stay ? 'mil.stay' : 'mil.trips'], zh: ['照常用车几次，看灯灭没灭。', '灯不会马上灭。途中灯闪、车抖或没劲，就减速停车。'], en: ['Use the car normally for a few trips and see if the light goes off.', 'It does not go off at once. If it flashes, or the car shakes or loses power, slow down and stop.'],
       to: [['off', '灯灭了', 'The light is off', 'solved'], ['on', '灯还亮着', 'The light is still on', last, FAULT]] };
     if (last === 'code') n.code = { kind: 'do', part: 'engine', pic: 'obd', why: ['mil.code'], zh: ['用 OBD2 读码器读出故障码，记下来。', `很多配件店可以免费代读。代码只说明哪个系统有问题，不要照着代码直接买零件。${o.go ? o.go[0] : ''}`], en: ['Read the code with an OBD2 scanner and write it down.', `Many parts stores read it for free. The code only names the system with a problem, so do not buy parts from it.${o.go ? ' ' + o.go[1] : ''}`],
-      to: [['read', '读到了，记下来了', 'Read it and wrote it down', 'hand', FAULT], ['cannot', '读不了', 'Cannot read it', 'hand', FAULT]] };
+      to: [['read', '读到了，看是哪一种', 'I have the code, what is it?', 'goto:codes', FAULT], ['cannot', '读不了', 'Cannot read it', 'hand', FAULT]] };
     return { start: 'light', seen: ['dash', '灯在这里', 'Light is here'], nodes: n };
   }
 

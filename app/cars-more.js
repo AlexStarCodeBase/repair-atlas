@@ -231,6 +231,7 @@
   A.KINDS.unshift(['tracks', /(停|卡|困|熄火|抛锚|陷|坏)[^。，,.]{0,8}(铁轨|铁路|火车轨道|道口)|(铁轨|铁路道口|铁路上|火车轨道)[^。，,.]{0,10}(熄火|不动|动不了|走不了|卡|抛锚|坏了|陷)|\b(stuck|stalled|stranded|died|dead|broke down|won't move|won't start)\b[^.!?]{0,20}\b(rail(road|way)?|train) (tracks?|crossing)\b|\b(rail(road|way)?|train) (tracks?|crossing)\b[^.!?]{0,24}\b(stuck|stalled|stranded|died|won't move|won't start|can't move)\b/i]);
   // A sentence added to a step keeps the drawing that step had.
   const extend = (id, step, more) => { const x = step + more; if (!seen.has(id + '|' + x)) seen.set(id + '|' + x, X.pick(step, id, 'car')); return x; };
-  Object.assign(A, { tune, addCar, extend, MORE: MORE.map(e => e.id) });
+  const showStep = (id, step, k) => seen.set(id + '|' + step, k);
+  Object.assign(A, { tune, addCar, extend, showStep, MORE: MORE.map(e => e.id) });
   if (node) module.exports = A;
 })(typeof self !== 'undefined' ? self : this);
