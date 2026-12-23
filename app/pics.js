@@ -290,6 +290,8 @@
   // Which drawing goes with which words. The first rule that fits wins; id narrows a rule to some answers, cat to a section.
   const R = [
     // --- changing the group gasket, and emptying a dripping hot water wand
+    // --- making a good cup, grounds in it, foam and water
+    ['coffee', 'warm', /^预热机器/, /^dial$/], ['coffee', 'dose', /^用双份粉碗/, /^dial$/], ['coffee', 'tamp', /^把粉铺平/, /^dial$/], ['coffee', 'shottime', /^按开始的同时/, /^dial$/], ['coffee', 'finer', /^看时间：25/, /^dial$/], ['coffee', 'tbitter', /^时间对了再尝/, /^dial$/], ['coffee', 'groupbrush', /^不装手柄，放水几秒/, /^cupgrounds$/], ['coffee', 'cloth', /^擦净粉碗边缘/, /^cupgrounds$/], ['coffee', 'dose', /^粉放少一点/, /^cupgrounds$/], ['coffee', 'holes', /^把粉碗对着灯/, /^cupgrounds$/], ['coffee', 'coarser', /^还有渣，研磨/, /^cupgrounds$/], ['coffee', 'milk', /^奶缸倒冷牛奶/, /^froth$/], ['coffee', 'milktip', /^喷嘴刚好没入/, /^froth$/], ['coffee', 'milkspin', /^奶涨起来/, /^froth$/], ['coffee', 'milkhot', /^缸底烫手/, /^froth$/], ['coffee', 'milktap', /^在桌上轻敲/, /^froth$/], ['coffee', 'cloth', /^立刻用湿布/, /^froth$/], ['coffee', 'off', /^关机拔电，倒掉/, /^water$/], ['coffee', 'tankwipe', /^用温水加洗洁精/, /^water$/], ['coffee', 'tankfilter', /^滤芯到期/, /^water$/], ['coffee', 'water', /^用过滤后的/, /^water$/], ['coffee', 'rinse', /^不装咖啡放掉/, /^water$/], ['coffee', 'tank', /^以后每天换新水/, /^water$/],
     ['coffee', 'pry', /^用竹签清掉/, /seal/], ['coffee', 'soapwash', /温肥皂水/, /seal/], ['coffee', 'worn', /取出旧密封圈/, /seal/], ['coffee', 'gasket', /^装回分水网/, /seal/], ['coffee', 'atwand', /^热水棒在滴/, /wanddrip/], ['coffee', 'purge', /让热水全部流完/, /wanddrip/],
     // --- never show the thing the words forbid
     ['coffee', 'badsocket', /不要换到没有漏电/], ['car', 'tow', /^漏水、风扇不转/], ['car', 'nocold', /不要用最冷/], ['car', 'fumes', /持续有汽油味/], ['coffee', 'attach', /必须配专用的喷嘴配件/],
@@ -422,6 +424,11 @@
   D.humrun = () => shotcup(58, 74) + p('M108 40q10 14 0 28M122 32q16 22 0 44M136 24q22 30 0 60', 'go');
   D.humbrief = () => clock(70, 52, '', 28) + p('M126 44q8 10 0 20', 'go') + p('M144 54h64', 'th') + yes(200, 30);
   D.humharsh = () => machine(34, 16) + p('M124 28l12 8-12 8 12 8-12 8 12 8M148 22l14 10-14 10 14 10-14 10 14 10', 'warnl') + bad(200, 50);
+  // Milk: tip just under the surface, then deeper and spinning, the heat to stop at, and breaking the big bubbles
+  const pitcher = (x, y) => p(`M${x} ${y}h58l6 56h-70z`) + p(`M${x + 58} ${y + 8}q20 2 6 30`) + wave(x - 1, y + 18, 60, 37, 'milk'), tip = (x, y) => p(`M${x + 34} 6L${x + 6} 26V${y}`, 'thick') + c(x + 6, y, 4, 'dark');
+  D.milktip = () => pitcher(60, 40) + tip(96, 60) + p('M134 52h40', 'th') + arrow(190, 52, 178, 52) + yes(206, 52); D.milkspin = () => pitcher(60, 40) + tip(96, 76) + turn(196, 56, 20);
+  D.milkhot = () => pitcher(50, 40) + steam(70, 34) + t(178, 56, '60–68 ℃', 16, 'v') + t(178, 76, '140–155 °F', 13); D.milktap = () => pitcher(60, 34) + p('M40 98H170', 'thick') + arrow(188, 50, 188, 90) + arrow(204, 50, 204, 90);
+  D.tankfilter = () => tankBox(46, 20, 26) + r(64, 56, 22, 30, 4, 'mid') + arrow(120, 56, 148, 56) + r(162, 36, 28, 40, 5, 'act') + yes(206, 32);
   const first = s => s.split('。')[0];
   function pick(s, id, cat) { for (const [k, name, re, ids, head] of R) if (k === cat && (!ids || ids.test(id)) && re.test(head ? first(s) : s)) return name; return ''; }
   const draw = (name, s) => D[name] ? `<svg viewBox="0 0 240 110" aria-hidden="true">${D[name](s || '')}</svg>` : '';

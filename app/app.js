@@ -323,7 +323,7 @@
   const draws = (s, id) => el('template', { innerHTML: X.draw(X.pick(s, id, st.cat) || 'look', s) }).content.firstChild;
   const rows = list => el('ul', { className: 'rows' }, ...list.map(r => el('li', { className: r.kind === 'care' ? 'care1' : r.kind }, pic(r.kind || 'dot', 20), marked('span', '', r.all))));
   // Jobs done in order from start to finish, rather than things to try one after another.
-  const SEQ = ['jump', 'flat', 'airfilter', 'cabinfilter', 'oilcheck', 'hoodopen', 'descale', 'clean', 'refill', 'coolflush', 'abrewer', 'adescale', 'pneedle', 'pdescale'];
+  const SEQ = ['jump', 'flat', 'airfilter', 'cabinfilter', 'oilcheck', 'hoodopen', 'descale', 'clean', 'refill', 'coolflush', 'abrewer', 'adescale', 'pneedle', 'pdescale', 'dial', 'froth', 'water', 'service'];
   // Jobs rather than faults, though their steps are not one fixed order.
   const HOWTO = ['oilcheck', 'tread', 'aclean'];
   // Something typed during a guided check. Danger is looked for first, in the new words alone and together with everything said before.

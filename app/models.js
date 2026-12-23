@@ -68,7 +68,7 @@
   const shape = {
     buttons: { parts: ['panel', 'board'] }, descale: { parts: ['boiler', 'tank'] },
     clean: { parts: ['group', 'gasket'], kw: '清洁程序|清洁循环|清洁提示|反冲|盲碗|清洁片|清洁灯|怎么清洁|怎么清洗|cleaning cycle|clean cycle|clean me|clean light|backflush|back-flush|back flush|cleaning tablet|flush alert|how+clean' },
-    stops: { parts: ['board', 'pump'], kw: '突然停|自动停|停止工作|中途停|用着用着+停|过热|停了不动|stops working|stopped working|stops mid|suddenly stop|shuts off|shut off by itself|overheat|cuts out' },
+    stops: { parts: ['board', 'pump'], kw: '一半停|出到一半|几秒就停|shot stops|stops after|stops halfway|突然停|自动停|停止工作|中途停|用着用着+停|过热|停了不动|stops working|stopped working|stops mid|suddenly stop|shuts off|shut off by itself|overheat|cuts out' },
     nogrounds: { parts: ['grinder'], kw: '不出粉|没有粉|没粉|磨不出|磨豆机+不|磨豆机+堵|磨豆机+卡|豆仓|no grounds|grinder+not|grinder+block|grinder+jam|grinder+stuck|grinder+won\'t|grinder+stop|not grinding|won\'t grind|hopper' },
     grindnoise: { parts: ['grinder'], kw: '磨豆机+响|磨豆机+声音|磨豆机+噪音|磨豆机+吵|grinder+loud|grinder+noise|grinder+noisy|grinder+rattl' },
     milk: { parts: ['wand'], kw: '牛奶太烫|奶太烫|牛奶+温度|奶+不够热|牛奶+不热|自动奶泡|奶泡+灯|蒸汽棒+灯|milk+too hot|milk+not hot|milk temp|milk+temperature|auto+froth|wand+light' },
