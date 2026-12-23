@@ -46,6 +46,11 @@ for (const m of ['', ...CAR.MODELS.map(m => m.id)]) {
   ok(/电瓶/.test(to([...head, ['look', dim], ['jump', 'cannot']])), m, 'dim lights, no jump-start'); ok(to([...key, ...on, ['jump', 'cannot']]) === null && to([...head, ['look', 'unsure'], ['key', 'skip'], ...on, ['jump', 'cannot']]) === null, m, 'nothing seen, no jump-start');
   ok(!/电瓶/.test(to([...head, ['look', dim], ['jump', 'no']]) || ''), m, 'a jump-start that did not help');
 }
+// Nor does it lead on as if something had been seen: a step with a plain "no" goes on there, and an engine that nobody has seen cool down is neither looked into nor driven.
+for (const [k, f] of [...Object.entries(F.FLOWS), ...Object.entries(F.COMMON).map(([id, f]) => ['/' + id, f])]) for (const [id, n] of Object.entries(f.nodes)) if (F.canSkip(n)) {
+  const to = F.walk({ start: id, nodes: f.nodes }, [[id, 'skip']]).at, no = n.to.find(o => o[0] === 'no' && o[3] !== 'solved'); ok(to !== 'solved' && (f.nodes[to] || /^(hand|tow|stop|trip|gas|danger|goto:.+)$/.test(to)) && (!no || to === no[3]), k, id, 'where a skipped step leads', to);
+  if (/overheat$/.test(k) && ['steamoff', 'restart'].includes(id)) ok(to === 'hand', k, id, 'a hot engine', to); if (/nostart$/.test(k) && ['park', 'press'].includes(id)) ok(to === 'look', k, id, 'starting was not tried', to);
+}
 // Waiting for the pressure to drop is said before taking the portafilter off, never after it.
 for (const [k, f] of [...Object.entries(F.FLOWS), ['/noflow', g0]]) for (const n of Object.values(f.nodes)) { const at = n.zh.join('').search(/取下手柄/), w = n.zh.join('').search(/等 1–2 分钟/); ok(at < 0 || w < 0 || w < at, k, 'waiting comes after the action', n.zh); const e = n.en.join(' '), a = e.search(/(take|ease) the portafilter off/i), b = e.search(/wait 1–2 minutes/i); ok(a < 0 || b < 0 || b < a, k, 'waiting comes after the action', n.en); }
 // A changed answer drops what depended on it.

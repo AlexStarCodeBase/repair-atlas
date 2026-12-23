@@ -463,9 +463,10 @@
   const whyOf = (f, id) => f.nodes[id].why.map(w => R.link4(w, f.manual));
   const sourcesOf = f => [...new Set(Object.keys(f.nodes).flatMap(id => whyOf(f, id).map(w => w.src)))];
   // Where the trail leads: a node name, 'solved', 'hand', a warning ('stop' = wet plug, 'trip', 'danger') or 'goto:id'. A trail that no longer fits is cut at the first answer that does not.
-  // 'skip' = the reader did not or could not do it. It leads where "did not help" leads, but is recorded as not done.
+  // 'skip' = the reader did not or could not do it. It is recorded as not done and leads where "no" leads, never where a result that nobody saw would lead.
+  // left = where it leads on a step without a plain "no", when going on as if it had been done would be wrong or unsafe.
   const SKIP = ['skip', '没做，或做不了', 'Not done, or cannot do it'];
-  const answer = (n, a) => a === 'skip' && n.kind === 'do' ? [...SKIP, n.to.find(o => o[3] !== 'solved')[3]] : n.to.find(o => o[0] === a);
+  const answer = (n, a) => a === 'skip' && n.kind === 'do' ? [...SKIP, n.left || (n.to.find(o => o[0] === 'no' && o[3] !== 'solved') || n.to.find(o => o[3] !== 'solved'))[3]] : n.to.find(o => o[0] === a);
   // On a step to do, "cannot" always means that it was not done. Such a step has its own words for that, so it does not get the general button as well.
   const undone = (n, a) => n.kind === 'do' && (a === 'skip' || a === 'cannot'), canSkip = n => n.kind === 'do' && !n.to.some(o => o[0] === 'cannot');
   function walk(f, trail) {
