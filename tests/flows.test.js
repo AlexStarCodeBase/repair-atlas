@@ -17,7 +17,7 @@ for (const [key, f] of [...Object.entries(F.FLOWS), ...Object.entries(F.COMMON).
     ok(!/拆下分水网|打开机器|电磁阀|solenoid/.test(JSON.stringify([x.zh, x.en])), k, 'asks for something the manual does not give owners');
   }
   const go = (at, trail) => {
-    if (!f.nodes[at]) { paths++; const w = F.walk(f, trail); ok(w.at === at && w.trail.length === trail.length, 'walk', trail); for (const L of [0, 1]) { const x = F.facts(f, trail, L); ok(x.seen.length + x.tried.length + x.skipped.length === trail.length && x.skipped.length === trail.filter(t => t[1] === 'cannot').length && !/undefined/.test(JSON.stringify(x)), 'facts', trail); ok(at !== 'solved' || x.tried.length, 'fixed with nothing tried', trail); } return; }
+    if (!f.nodes[at]) { paths++; const w = F.walk(f, trail); ok(w.at === at && w.trail.length === trail.length, 'walk', trail); for (const L of [0, 1]) { const x = F.facts(f, trail, L); ok(x.seen.length + x.unsure.length + x.tried.length + x.skipped.length === trail.length && x.skipped.length === trail.filter(t => t[1] === 'cannot').length && !/undefined/.test(JSON.stringify(x)), 'facts', trail); ok(at !== 'solved' || x.tried.length, 'fixed with nothing tried', trail); } return; }
     used.add(at); if (trail.some(t => t[0] === at)) return ok(false, 'loop', at, trail);
     for (const o of f.nodes[at].to) go(o[3], [...trail, [at, o[0]]]);
   };
@@ -241,5 +241,20 @@ for (const m of CAR.MODELS) { const x = F.flowOf(m.id, 'leaks'), [first, end] = 
 // Coffee not hot, and a loud machine: all 19, a cold machine goes to "not heating", a knock is never looked into, and only machines their owner may descale are sent there.
 for (const { id } of COFFEE.SEMI.filter(m => F.flowOf(m.id, 'noheat'))) { const x = F.flowOf(id, 'lukewarm'), y = F.flowOf(id, 'noise'), own = !!F.flowOf(id, 'noheat').nodes.scale;
   ok(x && y && ends(id, 'lukewarm', [['which', 'shot'], ['water', 'cold']]) === 'goto:noheat' && ['hand', 'mill'].includes(ends(id, 'noise', [['when', 'harsh']])) && !!x.nodes.descale === own && !!y.nodes.descale === own, id, 'not hot / loud'); }
+
+// One check leading into another: what was answered already is not asked again, a step left out is, and nothing ends or changes check by itself.
+{ const of = m => id => F.flowOf(m, id, CAR.modelOf(m) ? 'car' : 'coffee'); let same = 0;
+  for (const [k, f] of Object.entries(F.FLOWS)) { const [m, id] = k.split('/'), get = of(m); if (!get(id)) continue;
+    const go = (at, trail) => { const x = f.nodes[at]; if (!x) return; for (const o of x.to) { const t = [...trail, [at, o[0]]]; if (!o[3].startsWith('goto:')) { go(o[3], t); continue; }
+      const to = o[3].slice(5), g = get(to); if (!g) continue; const said = new Map(t.map(([q, a]) => [f.nodes[q].zh[0], a])); let now = F.fill(get, to, [], [{ id, trail: t }]), w = F.walk(g, now); ok(w.trail.length === now.length && g.nodes[w.at] && now.every(a => a[2]), k, 'filled in as far as a question', now); same += now.length;
+      const q = g.nodes[w.at], old = said.get(q.zh[0]); ok(!old || old === 'cannot' || !g.nodes[(q.to.find(o => o[0] === old) || [])[3]], k, to, 'asked twice', q.zh[0]); const x2 = F.facts(g, now, 0); ok(!x2.seen.length && !x2.tried.length, k, 'listed twice'); } };
+    if (Object.values(f.nodes).some(x => x.to.some(o => o[3].startsWith('goto:')))) go(f.start, []); }
+  ok(same >= 19, 'answers carried over', same); const g = of('bes870'), past = [{ id: 'noheat', trail: [['safe', 'fine'], ['lamp', 'no']] }];
+  ok(JSON.stringify(F.fill(g, 'nopower', [], past)) === '[["safe","fine",true]]' && !F.fill(g, 'nopower', [], []).length, 'the plug is looked at once', F.fill(g, 'nopower', [], past));
+  const c = of('camry'), key = a => F.fill(c, 'nostart', [['turns', 'no'], ['park', 'no'], ['look', 'unsure']], [{ id: 'key', trail: [['near', 'no'], ['spare', 'no'], ['door', 'unsure'], ['battery', 'no'], ['start', a]] }]); ok(key('no').some(x => x[0] === 'key' && x[2]) && !key('skip').some(x => x[0] === 'key'), 'left out before: asked again'); }
+// "Still not fixed" after the end is only ever the answer that says just that. Where there are several, or none that goes on, the step is asked again.
+for (const [k, f] of Object.entries(F.FLOWS)) for (const x of Object.values(f.nodes)) if (x.to.some(o => o[3] === 'solved')) { const o = F.unsolved(f, x), rest = x.to.filter(o => o[3] !== 'solved' && o[0] !== 'cannot'); ok(!o || rest.length === 1 && (f.nodes[o[3]] || o[3] === 'hand'), k, 'an answer nobody gave', o); }
+// "Not sure" is not something that was seen.
+{ const x = F.facts(F.flowOf('camry', 'headlight'), [['turn', 'one'], ['type', 'unsure']], 0); ok(!x.seen.length && x.unsure.length === 1 && x.tried.length === 1, 'not sure is kept apart', x); }
 
 console.log(paths + ' paths, ' + n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);
