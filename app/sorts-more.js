@@ -99,8 +99,8 @@
         rear: ask('taillight', 'behind', 'pace.brake', ['停好车，请人站在车后侧面看，你踩刹车。刹车灯正常吗？', '踩下亮，松开灭，就是正常。', 'Parked, have someone watch from behind and to the side while you press the brake. Do the brake lights work?', 'On when pressed and off when released is right.'],
           [to(yes('正常', 'Yes'), 'front'), to(no('不亮，或一直亮', 'Dark, or always on'), 'goto:taillight'), to(NOTSURE('没人帮忙看', 'Nobody to watch'), 'front')]),
         front: act('body', 'sensorwipe', 'pace.front', ['擦干净车头和挡风玻璃上方摄像头前面，天气好时再试。', '会自动跟车的巡航，在大雨、大雪、大雾时停用是正常的。', 'Clean the front of the car and the glass in front of the camera, then try again in good weather.', 'Cruise that follows the car ahead switches off in heavy rain, snow or fog. That is normal.'],
-          [to(FIXED, 'solved', '前面的感应器被挡住了', 'a blocked sensor at the front'), to(STILL, o.fuse ? 'blown' : 'hand', o.fuse ? undefined : '刹车灯开关、车速传感器或方向盘上的按键。请维修店读故障码', 'the brake light switch, the speed sensor or the steering wheel buttons. Have the codes read', 'all')]),
-        ...(o.fuse ? { blown: blown('dash', 'pace.brake', ['巡航', 'cruise'], ['hand', '刹车灯开关、车速传感器或方向盘上的按键。请维修店读故障码', 'the brake light switch, the speed sensor or the steering wheel buttons. Have the codes read']) } : {})
+          [to(FIXED, 'solved', '前面的感应器被挡住了', 'a blocked sensor at the front'), to(STILL, o.blown ? 'blown' : 'hand', o.blown ? undefined : '刹车灯开关、车速传感器或方向盘上的按键。请维修店读故障码', 'the brake light switch, the speed sensor or the steering wheel buttons. Have the codes read', 'all')]),
+        ...(o.blown ? { blown: blown('dash', 'pace.brake', ['巡航', 'cruise'], ['hand', '刹车灯开关、车速传感器或方向盘上的按键。请维修店读故障码', 'the brake light switch, the speed sensor or the steering wheel buttons. Have the codes read']) } : {})
       }),
       assist: () => flow(['dash', '提示在这里', 'The message is here'], 'weather', {
         weather: ask('body', 'wait', 'eyes.weather', ['现在有大雨、大雪、大雾，或太阳正对着车头吗？', '车被晒得很烫也算。可以继续开，但要自己保持车距、看好盲区。', 'Is there heavy rain, snow or fog, or low sun ahead?', 'A very hot car counts too. You can keep driving, but keep your own distance and check your blind spots.'],
@@ -124,8 +124,8 @@
         ice: act('body', 'mirrorice', 'mirr.ice', ['有冰就打开后窗除雾，等冰化开再调。', '很多车会同时加热后视镜。不要硬掰。', 'If there is ice, switch on the rear defroster and wait for it to melt before you adjust.', 'It also heats the mirrors on many cars. Do not force them.'],
           [to(yes('能动了', 'It moves'), 'solved', '冻住了', 'ice'), to(no('还是不动，或没有冰', 'Still stuck, or no ice'), 'select')]),
         select: act('dash', 'mirrorswitch', 'mirr.select', ['先把选择钮拨到 L 或 R，再按方向。', '选择钮停在中间时，两面都不动。', 'Turn the selector to L or R first, then press a direction.', 'With the selector in the middle, neither one moves.'],
-          [to(yes('能调了', 'It adjusts'), 'solved', '选择钮在中间', 'the selector sitting in the middle'), to(['one', '只有一面不动', 'Only one is dead'], 'hear'), to(['both', '两面都不动', 'Neither moves'], o.fuse ? 'blown' : 'hand', o.fuse ? undefined : '后视镜的保险丝或开关。请维修店检查', 'the mirror fuse or the switch. Have a shop check them')]),
-        ...(o.fuse ? { blown: blown('body', 'mirr.select', ['后视镜', 'mirror'], ['hand', '后视镜的开关或接线', 'the mirror switch or its wiring']) } : {}),
+          [to(yes('能调了', 'It adjusts'), 'solved', '选择钮在中间', 'the selector sitting in the middle'), to(['one', '只有一面不动', 'Only one is dead'], 'hear'), to(['both', '两面都不动', 'Neither moves'], o.blown ? 'blown' : 'hand', o.blown ? undefined : '后视镜的保险丝或开关。请维修店检查', 'the mirror fuse or the switch. Have a shop check them')]),
+        ...(o.blown ? { blown: blown('body', 'mirr.select', ['后视镜', 'mirror'], ['hand', '后视镜的开关或接线', 'the mirror switch or its wiring']) } : {}),
         hear: ask('body', 'mirrorhear', 'mirr.motor', ['按着开关听那一面。有声音吗？', '关掉收音机和风扇再听。', 'Hold the switch and listen to that mirror. Is there a sound?', 'Turn the radio and fan off first.'],
           [to(yes('有声音，但不动', 'Sound, but no movement'), 'hand', '后视镜里面的机构坏了', 'broken parts inside the mirror'), to(no('没有声音', 'No sound'), 'hand', '开关、接线或后视镜的电机', 'the switch, the wiring or the mirror motor'), to(DUNNO, 'hand')])
       }),
@@ -209,8 +209,8 @@
         full: ask('fuel', 'tripmeter', 'dial.fuel', ['加满油后，指针会到 F 吗？', '修好之前把里程清零，跑到平时一半的里程就加油。', 'After filling up, does the needle reach F?', 'Until it is fixed, reset the trip meter and refuel at half your usual distance.'],
           [to(yes('会到 F', 'Yes'), 'hand', '油表在中间的位置不准。用里程估算油量，请维修店检查油箱里的浮子', 'a gauge that is off in the middle. Go by distance and have the float in the tank checked'), to(no('不会，或乱跳', 'No, or it jumps'), 'hand', '油箱里的浮子多半坏了', 'the float in the tank, most likely'), to(DUNNO, 'hand')]),
         again: act('dash', 'startpress', 'dial.all', ['靠边停稳，关掉车，等一分钟再启动。表都动了吗？', '好了也记下来，再出现就送修。', 'Pull over, switch off, wait a minute and start again. Do the gauges move?', 'Note it down even so. If it happens again, have it repaired.'],
-          [to(FIXED, 'solved', '仪表卡住过一次', 'a dash that had frozen once'), to(STILL, o.fuse ? 'blown' : 'hand')]),
-        ...(o.fuse ? { blown: blown('dash', 'dial.all', ['仪表', 'instrument'], ['hand', '仪表的供电或仪表本身', 'the power supply of the dash, or the dash itself']) } : {})
+          [to(FIXED, 'solved', '仪表卡住过一次', 'a dash that had frozen once'), to(STILL, o.blown ? 'blown' : 'hand')]),
+        ...(o.blown ? { blown: blown('dash', 'dial.all', ['仪表', 'instrument'], ['hand', '仪表的供电或仪表本身', 'the power supply of the dash, or the dash itself']) } : {})
       }),
       reardefrost: o => flow(['body', '后窗不热', 'Rear glass stays cold'], 'on', {
         on: act('dash', 'rearbtn', 'wires.on', ['启动车，按带方框和三条波浪线的按键，等 5 到 10 分钟，看后窗。', '按键的灯要亮。约 20 分钟后自动关，是正常的。', 'Start the car, press the button with a box and three wavy lines, wait 5 to 10 minutes and look at the rear glass.', 'The button should light up. Switching off after about 20 minutes is normal.'],
@@ -218,15 +218,15 @@
         line: act('body', 'rearpaint', 'wires.line', ['找到断开的那一小段，关掉除雾，用后窗除雾线修复剂补上。', '擦净，两边贴胶带，等干透再开。以后不要用刮刀刮里面。', 'Find the small break, switch the defroster off and mend it with a rear defroster repair kit.', 'Clean it, mask both sides and let it dry fully. Never scrape the inside.'],
           [to(yes('那条线好了', 'That line works'), 'solved', '那条线断了一小段', 'a small break in that line'), to(no('还是不热，或找不到', 'Still cold, or no break found'), 'hand', '那条除雾线断了', 'a break in that line'), to(CANNOT(), 'hand')]),
         tabs: ask('body', 'rearbreak', 'wires.tab', ['后窗两侧的接头，有没有掉下来？', '只看，不要拉线。', 'Has a connector come off at either side of the rear glass?', 'Only look. Do not pull on the wires.'],
-          [to(yes('掉了', 'Yes'), 'hand', '接头掉了，整面都没有电。请维修店重新接上', 'a connector that came off, so none of the glass gets power. Have a shop refit it'), to(no('都在', 'No, both are on'), o.fuse ? 'blown' : 'hand', o.fuse ? undefined : '后窗除雾的保险丝、开关或继电器', 'the defroster fuse, switch or relay'), to(DUNNO, o.fuse ? 'blown' : 'hand')]),
-        ...(o.fuse ? { blown: blown('body', 'wires.fuse', ['后窗除雾', 'rear defroster'], ['hand', '开关或继电器。告诉维修店按键的灯亮不亮', 'the switch or the relay. Tell the shop whether the button lights up']) } : {})
+          [to(yes('掉了', 'Yes'), 'hand', '接头掉了，整面都没有电。请维修店重新接上', 'a connector that came off, so none of the glass gets power. Have a shop refit it'), to(no('都在', 'No, both are on'), o.blown ? 'blown' : 'hand', o.blown ? undefined : '后窗除雾的保险丝、开关或继电器', 'the defroster fuse, switch or relay'), to(DUNNO, o.blown ? 'blown' : 'hand')]),
+        ...(o.blown ? { blown: blown('body', 'wires.fuse', ['后窗除雾', 'rear defroster'], ['hand', '开关或继电器。告诉维修店按键的灯亮不亮', 'the switch or the relay. Tell the shop whether the button lights up']) } : {})
       }),
       seatheat: o => flow(['body', '座椅', 'Seat'], 'burn', {
         burn: ask('body', 'seathot', 'warmseat.burn', ['有某一处特别烫、有焦味，或坐垫发黑吗？', '有就马上关掉，会烫伤或着火。', 'Is one spot very hot, is there a burning smell, or is the seat scorched?', 'If so, switch it off now. It can burn you or start a fire.'],
           [to(yes('有', 'Yes'), 'hand', '加热丝短路。不要再开座椅加热，请维修店处理', 'a shorted heating wire. Do not use the seat heater again and have a shop deal with it'), to(no('没有', 'No'), 'on'), to(DUNNO, 'hand', '没排除过热。先不要用座椅加热，请维修店看', 'overheating that has not been ruled out. Leave the seat heater off and have a shop look')]),
         on: act('dash', 'seatwarm', 'warmseat.on', ['启动车再开座椅加热，调到最高，坐 5 分钟。', '很多车只有启动后才加热，热了会自动变小。', 'Start the car, set the seat heater to high and sit for 5 minutes.', 'Many cars only heat with the car running, and turn down by themselves once warm.'],
-          [to(yes('热了', 'It is warm'), 'solved', '车没启动，或等得不够久', 'the car not running, or too little time'), to(['all', '几个座位都不热', 'Several seats stay cold'], o.fuse ? 'blown' : 'hand', o.fuse ? undefined : '座椅加热的保险丝或共用的线路', 'the seat heater fuse or the shared wiring'), to(['one', '只有一处不热', 'Only one spot stays cold'], 'under')]),
-        ...(o.fuse ? { blown: blown('body', 'warmseat.fuse', ['座椅加热', 'seat heater'], ['hand', '座椅加热的开关或线路', 'the seat heater switch or wiring']) } : {}),
+          [to(yes('热了', 'It is warm'), 'solved', '车没启动，或等得不够久', 'the car not running, or too little time'), to(['all', '几个座位都不热', 'Several seats stay cold'], o.blown ? 'blown' : 'hand', o.blown ? undefined : '座椅加热的保险丝或共用的线路', 'the seat heater fuse or the shared wiring'), to(['one', '只有一处不热', 'Only one spot stays cold'], 'under')]),
+        ...(o.blown ? { blown: blown('body', 'warmseat.fuse', ['座椅加热', 'seat heater'], ['hand', '座椅加热的开关或线路', 'the seat heater switch or wiring']) } : {}),
         under: act('body', 'seatplug', 'warmseat.wire', ['看座椅下面有没有东西压着线，拿开再试。', '不要拔黄色的插头，那是安全气囊的。', 'Look under the seat for anything pressing on the wires, move it and try again.', 'Do not unplug anything yellow. That is the airbag.'],
           [to(yes('热了', 'It is warm'), 'solved', '东西压住了线', 'something pressing on the wires'), to(no('还是不热', 'Still cold'), 'hand', '座垫里的加热丝多半断了。要拆椅套换加热垫，先问价', 'a broken heating wire in the seat, most likely. The cover has to come off, so ask the price first')])
       }),
@@ -292,8 +292,8 @@
         restart: act('dash', 'startpress', 'blink.crash', ['关掉车，等一会儿再启动，再按一次按键。', '急刹或碰撞以后，很多车会自己打开双闪。', 'Switch the car off, wait a moment, start again and press the button once more.', 'Many cars switch them on by themselves after hard braking or a crash.'],
           [to(yes('灭了', 'They are off'), 'solved', '车在碰撞或急刹后自己打开了双闪', 'a car that switched them on after a crash or hard stop'), to(no('还在闪', 'Still flashing'), 'hand', '控制双闪的模块。告诉维修店之前撞过或急刹过', 'the module that controls them. Tell the shop about the crash or hard stop')]),
         turn: ask('taillight', 'behind', 'blink.fuse', ['转向灯也不亮吗？', '左右各打一次，下车看。', 'Are the turn signals dead too?', 'Try left and right and look from outside.'],
-          [to(yes('也不亮', 'Yes'), o.fuse ? 'blown' : 'hand', o.fuse ? undefined : '转向灯的保险丝或控制模块', 'the turn signal fuse or the control module'), to(no('转向灯正常', 'No, they work'), 'poke'), to(DUNNO, o.fuse ? 'blown' : 'poke')]),
-        ...(o.fuse ? { blown: blown('dash', 'blink.fuse', ['转向灯', 'turn signal'], ['hand', '控制闪光的继电器或模块', 'the flasher relay or the control module']) } : {}),
+          [to(yes('也不亮', 'Yes'), o.blown ? 'blown' : 'hand', o.blown ? undefined : '转向灯的保险丝或控制模块', 'the turn signal fuse or the control module'), to(no('转向灯正常', 'No, they work'), 'poke'), to(DUNNO, o.blown ? 'blown' : 'poke')]),
+        ...(o.blown ? { blown: blown('dash', 'blink.fuse', ['转向灯', 'turn signal'], ['hand', '控制闪光的继电器或模块', 'the flasher relay or the control module']) } : {}),
         poke: act('dash', 'hazardbtn', 'blink.stuck', ['把红色三角按键按到底几次。双闪亮了吗？', '转向灯正常，说明灯泡没坏。', 'Press the red triangle button all the way in a few times. Do they flash?', 'Working turn signals mean the bulbs are fine.'],
           [to(yes('亮了', 'Yes'), 'solved', '按键接触不好', 'a button with a poor contact'), to(no('还是不亮', 'No'), 'hand', '双闪按键或它的接线', 'the hazard button or its wiring')])
       }),

@@ -29,6 +29,8 @@ Every problem has these fields, in Chinese and English. The first group is requi
 
 A guided check adds one question at a time. Each question names the part to look at, a picture, the answers and where each leads, and at least one link in `relations.js` that says why. "Not sure" is always one of the answers. When an answer leads into another check, the answers so far go with it: `fill` in `flows.js` takes over what was already said, so nothing is asked twice, and Back returns to the check before. What the reader could not tell is listed as not sure, apart from what was seen. What was not done is listed as not done and never counts as evidence: a possible cause may only come from something seen or tried. A step left out may add one line on how to stay safe until it is checked.
 
+Problems that every car has share one check (`sorts.js`, `sorts-more.js`). Where a car's own manual says more, `cars-own.js` puts it into that step: `cars-fuses.js` holds the fuse boxes and fuses of each manual. What a manual does not say is left out, and the step stays marked as general.
+
 Three things are kept apart and never mixed: what the reader saw, what a source says, and what follows from the two. A cause is a possibility until the reader confirms that the problem is gone.
 
 ### Where a step points, and what it shows
