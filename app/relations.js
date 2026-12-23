@@ -436,7 +436,7 @@
   // Sources that are neither the maker's nor about machines in general: a dealer writing about this model.
   const OUTSIDE = ['silviafoot'];
   // Source keys that turned out to be wrong or gone. Put one here and every sentence, check and answer that rests on it alone disappears.
-  const WITHDRAWN = new Set([]);
+  const { WITHDRAWN } = typeof module !== 'undefined' ? require('./held.js') : root.AtlasHeld;
   // general = the sentence does not come from the maker of this model; the page says so.
   // What a link says for one manual, or for the first of several that says it: the sentence, the source key and the page.
   // Null = not checked, or none of them says it.

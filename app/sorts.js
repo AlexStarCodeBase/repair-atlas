@@ -224,7 +224,7 @@
     })
   };
 
-  // Machines with a portafilter. o.home = its manual lets owners descale. steam = how air is let out.
+  // Machines with a portafilter. o.home = its owner may descale it.
   const HOT = ['下面放一个杯子。热水和蒸汽很烫，手和脸离开出口。', 'Put a cup underneath. Hot water and steam burn, so keep your hands and face away.'];
   const COFFEE = {
     airlock: () => flow(['pump', '水泵在响', 'Pump running'], 'fill', {
@@ -274,10 +274,10 @@
   }
   const out = {};
   for (const m of C.MODELS) {
-    const has = id => C.kbFor(m.id).some(e => e.id === id), manual = F.flowOf(m.id, 'tpms').manual, o = { ev: !!m.ev, hev: !!m.hev, fuse: has('fuse'), noport: NOPORT.includes(m.id), wait: m.wait || GAS.wait };
+    const has = id => C.kbFor(m.id).some(e => e.id === id), manual = (F.FLOWS[m.id + '/tpms'] || { manual: m.man }).manual, o = { ev: !!m.ev, hev: !!m.hev, fuse: has('fuse'), noport: NOPORT.includes(m.id), wait: C.say(m, 'wait') };
     for (const id in CARS) { const f = build(C, m, id, CARS[id], o, manual); if (f) out[m.id + '/' + id] = [manual, f]; }
   }
-  for (const m of A.SEMI) { const manual = F.flowOf(m.id, 'noflow').manual; for (const id in COFFEE) { const f = build(A, m, id, COFFEE[id], { home: m.home }, manual); if (f) out[m.id + '/' + id] = [manual, f]; } }
+  for (const m of A.SEMI) { const manual = (F.FLOWS[m.id + '/noflow'] || { manual: m.specs[0] }).manual; for (const id in COFFEE) { const f = build(A, m, id, COFFEE[id], { home: m.home && !m.dealerscale }, manual); if (f) out[m.id + '/' + id] = [manual, f]; } }
   F.add(out);
   // A tripped breaker is the same question on every machine, with or without a portafilter.
   for (const m of A.MODELS.filter(m => m.bean || m.pod)) { const manual = m.specs[0], f = build(A, m, 'trip', COFFEE.trip, {}, manual); if (f) F.add({ [m.id + '/trip']: [manual, f] }); }

@@ -6,7 +6,7 @@
   const node = typeof module !== 'undefined', K = node ? require('./works.js') : root.AtlasWorks, L = (node ? require('./relations.js') : root.AtlasLinks).LINKS, F = node ? require('./cars-flows.js') : root.AtlasFlows, A = node ? require('./cars-models.js') : root.CarAtlas;
   const D = '2026-12-22', fact = (part, zh, en, at, more) => Object.assign({ type: 'works', from: part, to: part, part, head: [zh[0], en[0]], zh: zh[1], en: en[1], at, checked: D }, more);
   const at = id => L[id].at, cause = (part, zh, en, pages, more) => fact(part, ['', zh], ['', en], pages, Object.assign({ type: 'causes' }, more));
-  const MANUAL = {}; for (const m of A.MODELS) MANUAL[m.id] = F.flowOf(m.id, 'tpms').manual;
+  const MANUAL = {}; for (const m of A.MODELS) MANUAL[m.id] = (F.FLOWS[m.id + '/tpms'] || { manual: m.man }).manual;
   const ev = id => A.modelOf(id).ev, hev = id => A.modelOf(id).hev;
 
   // Gasoline cars in the list that are also sold with a hybrid engine: hev = charges itself, phev = has a charging port, both = either kind. Mild hybrids do not count.

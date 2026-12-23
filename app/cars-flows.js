@@ -629,14 +629,14 @@
       parked: ['关掉不用的车内插座和“Gear Guard”录像，取消空调预约。', '停车时它们一直用电。', 'Turn off outlets you do not need and "Gear Guard" video, and cancel any climate schedule.', 'They use power while the car is parked.'] })]
   });
   const STORE = { ioniq5: ['久停时至少每 3 个月充一次，电量不要低于 10%。', 'When it is parked for long, charge it at least every 3 months and keep it above 10%.'], bz4x: ['长期不开，每个月充一次，但不要一直插着充电线。', 'When it is not used for long, charge it once a month, but do not leave the cable connected.'] };
-  for (const id of ['ioniq5', 'bz4x', 'mache', 'prologue']) { const e = A.kbFor(id).find(x => x.id === 'range'), use = i => [e.zh[2][i], e.en[2][i]], pair = (a, b, zh, en) => [a[0], zh, a[1], en];
+  for (const id of ['ioniq5', 'bz4x', 'mache', 'prologue']) { const e = A.kbFor(id).find(x => x.id === 'range'); if (!e) continue; const use = i => [e.zh[2][i], e.en[2][i]], pair = (a, b, zh, en) => [a[0], zh, a[1], en];
     F.add({ [id + '/range']: [id, range({ night: STORE[id], warn: LINKS['range.fault'].at[id] ? 1 : 0, tire: LINKS['range.tire'].at[id] ? 1 : 0, habits: pair(use(2), 0, '开得快、上坡、低温和多载东西，都更费电。', 'High speed, hills, cold and extra weight all use more power.'), compare: pair(use(3), 0, '显示的续航是估算的，路况和天气一变就会变。', 'The range shown is an estimate and changes with the road and the weather.') })] }); }
   // AC not cold: every car, electric ones too. The manual name is the one the car's other checks use.
   const EVS = ['modely', 'r1s', 'ioniq5', 'bz4x', 'mache', 'prologue'], MAN = id => id === 'r1s' ? 'rivian' : (engine[id] || [id])[0], says = (link, id) => !!LINKS[link].at[MAN(id)];
   for (const id of [...Object.keys(engine), ...EVS]) F.add({ [id + '/acwarm']: [MAN(id), fit(id, acool({ ev: !engine[id], recirc: says('cool.fast', id), cold: says('cool.cold', id), gas: says('cool.amount', id) && 'cool.amount', quit: id === 'tiguan', mode: id === 'r1s' && 'cool.mode' }))] });
   // The key does nothing: every car. Starting without the fob is worded as in "will not start".
   const SHOP = ['corolla', 'rx350', 'tacoma', 'outback', 'glc', 'camryh', 'prius', 'bz4x'], PRO = ['ram1500', 'tiguan'], STEPS = { cayenne: [3, 4, 5], crv: [3, 4, 5] };
-  for (const id of [...Object.keys(engine), ...EVS.slice(2)]) F.add({ [id + '/key']: [MAN(id), fob({ start: F.flowOf(id, 'nostart').nodes.key, pro: PRO.includes(id), shop: SHOP.includes(id), steps: STEPS[id] || [2, 3, 4], alarm: says('fob.alarm', id) })] });
+  for (const id of [...Object.keys(engine), ...EVS.slice(2)]) F.add({ [id + '/key']: [MAN(id), fob({ start: F.FLOWS[id + '/nostart'].nodes.key, pro: PRO.includes(id), shop: SHOP.includes(id), steps: STEPS[id] || [2, 3, 4], alarm: says('fob.alarm', id) })] });
   F.add({
     'modely/key': ['modely', evkey({ steps: [2, 3], card: ['把钥匙卡贴在驾驶侧前后门之间的立柱上，停一两秒。', '感应处大约在立柱从下往上三分之一的高度。', 'Hold the key card against the pillar between the driver\'s door and the rear door for a second or two.', 'The reader is about one third of the way up the pillar.'],
       phone: ['看手机还有没有电。打开蓝牙和 Tesla App，再试一次。', '很多手机电量低时会自动关掉蓝牙。让 App 留在后台，不要划掉。', 'Check that the phone has charge. Turn Bluetooth on, open the Tesla app and try again.', 'Many phones switch Bluetooth off when they run low. Leave the app running in the background.'] })],
@@ -656,6 +656,6 @@
   // Only these manuals have the owner start the engine again after topping up the oil. The others say to call the dealer first.
   const AGAIN = { crv: 10, civic: 10, accord: 10, mdx: 10, accordh: 10, crvh: 10, silverado: 10, sierra: 10, xt5: 10, encoregx: 10, elantra: 1, tucson: 1, gv70: 1, sportage: 1, q5: 1 }, NODIP = ['glc', 'x3', 'countryman', 'xc60', 'cayenne'], OILSTEPS = { q5: { screen: 1, level: [1], add: [2] }, defender: { level: [1, 2], add: [3] } };
   for (const id of [...Object.keys(engine), ...EVS]) F.add({ [id + '/brakelight']: [MAN(id), brakelamp()], [id + '/leaks']: [MAN(id), fit(id, puddle({ ev: !engine[id], screen: id === 'q5' || NODIP.includes(id) }))] });
-  for (const id of Object.keys(engine)) { const m = A.modelOf(id); F.add({ [id + '/oillight']: [MAN(id), fit(id, oillamp({ nodip: NODIP.includes(id), again: AGAIN[id], wait: m.wait, oil: m.oilgrade || m.oil, ...OILSTEPS[id] }))] }); }
+  for (const id of Object.keys(engine)) { const m = A.modelOf(id); F.add({ [id + '/oillight']: [MAN(id), fit(id, oillamp({ nodip: NODIP.includes(id), again: AGAIN[id], wait: A.say(m, 'wait'), oil: A.say(m, 'oilgrade'), ...OILSTEPS[id] }))] }); }
   if (typeof module !== 'undefined') { module.exports = F; require('./sorts.js'); }   // the browser loads sorts.js by itself
 })(typeof self !== 'undefined' ? self : this);
