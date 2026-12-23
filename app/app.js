@@ -55,7 +55,7 @@
     zh: { sub: '点击出问题的零件，说说怎么了。', ex: '拆开', xr: '透视', rs: '复位', solo: '单独看', soloall: '显示全部', whole: s => s + '（整个系统）', sysn: '系统按零件的用途分组，不代表内部水路或接线。', pick: '选择零件', ql: '遇到了什么问题？', ph: '例如：手柄边上漏水', find: '查找解决方案', web: '联网查找', lang: 'English',
       common: '这个零件的常见问题', all: '常见问题', lampq: '有警告灯亮？点长得像的那个', every: '全部问题', done: '好了的样子', rightw: '全部做完的样子', upnext: '没解决的话，下一步：', wordsh: '这里用到的词', goto: '打开：', also: '也可能是', step: '第', stepx: '步', ok: '解决了', next: '没解决，下一步', back: '上一步', last: '都试过了，还没解决',
       hot: '机器和蒸汽可能很烫。拆零件前先关机、拔电，等它完全放凉并释放压力。', elec: '不要打开通电的机器。', pro: '如果需要打开机身，请交给维修人员。',
-      solved: '已解决', hand: '转给维修人员', handt: '已有的检查没有解决问题。把下面的记录发给厂家或维修人员。', copy: '复制记录', copied: '已复制', orpick: '按问题选', lampg: '警告灯亮了', scope: { any: '通用检查 · 选型号更准', gen: '通用检查', own: '按型号整理', mixed: '按型号整理，部分通用' }, extra: '更多：工作原理、修还是换、维修记录', whysrc: '补充情况与依据', view3: '显示选项', choose: '选型号', legals: '关于这张 3D 图和资料', link: '复制这一页的链接', copyno: '无法自动复制，请选中文字复制。', again: '重新查找',
+      solved: '已解决', hand: '转给维修人员', handt: '已有的检查没有解决问题。把下面的记录发给厂家或维修人员。', copy: '复制记录', copied: '已复制', every: '全部问题', close: '收起', hits: '是这个问题吗？', found: n => `${n} 个匹配的问题`, lampg: '警告灯亮了', scope: { any: '通用检查 · 选型号更准', gen: '通用检查', own: '按型号整理', mixed: '按型号整理，部分通用' }, extra: '更多：工作原理、修还是换、维修记录', whysrc: '补充情况与依据', view3: '显示选项', choose: '选型号', legals: '关于这张 3D 图和资料', link: '复制这一页的链接', copyno: '无法自动复制，请选中文字复制。', again: '重新查找',
       swap: '换型号', anyt: '通用机型', specst: '常用规格', other2: '换一个问题', nextdo: '做好了，下一步', tagl: '标注', tagv: ['引线', '编号', '隐藏'], likely: '最可能的原因', allst: '看全部步骤', stepn: (i, n) => `第 ${i} 步，共 ${n} 步`,
       which: '你说的是哪一种？', maybe: '你是不是想问这个？', whicht: '这个说法对应好几种情况，选最像的一个。', whichl: '没有找到完全一样的说法，下面的意思最接近。都不像的话，换个说法或联网查找。', crosst: { coffee: '这像是咖啡机的问题', car: '这像是汽车的问题' },
       guess: '猜你想问的是这些', guesst: '没有找到完全对得上的答案，下面是最接近的猜测。先看看哪个像，再动手。', nothing: '没有找到相关的内容', nothingt: '可以加上零件和现象，例如“水泵不响”。也可以先看看这些常见问题，或联网查找。', crossg: { coffee: '“咖啡机”里也有接近的', car: '“汽车”里也有接近的' },
@@ -80,7 +80,7 @@
     en: { sub: 'Click the part that is acting up and say what is wrong.', ex: 'Take apart', xr: 'See through', rs: 'Reset', solo: 'Show only this', soloall: 'Show everything', whole: s => s + ' (whole system)', sysn: 'Systems group parts by what they do. They do not show how water or wiring runs inside.', pick: 'Choose a part', ql: 'What is going wrong?', ph: 'For example: water leaks around the handle', find: 'Find a fix', web: 'Search the web', lang: '中文',
       common: 'Common problems with this part', all: 'Common problems', lampq: 'Is a warning light on? Pick the one that looks like yours', every: 'All problems', done: 'When it is fixed', rightw: 'When finished', upnext: 'If not fixed, next: ', wordsh: 'Words used here', goto: 'Open: ', also: 'It could also be', step: 'Step ', stepx: '', ok: 'That fixed it', next: 'Not fixed, next step', back: 'Previous step', last: 'Tried everything, not fixed',
       hot: 'The machine and steam can be very hot. Before removing parts, switch off, unplug, let it cool fully and release any pressure.', elec: 'Never open the machine while it is plugged in.', pro: 'If the housing has to come off, leave it to a technician.',
-      solved: 'Fixed', hand: 'Hand over to a technician', handt: 'The checks here did not solve it. Send this record to the manufacturer or a technician.', copy: 'Copy record', copied: 'Copied', orpick: 'Choose by problem', lampg: 'A warning light is on', scope: { any: 'General check · choose a model for a closer one', gen: 'General check', own: 'For this model', mixed: 'For this model, partly general' }, extra: 'More: how it works, repair or replace, records', whysrc: 'Add details, reasons and sources', view3: 'View options', choose: 'Choose model', legals: 'About the drawing and the sources', link: 'Copy link to this page', copyno: 'Could not copy automatically. Select the text and copy it.', again: 'Start over',
+      solved: 'Fixed', hand: 'Hand over to a technician', handt: 'The checks here did not solve it. Send this record to the manufacturer or a technician.', copy: 'Copy record', copied: 'Copied', every: 'All problems', close: 'Close', hits: 'Is it one of these?', found: n => `${n} matching problems`, lampg: 'A warning light is on', scope: { any: 'General check · choose a model for a closer one', gen: 'General check', own: 'For this model', mixed: 'For this model, partly general' }, extra: 'More: how it works, repair or replace, records', whysrc: 'Add details, reasons and sources', view3: 'View options', choose: 'Choose model', legals: 'About the drawing and the sources', link: 'Copy link to this page', copyno: 'Could not copy automatically. Select the text and copy it.', again: 'Start over',
       swap: 'Change model', anyt: 'Any model', specst: 'Common specs', other2: 'Different problem', nextdo: 'Done, next step', tagl: 'Labels', tagv: ['Lines', 'Numbers', 'Off'], likely: 'Most likely cause', allst: 'See all steps', stepn: (i, n) => `Step ${i} of ${n}`,
       which: 'Which one sounds right?', maybe: 'Is this what you mean?', whicht: 'That can mean several things. Pick the closest one.', whichl: 'We found no exact match. These are the closest in meaning. If none fits, try other words or search the web.', crosst: { coffee: 'This sounds like a coffee machine problem', car: 'This sounds like a car problem' },
       guess: 'Our best guesses', guesst: 'Nothing matches exactly. These are the closest guesses, so check that one fits before you act on it.', nothing: 'Nothing related found', nothingt: 'Try naming the part and what it does, such as "pump makes no sound". You can also look at these common problems, or search the web.', crossg: { coffee: 'Close matches in Coffee machines', car: 'Close matches in Cars' },
@@ -162,7 +162,7 @@
   }
   function setPart(id, keep) {
     if (guided() && take()) return showStop(); commit();
-    st.part = st.spot = id; st.auto = false; const swap = !!id && alone && alone.key === 'part'; if (swap) alone.ids = [id];
+    every = false; st.part = st.spot = id; st.auto = false; const swap = !!id && alone && alone.key === 'part'; if (swap) alone.ids = [id];
     if (!keep) { stopWeb(); if (st.q.trim()) lookup(); else Object.assign(st, { view: 'list', hits: [], id: null, step: 0 }); }
     draw(); scene3 && scene3.focus(showing(), swap);
   }
@@ -270,7 +270,7 @@
   // Results from the other section. Opening one switches to that section.
   const altBox = () => { if (!st.alt) return null; const { cat: c, ids } = st.alt, api = PACKS[c].api, kb = api.kbFor((kept[c] || [])[1] || '');
     return el('div', {}, el('h2', { textContent: t(st.alt.solid ? 'crosst' : 'crossg')[c] }), el('div', { className: 'pick' }, ...ids.map(id => kb.find(e => e.id === id)).filter(Boolean).map(e => el('button', { type: 'button', onclick: () => openAlt(c, e.id) }, shot(c, e.id), el('span', { className: 'name', textContent: e[st.lang][0] }), el('span', { className: 'where', textContent: api.PARTS[e.parts[0]][li()] }))))); };
-  function openEntry(id) { stopWeb(); if (guided() && take()) return showStop(); if (stopped()) return draw(); st.untold = false; if (!inStep()) keepView(0); st.id = id; st.apart = false; Object.assign(st, fresh()); st.view = 'entry'; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } draw(); }
+  function openEntry(id) { every = false; stopWeb(); if (guided() && take()) return showStop(); if (stopped()) return draw(); st.untold = false; if (!inStep()) keepView(0); st.id = id; st.apart = false; Object.assign(st, fresh()); st.view = 'entry'; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } draw(); }
 
   // How a machine works, and what would change if something failed (works.js). What is simulated stays in st.work and never reaches a check or its record.
   const KS = () => st.cat === 'car' ? window.CarWorks : mod() && mod().bean ? window.AutoWorks : mod() && mod().pod ? window.PodWorks : window.AtlasWorks, V = window.AtlasWorksView, modes = () => KS().modesOf(st.model), modeName = m => ((KS().T || V.T)[st.lang]).modes[m];
@@ -484,10 +484,22 @@
   const yearOf = m => { const zh = st.lang === 'zh', b = m.basis[li()], head = (zh ? /^(?:\d{4} 款|第.代)/ : /^(?:\d{4}|\w+-generation) /).test(b) ? b.split(zh ? /在线手册|用户手册|手册|（/ : / (?:online |owner's )?manual| \(/)[0].replace(/，.*/, '').trim() : (b.match(zh ? /\d{4} 款/ : /\b20\d\d\b/) || [''])[0], not = (b.match(zh ? /[^。；，]*不适用/ : /Not for[^.;]*/) || [''])[0]; return [head, not].filter(Boolean).join(zh ? '。' : '. '); };
   // Every problem this model can have, by area. Car warning lights come first, since they are what people see.
   function problems() {
-    const o = $('probs'), zh = st.lang === 'zh', kb = KB(), lamps = st.cat === 'car' ? L.LAMPS.filter(id => kb.some(e => e.id === id)) : [], opt = e => new Option(e[st.lang][0], e.id), sys = (systems() || []), used = new Set(lamps);
-    const group = (label, list) => { list.forEach(e => used.add(e.id)); return list.length ? [el('optgroup', { label }, ...list.map(opt))] : []; };
-    o.replaceChildren(new Option(t('orpick'), ''), ...(lamps.length ? group(t('lampg'), lamps.map(id => kb.find(e => e.id === id))) : []), ...sys.flatMap(s => group(s[st.lang], kb.filter(e => !used.has(e.id) && s.parts.includes(e.parts[0])))), ...group(zh ? '其他' : 'Other', kb.filter(e => !used.has(e.id)))); o.setAttribute('aria-label', t('orpick'));
+    const zh = st.lang === 'zh', kb = KB(), lamps = st.cat === 'car' ? L.LAMPS.filter(id => kb.some(e => e.id === id)) : [], used = new Set(lamps);
+    const group = (label, list) => { list.forEach(e => used.add(e.id)); return list.length ? [el('h3', { textContent: label }), el('div', { className: 'names' }, ...list.map(e => btn(e[st.lang][0], () => openEntry(e.id))))] : []; };
+    return el('div', { id: 'all' }, ...group(t('lampg'), lamps.map(id => kb.find(e => e.id === id))), ...(systems() || []).flatMap(s => group(s[st.lang], kb.filter(e => !used.has(e.id) && s.parts.includes(e.parts[0])))), ...group(zh ? '其他' : 'Other', kb.filter(e => !used.has(e.id))));
   }
+  // While the question is being typed, the pictures under the box narrow to the problems that fit. Nothing is decided or sent: Enter still
+  // reads the whole question. Words that hint at danger show no matches, so that nobody is led past the warning.
+  let every = false, live = '';
+  function matches() {
+    const q = $('q').value.trim(), s = q.toLowerCase(), kb = KB(); if (st.view !== 'list' || st.part || !(/[\u4e00-\u9fff]/.test(s) || s.length > 2)) return [];
+    if (window.AtlasRisk.check(q, st.cat, APIS) || M.hurt(M.plain(q)) || M.uneasy(q) || A().unsure && A().unsure(q) || sensed(q)) return [];
+    const starts = x => /[\u4e00-\u9fff]/.test(s) ? x.includes(s) : (' ' + x.replace(/[^a-z0-9']+/g, ' ')).includes(' ' + s), r = search(q, null, kb);
+    const ids = [...new Set([...(r.loose ? [] : r.hits.map(h => h.e.id)), ...kb.filter(e => starts(e[st.lang][0].toLowerCase())).map(e => e.id)])];
+    // The list of search words is wide, so it only fills in while the names themselves say little.
+    return (ids.length > 1 ? ids : [...new Set([...ids, ...kb.filter(e => e.kw.split('|').some(k => starts(k.toLowerCase()))).map(e => e.id)])]).slice(0, 4);
+  }
+  const narrowDown = () => { const now = every ? '' : matches().join(); if (now === live) return; drawOut(); $('found').textContent = now ? t('found')(now.split(',').length) : ''; };
   // One line on how far these steps fit the machine. Clicking it shows the reasons and pages, or the models when none is chosen.
   const mixed = f => Object.keys(f.nodes).some(k => F.whyOf(f, k).some(x => x.general));
   function scopeOf(e) {
@@ -495,7 +507,8 @@
     const b = btn(t('scope')[k], () => { if (k === 'any') return $('swap').click(); const d = $('out').querySelector('.fold'); d.open = true; d.scrollIntoView({ block: 'start' }); d.querySelector('summary').focus({ preventScroll: true }); }, 'text scope'); b.dataset.scope = k; return b;
   }
   function drawOut() {
-    const o = $('out'); o.textContent = '';
+    const o = $('out'); o.textContent = ''; live = '';
+    if (every && ['list', 'choose', 'guess', 'none', 'need'].includes(st.view)) return o.append(problems());
     if (st.view === 'danger') {
       if (st.kind === 'injury') return o.append(el('div', { className: 'warn', role: 'alert' }, el('h2', { textContent: t('injuryq') }), el('div', { className: 'chips' }, ...t('injuries').map(([name, k]) => btn(name, () => { st.kind = 'aid-' + k; showStop(); })))));
       const aid = /^aid-/.test(st.kind || '') && st.kind.slice(4); o.append(...(aid ? [aidBox('', aid)] : M.hurt(M.plain(st.q)) === 'shock' ? [aidBox(st.q)] : [aidBox(st.q), warnBox(st.from, st.kind)]).filter(Boolean)); if (st.log) o.append(el('details', { className: 'all rest' }, el('summary', { textContent: t('x').note }), el('div', { className: 'ans', textContent: st.log.text }))); return;
@@ -520,8 +533,9 @@
     if (st.view === 'list') {
       const ids = st.part ? search('', st.part, KB()).hits.map(h => h.e.id) : common();
       if (st.part) return o.append(...[el('h2', { textContent: pn(st.part) }), L.about(st.cat, st.part, li()) && el('p', { textContent: L.about(st.cat, st.part, li()) }), ids.length && el('h2', { textContent: t('common') }), ids.length && listOf(ids), fold('part', t('extra'), [factsBox(), worksBox()])].filter(Boolean));
-      // Warning lights are picked by their symbol. After them, four pictures at most: every other problem is in the list under the question box, sorted by area.
+      // Warning lights are picked by their symbol. After them, four pictures at most: every other problem is behind "All problems", sorted by area.
       const lamps = st.cat === 'car' ? L.LAMPS.filter(id => KB().some(e => e.id === id)) : [], extra = [worksBox(), helpBox(), st.cat === 'coffee' && !(mod() && mod().pod) && Real.entry(st.lang, openReal), savedBox()];
+      const now = matches(); live = now.join(); if (now.length) return o.append(el('h2', { textContent: t('hits') }), listOf(now));
       return o.append(...[lamps.length && el('h2', { textContent: t('lampq') }), lamps.length && listOf(lamps, openEntry, 'lamps'), el('h2', { textContent: t('all') }), listOf(ids.filter(id => !lamps.includes(id)).slice(0, 4)), fold('home', t('extra'), extra)].filter(Boolean));
     }
     if (st.view === 'entry' || st.view === 'solved' || st.view === 'hand') {
@@ -583,7 +597,7 @@
   const svg = (d, n) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS(s.namespaceURI, 'path'); for (const [k, v] of Object.entries({ viewBox: `0 0 ${n} ${n}`, width: n === 24 ? 22 : n, height: n === 24 ? 22 : n, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'aria-hidden': 'true' })) s.setAttribute(k, v); p.setAttribute('d', d); s.append(p); return s; };
   // Looking at the lights means looking at the car as it stands, so it is drawn whole. The slider still takes it apart.
   const lamps = () => st.cat === 'car' && !st.apart && ['headlight', 'taillight'].includes(showing());
-  function restart() { stopWeb(); endSolo(); Object.assign(st, { q: '', view: 'list', hits: [], id: null, step: 0, part: null, auto: false, spot: null, untold: false, misfit: null, wary: false }); scene3 && scene3.focus(null, true); $('q').value = ''; draw(); $('q').focus(); }
+  function restart() { every = false; stopWeb(); endSolo(); Object.assign(st, { q: '', view: 'list', hits: [], id: null, step: 0, part: null, auto: false, spot: null, untold: false, misfit: null, wary: false }); scene3 && scene3.focus(null, true); $('q').value = ''; draw(); $('q').focus(); }
 
   const reveal = () => $('out').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   async function web() {
@@ -624,7 +638,7 @@
     $('web').textContent = t(canAsk() ? 'web' : 'openb'); $('web').hidden = !WEB || !(['guess', 'none', 'web', 'need'].includes(st.view) || st.view === 'choose' && st.loose); $('q').placeholder = mod() && mod().about ? (st.lang === 'zh' ? '例如：咖啡一滴一滴地出' : 'For example: only a few drops come out') : t('ph');
     $('xray').setAttribute('aria-pressed', st.xray); $('explode').value = lamps() ? 0 : st.ex;
     document.querySelectorAll('#cats button').forEach(b => { b.textContent = t('kinds')[b.dataset.cat]; b.setAttribute('aria-pressed', b.dataset.cat === st.cat); }); $('cats').setAttribute('aria-label', t('kindl'));
-    menu(); problems(); $('more3').textContent = t('view3'); $('swapt').textContent = t(st.model ? 'swap' : 'choose'); $('swap').classList.toggle('go', !st.model); $('legals').textContent = t('legals');
+    menu(); $('every').textContent = t(every ? 'close' : 'every'); $('every').setAttribute('aria-expanded', every); $('more3').textContent = t('view3'); $('swapt').textContent = t(st.model ? 'swap' : 'choose'); $('swap').classList.toggle('go', !st.model); $('legals').textContent = t('legals');
     tagUI();
     specLine();
     if (!inStep()) st.spot = st.auto ? null : st.part;
@@ -682,11 +696,11 @@
       at: { machine: mod() ? mod().full : t('kinds')[st.cat], title: d ? d[0] : '', id: e ? e.id : '', step: !e ? '' : n ? n[st.lang][0] : st.view === 'entry' && !f ? t('stepn')(st.step + 1, d[2].length) : '', q: st.q.trim(), lang: st.lang } });
   }
   $('wrong').onclick = report;
-  $('ask').onsubmit = e => { e.preventDefault(); stopWeb(); st.q = $('q').value; if (!st.q.trim() && !st.part) st.view = 'need'; else lookup(); draw(); if (!inStep()) reveal(); };
+  $('ask').onsubmit = e => { e.preventDefault(); every = false; stopWeb(); st.q = $('q').value; if (!st.q.trim() && !st.part) st.view = 'need'; else lookup(); draw(); if (!inStep()) reveal(); };
   // A changed question ends the lookup that was running for the old one, so an old answer cannot appear under new words.
-  $('q').oninput = () => { if (!waiting) return; stopWeb(); Object.assign(st, { view: 'list', hits: [], id: null, step: 0 }); draw(); };
+  $('q').oninput = e => { if (!waiting) { if (e.isComposing) return; if (every) { every = false; draw(); } else narrowDown(); return; } stopWeb(); Object.assign(st, { view: 'list', hits: [], id: null, step: 0 }); draw(); };
   $('q').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('ask').requestSubmit(); } };
-  $('web').onclick = web; $('probs').onchange = e => { const id = e.target.value; if (id) openEntry(id); };
+  $('web').onclick = web; $('q').addEventListener('compositionend', () => narrowDown()); $('every').onclick = () => { if (!every) { commit(); if (stopped()) return showStop(); } every = !every; draw(); if (every) $('scroll').scrollTop = 0; };
   $('more3').onclick = () => { const on = $('tools').classList.toggle('open'); $('more3').setAttribute('aria-expanded', on); };
   document.querySelectorAll('#cats button').forEach(b => { b.onclick = () => setCat(b.dataset.cat); });
   $('part').onchange = e => { const v = e.target.value; if (v.startsWith('sys:')) return solo(v.slice(4)); if (!v && alone) { endSolo(); st.part = null; } setPart(v || null); };
