@@ -4,9 +4,9 @@ const A = require('../app/auto-models.js'), F = require('../app/flows.js'); requ
 const X = require('../app/auto-pics.js'), L = require('../app/looks.js'), W = require('../app/auto-works.js'), T = require('../app/trace.js'), D = require('../app/decide.js'), G = require('../app/steps.js');
 let n = 0, bad = 0; const ok = (v, ...m) => { n++; if (!v) { bad++; console.log('FAIL', ...m); } }, han = s => /[\u4e00-\u9fff]/.test(s);
 const M = A.MODELS.filter(m => m.bean), HANDLE = /手柄|粉碗|压粉|冲煮头|分水网|portafilter|\btamp|group head|shower screen|basket/i;
-ok(M.length === 6 && A.SEMI.length === 19 && A.MODELS.length === 25, 'which machines there are');
-ok(new Set(A.MODELS.map(m => m.id)).size === 25 && !A.SEMI.some(m => m.bean), 'an id is used twice');
-const JOBS = ['alights', 'abrewer', 'adescale', 'aclean', 'trip'], MUST = ['anocoffee', 'aweak', 'acold', 'amilk', 'aleak', 'apower', 'awater', 'anoise', 'ataste', 'apucks', 'alights', 'adescale', 'aclean', 'trip'];
+ok(M.length === 6 && A.SEMI.length === 19 && A.MODELS.filter(m => !m.pod).length === 25, 'which machines there are');
+ok(new Set(A.MODELS.map(m => m.id)).size === A.MODELS.length && !A.SEMI.some(m => m.bean), 'an id is used twice');
+const JOBS = ['alights', 'abrewer', 'adescale', 'aclean'], MUST = ['anocoffee', 'aweak', 'acold', 'amilk', 'aleak', 'apower', 'awater', 'anoise', 'ataste', 'apucks', 'alights', 'adescale', 'aclean', 'trip'];
 for (const m of M) {
   const kb = A.kbFor(m.id), parts = A.partsOf(m), has = id => kb.some(e => e.id === id);
   ok(m.specs.every(k => A.S[k]) && m.about.length === 2 && !han(m.about[1]) && (m.tank || m.missing), m.id, 'facts and sources');
@@ -22,7 +22,7 @@ for (const m of M) {
     ok(!!f === !JOBS.includes(e.id), at, 'guided check'); if (!f) continue;
     T.faults(A, m.id, e.id).forEach(x => ok(false, ...x));
     const ends = new Set(); for (const [id, q] of Object.entries(f.nodes)) { q.to.forEach(o => ends.add(o[3])); ok(X.D[q.pic], at, id, 'no drawing', q.pic); ok(!HANDLE.test([q.zh, q.en].flat().join(' ')), at, id, 'portafilter'); ok(F.whyOf(f, id).every(w => w && w.src && (A.S[w.src] || w.from)), at, id, 'a reason without a source'); }
-    ok(ends.has('solved') && ends.has('hand'), at, 'has no way out', [...ends].join());
+    ok(ends.has('solved') && ends.has(e.id === 'trip' ? 'trip' : 'hand'), at, 'has no way out', [...ends].join());
   }
   // Water near electricity, a damaged cord or a burning smell is ruled out before anything is touched.
   const first = id => { const f = F.flowOf(m.id, id); return f.nodes[f.start]; };

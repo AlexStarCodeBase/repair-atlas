@@ -473,11 +473,13 @@
     return { at, trail: good };
   }
   // What the person saw, what they tried, and what it may point to. L: 0 = 中文, 1 = English.
+  // A conclusion marked 'all' holds only because everything before it was tried, so a skipped step takes it back.
+  const UNCLEAR = ['还不能确定，因为前面有检查没做', 'not clear yet, because an earlier check was not done'];
   function facts(f, trail, L) {
     const out = { seen: [], tried: [], skipped: [], maybe: null };
     for (const [id, a] of walk(f, trail).trail) {
       const n = f.nodes[id], o = answer(n, a); if (undone(n, a)) out.skipped.push((L ? n.en : n.zh)[0]); else (n.kind === 'ask' ? out.seen : out.tried).push([(L ? n.en : n.zh)[0], o[1 + L]]);
-      if (o.length > 4) out.maybe = o[4] && o[4][L];
+      if (o.length > 4) out.maybe = o[4] && (o[4][2] === 'all' && out.skipped.length ? UNCLEAR : o[4])[L];
     }
     return out;
   }
