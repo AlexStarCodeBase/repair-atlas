@@ -1,5 +1,5 @@
 // Guided checks for cars, added to those in flows.js. There are ten: "will not start", "tire pressure light",
-// "check engine light", "engine overheating", "AC not cold", "key fob does nothing", "brake noise", "shaking", "pulls to one side" and "uses more fuel" (not for electric cars, which have "range drops fast"). Hybrids get wording of their own, because their engine starts and stops by itself. Electric cars have no such engine, so those two are "does not charge" and "range drops fast". A car is listed only when its own
+// "check engine light", "engine overheating", "AC not cold", "key fob does nothing", "brake noise", "shaking", "pulls to one side", "glass smears in the rain" and "uses more fuel" (not for electric cars, which have "range drops fast"). Hybrids get wording of their own, because their engine starts and stops by itself. Electric cars have no such engine, so those two are "does not charge" and "range drops fast". A car is listed only when its own
 // owner's manual covers the steps; the links with the pages are in relations.js. The order is the same for all of them, and only
 // what the manual says differently is written per car. Nothing here takes apart brakes, steering, airbags, fuel lines or high voltage.
 (function (root) {
@@ -489,6 +489,25 @@
     return { start: 'bad', seen: ['tire', '往一边偏', 'Pulls to one side'], nodes: n };
   }
 
+  // Rain at night: the glass smears and oncoming lights glare. The inside first, then the outside, the film that washing leaves, the wipers and the glass itself.
+  // gentle = its maker rules out abrasive cleaners on the glass, so the compound is left to a shop.
+  function glare(o) {
+    const n = {}, FILM = ['玻璃上还有油膜、蜡或拨水剂', 'oil film, wax or rain repellent still on the glass'], SHOP = ['油膜或拨水剂还在，请玻璃店或经销商处理', 'film or rain repellent that a glass shop or dealer should remove'];
+    n.inner = { kind: 'do', part: 'body', pic: 'glassin', why: ['glare.dirt', 'glare.inside'], zh: ['停好车，用玻璃清洁剂和干净的布擦挡风玻璃内侧，再用干布擦干。', '清洁剂喷在布上，不要碰后视镜旁边的摄像头。正在开车，就先减速，找安全的地方停下。'], en: ['Once parked, wipe the inside of the windshield with glass cleaner and a clean cloth, then dry it with another one.', 'Spray the cloth, not the glass, and keep off the camera by the mirror. If you are driving now, slow down and stop somewhere safe first.'],
+      to: [['yes', '看得清了', 'I can see clearly now', 'solved', ['玻璃内侧有一层膜', 'a film on the inside of the glass']], ['no', '还是花，或接着查外侧', 'Still smeary, or check the outside', 'water']] };
+    n.water = { kind: 'ask', part: 'body', pic: 'glasswater', shots: { beads: 'glassbeads', sheet: 'glasssheet', unsure: 'look' }, why: ['glare.beads', 'glare.film'], zh: ['用玻璃清洁剂洗净外侧，再冲清水。水在玻璃上是什么样？', '先关掉雨刮，用湿布轻轻擦一下胶条，不然它会把油又刮回玻璃上。'], en: ['Wash the outside with glass cleaner, then rinse with clear water. What does the water do?', 'Switch the wipers off and wipe their rubber gently with a damp cloth, or they put the oil straight back.'],
+      to: [['beads', '结成水珠，或一块一块的', 'It forms beads or patches', 'film', FILM], ['sheet', '铺成薄薄一片', 'It spreads into a thin sheet', 'blades'], [...DUNNO, 'film', FILM]] };
+    n.film = { kind: 'do', part: 'body', pic: o.gentle ? 'glassout' : 'glasspolish', why: o.gentle ? ['glare.gentle', 'glare.alcohol'] : ['glare.polish'],
+      zh: o.gentle ? ['用布蘸稀释过的外用酒精擦外侧，冲净，再看水还结不结珠。', '这款车的说明书不让用带磨料的清洁剂擦玻璃，所以不要自己用去油膜膏。酒精要远离火源。'] : ['用玻璃专用的去油膜膏，一小块一小块地擦外侧，擦到不再结水珠，再冲净。', '要买研磨型的膏，不是玻璃水。先看说明书让不让用。不要让它干在玻璃上，沾到车漆和胶条就马上擦掉。'],
+      en: o.gentle ? ['Wipe the outside with diluted rubbing alcohol on a cloth, rinse, and see if the water still beads.', 'This car\'s manual rules out abrasive cleaners on the glass, so do not use a film-removing compound yourself. Keep alcohol away from flames.'] : ['Rub the outside, one small area at a time, with a compound made for removing film from car glass. Stop when water no longer beads, then rinse.', 'Buy a polishing compound, not washer fluid, and check that your manual allows it. Do not let it dry on the glass, and wipe it off paint and rubber at once.'],
+      to: [['yes', '水铺开了，也看得清', 'Water spreads out and I can see', 'solved', FILM], ['streaks', '水铺开了，还是花', 'Water spreads out, still smeary', 'blades', null], ['no', '还结水珠，或没把握', 'Still beads, or not sure', 'hand', SHOP]] };
+    n.blades = { kind: 'ask', part: 'wiper', pic: 'wiperclean', why: ['glare.blade'], zh: ['看雨刮胶条。有裂口、变硬，或刮过留下水痕吗？', '关掉雨刮再看。'], en: ['Look at the wiper rubber. Is it split or hard, or does it leave streaks?', 'Switch the wipers off first.'],
+      to: [['yes', '有', 'Yes', 'goto:wipers', ['雨刮胶条磨损了', 'worn wiper rubber']], ['no', '都没有', 'No', 'pits'], [...DUNNO, 'goto:wipers']] };
+    n.pits = { kind: 'ask', part: 'body', pic: 'glasspits', why: ['glare.pits'], zh: ['白天对着光看玻璃。有很多小麻点、划痕或裂纹吗？', '麻点是小石子打出来的，擦不掉。'], en: ['By day, look at the glass against the light. Is it full of tiny pits, scratches or cracks?', 'Pits come from small stones and do not wipe off.'],
+      to: [['yes', '有', 'Yes', 'hand', ['玻璃磨损了，请玻璃店看要不要换', 'worn glass, which a glass shop should look at']], ['no', '没有', 'No', 'hand', ['玻璃和雨刮都查过了，请玻璃店或经销商看一下', 'glass and wipers that both look fine, so a glass shop or dealer should take a look']], [...DUNNO, 'hand', ['玻璃可能磨损了，请玻璃店看一下', 'possibly worn glass, which a glass shop should look at']]] };
+    return { start: 'inner', seen: ['body', '玻璃发花', 'The glass smears'], nodes: n };
+  }
+
   // Uses more fuel than before: gasoline cars and hybrids. A leak and the warning light come first, then what has changed, the tires, brakes that hold on, and a measurement.
   function thirst(o) {
     const n = {}, DOWN = ['yes', '油耗降下来了', 'It came back down'], HIGH = ['no', '还是高，或想接着查', 'Still high, or keep checking'], FAULT = ['火花塞、氧传感器或喷油嘴可能有问题，要请维修店检查', 'a problem with the spark plugs, an oxygen sensor or an injector, which a shop should check'];
@@ -624,11 +643,12 @@
     'r1s/key': ['rivian', evkey({ steps: [2, 3], card: ['把钥匙卡或手环贴在驾驶门把手上，等几秒。', '只有驾驶门能这样开。', 'Hold the key card or band against the driver\'s door handle for a few seconds.', 'It only works on the driver\'s door.'],
       phone: ['打开手机蓝牙，再用 Rivian App 点“Unlock”。', '手机要先和车配对过。', 'Turn Bluetooth on, then tap "Unlock" in the Rivian app.', 'The phone has to be paired with the car first.'] })]
   });
-  // Brake noise, shaking and pulling: every car.
+  // Brake noise, shaking, pulling and smeared glass: every car.
   for (const id of [...Object.keys(engine), ...EVS]) F.add({
     [id + '/brakenoise']: [MAN(id), fit(id, brakes({ life: says('brk.life', id) }))],
     [id + '/vibration']: [MAN(id), fit(id, shaking({ ev: !engine[id], mud: says('vib.mud', id), rust: says('vib.rust', id) }))],
-    [id + '/pull']: [MAN(id), pulling({ dry: says('pull.wet', id) })]
+    [id + '/pull']: [MAN(id), pulling({ dry: says('pull.wet', id) })],
+    [id + '/glare']: [MAN(id), glare({ gentle: says('glare.gentle', id) })]
   });
   // Uses more fuel: every car with an engine.
   for (const id of Object.keys(engine)) F.add({ [id + '/thirsty']: [MAN(id), fit(id, thirst({ hev: HEV.includes(id) }))] });
