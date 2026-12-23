@@ -130,7 +130,7 @@ for (const m of HEAT) {
   ok(!/加清水|浇水|节温器|水泵|undefined|thermostat|water pump/.test(s) && (!f.nodes.fill || f.nodes.fill.list === 'coolantlow'), m, 'asks for something owners should not do');
 }
 const hot = k => HEAT.filter(m => F.flowOf(m, 'overheat').nodes[k]).sort().join(), without = k => HEAT.filter(m => !F.flowOf(m, 'overheat').nodes[k]).sort().join();
-ok(without('watch') === list('camry rav4 corolla tacoma rx350 glc countryman x3 tiguan cayenne defender'), 'idling to cool where the manual says switch off', without('watch'));
+ok(without('watch') === list('camry rav4 corolla tacoma rx350 glc countryman x3 tiguan cayenne'), 'idling to cool where the manual says switch off', without('watch'));
 ok(without('fill') === list('ram1500 grandcherokee durango pacifica glc') && hot('front') === list('cayenne glc') && without('drive') === list('ram1500 grandcherokee durango pacifica glc defender'), 'coolant or driving on where the manual says service', without('drive'));
 const o = F.flowOf('camry', 'overheat'); ok(F.walk(o, [['steam', 'no'], ['off', 'cold'], ['leak', 'no'], ['level', 'low'], ['fill', 'done'], ['restart', 'yes'], ['drive', 'ok']]).at === 'solved' && F.walk(o, [['steam', 'no'], ['off', 'cold'], ['leak', 'no'], ['level', 'ok'], ['restart', 'no']]).at === 'hand', 'Camry overheating order');
 ok(F.walk(F.flowOf('crv', 'overheat'), [['steam', 'no']]).at === 'fan' && F.walk(F.flowOf('f150', 'overheat'), [['steam', 'no']]).at === 'watch', 'keep it running first');

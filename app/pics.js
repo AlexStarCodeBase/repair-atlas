@@ -280,7 +280,7 @@
     ['car', 'dimlights', /^看车内灯和大灯/], ['coffee', 'groupbrush', /^清洁(冲煮头和)?分水网|^清洁冲煮头/],
     // --- Audi and Porsche: oil on a screen, a key spot, and a start switch to turn
     ['car', 'oiladd', /油位条低于|按屏幕显示的量|按显示的量补/, /oilcheck|oillight/], ['car', 'screen', /“Wiper change”/], ['car', 'oilscreen', /“Oil level”|不要为了看油位|重新看油位|仪表屏幕上打开机油油位|再查一次机油油位/, /oilcheck|oillight|overheat/], ['car', 'drip', /车底有没有漏油/, /oillight/],
-    ['car', 'keyslot', /钥匙感应处/], ['car', 'keycup', /杯架/], ['car', 'keyblade', /往上推出机械钥匙/], ['car', 'keyopen', /拉出电池架|撬开钥匙外壳/], ['car', 'coin', /把电池架推回去/],
+    ['car', 'fobstart', /一面贴住启动键/], ['car', 'startpress', /启动键变成常亮/], ['car', 'keyopen', /撬开上盖/], ['car', 'keyslot', /钥匙感应处/], ['car', 'keycup', /杯架/], ['car', 'keyblade', /往上推出机械钥匙/], ['car', 'keyopen', /拉出电池架|撬开钥匙外壳/], ['car', 'coin', /把电池架推回去/],
     // --- pre-heated or screen-only models, outside power, and wiper service positions
     ['car', 'supply', /^准备 12V 外接电源/], ['car', 'towport', /拖车钩盖板/], ['car', 'leads', /红线到红线/], ['car', 'charge', /^通电后仍不能挂挡|插上充电枪，充到/], ['car', 'replug', /从墙上插座拔下/],
     ['car', 'jumprun', /^(救援车怠速|启动你的车)/, /jump/], ['car', 'jumpoff', /先拆你车的黑线/], ['car', 'batttest', /12V 系统(可能|没电)|12V 系统没电/],
