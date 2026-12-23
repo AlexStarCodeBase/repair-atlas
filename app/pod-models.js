@@ -21,6 +21,10 @@
   src('ttsize', 'Tasting Table: cup size and weak pod coffee', 'https://www.tastingtable.com/2167197/prevent-overwatering-coffee-keurig-machine-setting/');
   src('trlevel', 'TechRadar: how to use a Keurig', 'https://techradar.com/how-to/how-to-use-a-keurig-get-the-perfect-brew-from-this-coffee-maker');
   src('podhow', 'Barista HQ: how a Keurig works', 'https://baristahq.com/how-does-a-keurig-work/');
+  src('kover', 'JustAnswer: Keurig overflows the cup', 'https://www.justanswer.com/small-appliance/twvh2-keurig-coffee-maker-12oz-overflow.html');
+  src('kloud', 'iFixit: Why is my Keurig so loud', 'https://www.ifixit.com/Answers/View/99480/Why+is+my+machine+so+loud');
+  src('ttnoise', 'Tasting Table: common Nespresso complaints', 'https://www.tastingtable.com/2302841/nespresso-machines-customer-complaints/');
+  src('nesair', 'Nespresso: noise but no water', 'https://www.contact.nespresso.com/faq/jp/en/detail/1625');
   src('neshow', 'TechRadar: how Nespresso machines work', 'https://www.techradar.com/news/how-nespresso-machines-work');
 
   Object.assign(PARTS, { pod: ['胶囊座', 'Pod holder'], needle: ['刺针', 'Needles'], lever: ['把手', 'Handle'], used: ['废胶囊盒', 'Used capsule container'] });
@@ -93,6 +97,24 @@
     ] : [
       ...(k === 'ess' ? [['kind', 'pod', 'podlever', ['pod.kind'], '换一颗别的胶囊，比一比快慢。', '不同的咖啡，流得快慢本来就不一样。', 'Try a different capsule and compare.', 'Some coffees simply run more slowly than others.']] : [['tank', 'tank', 'podtank', ['pod.seat'], '把水箱加满清水，放回去压稳。', '水箱没放好，咖啡会流得不正常。', 'Fill the water tank and press it firmly into place.', 'A badly placed tank makes the coffee flow oddly.']]),
       pick('reset', 'panel', 'podreset', 'pod.volume', v.reset), ...(k === 'ess' ? [] : [CLEAN('pod.flush')]), DESCALE('pod.scale')
+    ]],
+
+    poverflow: (v, k) => [['杯子溢出来，或水太多', keurig(k) ? '多半是选的杯量比杯子大，或上一次的水没流完。' : '多半是杯子太小，或杯量被改大过。', 'The cup overflows', keurig(k) ? 'Usually the brew size is bigger than the cup, or water was left from the brew before.' : 'Usually the cup is too small for the capsule, or the cup size was changed.', { hot: 1 }], [
+      ...(k === 'mini' || k === 'plus' ? [['cup', 'tank', 'podsize', ['pod.overcup'], '用要喝的那个杯子量水，再倒进水箱。', '这台机器会把倒进去的水全部冲出来。水最少 180 毫升（6 盎司），最多到 MAX 线。', 'Measure the water with the mug you will drink from, then pour it into the tank.', 'This machine brews all the water you put in: at least 6 oz, and never above the MAX line.']]
+        : keurig(k) ? [['cup', 'panel', 'podsize', ['pod.overcup'], '选比杯子小的杯量，再冲一次。', '先用量杯看看杯子能装多少。12 盎司的杯量，约 350 毫升。', 'Choose a brew size smaller than your cup and brew again.', 'Measure how much the cup holds first.']]
+        : k === 'ess' ? [['cup', 'panel', 'podsize', ['pod.overcup'], '小杯子就按 Espresso 键，再做一杯。', 'Espresso 约 40 毫升，Lungo 约 110 毫升。', 'With a small cup, press the Espresso button and make another.', 'Espresso is about 1.35 oz and Lungo about 3.7 oz.']]
+        : [['cup', 'pod', 'podsize', ['pod.overcup'], '换一个够大的杯子。大胶囊的水，比小胶囊多很多。', k === 'vnext' ? '小的约 40 毫升，中的 80 到 150 毫升，大的 230 毫升，最大的 414 毫升。' : '小的约 40 毫升，中的 80 到 150 毫升，大的 230 毫升。', 'Use a cup that is big enough. Large capsules use far more water than small ones.', k === 'vnext' ? 'About 1.35 oz for the smallest, 2.7 to 5 oz for the middle ones, 7.8 oz for a mug and 14 oz for the biggest.' : 'About 1.35 oz for the smallest, 2.7 to 5 oz for the middle ones and 7.8 oz for a mug.']]),
+      ...(keurig(k) ? [...(v.purge ? [pick('purge', 'pump', 'podpurge', 'pod.purge', v.purge)] : [['seat', 'tank', 'podtank', ['pod.overseat'], '把水箱取下来，再放稳，同时倒空接水盘。', '冲泡时不要动水箱。', 'Lift the water tank off, seat it firmly again and empty the drip tray.', 'Do not move the tank during a brew.']]), NEEDLE('pod.overseat'), DESCALE('pod.overseat')]
+        : [pick('reset', 'panel', 'podreset', 'pod.volume', v.reset)])
+    ]],
+
+    pnoise: (v, k) => [['声音很大，或突然变响', '水泵工作时有嗡嗡声，是正常的。比以前响得多，才要查。', 'It is loud, or suddenly louder', 'A humming pump is normal. It needs a look only when it gets much louder than before.', {}], [
+      ['stand', 'shell', 'autolevel', ['pod.shake'], '把机器放在平稳的台面上，不要贴着墙和杯子。', '机器会轻轻震动，碰到东西就会响。下面垫一块软垫也有用。', 'Stand it on a firm, level surface, not touching the wall or any mugs.', 'It vibrates a little and rattles against whatever it touches. A soft mat underneath helps.'],
+      ['tank', 'tank', 'podtank', ['pod.shake'], '把水箱取下来，再放稳。', '水箱松了，会跟着震，发出咔咔声。', 'Lift the water tank off and seat it firmly again.', 'A loose tank rattles along with the pump.'],
+      ...(keurig(k) ? [['rinse', 'pod', 'podrinse', ['pod.noiserinse'], '新机器，或很久没用：不放胶囊，冲两杯清水。', '水很烫。能冲走里面的碎屑。', 'New, or unused for a long time: run two brews of plain water, without a pod.', 'The water is very hot. It flushes out loose bits.']]
+        : k === 'ess' ? [['air', 'pump', 'podair', ['pod.noiseair'], '响，却不出水：拿出胶囊，水箱加满，按 Lungo 键冲几次。', '水路里有空气。按了 10 次还没有水，就拔掉插头，等 30 分钟再试。', 'Loud but no water: take the capsule out, fill the tank and press Lungo a few times.', 'There is air inside. If no water comes after 10 presses, unplug it and wait 30 minutes before you try again.']]
+        : [CLEAN('pod.noiseclean')]),
+      DESCALE(keurig(k) ? 'pod.noisescale' : 'pod.scale')
     ]],
 
     pgrounds: (v, k) => k === 'ess' ? null : [['杯子里有咖啡渣', keurig(k) ? '咖啡渣多半卡在刺针里，清掉再冲两次清水。' : '里面有剩下的咖啡，运行清洁程序冲掉。', 'Coffee grounds in the cup', keurig(k) ? 'Grounds usually sit in the needles. Clear them, then run two brews of plain water.' : 'Coffee is left inside. The cleaning cycle flushes it out.', keurig(k) ? { elec: 1 } : { hot: 1 }], keurig(k) ? [
@@ -213,6 +235,8 @@
     pnocoffee: '不出咖啡|没有咖啡|没咖啡|咖啡+出不来|咖啡+不出来|不出水|不冲泡|不开始|不工作|按了+不动|只出清水|no coffee|coffee+not coming|coffee+won\'t come|nothing comes out|won\'t brew|not brewing|doesn\'t brew|won\'t start brewing|no water|nothing came out|not dispens|won\'t dispense|not pumping|not working|only water|just water|clear water',
     pwater: '提示加水|一直提示加水|加水灯|水箱+有水|水箱+提示|水箱灯|抽不上水|不认水箱|add water|asks for water|more water|water light|tank+full|reservoir+full|thinks+empty|not drawing water|fill tank',
     ppartial: '半杯|出来一半|只有一半|half full|half empty|halfway|tiny bit|only a little|流得+慢|不满|没装满|咖啡+少|水量+少|杯量+不对|很慢|流得慢|一滴一滴|几滴|half cup|half a cup|partial|short cup|less coffee|small amount|not full|not filling|coffee+slow|slow|drips|drops|trickl|spurt|sputter',
+    poverflow: '溢出|溢出来|水太多|咖啡太多|流个不停|停不下来|一直流|杯子+装不下|满出来|overflow|too much water|too much coffee|overfill|runs over|spill+cup|won\'t stop brewing|doesn\'t stop|keeps pouring',
+    pnoise: '声音很大|声音大|声音+响|噪音|很吵|太吵|异响|嗡嗡|咔咔|震动|响声|loud|noise|noisy|rattl|vibrat|buzz|humming|squeal|grinding sound',
     pgrounds: '咖啡渣|渣子|咖啡粉+杯|杯子+渣|有渣|grounds in|grounds+cup|coffee grounds|sediment|gritty|grit',
     pcold: '咖啡+不热|咖啡+不烫|咖啡+凉|咖啡+冷|温的|不够热|不加热|coffee+not hot|coffee+cold|lukewarm|not hot enough|coffee+cool|not heating|won\'t heat|cold water',
     pweak: '咖啡+稀|咖啡+淡|没有油脂|像水|太稀|太淡|没味道|watery|weak|coffee+thin|no crema|tastes like water|not strong',
@@ -225,7 +249,7 @@
     pdescale: '除垢|水垢|除水垢|除垢灯|descal|limescale|scale|vinegar|calcium',
     pclean: '怎么清洁|怎么清洗|清洁程序|多久清洁|保养|清洁+机器|清洗+机器|清洗+水箱|how+clean|cleaning cycle|clean the machine|clean+reservoir|clean+tank|maintenance|how often|rinse'
   };
-  const PART1 = { pnocoffee: ['pod', 'tank', 'pump', 'lever'], pwater: ['tank', 'panel'], ppartial: ['pump', 'needle', 'spout', 'tank'], pgrounds: ['pod', 'needle', 'spout'], pcold: ['boiler', 'pod'], pweak: ['pod', 'panel'], pstuck: ['lever', 'pod', 'used'], pleak: ['tray', 'tank', 'shell', 'used'], ppower: ['power', 'board', 'panel'], ptaste: ['tank', 'pod'], plights: ['panel', 'board'], pneedle: ['needle', 'pod'], pdescale: ['boiler', 'tank'], pclean: ['pod', 'tray', 'tank', 'used'] };
+  const PART1 = { pnocoffee: ['pod', 'tank', 'pump', 'lever'], pwater: ['tank', 'panel'], ppartial: ['pump', 'needle', 'spout', 'tank'], poverflow: ['pod', 'tank', 'panel', 'pump'], pnoise: ['pump', 'tank', 'shell'], pgrounds: ['pod', 'needle', 'spout'], pcold: ['boiler', 'pod'], pweak: ['pod', 'panel'], pstuck: ['lever', 'pod', 'used'], pleak: ['tray', 'tank', 'shell', 'used'], ppower: ['power', 'board', 'panel'], ptaste: ['tank', 'pod'], plights: ['panel', 'board'], pneedle: ['needle', 'pod'], pdescale: ['boiler', 'tank'], pclean: ['pod', 'tray', 'tank', 'used'] };
 
   // The machines. about = the line under the name; missing = what the sources we read do not say; lacks = parts this machine does not have.
   const kc = { brand: 'Keurig', code: '', kind: 'k', lacks: ['spout', 'used'] }, TANKSIZE = [['水箱容量', 'tank size']];
@@ -247,7 +271,7 @@
   const POD = /胶囊|\bk-?cups?\b|\bkeurig\b|\bnespresso\b|\bvertuo\b|\bcoffee pods?\b|\bcapsules?\b|\bpod (coffee|machine|holder)/i;
   const OTHER = /手柄|粉碗|压粉|粉饼|冲煮头|分水网|磨豆|咖啡豆|冲泡组件|渣盒|\bporta ?filters?\b|\btamp(er|ing)?\b|\bgroup ?head\b|\bshower screen\b|\bfilter basket\b|\bgrinder\b|\bbrew(ing)? group\b|\bcoffee beans\b/i, MILK = /奶泡|打奶|牛奶|蒸汽(棒|管)|\bfroth|\bmilk\b|\bsteam wand\b|\bcappuccino\b|\blatte\b/i;
   // How people say it, for answers every pod machine has.
-  const SAY = { ptaste: '用什么水|哪种水|which water|what water|distilled', pclean: '发霉|有霉|霉+水箱|滤芯|虫|蟑螂|mold|mould|mildew|bugs|roach|ants in|water filter|filter+replace|filter+change', ppartial: '太慢|很久才|takes forever|takes too long' };
+  const SAY = { pleak: '喷水|水喷|喷出来|shoots out|sprays|spraying|water everywhere', pstuck: 'reusable pod|reusable k-cup|refillable', pnocoffee: 'prime|priming', ptaste: '用什么水|哪种水|which water|what water|distilled', pclean: '发霉|有霉|霉+水箱|滤芯|虫|蟑螂|mold|mould|mildew|bugs|roach|ants in|water filter|filter+replace|filter+change', ppartial: 'coffee+too small|cup+too small|太慢|很久才|takes forever|takes too long' };
   const more = e => SAY[e.id] ? Object.assign({}, e, { kw: e.kw + '|' + SAY[e.id], keys: (e.kw + '|' + SAY[e.id]).split('|') }) : e;
   Object.assign(A, {
     PODS: { GUIDED, V }, MODELS: A.MODELS.concat(M), modelOf: id => pod(id) || modelOf(id), partsOf: m => m && m.pod ? partsFor(m) : partsOf(m),

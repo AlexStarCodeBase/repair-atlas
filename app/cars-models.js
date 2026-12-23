@@ -1,6 +1,6 @@
 // Car models: specs and model-specific steps, in our own words, from the linked manuals. null = the sources we read do not say.
 (function (root) {
-  const A = typeof module !== 'undefined' ? require('./cars-more.js') : root.CarAtlas, { KB, PARTS, GAS, EV } = A;
+  const A = typeof module !== 'undefined' ? require('./cars-daily.js') : root.CarAtlas, { KB, PARTS, GAS, EV } = A;
   const both = s => [s, s], nm = (n, lb) => [n + ' N·m（' + lb + ' lb·ft）', lb + ' lb·ft (' + n + ' N·m)'], min = (n, zh, en) => [(zh || '约') + ' ' + n + ' 分钟', (en || 'about') + ' ' + n + ' minutes'];
   const E = (id, src, zh, en, more) => Object.assign({ id, src, zh, en }, more);
 
@@ -516,7 +516,7 @@
     const has = partsOf(m), own = new Map((m ? m.kb : []).map(e => [e.id, e])), out = [];
     const make = (e, o) => {
       const used = new Set(), bolts = !o && m && m.lugnote && /螺栓/.test(m.lugnote[0]), f = L => { const d = (o || e)[L ? 'en' : 'zh']; return [d[0], fill(d[1], m, L, used), d[2].map(s => fill(bolts ? s.replace(/螺母/g, '螺栓').replace(/\bnut(s?)\b/g, 'bolt$1') : s, m, L, used))]; };
-      const zh = f(0), en = f(1), src = (o ? o.src : e.src).slice(); used.forEach(k => { const s = FROM[m.id] && FROM[m.id][k] || m.man; if (!src.includes(s)) src.push(s); });
+      const zh = f(0), en = f(1); A.tellShop(e.id, m, zh, en); const src = (o ? o.src : e.src).slice(); used.forEach(k => { const s = FROM[m.id] && FROM[m.id][k] || m.man; if (!src.includes(s)) src.push(s); });
       const r = Object.assign({}, e, o, { zh, en, src, kw: e.kw && o && o.kw && o.kw !== e.kw ? e.kw + '|' + o.kw : (o && o.kw) || e.kw, own: o ? 1 : 0, filled: used.size + (!o && e.tuned || 0) });
       r.parts = (o && o.parts || e.parts).filter(p => has.includes(p)); if (!r.parts.length) r.parts = ['dash']; r.keys = r.kw.split('|'); return r;
     };

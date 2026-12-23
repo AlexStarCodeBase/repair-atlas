@@ -12,6 +12,8 @@
   src('jurae8', 'JURA: E8 manual', 'https://cdn.shopify.com/s/files/1/0131/2381/3434/files/jura-e8-user-manual.pdf');
   src('magenta', 'Gaggia: Magenta Plus manual', 'https://www.gaggia.com/app/uploads/2023/10/6420-010-27802-MAN.-GAG.-MAGENTA-Plus-OVERICE-120V-EN-FR-Rev-01-1.pdf');
 
+  src('dlpucks', "De'Longhi: loose or wet coffee pucks", 'https://www.delonghi.com/en-gb/faqs/Why-are-the-coffee-pucks-inside-the-grounds-container-not--compacted/a/10730');
+  src('oilybeans', 'Seattle Coffee Gear: oily beans in an automatic', 'https://www.seattlecoffeegear.com/blogs/scg-blog/ask-gail-accidentally-put-oily-beans-superauto');
   src('kanoise', 'KitchenAid: noise, fully automatic machines', 'https://producthelp.kitchenaid.com/Countertop_Appliances/Coffee_and_Espresso/Espresso/Fully_Automatic_Espresso/Operation/Noise_During_Brewing');
   src('wllauto', 'Whole Latte Love: what a super-automatic is', 'https://www.wholelattelove.com/blogs/articles/what-is-a-super-automatic-espresso-machine');
   src('ecsauto', 'ECS Coffee: what happens when you press brew', 'https://ecscoffee.com/blogs/ecs/from-bean-to-button-what-actually-happens-when-you-press-brew-on-a-super-automatic-espresso-machine');
@@ -156,6 +158,16 @@
       ['seat', 'tray', 'trayin', ['auto.trays'], '把接水盘和渣盒再推一次，推到底。', '没推到底，机器也会报警。', 'Push the drip tray and grounds container in once more, all the way.', 'The machine also warns you when they are not fully in.'],
       ...(k === 'evo' || k === 'din' ? [['days', 'pucks', 'autodays', ['auto.pucksdays'], '渣盒没满也提示，就照样倒一次。', '做第一杯后 72 小时，机器也会要求清空，这是正常的。平时不要拔掉插头，否则时间算不准。', 'Empty it even if it is not full.', 'The machine also asks 72 hours after the first coffee. That is normal. Leave it plugged in between uses, or it loses count of the time.']] : [])
     ]],
+    awetpucks: (v, k) => [['咖啡渣很湿、散开不成饼', '多半是磨得太粗，或粉太少，压不紧。', 'Used coffee is wet and falls apart', 'Usually the grind is too coarse or there is too little coffee to press together.', {}], [
+      pick('finer', 'grinder', 'autogrind', 'auto.wetpuck', v.fine),
+      pick('strong', 'panel', 'autostrong', 'auto.wetdose', v.strong),
+      ['empty', 'pucks', 'pucksout', ['auto.wetempty'], '倒空渣盒，做两杯，再看新的咖啡渣。', '放了几天的渣会自己散开，不能用来判断。', 'Empty the grounds container, make two cups and look at the fresh pucks.', 'Pucks left for days fall apart by themselves, so judge only fresh ones.']
+    ]],
+    ahopper: (v, k) => [['豆仓里放错了：咖啡粉、油亮的豆子或别的东西', '豆仓只能放烘好的咖啡豆。粉和油会把磨豆机堵住。', 'Something wrong in the bean hopper: ground coffee, oily beans or an object', 'The hopper is only for roasted beans. Ground coffee and oil clog the grinder.', {}], [
+      ['stop', 'grinder', 'autohopper', ['auto.wrongbeans'], '不要再磨。关机拔电，倒出豆子，用吸尘器把豆仓吸干净。', '不要把手指伸进磨豆机，也不要倒水冲。', 'Stop grinding. Switch off, unplug, tip out what you can and vacuum the hopper clean.', 'Keep your fingers out of the grinder and never rinse it with water.'],
+      ['light', 'grinder', 'beans', ['auto.oily'], '换上浅烘或中烘、表面不油的豆子，做两三杯。', '能把里面剩下的油和粉带出来。头几杯味道会怪，倒掉。', 'Fill in light or medium roast beans that do not look oily and make two or three cups.', 'They carry out the oil and powder left inside. The first cups taste odd, so tip them out.'],
+      ['powder', 'chute', 'autochute', ['auto.powder'], '以后要用咖啡粉，就倒进单独的粉口，一次一平勺。', '粉口在机器上面，有自己的盖子。先在机器上选“咖啡粉”，再倒。', 'To use ground coffee, put it in the separate ground coffee opening, one level scoop at a time.', 'It is on top of the machine under its own lid. Choose ground coffee on the machine first.', { still: 'hand', bad: ['no', '还是不磨，或很响', 'It still does not grind, or is loud'] }]
+    ]],
     aleak: (v, k, m) => [['机器下面或旁边有水', '多半是接水盘满了，或水箱没装到位。先确认水没有碰到插头。', 'Water under or around the machine', 'Usually a full drip tray or a badly seated tank. First make sure no water has reached the plug.', { elec: 1 }], [
       ['wet', 'power', 'wetplug', ['leak.anypower'], '插头、插座或电源线沾到水了吗？', '只看，不要用手摸。', 'Has water reached the plug, the outlet or the power cord?', 'Only look. Do not touch.', { say: ['先看插头和插座。沾到水就不要碰，先断开这一路电源。', 'Look at the plug and outlet first. If they are wet, do not touch them. Switch off that circuit.'], ask: [['yes', '沾到了', 'Yes, it is wet', 'stop'], ['no', '没有，都是干的', 'No, all dry', 'tray'], ['unsure', '看不清', 'Cannot tell', 'stop']] }],
       ['tray', 'tray', 'trayout', [k === 'e8' ? 'leak.anytray' : 'auto.leaktray'], '倒空接水盘和渣盒，擦干台面，再推回去。', '接水盘里有水是正常的，机器每次都会冲洗。每天倒一次。', 'Empty the drip tray and grounds container, dry the counter and push them back in.', 'Water in the tray is normal, because the machine rinses itself. Empty it every day.'],
@@ -260,13 +272,15 @@
     aleak: '漏水|下面有水|底下有水|台面+水|接水盘+水|接水盘+满|渗水|漏奶|leak|water under|water underneath|puddle|water on the counter|drip tray+full|drip tray+water|drip tray+fill|tray fills',
     apower: '开不了机|不开机|没反应|没有反应|按了+没反应|没电|不通电|won\'t turn on|not turning on|doesn\'t turn on|no power|dead|won\'t start|no response|won\'t power',
     awater: '缺水|no hot water|不出热水|没有热水|水箱+提示|水箱+有水|一直提示加水|提示加水|抽不上水|抽水|空气|滤芯|水箱灯|fill tank|fill water tank|water tank+light|add water|asks for water|tank+full+says|air in|airlock|water circuit|aquaclean|water filter|not drawing water|intenza',
+    awetpucks: '渣+湿|渣+稀|咖啡渣+散|渣+不成|湿渣|grounds+wet|grounds+soggy|grounds+mush|puck+wet|pucks+wet|wet puck|puck+fall|pucks+fall|watery puck|sludge',
+    ahopper: '豆仓|咖啡粉+倒|咖啡粉+放|油亮|油豆|豆子+油|豆子+出油|磨豆机+进水|bean hopper|hopper|ground coffee in|oily|flavored beans|water in+hopper|wrong coffee',
     anoise: '声音很大|声音大|噪音|异响|很吵|响声|咔咔|磨豆机+响|磨豆机+声音|loud|noise|noisy|rattl|grinding sound|cracking|grinder+loud|squeak',
     ataste: '太酸|太苦|发酸|发苦|酸|苦|焦苦|sour|bitter|burnt taste|tastes burnt|tastes bad|acidic',
     alights: '指示灯|灯+闪|灯+亮|灯+意思|警示灯|报警|屏幕|提示|错误代码|错误码|故障码|三角|感叹号|error|warning light|light+flash|light+blink|lights+on|light+mean|alarm|message|code|triangle|please wait|general alarm',
     adescale: '除垢|除垢灯|descale light|水垢|除水垢|calc|descal|limescale|scale',
     aclean: '怎么清洁|怎么清洗|清洁程序|清洁片|多久清洁|保养|清洁+机器|how+clean|cleaning tablet|cleaning program|clean the machine|maintenance|how often'
   };
-  const PART1 = { anocoffee: ['spout', 'grinder', 'tank', 'chute', 'brewer'], aweak: ['grinder', 'chute', 'brewer'], acold: ['boiler', 'spout', 'panel'], amilk: ['milk'], astuck: ['brewer'], abrewer: ['brewer'], apucks: ['pucks', 'tray'], aleak: ['tray', 'tank', 'shell'], apower: ['power', 'board', 'panel'], awater: ['tank', 'pump'], anoise: ['pump', 'grinder', 'shell'], ataste: ['spout', 'grinder'], alights: ['panel', 'board'], adescale: ['boiler', 'tank'], aclean: ['tray', 'brewer', 'spout'] };
+  const PART1 = { anocoffee: ['spout', 'grinder', 'tank', 'chute', 'brewer'], aweak: ['grinder', 'chute', 'brewer'], acold: ['boiler', 'spout', 'panel'], amilk: ['milk'], astuck: ['brewer'], abrewer: ['brewer'], apucks: ['pucks', 'tray'], awetpucks: ['pucks', 'grinder'], ahopper: ['grinder', 'chute'], aleak: ['tray', 'tank', 'shell'], apower: ['power', 'board', 'panel'], awater: ['tank', 'pump'], anoise: ['pump', 'grinder', 'shell'], ataste: ['spout', 'grinder'], alights: ['panel', 'board'], adescale: ['boiler', 'tank'], aclean: ['tray', 'brewer', 'spout'] };
 
   // The machines. about = the line under the name; missing = what the sources we read do not say.
   const M = [
