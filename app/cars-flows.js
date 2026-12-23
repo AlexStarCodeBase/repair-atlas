@@ -301,6 +301,9 @@
   const gm = max => [`拉驻车制动，挂 P，踩住刹车，把油门踩到底不放，再按启动键${max ? '，最多 15 秒' : ''}。`, '一启动就松开油门。没启动就等至少 15 秒，再试一次。', `With the parking brake on and the car in P, hold the brake, keep the accelerator on the floor and press the start button${max ? ' for up to 15 seconds' : ''}.`, 'Let go of the accelerator as soon as it starts. If it does not, wait at least 15 seconds and try once more.', 'nostart.flood'];
   const LOCK = ['短时间试太多次，车会暂时不让启动，要等至少 15 分钟。', 'After too many tries the car blocks starting for a while. Wait at least 15 minutes.'], STICK = ['手动挡挂空挡，把离合踩到底。', 'With a manual gearbox, use neutral and press the clutch right down.'];
   const TOYOTA = { turn: 1, lights: 1, hold: 1, key: touch('有车标的一面', 'the side of the key that has the badge'), flood: toyota }, HONDA = { turn: 1, key: honda('H'), flood: hondaF }, KOREA = { lights: 1, key: press }, MOPAR = { key: nose, flood: mopar }, NISSAN = { key: chime, flood: nissan };
+  // No model chosen: the checks that hold for most cars, with the Camry manual behind them. Where the key goes differs by car, so that step says so.
+  F.COMMON.nostart = { manual: 'camry', ...nostart({ turn: 1, lights: 1, blade: 1, key: ['挂 P，踩住刹车，把钥匙贴着启动键，再按一次。', '有的车要把钥匙放进杯架或专门的槽，位置看手册。', 'Shift to P, hold the brake, hold the key against the start button and press it again.', 'In some cars the key goes in a cup holder or a slot instead. The manual shows where.'] }) };
+  Object.values(F.COMMON.nostart.nodes).forEach(n => F.own(n, 'camry'));
   const car = (...o) => nostart(Object.assign({}, ...o));
 
   // car/problem: [manual, check]. For manuals that exist only as web pages the name is the car's id and relations.js names the page.

@@ -1,14 +1,15 @@
 // node tests/flows.test.js — guided checks: every path ends, nothing stale survives a changed answer, and each check has a source.
 const F = require('../app/cars-flows.js'), COFFEE = require('../app/models.js'), CAR = require('../app/cars-models.js'), X = require('../app/pics.js'), R = require('../app/relations.js');
 let n = 0, bad = 0, paths = 0; const ok = (c, ...x) => { n++; if (!c) { bad++; console.log('FAIL', ...x); } };
-for (const [key, f] of Object.entries(F.FLOWS)) {
-  const [model, id] = key.split('/'), A = CAR.modelOf(model) ? CAR : COFFEE, m = A.modelOf(model), kb = A.kbFor(model), parts = A.partsOf(m), used = new Set();
-  ok(m && kb.find(e => e.id === id), key, 'no such model or entry');
+// '/noflow' = the general check used when no model is chosen.
+for (const [key, f] of [...Object.entries(F.FLOWS), ...Object.entries(F.COMMON).map(([id, f]) => ['/' + id, f])]) {
+  const [model, id] = key.split('/'), A = model ? CAR.modelOf(model) ? CAR : COFFEE : CAR.KB.some(e => e.id === id) ? CAR : COFFEE, m = A.modelOf(model), kb = A.kbFor(model), parts = A.partsOf(m), used = new Set();
+  ok((m || !model) && kb.find(e => e.id === id), key, 'no such model or entry');
   ok(parts.includes(f.seen[0]) && f.seen[1] && f.seen[2], key, 'place where the symptom shows');
   for (const [k, x] of Object.entries(f.nodes)) {
     ok(!['solved', 'hand', 'stop', 'trip', 'tow', 'gas', 'danger'].includes(k), key, k, 'a check has the name of an ending, so the page would stop there');
     ok(parts.includes(x.part), k, 'part not on machine'); ok(X.D[x.pic], k, 'no drawing'); ok(!x.from && x.why.length && F.whyOf(f, k).every(w => w && A.S[w.src] && parts.includes(w.from) && parts.includes(w.to)), key, k, 'no checked link for this manual'); ok(!x.list || kb.find(e => e.id === x.list), k, 'list');
-    ok(x.zh.length === 2 && x.en.length === 2, k, 'text'); ok(new Set(x.to.map(o => o[0])).size === x.to.length && x.to.length <= (x.shots ? 4 : 3) && (!x.shots || x.to.every(o => X.D[x.shots[o[0]]])), k, 'answers');
+    ok(x.zh.length === 2 && x.en.length === 2, k, 'text'); ok(new Set(x.to.map(o => o[0])).size === x.to.length && x.to.length <= (x.shots || !model ? 4 : 3) && (!x.shots || x.to.every(o => X.D[x.shots[o[0]]])), k, 'answers');
     ok(x.to.every(o => o[1] && o[2] && (f.nodes[o[3]] || ['solved', 'hand', 'stop', 'trip', 'tow', 'gas', 'danger'].includes(o[3]) || o[3].startsWith('goto:') && kb.some(e => 'goto:' + e.id === o[3]))), k, 'answer leads nowhere');
     ok(x.to.every(o => !o[4] || o[4].length === 2), k, 'note text');
     // Every question can be answered "not sure", and only something that was tried can be the fix.
@@ -22,11 +23,16 @@ for (const [key, f] of Object.entries(F.FLOWS)) {
   };
   go(f.start, []); ok(used.size === Object.keys(f.nodes).length, key, 'unreachable check');
 }
+// Without a model, what the reader sees decides the next step, and nothing but something tried can end as fixed.
+const g0 = F.flowOf('', 'noflow'), s0 = F.flowOf('', 'nostart'); ok(g0.nodes[g0.start].to.length === 4 && F.walk(g0, [['where', 'group']]).at === 'bare' && F.walk(g0, [['where', 'wand']]).at === 'goto:steam' && F.walk(g0, [['where', 'both']]).at === 'tank', 'where the water is missing');
+ok(F.walk(s0, [['turns', 'no'], ['park', 'no'], ['look', 'dim']]).at === 'jump' && F.walk(s0, [['turns', 'no'], ['park', 'no'], ['look', 'unsure']]).at === 'key' && F.walk(s0, [['turns', 'turns']]).at === 'fuel', 'dim lights lead to the battery');
+// Waiting for the pressure to drop is said before taking the portafilter off, never after it.
+for (const [k, f] of [...Object.entries(F.FLOWS), ['/noflow', g0]]) for (const n of Object.values(f.nodes)) { const at = n.zh.join('').search(/取下手柄/), w = n.zh.join('').search(/等 1–2 分钟/); ok(at < 0 || w < 0 || w < at, k, 'waiting comes after the action', n.zh); const e = n.en.join(' '), a = e.search(/(take|ease) the portafilter off/i), b = e.search(/wait 1–2 minutes/i); ok(a < 0 || b < 0 || b < a, k, 'waiting comes after the action', n.en); }
 // A changed answer drops what depended on it.
 const f = F.flowOf('bes450', 'noflow'), long = [['tank', 'yes'], ['blink', 'yes'], ['reseat', 'flash']];
 ok(F.walk(f, long).at === 'hand' && /没检测到/.test(F.facts(f, long, 0).maybe), 'no water detected');
 const cut = F.walk(f, [['tank', 'yes'], ['blink', 'no'], ['reseat', 'flash']]); ok(cut.at === 'bare' && cut.trail.length === 2 && F.facts(f, cut.trail, 0).maybe === null, 'stale answer kept');
-ok(F.flowOf('nosuch', 'noflow') === null && F.flowOf('', 'noflow') === null, 'flow used for an unknown machine');
+ok(F.flowOf('nosuch', 'noflow') === null && F.flowOf('silvia', 'nosuch') === null, 'flow used for an unknown machine');
 // Links: known kinds, both languages, a source for each manual named, and nothing unchecked gets out.
 ok(!COFFEE.MODELS.some(m => CAR.modelOf(m.id)), 'a coffee machine and a car share an id');
 for (const [id, r] of Object.entries(R.LINKS)) {
@@ -71,7 +77,7 @@ ok(F.walk(F.flowOf('ec685', 'noheat'), [['safe', 'fine'], ['lamp', 'yes'], ['bli
 for (const { id: m } of COFFEE.MODELS) {
   const [q, s, t] = ['fast', 'slow', 'taste'].map(p => F.flowOf(m, p)); ok(q && s && t, m, 'no check for the coffee itself'); if (!q || !s || !t) continue;
   ok(F.walk(q, [['time', 'short']]).at === 'finer' && F.walk(q, [['time', 'right']]).at === 'fresh', m, 'fast order');
-  ok(s.start === 'bare' && /1–2 分钟/.test(s.nodes.bare.zh[1]) && ['no', 'unsure'].every(a => F.walk(s, [['bare', a]]).at === 'goto:noflow') && F.walk(s, [['bare', 'yes']]).at === 'coarser', m, 'slow must wait before the portafilter comes off');
+  ok(s.start === 'bare' && /1–2 分钟.*取下手柄/.test(s.nodes.bare.zh[0]) && ['no', 'unsure'].every(a => F.walk(s, [['bare', a]]).at === 'goto:noflow') && F.walk(s, [['bare', 'yes']]).at === 'coarser', m, 'slow must wait before the portafilter comes off');
   ok(F.walk(t, [['taste', 'unsure'], ['time', 'short']]).at === 'finer' && F.walk(t, [['taste', 'unsure'], ['time', 'long']]).at === 'coarser' && F.walk(t, [['taste', 'odd']]).at === 'wash', m, 'taste order');
 }
 const own = (m, p, k) => F.flowOf(m, p).nodes[k]; ok(own('bes870', 'fast', 'wall') && !own('bes450', 'fast', 'wall') && own('marax', 'fast', 'test') && !own('silvia', 'fast', 'test') && !own('silvia', 'taste', 'hotter') && !own('mini', 'taste', 'hotter') && own('ec260', 'taste', 'rinse') && !own('ec685', 'taste', 'rinse'), 'a step another machine gives');
