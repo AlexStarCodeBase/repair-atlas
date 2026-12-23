@@ -16,6 +16,8 @@
     if (cat === 'car' && own[0] === 'wiper' && list.includes('wiper') && /玻璃水/.test(zh)) return 'wiper';
     let best = null, at = 1e9, len = 0;
     for (const id of list) { const m = PART[cat][id] && PART[cat][id].exec(zh); if (m && (m.index < at || m.index === at && m[0].length > len)) { best = id; at = m.index; len = m[0].length; } }
+    // A step that names no part still says where the hand goes: the plug to cut the power, the keys to change a setting.
+    if (!best && cat === 'coffee') best = [['power', /拔掉电源|拔电|断电|插上电|通电/], ['panel', /按一下|按住|长按|按键|设置|菜单|程序|亮起|闪烁|开机|关机/]].map(([id, re]) => list.includes(id) && re.test(zh) ? id : null).find(Boolean) || null;
     return best;
   }
 
