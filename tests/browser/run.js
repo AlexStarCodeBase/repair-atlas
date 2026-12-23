@@ -53,6 +53,8 @@ const mapPiece = async (t, piece, table) => {
     await close(t, g, 'map ' + piece);
 };
 const GROUPS = {
+  // Every answer of every check leads somewhere. See answers.js.
+  answers: t => require('./answers.js')(t, { APP, open }),
   // What the reader sees first is short: one row of tools, one line for everything that is not needed to act.
   async calm(t) {
     for (const [cat, m, q] of [['coffee', '', 'no water comes out'], ['coffee', 'BES450', 'no water'], ['car', 'camry', 'tire pressure light'], ['car', '', 'car will not start']]) {
@@ -185,7 +187,7 @@ const GROUPS = {
     await g.locator('#out button', { hasText: '返回上一项' }).click(); s = await state(g); t.ok(s.id === 'noheat' && s.trail.length === 1 && !s.past.length, 'back to the answer that led there', [s.id, s.trail]); await pick('不是');
     for (let n = 0; n < 12 && (await state(g)).view === 'entry'; n++) { if (await g.locator('.skip').count()) await g.click('.skip'); else await g.locator('.pickone button').last().click(); }
     if ((await state(g)).view === 'hand') { const r = await rec(); t.ok(/机器不加热；接着查：/.test(r) && r.split('先看插头和电线').length === 2, 'both checks are in the record, once each', r); }
-    await g.evaluate(() => { location.hash = '#cars/camry'; }); await go('#cars/camry/nostart'); await pick('不转', '启动了'); await g.click('[data-end=still]'); s = await state(g); t.ok(s.view === 'entry' && s.trail.length === 1, 'still not fixed: asked, not made up', s.trail);
+    await g.evaluate(() => { location.hash = '#cars/camry'; }); await go('#cars/camry/nostart'); await pick('启动了'); await g.click('[data-end=still]'); s = await state(g); t.ok(s.view === 'entry' && !s.trail.length, 'still not fixed: asked, not made up', s.trail);
     await g.evaluate(() => { location.hash = '#coffee/ep3241'; }); await go('#coffee/ep3241/ahopper'); await g.locator('.pickone button').nth(await g.evaluate(() => AtlasFlows.FLOWS['ep3241/ahopper'].nodes.sort.to.findIndex(o => o[3] === 'stop'))).click(); s = await state(g); t.ok(s.view === 'entry' && s.trail.length === 1, 'a step that is called stop is a step, not the wet plug warning', s.view);
     const menu = async (cat, q) => { await g.click(`[data-cat=${cat}]`); await g.click('#swap'); await g.fill('#menu input', q); const r = await g.locator('#menu').innerText(); await g.keyboard.press('Enter'); const s = await state(g), open = await g.isVisible('#menu'); if (open) await g.click('#swap'); return [s.cat + '/' + s.model, r, open]; };
     for (const [cat, q, want] of [['car', 'BES870XL', 'coffee/bes870'], ['coffee', '2022 RAV4', 'car/rav4'], ['car', 'hundai tucson', 'car/tucson'], ['car', '混动凯美瑞', 'car/camryh'], ['car', 'GO', 'coffee/go']]) { const r = await menu(cat, q); t.ok(r[0] === want && !r[2], 'found: ' + q, r); }
