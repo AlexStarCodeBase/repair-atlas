@@ -265,7 +265,7 @@
     pnoise: '声音很大|声音大|声音+响|噪音|很吵|太吵|异响|嗡嗡|咔咔|震动|响声|loud|noise|noisy|rattl|vibrat|buzz|humming|squeal|grinding sound',
     pgrounds: '咖啡渣|渣子|咖啡粉+杯|杯子+渣|有渣|grounds in|grounds+cup|coffee grounds|sediment|gritty|grit',
     pcold: '咖啡+不热|咖啡+不烫|咖啡+凉|咖啡+冷|温的|不够热|不加热|coffee+not hot|coffee+cold|lukewarm|not hot enough|coffee+cool|not heating|won\'t heat|cold water',
-    pweak: '咖啡+稀|咖啡+淡|没有油脂|像水|太稀|太淡|没味道|watery|weak|coffee+thin|no crema|tastes like water|not strong',
+    pweak: '咖啡+稀|咖啡+淡|没有油脂|像水|太稀|太淡|没味道|watery|weak|coffee+thin|no crema|tastes like water|not strong|stronger|不够浓|浓一点|更浓|没有咖啡味',
     pstuck: '胶囊+卡|卡住|把手+压不|把手+转不|把手+锁不|把手+打不开|盖子+合不|盖子+关不|盖子+打不开|机头+打不开|合不上|关不上|锁不上|stuck|jammed|won\'t close|not closing|doesn\'t close|won\'t open|not open|handle+won\'t|lever+won\'t|handle+down|lid+won\'t|won\'t lock|not locking|弹不出|不弹出|退不出|won\'t eject|not eject|capsule+won\'t|pod+won\'t|my k-cup|reusable filter',
     pleak: '漏水|下面有水|底下有水|台面+水|接水盘+水|接水盘+满|胶囊盒+水|渗水|leak|water under|water underneath|puddle|water on the counter|drip tray+full|drip tray+water|capsule container+water',
     ppower: '开不了机|不开机|没反应|没有反应|没电|不通电|自己关|自动关机|won\'t turn on|not turning on|doesn\'t turn on|no power|dead|no response|won\'t power|turns off|turning off|shuts off|shuts itself off|shutting itself off|turns itself off|switches itself off|shutting off|switches off|keeps turning off|no lights',
