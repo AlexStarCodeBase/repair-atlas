@@ -1,5 +1,6 @@
 # What each US safety recall in app/recalls.js is about. Words are ours; the facts are from NHTSA's recall file (see tools/recalls.js).
 # key | problems it can explain | zh | en | campaigns
+new | | 新召回，可能影响安全，内容点编号看 | A new recall that may affect safety. Open the number to read it | 
 cam | camera screen | 倒车影像可能不显示、变形、被挡住或延迟 | The backup camera picture may be missing, distorted, covered or late | 19V684 20V443 20V598 20V716 21V096 22V296 22V407 23V654 24V436 22V470 22V514 22V709 22V742 23V022 23V342 25V159 23V059 23V345 25V369 23V686 24V035 24V437 24V678 24V748 25V442 24V801 24V944 25V002 25V016 25V032 25V082 26V321 25V083 25V282 25V896 25V908 25V315 25V388 25V471 25V744 26V123 26V165 26V283 26V306 26V539 26V327 26V489 26V531 26V549 26V560 26V597 19V111
 stall | stall weak nostart misfire | 发动机或动力可能突然中断 | The engine or drive power may cut out | 21V424 22V651 23V010 25V239 25V398 24V308 26V122 21V734 22V793 25V785 26V081 26V371
 engfail | enginenoise stall weak misfire | 发动机内部零件可能损坏，失去动力 | Parts inside the engine may fail and drive power may be lost | 22V753 25V274 25V344 25V437 26V080 26V532 26V781 24V635 25V549 26V205 26V343 26V548 26V760
