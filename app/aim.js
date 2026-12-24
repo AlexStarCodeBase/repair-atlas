@@ -44,8 +44,8 @@
       })
   };
   // A mark on something that must be left alone for now says so, instead of "check now".
-  const CARE = { standback: 'shut', hotcap: 'shut', steamhood: 'shut', hotwheel: 'look', chewed: 'look', plugfine: 'look', wetplug: 'look', beltnoise: 'look' };
-  const LEAVE = /(不要|不能|别)[^，。；]*(碰|摸|伸手|伸进|打开|开盖|开引擎盖|拆|拧开)|只看|先不要开|离[^，。；]*远/;
+  const tell = (say, pics) => Object.fromEntries(pics.split(' ').map(p => [p, say])), CARE = { ...tell('shut', 'standback hotcap steamhood'), ...tell('look', 'hotwheel chewed plugfine wetplug beltnoise batttest noneedle podstuck nail drip puddle nohv rearbreak') };
+  const LEAVE = /(不要|不能|别|勿)[^，。；]*(碰|摸|伸手|伸进|打开|开盖|开引擎盖|拆|拧开|捅|拔|拉线)|只看|先不要开|离[^，。；]*远/;
   // undefined = no opinion. has = the parts this model has.
   function part(cat, pic, zh, has) {
     let w = WHERE[cat][pic]; if (typeof w === 'function') w = w(zh); if (w === undefined || w === '') return w;
