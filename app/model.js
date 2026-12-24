@@ -37,7 +37,7 @@ window.buildMachine = function (THREE, model) {
 
   // A power switch on the side stays with the housing
   const rocker = { baseR: [13.2, 3.4, -7], sideR: [13.2, 10, -7], sideL: [-13.2, 15, -3], rearL: [-13.2, 3.4, -10] }[sw];
-  if (rocker) add(g, box(.6, 1.7, 2.6, .15), M(0xc2351f, 0, .4), ...rocker);
+  if (rocker) add(g, box(.6, 1.7, 2.6, .15), M(0xc2351f, 0, .4), ...rocker).userData.spot = 'mains';
 
   // Descaling ports behind the drip tray, under a cover
   if (spot('tray') === 'descale') add(g, box(5, 2.6, .5, .2), M(0x8c9298, .2, .5), 7.4, 11, 2.8);
@@ -110,7 +110,7 @@ window.buildMachine = function (THREE, model) {
   if (c.e61) {
     // Lever group: tall body, cam lever on the side, drain spout below
     add(g, cyl(2.1, 2.6, 5, 32), steel(), 0, 24, 9.6); add(g, cyl(1.5, 1.5, 1.4, 6), steel(), 0, 27, 9.6); add(g, cyl(1, 1, 5, 24), steel(), 4, 22, 10, 0, 0, H);
-    add(g, tube([[6.2, 22, 10], [6.8, 24, 11.4], [7, 27, 13]], .4), steel()); add(g, new THREE.SphereGeometry(.95, 20, 14), wood(), 7, 27.6, 13.3); add(g, cyl(.8, .6, 4, 20), steel(), 0, 17.4, 13.6);
+    add(g, tube([[6.2, 22, 10], [6.8, 24, 11.4], [7, 27, 13]], .4), steel()).userData.spot = 'lever'; add(g, new THREE.SphereGeometry(.95, 20, 14), wood(), 7, 27.6, 13.3).userData.spot = 'lever'; add(g, cyl(.8, .6, 4, 20), steel(), 0, 17.4, 13.6);
   }
   if (c.groupGauge) { add(g, cyl(1.9, 1.9, 1, 36), steel(), 0, 29.6, 11, H - .3); add(g, cyl(1.6, 1.6, .1, 36), M(0xfffdf6, 0, .5), 0, 29.75, 11.52, H - .3); add(g, box(.14, 1.2, .08, .03), M(0xc2351f), 0, 30, 11.6, -.3, 0, .5); add(g, cyl(.4, .4, 2, 12), steel(), 0, 28.2, 10.4); }
 
@@ -124,7 +124,7 @@ window.buildMachine = function (THREE, model) {
 
   // Portafilter, basket, coffee, handle, spouts
   g = part('porta', 0, -5, 12);
-  add(g, cyl(4.2, 3.8, 2.3, 48, true), M(0xc9ced2, .85, .28, { side: THREE.DoubleSide }), 0, 16.7, 8.4);
+  add(g, cyl(4.2, 3.8, 2.3, 48, true), M(0xc9ced2, .85, .28, { side: THREE.DoubleSide }), 0, 16.7, 8.4).userData.spot = 'basket';
   add(g, cyl(3.8, 2.6, 1), steel(), 0, 15.1, 8.4);
   add(g, new THREE.TorusGeometry(4.2, .2, 10, 48), steel(), 0, 17.8, 8.4, H);
   add(g, cyl(3.7, 3.6, .7), M(0x4b2a17, 0, 1), 0, 16.9, 8.4);
@@ -139,7 +139,7 @@ window.buildMachine = function (THREE, model) {
   add(g, new THREE.SphereGeometry(1.1, 24, 16), steel(), hand * 10.4, 23.5, 4.2);
   add(g, tube([[hand * 10.4, 23.4, 4.2], [hand * 10.8, 20, 6.4], [hand * 11.3, 14, 8], [hand * 11.7, 8.6, 9.2]], .42), steel());
   add(g, tube([[hand * 10.95, 18, 6.9], [hand * 11.2, 15.5, 7.65], [hand * 11.4, 13, 8.2]], .72), rubber());
-  add(g, cyl(.6, .4, 1.1, 20), steel(), hand * 11.75, 8.1, 9.3);
+  add(g, cyl(.6, .4, 1.1, 20), steel(), hand * 11.75, 8.1, 9.3).userData.spot = 'tip';
 
   if (c.auto) { add(g, cyl(1.7, 1.7, .5, 32), dark(), 10.2, 6.5, 8.6); add(g, cyl(.8, .8, .3, 24), brass(), 10.2, 6.85, 8.6); }
 
@@ -168,18 +168,18 @@ window.buildMachine = function (THREE, model) {
   else if (c.ctl === 'pid') { glass(-7.6, 5, 2.4); for (let i = 0; i < 2; i++) add(g, cyl(.8, .8, .8, 24), M(0xf7f1e4, .1, .4), -8.8 + i * 2.4, 26.6, 4.6, H); lamp(-10.8, 31.4, 1); }
   else if (c.ctl === 'lamps') { lamp(-10.6, 29, 1); lamp(-9.2, 29, 0); add(g, box(1.4, 2.2, .7, .2), dark(), -7.2, 29, 4.5); }
   else if (c.ctl === 'switch') for (let i = 0; i < 3; i++) { add(g, box(2.2, 3.4, .7, .3), dark(), -9.8 + i * 3, 28.4, 4.5); lamp(-9.8 + i * 3, 31.4, !i); }
-  else if (c.ctl === 'dial') { add(g, cyl(2.2, 2.4, 1.5, 36), dark(), -8, 28.8, 5, H); add(g, box(.3, 1.8, .2, .05), M(0xf7f1e4), -8, 29.6, 5.85); lamp(-4.6, 29.6, 1); lamp(-4.6, 28, 0); }
+  else if (c.ctl === 'dial') { add(g, cyl(2.2, 2.4, 1.5, 36), dark(), -8, 28.8, 5, H).userData.spot = sw === 'dial' ? 'mains' : ''; add(g, box(.3, 1.8, .2, .05), M(0xf7f1e4), -8, 29.6, 5.85); lamp(-4.6, 29.6, 1); lamp(-4.6, 28, 0); }
   else for (let i = 0; i < 3; i++) { add(g, cyl(1.05, 1.05, .8, 28), M(0xf7f1e4, .1, .4), -9.6 + i * 3, 28.4, 4.7, H); lamp(-9.6 + i * 3, 30.8, !i); }
   // With the steam knob on the left, the controls stand to the right of it.
   if (left) g.children.slice(held).forEach(o => { o.position.x += 5; });
   // The power switch is red, where this machine has it.
-  const key = (x, y, z = 4.8, r = 1) => add(g, cyl(r, r, .9, 28), M(0xc2351f, 0, .4), x, y, z, H);
-  if (sw === 'first') { if (c.ctl === 'touch') key(-10.9, 29, 4.7, .8); else if (c.ctl === 'lcd') key(-10, 26.3, 4.8, .85); else if (c.ctl === 'switch') add(g, box(2.3, 3.5, .8, .3), M(0xc2351f, 0, .4), -9.8, 28.4, 4.6); else key(-9.6, 28.4, 4.8, 1.1); }
-  else if (sw === 'mid') add(g, box(2.2, 3, .8, .3), M(0xc2351f, 0, .4), .4, 30, 4.6);
+  const key = (x, y, z = 4.8, r = 1) => { add(g, cyl(r, r, .9, 28), M(0xc2351f, 0, .4), x, y, z, H).userData.spot = 'mains'; };
+  if (sw === 'first') { if (c.ctl === 'touch') key(-10.9, 29, 4.7, .8); else if (c.ctl === 'lcd') key(-10, 26.3, 4.8, .85); else if (c.ctl === 'switch') add(g, box(2.3, 3.5, .8, .3), M(0xc2351f, 0, .4), -9.8, 28.4, 4.6).userData.spot = 'mains'; else key(-9.6, 28.4, 4.8, 1.1); }
+  else if (sw === 'mid') add(g, box(2.2, 3, .8, .3), M(0xc2351f, 0, .4), .4, 30, 4.6).userData.spot = 'mains';
   else if (sw === 'third') key(-8.8, 26.6, 4.8, .85);
   else if (sw === 'lowL') key(-6.4, spot('gauge') === 'groupL' ? 10.4 : 15.6, 2.7); else if (sw === 'cornerL') key(-9.4, 9.4, 2.7, .7);
   // The other knob on machines with two is for hot water.
-  if (left || tankAt === 'under') { add(g, cyl(1.9, 2.1, 1.7, 12), dark(), left ? 9.4 : -9.4, 29, 5.6, H); add(g, cyl(1.2, 1.2, .3, 24), steel(), left ? 9.4 : -9.4, 29, 6.55, H); } else if (turnAt === 'leverR') add(g, cyl(1.7, 1.9, 1.5, 32), dark(), -13.7, 29, 0, 0, 0, H);
+  if (left || tankAt === 'under') { add(g, cyl(1.9, 2.1, 1.7, 12), dark(), left ? 9.4 : -9.4, 29, 5.6, H).userData.spot = 'water'; add(g, cyl(1.2, 1.2, .3, 24), steel(), left ? 9.4 : -9.4, 29, 6.55, H); } else if (turnAt === 'leverR') add(g, cyl(1.7, 1.9, 1.5, 32), dark(), -13.7, 29, 0, 0, 0, H).userData.spot = 'water';
 
   // Pressure gauges
   const dial = { midR: [[4, 28]], groupL: [[-6.2, 15.4]], groupLR: [[6.4, 13]], lowL: [[-7.4, 13]], behind: [[4.4, 13]], pair: [[-7.6, 13.4], [7.6, 13.4]] }[spot('gauge')] || (c.gauge === 2 ? [[-3, 29], [2.6, 29]] : [[2.6, 29]]), sunk = dial[0][1] < 20;
@@ -198,7 +198,7 @@ window.buildMachine = function (THREE, model) {
   // Built-in grinder: hopper with beans, burrs, chute
   g = part('grinder', -13, 10, 6);
   const gx = -8, gz = -1.5;
-  add(g, cyl(4.2, 2.8, 6, 40), M(0xd9c9b4, 0, .1, { transparent: true, opacity: .4 }), gx, 38.4, gz);
+  add(g, cyl(4.2, 2.8, 6, 40), M(0xd9c9b4, 0, .1, { transparent: true, opacity: .4 }), gx, 38.4, gz).userData.spot = 'hopper';
   add(g, cyl(3.5, 2.5, 3.6, 32), M(0x4b2a17, 0, .9), gx, 36.8, gz);
   add(g, cyl(4.4, 4.4, .7, 40), dark(), gx, 41.7, gz);
   add(g, cyl(3, 3, 1.4, 40), steel(), gx, 34.4, gz);
@@ -218,7 +218,7 @@ window.buildMachine = function (THREE, model) {
   add(g, box(4, 3, 1, .3), dark(), 7.4, 7, -15.2);
   if (!model) add(g, box(1.6, 1.4, .5, .15), M(0xc2351f, 0, .4), 6.6, 7, -15.8);
   add(g, tube([[8.4, 7, -15.6], [8.8, 5, -18], [8, .7, -20], [3, .5, -21], [-2, .5, -20]], .4), dark());
-  add(g, box(2.4, 1.6, 2, .3), dark(), -3, .9, -20);
+  add(g, box(2.4, 1.6, 2, .3), dark(), -3, .9, -20).userData.spot = 'plug';
   for (const s of [-.45, .45]) add(g, box(1.2, .2, .4, .05), brass(), -4.7, .9, -20 + s);
 
   // Drip tray
