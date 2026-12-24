@@ -3,23 +3,23 @@
 (function (root) {
   const KINDS = {
     car: [
-      ['start', '打不着火、没电或停在半路', 'Will not start, or stopped', 'nostart jump drain stall nofuel key keyturn towcar remotestart wrongfuel sat shift lockedin battclean startstop charging range hvinfo batage evlimit evrain snowstuck blownworth longpark'],
+      ['start', '打不着火、没电或停在半路', 'Will not start, or stopped', 'nostart jump drain stall nofuel key keyturn towcar remotestart wrongfuel sat shift lockedin battclean startstop charging range hvinfo batage evlimit evrain snowstuck blownworth longpark lostkey watergas iceglass'],
       ['light', '仪表亮了灯或跳出提示', 'Dash light or message', 'battlight mil oillight tpms brakelight srs overheat coolantlow slip service assist alllights steering codes startstop belt gascap parkbrake gauges screen'],
-      ['drive', '开起来不对劲', 'It drives differently', 'vibration pull floaty weak gearbox steering bump flat thirsty brakelight brakenoise slip stall tread cruise parkbrake brakerust shift turnnoise winter octane snowstuck'],
+      ['drive', '开起来不对劲', 'It drives differently', 'vibration pull floaty weak gearbox steering bump flat thirsty brakelight brakenoise slip stall tread cruise parkbrake brakerust shift turnnoise winter octane snowstuck watergas canttow'],
       ['noise', '有响声', 'Noise', 'brakenoise enginenoise windnoise beep alarm squeak revgrind bump catgone gearbox pumpclick belt turnnoise shieldrattle'],
       ['leak', '漏水、漏油、有怪味或冒烟', 'Leak, smell or smoke', 'leaks wetfloor smell exhaustsmoke cabinfilter coolantlow overheat oilcheck foggy mice gascap oilmuch'],
-      ['inside', '车里的东西不好用', 'Something inside is broken', 'acwarm heater cabinfilter window phone camera fuse seatheat glovebox domelight belt garage cruise gauges foggy reardefrost mirror screen'],
-      ['outside', '车灯、玻璃、雨刮、门锁或外观', 'Lights, glass, doors, paint', 'headlight taillight lens wipers wiperdead washer chip glare foggy reardefrost doors doorclose squeak window mirror paint hazards hoodopen catgone lockedin brakerust wheellock gascap parkhit'],
-      ['cost', '保养、轮胎、花钱或买卖', 'Service, tires, cost', 'quote due service e15 newtires patch tread flat usedcar recall smog oilcheck airfilter cabinfilter warmup sat codes wheellock range hvinfo octane oilmuch winter batage parkhit evlife evlimit blownworth outwarranty oilwhich longpark']
+      ['inside', '车里的东西不好用', 'Something inside is broken', 'acwarm heater cabinfilter window phone camera fuse seatheat glovebox domelight belt garage cruise gauges foggy reardefrost mirror screen spillseat carbugs childseat'],
+      ['outside', '车灯、玻璃、雨刮、门锁或外观', 'Lights, glass, doors, paint', 'headlight taillight lens wipers wiperdead washer chip glare foggy reardefrost doors doorclose squeak window mirror paint hazards hoodopen catgone lockedin brakerust wheellock gascap parkhit crash deer hail rust washcar iceglass lostkey roofmax'],
+      ['cost', '保养、轮胎、花钱或买卖', 'Service, tires, cost', 'quote due service e15 newtires patch tread flat usedcar recall smog oilcheck airfilter cabinfilter warmup sat codes wheellock range hvinfo octane oilmuch winter batage parkhit evlife evlimit blownworth outwarranty oilwhich longpark crash tiresize dealeronly additive canttow roofmax servicecontract wearlife towedaway childseat washcar lostkey rust']
     ],
     coffee: [
-      ['none', '不出咖啡，或出得不对', 'No coffee, or it flows wrong', 'noflow airlock slow fast channel lowp screen stops cupgrounds wetpuck sensor nogrounds anocoffee aweak abeans awater pnocoffee ppartial poverflow pneedle pwater pstuck pgrounds agrit'],
-      ['taste', '味道、浓淡或温度不对', 'Taste, strength or temperature', 'taste dial lukewarm noheat fast slow water beans basket cupgrounds coolflush warm aweak acold ataste ahopper pweak pcold ptaste pfit pgrounds akind agrit pkind'],
+      ['none', '不出咖啡，或出得不对', 'No coffee, or it flows wrong', 'noflow airlock slow fast channel lowp screen stops cupgrounds wetpuck sensor nogrounds anocoffee aweak abeans awater pnocoffee ppartial poverflow pneedle pwater pstuck pgrounds agrit tall ptall atall'],
+      ['taste', '味道、浓淡或温度不对', 'Taste, strength or temperature', 'taste dial lukewarm noheat fast slow water beans basket cupgrounds coolflush warm aweak acold ataste ahopper pweak pcold ptaste pfit pgrounds akind agrit pkind strong hard ahard phard'],
       ['milk', '蒸汽或奶泡', 'Steam or milk foam', 'steam froth wanddrip milk refill amilk drinks adrinks piced'],
-      ['leak', '漏水、滴水或溅出来', 'Leaking, dripping or spraying', 'gasketleak under groupdrip wanddrip traywater slip channel seal wetpuck aleak awetpucks pleak poverflow spill aspill pspill'],
+      ['leak', '漏水、滴水或溅出来', 'Leaking, dripping or spraying', 'gasketleak under groupdrip wanddrip traywater slip channel seal wetpuck aleak awetpucks pleak poverflow spill aspill pspill tall ptall atall'],
       ['power', '没电、亮灯、提示或响声', 'Power, lights, messages or noise', 'nopower trip buttons sensor noise noheat beeps grindnoise airlock apower alights apucks awater anoise abeans aidle arinse ppower plights pnoise pwater pclock pnoclock volts spill avolts aspill pvolts pspill reset areset preset'],
-      ['stuck', '手柄或零件卡住、装不上', 'A handle or part is stuck', 'lock slip seal screen basket astuck abrewer pstuck'],
-      ['care', '清洁、怎么用或买卖', 'Cleaning, how to use it, or buying', 'descale clean store water warm basket beans dial froth usedbuy seal aclean adescale astore aidle aused ahopper abrewer pclean pdescale pstore pidle pused pfit phot pclock pneedle first drinks wash spill volts bugs afirst adrinks awash akind aspill avolts abugs pfirst piced pwash pkind pspill pvolts pbugs reset move support sink areset amove asupport asink preset pmove psupport']
+      ['stuck', '手柄或零件卡住、装不上', 'A handle or part is stuck', 'lock slip seal screen basket astuck abrewer pstuck part apart ppart'],
+      ['care', '清洁、怎么用或买卖', 'Cleaning, how to use it, or buying', 'descale clean store water warm basket beans dial froth usedbuy seal aclean adescale astore aidle aused ahopper abrewer pclean pdescale pstore pidle pused pfit phot pclock pneedle first drinks wash spill volts bugs afirst adrinks awash akind aspill avolts abugs pfirst piced pwash pkind pspill pvolts pbugs reset move support sink areset amove asupport asink preset pmove psupport caff acaff pcaff shine ashine pshine part apart ppart tall atall ptall hard ahard phard']
     ]
   };
   const sorts = Object.fromEntries(Object.entries(KINDS).map(([c, l]) => [c, l.map(([key, zh, en, ids]) => ({ key, zh, en, ids: ids.split(' ') }))]));
