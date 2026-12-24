@@ -24,7 +24,7 @@ for (const m of A.MODELS) {
     const all = JSON.stringify([e.zh, e.en]); n++;
     if (e.zh[2].length !== e.en[2].length || !e.zh[2].length) no(m.id, e.id, 'step count');
     if (!e.src.length || e.src.some(k => !A.S[k])) no(m.id, e.id, 'source'); if (e.parts.some(p => !parts.includes(p))) no(m.id, e.id, 'part not on machine');
-    if (/undefined|null|false/.test(all)) no(m.id, e.id, 'bad text'); if (!m.gauge && /压力表|gauge/.test(all)) no(m.id, e.id, 'mentions a gauge');
+    if (/undefined|null|false/.test(all)) no(m.id, e.id, 'bad text'); if (!m.gauge && e.id !== 'gauge' && /压力表|gauge/.test(all)) no(m.id, e.id, 'mentions a gauge');
     if (!m.home && e.id !== 'descale' && /就除垢|就按手册除垢|先除垢|运行除垢|descale once|run a full descale|descale as/.test(all)) no(m.id, e.id, 'tells owner to descale');
     if (!m.grinder && /豆仓|hopper/.test(all)) no(m.id, e.id, 'mentions a hopper');
   }

@@ -6,7 +6,7 @@ let n = 0, bad = 0; const ok = (v, ...m) => { n++; if (!v) { bad++; console.log(
 const M = A.MODELS.filter(m => m.pod), OTHER = /手柄|粉碗|压粉|冲煮头|分水网|磨豆|咖啡豆|冲泡组件|渣盒|portafilter|\btamp|group head|shower screen|basket|grinder|coffee beans|brew group/i;
 ok(M.length === 9 && A.SEMI.length === 19 && A.MODELS.filter(m => m.bean).length === 6 && A.MODELS.length === 34, 'which machines there are');
 ok(new Set(A.MODELS.map(m => m.id)).size === 34 && !A.SEMI.some(m => m.pod || m.bean), 'an id is used twice');
-const JOBS = ['plights', 'pneedle', 'pdescale', 'pclock', 'pnoclock', 'pstore', 'pclean', 'pfit', 'phot', 'pidle', 'pused', 'pfirst', 'piced', 'pwash', 'pkind', 'pspill', 'pvolts', 'pbugs', 'preset', 'pmove', 'psupport', 'pcaff', 'pshine', 'ppart', 'ptall', 'phard', 'pdryrun', 'podor'], MUST = ['pnocoffee', 'ppartial', 'pcold', 'pweak', 'pstuck', 'pleak', 'ppower', 'ptaste', 'plights', 'pdescale', 'pclean', 'trip'];
+const JOBS = ['pvolume', 'ptankmix', 'pblackout', 'pkids', 'precycle', 'pplace', 'plights', 'pneedle', 'pdescale', 'pclock', 'pnoclock', 'pstore', 'pclean', 'pfit', 'phot', 'pidle', 'pused', 'pfirst', 'piced', 'pwash', 'pkind', 'pspill', 'pvolts', 'pbugs', 'preset', 'pmove', 'psupport', 'pcaff', 'pshine', 'ppart', 'ptall', 'phard', 'pdryrun', 'podor'], MUST = ['pnocoffee', 'ppartial', 'pcold', 'pweak', 'pstuck', 'pleak', 'ppower', 'ptaste', 'plights', 'pdescale', 'pclean', 'trip'];
 for (const m of M) {
   const kb = A.kbFor(m.id), parts = A.partsOf(m), has = id => kb.some(e => e.id === id), keurig = m.brand === 'Keurig';
   ok(m.specs.every(k => A.S[k]) && m.about.length === 2 && !han(m.about[1]) && (m.tank || m.missing), m.id, 'facts and sources');

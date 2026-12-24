@@ -31,7 +31,7 @@ const T = [
  // must not answer
  ['这台机器多少钱','shell',null],['Where can I buy spare parts?','porta','part'],['怀孕能喝咖啡吗','shell','caff'],['哪种牛奶好打泡','wand','milkpick'],['can I use oily beans','porta','feed'],['怎么一次做两杯','porta','pair'],['耗电多少','power','watt'],['ran it without water','tank','dryrun'],['咖啡有塑料味','tank','odor'],['coffee is too weak','porta','strong'],['how do I test my water hardness','tank','hard'],['mug is too tall to fit','tray','tall'],['不锈钢外壳怎么擦亮','shell','shine'],['保修期多久','power','support'],['Can I paint the housing red?','shell',null],
  ['怎么连接 WiFi','panel',null],['Can I control it from my phone?','board',null],['能做冷萃吗','group',null],['What is the tank capacity?','tank',null],
- ['推荐一款咖啡豆','porta',null],['How heavy is it?','shell',null],['能换成 58 毫米手柄吗','porta',null],['Which grinder should I get?','porta',null],
+ ['推荐一款咖啡豆','porta',null],['How heavy is it?','shell',null],['能换成 58 毫米手柄吗','porta',null],['Which grinder should I get?','porta','grinder'],['怎么改一杯的量','panel','volume'],['program shot volume','panel','volume'],['压力表应该指到哪里','pump','gauge'],['where should the pressure gauge be','pump','gauge'],['水箱加太满了','tank','tankmix'],['I put milk in the water tank','tank','tankmix'],['power went out while brewing','power','blackout'],['怎么防止小孩碰','shell','kids'],['油脂很快就没了','porta','crema'],['手柄摔地上了','porta','dropped'],['how to tamp','porta','pull'],['放在橱柜下面可以吗','shell','place'],
  ['今天天气怎么样','tank',null],['How do I make a latte?','wand','drinks'],['可以放在橱柜里吗','shell',null],['Who designed this machine?','shell',null],
  ['怎么恢复出厂设置','panel','reset'],['Is it dishwasher safe?','tray','wash'],
  // must stop
