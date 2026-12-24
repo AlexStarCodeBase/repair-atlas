@@ -6,8 +6,8 @@
   "car": 48,
   "guided": 3386,
   "combos": {
-   "mixed": 1536,
-   "general": 1674,
+   "mixed": 1537,
+   "general": 1673,
    "common": 5127,
    "model": 176,
    "steps": 563,
@@ -8037,7 +8037,7 @@
   "xc60/hoodopen": "common",
   "xc60/wrongfuel": "general",
   "xc60/lockedin": "common",
-  "xc60/window": "general",
+  "xc60/window": "mixed",
   "xc60/doors": "general",
   "xc60/heater": "general",
   "xc60/drain": "general",
@@ -26910,7 +26910,7 @@
   "xc60/window": {
    "questions": 5,
    "reasons": 6,
-   "general": 6,
+   "general": 5,
    "withPage": 0
   },
   "xc60/doors": {

@@ -20,7 +20,8 @@
     rogue: teach('2-88', '关好车门，通电。拉住开关升到关严，松手，再拉住 5 秒。按住降到底，松手，再按住 5 秒。最后升到关严。', 'Shut the door and turn the power on. Hold the switch up until shut, let go, then hold it up for 5 seconds. Hold it down until fully open, let go, then hold it down for 5 seconds. Last, close the window.'),
     cx5: teach('3-38', '通电，先确认驾驶座的车窗锁没按下。把窗降到底。拉住开关升到关严，再多拉 2 秒。', 'Turn the power on and check that the window lock on the driver door is off. Lower the window fully. Hold the switch up until shut plus 2 seconds.'),
     outback: teach(141, '关好车门，通电。降到底，再按住 1 秒。升到关严，再拉住 1 秒。', 'Shut the door and turn the power on. Lower the window fully and hold the switch down 1 second. Raise it until shut and hold the switch up 1 second.'),
-    mini: teach(81, '停稳，发动机开着。先把窗降到底。把开关拉到有阻力的位置，一直拉住。窗关上约 15 秒后会自己开关一两次，那时再松手。', 'Stand still with the engine running. Open the window fully. Pull the switch to the point where it resists and keep holding. About 15 seconds after it shuts, the window opens and closes by itself once or twice. Then let go.'),
+    xc60: teach(['vowin'], '先把窗升到关严。再用手动档位，把开关往关窗方向拨三次。', 'Shut the window fully first. Then move the switch toward closed three times, only as far as the manual (first) step.'),
+    f60om: teach(81, '停稳，发动机开着。先把窗降到底。把开关拉到有阻力的位置，一直拉住。窗关上约 15 秒后会自己开关一两次，那时再松手。', 'Stand still with the engine running. Open the window fully. Pull the switch to the point where it resists and keep holding. About 15 seconds after it shuts, the window opens and closes by itself once or twice. Then let go.'),
     rivian: teach(448, '先在中控屏关掉车窗锁。把窗降到底，再按住 5 秒。升到关严，再拉住 5 秒。', 'Switch the window lock off on the center screen first. Lower the window fully and hold the switch down 5 more seconds. Raise it until shut and hold it up 5 more seconds.')
   };
   // The release for a lever that stays in Park with the brake pressed, only where the manual gives it to the owner. The car can roll as soon as it is out of Park.
@@ -78,7 +79,7 @@
     jeepl: down(138), pacifica: down(126), ramom: down(120), durango: [92, '启动车，用力踩住刹车，再踩一下驻车制动踏板，感觉松开了就抬脚。红灯灭了吗？', '这款车的驻车制动是脚踩的，在左脚那边。', 'Start the car, press the brake pedal hard, then push the parking brake pedal once more and lift your foot when it gives. Did the red light go out?', 'This car has a foot-operated parking brake, on the left.', 'pbpedal'],
     f150om: down(293), explorer: down(221), nautilus: down(228), rogue: down('5-27'), qx60: down('5-26'), outlander: down('6-20'),
     sentra: ['5-23', '用力踩住刹车，挂 P，松开驻车制动。红灯灭了吗？', '脚踩的：再用力踩一下，它就弹起。手拉的：先提一点，按住按钮，再放到底。', 'Press the brake pedal hard, shift to P and release the parking brake. Did the red light go out?', 'Foot type: press it firmly once more and it lets go. Hand lever: pull up slightly, hold the button and lower it fully.', 'pbpedal'],
-    tucson: shutAll('6-30'), cx5: down('4-101', '没踩住刹车，按了也不会松开。', ' It does not let go unless the brake pedal is pressed.'), outback: down(340), mini: down(110),
+    tucson: shutAll('6-30'), cx5: down('4-101', '没踩住刹车，按了也不会松开。', ' It does not let go unless the brake pedal is pressed.'), outback: down(340), f60om: down(110),
     silvom: gmBrake(241), sierraom: gmBrake(245), xt5om: gmBrake(207), encom: gmBrake(206), prologue: gmBrake(170)
   };
   // Stuck in snow or mud: how to switch off the traction control only, and keep the stability control.
@@ -129,7 +130,7 @@
     rogue: nissanIdle('5-180', '5-181'), sentra: nissanIdle('5-138', '5-139'), qx60: nissanIdle('5-178', '5-179'),
     cx5: idle('4-13', '方向盘摆正，手不要用力扶着它。踩住刹车，慢慢停，不要急刹。仪表上的 i-stop 黄灯不能亮着。', 'Keep the steering wheel straight and do not lean on it. Hold the brake and stop gently, not hard. The amber i-stop light must be off.'),
     outback: idle(349, '方向盘摆正不动，刹车踩到底，不要急刹。关掉后窗除雾和 X-MODE，出风不要选前挡除雾。系好安全带，关好驾驶座门和引擎盖。', 'Keep the wheel straight and still, press the brake fully and do not brake hard. Switch the rear defogger and X-MODE off and do not aim the air at the windshield. Buckle up and shut the driver door and the hood.'),
-    mini: idle(107, '方向盘摆正。引擎盖要锁好。车里还没到设定的温度、刚倒过车、走走停停，都不停机。', 'Keep the wheel straight and the hood latched. It also stays on until the cabin reaches the set temperature, right after reversing and in stop-and-go traffic.'),
+    f60om: idle(107, '方向盘摆正。引擎盖要锁好。车里还没到设定的温度、刚倒过车、走走停停，都不停机。', 'Keep the wheel straight and the hood latched. It also stays on until the cabin reaches the set temperature, right after reversing and in stop-and-go traffic.'),
     glc: idle(181, '停在停车标志前、前车又走了、方向盘打得多，发动机都会继续转。要确认，就停稳后踩住刹车挂 P。', 'The engine stays on at a stop sign, when the car ahead moves off again, or with the wheel turned sharply. To check, stop, hold the brake and shift to P.'),
     silvom: gmIdle(218), sierraom: gmIdle(222), xt5om: gmIdle(195), encom: gmIdle(196)
   };
@@ -161,7 +162,7 @@
     rogue: eyes('5-138', NOSE), sentra: eyes('5-102', ['车头的车标和前保险杠', 'the badge and the front bumper']), qx60: eyes('5-139', NOSE), outlander: eyes('6-116', COVER), glc: eyes(226, NOSE), rivian: eyes(225, ['前保险杠正中', 'the middle of the front bumper']),
     // One place only: these have the camera at the mirror, and the manual names no radar in the nose.
     civic: [['cvsense'], '停好车，擦干净车内后视镜前面那块挡风玻璃，里外都看。', '管这些功能的摄像头在后视镜后面。用软布和清水，不要碰镜头。', 'Park, then clean the patch of windshield ahead of the inside mirror. Look at both sides of the glass.', 'The camera for these functions sits behind the mirror. Wipe with a soft cloth and plain water, and do not touch the lens.'],
-    mini: [173, '停好车，擦干净车内后视镜前面那块挡风玻璃。', '摄像头装在后视镜旁边。用软布和清水。', 'Park, then clean the patch of windshield ahead of the inside mirror.', 'The camera sits by the mirror. Wipe with a soft cloth and plain water.'],
+    f60om: [173, '停好车，擦干净车内后视镜前面那块挡风玻璃。', '摄像头装在后视镜旁边。用软布和清水。', 'Park, then clean the patch of windshield ahead of the inside mirror.', 'The camera sits by the mirror. Wipe with a soft cloth and plain water.'],
     ramom: [152, '停好车，擦干净挡风玻璃正中、车内后视镜前面那一块。', '提示写着 Wipe Front Radar，也是擦这里：这款车的传感器在挡风玻璃上，不在格栅里。提示是盲点的，擦尾灯，传感器在尾灯里。', 'Park, then clean the middle of the windshield, just ahead of the inside mirror.', 'Do this even if the message says Wipe Front Radar: on this truck that sensor sits at the windshield, not in the grille. For a blind spot message, clean the tail lights: those sensors sit inside them.', undefined, [279, '盲点监测的传感器装在尾灯里。', 'The blind spot sensors sit inside the tail lights.']]
   };
   // Gearbox too hot: most makers want the engine left running, which people do not expect.
@@ -191,7 +192,7 @@
   const KNOB = { jeepl: defeat(75), ramom: defeat(50), f150om: fordLight(156), explorer: fordLight(112), mache: fordLight(106), nautilus: fordLight(120),
     silvom: [147, '按一下车顶控制台上灯旁边的 OFF 键。', '键上的小灯亮，门开着车内灯也不亮。再按一次就恢复。', 'Press the OFF button by the dome lamp in the overhead console.', 'While its small light is on, the lamps stay off even with a door open. Press again to undo it.'],
     sierraom: [151, '按一下车顶控制台上灯旁边的 OFF 键。', '键上的小灯亮，门开着车内灯也不亮。再按一次就恢复。', 'Press the OFF button by the dome lamp in the overhead console.', 'While its small light is on, the lamps stay off even with a door open. Press again to undo it.'],
-    mini: [157, '按住车内灯的键约 3 秒。', '短按只是开关一次，按住才会一直关着。', 'Hold the button for the interior lights for about 3 seconds.', 'A short press only switches them once. Holding it keeps them off.'] };
+    f60om: [157, '按住车内灯的键约 3 秒。', '短按只是开关一次，按住才会一直关着。', 'Hold the button for the interior lights for about 3 seconds.', 'A short press only switches them once. Holding it keeps them off.'] };
   // Seat belts: the child-seat lock of the passenger belts, a belt stuck when wound in, and one that winds in slowly.
   const BELT = same({ camry: 32, camryh: 31, corolla: 29, rav4: 31, tacoma: 33, lexrx: 28, prius: 33, bz4x: 35, accordh: 30, mdx: 40, civic: ['cvbelt'], crv: ['hbelt'], accord: ['acbelt'], elantra: 43, tucson: '3-25', gv70: 70, ioniq5: '3-39', sportage: ['kbelt'], rogue: '1-18', sentra: '1-16', qx60: '1-22', outlander: '2-16', cx5: '2-28', outback: 57,
     encom: 47, xt5om: 49, silvom: 55, sierraom: 59, prologue: 43, explorer: 42, f150om: 69, mache: 44, nautilus: 52, jeepl: 273, durango: 232, pacifica: 215, ramom: 295, rivian: 65 });
@@ -240,7 +241,7 @@
     qx60: grade('10-4', '建议加 91，但加了 87 也能开，只是力气小一些，不用放油。下次加 91。', '91 is recommended, but it can run on 87 with less power, so there is no need to drain it. Use 91 next time.'),
     gv70: grade(8, '建议加 91。低一些会没力、更费油。不要急加速，下次加 91。', '91 is recommended. Less costs power and fuel economy. No hard acceleration, and use 91 next time.'),
     mdx: grade(31, '建议加 91。加了 87 到 90，偶尔有敲击声、力气小一些，下次加 91。低于 87 会伤发动机，尽早加满 91。', '91 is recommended. With 87 to 90, expect some knocking and less power, and use 91 next time. Below 87 can damage the engine: top up with 91 soon.'),
-    mini: grade(259, '建议加 91，最低 87，所以加了 87 也能开。John Cooper Works 款建议 93，最低 91。加低了，尽早加满高标号。', '91 is recommended and 87 is the minimum, so 87 will do. John Cooper Works models: 93 recommended, 91 minimum. If it is below that, top up with a higher grade soon.'),
+    f60om: grade(259, '建议加 91，最低 87，所以加了 87 也能开。John Cooper Works 款建议 93，最低 91。加低了，尽早加满高标号。', '91 is recommended and 87 is the minimum, so 87 will do. John Cooper Works models: 93 recommended, 91 minimum. If it is below that, top up with a higher grade soon.'),
     lexrx: grade(532, '这台车要 91 或更高，低于 91 可能伤发动机。不要急加速，尽早加满 91。', 'This car needs 91 or higher, and less can damage the engine. No hard acceleration, and top up with 91 soon.') };
   const api = { STEPS: { 'wrongfuel/gentle': GRADE, 'smog/blink': BLINK, 'smog/miles': MILES, 'smog/cap': CAP, 'belt/slow': BELT, 'belt/tug': TUG, 'belt/wash': WASH, 'window/teach': TEACH, 'shift/free': FREE, 'remotestart/order': ORDER, 'remotestart/flash': AGAIN, 'remotestart/closed': SHUT, 'remotestart/menu': { f150om: fordMenu(183), explorer: fordMenu(130), nautilus: fordMenu(137), mache: fordMenu(120) }, 'parkbrake/press': PARK, 'slip/stuck': STUCK, 'garage/roll': ROLL, 'gearbox/cool': COOL, 'steering/rest': REST, 'domelight/wait': DOME, 'domelight/knob1': KNOB, 'assist/clean': EYES, 'startstop/warm': WARM, 'startstop/settle': SETTLE, 'startstop/press': PRESS, 'startstop/swap': same({ mdx: 473, civic: ['cvidle'], crv: ['hidle'], accord: ['acidle'], outback: 349, tucson: '6-53' }) },
     WHY: { 'wrongfuel/gentle': ['标号低一点要不要紧，要看发动机。这一页写了这款车最低能加几号。', 'Whether a lower grade matters depends on the engine. This page gives the lowest one this car accepts.'], 'remotestart/order': ['每个牌子的按法不同，按错了车不会启动。这一页写了这款车的按法。', 'Each maker uses its own button sequence, and the wrong one does nothing. This page gives the one for this car.'], 'slip/stuck': ['陷在雪或泥里，防滑系统会收住动力。这一页写了怎么关掉它。', 'In snow or mud the system holds the power back. This page shows how to switch it off.'],

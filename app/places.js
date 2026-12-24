@@ -23,7 +23,7 @@
     grandcherokee: { battery: ['spare', 411], fuse: ['R', 328], washer: ['R', 328], fuel: ['L', 190] }, durango: { battery: ['seat', 268], fuse: ['R', 283], washer: ['L', 283] }, pacifica: { battery: ['L', 268], fuse: ['L', 268], washer: ['R', 268], fuel: ['L', 36] },
     xt5: { battery: ['L', 261], fuse: ['L', 261], washer: ['L', 261], fuel: ['L', 245] }, encoregx: { battery: ['L', 254], fuse: ['L', 254], washer: ['R', 254], fuel: ['L', 239] },
     tucson: { battery: ['L', 23], fuse: ['L', 23], washer: ['R', 23], fuel: ['L', 15] }, elantra: { battery: ['L', 24], fuse: ['L', 24], washer: ['R', 24], fuel: ['L', 17] }, gv70: { battery: ['cargo', 608], fuse: ['R', 631], washer: ['R', 631], fuel: ['L', 24] },
-    mdx: { battery: ['L', 613, 0, '3.0L（Type S）的在后备箱（第 648 页）。', 'On the 3.0L (Type S) it is in the cargo area (page 648).'], fuse: ['brake', 716, 0, ...DASH], washer: ['R', 613], fuel: ['L', 25] },
+    mdx: { battery: ['L', 613, 0, '3.0L（Type S）的在后备箱（第 648 页）。', 'On the 3.0L (Type S) it is in the cargo area (page 648).'], fuse: ['brake', 716, 0, '车里还有两个：仪表台下方，副驾那边的下侧板里。', 'There are two more inside: under the dashboard and in the lower side panel on the passenger side.'], washer: ['R', 613], fuel: ['L', 25] },
     outlander: { battery: ['L', 412], fuse: ['L', 412], washer: ['R', 412], fuel: ['R', 4] }, cx5: { battery: ['L', 504], fuse: ['L', 504], washer: ['R', 504], fuel: ['L', 181] }, outback: { battery: ['L', 479], fuse: ['L', 479], washer: ['L', 479], fuel: ['R', 164] },
     glc: { fuse: ['L', 411, 0, '车里还有三个：仪表台驾驶员一侧、副驾驶脚下、后备箱。', 'There are three more: at the driver\'s side of the dash, in the front passenger footwell and in the cargo area.'], washer: ['L', 379], fuel: ['R', 20] }, countryman: { fuse: ['glove', 294], washer: ['R', 280], fuel: ['R', 29] }, accordh: { battery: ['L', 320], fuse: ['L', 374, 0, ...DASH], washer: ['R', 320], fuel: ['L', 10] },
     modely: { battery: ['frunk', 0, 'tjump'], washer: ['L', 0, 'twash', '盖子在前备箱后面。约 2025 年 2 月以后造的，在前备箱前面的边上。', 'The cap is behind the front trunk. On cars built from about February 2025 it is on the front edge of the trunk.'], charge: ['LR', 0, 'tport', '它藏在尾灯旁的小门里。', 'It is behind a small door that is part of the tail light.'] }, r1s: { battery: ['frunk', 442], washer: ['hood', 404], charge: ['NL', 16] }, ioniq5: { battery: ['L', 561], washer: ['R', 561], charge: ['RR', 83] }, bz4x: { battery: ['L', 468], washer: ['R', 468], charge: ['LF', 20] },
@@ -47,17 +47,27 @@
   };
   // Cars whose battery is out of reach are jump-started somewhere else, so the drawing must not send the clamps to the battery. [part to point at, words].
   const BOX = ['fuse', ['搭电接引擎盖下保险丝盒里的端子，不是接电瓶。', 'To jump-start, use the terminal inside the fuse box under the hood, not the battery.']], POST = ['fuse', ['搭电接引擎盖下保险丝盒附近的专用接线柱，不是接电瓶。', 'To jump-start, use the posts near the fuse box under the hood, not the battery.']];
+  const HOOD = ['engine', ['搭电接引擎盖下专用的跨接点，不是接电瓶。', 'To jump-start, use the jump points under the hood, not the battery.']];
   const JUMP = { prius: BOX, camryh: BOX, gv70: BOX, durango: POST, grandcherokee: POST, r1s: ['body', ['搭电接车尾拖车钩旁边的接线，不是接电瓶。', 'To jump-start, use the leads beside the tow hitch at the back, not the battery.']],
     xc60: ['engine', ['搭电接引擎盖下专用的正极接线柱和搭铁点，不是接电瓶。', 'To jump-start, use the positive terminal and ground point under the hood, not the battery.']],
+    x3: HOOD, q5: HOOD, cayenne: HOOD, defender: ['body', ['搭电接车上专用的跨接点，不是接电瓶。它在哪里还没查到，看手册“车辆电瓶”那一节的图。', 'To jump-start, use the car\'s own jump points, not the battery. We have not confirmed where they are: see the picture under "Vehicle battery" in the manual.']],
+    ioniq5: ['battery', ['搭电接前舱里的红色跨接端子，不要直接夹在电瓶上。先取下电瓶盖板和前舱保险丝盒的盖子才看得到。', 'To jump-start, use the red jumper terminal in the front compartment, not the battery itself. It shows once the battery cover and the fuse box cover there are off.']],
+    mache: ['battery', ['搭电接前备箱后面和左边盖板下的专用接点，不要直接夹在电瓶上。', 'To jump-start, use the jump points under the rear and left covers of the front trunk, not the battery itself.']],
     countryman: ['engine', ['搭电接引擎盖下驾驶员一侧的专用接线柱，不是接电瓶。', 'To jump-start, use the posts under the hood on the driver\'s side, not the battery.']],
     glc: ['engine', ['搭电接引擎盖下专用的接线点，不是接电瓶。', 'To jump-start, use the connection point under the hood, not the battery.']] };
   const jump = (m, part) => m && part === 'battery' && JUMP[m.id] || null;
   const REAR = ['cargo', 'cargoR', 'spare'];
   const has = part => KINDS.includes(part);
+  // Most cars have more fuse boxes than the one under the hood, and the fuses for windows and seats are often in the other. They are listed in cars-fuses.js.
+  const bare = t => t.replace(/（手册[^）]*）| \(the manual[^)]*\)/, '');
+  function inside(m) {
+    const F = typeof module !== 'undefined' ? require('./cars-fuses.js').FUSES : root.CarFuses.FUSES, f = F[BOOK[m.id] || m.man]; if (!f) return null;
+    const b = ['i', 'j', 'r'].map(k => f.box[k]).filter(Boolean); return b.length ? ['另外还有：' + b.map(x => bare(x[0])).join('；') + '。', 'Also: ' + b.map(x => bare(x[1])).join('; and ') + '.'] : null;
+  }
   // Where a part is drawn on a model: { at, page, src, sure }. at = null when we do not know.
   function of(m, part) {
     const p = m && P[m.id] && P[m.id][part]; if (!p) return { at: null, sure: false };
-    return { at: p[0], page: p[1], src: p[2] || BOOK[m.id] || m.man, sure: !['hood', 'brake', 'glove'].includes(p[0]), note: p[3] ? [p[3], p[4]] : null };
+    return { at: p[0], page: p[1], src: p[2] || BOOK[m.id] || m.man, sure: !['hood', 'brake', 'glove'].includes(p[0]), note: p[3] ? [p[3], p[4]] : part === 'fuse' ? inside(m) : null };
   }
   // One line for the reader, or null for a part that sits in the same place on every car.
   function say(m, part, li) {
@@ -69,6 +79,6 @@
     const at = of(m, part).at; if (part === 'fuel') return { rear: true, right: at !== 'L' }; if (part === 'charge') return { rear: !['LF', 'NL'].includes(at), right: at === 'RR' };
     return part === 'battery' && REAR.includes(at) ? { rear: true, right: at === 'cargoR' } : null;
   }
-  const API = { P, KINDS, WORDS, ROUGH, of, say, view, has, jump, JUMP };
+  const API = { P, BOOK, KINDS, WORDS, ROUGH, of, say, view, has, jump, JUMP };
   if (typeof module !== 'undefined') module.exports = API; else root.CarPlaces = API;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -7,6 +7,8 @@
 
   function build(THREE, m) {
     const parts = {}, root = new THREE.Group(), keep = window.Atlas.partsOf(m), H = Math.PI / 2;
+    // Where this machine has the parts people touch (coffee-places.js). With the tank at the front right, what is inside stands further left.
+    const spot = part => window.CoffeePlaces ? window.CoffeePlaces.at(m, part) : null, front = spot('tank') === 'right', sw = spot('power'), hand = spot('milk') === 'L' ? -1 : 1, inner = front ? -3.6 : 0;
     const M = (color, metalness = .1, roughness = .55, extra) => new THREE.MeshStandardMaterial(Object.assign({ color, metalness, roughness }, extra));
     const cream = () => M(0xf3ead9, .05, .5), steel = () => M(0xc9ced2, .85, .28), dark = () => M(0x2a2725, .2, .6), brass = () => M(0xc58a3a, .8, .35), copper = () => M(0xb8623a, .8, .35), rubber = () => M(0x33302e, 0, .9), coffee = () => M(0x4b2a17, 0, .95), red = () => M(0xb8452f, .1, .45), clear = o => M(0x9fd3e6, 0, .1, { transparent: true, opacity: o });
     const part = (id, ex, ey, ez) => { const g = new THREE.Group(); g.userData = { id, off: new THREE.Vector3(ex, ey, ez) }; parts[id] = g; root.add(g); return g; };
@@ -31,12 +33,19 @@
     add(g, box(26, 1, 28.6, .4), cream(), 0, 35, -5.4);
     for (const [x, z] of [[-11, -17], [11, -17], [-11, 17], [11, 17]]) add(g, cyl(1.1, 1.3, 1, 20), rubber(), x, .4, z);
 
-    // Water tank, lifted out
-    g = part('tank', -15, 4, 0);
-    add(g, box(6.4, 23, 18, .8), clear(.42), -8.6, 15.4, -8.6);
-    add(g, box(5.7, 16, 17.2, .6), M(0x3f9fc6, 0, .1, { transparent: true, opacity: .5 }), -8.6, 12, -8.6);
-    add(g, box(6.8, .9, 18.4, .4), dark(), -8.6, 27.3, -8.6); add(g, box(1.6, 1, 5, .3), dark(), -8.6, 28.2, -8.6);
-    add(g, cyl(1.5, 1.5, 5, 28), M(0x5fb3a6, 0, .5), -8.6, 7, -12);
+    // Water tank: lifted out at the left, or pulled out at the front right
+    if (front) {
+      g = part('tank', 9, 0, 17);
+      add(g, box(4.4, 21, 25.6, .8), clear(.42), 10.2, 14.6, -3.8); add(g, box(3.7, 14, 24.8, .6), M(0x3f9fc6, 0, .1, { transparent: true, opacity: .5 }), 10.2, 11.6, -3.8);
+      add(g, box(4.8, .9, 26, .4), dark(), 10.2, 25.6, -3.8); add(g, box(4.6, 21.4, .7, .3), cream(), 10.2, 14.6, 9.2); add(g, box(.7, 5, .5, .2), dark(), 8.9, 18, 9.7);
+      add(g, cyl(1.4, 1.4, 4.6, 28), M(0x5fb3a6, 0, .5), 10.2, 7, -13);
+    } else {
+      g = part('tank', -15, 4, 0);
+      add(g, box(6.4, 23, 18, .8), clear(.42), -8.6, 15.4, -8.6);
+      add(g, box(5.7, 16, 17.2, .6), M(0x3f9fc6, 0, .1, { transparent: true, opacity: .5 }), -8.6, 12, -8.6);
+      add(g, box(6.8, .9, 18.4, .4), dark(), -8.6, 27.3, -8.6); add(g, box(1.6, 1, 5, .3), dark(), -8.6, 28.2, -8.6);
+      add(g, cyl(1.5, 1.5, 5, 28), M(0x5fb3a6, 0, .5), -8.6, 7, -12);
+    }
 
     // Bean hopper, burrs, and the knob that sets the grind
     g = part('grinder', 0, 13, -3);
@@ -54,13 +63,15 @@
     add(g, tube([[1.4, 29.6, -8.4], [3.6, 28.6, -8], [6, 27.6, -7]], .95), M(0x55504b, .1, .6));
 
     // Brew group: frame, piston, filter and grip. On most of these machines it slides out at the side.
-    g = part('brewer', 17, 0, 2);
+    g = part('brewer', front ? 21 : 17, 0, front ? -8 : 2);
     add(g, box(7.6, 14, 1, .5), dark(), 6.6, 18.4, -10.6); add(g, box(7.6, 14, 1, .5), dark(), 6.6, 18.4, -1.8);
     add(g, box(7.6, 1.6, 9.6, .4), dark(), 6.6, 11.6, -6.2);
     add(g, cyl(3.1, 3.1, 6.6, 40, true), M(0xe0b52d, .05, .5, { side: THREE.DoubleSide }), 6.6, 21.6, -6.2);
     add(g, cyl(2.8, 2.8, 1.6, 40), coffee(), 6.6, 20.8, -6.2); add(g, cyl(2.9, 2.9, .5, 40), steel(), 6.6, 25.2, -6.2); add(g, cyl(2.2, 2.2, 2.4, 32), M(0x8c9298, .2, .5), 6.6, 26.4, -6.2);
     add(g, cyl(1.1, 1.1, 6.4, 24), M(0x8c9298, .2, .5), 6.6, 15.8, -6.2);
     if (!m.fixed) { add(g, box(.9, 3.2, 5.4, .4), red(), 11, 21, -6.2); add(g, box(.5, 1.2, 2.6, .2), M(0xfffdf6), 11.5, 21, -6.2); add(g, box(1, .8, 8, .3), steel(), 10.6, 13, -6.2); }
+
+    if (inner) for (const id of ['grinder', 'chute', 'brewer']) parts[id].children.forEach(o => { o.position.x += inner; });
 
     // Pump
     g = part('pump', 0, -3, -14);
@@ -83,8 +94,11 @@
     add(g, box(26, 9, 1.4, .6), red(), 0, 30.4, 9.4); add(g, box(26, 1, 5, .4), red(), 0, 34.6, 7);
     const face = 10.25, glass = (x, y, w, h) => { add(g, box(w, h, .4, .3), dark(), x, y, face); add(g, box(w - .8, h - .8, .1, .15), M(0x9fe3ea, 0, .4, { emissive: 0x2aa7b5, emissiveIntensity: .5 }), x, y, face + .22); }, key = (x, y, r = .95) => add(g, cyl(r, r, .5, 28), M(0xf7f1e4, .1, .4), x, y, face, H), lamp = (x, y, on) => add(g, cyl(.3, .3, .3, 16), M(on ? 0xffc65a : 0x5b1b13, 0, .4, on ? { emissive: 0xffa520, emissiveIntensity: .9 } : {}), x, y, face + .05, H);
     if (['dinamica', 'jurae8', 'magenta'].includes(m.specs[0])) { glass(0, 30.6, m.specs[0] === 'dinamica' ? 8 : 10, 5.6); for (const s of [-1, 1]) for (let i = 0; i < 3; i++) key(s * (7.4 + i % 2 * 3), 32.6 - i * 2.2, .85); }
-    else { for (let i = 0; i < 5; i++) key(-9.2 + i * 3.2, 31.2, 1.1); for (let i = 0; i < 4; i++) lamp(-9.2 + i * 1.6, 28.2, i === 1); key(9.6, 30.4, 1.5); }
-    if (m.dial) { add(g, cyl(1.9, 2, 1.6, 36), dark(), 9.6, 27.8, 10.6, H); add(g, box(.3, 1.6, .2, .05), M(0xf7f1e4), 9.6, 28.3, 11.5); }
+    else { for (let i = 0; i < 5; i++) key(-9.2 + i * 3.2, 31.2, 1.1); for (let i = 0; i < 4; i++) lamp((m.dial ? -4 : -9.2) + i * 1.6, 28.2, i === 1); if (sw !== 'last') key(9.6, 30.4, 1.5); }
+    if (m.dial) { add(g, cyl(1.7, 1.8, 1.6, 36), dark(), hand * 10.4, 27.9, 10.6, H); add(g, box(.3, 1.4, .2, .05), M(0xf7f1e4), hand * 10.4, 28.3, 11.5); }
+    // The power button is red, where this machine has it.
+    const on = (x, y, z, rx) => add(g, cyl(1.15, 1.15, .7, 28), M(0xc2351f, 0, .4), x, y, z, rx);
+    if (sw === 'first') on(-9.2, 31.2, face + .1, H); else if (sw === 'last') on(9.6, 32.2, face + .1, H); else if (sw === 'topR') on(9.6, 35.3, 5.6, 0); else if (sw === 'both') on(0, 35.3, 7, 0);
 
     // Coffee spout, sliding up and down on the front
     g = part('spout', 0, 2, 13);
@@ -93,14 +107,16 @@
     add(g, box(26, 21, .6, .25), cream(), 0, 15.4, 8.2).userData.back = 1;
 
     // Milk: a frother on a pipe, or a container plugged into the front
-    g = part('milk', m.milk === 'wand' ? 9 : 10, 0, 13);
+    g = part('milk', hand * (m.milk === 'wand' ? 9 : 10), 0, 13);
     if (m.milk === 'wand') { add(g, new THREE.SphereGeometry(1.1, 24, 16), steel(), 9.6, 25, 10.4); add(g, tube([[9.6, 24.8, 10.6], [9.8, 21, 12], [10, 17.4, 12.8]], .42), steel()); add(g, cyl(.95, 1.1, 6, 28), dark(), 10.05, 14.8, 13, -.1); add(g, cyl(1.15, 1.15, .4, 28), steel(), 10.1, 11.7, 13.3, -.1); }
     else if (m.milk === 'pipe') { add(g, box(3.4, 3, 3.4, .5), steel(), 5.4, 21, 12); add(g, cyl(.6, .45, 1.8, 20), dark(), 5.4, 18.8, 12.4); add(g, tube([[7, 21.4, 12], [10, 21.6, 13], [13, 18, 13.4], [15.6, 14, 13], [16, 8, 13]], .28), M(0x55504b, 0, .6)); add(g, cyl(2.7, 2.5, 11, 36), clear(.4), 16, 6.8, 13); add(g, cyl(2.4, 2.2, 7, 36), M(0xfffaf0, 0, .6), 16, 5.2, 13); add(g, cyl(2.8, 2.8, .6, 36), dark(), 16, 12.5, 13); }
     else { add(g, box(5.4, 9.6, 6, .9), clear(.42), 8.6, 16, 13); add(g, box(4.7, 5.6, 5.3, .7), M(0xfffaf0, 0, .6), 8.6, 14.4, 13); add(g, box(5.8, 1.8, 6.4, .5), dark(), 8.6, 21.6, 13); add(g, cyl(1, 1, 3, 24), steel(), 8.6, 22, 9.6, H); add(g, tube([[6.4, 21.6, 13], [4.6, 21.4, 13.6], [3.4, 19.4, 13.8]], .4), dark()); if (m.milk === 'carafe') { add(g, cyl(1.5, 1.6, 1, 28), red(), 8.6, 23, 13.4); add(g, box(.3, .3, 1.4, .05), M(0xfffdf6), 8.6, 23.6, 13.4); } }
 
+    if (hand < 0) g.children.forEach(o => { o.position.x *= -1; o.scale.x *= -1; });
+
     // Grounds container with used pucks, behind the drip tray
-    g = part('pucks', 0, -2, 10);
-    add(g, box(14, 6, 9, .8), M(0x3b3835, .1, .6, { transparent: true, opacity: .72 }), 3, 6.8, 2.4); for (let i = 0; i < 5; i++) add(g, cyl(2.1, 2.1, 1.1, 28), coffee(), -1 + i * 2.1, 6.4 + i % 2 * 1.5, 1 + i % 3 * 1.6, .25 * (i % 2), 0, .3 * (i % 3 - 1));
+    g = part('pucks', 0, -2, 10); const px = front ? -1.6 : 3;
+    add(g, box(front ? 13 : 14, 6, 9, .8), M(0x3b3835, .1, .6, { transparent: true, opacity: .72 }), px, 6.8, 2.4); for (let i = 0; i < 5; i++) add(g, cyl(2.1, 2.1, 1.1, 28), coffee(), px - 4 + i * 2.1, 6.4 + i % 2 * 1.5, 1 + i % 3 * 1.6, .25 * (i % 2), 0, .3 * (i % 3 - 1));
     add(g, box(24.6, 5.4, .8, .3), dark(), 0, 6.6, 8.8);
 
     // Drip tray with its grille and level marker
