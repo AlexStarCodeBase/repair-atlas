@@ -37,7 +37,8 @@ function probe({ at, how }) {
   if (how === 'plain') {
     for (const by of ['.next', '.skip']) { start(); if (!tell('opens', alive())) return { n, bad }; if (!$('#out ' + by)) break; // an information page has nothing to step through
       for (let i = 0; st().view === 'entry' && i < 25; i++) { const b = $('#out ' + by); n++; if (!b) { bad.push(by + ' is missing at step ' + (i + 1)); break; } b.click(); if (!tell(by + ' ' + (i + 1), alive())) break; } if (st().view !== 'hand') bad.push(by + ' never ends'); }
-    start(); const fixed = $('#out .next') && $('#out .act button'); if (fixed) { n++; fixed.click(); tell('fixed', st().view === 'solved' ? alive() : 'does not end as fixed'); const still = $('[data-end=still]'); if (still) { still.click(); tell('still not fixed', alive()); } }
+    start(); for (let i = 0; i < 25 && $('#out .next.go'); i++) $('#out .next.go').click();   // A list of steps to do in order can be "fixed" only at its last step.
+    const fixed = $('#out .next') && $('#out .act button'); if (fixed) { n++; fixed.click(); tell('fixed', st().view === 'solved' ? alive() : 'does not end as fixed'); const still = $('[data-end=still]'); if (still) { still.click(); tell('still not fixed', alive()); } }
     return { n, bad };
   }
   const f = F.flowOf(model === 'any' ? '' : model, id, cat); if (!f) return { n, bad: ['no check here'] };
