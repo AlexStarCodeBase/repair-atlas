@@ -56,6 +56,10 @@ for (const [id, parts] of Object.entries(P.P)) {
   }
 }
 for (const m of CAR.MODELS) for (const part of P.KINDS) if (CAR.partsOf(m).includes(part)) for (const li of [0, 1]) { const s = P.say(m, part, li); ok(s && s.text && (s.sure ? s.src : true), m.id, part); ok(P.P[m.id] && P.P[m.id][part] || !s.sure, m.id, part, 'claims a place nobody read'); }
+// The fuse box under the hood is seldom the only one. Where the car's fuse list names another, the page has to name it too.
+for (const m of CAR.MODELS) if (CAR.partsOf(m).includes('fuse')) { const f = require('../app/cars-fuses.js').FUSES[P.BOOK[m.id] || m.man]; if (f && (f.box.i || f.box.r)) ok(P.of(m, 'fuse').note, m.id, 'names only one of its fuse boxes'); }
+// Steps that clamp to jump points must not send the reader to the battery.
+for (const m of CAR.MODELS) { const e = CAR.kbFor(m.id).find(e => e.id === 'jump'); if (e && e.zh[2].some(s => /跨接(正极|负极|端子|点)|正极跨接/.test(s)) && !['pacifica'].includes(m.id)) ok(P.jump(m, 'battery'), m.id, 'the steps use jump points, the page names the battery'); }
 // A battery out of reach is not where the clamps go.
 for (const m of CAR.MODELS) if (['cargo', 'cargoR', 'spare', 'seat'].includes(P.of(m, 'battery').at)) ok(P.jump(m, 'battery') && CAR.partsOf(m).includes(P.jump(m, 'battery')[0]), m.id, 'jump start would point at a battery out of reach');
 

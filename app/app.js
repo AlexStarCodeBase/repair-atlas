@@ -148,7 +148,7 @@
   // the part being checked now. They are kept apart because the first is seldom the cause.
   const shownAt = () => { const f = guided(); return f ? st.spot || f.seen[0] : null; }, seenAs = () => st.spot ? t('guide').seen : flow().seen[1 + li()];
   const showing = () => ['entry', 'works'].includes(st.view) && st.show || shownAt() || st.part, apart = () => !!shownAt() && shownAt() !== showing();
-  const tagOf = id => { const now = st.view === 'entry' && id === showing(); return guided() && (now || id === shownAt()) ? (now && !away() ? t('guide').now : seenAs()) + (unproven(id) ? t('guide').roughly : '') + ' · ' + pn(id) : pn(id); };
+  const tagOf = id => { const now = st.view === 'entry' && id === showing(); return guided() && (now || id === shownAt()) ? (now && !away() ? t('guide').now : seenAs()) + (unproven(id) ? t('guide').roughly : '') + ' · ' + pn(id) : pn(id) + (id === showing() && unproven(id) ? t('guide').roughly : ''); };
   // What a step is about when it is not on the drawing (aim.js), and where a part sits on this car (places.js).
   const away = () => { const f = st.view === 'entry' && flow(); if (!f) return null; const at = F.walk(f, st.trail).at; return window.AtlasAim.off(st.id, at, f.nodes[at]); };
   const jumpAt = (id, on) => on && st.cat === 'car' ? window.CarPlaces.jump(mod(), id) : null, aimOf = (id, on) => (jumpAt(id, on) || [id])[0];
@@ -1007,7 +1007,7 @@
         v.copy(anchors[id].c).applyMatrix4(anchors[id].m.matrixWorld).project(cam); L.x = (v.x + 1) / 2 * W; L.y = (1 - v.y) / 2 * Hh;
         const inView = v.z < 1 && L.x > 0 && L.x < W && L.y > 0 && L.y < Hh, show = inView && (!alone || alone.ids.includes(id)) && (on || saw || hot || !one && (!inside || !!alone) && tags !== 'off' && (!layered || level === 2));
         L.b.hidden = !show; L.line.style.display = L.dot.style.display = show ? '' : 'none'; if (!show) { L.side = 0; continue; }
-        L.dot.style.display = pins && !on && !saw && !hot ? 'none' : ''; const text = tagOf(id); if (L.text !== text) { const cut = text === pn(id) ? 0 : text.length - pn(id).length - 3; // the part's name, with the dot before it, is dropped where space is short
+        L.dot.style.display = pins && !on && !saw && !hot ? 'none' : ''; const text = tagOf(id); if (L.text !== text) { const cut = text.startsWith(pn(id)) ? 0 : text.length - pn(id).length - 3; // the part's name, with the dot before it, is dropped where space is short
           L.text = text; L.nm.replaceChildren(text.slice(0, cut), el('span', { className: cut ? 'pt' : '' }, cut ? el('span', { className: 'sep', textContent: ' · ' }) : '', cut ? text.slice(cut + 3) : text)); L.b.setAttribute('aria-label', text); L.w = 0; }
         L.b.setAttribute('aria-pressed', on); L.b.classList.toggle('hot', hot); L.b.classList.toggle('saw', saw); L.line.setAttribute('class', on ? 'on' : saw || hot ? 'hot' : ''); { const now = guided() && on; L.dot.setAttribute('class', 'dot' + (now && id !== shownAt() ? ' now' : saw || now ? ' saw' : '')); L.dot.setAttribute('r', now || saw ? 7 : 4); }
         L.big = on || saw || hot; shown.push(L);
