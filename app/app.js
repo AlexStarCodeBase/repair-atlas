@@ -128,7 +128,7 @@
   const commit = () => { if (!$('ask').hidden) st.q = $('q').value; };
   const kept = {}, M = window.AtlasMatch, N = window.AtlasNamed, P = () => PACKS[st.cat], A = () => P().api, partsOf = m => A().partsOf(m), search = (...a) => A().search(...a);
   // A section may reword only some lines of a group such as `guide`; the rest stay as they are.
-  const t = k => { const own = P().text[st.lang][k], all = T[st.lang][k]; return own && all && own.constructor === Object ? { ...all, ...own } : own ?? all; }, li = () => st.lang === 'zh' ? 0 : 1, pn = id => A().PARTS[id][li()], KB = () => A().kbFor(st.model), mod = () => A().modelOf(st.model), entry = () => KB().find(e => e.id === st.id);
+  const t = k => { const own = P().text[st.lang][k], all = T[st.lang][k]; return own && all && own.constructor === Object ? { ...all, ...own } : own ?? all; }, li = () => st.lang === 'zh' ? 0 : 1, pn = id => (mod()?.names?.[id] || A().PARTS[id])[li()], KB = () => A().kbFor(st.model), mod = () => A().modelOf(st.model), entry = () => KB().find(e => e.id === st.id);
   // Every way to an answer asks this first: search, parts, lists, back and the web lookup. True = the warning is on screen instead.
   const APIS = Object.fromEntries(Object.entries(PACKS).map(([c, p]) => [c, p.api]));
   // note = something added on the way through a check: only the rules may end a check that is under way.
@@ -369,7 +369,7 @@
   // A drawing of the problem as the reader sees it, so it can be found without knowing any names.
   const drawn = (html, cls) => { const s = html && el('template', { innerHTML: html }).content.firstChild; return s ? el('span', { className: cls, ariaHidden: 'true' }, s) : null; }, shot = (c, id, right) => drawn(L.look(c, seen(c, id), right), 'shot');
   // A machine with no pressure gauge is shown thin, fast coffee instead of a needle.
-  const seen = (c, id) => c === 'coffee' && id === 'lowp' && c === st.cat && mod() && !partsOf(mod()).includes('gauge') ? 'fast' : c === 'car' && id === 'nostart' && c === st.cat && mod() && mod().ev ? 'evstart' : c === 'car' && id === 'nostart' && c === st.cat && mod() && mod().hev ? 'hevstart' : id;
+  const seen = (c, id) => c === 'coffee' && id === 'lowp' && c === st.cat && mod() && !partsOf(mod()).includes('gauge') ? 'fast' : c === 'car' && id === 'nostart' && c === st.cat && mod() && mod().ev ? 'evstart' : c === 'car' && id === 'nostart' && c === st.cat && mod() && mod().hev ? 'hevstart' : c === 'car' && id === 'oilcheck' && c === st.cat && mod() && ['run', 'off'].includes(mod().gauge) ? 'oilscreen' : id;
   // Where a problem shows, never the part that is suspected: a car that will not start is not yet a battery problem.
   const whereOf = (e, model = st.model, parts = partsOf(mod())) => { const f = F.flowOf(model, e.id, st.cat), p = f && f.seen && f.seen[0]; return parts.includes(p) ? p : e.parts[0]; };
   const listOf = (ids, open = openEntry, cls = '', why = false) => el('div', { className: 'pick ' + cls }, ...ids.map(id => { const e = KB().find(x => x.id === id); return el('button', { type: 'button', onclick: () => open(id) }, ...[shot(st.cat, id), el('span', { className: 'name', textContent: e[st.lang][0] }), why && el('span', { className: 'match' }, ...[(w => w.length ? t('x').word + w.join(st.lang === 'zh' ? '、' : ', ') : '')(M.shared(st.q, e, A().PARTS).filter(w => w.length > 1)), t('x')[st.model && (e.own || F.flowOf(st.model, id, st.cat)) ? 'own' : 'general']].filter(Boolean).map(s => el('span', { textContent: s }))), el('span', { className: 'where' }, circle(no(whereOf(e))), pn(whereOf(e)))].filter(Boolean)); }));
@@ -997,6 +997,8 @@
       const c = mid(); let far = 0; corners(p => { far = Math.max(far, p.distanceTo(c)); }); eye.position.copy(c).addScaledVector(dir, far * 3.6); eye.lookAt(c); eye.updateMatrixWorld(true);
       for (let i = 0; i < 52; i++) for (let j = 0; j < 40; j++) { ray.setFromCamera({ x: i / 25.5 - 1, y: j / 19.5 - 1 }, eye); const h = ray.intersectObjects(meshes, false)[0]; if (h) { const o = seen[h.object.userData.part] ??= new Map(); o.has(h.object) || o.set(h.object, []); o.get(h.object).push(h.point); } }
       for (const id of partsOf(mod())) {
+        // A drawing can say which piece the line should end at: the coolant tank, not the radiator, which nobody should open.
+        const own = meshes.find(m => m.userData.part === id && m.userData.point); if (own) { own.geometry.computeBoundingBox(); anchors[id] = { m: own, c: own.geometry.boundingBox.getCenter(new THREE.Vector3()) }; continue; }
         if (seen[id]) {
           const [m, ps] = [...seen[id]].sort((a, b) => b[1].length - a[1].length)[0], g = ps.reduce((a, p) => a.add(p), new THREE.Vector3()).divideScalar(ps.length);
           anchors[id] = { m, c: m.worldToLocal(ps.sort((a, b) => a.distanceTo(g) - b.distanceTo(g))[0].clone()) }; continue;

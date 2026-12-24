@@ -69,18 +69,20 @@
   // The parking brake: one kind for each car, and which way the switch goes.
   const down = (page, zh = '', en = '') => [page, '通电，用力踩住刹车，按下驻车制动开关。红灯灭了吗？', '电子的，按下是松开，往上拉是拉紧。' + zh, 'With the power on, press the brake pedal hard and press the parking brake switch down. Did the red light go out?', 'It is electric: press down to release, pull up to set.' + en, 'pbdown'];
   const shutAll = p => down(p, '仪表提示关门或系安全带，就先照做。', ' If the dash asks you to shut a door or buckle up, do that first.');
-  const gmBrake = p => down(p, '如果黄色的驻车制动灯也亮着，就一直按住开关，直到红灯灭。', ' If the amber parking brake light is on too, keep holding the switch until the red light goes out.');
+  // One press sets it and the next one releases it, so only the red light tells which of the two happened.
+  const toggle = (page, zh = '', en = '') => [page, '通电，用力踩住刹车，按一下驻车制动开关。红灯灭了吗？', '这款车拉紧和松开都是按一下。以红灯为准：灯亮是拉紧，灯灭是松开。' + zh, 'With the power on, press the brake pedal hard and press the parking brake switch once. Did the red light go out?', 'On this car one press sets it and the next press releases it. Go by the red light: on means set, off means released.' + en, 'pbtoggle'];
+  const gmBrake = (p, how = down) => how(p, '如果黄色的驻车制动灯也亮着，就一直按住开关，直到红灯灭。', ' If the amber parking brake light is on too, keep holding the switch until the red light goes out.');
   const PARK = {
     rav4: down(214), corolla: down(143), lexrx: down(205), tacoma: down(223), bz4x: down(245), camryh: down(187), prius: down(193),
     elantra: shutAll(322), gv70: shutAll(329), ioniq5: shutAll('6-26'), sportage: down(['kepb']),
     crv: down(['hepb']), civic: down(['cvepb']), accord: down(['acepb']), accordh: down(105),
     mdx: [568, '通电，用力踩住刹车，把驻车制动开关往上拉。红灯灭了吗？', '这款车的方向和多数车相反：往上拉是松开，按下是拉紧。', 'With the power on, press the brake pedal hard and pull the parking brake switch up. Did the red light go out?', 'This car works the other way round from most: pull up to release, press to set.', 'pbutton'],
     glc: [222, '通电，用力踩住刹车，拉一下驻车制动的拉柄。红灯灭了吗？', '这款车拉是松开，推是拉紧。', 'With the power on, press the brake pedal hard and pull the parking brake handle. Did the red light go out?', 'On this car, pull to release and push to set.', 'pbpull'],
-    jeepl: down(138), pacifica: down(126), ramom: down(120), durango: [92, '启动车，用力踩住刹车，再踩一下驻车制动踏板，感觉松开了就抬脚。红灯灭了吗？', '这款车的驻车制动是脚踩的，在左脚那边。', 'Start the car, press the brake pedal hard, then push the parking brake pedal once more and lift your foot when it gives. Did the red light go out?', 'This car has a foot-operated parking brake, on the left.', 'pbpedal'],
+    jeepl: down(138), pacifica: toggle(126), ramom: down(120), durango: [92, '启动车，用力踩住刹车，再踩一下驻车制动踏板，感觉松开了就抬脚。红灯灭了吗？', '这款车的驻车制动是脚踩的，在左脚那边。', 'Start the car, press the brake pedal hard, then push the parking brake pedal once more and lift your foot when it gives. Did the red light go out?', 'This car has a foot-operated parking brake, on the left.', 'pbpedal'],
     f150om: down(293), explorer: down(221), nautilus: down(228), rogue: down('5-27'), qx60: down('5-26'), outlander: down('6-20'),
     sentra: ['5-23', '用力踩住刹车，挂 P，松开驻车制动。红灯灭了吗？', '脚踩的：再用力踩一下，它就弹起。手拉的：先提一点，按住按钮，再放到底。', 'Press the brake pedal hard, shift to P and release the parking brake. Did the red light go out?', 'Foot type: press it firmly once more and it lets go. Hand lever: pull up slightly, hold the button and lower it fully.', 'pbpedal'],
     tucson: shutAll('6-30'), cx5: down('4-101', '没踩住刹车，按了也不会松开。', ' It does not let go unless the brake pedal is pressed.'), outback: down(340), f60om: down(110),
-    silvom: gmBrake(241), sierraom: gmBrake(245), xt5om: gmBrake(207), encom: gmBrake(206), prologue: gmBrake(170)
+    mache: down(198), silvom: gmBrake(241, toggle), sierraom: gmBrake(245, toggle), xt5om: gmBrake(207, toggle), encom: gmBrake(206), prologue: gmBrake(170, toggle)
   };
   // Stuck in snow or mud: how to switch off the traction control only, and keep the stability control.
   const rock = (page, zh, how, en, howEn) => [page, zh + '再慢慢前后挪。出来了吗？', how + '车前后不要站人。出来后马上再打开。', en + ' Then rock the car gently. Are you out?', howEn + ' Keep people away from the front and back. Switch it on again as soon as you are out.'];
