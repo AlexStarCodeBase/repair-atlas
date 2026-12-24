@@ -362,6 +362,22 @@
   }
   const ROUNDS = 4;
   const likely = (question, list, parts) => { const o = learner(list, parts).odds(question); const m = new Map(list.map((e, i) => [e, o[i]])); m.none = o[list.length]; return m; };
+  // Does an answer speak about what was asked? Two signs, both read from the answer itself, so a new answer needs no extra work.
+  // cover = how much of the question, rare words counting more, the answer uses anywhere in its words.
+  // stray = the question wants something done, or names a thing or state, that the answer's title, keywords and everyday sentences never mention:
+  // "drip tray is rusting" and an answer about water in that tray, "how do I take the roof rack off" and one about how much a roof carries.
+  const ASKS = [/锈|\brust\w*/, /脏|清洗|清洁|擦(?!过)|怎么洗|\b(dirty|clean\w*|filthy|stain\w*|grimy)\b/, /拆|取下|卸下|\b(remov\w*|take (it |them )?(off|out|apart)|detach\w*|come off)\b/, /更换|换成|怎么换|要换|该换|\b(replac\w*|swap\w*|chang(e|ed|ing))\b/, /关掉|关闭|怎么关|取消|\b(turn (it |this |that )?off|disabl\w*|deactivat\w*)\b/, /多少钱|价格|价钱|贵不贵|\b(cost|price|how much (is|to|would))\b/, /哪里买|哪买|\b(where (can|do|to) (i )?(buy|get|find))\b/,
+    /型号|什么牌|哪个牌|\b(which|what) (brand|model|size|type|kind)\b/, /多久[^，。,.]{0,3}换|多少(年|公里)[^，。,.]{0,3}换|寿命|\b(how (long|often)|when should)\b/, /漆|\b(paint\w*|scratch\w*|chip(s|ped)?)\b/, /天窗|\b(sunroof|moonroof)\b/, /把手|拉手|\bhandles?\b/, /安装|怎么装|加装|\b(install\w*|fit (a|an|the|my)|mount\w*)\b/, /设置|调(整|节|成|高|低|亮|暗)|\b(adjust\w*|set (the|a|my|up)|settings?)\b/, /真皮|皮革|织物|\b(leather|upholstery|fabric)\b/, /冻|结冰|\b(fr(ee|o)z\w*|ic(e|y))\b/, /走动|移动|挪|\b(walks|slides? (around|across)|moves (around|across))\b/, /开裂|裂|\bcrack\w*/, /保修|\bwarrant\w*/, /折叠|\bfold\w*/];
+  const COMMON = new Set('a an the is are was were be been it its my your his her this that these those i we you he she they to of in on at for with and or but so if when while how do does did what which where who why can could should will would not no have has had just get gets got from by as up out off there then than too very all any some me am im dont doesnt wont isnt cant car machine coffee'.split(' '));
+  const tokens = text => { const out = new Set(); for (const w of (text || '').toLowerCase().replace(/['’]/g, '').match(/[a-z]+|[\u4e00-\u9fff]+/g) || []) if (/[a-z]/.test(w)) { if (w.length > 1 && !COMMON.has(w)) out.add(stem(w)); } else for (let i = 0; i + 1 < w.length; i++) out.add(w.slice(i, i + 2)); return out; };
+  const flatten = x => typeof x === 'string' ? x : Array.isArray(x) ? x.map(flatten).join(' ') : '', shelves = new Map();
+  function speaks(question, e, list, parts) {
+    const name = parts.engine ? 'car' : 'coffee', key = name + list.map(x => x.id).join(), all = SAYS[name] || {}, own = id => (all[id] || '').split('|').map(l => l[0] === '=' ? own(l.slice(1)) : l).join(' , ');
+    if (!shelves.has(key)) { const rows = new Map(list.map(x => { const front = [x.kw.replace(/[|+]/g, ' , '), x.zh[0], x.en[0], own(x.id)].join(' , ').toLowerCase(); return [x.id, { front, words: tokens(front + ' ' + flatten(x.zh) + ' ' + flatten(x.en)) }]; })), seen = new Map(); for (const r of rows.values()) for (const w of r.words) seen.set(w, (seen.get(w) || 0) + 1); shelves.set(key, { rows, seen }); }
+    const { rows, seen } = shelves.get(key), row = rows.get(e.id), q = plain(unnamed(question)); let got = 0, sum = 0; if (!row) return { cover: 1, stray: false };
+    for (const w of tokens(q)) { const n = Math.log((rows.size + 1) / ((seen.get(w) || 0) + .5)); sum += n; if (row.words.has(w)) got += n; }
+    return { cover: sum ? got / sum : 1, stray: ASKS.some(re => re.test(q) && !re.test(row.front)) };
+  }
   // The reader's own words that an entry also uses, so the page can say why it is offered. At most three.
   function shared(question, e, parts) {
     const text = tidy(question), b = book(e, parts), knows = w => b.main.has(w) || b.title.has(w) || b.other.has(w) || b.said.has(w), out = [];
@@ -388,6 +404,6 @@
   }
   // A part name and nothing else.
   const onlyPart = q => { const r = read(q); return !r.rest && r.set.size && [...r.set].every(isPart); };
-  const api = { meant, unnamed, WORDS, read, tidy, meaning, guess, said, likely, learner, wordy, shared, mentions, onlyPart, hurt, uneasy, SMOKY, untold, plain, undenied, tailpipe };
+  const api = { meant, unnamed, WORDS, read, tidy, meaning, guess, said, likely, speaks, learner, wordy, shared, mentions, onlyPart, hurt, uneasy, SMOKY, untold, plain, undenied, tailpipe };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasMatch = api;
 })(typeof self !== 'undefined' ? self : this);

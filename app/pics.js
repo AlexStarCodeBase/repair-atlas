@@ -76,6 +76,8 @@
     // The screen seen from below, with its screw in the middle
     unscrew: () => c(80, 54, 36) + c(80, 54, 9, 'dark') + p('M75 54h10', 'w') + turn(80, 54, 22, -1) + p('M124 40h46M124 54h46', 'th') + arrow(200, 28, 200, 84),
     pry: s => /逆时针/.test(s) ? D.unscrew() : c(88, 54, 34, 'ring') + wrench(154, 32, 58, .9) + arrow(128, 60, 156, 78),
+    // The basket without holes goes into the handle, and the gauge shows what the pump can do.
+    blindcup: () => r(40, 14, 44, 16, 3, 'act') + way('M62 36V54M55 48l7 7 7-7') + porta(62, 64) + gauge(168, 56, 34, 10, 'bar'),
     basket: () => p('M34 36h64l-7 38H41z') + yes(66, 94) + p('M142 36h64l-7 38h-20l-4-9-7 9h-19z') + bad(174, 94),
     holes: () => c(86, 54, 34) + [[-14, -12], [0, -14], [14, -12], [-18, 2], [-6, 0], [6, 0], [18, 2], [-10, 14], [4, 15]].map(q => c(86 + q[0], 54 + q[1], 2.500, 'glass')).join('') + lamp(180, 54, 1) + arrow(152, 54, 128, 54),
     dose: s => p('M58 40h84l-9 44H67z') + p('M64 58h72l-5 24H69z', 'cof') + (/多放|加一点/.test(s) ? arrow(170, 78, 170, 44) : /少放|减少|放少|取下粉/.test(s) ? arrow(170, 40, 170, 74) : '') + p('M160 88h20', 'go'),
@@ -290,6 +292,8 @@
     mats: () => r(46, 34, 60, 46, 6, 'mid') + drop(66, 52, .8) + drop(86, 60, .8) + arrow(114, 56, 152, 40) + p('M168 20q8 6 0 14M184 20q8 6 0 14', 'th') + r(158, 44, 44, 34, 4),
     sheet: () => car(50, 14, 1.500) + ground(72) + p('M58 86H188L202 100H44z') + drop(110, 80, .6) + clock(216, 34, '', 13),
     puddle: s => { const k = /机油|棕|黑/.test(s) ? 'oil' : /制动液|淡黄/.test(s) ? 'lit' : /蓝|绿|橙|[有带]颜色|玻璃水/.test(s) ? 'cool' : 'water'; return car(54, 14, 1.450) + ground(70) + p('M66 88q20-10 58-5t44 6-40 8-62-9z', k) + drop(k === 'lit' ? 156 : 100, 76, .8, k) + (k === 'water' ? yes(204, 86) : k === 'lit' ? bad(204, 86) : ''); },
+    // Smoke or a burning smell from under a car.
+    carburn: () => ground(98) + car(70, 34, 1.35) + p('M120 93q8-6 0-12t0-12M138 93q8-6 0-12t0-12', 'redl') + p('M40 70q-10-8 0-16t0-16M54 74q-10-8 0-16t0-16', 'redl'),
     fumes: () => p('M52 92V34q0-10 10-10h26v68z', 'mid') + r(58, 32, 24, 16, 2, 'glass') + p('M88 44h8q8 0 8 10v18') + p('M170 84q-24-6-18-28 8 6 10-2 2-16 16-22-2 14 8 22 12 20-16 30z', 'red') + ban(168, 58, 38),
     lever: () => dash('') + r(86, 60, 62, 20, 4, 'dark') + p('M100 76L74 96', 'thick') + arrow(50, 84, 34, 100),
     latch: () => p('M30 34Q120 12 210 34', 'thick') + p('M30 64Q120 50 210 64V94H30z') + p('M106 60V42h24', 'thick') + arrow(150, 46, 176, 46) + p('M196 58V40', 'go'),

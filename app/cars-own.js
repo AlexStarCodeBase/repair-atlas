@@ -1,7 +1,7 @@
-// Turns a check every car has (sorts.js, sorts-more.js) into the one for this car, where its own manual says more: which fuse, which button, how many seconds.
+// Turns a check every car or espresso machine has (sorts.js, sorts-more.js) into the one for this car, where its own manual says more: which fuse, which button, how many seconds.
 // The step keeps its place, its question and its answers. It gets this car's words, and its reason names the page of this car's manual.
 (function (root) {
-  const node = typeof module !== 'undefined', R = node ? require('./relations.js') : root.AtlasLinks, { FUSES, WHAT, STEP } = node ? require('./cars-fuses.js') : root.CarFuses, { STEPS, WHY } = node ? require('./cars-steps.js') : root.CarSteps;
+  const node = typeof module !== 'undefined', R = node ? require('./relations.js') : root.AtlasLinks, { FUSES, WHAT, STEP } = node ? require('./cars-fuses.js') : root.CarFuses, { STEPS, WHY, LIMPS, EPAS } = node ? require('./cars-steps.js') : root.CarSteps, CUPS = node ? require('./coffee-steps.js') : root.CoffeeSteps;
   const WHO = { L: ['左', 'left'], R: ['右', 'right'], LH: ['左侧', 'left side'], RH: ['右侧', 'right side'], D: ['驾驶座', 'driver'], P: ['副驾', 'passenger'], F: ['前', 'front'], B: ['后', 'rear'], BL: ['左后', 'rear left'], BR: ['右后', 'rear right'] };
   // A fuse as it is printed: "31" is a number, "WIPER1" a name.
   const one = (s, L) => { const [w, label, amps] = s.trim().split('|'), num = /^F?\d+$/.test(label); return [w && WHO[w][L], (num && !L ? label + ' 号' : num ? 'no. ' + label : label) + (amps ? (L ? ` (${amps} A)` : `（${amps} 安）`) : '')].filter(Boolean).join(' '); };
@@ -25,15 +25,17 @@
   // f = a check from sorts.js for one car, id = its problem, man = the key of the car's manual, o = the kind of car.
   function apply(f, id, man, o) {
     for (const [k, n] of Object.entries(f.nodes)) { const step = id + '/' + k; if (step in STEP && FUSES[man]) fuse(n, step, man, o);
-      const own = STEPS[step] && STEPS[step][man]; if (!own) continue;
+      const B = CUPS.STEPS[step] && CUPS.STEPS[step][man] ? CUPS : { STEPS, WHY }, own = B.STEPS[step] && B.STEPS[step][man]; if (!own) continue;
       // Only a page: the manual says the same as the general step, so the words stay and the page is named.
-      const old = R.LINKS[n.why[0]], why = WHY[step] || [old.zh, old.en];
+      const old = R.LINKS[n.why[0]], why = B.WHY[step] || [old.zh, old.en];
       if (own.length > 1) { n.zh = own.slice(1, 3); n.en = own.slice(3, 5); if (own[5]) n.pic = own[5]; delete n.list; delete n.steps; }
       n.why = [reason(step.replace('/', '.'), man, n.part, own[0], ...why)]; own.slice(6).forEach((w, i) => n.why.push(reason(step.replace('/', '.') + '.' + (i + 2), man, n.part, ...w))); }
     return f;
   }
   // Whether this car's manual gives a step of its own, so that a check can lead there.
-  const has = (man, step) => !!(STEPS[step] && STEPS[step][man]);
-  const api = { FUSES, apply, has };
+  const has = (man, step) => [STEPS, CUPS.STEPS].some(s => s[step] && s[step][man]);
+  // limps = the manual lets you take a car with a steering fault to a shop. epas = the page that shows that the steering is electric.
+  const limps = man => LIMPS.includes(man), epas = man => EPAS[man] ? reason('steering.epas', man, 'dash', EPAS[man], '这款车是电动助力转向，没有助力油可以查，也不用补。', 'This car has electric power steering, so there is no fluid to check or to top up.') : null;
+  const api = { FUSES, apply, has, limps, epas };
   if (node) module.exports = api; else root.CarsOwn = api;
 })(typeof self !== 'undefined' ? self : this);
