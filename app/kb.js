@@ -526,7 +526,7 @@
   KB.forEach(e => { e.keys = e.kw.split('|'); });
 
   // Something is burning with a flame. Nobody should then reach for the plug first, as the general warning says.
-  const FLAME = /(?<!没)着火|起火|失火|火苗|明火|火焰|烧起来|(?<!没)着(起来|了火)|(冒|喷|窜|蹿|有|出)[^，。,.]{0,2}火(?!车|候|力|花|星|灾|警|锅|气|险|烧)|火(在|正)?[^，。,.]{0,3}(窜|蹿|往外|越烧|往上)|\b(flames?|ablaze|on fire|(caught|catch(es|ing)?|catches) (on )?fire|(small|little|big|a|the) fire(?! (extinguisher|alarm|station|department|truck|hazard|risk|safety|engine|wall|pit|place|drill))|burst into)\b/i;
+  const FLAME = /(?<!没)着火|起火|失火|火苗|明火|火焰|烧起来|(?<!没)着(起来|了火)|(?<!没|别|会|怕|灯)[烧燃]着了|(冒|喷|窜|蹿|有|出)[^，。,.]{0,2}火(?!车|候|力|花|星|灾|警|锅|气|险|烧)|火(在|正)?[^，。,.]{0,3}(窜|蹿|往外|越烧|往上)|\b(flames?|ablaze|on fire|(caught|catch(es|ing)?|catches) (on )?fire|(small|little|big|a|the) fire(?! (extinguisher|alarm|station|department|truck|hazard|risk|safety|engine|wall|pit|place|drill))|fire (under|inside|in|behind|beneath|around|coming|from) (the|my|our|his|her|it|here)|burst into)\b/i;
   const M = typeof module !== 'undefined' ? require('./match.js') : root.AtlasMatch;
   // null, or an object when the question describes a danger. Every section has one, and risk.js asks all of them.
   // kind 'wet' = water has reached a plug, outlet or cord. It has its own warning, because pulling a wet plug is the wrong first move.
