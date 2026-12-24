@@ -149,11 +149,11 @@
   const shownAt = () => { const f = guided(); return f ? st.spot || f.seen[0] : null; }, seenAs = () => st.spot ? t('guide').seen : flow().seen[1 + li()];
   const showing = () => ['entry', 'works'].includes(st.view) && st.show || shownAt() || st.part, apart = () => !!shownAt() && shownAt() !== showing();
   const tagOf = id => { const now = st.view === 'entry' && id === showing(); return guided() && (now || id === shownAt()) ? (now && !away() ? t('guide').now : seenAs()) + (unproven(id) ? t('guide').roughly : '') + ' · ' + pn(id) : pn(id) + (id === showing() && unproven(id) ? t('guide').roughly : ''); };
-  // What a step is about when it is not on the drawing (aim.js), and where a part sits on this car (places.js).
+  // What a step is about when it is not on the drawing (aim.js), and where a part sits on this car (places.js, coffee-places.js).
   const away = () => { const f = st.view === 'entry' && flow(); if (!f) return null; const at = F.walk(f, st.trail).at; return window.AtlasAim.off(st.id, at, f.nodes[at]); };
   const jumpAt = (id, on) => on && st.cat === 'car' ? window.CarPlaces.jump(mod(), id) : null, aimOf = (id, on) => (jumpAt(id, on) || [id])[0];
-  const unproven = id => { const w = st.cat === 'car' && window.CarPlaces.say(mod(), id, 0); return !!w && !w.sure; };
-  const whereIs = (id, on) => { const j = jumpAt(id, on); if (j) return el('p', { className: 'soft where' }, el('b', { textContent: t('guide').at }), j[1][li()]); const w = st.cat === 'car' && id && window.CarPlaces.say(mod(), id, li()), g = t('guide'); if (!w) return null; const src = w.page || w.src ? A().S[w.src] : null;
+  const placed = () => st.cat === 'car' ? window.CarPlaces : window.CoffeePlaces, unproven = id => { const w = id && placed().say(mod(), id, 0); return !!w && !w.sure; };
+  const whereIs = (id, on) => { const j = jumpAt(id, on); if (j) return el('p', { className: 'soft where' }, el('b', { textContent: t('guide').at }), j[1][li()]); const w = id && placed().say(mod(), id, li()), g = t('guide'); if (!w) return null; const src = w.page || w.src ? A().S[w.src] : null;
     return el('p', { className: 'soft where' }, el('b', { textContent: src ? g.at : g.rough }), w.text, src ? el('span', {}, st.lang === 'zh' ? '（' : ' (', el('a', { href: src[1] + (w.page ? '#page=' + w.page : ''), target: '_blank', rel: 'noopener', textContent: src[0] + (w.page ? g.page(w.page) : '') }), st.lang === 'zh' ? '）' : ')') : null); };
   // views[0] = the drawing as it was before the steps opened, views[n] = as it was at guided check n. Going back puts it back.
   // Looking at one part, or one system of parts, alone: { key: 'part' or a system id, ids }. The view from before is kept and put back.
@@ -457,7 +457,7 @@
     const pick = b => pickTo([b[0], b[1], b[2], there(b[3])]), pickTo = a => a[3] in HALT && !f.nodes[a[3]] ? () => { if (take()) showStop(); else { st.trail = [...st.trail, [w.at, a[0]]]; halt(st.cat, HALT[a[3]]); showStop(); } } : a[3].startsWith('goto:') ? () => follow(a[3].slice(5), [...st.trail, [w.at, a[0]]]) : go(() => { keepView(st.trail.length + 1); st.trail = [...st.trail, [w.at, a[0]]]; if (['solved', 'hand'].includes(a[3])) st.view = a[3]; else known(); });
     const goal = n.kind === 'do' && L.look(st.cat, seen(st.cat, st.id), true), out = away(), at = aimOf(n.part, n.list === 'jump'), shots = window.AtlasPairs.of(n, st.id);
     o.append(...[el('div', { className: 'step-card', tabIndex: -1 }, shots ? null : show(X.draw(n.pic, n.zh[0], mod()), '', goal ? shot(st.cat, st.id, true) : null, t('done')),
-        el('div', {}, el('p', { className: 'count' }, g[n.kind](asked() + 1)), el('ul', { className: 'spots' }, ...[(out || shownAt() !== at) && el('li', { className: 'saw' }, seenAs(), el('b', {}, circle(no(shownAt())), pn(shownAt()))), el('li', {}, g.now, out ? el('b', { textContent: out[li()] + g.out }) : el('b', {}, circle(no(at)), pn(at)))].filter(Boolean)), marked('p', 'head', d[0]), rows(G.cut(d[1])), out || n.placed ? null : whereIs(n.part, n.list === 'jump'))),
+        el('div', {}, el('p', { className: 'count' }, g[n.kind](asked() + 1)), el('ul', { className: 'spots' }, ...[(out || shownAt() !== at) && el('li', { className: 'saw' }, seenAs(), el('b', {}, circle(no(shownAt())), pn(shownAt()))), el('li', {}, g.now, out ? el('b', { textContent: out[li()] + g.out }) : el('b', {}, circle(no(at)), pn(at)))].filter(Boolean)), marked('p', 'head', d[0]), rows(G.cut(d[1])), out || n.placed ? null : whereIs(st.cat === 'coffee' && n.pic === 'switch' ? 'power' : n.part, n.list === 'jump'))),
       el('div', { className: 'chips act pickone' + (shots ? ' shots' : '') }, ...n.to.map(a => { const b = btn(a[1 + li()], pick(a)); if (shots) a[0] === 'unsure' ? b.className = 'wide' : b.prepend(drawn(X.draw(shots[a[0]], ''), 'shot') || ''); return b; }), el('p', { className: 'short', textContent: t('legal2') })),
       F.canSkip(n) ? btn(F.SKIP[1 + li()], pick(F.answer(n, 'skip')), 'text skip') : null,
       // Why this part, though the problem shows somewhere else.
@@ -1102,7 +1102,7 @@
     orbit.addEventListener('start', () => { $('view').classList.add('drag'); if (!$('tools').classList.contains('moved')) { turned = view(); $('tools').classList.add('moved'); } }); orbit.addEventListener('end', () => { $('view').classList.remove('drag'); kick(); });
     // Until the reader turns or zooms the drawing, it is re-framed whenever the space for it changes.
     let moved = false, autoX = false;
-    const spot = id => window.CarPlaces && st.cat === 'car' ? CarPlaces.view(mod(), id) : null, atRear = id => (spot(id) || { rear: P().rear.includes(id) }).rear;
+    const spot = id => mod() ? placed().view(mod(), id) : null, atRear = id => (spot(id) || { rear: P().rear.includes(id) }).rear;
     const back = id => new THREE.Vector3((spot(id) || {}).right ? -.75 : .75, .35, -1).normalize(); // seen from behind, on the side the part is
     const soloWant = () => { const only = alone.ids.length === 1 && alone.ids[0], w = { ids: alone.ids, dist: () => Math.max(fit(alone.ids) * 1.1, fit() * .4), dir: atRear(only) ? back(only) : cam.position.z < orbit.target.z ? dir : want && want.dir }; return w; };
     const frameAll = () => { if (alone) { want = soloWant(); return; } const near = showing() && inStep() && !apart(); want = { id: near ? showing() : null, dist: () => fit() * (near ? .8 : 1), dir: want && want.dir }; };

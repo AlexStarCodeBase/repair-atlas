@@ -20,7 +20,7 @@
     const cyl = (r1, r2, h, n = 36, open = false) => new THREE.CylinderGeometry(r1, r2, h, n, 1, open), cone = (r, h) => new THREE.ConeGeometry(r, h, 20), half = r => new THREE.SphereGeometry(r, 32, 16, 0, Math.PI * 2, H, H);
     const tube = (pts, r) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))), 40, r, 10);
     // W wide, deep to -B at the back and +F at the front, T tall. The head hangs over the mug from y = L up.
-    const [W, B, F, T, L] = { k: m.tank ? [11.5, 14, 13, 29, 19] : m.slim ? [12, 18, 14, 30, 19.5] : [16, 14, 15, 31, 20], v: [14.5, 17, 15, 28, 17], o: [8.8, 16, 14, 20.5, 12] }[m.kind], x1 = W / 2, side = !!m.side, top = F - 6.4;
+    const [W, B, F, T, L] = { k: m.tank ? [11.5, 14, 13, 29, 19] : m.slim ? [12, 18, 14, 30, 19.5] : [16, 14, 15, 31, 20], v: [14.5, 17, 15, 28, 17], o: [8.8, 16, 14, 20.5, 12] }[m.kind], x1 = W / 2, side = !!m.side, top = F - 6.4, sw = window.CoffeePlaces ? window.CoffeePlaces.at(m, 'power') : null;
     let g;
 
     // Housing: open on the right, so the inside can be seen
@@ -57,10 +57,10 @@
       g = part('pod', 0, -4, 13); add(g, cyl(3.5, 2.7, 5.4, 40, true), M(0x3b3835, .1, .6, { side: THREE.DoubleSide, transparent: true, opacity: .8 }), 0, y - .4, top); add(g, cyl(3.9, 3.9, .6, 40), dark(), 0, y + 2.2, top);
       add(g, cyl(2.7, 2, 4.4, 36), M(0xfffdf6, 0, .6), 0, y + .4, top); add(g, cyl(2.95, 2.95, .25, 36), steel(), 0, y + 2.75, top); add(g, cyl(2.3, .7, 2.6, 32), M(0x55504b, .1, .6), 0, y - 4.4, top); add(g, cyl(.6, .6, 1.6, 20), dark(), 0, y - 6.2, top);
       g = part('needle', 9, 0, 14); add(g, cone(.42, 2), steel(), 0, y + 4, top, Math.PI); add(g, cyl(1.1, 1.1, .5, 24), red(), 0, y + 5.1, top); add(g, cone(.42, 1.7), steel(), 1.1, y - 2, top); add(g, cyl(.9, .9, .4, 24), red(), 1.1, y - 2.9, top);
-      g = part('lever', 0, 12, 4); add(g, box(W - 1, 2.4, F - .6, 1), dark(), 0, T - .4, F / 2 + .2); add(g, box(W - 3, 1, F - 3, .5), M(0x55504b, .1, .6), 0, T + 1.1, F / 2 - .4); add(g, tube([[-x1 + 1, T - .2, F - 3], [-x1 + 1, T, F + 1.4], [0, T, F + 2.8], [x1 - 1, T, F + 1.4], [x1 - 1, T - .2, F - 3]], .75), steel());
+      g = part('lever', 0, 12, 4); add(g, box(W - 1, 2.4, F - .6, 1), dark(), 0, T - .4, F / 2 + .2); add(g, box(W - 3, 1, F - 3, .5), M(0x55504b, .1, .6), 0, T + 1.1, F / 2 - .4); if (sw === 'stripR') g.children.forEach(o => { o.scale.x = .72; o.position.x = -1.8; }); add(g, tube([[-x1 + 1, T - .2, F - 3], [-x1 + 1, T, F + 1.4], [0, T, F + 2.8], [x1 - 1, T, F + 1.4], [x1 - 1, T - .2, F - 3]], .75), steel());
     } else if (m.kind === 'v') {
       g = part('pod', 0, 3, 14); add(g, cyl(5, 4.6, 4.4, 44, true), M(0x3b3835, .1, .6, { side: THREE.DoubleSide, transparent: true, opacity: .75 }), 0, 22.4, 6); add(g, half(3.7), M(0xb97a3e, .5, .4), 0, 23.4, 6).scale.set(1, .85, 1); add(g, cyl(4.1, 4.1, .3, 44), steel(), 0, 23.5, 6); add(g, cyl(1.1, 1.1, 2, 24), dark(), 0, 18.9, 6);
-      g = part('lever', 0, 13, 4); add(g, cyl(6.9, 7.2, 3.2, 48), cream(), 0, 27.2, 6); add(g, new THREE.SphereGeometry(6.9, 40, 12, 0, Math.PI * 2, 0, H), cream(), 0, 28.7, 6).scale.set(1, .3, 1); add(g, box(2.2, 1.5, 9.6, .6), steel(), 0, 31.2, 8.4); add(g, cyl(2.4, 2.4, .9, 36), dark(), 0, 30.8, 6);
+      g = part('lever', 0, 13, 4); add(g, cyl(6.9, 7.2, 3.2, 48), cream(), 0, 27.2, 6); add(g, new THREE.SphereGeometry(6.9, 40, 12, 0, Math.PI * 2, 0, H), cream(), 0, 28.7, 6).scale.set(1, .3, 1); add(g, box(2.2, 1.5, 6, .6), steel(), 0, 30.6, 11); add(g, cyl(2.4, 2.4, .9, 36), dark(), 0, 30.8, 6);
       g = part('spout', 0, -3, 15); add(g, box(4, 3, 4, .8), dark(), 0, 17.6, F - 2.6); add(g, cyl(.8, .6, 2, 20), steel(), 0, 15.2, F - 2.4);
       g = part('used', 0, -2, 12); add(g, box(W - 2.6, 9.4, 6.4, .8), M(0x3b3835, .1, .6, { transparent: true, opacity: .6 }), 0, 8, 3.6); for (let i = 0; i < 4; i++) add(g, half(2.2), M(0xb97a3e, .5, .4), -2.4 + i % 2 * 4.8, 6 + (i >> 1) * 3.4, 3.8, .3 * i, 0, .2).scale.set(1, .8, 1);
     } else {
@@ -72,13 +72,19 @@
     }
 
     // Buttons, lights or a screen
-    g = part('panel', m.kind === 'k' ? 5 : 0, m.kind === 'k' ? 4 : 9, 14);
+    g = part('panel', 0, m.kind === 'k' ? 19 : m.kind === 'v' ? 20 : 9, m.kind === 'k' ? 4 : m.kind === 'v' ? 6 : 14);
     const key = (x, y, z, r = .75, rx = H, on) => add(g, cyl(r, r, .5, 28), on ? M(0xffc65a, 0, .4, { emissive: 0xffa520, emissiveIntensity: .9 }) : M(0xf7f1e4, .1, .4), x, y, z, rx);
     if (m.kind === 'k') {
-      const y = L + 3; add(g, box(W, 4.8, 1, .5), red(), 0, y, F);
-      if (m.screen) { add(g, box(8.4, 3.4, .4, .3), dark(), 0, y, F + .5); add(g, box(7.6, 2.6, .1, .15), M(0x9fe3ea, 0, .4, { emissive: 0x2aa7b5, emissiveIntensity: .5 }), 0, y, F + .74); for (const s of [-1, 1]) key(s * 5.9, y, F + .6); }
-      else { const n = m.keys || 4, d = Math.min(2.6, (W - 3) / (n - 1)); for (let i = 0; i < n; i++) key((i - (n - 1) / 2) * d, y - .4, F + .6, .85, H, i === n - 1); }
-    } else if (m.kind === 'v') { add(g, cyl(1.7, 1.7, .5, 36), red(), 0, 26.6, 13.1, H); key(0, 26.6, 13.5, 1.1, H, true); }
+      // All controls are on top: a row beside the handle, or on the lid itself.
+      const y = T + 1.9, on = (x, z, r = .8) => add(g, cyl(r, r, .6, 28), M(0xc2351f, 0, .4), x, y + .4, z);
+      if (sw === 'stripR') { add(g, box(3, .7, 12, .3), red(), x1 - 1.6, y - .2, F / 2 - .4); on(x1 - 1.6, 2); for (let i = 0; i < 4; i++) key(x1 - 1.6, y + .3, 4.6 + i * 2.1, .8, 0); }
+      else {
+        add(g, box(W - 3.4, .7, 9.6, .3), red(), 0, y - .2, 5.8);
+        if (m.screen || sw === 'lid') { add(g, box(6, .4, 2.6, .2), dark(), 0, y + .2, 4); add(g, box(5.2, .1, 1.9, .05), M(0x9fe3ea, 0, .4, { emissive: 0x2aa7b5, emissiveIntensity: .5 }), 0, y + .45, 4); }
+        if (sw === 'lid') { on(0, 1.8, .7); for (let i = 0; i < 6; i++) key(-3 + i % 3 * 3, y + .3, 7 + (i / 3 | 0) * 2.1, .85, 0); }
+        else { key(0, y + .3, m.screen ? 8 : 6.4, 1.9, 0); if (sw === 'lidR') on(W / 2 - 2.9, 2.1, .65); if (!m.screen) for (let i = 0; i < (m.keys || 2) - 2; i++) key(-2.4 + i * 2.4, y + .3, 9.6, .6, 0); }
+      }
+    } else if (m.kind === 'v') { add(g, cyl(1.9, 1.9, .5, 36), red(), 0, 31.4, 5.2); key(0, 31.8, 5.2, 1.3, 0); }
     else { add(g, box(6.4, .7, 3.6, .3), red(), 0, T + .3, -8); key(-1.5, T + .8, -8, 1, 0, true); key(1.5, T + .8, -8, 1.3, 0); }
 
     // Drip tray, cord

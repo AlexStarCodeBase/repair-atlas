@@ -63,6 +63,19 @@ for (const m of CAR.MODELS) { const e = CAR.kbFor(m.id).find(e => e.id === 'jump
 // A battery out of reach is not where the clamps go.
 for (const m of CAR.MODELS) if (['cargo', 'cargoR', 'spare', 'seat'].includes(P.of(m, 'battery').at)) ok(P.jump(m, 'battery') && CAR.partsOf(m).includes(P.jump(m, 'battery')[0]), m.id, 'jump start would point at a battery out of reach');
 
+// Coffee machines: every model has its places, in both languages, with a page of a source we list, or says that the position is rough.
+const CP = require('../app/coffee-places.js');
+for (const m of COFFEE.MODELS) {
+  ok(CP.P[m.id], m.id, 'no places'); const parts = COFFEE.partsOf(m);
+  for (const part of ['tank', 'power', 'knob', 'wand', 'milk']) if (parts.includes(part)) for (const li of [0, 1]) {
+    const w = CP.say(m, part, li); ok(w && w.text && !/undefined/.test(w.text) && (li ? !/[一-鿿]/.test(w.text) : true), m.id, part, 'words'); if (!w) continue;
+    ok(w.sure ? COFFEE.S[w.src] && w.page > 0 : !w.page, m.id, part, 'no source or page', w.src, w.page);
+  }
+  for (const part of Object.keys(CP.P[m.id] || {})) if (part !== 'on') ok(parts.includes(part) && (CP.P[m.id][part] === null || CP.WORDS[part][CP.at(m, part)]), m.id, part, 'unknown place or part');
+  // A switch on the side is not looked for among the buttons.
+  const f = F.flowOf(m.id, 'nopower', 'coffee'), side = ['baseR', 'sideR', 'sideL', 'rearL'].includes(CP.at(m, 'power')); if (f && f.nodes.on) ok((f.nodes.on.part === 'power') === side, m.id, 'the step points at the wrong side for the switch');
+}
+
 // Kinds of sources: this model's maker, the maker in general, a copy, a government body, anybody else.
 const kind = (A, k, id) => O.kind(A.S[k], k, A.modelOf(id));
 ok(kind(CAR, 'camry', 'camry') === 'own' && kind(CAR, 'camry', 'civic') === 'maker' && kind(CAR, 'camry', 'camryh') === 'maker', 'a manual counts as this model\'s only on its own car');
