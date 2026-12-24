@@ -43,7 +43,7 @@ function replay(id, log = () => {}, quick) {
     const after = show(); out.same = Object.keys(before).every(k => before[k] === after[k]) && Object.keys(after).length === Object.keys(before).length; log(out.same ? 'Exactly as before.' : 'NOT the same.'); return out;
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
-module.exports = { replay, DATA, strip };
+module.exports = { replay, DATA, strip, knows };
 if (process.argv[2] === '--one') { const r = replay(process.argv[3], undefined, true); if (!r.gone || r.changed.length || r.known.length) { console.log(r.id + ': ' + (r.gone ? '' : 'still there. ') + (r.changed.length ? r.changed.length + ' other models change (' + r.changed.slice(0, 5) + ' ...). ' : '') + (r.known.length ? 'page logic names it: ' + r.known : '')); process.exit(1); } }
 else if (process.argv[2] === '--all') {
   const { spawn } = require('child_process'), todo = [...require('../app/cars-models.js').MODELS, ...require('../app/pod-models.js').MODELS].map(m => m.id), n = todo.length; let bad = 0;
