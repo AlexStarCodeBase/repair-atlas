@@ -1,4 +1,4 @@
-// Where a few parts really sit on each car. Makers put the battery, the filler door, the charge port, the fuse box and the washer tank in different
+// Where a few parts really sit on each car. Makers put the battery, the filler door, the charge port, the fuse box, the filters and the tanks in different
 // places, so the drawing follows the maker's own manual where we have read it, and says "rough position" where we have not.
 // Read from the location drawings in the manuals; only the place is taken from them, never the drawing.
 (function (root) {
@@ -29,22 +29,53 @@
     modely: { battery: ['frunk', 0, 'tjump'], washer: ['L', 0, 'twash', '盖子在前备箱后面。约 2025 年 2 月以后造的，在前备箱前面的边上。', 'The cap is behind the front trunk. On cars built from about February 2025 it is on the front edge of the trunk.'], charge: ['LR', 0, 'tport', '它藏在尾灯旁的小门里。', 'It is behind a small door that is part of the tail light.'] }, r1s: { battery: ['frunk', 442], washer: ['hood', 404], charge: ['NL', 16] }, ioniq5: { battery: ['L', 561], washer: ['R', 561], charge: ['RR', 83] }, bz4x: { battery: ['L', 468], washer: ['R', 468], charge: ['LF', 20] },
     prologue: { battery: ['L', 234], washer: ['R', 234], charge: ['LF', 214] }
   };
+  // The coolant tank next to the engine, the engine air filter box and the cabin filter, from the same drawings. C = in the middle at the front.
+  // Many cars have more than one coolant tank, and the note says which one is meant. Toyota, Lexus, Honda and Acura do not mark the air filter box in their drawings.
+  const COOLER = ['另一个壶是中冷器用的，别看错。', 'The other tank is for the intercooler. Do not mix them up.'], PCU = ['旁边另一个是混动系统用的，别看错。', 'The other one there is for the hybrid system. Do not mix them up.'];
+  const COOLANT = {
+    f150: ['C', 506, 0, '混动版旁边还有一个副冷却液壶。', 'The hybrid has a second, smaller coolant tank next to it.'], silverado: ['L', 344], sierra: ['L', 347], ram1500: ['R', 342], tacoma: ['C', 530], camry: ['R', 462],
+    rav4: ['R', 396], corolla: ['R', 275], camryh: ['R', 386, 0, ...PCU], prius: ['R', 415, 0, ...PCU], rx350: ['R', 439, 0, ...COOLER], rogue: ['R', 24, 0, ...COOLER],
+    sentra: ['R', 18], qx60: ['R', 31], explorer: ['L', 354], nautilus: ['R', 376], grandcherokee: ['R', 328, 0, '2.0T 发动机的还有一个中冷器冷却液壶，别看错。', 'The 2.0 L turbo also has a separate intercooler coolant tank. Do not mix them up.'], durango: ['R', 283],
+    pacifica: ['R', 268], xt5: ['L', 261], encoregx: ['R', 254], tucson: ['R', 23], elantra: ['C', 24, 0, '1.6T 的在副驾驶一侧。', 'On the 1.6 L turbo it is on the passenger side.'], gv70: ['L', 631, 0, ...COOLER],
+    mdx: ['L', 613], outlander: ['R', 412], cx5: ['C', 504], outback: ['C', 479], accordh: ['R', 320, 0, '驾驶员一侧的那个是高压系统的冷却液壶。', 'The one on the driver\'s side is for the high-voltage system.'], countryman: ['L', 280],
+    civic: ['R', 0, 'cvhood'], accord: ['R', 0, 'achood'], crv: ['R', 0, 'hhood'], crvh: ['R', 0, 'chhood'], sportage: ['R', 0, 'khood']
+  };
+  const AIR = {
+    f150: ['L', 506], silverado: ['L', 344], sierra: ['L', 347], ram1500: ['R', 342], rogue: ['L', 24], sentra: ['L', 18], qx60: ['L', 31], explorer: ['C', 354], nautilus: ['C', 376],
+    grandcherokee: ['L', 328], durango: ['L', 283], pacifica: ['L', 268], xt5: ['R', 261], encoregx: ['L', 254], tucson: ['L', 23], elantra: ['L', 24], gv70: ['C', 631, 0, '3.5T 有两个，在后面。', 'The 3.5 L turbo has two, further back.'], outlander: ['L', 412],
+    outback: ['R', 479], countryman: ['C', 280], sportage: ['L', 0, 'khood']
+  };
+  const CABIN = {
+    f150: ['glove', 198], ram1500: ['glove', 353], explorer: ['glove', 140], nautilus: ['glove', 147], mache: ['glove', 129], prologue: ['glove', 149], qx60: ['glove', 544], grandcherokee: ['glove', 335], durango: ['glove', 291],
+    pacifica: ['glove', 273], tucson: ['glove', 540], elantra: ['glove', 626], gv70: ['glove', 658], rx350: ['glove', 461], camry: ['glove', 494], camryh: ['glove', 411], corolla: ['glove', 303], prius: ['glove', 441],
+    rav4: ['glove', 418], tacoma: ['glove', 555], outback: ['glove', 269], sportage: ['glove', 0, 'kcab'], sentra: ['dash', 469], modely: ['foot', 0, 'tcab'], bz4x: ['foot', 499], r1s: ['frunk', 409], ioniq5: ['frunk', 576]
+  };
+  for (const [part, list] of [['coolant', COOLANT], ['airfilter', AIR], ['cabin', CABIN]]) for (const id of Object.keys(list)) if (P[id]) P[id][part] = list[id];
   // The key in S when the manual with the drawing is not the one the model's figures come from.
   const BOOK = { f150: 'f150om', ram1500: 'ramom', encoregx: 'encom' };
-  const KINDS = ['battery', 'fuse', 'washer', 'fuel', 'charge'], side = { L: ['驾驶员一侧', "on the driver's side"], R: ['副驾驶一侧', 'on the passenger side'], LR: ['左右两边各有一个', 'one on each side'] };
+  const KINDS = ['battery', 'fuse', 'washer', 'fuel', 'charge', 'coolant', 'airfilter', 'cabin'], side = { L: ['驾驶员一侧', "on the driver's side"], R: ['副驾驶一侧', 'on the passenger side'], LR: ['左右两边各有一个', 'one on each side'] };
   const under = s => ['在引擎盖下面，' + side[s][0], 'under the hood, ' + side[s][1]];
+  const tank = s => ['副水箱在引擎盖下面，' + side[s][0], 'the coolant tank is under the hood, ' + side[s][1]];
   const WORDS = {
     battery: { L: under('L'), R: under('R'), hood: ['在引擎盖下面，哪一侧还没查到', 'under the hood; which side is not confirmed yet'], frunk: ['在前备箱里的盖板下面', 'under a panel in the front trunk'], seat: ['在副驾驶座椅下面，不在引擎盖下', 'under the front passenger seat, not under the hood'],
       cargo: ['在后备箱，不在引擎盖下', 'in the cargo area, not under the hood'], cargoR: ['在后备箱右侧，不在引擎盖下', 'on the right side of the trunk, not under the hood'], spare: ['在车尾备胎下面，不在引擎盖下', 'at the back under the spare tire, not under the hood'] },
     fuse: { L: under('L'), R: under('R'), LR: under('LR'), hood: ['在引擎盖下面，哪一侧还没查到', 'under the hood; which side is not confirmed yet'], brake: ['在引擎盖下面，刹车油壶旁边', 'under the hood, next to the brake fluid reservoir'], glove: ['在手套箱里，拉下里面的盖子', 'in the glove box, behind the cover that swings down'] }, washer: { L: under('L'), R: under('R'), hood: ['在引擎盖下面，哪一侧还没查到', 'under the hood; which side is not confirmed yet'] },
     fuel: { L: ['在车尾驾驶员一侧', "at the rear on the driver's side"], R: ['在车尾副驾驶一侧', 'at the rear on the passenger side'] },
-    charge: { LF: ['在驾驶员一侧，前轮和车门之间', "on the driver's side, between the front wheel and the door"], NL: ['在驾驶员一侧，前轮前面', "on the driver's side, ahead of the front wheel"], LR: ['在车尾驾驶员一侧', "at the rear on the driver's side"], RR: ['在车尾副驾驶一侧', 'at the rear on the passenger side'] }
+    charge: { LF: ['在驾驶员一侧，前轮和车门之间', "on the driver's side, between the front wheel and the door"], NL: ['在驾驶员一侧，前轮前面', "on the driver's side, ahead of the front wheel"], LR: ['在车尾驾驶员一侧', "at the rear on the driver's side"], RR: ['在车尾副驾驶一侧', 'at the rear on the passenger side'] },
+    coolant: { L: tank('L'), R: tank('R'), C: ['副水箱在引擎盖下面，中间靠前', 'the coolant tank is under the hood, in the middle at the front'] }, airfilter: { L: under('L'), R: under('R'), C: ['在引擎盖下面，中间靠前', 'under the hood, in the middle at the front'] },
+    cabin: { glove: ['在手套箱后面', 'behind the glove box'], dash: ['在仪表台里面，手册让经销商更换', 'inside the dashboard. The manual leaves the change to a dealer'], foot: ['在副驾驶脚部的面板后面，不在手套箱后面', 'behind a panel in the passenger footwell, not behind the glove box'], frunk: ['在车头的前备箱那里，不在手套箱后面', 'at the front trunk, not behind the glove box'] }
   };
   // What to do when the place is not known for this car.
   const ROUGH = {
     battery: ['有的车在后备箱或座椅下面。看手册里“12V 电瓶”那一节', 'some cars have it in the trunk or under a seat. See "12-volt battery" in the manual'], fuse: ['很多车不止一个。看手册里“保险丝”那一节', 'many cars have more than one. See "Fuses" in the manual'],
-    washer: ['找带挡风玻璃喷水标志的盖子', 'look for the cap with the windshield spray symbol'], fuel: ['看仪表盘油量表旁的小箭头，它指向油箱盖那一侧', 'the small arrow by the fuel gauge points to the filler side'], charge: ['看手册里“充电口”那一节', 'see "Charge port" in the manual']
+    washer: ['找带挡风玻璃喷水标志的盖子', 'look for the cap with the windshield spray symbol'], fuel: ['看仪表盘油量表旁的小箭头，它指向油箱盖那一侧', 'the small arrow by the fuel gauge points to the filler side'], charge: ['看手册里“充电口”那一节', 'see "Charge port" in the manual'],
+    coolant: ['副水箱是半透明的，壶身有上下标记。有的车不止一个。看手册里“冷却液”那一节', 'the tank is see-through with level marks on its side, and some cars have more than one. See "Coolant" in the manual'], airfilter: ['找粗进气管连着的那个盒子', 'look for the box that the wide air duct runs into'],
+    cabin: ['很多车在手套箱后面，有的在副驾驶脚部或引擎盖下面。看手册里“空调滤芯”那一节', 'on many cars behind the glove box, on some in the passenger footwell or under the hood. See "Cabin air filter" in the manual']
   };
+  // Washer fluid and coolant are poured into tanks that often stand side by side. Pouring one into the other harms the engine, so both are told apart when they share a side.
+  const PAIR = { coolant: ['washer', ['玻璃水壶也在这一侧，盖上是挡风玻璃喷水标志，别加错。', 'The washer tank is on this side too. Its cap shows a windshield spray. Do not mix them up.']], washer: ['coolant', ['冷却液壶也在这一侧，壶身有液位标记，别加错。', 'The coolant tank, with level marks on its side, is here too. Do not mix them up.']] };
+  const EVTANK = { ioniq5: ['R', 89], bz4x: ['R', 468] };   // an electric car has no coolant part on the drawing, but its tank can still stand next to the washer tank
+  function beside(m, part, at) { const q = PAIR[part], o = q && (P[m.id][q[0]] || part === 'washer' && EVTANK[m.id]); return o && ['L', 'R'].includes(at) && o[0] === at ? q[1] : null; }
   // Cars whose battery is out of reach are jump-started somewhere else, so the drawing must not send the clamps to the battery. [part to point at, words].
   const BOX = ['fuse', ['搭电接引擎盖下保险丝盒里的端子，不是接电瓶。', 'To jump-start, use the terminal inside the fuse box under the hood, not the battery.']], POST = ['fuse', ['搭电接引擎盖下保险丝盒附近的专用接线柱，不是接电瓶。', 'To jump-start, use the posts near the fuse box under the hood, not the battery.']];
   const HOOD = ['engine', ['搭电接引擎盖下专用的跨接点，不是接电瓶。', 'To jump-start, use the jump points under the hood, not the battery.']];
@@ -64,10 +95,11 @@
     const F = typeof module !== 'undefined' ? require('./cars-fuses.js').FUSES : root.CarFuses.FUSES, f = F[BOOK[m.id] || m.man]; if (!f) return null;
     const b = ['i', 'j', 'r'].map(k => f.box[k]).filter(Boolean); return b.length ? ['另外还有：' + b.map(x => bare(x[0])).join('；') + '。', 'Also: ' + b.map(x => bare(x[1])).join('; and ') + '.'] : null;
   }
+  const both = (a, b) => a && b ? [a[0] + b[0], a[1] + ' ' + b[1]] : a || b;
   // Where a part is drawn on a model: { at, page, src, sure }. at = null when we do not know.
   function of(m, part) {
     const p = m && P[m.id] && P[m.id][part]; if (!p) return { at: null, sure: false };
-    return { at: p[0], page: p[1], src: p[2] || BOOK[m.id] || m.man, sure: !['hood', 'brake', 'glove'].includes(p[0]), note: p[3] ? [p[3], p[4]] : part === 'fuse' ? inside(m) : null };
+    return { at: p[0], page: p[1], src: p[2] || BOOK[m.id] || m.man, sure: !['hood', 'brake'].includes(p[0]) && !(part === 'fuse' && p[0] === 'glove'), note: both(p[3] ? [p[3], p[4]] : part === 'fuse' ? inside(m) : null, beside(m, part, p[0])) };
   }
   // One line for the reader, or null for a part that sits in the same place on every car.
   function say(m, part, li) {

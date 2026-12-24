@@ -3,6 +3,7 @@
 // draw(name, text, model) returns it as SVG. Colours come from the page through the pc-* classes.
 (function (root) {
   const p = (d, c = 'l') => (c === 'cable' ? `<path d="${d}" class="pc-case"/>` : '') + `<path d="${d}" class="pc-${c}"/>`, c = (x, y, r, k = 'b') => `<circle cx="${x}" cy="${y}" r="${r}" class="pc-${k}"/>`, r = (x, y, w, h, q = 3, k = 'b') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" class="pc-${k}"/>`;
+  const Places = () => typeof module !== 'undefined' ? require('./places.js') : root.CarPlaces, OUT = /取出|拉出|抽出|取下|拉下/;
   const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m]);
   const t = (x, y, s, z = 13, k = 't') => `<text x="${x}" y="${y}" font-size="${z}" class="pc-${k}">${esc(s)}</text>`, g = (x, y, s, z = 1, a = 0) => `<g transform="translate(${x} ${y}) scale(${z}) rotate(${a})">${s}</g>`;
   // Shared pieces
@@ -116,7 +117,13 @@
     // Car
     gear: () => r(44, 12, 52, 84, 10) + ['P', 'R', 'N', 'D'].map((s, i) => (i ? '' : c(70, 26, 10, 'act')) + t(70, 31 + i * 20, s, 14, i ? 't' : 'inv')).join('') + p('M150 12L170 56', 'thick') + r(150, 56, 48, 20, 4, 'dark') + arrow(206, 26, 186, 52),
     softpedal: () => p('M60 10L74 40', 'thick') + r(52, 40, 46, 18, 4, 'dark') + yes(74, 92) + p('M150 10L176 72', 'thick') + r(158, 72, 46, 18, 4, 'dark') + arrow(214, 30, 214, 70, 'warnl') + p('M134 94h92', 'th'),
-    handbrake: () => c(62, 54, 28, 'red') + t(62, 63, 'P', 25, 'inv') + p('M110 88h84') + p('M122 86L168 32', 'thick') + p('M122 86L186 72', 'th') + arrow(206, 68, 192, 30),
+    // The parking brake is a pedal, a lever or a switch, and some switches work the other way round. sorts.js takes that from the model's own steps.
+    // m.park is the drawing of how this car's parking brake is let go, or 'auto' when it has no control of its own.
+    handbrake: (s, m) => {
+      if (/松开/.test(s)) return D.brakeoff(s, m);
+      const k = m && m.park, sw = r(140, 24, 62, 62, 10, 'dark') + c(171, 55, 17) + t(171, 62, 'P', 20), lamp = c(62, 54, 28, 'red') + t(62, 63, 'P', 25, 'inv');
+      return lamp + ({ pbdown: () => sw + arrow(218, 86, 218, 28), pbutton: () => sw + arrow(218, 28, 218, 86), pbtoggle: () => sw + arrow(228, 40, 206, 50), pbpull: () => r(146, 46, 50, 18, 8, 'act') + arrow(171, 104, 171, 68), pbpedal: () => p('M142 10L166 58', 'thick') + r(140, 58, 58, 22, 5, 'dark') + arrow(218, 24, 218, 82), auto: () => r(140, 24, 62, 62, 10, 'dark') + t(171, 65, 'P', 30, 'inv') }[k] || (() => r(110, 34, 40, 40, 8, 'dark') + c(130, 54, 11) + t(130, 59, 'P', 14) + p('M164 44l-6 20', 'thick') + p('M176 86L212 40', 'thick') + p('M170 88h54') + arrow(232, 66, 224, 36)))();
+    },
     warnlamp: () => dash(c(120, 62, 22, 'lit') + t(120, 71, '!', 26, 'on') + p('M84 62h-12M156 62h12', 'litl')),
     // Engine light. The outline is our own, the same one looks.js uses.
     millamp: () => r(12, 10, 98, 72, 10, 'dark') + milsign(61, 48) + r(130, 10, 98, 72, 10, 'dark') + milsign(179, 48) + p('M140 24l-6-6M218 24l6-6M140 68l-6 6M218 68l6 6', 'litl') + p('M34 98H88', 'litl') + p('M140 98h10M158 98h10M176 98h10M194 98h24', 'litl'),
@@ -154,7 +161,8 @@
     gascap: s => /没有油箱盖要拧/.test(s) ? D.capless() : r(44, 18, 70, 74, 10) + c(79, 55, 24, 'dark') + r(75, 34, 8, 42, 3, 'mid') + turn(79, 55, 34) + (p('M160 40l8 8M178 34v12M196 40l-8 8', 'go') + t(178, 74, 'click', 14, 'v')),
     capseal: s => (/取下油箱盖/.test(s) ? turn(70, 52, 38, -1) : /拧紧/.test(s) ? turn(70, 52, 38) : '') + c(70, 52, 28, 'dark') + c(70, 52, 20, 'ringo') + yes(70, 94) + c(170, 52, 28, 'dark') + c(170, 52, 20, 'ringbad') + p('M184 30l-6 10M156 66l-8 6', 'w') + bad(170, 94),
     obd: () => r(130, 16, 66, 74, 8, 'dark') + r(138, 26, 50, 24, 3, 'glass') + t(163, 43, 'P0…', 14) + c(150, 68, 5) + c(176, 68, 5) + p('M130 54H96', 'thick') + p('M44 38h50l-6 32H50z') + p('M56 48h26M58 58h22', 'th'),
-    dip: () => arrow(104, 34, 60, 34) + arrow(60, 76, 104, 76) + p('M34 54H150', 'thick') + c(24, 54, 10, 'act') + r(140, 44, 80, 20, 4) + r(172, 44, 48, 20, 4, 'oil') + p('M158 38v32M206 38v32') + t(158, 88, 'MAX', 11) + t(206, 88, 'MIN', 11),
+    // A car without a dipstick (gauge in cars-models.js) shows its level on the screen.
+    dip: (s, m) => m && ['run', 'off'].includes(m.gauge) ? D.oilscreen(s, m) : arrow(104, 34, 60, 34) + arrow(60, 76, 104, 76) + p('M34 54H150', 'thick') + c(24, 54, 10, 'act') + r(140, 44, 80, 20, 4) + r(172, 44, 48, 20, 4, 'oil') + p('M158 38v32M206 38v32') + t(158, 88, 'MAX', 11) + t(206, 88, 'MIN', 11),
     oiladd: s => { const all = [...new Set(s.replace(/（?(买不到|没有)时[^，。）]*/g, '').match(/\d+W-\d+/g) || [])]; if (all.length > 3) all.length = 0; return p('M96 22h60l-20 26v22h-20V48z', 'mid') + r(98, 72, 56, 14, 4, 'dark') + p('M40 12l44 6-6 12-38 34-18-24z', 'b') + p('M82 28q20 0 34 18', 'oill') + all.map((w, i) => t(196, 60 + (i - (all.length - 1) / 2) * 24, w, 15, 'v')).join(''); },
     level: s => car(60, 30, 1.200) + ground(77) + p('M96 88h48') + c(120, 88, 4, 'act') + (amount(s) ? t(120, 106, amount(s), 13, 'v') : ''),
     oilleak: () => car(56, 26, 1.250) + ground(74) + p('M76 88q16-8 40-4t26 6-30 6-36-8z', 'oil') + c(182, 78, 15, 'glass') + p('M193 89l12 12', 'thick'),
@@ -262,7 +270,11 @@
     vent: () => r(40, 26, 70, 52, 6) + p('M50 38h50M50 50h50M50 62h50') + p('M122 38q12-8 24 0t24 0M122 52q12-8 24 0t24 0M122 66q12-8 24 0t24 0', 'go'),
     grille: () => r(40, 16, 116, 76, 6) + p(Array.from({ length: 8 }, (_, i) => `M${54 + i * 13} 24v60`).join(''), 'th') + p('M68 40q16-14 26 2-12 14-26-2zM108 62q16-14 26 2-12 14-26-2z', 'leaf') + arrow(166, 54, 208, 54),
     glove: () => p('M30 20H210V48H30z') + p('M60 48H180L170 88H70z') + r(112, 56, 16, 6, 2, 'dark') + arrow(198, 58, 198, 94),
-    glovefilter: s => r(38, 16, 90, 76, 4) + r(50, 30, 66, 34, 3, 'dark') + filter(136, 28) + (/取出|拉出|抽出|取下|拉下/.test(s) ? arrow(122, 82, 166, 82) : arrow(166, 82, 122, 82)),
+    // The cabin filter is drawn where it is on this car (places.js). When that is not known, only the filter is drawn.
+    glovefilter: (s, m) => { const at = m && !m.steam && Places().of(m, 'cabin').at; return at === 'foot' ? D.footfilter(s) : at === 'frunk' ? D.frunkfilter(s) : m && at !== 'glove' ? filter(89, 34) + p('M40 36q14 8 0 18t0 18M62 36q14 8 0 18t0 18M176 36q14 8 0 18t0 18M198 36q14 8 0 18t0 18', 'th') : D.behindglove(s); },
+    footfilter: s => p('M34 14V92H150', 'thick') + p('M34 14q40-4 66 10v18', 'thick') + r(46, 48, 40, 32, 3, 'dark') + filter(136, 28) + (OUT.test(s) ? arrow(96, 82, 146, 82) : arrow(146, 82, 96, 82)),
+    frunkfilter: s => car(24, 42, 1.3) + p('M128 58L150 22', 'thick') + filter(156, 42) + (OUT.test(s) ? arrow(132, 96, 176, 96) : arrow(176, 96, 132, 96)),
+    behindglove: s => r(38, 16, 90, 76, 4) + r(50, 30, 66, 34, 3, 'dark') + filter(136, 28) + (/取出|拉出|抽出|取下|拉下/.test(s) ? arrow(122, 82, 166, 82) : arrow(166, 82, 122, 82)),
     up: s => {
       const way = /朝车尾/.test(s) ? 'rear' : /朝下/.test(s) ? 'down' : /朝车厢/.test(s) ? 'in' : /UP/.test(s) ? 'up' : 'same';
       if (way === 'same') return [30, 148].map(x => filter(x, 44) + p(`M${x + 31} 38V12M${x + 21} 21l10-10 10 10`, 'go')).join('') + p('M110 58h20M110 68h20', 'go');
@@ -356,7 +368,7 @@
     ['car', 'press', /双手按在引擎盖/, /hoodopen/], ['car', 'shut', /把引擎盖放低|都不在缝里|和车身齐平/, /hoodopen/], ['car', 'lift', /向上提前边缘/, /hoodopen/], ['car', 'batttest', /可能是(低压电池|12V 电瓶)没电/, /hoodopen/], ['car', 'frunk', /前备箱(键|的“Open”)/, /hoodopen/],
     ['car', 'puddle', /带颜色的液体/, /coolantlow/], ['car', 'hotcap', /不要自己打开冷却液壶/, /coolantlow/], ['car', 'tempgauge', /温度表变红/, /coolantlow/],
     // oil
-    ['car', 'oilleak', /经常需要补油/], ['car', 'tow', /补油后仍亮/], ['car', 'oiladd', /就补|加入/, /oil/], ['car', 'level', /平地/], ['car', 'dip', /油尺|再量/], ['car', 'dip', /查机油/],
+    ['car', 'oilleak', /经常需要补油/], ['car', 'tow', /补油后仍亮/], ['car', 'oiladd', /就补|加入/, /oil/], ['car', 'level', /平地/], ['car', 'dip', /油尺|再量/], ['car', 'dip', /查(一下)?机油/],
     // dash and lamps
     ['car', 'gear', /挡位|踩住刹车(再|换)|再换挡|换挡按钮|挂 P$|挂 P。/, /nostart|shift|screen/], ['car', 'fobstart', /贴近启动|钥匙贴近|顶住启动键/], ['car', 'halves', /车内灯和大灯/], ['car', 'fuelgauge', /油表/], ['car', 'acoff', /关掉空调/, /battlight/], ['car', 'battlamp', /熄火后可能|不要随意熄火/], ['car', 'call', /联系维修人员|联系经销商|^让|叫道路救援|叫救援|联系道路救援/],
     ['car', 'warnlamp', /^灯(在闪|仍|还)|ABS|开几天灯才|就绪灯/], ['car', 'gascap', /拧到听见|拧紧/, /mil|gascap/], ['car', 'call', /不要自己插读码器/, /mil/], ['car', 'drive', /^灯常亮而车/, /mil/], ['car', 'obd', /故障码|读码器|OBD/], ['car', 'capseal', /密封圈/], ['car', 'gascap', /油箱盖/],
@@ -422,7 +434,7 @@
   D.nocold = () => p('M42 88Q48 30 106 26T170 88z', 'glass') + p('M70 86V50M100 86V44M130 86V50M62 58l8-9 8 9M92 52l8-9 8 9M122 58l8-9 8 9', 'flow') + ban(104, 58, 44) + p('M204 28v48M184 40l40 24M224 40l-40 24', 'flow');
   D.attach = () => porta(66, 34) + r(50, 78, 32, 14, 4, 'act') + p('M62 92v8M70 92v8') + arrow(100, 88, 100, 60) + yes(180, 54);
   D.stalk = s => { const two = /往上拨两次/.test(s); return (/往上/.test(s) ? arrow(208, 56, 208, 16) + (two ? t(222, 80, '× 2', 14, 'v') : '') : /压到最低|往下/.test(s) ? arrow(208, 16, 208, 56) : '') + c(62, 54, 34) + c(62, 54, 9, 'dark') + p('M96 50L166 34', 'thick') + r(160, 24, 26, 14, 4, 'dark') + t(150, 78, /MIST/.test(s) ? 'MIST' : amount(s.replace(/^约 \d+ 秒内，/, '')), 16, 'v'); };
-  D.brakeoff = () => r(24, 28, 62, 50, 8, 'dark') + c(55, 53, 16) + t(55, 60, 'P', 19) + yes(55, 94) + t(102, 60, '/', 26) + p('M122 86h76') + p('M132 84L196 70', 'thick') + p('M132 84L172 34', 'th') + arrow(196, 28, 208, 58);
+  D.brakeoff = (s, m) => m && m.park ? m.park === 'auto' ? D.lamprelease() : D[m.park]() : r(24, 28, 62, 50, 8, 'dark') + c(55, 53, 16) + t(55, 60, 'P', 19) + yes(55, 94) + t(102, 60, '/', 26) + p('M122 86h76') + p('M132 84L196 70', 'thick') + p('M132 84L172 34', 'th') + arrow(196, 28, 208, 58);
   D.nolock = () => group(92, 14) + porta(92, 42) + p('M58 60l-12 10M62 72l-6 14M128 72l6 14', 'warnl') + steam(146, 40) + ban(92, 54, 44);
   // What the machine is switched on with: a key, the big dial or a rocker. The text says which one this model has.
   D.switch = (s, m) => {

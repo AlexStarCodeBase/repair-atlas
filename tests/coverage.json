@@ -6,11 +6,11 @@
   "car": 48,
   "guided": 3386,
   "combos": {
-   "mixed": 1537,
-   "general": 1673,
-   "common": 5968,
+   "mixed": 1538,
+   "general": 1672,
+   "common": 5963,
    "model": 176,
-   "steps": 608,
+   "steps": 613,
    "none": 838
   },
   "records": 378,
@@ -2201,7 +2201,7 @@
   "f150/key": "mixed",
   "f150/shift": "general",
   "f150/acwarm": "mixed",
-  "f150/cabinfilter": "common",
+  "f150/cabinfilter": "steps",
   "f150/foggy": "general",
   "f150/glare": "mixed",
   "f150/leaks": "mixed",
@@ -2741,7 +2741,7 @@
   "ram1500/key": "mixed",
   "ram1500/shift": "steps",
   "ram1500/acwarm": "mixed",
-  "ram1500/cabinfilter": "common",
+  "ram1500/cabinfilter": "steps",
   "ram1500/foggy": "general",
   "ram1500/glare": "mixed",
   "ram1500/leaks": "mixed",
@@ -5621,7 +5621,7 @@
   "xt5/key": "mixed",
   "xt5/shift": "general",
   "xt5/acwarm": "mixed",
-  "xt5/cabinfilter": "common",
+  "xt5/cabinfilter": "steps",
   "xt5/foggy": "general",
   "xt5/glare": "mixed",
   "xt5/leaks": "mixed",
@@ -5801,7 +5801,7 @@
   "encoregx/key": "mixed",
   "encoregx/shift": "general",
   "encoregx/acwarm": "mixed",
-  "encoregx/cabinfilter": "common",
+  "encoregx/cabinfilter": "steps",
   "encoregx/foggy": "general",
   "encoregx/glare": "mixed",
   "encoregx/leaks": "mixed",
@@ -7781,7 +7781,7 @@
   "glc/key": "mixed",
   "glc/shift": "general",
   "glc/acwarm": "mixed",
-  "glc/cabinfilter": "common",
+  "glc/cabinfilter": "steps",
   "glc/foggy": "general",
   "glc/glare": "general",
   "glc/leaks": "mixed",
@@ -9783,7 +9783,7 @@
   "mache/wetfloor": "general",
   "mache/phone": "general",
   "mache/camera": "general",
-  "mache/parkbrake": "general",
+  "mache/parkbrake": "mixed",
   "mache/nofuel": "none",
   "mache/bump": "general",
   "mache/alarm": "general",
@@ -25718,9 +25718,9 @@
    "withPage": 0
   },
   "glc/enginenoise": {
-   "questions": 4,
-   "reasons": 7,
-   "general": 7,
+   "questions": 3,
+   "reasons": 6,
+   "general": 6,
    "withPage": 0
   },
   "glc/smell": {
@@ -26078,9 +26078,9 @@
    "withPage": 0
   },
   "x3/enginenoise": {
-   "questions": 4,
-   "reasons": 7,
-   "general": 7,
+   "questions": 3,
+   "reasons": 6,
+   "general": 6,
    "withPage": 0
   },
   "x3/smell": {
@@ -26438,9 +26438,9 @@
    "withPage": 0
   },
   "countryman/enginenoise": {
-   "questions": 4,
-   "reasons": 7,
-   "general": 7,
+   "questions": 3,
+   "reasons": 6,
+   "general": 6,
    "withPage": 0
   },
   "countryman/smell": {
@@ -27878,9 +27878,9 @@
    "withPage": 0
   },
   "xc60/enginenoise": {
-   "questions": 4,
-   "reasons": 7,
-   "general": 7,
+   "questions": 3,
+   "reasons": 6,
+   "general": 6,
    "withPage": 0
   },
   "xc60/smell": {
@@ -29362,8 +29362,8 @@
   "mache/parkbrake": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "mache/wiperdead": {
    "questions": 3,
