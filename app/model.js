@@ -2,6 +2,8 @@
 // controls, group type), not its looks: no brand shapes, colours or logos. Without a model it draws a generic single-boiler machine.
 // Units are roughly centimetres. +Z is the front.
 window.buildMachine = function (THREE, model) {
+  // Where this machine has the parts people touch (coffee-places.js).
+  const spot = part => window.CoffeePlaces ? window.CoffeePlaces.at(model, part) : null, tankAt = spot('tank'), sw = spot('power'), turnAt = spot('knob'), left = spot('wand') === 'L';
   const c = model || { heat: 'single', gauge: 1, steam: 'knob', valve: true, ctl: 'buttons' }, keep = window.Atlas.partsOf(model);
   const parts = {}, root = new THREE.Group();
   const M = (color, metalness = .1, roughness = .55, extra) => new THREE.MeshStandardMaterial(Object.assign({ color, metalness, roughness }, extra));
@@ -33,13 +35,27 @@ window.buildMachine = function (THREE, model) {
   add(g, tube([[-12, 35, -13], [-12, 35, 9.4], [12, 35, 9.4], [12, 35, -13]], .28), rail);
   for (const [x, z] of [[-12, -12], [-12, 0], [-12, 8], [12, 8], [12, 0], [12, -12]]) add(g, cyl(.2, .2, 1.8, 10), rail, x, 34.4, z);
 
-  // Water tank, lifted out of the back
-  g = part('tank', -7, 17, -14);
-  add(g, box(10.5, 22, 5, .8), M(0x9fd3e6, 0, .1, { transparent: true, opacity: .42 }), -6.4, 16, -11.4);
-  add(g, box(9.7, 15, 4.2, .6), M(0x3f9fc6, 0, .1, { transparent: true, opacity: .55 }), -6.4, 12.8, -11.4);
-  add(g, box(10.9, .9, 5.4, .4), dark(), -6.4, 27.4, -11.4);
-  add(g, box(4, .7, 1.2, .3), dark(), -6.4, 28.1, -11.4);
-  add(g, cyl(.9, .7, 1.2, 20), dark(), -6.4, 4.6, -11.4);
+  // A power switch on the side stays with the housing
+  const rocker = { baseR: [13.2, 3.4, -7], sideR: [13.2, 10, -7], sideL: [-13.2, 15, -3], rearL: [-13.2, 3.4, -10] }[sw];
+  if (rocker) add(g, box(.6, 1.7, 2.6, .15), M(0xc2351f, 0, .4), ...rocker);
+
+  // Descaling ports behind the drip tray, under a cover
+  if (spot('tray') === 'descale') add(g, box(5, 2.6, .5, .2), M(0x8c9298, .2, .5), 7.4, 11, 2.8);
+
+  // Water tank, lifted out of the back. On one kind it lies in the base behind the drip tray and slides out at the front.
+  if (tankAt === 'under') {
+    g = part('tank', 0, 0, 12);
+    add(g, box(20, 4.4, 5, .8), M(0x9fd3e6, 0, .1, { transparent: true, opacity: .42 }), 0, 5.8, -.6);
+    add(g, box(19.2, 3, 4.2, .6), M(0x3f9fc6, 0, .1, { transparent: true, opacity: .55 }), 0, 5.2, -.6);
+    add(g, box(6, .9, 1, .3), dark(), 0, 7.4, 2);
+  } else {
+    g = part('tank', -7, 17, -14);
+    add(g, box(10.5, 22, 5, .8), M(0x9fd3e6, 0, .1, { transparent: true, opacity: .42 }), -6.4, 16, -11.4);
+    add(g, box(9.7, 15, 4.2, .6), M(0x3f9fc6, 0, .1, { transparent: true, opacity: .55 }), -6.4, 12.8, -11.4);
+    add(g, box(10.9, .9, 5.4, .4), dark(), -6.4, 27.4, -11.4);
+    add(g, box(4, .7, 1.2, .3), dark(), -6.4, 28.1, -11.4);
+    add(g, cyl(.9, .7, 1.2, 20), dark(), -6.4, 4.6, -11.4);
+  }
 
   // Vibratory pump: coil, frame, brass outlet, tubing
   g = part('pump', -17, -1, -2);
@@ -49,6 +65,8 @@ window.buildMachine = function (THREE, model) {
   add(g, cyl(.75, .75, 2, 20), M(0xe8e4da, 0, .5), -11, 7.4, -4, 0, 0, H);
   add(g, tube([[-2, 7.4, -4], [0, 8, -5], [1.6, 12, -5.4], [2, 17, -5], [2, 20, -4]], .3), M(0xe9e6dd, 0, .4));
   for (const x of [-9.4, -5.4]) add(g, cyl(.6, .7, 1.2, 16), rubber(), x, 4.3, -4);
+
+  if (tankAt === 'under') g.children.forEach(o => { o.position.z -= 3; });
 
   // Heater, by type
   g = part('boiler', 0, 15, 0);
@@ -115,28 +133,36 @@ window.buildMachine = function (THREE, model) {
   add(g, cyl(1.05, 1.35, 9, 28), wood(), 0, 15.9, 18.6, H + .06);
   add(g, new THREE.SphereGeometry(1.35, 24, 16), wood(), 0, 15.6, 23);
 
-  // Steam wand
-  g = part('wand', 15, 0, 9);
-  add(g, new THREE.SphereGeometry(1.1, 24, 16), steel(), 10.4, 23.5, 4.2);
-  add(g, tube([[10.4, 23.4, 4.2], [10.8, 20, 6.4], [11.3, 14, 8], [11.7, 8.6, 9.2]], .42), steel());
-  add(g, tube([[10.95, 18, 6.9], [11.2, 15.5, 7.65], [11.4, 13, 8.2]], .72), rubber());
-  add(g, cyl(.6, .4, 1.1, 20), steel(), 11.75, 8.1, 9.3);
+  // Steam wand, on the side this machine has it
+  const hand = left ? -1 : 1;
+  g = part('wand', hand * 15, 0, 9);
+  add(g, new THREE.SphereGeometry(1.1, 24, 16), steel(), hand * 10.4, 23.5, 4.2);
+  add(g, tube([[hand * 10.4, 23.4, 4.2], [hand * 10.8, 20, 6.4], [hand * 11.3, 14, 8], [hand * 11.7, 8.6, 9.2]], .42), steel());
+  add(g, tube([[hand * 10.95, 18, 6.9], [hand * 11.2, 15.5, 7.65], [hand * 11.4, 13, 8.2]], .72), rubber());
+  add(g, cyl(.6, .4, 1.1, 20), steel(), hand * 11.75, 8.1, 9.3);
 
   if (c.auto) { add(g, cyl(1.7, 1.7, .5, 32), dark(), 10.2, 6.5, 8.6); add(g, cyl(.8, .8, .3, 24), brass(), 10.2, 6.85, 8.6); }
 
-  // Steam knob, dial or lever and its valve, on the right side of the front panel
-  g = part('knob', 13, 8, 9);
-  if (c.steam === 'lever') { add(g, cyl(.9, .9, 1.6, 20), steel(), 9.4, 29, 5.4, H); add(g, tube([[9.4, 29, 6], [9.4, 27.4, 7.6], [9.4, 25.4, 8.4]], .45), steel()); }
-  else add(g, cyl(1.9, 2.1, 1.7, c.steam === 'dial' ? 40 : 12), c.steam === 'dial' ? dark() : wood(), 9.4, 29, 5.6, H);
-  add(g, cyl(1.2, 1.2, .3, 24), steel(), 9.4, 29, 6.55, H);
-  add(g, cyl(.5, .5, 5, 16), brass(), 9.4, 29, 2.4, H);
-  add(g, box(1.8, 2.4, 1.8, .2), brass(), 9.4, 28.4, 0);
+  // Steam knob, dial or lever and its valve: on the front, or on the right side of the housing
+  const aside = turnAt === 'sideR' || turnAt === 'leverR', kx = left ? -9.4 : 9.4;
+  g = part('knob', left ? -13 : aside ? 18 : 13, 8, aside ? 2 : 9);
+  const cap = c.steam === 'dial' ? dark : wood, flutes = c.steam === 'dial' ? 40 : 12;
+  if (aside) {
+    if (c.steam === 'lever') { add(g, cyl(.9, .9, 1.6, 20), steel(), 13.8, 29, 0, 0, 0, H); add(g, tube([[14.4, 29, 0], [15.2, 28, 2.4], [15.4, 26, 5]], .5), steel()); }
+    else add(g, cyl(1.9, 2.1, 1.7, flutes), cap(), 14, 29, 0, 0, 0, -H);
+    add(g, cyl(1.2, 1.2, .3, 24), steel(), 14.95, 29, 0, 0, 0, H); add(g, cyl(.5, .5, 4, 16), brass(), 11.4, 29, 0, 0, 0, H); add(g, box(1.8, 2.4, 1.8, .2), brass(), 9.4, 28.4, 0);
+  } else {
+    if (c.steam === 'lever') { add(g, cyl(.9, .9, 1.6, 20), steel(), kx, 29, 5.4, H); add(g, tube([[kx, 29, 6], [kx, 27.4, 7.6], [kx, 25.4, 8.4]], .45), steel()); }
+    else add(g, cyl(1.9, 2.1, 1.7, flutes), cap(), kx, 29, 5.6, H);
+    add(g, cyl(1.2, 1.2, .3, 24), steel(), kx, 29, 6.55, H); add(g, cyl(.5, .5, 5, 16), brass(), kx, 29, 2.4, H); add(g, box(1.8, 2.4, 1.8, .2), brass(), kx, 28.4, 0);
+  }
 
   // Front panel and controls, by type
-  g = part('panel', -9, 9, 13);
+  g = part('panel', left ? 0 : -9, 9, 13);
   const red = M(0xb8452f, .1, .45), lamp = (x, y, on) => add(g, cyl(.32, .32, .3, 16), M(on ? 0xffc65a : 0x5b1b13, 0, .4, on ? { emissive: 0xffa520, emissiveIntensity: .9 } : {}), x, y, 4.5, H);
   add(g, box(24.4, 7.4, 1, .5), red, 0, 29, 3.9);
   const glass = (x, w, h) => { add(g, box(w, h, .5, .3), dark(), x, 29, 4.5); add(g, box(w - .7, h - .7, .1, .15), M(0x9fe3ea, 0, .4, { emissive: 0x2aa7b5, emissiveIntensity: .5 }), x, 29, 4.8); };
+  const held = g.children.length;
   if (c.ctl === 'touch') { glass(-3, 13, 5.4); for (let i = 0; i < 3; i++) add(g, box(2.8, 2.8, .08, .3), dark(), -7 + i * 4, 29, 4.9); }
   else if (c.ctl === 'lcd') { glass(-7, 7.6, 4.2); for (let i = 0; i < 2; i++) add(g, cyl(.8, .8, .8, 24), M(0xf7f1e4, .1, .4), -10 + i * 6, 26.3, 4.6, H); }
   else if (c.ctl === 'pid') { glass(-7.6, 5, 2.4); for (let i = 0; i < 2; i++) add(g, cyl(.8, .8, .8, 24), M(0xf7f1e4, .1, .4), -8.8 + i * 2.4, 26.6, 4.6, H); lamp(-10.8, 31.4, 1); }
@@ -144,6 +170,16 @@ window.buildMachine = function (THREE, model) {
   else if (c.ctl === 'switch') for (let i = 0; i < 3; i++) { add(g, box(2.2, 3.4, .7, .3), dark(), -9.8 + i * 3, 28.4, 4.5); lamp(-9.8 + i * 3, 31.4, !i); }
   else if (c.ctl === 'dial') { add(g, cyl(2.2, 2.4, 1.5, 36), dark(), -8, 28.8, 5, H); add(g, box(.3, 1.8, .2, .05), M(0xf7f1e4), -8, 29.6, 5.85); lamp(-4.6, 29.6, 1); lamp(-4.6, 28, 0); }
   else for (let i = 0; i < 3; i++) { add(g, cyl(1.05, 1.05, .8, 28), M(0xf7f1e4, .1, .4), -9.6 + i * 3, 28.4, 4.7, H); lamp(-9.6 + i * 3, 30.8, !i); }
+  // With the steam knob on the left, the controls stand to the right of it.
+  if (left) g.children.slice(held).forEach(o => { o.position.x += 5; });
+  // The power switch is red, where this machine has it.
+  const key = (x, y, z = 4.8, r = 1) => add(g, cyl(r, r, .9, 28), M(0xc2351f, 0, .4), x, y, z, H);
+  if (sw === 'first') { if (c.ctl === 'touch') key(-10.9, 29, 4.7, .8); else if (c.ctl === 'lcd') key(-10, 26.3, 4.8, .85); else if (c.ctl === 'switch') add(g, box(2.3, 3.5, .8, .3), M(0xc2351f, 0, .4), -9.8, 28.4, 4.6); else key(-9.6, 28.4, 4.8, 1.1); }
+  else if (sw === 'mid') add(g, box(2.2, 3, .8, .3), M(0xc2351f, 0, .4), .4, 30, 4.6);
+  else if (sw === 'third') key(-8.8, 26.6, 4.8, .85);
+  else if (sw === 'lowL') key(-6.4, 15.6, 2.7); else if (sw === 'cornerL') key(-9.4, 9.4, 2.7, .7);
+  // The other knob on machines with two is for hot water.
+  if (left || tankAt === 'under') { add(g, cyl(1.9, 2.1, 1.7, 12), dark(), left ? 9.4 : -9.4, 29, 5.6, H); add(g, cyl(1.2, 1.2, .3, 24), steel(), left ? 9.4 : -9.4, 29, 6.55, H); } else if (turnAt === 'leverR') add(g, cyl(1.7, 1.9, 1.5, 32), dark(), -13.7, 29, 0, 0, 0, H);
 
   // Pressure gauges
   g = part('gauge', 0, 13, 15);
@@ -176,7 +212,7 @@ window.buildMachine = function (THREE, model) {
   // Power cord, inlet and switch
   g = part('power', 8, -4, -21);
   add(g, box(4, 3, 1, .3), dark(), 7.4, 7, -15.2);
-  add(g, box(1.6, 1.4, .5, .15), M(0xc2351f, 0, .4), 6.6, 7, -15.8);
+  if (!model) add(g, box(1.6, 1.4, .5, .15), M(0xc2351f, 0, .4), 6.6, 7, -15.8);
   add(g, tube([[8.4, 7, -15.6], [8.8, 5, -18], [8, .7, -20], [3, .5, -21], [-2, .5, -20]], .4), dark());
   add(g, box(2.4, 1.6, 2, .3), dark(), -3, .9, -20);
   for (const s of [-.45, .45]) add(g, box(1.2, .2, .4, .05), brass(), -4.7, .9, -20 + s);
