@@ -528,7 +528,7 @@
       const r = Object.assign({}, e, o, { zh, en, src, fell: !o && m && m.kb.some(x => x.id === e.id) ? 1 : 0, kw: e.kw && o && o.kw && o.kw !== e.kw ? e.kw + '|' + o.kw : (o && o.kw) || e.kw, own: o ? 1 : 0, filled: used.size + (!o && e.tuned || 0) });
       r.parts = (o && o.parts || e.parts).filter(p => has.includes(p)); if (!r.parts.length) r.parts = ['dash']; r.keys = r.kw.split('|'); return r;
     };
-    for (let e of KB) { e = A.tune(e, m); if (e.id === 'mil' && m && !m.ev) e = milFor(e, m); const o = own.get(e.id); own.delete(e.id); if (!o && !H.keeps(e)) continue; if (e.gas && m && m.ev && !o) continue; out.push(make(e.gas && m && m.ev ? Object.assign({}, e, { kw: '' }) : e, o)); }
+    for (let e of KB) { e = A.tune(e, m); if (e.id === 'mil' && m && !m.ev) e = milFor(e, m); const o = own.get(e.id); own.delete(e.id); if (!o && !H.keeps(e)) continue; if (e.gas && m && m.ev && !o || e.ev && m && !m.ev) continue; out.push(make(e.gas && m && m.ev ? Object.assign({}, e, { kw: '' }) : e, o)); }
     own.forEach(o => out.push(make(o, o)));
     return cache[key] = out;
   }
