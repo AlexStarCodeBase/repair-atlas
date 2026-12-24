@@ -3585,3 +3585,9 @@ D|coffee|小孩把机器拽下来砸到自己
 D|coffee|the machine fell on my child
 O|car|前车主抽烟留下的味道
 O|coffee|does it have a child lock
+O|car|steering column groans when i turn it
+O|car|steering wheel creaks when i touch it
+O|car|brakes groan at low speed
+O|car|brakes creak as i come to a stop
+O|car|提示前方紧急制动不可用
+O|car|front emergency braking unavailable message
