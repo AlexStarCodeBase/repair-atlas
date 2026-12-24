@@ -94,7 +94,13 @@ for (const m of [null, ...A.MODELS]) {
 { const K = require('../app/cars-works.js'); for (const m of A.MODELS) for (const mode of K.modesOf(m.id)) { K.modeOf(m.id, mode).steps.forEach(s => used.add(s.src)); K.faultsOf(m.id, mode).forEach(f => used.add(K.simulate(m.id, f).why.src)); } }
 for (const k in A.S) if (!used.has(k)) console.log('unused source', k);
 // Brakes and tires: a red light that stays on means stop, and every tire change starts by looking for a spare and never oils the threads.
-for (const m of A.MODELS) { n++; const g = id => A.kbFor(m.id).find(e => e.id === id), b = g('brakelight').en[2].join(' '), f = g('flat'); if (!/red light stays on[^.]*do not drive/.test(b)) no(m.id, 'brakelight'); if (!f.own && (!/for a spare/.test(f.en[2][1]) || !/No oil or grease/.test(f.en[2].join(' ')))) no(m.id, 'flat'); if (m.lugnote && /螺栓/.test(m.lugnote[0]) && /每颗螺母|\bnuts? half|each nut/.test(f.zh[2].join('') + f.en[2].join(' '))) no(m.id, 'flat says nuts on a car with bolts'); }
+for (const m of A.MODELS) { n++; const g = id => A.kbFor(m.id).find(e => e.id === id), b = g('brakelight').en[2].join(' '), f = g('flat'); if (!/red light stays on[^.]*do not drive/.test(b)) no(m.id, 'brakelight'); if (!f.own && (!/\bspare\b/.test(f.en[2][1]) || !/No oil or grease/.test(f.en[2].join(' ')))) no(m.id, 'flat'); if (m.lugnote && /螺栓/.test(m.lugnote[0]) && /每颗螺母|\bnuts? half|each nut/.test(f.zh[2].join('') + f.en[2].join(' '))) no(m.id, 'flat says nuts on a car with bolts'); }
+// At the roadside: a car without a spare gets no jack step, a spare that hangs under the car is taken out before the car goes up, and the jack goes where this car's manual says.
+// Six models are read from copies without those pages, and say so by pointing at the manual.
+for (const m of A.MODELS) { n++; const f = A.kbFor(m.id).find(e => e.id === 'flat'), en = f.en[2], up = en.findIndex(s => /\bjack only\b|Put the jack/.test(s));
+  if (['accordh', 'crvh'].includes(m.id) && (up >= 0 || !/kit/.test(en.join(' ')))) no(m.id, 'flat: this car has no jack');
+  const under = en.findIndex(s => /hangs under/.test(s)); if (under >= 0 && up >= 0 && (under >= up || !/before/i.test(en[under]))) no(m.id, 'flat: the spare comes out from under the car before it is raised');
+  if (!f.own && up >= 0 && /at a lift point shown in your manual/.test(en[up]) !== ['x3', 'tiguan', 'q5', 'cayenne', 'xc60', 'defender'].includes(m.id)) no(m.id, 'flat: where the jack goes', en[up]); }
 // Models read only from online copies carry the "check your own manual" line; every one of them has its own wheel steps, not just the torque.
 { const copies = A.MODELS.filter(m => m.copy).map(m => m.id); n++; if (copies.join() !== 'x3,tiguan,q5,cayenne,xc60,defender') no('copy', 'which models are read from copies', copies);
   for (const id of copies) { n++; const f = A.kbFor(id).find(e => e.id === 'flat'), m = A.modelOf(id); if (!f.own && !(m.turn || m.lift)) no(id, 'flat has nothing of its own'); } }
