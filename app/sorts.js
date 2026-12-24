@@ -312,6 +312,8 @@
     for (const n of Object.values(f.nodes)) { n.part = at(n.part); n.why = n.why.filter(w => { const l = R.LINKS[w]; return has.includes(l.from) && has.includes(l.to); }); }
     if (A === C && m) { for (const n of Object.values(f.nodes)) if (n.list === 'fuse' && !o.fuse) delete n.list; }
     if (m) OWN.apply(f, id, manual, o);
+    // A Model Y has no brightness wheel for its gauges: everything is on the screen.
+    if (id === 'domelight' && m && m.id === 'modely') { delete f.nodes.dim; for (const n of Object.values(f.nodes)) n.to = n.to.map(a => a[3] === 'dim' ? [...a.slice(0, 3), 'after', ...a.slice(4)] : a); }
     // This model's own words can move the hand somewhere else, so the mark is set again from what the step now shows (aim.js).
     for (const n of Object.values(f.nodes)) n.part = Aim.part(A === C ? 'car' : 'coffee', n.pic, n.zh[0], has) || n.part;
     return Object.assign(f, { manual });

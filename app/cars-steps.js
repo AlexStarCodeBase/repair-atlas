@@ -191,7 +191,8 @@
     mdx: hondaLight(212), accordh: hondaLight(143), civic: hondaLight(['cvlight']), accord: hondaLight(['aclight']), durango: tenLight(45), pacifica: tenLight(65), ramom: tenLight(50), prologue: tenLight(117) };
   const defeat = page => [page, '按一下车顶控制台上的 Dome Defeat 键。', '按下它，门开着灯也不亮。旁边的 Dome ON 键按着没弹起，灯就一直亮。', 'Press Dome Defeat, one of the buttons above the front seats.', 'It keeps the lights off even with a door open. If the Dome ON button next to it is on, the lights stay on.'];
   const fordLight = page => [page, '按一下车顶控制台上“全部车内灯”的键，再按一次。', '这个键会把所有车内灯一起打开。', 'Press the button for all interior lamps on the overhead console, then press it again.', 'That button switches every lamp inside on together.'];
-  const KNOB = { jeepl: defeat(75), ramom: defeat(50), f150om: fordLight(156), explorer: fordLight(112), mache: fordLight(106), nautilus: fordLight(120),
+  const KNOB = { modely: [['tdome'], '在中控屏点“Controls”“Lights”，把 Dome Lights 设成 Auto 或关掉。', '用手碰一下灯罩，也能单独开关那一盏。', 'On the center screen open Controls, then Lights, and set the dome lights to Auto or off.', 'Touching the lens switches that one light on or off as well.', 'screen'],
+    jeepl: defeat(75), ramom: defeat(50), f150om: fordLight(156), explorer: fordLight(112), mache: fordLight(106), nautilus: fordLight(120),
     silvom: [147, '按一下车顶控制台上灯旁边的 OFF 键。', '键上的小灯亮，门开着车内灯也不亮。再按一次就恢复。', 'Press the OFF button by the dome lamp in the overhead console.', 'While its small light is on, the lamps stay off even with a door open. Press again to undo it.'],
     sierraom: [151, '按一下车顶控制台上灯旁边的 OFF 键。', '键上的小灯亮，门开着车内灯也不亮。再按一次就恢复。', 'Press the OFF button by the dome lamp in the overhead console.', 'While its small light is on, the lamps stay off even with a door open. Press again to undo it.'],
     f60om: [157, '按住车内灯的键约 3 秒。', '短按只是开关一次，按住才会一直关着。', 'Hold the button for the interior lights for about 3 seconds.', 'A short press only switches them once. Holding it keeps them off.'] };
