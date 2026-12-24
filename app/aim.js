@@ -57,9 +57,41 @@
     // Testing the battery afterwards is about the battery itself. Where the jump points are not under the hood, the black clamp goes there too.
     return j && (id === 'battery' && pic !== 'batttest' || pic === 'jumpblack' && j[0] === 'body') ? j[0] : id || null;
   }
+  // The exact place inside a part, for steps whose hand or eye goes to one small thing there: the pedal and not the dashboard, the lever and not
+  // the whole group head. The drawings carry the same names (userData.spot). Only what is drawn where this model has it, or where every one has it.
+  const SPOT = {
+    brakepedal: ['刹车踏板', 'brake pedal'], gaspedal: ['油门踏板', 'gas pedal'], wheel: ['方向盘', 'steering wheel'], gauges: ['仪表', 'gauges'], screen: ['中控屏', 'center screen'],
+    fluid: ['制动液壶', 'brake fluid reservoir'], dipstick: ['机油尺', 'oil dipstick'], oilcap: ['机油盖', 'oil filler cap'],
+    lever: ['拨杆', 'lever'], mains: ['电源开关', 'power switch'], rear: ['背后的总开关', 'main switch at the back'], plug: ['插头', 'plug'], water: ['热水旋钮', 'hot water knob'], hopper: ['豆仓', 'bean hopper'], basket: ['粉碗', 'basket'], tip: ['蒸汽喷嘴', 'steam tip']
+  };
+  const set = s => new Set(s.split(' ')), LAMPS = set('fuelgauge tempgauge coldgauge tripmeter warnlamp brakered brakeamber absonly redoil millamp milred tirelamp skidlamp twolamps alllamps keywarn padlife'),
+    READ = set('screen oilscreen tpmsset oilreset skidoff app roadside gearmsg beepdash stopstart battlamp rssetting wheels'), KEYS = set('switch podon heatup wait autooff');
+  const DRAWN = set('first mid third lowL cornerL baseR sideR sideL rearL dial last topR both lidR stripR lid');
+  // zh = the step's Chinese text, part = the part it marks, at(part) = where this machine has that part (coffee-places.js).
+  function spot(cat, pic, zh, id, m, at) {
+    const first = zh.split(/[，。：]/)[0];
+    if (cat === 'coffee') {
+      if (id === 'power' && pic !== 'breaker' && /拔|插头|插紧|插座/.test(zh)) return 'plug';
+      if (pic === 'autoswitch') return m && m.mains ? 'rear' : null;
+      if (['panel', 'power', 'shell'].includes(id) && (KEYS.has(pic) && /电源键|电源开关|总开关/.test(first) || /^按住电源键/.test(zh))) return DRAWN.has(at('power')) ? 'mains' : null;
+      if (id === 'group') return m && m.e61 && /拨杆/.test(first) ? 'lever' : null;
+      if (id === 'panel') return /热水旋钮/.test(first) && ['frontL', 'leverR'].includes(at('knob')) ? 'water' : null;
+      if (id === 'grinder') return /豆仓/.test(first) || ['hopper', 'autohopper'].includes(pic) && /豆仓|倒出|锁紧/.test(zh) ? 'hopper' : null;
+      if (id === 'porta') return ['basket', 'holes', 'rimwipe'].includes(pic) && /粉碗/.test(zh) ? 'basket' : null;
+      return id === 'wand' && pic === 'nozzle' && /喷嘴/.test(zh) ? 'tip' : null;
+    }
+    if (id === 'brake') return pic === 'fluid' ? 'fluid' : null;
+    if (id === 'oil') return pic === 'oiladd' ? 'oilcap' : ['dip', 'level'].includes(pic) && !(m && ['run', 'off'].includes(m.gauge)) ? 'dipstick' : null;
+    if (id !== 'dash') return null;
+    if (pic === 'gaspedal') return 'gaspedal'; if (['softpedal', 'softbrake'].includes(pic)) return 'brakepedal';
+    if (pic === 'steerkey' || /^(挂 P，|挂 P 停稳。)?(同时)?按住方向盘/.test(zh)) return 'wheel';
+    const gauges = m && m.id === 'modely' ? 'screen' : 'gauges', dials = /仪表(?!台|旁|亮度|或|的保险)/.test(zh), centre = /中控屏|中间的?屏幕/.test(zh);
+    if (LAMPS.has(pic)) return /灯|表|亮|屏/.test(zh) ? gauges : null;
+    return !READ.has(pic) || dials && centre || /仪表或/.test(zh) ? null : centre || gauges === 'screen' && /屏幕/.test(zh) ? 'screen' : dials ? gauges : null;
+  }
   const care = (pic, zh) => LEAVE.test(zh) && CARE[pic] || null;
   // The fan and the air intake carry the number of the radiator. The line that says where the coolant tank stands would only confuse there.
   const AIRY = ['fan', 'grille'];
-  const API = { off, THING, part, step, care, WHERE, CARE, AIRY };
+  const API = { off, THING, part, step, care, spot, SPOT, WHERE, CARE, AIRY };
   if (typeof module !== 'undefined') module.exports = API; else root.AtlasAim = API;
 })(typeof window !== 'undefined' ? window : globalThis);

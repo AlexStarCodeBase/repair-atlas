@@ -113,7 +113,7 @@ window.buildCar = function (THREE, spec) {
     const b = new THREE.Group(); b.position.set(s * (W - 2.6), R, z); b.userData.side = s * 4; brk.add(b);
     add(b, cyl(R * .56, R * .56, .35, 40), steel, 0, 0, 0, 0, 0, H); add(b, cyl(R * .24, R * .24, .8, 24), iron, 0, 0, 0, 0, 0, H); add(b, box(1.2, 1.8, 1.1, .3), M(0xb8452f, .2, .5), 0, R * .42, z > 0 ? -.7 : .7, z > 0 ? -.5 : .5);
   }
-  add(brk, box(1.3, .9, 2, .3), M(0xe9e4d6, 0, .4, { transparent: true, opacity: .85 }), 5, cowl - 1.9, ws[0] + 2); add(brk, cyl(.45, .45, .35, 20), black, 5, cowl - 1.3, ws[0] + 2); add(brk, cyl(.7, .7, 2.4, 20), alu, 5, cowl - 2.8, ws[0] + 2, H);
+  add(brk, box(1.3, .9, 2, .3), M(0xe9e4d6, 0, .4, { transparent: true, opacity: .85 }), 5, cowl - 1.9, ws[0] + 2).userData.spot = 'fluid'; add(brk, cyl(.45, .45, .35, 20), black, 5, cowl - 1.3, ws[0] + 2).userData.spot = 'fluid'; add(brk, cyl(.7, .7, 2.4, 20), alu, 5, cowl - 2.8, ws[0] + 2, H);
 
   // Wipers and washer tank
   g = part('wiper', 0, 9, 6);
@@ -146,7 +146,7 @@ window.buildCar = function (THREE, spec) {
     for (let i = 0; i < 4; i++) add(g, cyl(.45, .45, .4, 16), M(0x3b4046, 0, .5), -1.8 + i * 1.2, ey + 2.35, bay - .4);
     add(g, cyl(1.3, 1.3, .5, 28), steel, 3.6, ey - 2.6, bay - .2, 0, 0, H); add(g, cyl(.8, .8, .5, 28), steel, 3.6, ey - .2, bay + 1.4, 0, 0, H); add(g, new THREE.TorusGeometry(1.7, .16, 8, 40), rubber, 3.65, ey - 1.5, bay + .5, 0, H, 0);
     add(g, box(5, 1.2, 4.4, .4), black, 0, Math.max(ey - 4.2, sill + .4), bay - .4);
-    g = part('oil', 4, 17, 4); add(g, cyl(.85, .85, .5, 24), M(0xe5c02c, 0, .45), 1.6, ey + 2.6, bay + 1.6); if (!spec || !['run', 'off'].includes(spec.gauge)) { add(g, new THREE.TorusGeometry(.5, .13, 10, 24), M(0xf08a1d, 0, .4), -2.7, ey + 3, bay + 2.4); add(g, cyl(.08, .08, 4, 8), steel, -2.7, ey + .5, bay + 2.4); } add(g, cyl(.9, .9, 1.8, 28), M(0x2f6fd0, .2, .4), -2, ey - 1.6, bay + 3);
+    g = part('oil', 4, 17, 4); add(g, cyl(.85, .85, .5, 24), M(0xe5c02c, 0, .45), 1.6, ey + 2.6, bay + 1.6).userData.spot = 'oilcap'; if (!spec || !['run', 'off'].includes(spec.gauge)) { add(g, new THREE.TorusGeometry(.5, .13, 10, 24), M(0xf08a1d, 0, .4), -2.7, ey + 3, bay + 2.4).userData.spot = 'dipstick'; add(g, cyl(.08, .08, 4, 8), steel, -2.7, ey + .5, bay + 2.4).userData.spot = 'dipstick'; } add(g, cyl(.9, .9, 1.8, 28), M(0x2f6fd0, .2, .4), -2, ey - 1.6, bay + 3);
     // The air filter box, where this car has it (places.js). Next to a fuse box on its own side it stands in front of the battery. Not known: it takes the side that is left free and is called a rough position.
     { const q = spotOf('airfilter'), port2 = fuses === 'R' || fuses === 'LR' && port < 0 ? 1 : -1, a = q === 'L' ? 1 : q === 'R' ? -1 : q === 'C' ? 0 : port2, front = !a || a !== port2, x = a * (W - (front ? 5.6 : 4.2)), z = front ? F - 4.6 : ws[0] + 2.2;
       g = part('airfilter', a * 4, 17, front ? 4 : -2); add(g, box(3.4, 1.8, 3, .4), black, x, nose - 1.6, z); add(g, box(3.1, .4, 2.7, .12), M(0xf1e3b8, 0, .9), x, nose - .5, z); add(g, tube(front ? [[x - (a || 1) * 1.6, nose - 1.6, z - .4], [(a || 1) * -2.6, nose - 1.6, z - 1.6], [(a || 1) * -1.4, ey + 1.2, bay + 1]] : [[a * (W - 5.8), nose - 1.6, z + .4], [a * 2.6, nose - 1.4, z + .8], [a, ey + 1.6, bay - 1.8]], .6), black); }
@@ -161,9 +161,12 @@ window.buildCar = function (THREE, spec) {
   // Cabin: dashboard with warning lights, cabin filter behind the glove box, key
   g = part('dash', 0, 15, -2);
   const dz = ws[0] - 1.8, dy = belt - 1.6;
-  add(g, box(W * 1.72, 2.6, 2.4, .7), M(0x35383d, 0, .75), 0, dy, dz); add(g, box(4.4, 1.7, .4, .3), M(0x10151b, 0, .3), 4, dy + 1.5, dz - 1.2);
-  for (const [i, c] of [[0, 0xff5a3c], [1, 0xffb52e], [2, 0xffb52e]]) add(g, cyl(.24, .24, .14, 16), M(c, 0, .4, { emissive: c, emissiveIntensity: .8 }), 2.8 + i * 1.2, dy + 1.5, dz - 1.45, H);
-  add(g, box(4.4, 2.4, .3, .2), M(0x1d3a52, 0, .2, { emissive: 0x16405f, emissiveIntensity: .6 }), 0, dy + 1.4, dz - 1.4); add(g, new THREE.TorusGeometry(1.7, .22, 10, 36), black, 4, dy + .4, dz - 3, .3); add(g, cyl(.35, .35, 2, 16), black, 4, dy + .3, dz - 2.2, H + .3);
+  // The pedals: the brake on the driver's left, the accelerator to the right of it. A Model Y has no gauges behind the wheel, everything is on its screen.
+  const mark = (name, m) => { m.userData.spot = name; }, gauges = !(spec && spec.id === 'modely');
+  add(g, box(W * 1.72, 2.6, 2.4, .7), M(0x35383d, 0, .75), 0, dy, dz); if (gauges) mark('gauges', add(g, box(4.4, 1.7, .4, .3), M(0x10151b, 0, .3), 4, dy + 1.5, dz - 1.2));
+  for (const [name, x, w, h] of [['brakepedal', 4.5, 1.5, .9], ['gaspedal', 2.7, .7, 1.7]]) { mark(name, add(g, box(w, h, .3, .12), black, x, dy - 4.4, dz - 1.2, .35)); mark(name, add(g, tube([[x, dy - 4.3, dz - 1], [x, dy - 2.6, dz - .3], [x, dy - .8, dz]], .16), steel)); }
+  if (gauges) for (const [i, c] of [[0, 0xff5a3c], [1, 0xffb52e], [2, 0xffb52e]]) add(g, cyl(.24, .24, .14, 16), M(c, 0, .4, { emissive: c, emissiveIntensity: .8 }), 2.8 + i * 1.2, dy + 1.5, dz - 1.45, H).userData.spot = 'gauges';
+  mark('screen', add(g, box(4.4, 2.4, .3, .2), M(0x1d3a52, 0, .2, { emissive: 0x16405f, emissiveIntensity: .6 }), 0, dy + 1.4, dz - 1.4)); mark('wheel', add(g, new THREE.TorusGeometry(1.7, .22, 10, 36), black, 4, dy + .4, dz - 3, .3)); add(g, cyl(.35, .35, 2, 16), black, 4, dy + .3, dz - 2.2, H + .3);
   // The cabin filter: behind the glove box, in the passenger footwell or at the front trunk (places.js).
   { const q = spotOf('cabin'), up = q === 'frunk', x = up ? 0 : q === 'foot' ? -2.6 : -5, y = up ? nose - 1.4 : q === 'foot' ? dy - 5 : dy - 1.9, z = up ? ws[0] + 2.4 : dz + .1; g = part('cabin', up ? 0 : -10, 11, up ? 4 : 0);
     add(g, box(3.8, .7, 2.6, .15), M(0xf4f4ee, 0, .95), x, y, z); for (let i = -5; i <= 5; i++) add(g, box(.08, .1, 2.3, .02), M(0xbfc4bd, 0, .9), x + i * .32, y + .38, z); add(g, box(4.4, 1, .3, .15), M(0x4a4e54, 0, .8), x, y, z - 1.5); }

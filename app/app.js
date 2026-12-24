@@ -154,7 +154,7 @@
   // the part being checked now. They are kept apart because the first is seldom the cause.
   const shownAt = () => { const f = guided(); return f ? st.spot || f.seen[0] : null; }, seenAs = () => st.spot ? t('guide').seen : flow().seen[1 + li()];
   const showing = () => ['entry', 'works'].includes(st.view) && st.show || shownAt() || st.part, apart = () => !!shownAt() && shownAt() !== showing();
-  const tagOf = id => { const now = st.view === 'entry' && id === showing(); return guided() && (now || id === shownAt()) ? (now && !away() ? nowIs() : seenAs()) + (unproven(id) ? t('guide').roughly : '') + ' · ' + pn(id) : (now && careOf() ? nowIs() + ' · ' : '') + pn(id) + (id === showing() && unproven(id) ? t('guide').roughly : ''); };
+  const tagOf = id => { const now = st.view === 'entry' && id === showing(); return guided() && (now || id === shownAt()) ? (now && !away() ? nowIs() : seenAs()) + (unproven(id) ? t('guide').roughly : '') + ' · ' + (now ? placeName(id) : pn(id)) : (now && careOf() ? nowIs() + ' · ' : '') + (now ? placeName(id) : pn(id)) + (id === showing() && unproven(id) ? t('guide').roughly : ''); };
   // What a step is about when it is not on the drawing (aim.js), and where a part sits on this car (places.js, coffee-places.js).
   const away = () => { const f = st.view === 'entry' && flow(); if (!f) return null; const at = F.walk(f, st.trail).at; return window.AtlasAim.off(st.id, at, f.nodes[at]); };
   const jumpAt = (id, on) => on && st.cat === 'car' ? window.CarPlaces.jump(mod(), id) : null, aimOf = (id, on) => (jumpAt(id, on) || [id])[0];
@@ -162,6 +162,11 @@
   const picOf = (e, i) => X.pick(e.zh[2][i], e.id, st.cat) || 'look', stepAt = (e, i) => window.AtlasAim.step(st.cat, e, i, picOf(e, i), mod(), partsOf(mod()), G.part, st.cat === 'car' ? window.CarPlaces.jump : null);
   // What must be left alone for now is marked as that, not as "check now".
   const careOf = () => { if (st.view !== 'entry' || away()) return null; const f = flow(), n = f && f.nodes[F.walk(f, st.trail).at], e = entry(); return n ? window.AtlasAim.care(n.pic, n.zh.join('')) : e.info ? null : window.AtlasAim.care(picOf(e, st.step), e.zh[2][st.step]); };
+  // The exact place inside the marked part (SPOT in aim.js), and its name where there is one: the brake pedal, not the dashboard.
+  const spotOf = () => { if (st.view !== 'entry' || away() || !st.show) return null; const f = flow(), n = f && f.nodes[F.walk(f, st.trail).at], e = entry(); if (!n && e.info || (n ? n.list : e.id) === 'jump') return null;
+    return window.AtlasAim.spot(st.cat, n ? n.pic : picOf(e, st.step), n ? n.zh.join('') : e.zh[2][st.step], st.show, mod(), p => window.CoffeePlaces.at(mod(), p)); };
+  const justPlug = zh => spotOf() === 'plug' && !/关机/.test(zh); // the line about the power switch does not belong to a step about the plug alone
+  const placeName = id => { const s = id && id === st.show && spotOf(); return s ? window.AtlasAim.SPOT[s][li()] : pn(id); };
   const nowIs = () => t('guide')[careOf() || 'now'];
   const placed = () => st.cat === 'car' ? window.CarPlaces : window.CoffeePlaces, unproven = id => { const w = id && placed().say(mod(), id, 0); return !!w && !w.sure; };
   const whereIs = (id, on) => { const j = jumpAt(id, on); if (j) return el('p', { className: 'soft where' }, el('b', { textContent: t('guide').at }), j[1][li()]); const w = id && placed().say(mod(), id, li()), g = t('guide'); if (!w) return null; const src = w.page || w.src ? A().S[w.src] : null;
@@ -472,7 +477,7 @@
     const pick = b => pickTo([b[0], b[1], b[2], there(b[3])]), pickTo = a => a[3] in HALT && !f.nodes[a[3]] ? () => { if (take()) showStop(); else { st.trail = [...st.trail, [w.at, a[0]]]; halt(st.cat, HALT[a[3]]); showStop(); } } : a[3].startsWith('goto:') ? () => follow(a[3].slice(5), [...st.trail, [w.at, a[0]]]) : go(() => { keepView(st.trail.length + 1); st.trail = [...st.trail, [w.at, a[0]]]; if (['solved', 'hand'].includes(a[3])) st.view = a[3]; else known(); });
     const goal = n.kind === 'do' && L.look(st.cat, seen(st.cat, st.id), true), out = away(), at = aimOf(n.part, n.list === 'jump'), shots = window.AtlasPairs.of(n, st.id);
     o.append(...[el('div', { className: 'step-card', tabIndex: -1 }, shots ? null : show(X.draw(n.pic, n.zh[0], mod()), '', goal ? shot(st.cat, st.id, true) : null, t('done')),
-        el('div', {}, el('p', { className: 'count' }, g[n.kind](asked() + 1)), el('ul', { className: 'spots' }, ...[(out || shownAt() !== at) && el('li', { className: 'saw' }, seenAs(), el('b', {}, circle(no(shownAt())), pn(shownAt()))), el('li', { className: careOf() ? 'hold' : '' }, nowIs(), out ? el('b', { textContent: out[li()] + g.out }) : el('b', {}, circle(no(at)), pn(at)))].filter(Boolean)), marked('p', 'head', d[0]), rows(G.cut(d[1])), out || n.placed || window.AtlasAim.AIRY.includes(n.pic) ? null : whereIs(st.cat === 'coffee' && n.pic === 'switch' ? 'power' : n.part, n.list === 'jump'))),
+        el('div', {}, el('p', { className: 'count' }, g[n.kind](asked() + 1)), el('ul', { className: 'spots' }, ...[(out || shownAt() !== at) && el('li', { className: 'saw' }, seenAs(), el('b', {}, circle(no(shownAt())), pn(shownAt()))), el('li', { className: careOf() ? 'hold' : '' }, nowIs(), out ? el('b', { textContent: out[li()] + g.out }) : el('b', {}, circle(no(at)), placeName(at)))].filter(Boolean)), marked('p', 'head', d[0]), rows(G.cut(d[1])), out || n.placed || window.AtlasAim.AIRY.includes(n.pic) || justPlug(n.zh.join('')) ? null : whereIs(spotOf() === 'mains' || st.cat === 'coffee' && n.pic === 'switch' ? 'power' : n.part, n.list === 'jump'))),
       el('div', { className: 'chips act pickone' + (shots ? ' shots' : '') }, ...n.to.map(a => { const b = btn(a[1 + li()], pick(a)); if (shots) a[0] === 'unsure' ? b.className = 'wide' : b.prepend(drawn(X.draw(shots[a[0]], ''), 'shot') || ''); return b; }), el('p', { className: 'short', textContent: t('legal2') })),
       F.canSkip(n) ? btn(F.SKIP[1 + li()], pick(F.answer(n, 'skip')), 'text skip') : null,
       // Why this part, though the problem shows somewhere else.
@@ -745,7 +750,7 @@
         const next = btn(st.step + 1 < n ? t(doing ? 'nextdo' : 'next') : t('last'), go(() => { mark(true); if (st.step + 1 < n) st.step++; else st.view = 'hand'; }), doing ? 'next go' : 'next'), skip = btn(F.SKIP[1 + li()], go(() => { mark(false); if (st.step + 1 < n) st.step++; else st.view = 'hand'; }), 'text skip');
         o.append(...[el('ol', { id: 'rail' }, ...zh.map((s, i) => { const b = btn('', go(() => { st.step = i; })); b.append(pic(i !== st.step && st.passed.includes(i) ? 'done' : G.icon(s), 20)); b.setAttribute('aria-label', t('stepn')(i + 1, n)); if (i === st.step) b.setAttribute('aria-current', 'step'); return el('li', { className: i === st.step ? 'now' : st.passed.includes(i) ? 'was' : '' }, b); })),
           el('div', { className: 'step-card', tabIndex: -1 }, show(X.draw(X.pick(zh[st.step], e.id, st.cat) || 'look', zh[st.step], mod()), ' ' + kind, goal ? shot(st.cat, e.id, true) : null, goalw),
-            el('div', {}, el('p', { className: 'count' }, t('stepn')(st.step + 1, n), on ? el('span', { className: 'at-part' + (careOf() ? ' hold' : '') }, careOf() ? nowIs() : '', circle(no(on)), pn(on)) : null), first.tag ? el('span', { className: 'when', textContent: first.tag }) : null, marked('p', 'head', first.text), more.length ? rows(more) : null, window.AtlasAim.AIRY.includes(picOf(e, st.step)) ? null : whereIs(st.id === 'jump' ? !st.step && 'battery' : on || !st.step && st.part, st.id === 'jump'),
+            el('div', {}, el('p', { className: 'count' }, t('stepn')(st.step + 1, n), on ? el('span', { className: 'at-part' + (careOf() ? ' hold' : '') }, careOf() ? nowIs() : '', circle(no(on)), placeName(on)) : null), first.tag ? el('span', { className: 'when', textContent: first.tag }) : null, marked('p', 'head', first.text), more.length ? rows(more) : null, window.AtlasAim.AIRY.includes(picOf(e, st.step)) || justPlug(zh[st.step]) ? null : whereIs(st.id === 'jump' ? !st.step && 'battery' : spotOf() === 'mains' ? 'power' : on || !st.step && st.part, st.id === 'jump'),
               goal ? el('p', { className: 'goalt' }, pic('ok', 20), el('span', {}, el('b', { textContent: goalw + (st.lang === 'zh' ? '：' : ': ') }), goal)) : null, toE ? btn(t('goto') + toE[st.lang][0], () => follow(to), 'goto') : null)),
           el('div', { className: 'chips act' }, doing ? null : btn(t('ok'), go(() => { mark(true); st.view = 'solved'; }), 'go'), next, st.step ? btn(t('back'), go(() => { st.step--; mark(); }), 'text') : st.past.length ? btn(t('back'), stepBack, 'text') : null, el('p', { className: 'short', textContent: t('legal2') })),
           skip, howBtn(),
@@ -1046,10 +1051,10 @@
       const two = apart(); if (sides && (!one || !two || alone || narrow.matches)) keepSides(null); const stack = two && W >= 560 && W < 1150; $('view').classList.toggle('two', two && W < 560); $('view').classList.toggle('stack', stack); $('view').classList.toggle('pins', pins); wires.classList.toggle('hov', !!hoverSys && layered && level === 1 || !!hover && hover !== cur);
       for (const id in labs) {
         const L = labs[id], on = id === cur, saw = !on && id === shownAt(), hot = id === hover && !on, inside = P().hidden.includes(id) && ex < .35 && !st.xray;
-        v.copy(anchors[id].c).applyMatrix4(anchors[id].m.matrixWorld).project(cam); L.x = (v.x + 1) / 2 * W; L.y = (1 - v.y) / 2 * Hh;
+        const a = on && exact || anchors[id]; v.copy(a.c).applyMatrix4(a.m.matrixWorld).project(cam); L.x = (v.x + 1) / 2 * W; L.y = (1 - v.y) / 2 * Hh;
         const inView = v.z < 1 && L.x > 0 && L.x < W && L.y > 0 && L.y < Hh, show = inView && (!alone || alone.ids.includes(id)) && (on || saw || hot || !one && (!inside || !!alone) && tags !== 'off' && (!layered || level === 2));
         L.b.hidden = !show; L.line.style.display = L.dot.style.display = show ? '' : 'none'; if (!show) { L.side = 0; continue; }
-        L.dot.style.display = pins && !on && !saw && !hot ? 'none' : ''; const text = tagOf(id); if (L.text !== text) { const cut = text.startsWith(pn(id)) ? 0 : text.length - pn(id).length - 3; // the part's name, with the dot before it, is dropped where space is short
+        L.dot.style.display = pins && !on && !saw && !hot ? 'none' : ''; const text = tagOf(id); if (L.text !== text) { const own = text.includes(pn(id)) ? pn(id) : placeName(id), cut = text.startsWith(own) ? 0 : text.length - own.length - 3; // the part's name, with the dot before it, is dropped where space is short
           L.text = text; L.nm.replaceChildren(text.slice(0, cut), el('span', { className: cut ? 'pt' : '' }, cut ? el('span', { className: 'sep', textContent: ' · ' }) : '', cut ? text.slice(cut + 3) : text)); L.b.setAttribute('aria-label', text); L.w = 0; }
         L.b.setAttribute('aria-pressed', on); L.b.classList.toggle('hold', on && !!careOf()); L.b.classList.toggle('hot', hot); L.b.classList.toggle('saw', saw); L.line.setAttribute('class', on ? 'on' : saw || hot ? 'hot' : ''); { const now = guided() && on; L.dot.setAttribute('class', 'dot' + (now && id !== shownAt() ? ' now' : saw || now ? ' saw' : '')); L.dot.setAttribute('r', now || saw ? 7 : 4); }
         L.big = on || saw || hot; shown.push(L);
@@ -1106,13 +1111,15 @@
         col.forEach((L, i) => { put(L, x(L), ys[i]); L.line.setAttribute('d', `M${from(L)} ${ys[i]}L${elbow} ${ys[i]}L${L.x} ${L.y}`); });
       }
     }
+    let exact = null;
     function sync() {
+      const spot = spotOf(), small = spot ? meshes.filter(m => m.userData.spot === spot) : []; if (small.length) { small[0].geometry.computeBoundingBox(); exact = { m: small[0], c: small[0].geometry.boundingBox.getCenter(new THREE.Vector3()) }; } else exact = null;
       for (const m of meshes) {
-        const id = m.userData.part, u = m.material.userData, sel = id === showing(), off = alone && !alone.ids.includes(id), ghost = off || !alone && st.xray && (showing() ? !sel && id !== shownAt() : P().ghost.includes(id));
+        const id = m.userData.part, u = m.material.userData, sel = id === showing(), off = alone && !alone.ids.includes(id), ghost = off || spot && id === 'hood' && showing() === 'oil' || !alone && st.xray && (showing() ? !sel && id !== shownAt() : P().ghost.includes(id));
         const op = off ? Math.min(u.o, .05) : ghost ? Math.min(u.o, showing() ? .14 : .16) : u.o;
         if (m.material.transparent !== (ghost || u.t)) { m.material.transparent = ghost || u.t; m.material.needsUpdate = true; }
         m.material.opacity = op; m.material.depthWrite = !ghost; m.castShadow = !ghost;
-        const picked = sel && !(alone && alone.key === 'part'), lit = picked || !off && (id === hover || hoverSys && hoverSys.parts.includes(id)); m.material.emissive.setHex(lit ? 0x0c7f92 : u.e); m.material.emissiveIntensity = lit ? (picked ? .75 : .4) : u.ei;
+        const picked = sel && !(alone && alone.key === 'part'), lit = picked || !off && (id === hover || hoverSys && hoverSys.parts.includes(id)); const pin = small.includes(m); m.material.emissive.setHex(pin ? 0x12b5cf : lit ? 0x0c7f92 : u.e); m.material.emissiveIntensity = pin ? 1.1 : lit ? (picked ? small.length ? .3 : .75 : .4) : u.ei; if (pin) m.material.opacity = Math.max(op, .7);
       }
       kick();
     }
