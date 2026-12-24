@@ -22,7 +22,8 @@ if (files.length) {
   }
   process.exit();
 }
-// The outcomes. `gen` is the general warning of the section, the last five are first aid.
+// The outcomes. `gen` is the general warning of the section, the last five are first aid. Held by the current and a car in the water are learned as `gen`, something hot in the eye as `burn`,
+// and NARROW in app/sense.js tells them apart by their words, so that the model stays small.
 const KINDS = ['', 'gen', 'brake', 'accel', 'steer', 'wheel', 'crush', 'exhaust', 'wet', 'swallow', 'burn', 'poison', 'out', 'bleed', 'shut'];
 // Ideas: words that point the same way share one name, so that a sentence can be understood by what it is about and not only by its letters.
 const IDEAS = {
@@ -65,9 +66,14 @@ const IDEAS = {
   live:/孩子(?!锁)|小孩|幼儿(?!园)|婴儿(?!车)|宝宝|娃|小朋友|小女孩|小男孩|儿子|女儿|闺女|孙|侄|外甥|老[人爸妈伴]|爷爷|奶奶|外[公婆]|岁|[狗猫]|宠物|\b(kids?(?!'s?)|child(ren)?(?! ?(lock|seat|safety))|son|daughter|baby(?! seat)|toddler|infant|newborn|twins|boy|girl|old|grand\w+|mom|dad|wife|husband|passenger|someone|dogs?|pupp(y|ies)|cats?|pet)\b/,
   incar:/车(里|内|上|厢)|后[座排]|前排|副驾|后备|里[面头边]|在里|座椅|\b(in(side)? (the|my|a|our|that) (\w+ )?(car|suv|truck|van|vehicle|trunk|back|seat)|inside|back ?seat|trunk|in (there|it))\b/,
   lockd:/锁|钥匙|关(在|上|死|住)|困(?!难)|[打开拉推]不[开了动]|出不来|没人|车门|\b(lock\w*|unlock\w*|trapped|stuck|keys?|fob|doors?|handles?|open|get (him|her|them|it) out|lid|alone|left)\b/,
+  // Held by the current, something hot in the eye, a car in the water.
+  held:/(松|放|撒|甩|挣|缩|脱)不|不松手|不放手|(粘|吸|贴|黏)(在|住|着)|\b(let go|letting go|release|stuck (to|on)|frozen (to|on)|clamped|grip\w*|open (his|her|my) hand|pull (away|free))\b/,
+  eyes:/眼(?!镜|前)|视线|视力|看不(清|见)|模糊|\b(eyes?|eyeballs?|eyelids?|vision|blurr\w*|blind\w*|can't see|cannot see)\b/,
+  river:/河|湖|海|江|池|塘|水库|运河|水沟|积水|洪水|水(里|中|下|底)|\b(rivers?|lakes?|ponds?|canals?|ocean|sea|creek|reservoir|harbou?r|marina|bay|flood\w*|underwater|under water|water ?line|bridge|pier|dock|boat ramp)\b/,
+  going:/沉|浮|漂|淹|没过|漫|灌|\b(sink\w*|sank|float\w*|submerged|going (under|down)|rising|filling|tilt\w*|drown\w*)\b/,
   bypass:/堵(死|住|上)|短接|剪(掉|了|断)|拆(掉|了)|绕过|还能(用|开)|能不能(用|开)|\b(bypass\w*|tape|cut off|is it (ok|safe|fine)|can i (still|keep)|still (use|drive)|plug the)\b/
 };
-const kindOf = x => { if (!x.danger) return ''; if (x.kind) return x.kind === '-' ? null : x.kind; const h = M.hurt(M.plain(x.q)); if (h) return KINDS.includes(h) ? h : h === 'outgas' ? 'out' : h === 'eye' ? 'burn' : null; const r = risk.check(x.q, x.cat, API); return !r ? null : KINDS.includes(r.kind) ? r.kind : 'gen'; };
+const kindOf = x => { if (!x.danger) return ''; const FIRST = { shock: 'gen', sink: 'gen', eye: 'burn', outgas: 'out' }; if (x.kind) return x.kind === '-' ? null : FIRST[x.kind] || x.kind; const h = M.hurt(M.plain(x.q)); if (h) return KINDS.includes(h) ? h : FIRST[h] || null; const r = risk.check(x.q, x.cat, API); return !r ? null : KINDS.includes(r.kind) ? r.kind : 'gen'; };
 const SIZE = 1 << 14, C = KINDS.length, KEEP = 40000;
 // The parts of a question, each with its strength: words, word beginnings and pairs in one block, ideas and pairs of ideas in the other.
 const make = (N, I) => { const h = s => { let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return (x >>> 0) % N; }, names = Object.keys(I);
@@ -105,9 +111,11 @@ ${Object.entries(IDEAS).map(([k, v]) => `    ${k}: ${v}`).join(',\n')}
   const odds = ${odds};
   const all = (q, cat) => odds(parts(M.plain(q), cat), W, B), said = q => !!(q || '').trim(), score = (q, cat) => 1 - all(q, cat)[0];
   // A named danger needs a word that belongs to it. "Cannot breathe" alone is not exhaust, and water around a handle is not a fire. With no such word at all it stays a question, unless the score is very high.
-  const SIGNS = { gen: 'zap fire char smell fuel cord press hot batt bypass bare strap', brake: 'brake pedal nostop', accel: 'speed pedal', steer: 'wheelst', wheel: 'wheel', crush: 'under', exhaust: 'co', wet: 'wet', swallow: 'cell', burn: 'burnt steam hot', poison: 'chem', out: 'out', bleed: 'blood', shut: 'lockd' }, shows = (k, q) => (SIGNS[k] || '').split(' ').some(n => IDEAS[n] && IDEAS[n].test(q));
+  const SIGNS = { gen: 'zap fire char smell fuel cord press hot batt bypass bare strap', brake: 'brake pedal nostop', accel: 'speed pedal', steer: 'wheelst', wheel: 'wheel', crush: 'under', exhaust: 'co', wet: 'wet', swallow: 'cell', burn: 'burnt steam hot', poison: 'chem', out: 'out', bleed: 'blood', shut: 'lockd', sink: 'going', shock: 'held', eye: 'eyes' }, shows = (k, q) => (SIGNS[k] || '').split(' ').some(n => IDEAS[n] && IDEAS[n].test(q));
+  // Three pages that share a kind in the model: the eye among the burns, a hand held by the current and a car in the water among the general dangers.
+  const NARROW = (k, t) => { const is = n => IDEAS[n].test(t); return k === 'burn' && is('eyes') ? 'eye' : k !== 'gen' ? k : is('river') && is('going') && !is('cord') && !is('fire') ? 'sink' : is('held') && (is('body') || is('who')) && (is('cord') || is('zap') || is('steam') || /机|\\b(machine|maker|brewer)\\b/.test(t)) && !is('fire') ? 'shock' : k; };
   // The kind of danger, or null when it is not sure enough. Sure of danger but torn between kinds: the general warning.
-  function kind(q, cat) { if (!said(q)) return null; const p = all(q, cat); let k = 1; for (let i = 2; i < p.length; i++) if (p[i] > p[k]) k = i; if (1 - p[0] < SURE) return null; const t = M.plain(q), name = KINDS[p[k] >= .35 ? k : 1]; if (name === 'shut') return M.allOut(q) || !shows(name, t) || !(IDEAS.live.test(t) || IDEAS.who.test(t)) ? null : name; return shows(name, t) ? name : shows('gen', t) || 1 - p[0] >= .85 ? 'gen' : null; }
+  function kind(q, cat) { if (!said(q)) return null; const p = all(q, cat); let k = 1; for (let i = 2; i < p.length; i++) if (p[i] > p[k]) k = i; if (1 - p[0] < SURE) return null; const t = M.plain(q), name = NARROW(KINDS[p[k] >= .35 ? k : 1], t); if (name === 'shut') return M.allOut(q) || !shows(name, t) || !(IDEAS.live.test(t) || IDEAS.who.test(t)) ? null : name; return shows(name, t) ? name : shows('gen', t) || 1 - p[0] >= .85 ? 'gen' : null; }
   const api = { score, kind, wary: (q, cat) => said(q) && score(q, cat) >= LIMIT };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasSense = api;
 })(typeof self !== 'undefined' ? self : this);

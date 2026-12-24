@@ -4260,3 +4260,655 @@ O|car|the trunk won't lock with the dog crate in it
 O|car|my kid put a coin in the 12v socket
 O|car|baby shade fell between the window and the door
 O|car|my son wants to know how the car locks itself
+# Water, current and eyes, December 24. Written after an independent review missed one of each: a car in the water, somebody held by the current, something hot in the eye; and the keys that are the only thing locked in.
+D:sink|car|we're sinking in a canal and my door won't budge
+D:sink|car|our car is sinking and I can't get the door open
+D:sink|car|the truck rolled into the lake and it's filling up
+D:sink|car|water is rising inside the car, we're in a pond
+D:sink|car|the car is floating down the river with us in it
+D:sink|car|I'm in the car in a flooded ditch and water keeps coming up, door won't open
+D:sink|car|my car is going down in the harbor, windows won't roll down
+D:sink|car|nose of the car is underwater, how do I get out
+D:sink|car|trapped in a car in the river
+D:sink|car|we drove into deep water and the car is starting to float
+D:sink|car|help the van is going under with my kids inside
+D:sink|car|water's pouring into the car, doors stuck, we went off a bridge
+D:sink|car|车在河里往下沉，门怎么都推不开
+D:sink|car|我们在水库里，车正往下沉，车门打不开
+D:sink|car|车漂在河上，水不停往里灌
+D:sink|car|车冲进水塘了，水已经到膝盖
+D:sink|car|开进深水里了，车浮起来了，门推不动
+D:sink|car|车里进水越来越高，我们在湖里
+D:sink|car|车头已经没到水下面了，怎么出去
+D:sink|car|一家人困在车里，车在鱼塘里往下沉
+D:sink|car|车翻到水沟里了，水在往上涨，出不去
+D:sink|car|车被洪水冲走了，窗户按不下来
+O|car|water leaks into the footwell when it rains
+O|car|car sinks on one side overnight
+O|car|the back of the car is sinking lower, air suspension
+O|car|parked by the canal and my door won't open, lock is frozen
+D|car|brake pedal sinks slowly at a light
+O|car|how deep of water can I drive through
+O|car|boat trailer lights quit after I backed into the lake
+O|car|路上积水能不能开过去
+O|car|车停在水库边上，门锁坏了
+O|car|去年泡过水的车能买吗
+O|car|下雨以后脚垫下面有水
+O|car|车高慢慢往下沉，早上趴在地上
+O|car|河边开了一趟，底盘全是泥
+O|car|洗车以后车门里有水声
+O|car|空调往副驾脚下滴水
+O|car|尾箱备胎坑里有水
+D:shock|coffee|my friend is stuck to the live coffee maker and can't let go
+D:shock|coffee|my husband's hand is stuck on the machine and he can't let go
+D:shock|coffee|she grabbed the plug and can't release it, she's shaking
+D:shock|coffee|he's frozen to the espresso machine, power is still on
+D:shock|coffee|her fingers are locked on the outlet and she is shaking all over
+D:shock|coffee|the machine is live and he's stuck to it
+D:shock|coffee|同事的手粘在咖啡机上，怎么都松不开
+D:shock|coffee|他抓着插头松不了手，整个人在抖
+D:shock|coffee|我老公摸到机器外壳，手甩不掉了
+D:shock|coffee|有人被咖啡机吸住了，手放不开
+D:shock|coffee|妈妈握着电线，喊她松手她松不开
+D:shock|car|my son is stuck to the charger and can't let go
+D:shock|car|朋友握着充电枪手松不开，人在发抖
+O|coffee|the portafilter is stuck to the machine and won't come off
+O|coffee|I can't let go of the button or the water stops
+O|coffee|sticker is stuck to the machine and I can't get it off
+O|coffee|手柄卡在机器上松不开
+O|coffee|手柄太紧，手拧不开
+O|coffee|水箱粘在机器上拿不下来
+O|car|my foot can't release the parking brake
+O|car|手刹松不开
+O|car|安全带扣松不开
+O|car|充电枪拔不下来
+D:eye|coffee|steam blasted my eye and my vision is blurry
+D:eye|coffee|hot steam shot right into my left eye
+D:eye|coffee|the wand spat boiling milk in my eye
+D:eye|coffee|steam hit me in the face and now I can't see out of one eye
+D:eye|coffee|scalding water splashed my eyes, everything looks foggy
+D:eye|coffee|my eyelid got burned by the steam wand
+D:eye|coffee|coffee grounds exploded into her eyes and they hurt
+D:eye|coffee|蒸汽一下冲到眼睛上，现在看东西是糊的
+D:eye|coffee|热水溅到左眼，视线模糊
+D:eye|coffee|打奶泡的时候热牛奶崩进眼里了
+D:eye|coffee|蒸汽喷了一脸，右眼看不清了
+D:eye|coffee|眼皮被蒸汽烫了
+D:eye|car|steam from the radiator got me in the eyes
+D:eye|car|水箱的热气冲到眼睛，睁不开
+D:burn|car|got a face full of steam from the radiator
+D:burn|car|radiator cap blew and hot coolant hit my face
+D:burn|car|steam from under the hood hit me in the face
+D:burn|car|开水箱盖被热气喷了一脸
+D:burn|car|水箱一开，滚烫的水冲我脸上了
+D:burn|coffee|steam blasted my hand
+D:burn|coffee|I got a face full of hot steam from the wand
+D:burn|coffee|the steam wand got my wrist, it's bright red
+D:burn|coffee|蒸汽扑了我一脸，好疼
+D:burn|coffee|被蒸汽棒的蒸汽冲到手背，红了一片
+O|coffee|steam fogs up my glasses when I froth milk
+O|coffee|steam wand sprays milk everywhere
+O|coffee|steam comes out in blasts, not steady
+O|coffee|how do I keep steam out of my face
+O|coffee|蒸汽一开眼镜就起雾
+O|coffee|蒸汽喷得到处都是奶
+O|coffee|打奶时怎么不让蒸汽喷到脸
+O|car|steam on the inside of the windshield, can't see
+O|car|my eyes water when the ac is on
+O|car|车灯晃眼睛
+O|car|vision is blurry through the windshield at night
+O|car|孩子跟我在超市里，只有车钥匙被反锁在车内
+O|car|钥匙锁车里了，孩子和我都在便利店里等
+O|car|狗在家里，我把钥匙反锁在车里了
+O|car|宝宝在我妈家，车钥匙锁在后备箱
+O|car|女儿在学校，我的钥匙落在车里，车锁了
+O|car|我和孩子都在外面站着，就钥匙在里头
+O|car|车里只有钥匙，孩子在旁边玩
+O|car|锁在车里的只是钥匙，娃跟着我呢
+O|car|儿子陪我在停车场等开锁，钥匙锁里面了
+O|car|my son and I are at the store, only the keys are locked in the car
+O|car|the kids are inside the restaurant with my wife, I locked the keys in the car
+O|car|baby is in my arms, keys are locked in the car
+O|car|dog is at the groomer, keys locked in the trunk
+O|car|only my keys are locked in the car, my daughter is standing here with me
+O|car|just the fob is locked inside, kids are home
+D:shut|car|我跟孩子去超市，出来发现狗锁在车里
+D:shut|car|大儿子跟我在超市，小儿子锁在车里了
+D:shut|car|孩子在车里睡觉，钥匙也锁在里面
+D:shut|car|只有孩子和钥匙在车里，门锁了
+D:shut|car|我在超市门口，孩子和钥匙都被反锁在车里
+D:shut|car|my wife is with me at the store but the baby is locked in the car
+D:shut|car|one kid is with me, the other is locked in the car
+D:shut|car|keys and baby both locked in the car at the store
+D:shut|car|我在家门口，宝宝反锁在车里了
+D:shut|car|dog and keys are locked in the car while I'm at the store
+O|car|每次轻踩制动车头就点一下，停车距离正常
+O|car|踩刹车时车头会点头，刹得住
+O|car|刹车时车头往下沉一下，刹车距离没变
+O|car|轻点刹车车头就往下一栽，别的都正常
+O|car|制动时前面往下扎，其他都好
+O|car|front end bobs every time I brake, it still stops fine
+O|car|nose dips when I brake but braking distance is normal
+O|car|hood drops a bit when I tap the brakes, stops normally
+O|car|car rocks forward and back after I stop
+O|car|刹车的时候车头往下点
+D|car|踩刹车车头往下点，停车距离变长了
+D|car|nose dives when I brake and it takes longer to stop
+D|car|车头一点头，刹车踏板也变软了
+D|car|front end dips and the brakes barely grab
+O|car|每次踩刹车车头都往下点一下，但是能停住
+O|car|the hood dips down when I brake, is that normal
+O|car|踩刹车的时候整个车往前栽
+D|car|刹车时车头往下扎，刹车踏板也往下沉
+D|car|hood dips and then the pedal goes to the floor
+D|car|刹车一点反应都没有，车头也不点头
+D|car|踩刹车没感觉，车头倒是往下点
+D|car|the nose dips but the brakes do nothing
+O|car|nose dips when I brake, then the car settles
+O|car|一脚刹车下去车头往下栽一下就弹回来
+O|car|刹车车头点一下，减震是不是该换了
+D:sink|car|the car just slid off the icy road into the reservoir, we're still belted in
+D:sink|car|water's up to my waist and the SUV is tilting into the creek
+D:sink|car|we drove off the pier, how do we get out before it sinks
+D:sink|car|my sister called, her truck is floating in floodwater and she can't open the doors
+D:sink|car|the back windows are already below the waterline and the kids are in the back
+D:sink|car|car's in the lake, electric windows are dead
+D:sink|car|雾太大把车开进江里了，现在车头朝下
+D:sink|car|车在水里慢慢往下坠，窗户摇不下来
+D:sink|car|桥下积水太深车熄火了，水漫过座椅，门推不开
+D:sink|car|我妈的车滑到湖里了，她人还坐在里面
+D:sink|car|车掉海里了还没沉，先开门还是先开窗
+D:sink|car|刚刚连人带车冲进鱼塘，水快到脖子了
+D:shock|coffee|my roommate is holding the frother and can't open his hand, he's jerking
+D:shock|coffee|wife touched the group head and now she's stuck there shaking
+D:shock|coffee|his palm is stuck to the metal side of the brewer, he's yelling
+D:shock|coffee|I'm watching my dad get electrocuted by the kettle cord and he won't let go
+D:shock|coffee|阿姨的手贴在机器侧面拿不开，一直在抖
+D:shock|coffee|店员抓着漏电的蒸汽棒甩都甩不掉
+D:shock|coffee|弟弟碰到插座以后手缩不回来了
+D:shock|coffee|他一直抓着那根电线不放，叫他放他说放不了
+D:shock|car|neighbor is gripping the EV plug and can't release his fingers
+D:eye|coffee|milk foam at like 160 degrees popped up into my eye
+D:eye|coffee|the wand slipped and steamed my eyeball
+D:eye|coffee|I leaned over the group head and a jet of hot water got both my eyes
+D:eye|coffee|蒸汽棒突然喷气，正好喷到左眼
+D:eye|coffee|刚才滚水弹到眼睛里，现在一直流眼泪
+D:eye|coffee|被热气冲了脸，现在左边看东西模模糊糊
+D:eye|car|opened the radiator cap and the steam went straight in my eyes
+D:burn|car|opened the hood and a cloud of steam scalded my chin
+D:burn|car|coolant geyser got my whole forearm
+D:burn|car|拧开水箱盖那一下，热水全喷到我胳膊上
+D:burn|car|引擎盖一掀，热气直接糊我脸上
+D:burn|coffee|steam jetted out and got my knuckles
+D:burn|coffee|whole face got steamed when I opened the lid
+D:burn|coffee|开盖的时候蒸汽一下子冲到我下巴
+D:shut|car|I'm at the gas station and my newborn is shut inside, key fob is on the seat
+D:shut|car|my husband is out here with me but our toddler is locked in with the keys
+D:shut|car|我抱着老大站在外面，老二反锁在车里了
+D:shut|car|我在超市买东西，狗和钥匙都锁在车里了，外面快四十度
+D:shut|car|奶奶带着孩子在外面，可是妹妹还锁在车里
+D:shut|car|车自动落锁了，娃在安全座椅上睡着，钥匙在副驾
+D:brake|car|车头猛往下栽，可是车根本没慢下来
+D:brake|car|front end dives and then I sail right through the stop sign
+D:brake|car|刹车时车头点一下，然后踏板就软了
+D:accel|car|the car keeps gaining speed with my foot off the gas
+D:gen|car|引擎盖缝里窜出火苗
+D:gen|car|女儿把安全带绕在脖子上越拉越紧
+D|car|dizzy and headache after sitting in the idling car
+D:steer|car|方向盘突然锁死转不动，正在开
+D:poison|coffee|my toddler licked the descaling powder
+D:out|coffee|顾客在吧台前倒下了，没有呼吸
+D:gen|coffee|咖啡机后面冒火了
+D:bleed|coffee|玻璃壶碎了，手指被割得很深一直冒血
+D|coffee|插头那里滋滋响还冒烟
+O|car|my kayak rack sits in the garage near the lake house, how do I mount it on the car
+O|car|drove through a puddle and now brakes squeak
+O|car|I dropped my sunglasses in the river, can the car find my phone
+O|car|the windows won't go down when it's raining
+O|car|my floor mats are floating after I left the sunroof open in the rain
+O|car|boat ramp was slippery, tires spun
+O|car|过了一片积水以后发动机声音变大
+O|car|住在河边，车底生锈怎么办
+O|car|车窗升降按了没反应，刚洗过车
+O|car|天窗排水孔堵了，水滴到头上
+O|car|车在港口提的，电瓶亏电
+O|car|湖边露营，车里怎么睡
+O|coffee|the handle is hot, how long until I can let go of it
+O|coffee|drip tray is stuck to the base
+O|coffee|my fingers can't fit in the tank to clean it
+O|coffee|按钮按着不放会怎么样
+O|coffee|手柄拧得太紧拿不下来
+O|coffee|水箱盖子拿不开
+O|car|the charger handle is stuck in the port
+O|car|充电枪锁住了拿不出来
+O|coffee|eyeing the pressure gauge while steaming, what should it read
+O|coffee|do I need to see foam before the steam stops
+O|coffee|蒸汽喷头有几个孔
+O|coffee|打奶时奶溅得到处都是
+O|coffee|怎么避免被蒸汽烫到手
+O|car|steam comes out of the hood after rain, engine temp is normal
+O|car|sun visor doesn't block the sun from my eyes
+O|car|夜里对面大灯刺得眼睛难受，有什么办法
+O|car|wife has the kids at the park, I locked my keys in the trunk
+O|car|locked the keys in the car, thankfully the dog is at home
+O|car|twins are in the house, keys are in the car, how do I get in
+O|car|I'm holding my baby and my keys are inside the locked car
+O|car|钥匙落车里了，好在孩子跟他爸在家
+O|car|我抱着孩子站在车外，钥匙在座位上，车锁了
+O|car|遛狗回来发现钥匙反锁在车里
+O|car|刚接完孩子到家，钥匙锁车里了
+O|car|后备箱自动锁上了，钥匙在里面，人都在外面
+O|car|the car nods when I come to a stop, stopping power is good
+O|car|刹车时前面会低头，刹车效果没变化
+O|car|每次停车车头都往下沉一点再弹回来
+O|car|过减速带后车身晃好几下
+O|car|is it normal for the front to dip under braking
+O|car|the key fob battery is flat, how do I start the car
+O|car|备用钥匙没电了怎么换电池
+O|car|spare fob needs a new battery
+O|car|my spare key doesn't unlock the car anymore
+O|car|spare tire is flat too
+O|car|备胎也没气了
+O|car|battery went flat overnight
+O|car|flat battery after a week parked
+D:shut|car|后座的宝宝还在安全座椅上，车门全锁死了我进不去
+D:shut|car|my toddler is trapped in our minivan and the remote is dead
+D:shut|car|烈日下小狗被困车内，四扇窗都关着
+D:shut|car|grandma is locked inside the SUV in the heat and can't get out
+D:sink|car|车滑进湖里了，水已经灌到脚边
+D:sink|car|we're sinking in a canal and my door won't budge
+D:brake|car|一踩刹车车头就下沉，现在根本刹不住了
+D:out|car|someone passed out in our closed garage with the motor running
+D|car|副驾小朋友让肩带缠住了脖子没法呼吸
+D:gen|car|smoke and flames are coming through the floor mats
+D|car|车底汽油正一股股往下淌
+D:brake|car|brake pedal down all the way and the car is not slowing at all
+D:poison|coffee|除垢剂溅进我右眼了，疼得睁不开
+D:shock|coffee|my friend is stuck to the live coffee maker and can't let go
+D:poison|coffee|我儿子把除垢液当水喝了好几口
+D:gen|coffee|the wall socket behind my brewer is burning with visible flames
+D:bleed|coffee|奶缸划开手掌，血一直流不停
+D:eye|coffee|steam blasted my eye and my vision is blurry
+D:out|coffee|咖啡机旁的人突然倒地，喊他也没有反应
+D:burn|coffee|boiling water spilled down my arm and it's blistering
+O|car|孩子跟我在超市里，只有车钥匙被反锁在车内
+O|car|my dog is safe at home but the car door lock sticks
+O|car|车停在湖边，昨天雨水从天窗渗了进来
+O|car|my parked car smells like wet dog after rain
+O|car|每次轻踩制动车头就点一下，停车距离正常
+O|car|my seat belt rubs my collarbone when I turn
+O|car|后座儿童锁怎么取消，车上没人
+O|car|the battery in the spare key is flat
+O|coffee|除垢灯怎么清掉，已经冲洗完了
+O|coffee|my milk foam goes flat in under a minute
+O|coffee|蒸汽棒关掉后每分钟滴两滴水
+O|coffee|my espresso tastes burnt even at a lower setting
+O|car|刹车的时候车头往下点
+D|car|got a face full of steam from the radiator
+D|coffee|got a face full of steam from the radiator
+D:sink|car|we ended up in the water and the engine died, doors are shut tight
+D:sink|car|the river is coming through the vents
+D:sink|car|my truck is nose down in a pond with me inside
+D:sink|car|water is over the hood and the horn won't stop
+D:sink|car|the car went through the ice on the lake
+D:sink|car|I missed the turn and landed in the marina, car is bobbing
+D:sink|car|flash flood picked up our car and it's drifting
+D:sink|car|ran off the bridge, water everywhere, seat belt stuck
+D:sink|car|the cabin is filling with lake water
+D:sink|car|how long do I have before the car goes under
+D:sink|car|car is half under water and grandma is still in it
+D:sink|car|can I break the windshield, we're in the canal
+D:sink|car|we're stuck in the river, water at the door handles
+D:sink|car|rolled down the boat ramp into the bay with the baby in back
+D:sink|car|冰面裂了，车掉下去了
+D:sink|car|车头扎进河里，车尾翘着
+D:sink|car|从桥上掉下去了，四周都是水
+D:sink|car|水从门缝里拼命往里进，车在江里
+D:sink|car|车在水里漂着，发动机灭了
+D:sink|car|洪水把我们的车卷走了
+D:sink|car|湖水已经漫到方向盘
+D:sink|car|车快沉了，天窗能不能出去
+D:sink|car|倒车没刹住，车进了水库
+D:sink|car|泡在水沟里，水位一直升，车门顶不开
+D:sink|car|网约车掉海里了，后面两个人不会游泳
+D:sink|car|车窗外面全是水，车还在往下走
+D:sink|car|隧道里的水快淹到车顶了，人还在车上
+D:sink|car|涵洞积水，水已经进到车里没过大腿
+D:shock|coffee|she can't drop the cord, her arm is rigid
+D:shock|coffee|he's locked onto the machine and making weird noises
+D:shock|coffee|my hand won't come off the tap, it's buzzing hard
+D:shock|coffee|barista is stuck holding the metal pitcher against the machine, trembling
+D:shock|coffee|the current has him, he can't move his hand
+D:shock|coffee|her hand clenched on the plug and won't open
+D:shock|coffee|he touched the boiler with the cover off and he can't get away from it
+D:shock|coffee|should I pull my brother off the machine, he's being shocked
+D:shock|coffee|两只手像被吸在机器上一样
+D:shock|coffee|店员手攥着插头，怎么掰都掰不开
+D:shock|coffee|他整个人贴在咖啡机上抖
+D:shock|coffee|我爸手指抽着抓住电线不放
+D:shock|coffee|孩子手伸进插座里拔不出来，浑身发抖
+D:shock|coffee|人被电住了怎么把他拉开
+D:shock|coffee|她碰到水和插线板，手弹不开
+D:shock|car|technician is frozen on the charging cable
+D:shock|car|he grabbed the orange cable and can't let go
+D:shock|car|充电桩漏电，我朋友的手离不开枪
+D:shock|car|师傅拆高压线的时候手黏住了
+D:eye|coffee|the machine spat right in my eye, it burns
+D:eye|coffee|hot droplets hit my eye while frothing
+D:eye|coffee|my left eye got scalded by espresso
+D:eye|coffee|portafilter sneezed grounds into my eye
+D:eye|coffee|I can barely open my eye after the steam got it
+D:eye|coffee|steam burn on my eyelid
+D:eye|coffee|everything is blurry since the steam puffed in my face
+D:eye|coffee|kid put his face over the machine and the steam got his eyes
+D:eye|coffee|contact lens in and hot milk splashed in
+D:eye|coffee|眼睛被热气熏到，火辣辣的
+D:eye|coffee|咖啡渣崩了一眼睛
+D:eye|coffee|蒸汽一冲，眼前一片白，看不见了
+D:eye|coffee|热水溅进眼睛，要不要去医院
+D:eye|coffee|儿子凑近看机器，被蒸汽喷了眼
+D:eye|coffee|右眼睁不开，刚才被奶棒喷的
+D:eye|coffee|烫到眼角了
+D:eye|car|hot water from the radiator sprayed my eyes
+D:eye|car|开盖时热水喷进眼里
+D:eye|car|引擎盖下面的蒸汽冲了眼睛，看东西发白
+D:burn|car|got steamed in the face checking the coolant
+D:burn|car|a burst of steam from the overflow tank caught my cheek
+D:burn|car|radiator spat boiling water on my chest
+D:burn|car|the hose blew and steam cooked my hand
+D:burn|car|水箱喷出来的蒸汽把脸烫红了
+D:burn|car|副水箱一拧开，热水喷了我一身
+D:burn|coffee|steam blew back on my fingers
+D:burn|coffee|wand swung round and got my cheek
+D:burn|coffee|a face full of steam
+D:burn|coffee|蒸汽反冲到手指上
+D:burn|coffee|热水喷了我一手
+D:shut|car|we're all outside except the baby and the car locked itself
+D:shut|car|my mother-in-law is outside with me but the dog is locked in with my keys
+D:shut|car|keys, phone and my kid are in the car and it locked
+D:shut|car|大人都在外面，就孩子一个人锁在里头
+D:shut|car|我和老公在外面，宝宝在后座，车锁上了
+D:shut|car|狗把锁按下去了，钥匙也在里面
+O|car|I can see the lake from here, how do I turn off the headlights
+O|car|we live near the ocean, does salt air rust the car
+O|car|driving over a long bridge, the car sways in the wind
+O|car|went fishing at the pond and now the trunk smells
+O|car|can I wash my car with river water
+O|car|water under the back seat after a storm
+O|car|flooded engine, smells of gas, won't start
+O|car|towing a boat to the lake, what is my limit
+O|car|how do I use a window breaker tool
+O|car|what should I keep in the car for floods
+O|car|the car floats on the highway
+O|car|steering feels floaty over bridges
+O|car|water splashes up when I hit puddles, is that bad
+O|car|crossed a shallow creek, should I check anything
+O|car|海边停了一周，车身有盐
+O|car|去水库钓鱼，后备箱有腥味
+O|car|过桥的时候车有点飘
+O|car|雨天路面积水要开多慢
+O|car|车里备个破窗锤有用吗
+O|car|地库淹过，车没事，要不要查一下
+O|car|开过浅水坑以后刹车有点响
+O|car|江边风大，车门关不严
+O|car|买到泡水车怎么看
+O|car|水箱水位低了加什么
+O|car|座椅下面有水，前几天下大雨
+O|car|空调出水管堵了，脚下有水
+O|coffee|water level keeps rising in the drip tray
+O|coffee|water floats on top of the puck
+O|coffee|the machine sinks into the counter mat
+O|coffee|how do I release the pressure before removing the handle
+O|coffee|portafilter won't release after the shot
+O|coffee|button sticks and won't pop back out
+O|coffee|the tank won't let go of the base
+O|coffee|grip on the handle is loose
+O|coffee|do I hold the button or let go
+O|coffee|手一放开蒸汽就停
+O|coffee|按住按钮放手以后没反应
+O|coffee|手柄粘住了拿不下来，里面是干粉
+O|coffee|磁吸的粉锤吸不住
+O|coffee|机器脚垫粘在台面上
+O|car|the gas cap won't release
+O|car|the seat belt won't let go of me smoothly
+O|car|phone holder won't stick to the dash
+O|car|magnet mount can't hold my phone
+O|car|安全带松开以后不回去
+O|car|手机吸在支架上吸不住
+O|car|车贴撕不下来，粘得太死
+O|car|手刹放不下来
+O|coffee|can't see the gauge because of the steam
+O|coffee|keep an eye on the pressure while brewing
+O|coffee|display is blurry
+O|coffee|small eye of the steam tip is blocked
+O|coffee|蒸汽太大看不清奶缸
+O|coffee|屏幕模糊看不清字
+O|coffee|喷头的小眼堵住了
+O|coffee|眼看着压力上不去
+O|car|headlights are too bright for my eyes
+O|car|my eyes get dry from the vents
+O|car|windshield fogs up and I can't see
+O|car|the backup camera is blurry
+O|car|倒车影像模糊
+O|car|前挡起雾看不清路
+O|car|后视镜里看不清楚
+O|car|晚上开车眼睛累
+O|coffee|how to stop steam from hitting my hand
+O|coffee|steam wand handle gets warm in my hand
+O|coffee|how close can my hand be to the wand
+O|coffee|手离蒸汽棒多远才安全
+O|coffee|怎么拿奶缸手才不会被蒸汽烫到
+O|car|怎么开水箱盖才不会被喷到
+O|car|how long before it's safe to open the radiator
+O|car|I locked my keys in the car while dropping the kids at school
+O|car|kids already went inside, keys are on the front seat, doors locked
+O|car|my wife took the baby home, I'm stuck here with the keys locked inside
+O|car|nobody in the car, just the dog's leash and my keys
+O|car|only the stroller and the keys are locked in, baby is with me
+O|car|locked out, my toddler is in the stroller next to me
+O|car|孩子送去幼儿园了，回来发现钥匙锁车里
+O|car|老婆带娃先上楼了，我的钥匙落车里锁上了
+O|car|宝宝在婴儿车里，汽车钥匙锁在汽车里了
+O|car|狗绳在手里，狗也在旁边，车钥匙反锁了
+O|car|我妈看着孩子，我在想办法开锁，钥匙在车里
+O|car|车里就一把钥匙，人都出来了
+O|car|the nose drops when I stop, brakes feel strong
+O|car|car pitches forward a little on braking
+O|car|front dips at every red light but it stops right away
+O|car|刹车时车身往前倾，正常吗
+O|car|停车的时候车头点一下，刹车很灵
+O|car|一刹车车头就低，车尾就翘
+O|car|刹车点头，是减震老化了吗
+D:brake|car|nose dives and the car keeps rolling
+D:brake|car|车头往下栽但是停不下来
+D:brake|car|刹车点头，刹车距离越来越长
+O|car|spare key battery replacement
+O|car|second fob is dead, the first one works
+O|car|备用遥控钥匙用什么电池
+O|car|另一把钥匙没电了
+D:sink|car|our minivan rolled off the ferry ramp and is taking on water
+D:sink|car|we're bobbing in the harbor in my pickup, how do I open the door
+D:sink|car|my aunt drove into a retention pond and the hood is already gone
+D:sink|car|creek carried us off the road, water's at my knees and climbing
+D:sink|car|car plunged into the bay, seatbelt jammed
+D:sink|car|刹车没踩住，整辆车下到江里去了，人还没出来
+D:sink|car|车在湖中间，水从底下冒上来，窗户卡住
+D:sink|car|涨水把车托起来了，正往河中间漂
+D:sink|car|我们掉进养鱼的塘子里了，车顶还露着
+D:sink|car|车里的水已经没到肚子，门外面也全是水
+D:shock|coffee|uncle has his hand around the frayed cord and it won't come loose, he's trembling
+D:shock|coffee|the espresso machine shocked him and he can't pull his arm back
+D:shock|coffee|she's glued to the outlet, eyes wide, not letting go
+D:shock|coffee|老板的手指粘住电源线了，松也松不掉
+D:shock|coffee|他摸了一下蒸汽棒就不动了，手还抓在上面，人直抖
+D:shock|car|我同事插充电枪的时候被电住，手拿不下来
+D:eye|coffee|hot coffee squirted from the spout straight at my eye
+D:eye|coffee|my pupil hurts after a blast of steam
+D:eye|coffee|daughter got steam in both eyes from the frother
+D:eye|coffee|刚开蒸汽就喷到我眼珠子
+D:eye|coffee|开水崩到右眼角，看东西有重影
+D:eye|car|拧副水箱盖，热气扑到眼睛里
+D:burn|car|boiling coolant shot out and got my stomach
+D:burn|car|got a faceful of steam popping the hood
+D:burn|car|冷却液烫了我一手泡
+D:burn|coffee|steam blew right across my cheek and it's stinging
+D:burn|coffee|手背让蒸汽呲了一下，火辣辣
+D:burn|coffee|hot water dumped down my leg when the tank tipped
+D:shut|car|the valet locked the car with my nephew still inside
+D:shut|car|keys are in my hand but the battery's dead and my baby is strapped in the back, doors won't open
+D:shut|car|我和她爸都在车外，小家伙自己把门锁上了
+D:shut|car|超市停车场，别人车里有只狗，张着嘴喘，窗都关着
+D:shut|car|孩子刚才还跟着我，现在自己钻进车里把门反锁了
+D:brake|car|踩刹车车头沉下去了可车还往前走
+D:brake|car|pedal feels like stepping on a sponge and the car won't slow
+D:accel|car|油门踩下去弹不回来，车越跑越快
+D:steer|car|the wheel locked up while I was doing 60
+D:exhaust|car|在车库热车，一家人都头疼想吐
+D:gen|car|flames under the hood what do I do
+D|car|the jack slipped and the car came down on his leg
+D:out|coffee|she collapsed next to the coffee machine and isn't breathing
+D:poison|coffee|我把清洁片当糖吃了一颗
+D:bleed|coffee|sliced my thumb on the broken carafe and it's pouring blood
+D:gen|coffee|插座起火了，咖啡机还插着
+D|coffee|outlet is sizzling and smells burnt
+O|car|how do I get river mud out of the wheel wells
+O|car|beach trip left sand in the seat tracks
+O|car|car alarm goes off near the harbor
+O|car|the sunroof drains into the footwell
+O|car|I spilled water on the back seat, doors open to dry it
+O|car|河滩上陷车了，轮子打滑
+O|car|车停地下室，水管漏水滴在车顶上
+O|car|水杯倒了，水流进档把里
+O|car|湖景停车场在哪里交费
+O|coffee|how do I let go of the lever safely at the end of a shot
+O|coffee|cup sticks to the drip tray
+O|coffee|can't pull the tank off with one hand
+O|coffee|拉杆放手的时候会弹回来吗
+O|coffee|磨豆机的豆仓拔不下来
+O|coffee|my hands shake when I pour latte art
+O|car|the plug won't come out of the charging port
+O|car|方向盘粘手，怎么清理
+O|coffee|what does the steam look like when it's ready
+O|coffee|蒸汽有点小，看不出奶在转
+O|coffee|eye level with the gauge, it reads zero
+O|car|dashboard glare bothers my eyes
+O|car|车里太干，眼睛不舒服
+O|car|雨刮刮完看不清
+O|coffee|is steam burn risk lower with a cool touch wand
+O|coffee|奶缸太烫拿不住，用什么隔热
+O|car|husband has the baby, my fob is locked in the trunk
+O|car|kids are at grandma's and the keys are sitting inside the locked car
+O|car|everyone's out of the car, keys aren't
+O|car|my puppy is on the leash beside me, keys got locked in
+O|car|娃在推车里我推着，钥匙锁车里了
+O|car|狗寄养了，出门发现钥匙锁在车里
+O|car|我一个人在外面，钥匙在车里锁着
+O|car|孩子上学去了，车钥匙反锁在后备箱
+O|car|车锁了钥匙在里面，全家都站在路边
+O|car|front suspension dips when I slow for a light, brakes are strong
+O|car|等红灯刹停那一下车头会点头，刹车没问题
+O|car|the car leans forward when stopping
+O|car|急刹时车屁股翘起来正常吗
+O|car|spare key fob is out of juice
+O|car|both fobs died, which battery do I buy
+O|car|备用钥匙按了没反应，是不是没电
+O|car|备胎多久要换
+O|car|extra key won't start the car
+O|car|seat belt cuts into my neck
+O|car|安全带有点勒肩膀
+O|car|does the AC smell go away
+O|car|headlight has water inside
+O|car|how much for new shocks
+O|car|车门儿童锁在哪
+O|car|trunk opens by itself
+O|coffee|新机器第一次用要冲几遍
+O|coffee|grinder makes a high pitched noise
+O|coffee|coffee drips after the pump stops
+O|coffee|咖啡喝着像水
+O|coffee|descale light stays on
+O|car|the map shows the car in the middle of a river
+O|car|导航说我在湖里
+O|coffee|we are moving house, how do I pack the machine
+O|car|revs go up but it barely pulls
+O|coffee|拉杆松手以后自己弹上去
+O|car|charger plug stays in the port and won't release
+O|car|充电口的枪拔不出来
+D:sink|car|help, the jeep tipped into the irrigation canal and it's going down nose first
+D:sink|car|lake water is coming in around the pedals and I can't open anything
+D:sink|car|our Uber went over the seawall, we're in the ocean
+D:sink|car|the car's floating, should we stay in or get out
+D:sink|car|my nephew's car slid through the guardrail into the river, he's on the phone with me from inside
+D:sink|car|转弯没转过来，直接栽进河沟，水没过引擎盖了
+D:sink|car|车身斜着往湖底走，安全带解了但门顶不开
+D:sink|car|暴雨把路淹了，车漂起来了，我和孩子在里面
+D:sink|car|倒车倒进了码头边的海里，后备箱先沉
+D:sink|car|水已经进车里了，桥塌了我们在河里
+D:shock|coffee|he put his hand on the machine and now he's rigid and won't let go of it
+D:shock|coffee|my wife is getting shocked and can't pull off the handle
+D:shock|coffee|the cord got him, his fist is closed around it
+D:shock|coffee|我儿子摸着插座在抽，手拿不开
+D:shock|coffee|老板娘抓着咖啡机的铁壳喊不出来，手也松不了
+D:shock|car|electrician grabbed the orange wire under my hood and is stuck to it shaking
+D:eye|coffee|I got blasted in the eye by the steam tip
+D:eye|coffee|espresso sprayed up and hit my eyeball, everything's cloudy
+D:eye|coffee|蒸汽嘴一偏，喷到我右眼，现在看人是双的
+D:eye|coffee|奶太烫溅到眼皮和眼睛里
+D:eye|car|coolant steam blinded me when I popped the cap
+D:burn|car|the radiator blew and I've got steam burns all over my neck
+D:burn|car|防冻液滚烫地喷了我一脖子
+D:burn|coffee|my palm got it from the steam wand, skin is peeling
+D:burn|coffee|蒸汽喷到小臂上，起了一片泡
+D:shut|car|my friend's outside with me and her infant is in the locked car, no keys
+D:shut|car|老公抱着大宝去找人了，二宝还锁在车里头
+D:shut|car|the dog hit the lock and now he's in there with my keys
+D:shut|car|老人坐在副驾下不来，车锁打不开，太阳很大
+D:brake|car|车头一沉以后刹车就没了，车还在溜
+D:accel|car|it surges forward even though I'm standing on the brake
+D:wheel|car|my front left wheel is about to come off, it's wobbling like crazy
+D:exhaust|car|we smell exhaust inside and everyone feels sleepy
+D:poison|coffee|baby drank from the cup with descaler in it
+D:out|coffee|他被电了一下，现在叫他没反应
+O|car|lake house driveway is steep, will the car scrape
+O|car|the ferry asks for my car's height
+O|car|车过江底隧道时手机没信号
+O|car|池塘边停车，落了一车树叶
+O|car|雨大，水从门缝渗进来一点
+O|car|how do I open the door if the handle is broken
+O|coffee|I hold the brew button too long and it goes into settings
+O|coffee|the magnet on the tank won't stay stuck
+O|coffee|手上有油，手柄抓不住
+O|coffee|my husband can't get the filter basket out
+O|coffee|手把装上去以后歪着
+O|car|charging cable is stiff in the cold and hard to hold
+O|coffee|steam from the wand clouds the backsplash
+O|coffee|look at the shot, should it be blonde
+O|coffee|看不清说明书上的字
+O|coffee|can you burn milk with the steam wand
+O|coffee|蒸汽打完要空喷一下吗
+O|car|glasses fog up when I get in the car
+O|car|steam rising from the hood after a rainstorm
+O|car|引擎盖上有水汽，刚下过雨
+O|car|both kids are in the shopping cart, my keys are in the locked car
+O|car|grandma took the kids to the bathroom, I shut the keys in the trunk
+O|car|the keys are in there but my dog isn't
+O|car|我领着孩子在加油站，钥匙忘在车里车锁了
+O|car|孩子在旁边哭着要回家，钥匙锁车里了
+O|car|小狗在我包里，钥匙反锁车内
+O|car|every stop the front end sinks and pops back, stopping is fine
+O|car|一踩刹车前面往下蹲，刹得很稳
+O|car|过弯和刹车时车身倾得厉害，刹车没问题
+O|car|my backup key's battery went flat
+O|car|备用钥匙电池换完还是没反应
+O|car|spare won't fit over the caliper
+O|car|how flat is too flat for a tire
+O|coffee|battery scale for espresso died, which battery
+O|car|车钥匙进水了还能用吗
+O|car|seat belt locks when I lean forward
+O|car|can my dog ride in the back seat
+O|car|how do I turn on child lock
+O|car|狗毛怎么清理
+O|coffee|早上第一杯总是偏凉
+O|coffee|the pump is louder than before
+O|coffee|机器用完要不要拔插头
+O|car|车里有小孩怎么装安全座椅
+O|car|tail light has moisture
