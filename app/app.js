@@ -410,7 +410,7 @@
     const x = facts(), r = t('rec'), c = st.lang === 'zh' ? '：' : ': ', g = t('grec'), w = t('x'), S = A().S, safe = s => Q.clean(s, QV.T[st.lang].rec.gone), block = (head, list) => list.length ? [head + c, ...list.map(s => '- ' + s)] : [];
     const last = asks(x.e, x), result = danger ? w.result.unknown : st.view === 'solved' ? w.result[st.outcome || 'unknown'] : st.view === 'hand' ? w.result.still : w.result.unknown;
     return [r[0], t('model') + c + (mod() ? mod().full : t('any')), r[2] + c + (safe(st.q.trim()) || problem('', x.e, x.from)), ...(st.spot || !x.f ? [g[5] + c + pn(st.spot || st.part || x.e.parts[0])] : []), '', ...block(g[0], x.seen), ...block(w.unsure, x.unsure), ...block(x.f ? g[1] : w.went, x.tried), ...block(w.skipped, x.skipped), ...(x.maybe ? [g[2] + c + x.maybe] : []), ...(x.by ? [w.by + c + x.by] : []), ...(x.until ? [w.until + c + x.until] : []), ...block(g[6], st.notes.map(safe)),
-      QV.T[st.lang].k.result + c + result, ...(danger ? [g[3] + c + w.halted] : st.view === 'hand' ? [g[3] + c + (x.skipped.length ? w.gap : x.unsure.length ? w.vague : g[4]), '', ...block(w.tech.head, last.ask), ...(last.goal ? [t('done') + c + last.goal] : [])] : []), '', t('src') + c + x.src.map(k => S[k][0]).join(st.lang === 'zh' ? '；' : '; '), w.checked + ' ' + A().CHECKED + ' · Repair Atlas ' + w.version + ' ' + VERSION].join('\n');
+      QV.T[st.lang].k.result + c + result, ...(danger ? [g[3] + c + w.halted] : st.view === 'hand' ? [g[3] + c + (x.skipped.length ? w.gap : x.unsure.length ? w.vague : g[4]), '', ...block(w.tech.head, last.ask), ...(last.goal ? [t('done') + c + last.goal] : [])] : []), ...(danger || st.view === 'solved' ? [] : ['', ...block(BULL[st.lang].rec, bulletinsFor(x.e).slice(0, 4).map(b => b.no + c + b[st.lang][0]))]), '', t('src') + c + x.src.map(k => S[k][0]).join(st.lang === 'zh' ? '；' : '; '), w.checked + ' ' + A().CHECKED + ' · Repair Atlas ' + w.version + ' ' + VERSION].join('\n');
   }
   const common = () => mod() && st.cat === 'coffee' ? [...new Set([...['noflow', 'gasketleak', 'under', 'steam', 'nopower', 'noheat', 'anocoffee', 'aweak', 'amilk', 'aleak', 'apower', 'alights', 'pnocoffee', 'ppartial', 'pwater', 'pgrounds', 'pleak', 'ppower', 'pcold'].filter(id => F.flowOf(st.model, id, st.cat)), ...mod().kb.map(e => e.id)])] : P().first.filter(id => KB().some(e => e.id === id)).concat(['charging', 'range', 'screen'].filter(id => mod() && mod().ev && KB().some(e => e.id === id)));
   const pic = (k, n) => { const s = svg(G.ICON[k], 24); s.setAttribute('width', n); s.setAttribute('height', n); s.setAttribute('stroke-width', n > 30 ? 1.6 : 1.9); return s; };
@@ -652,6 +652,25 @@
     const list = recallsFor(e), w = RECALL[st.lang]; if (!list.length || st.view !== 'entry') return null;
     const top = Math.max(...list.map(r => r.flag)); return btn((e.id === 'recall' ? w.all(list.length) : w.cue(list.length)) + (top ? w.some[top - 1] : ''), () => { const d = $('recalls'); d.open = true; d.scrollIntoView({ block: 'start' }); d.querySelector('summary').focus({ preventScroll: true }); }, 'text cue' + (top ? ' urgent' : ''));
   }
+  // What the maker told its repair shops about this problem (bulletins.js): how to tell, what the shop does, and the number to say there. No recall, and never "your car has it".
+  const BL = window.CarBulletins, BULL = {
+    zh: { cue: n => `有 ${n} 份厂家通报`, head: n => `厂家给维修店的通报（${n}）`, how: '怎么分辨：', shop: '维修店怎么做：', say: '到店报这个编号：', flag: ['可能不用修', '修法暂停'], years: y => y + ' 年款', only: x => '只限：' + x, rec: '厂家通报（请按车架号查适不适用）',
+      not: '这些是厂家写给维修店的，不是召回。不代表你的车一定是这个毛病，也不代表免费修。把编号和症状一起告诉店里，请他们按车架号查适不适用。', src: d => `资料：厂家交给 NHTSA 的通报，${d} 核对，文字是我们自己写的。` },
+    en: { cue: n => n === 1 ? '1 maker bulletin' : `${n} maker bulletins`, head: n => `What the maker told repair shops (${n})`, how: 'How to tell: ', shop: 'What the shop does: ', say: 'Say this number at the shop: ', flag: ['May need no repair', 'Repair on hold'], years: y => (/\D/.test(y) ? 'Model years ' : 'Model year ') + y, only: x => 'Only: ' + x, rec: 'Maker bulletins (check by VIN whether they apply)',
+      not: 'The maker wrote these for repair shops. They are not recalls. They do not mean your car has this fault, or that the repair is free. Give the shop the number and your symptoms, and ask them to check by VIN whether it applies.', src: d => `From bulletins the makers filed with NHTSA, checked ${d}. The words are ours.` } };
+  const bulletinsFor = e => st.cat !== 'car' || !mod() || !BL ? [] : BL.about(st.model, e.id);
+  function bulletinBox(e) {
+    const w = BULL[st.lang], list = bulletinsFor(e); if (!list.length) return null;
+    const line = (head, s) => el('span', {}, el('b', { textContent: head }), s);
+    const row = b => el('li', {}, el('b', { textContent: b[st.lang][0] }), b.flag ? el('span', { className: 'flag', textContent: w.flag[b.flag - 1] }) : null, el('span', { className: 'soft', textContent: w.years(b.years) + (b.only ? ' · ' + w.only(b.only[li()]) : '') }), line(w.how, b[st.lang][1]), line(w.shop, b[st.lang][2]),
+      el('span', { className: 'say' }, w.say, el('a', { href: BL.link(b.file), target: '_blank', rel: 'noopener', textContent: b.no })));
+    const rest = list.slice(3), box = fold('bulletins', w.head(list.length), [el('ul', { className: 'recalls bulls' }, ...list.slice(0, 3).map(row)), rest.length ? el('details', { className: 'all' }, el('summary', { textContent: RECALL[st.lang].more(rest.length) }), el('ul', { className: 'recalls bulls' }, ...rest.map(row))) : null, el('p', { textContent: w.not }), el('p', { className: 'soft', textContent: w.src(BL.DATE) })]);
+    box.id = 'bulletins'; return box;
+  }
+  function bulletinCue(e) {
+    const n = bulletinsFor(e).length; if (!n || st.view !== 'entry') return null;
+    return btn(BULL[st.lang].cue(n), () => { const d = $('bulletins'); d.open = true; d.scrollIntoView({ block: 'start' }); d.querySelector('summary').focus({ preventScroll: true }); }, 'text cue');
+  }
   function scopeOf(e) {
     const f = flow(), k = !st.model ? 'any' : f && general(f) && !e.own ? 'gen' : f && mixed(f) || e.vary && e.tuned ? 'mixed' : f || e.own ? 'own' : 'gen';
     const b = btn(t('scope')[k === 'gen' && e.info ? 'tips' : k] + (copied(e) ? ' · ' + t('scope').copy : ''), () => { if (k === 'any') return $('swap').click(); const d = [...$('out').querySelectorAll('.fold')].pop(); d.open = true; d.scrollIntoView({ block: 'start' }); d.querySelector('summary').focus({ preventScroll: true }); }, 'text scope'); b.dataset.scope = k; return b;
@@ -698,7 +717,7 @@
       // On the first step only: once a check has begun, the single button at the top is enough.
       const told = st.view === 'entry' && st.untold && !st.step && !st.trail.length;
       const alarm = btn(mod() && mod().ev ? ['冒烟、焦味或烧起来的味道？点这里', 'Smoke or a burning smell?'][li()] : t('guide').danger, () => { if (guided() && take()) return showStop(); halt(st.cat, null); showStop(); }, 'alarm'), bar = el('div', { className: 'bar top' }, back, st.view === 'entry' && !told ? alarm : null), mine = st.q.trim() ? el('p', { className: 'said' }, el('span', { className: 'soft', textContent: t('x').said + (st.lang === 'zh' ? '：' : ': ') }), el('q', { textContent: st.q.trim() }), ' ', btn(t('x').edit, leave, 'text')) : null;
-      o.append(...[bar, mine, askedLine(e), told && firstBox(true), modelNote(), el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' ? el('div', { className: 'scopes' }, scopeOf(e), recallCue(e)) : null, st.view === 'entry' && (st.step || st.trail.length) ? null : el('p', { className: 'basis' + (st.model && (e.own || flow() && !general(flow())) ? ' own' : ''), textContent: t(!st.model ? 'gen0' : flow() && general(flow()) && !e.own ? 'gen' : flow() && mixed(flow()) ? 'mixed' : e.own || flow() ? 'own' : e.filled ? 'genf' : 'gen') + (copied(e) ? t('copyt') : '') }), flow() || st.view === 'entry' && (st.step || low.matches) ? null : why].filter(Boolean));
+      o.append(...[bar, mine, askedLine(e), told && firstBox(true), modelNote(), el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' ? el('div', { className: 'scopes' }, scopeOf(e), recallCue(e), bulletinCue(e)) : null, st.view === 'entry' && (st.step || st.trail.length) ? null : el('p', { className: 'basis' + (st.model && (e.own || flow() && !general(flow())) ? ' own' : ''), textContent: t(!st.model ? 'gen0' : flow() && general(flow()) && !e.own ? 'gen' : flow() && mixed(flow()) ? 'mixed' : e.own || flow() ? 'own' : e.filled ? 'genf' : 'gen') + (copied(e) ? t('copyt') : '') }), flow() || st.view === 'entry' && (st.step || low.matches) ? null : why].filter(Boolean));
       const f = flow(), go = f => () => { if (guided() && take()) return showStop(); f(); draw(); const s = document.querySelector('.step-card') || $('back'); s && s.focus({ preventScroll: true }); if (narrow.matches) { if (s && s.id !== 'back') s.scrollIntoView({ block: 'center' }); return; }
         // On a computer the answers stay at the bottom of the panel. Start at the top, and move on only if they would cover the question.
         $('scroll').scrollTop = 0; fitStep(); const bar = $('out').querySelector('.act'); if (bar && s.getBoundingClientRect().bottom > bar.getBoundingClientRect().top) s.scrollIntoView({ block: 'start' }); };
@@ -733,6 +752,7 @@
       const rest = st.hits.filter(x => x !== st.id);
       if (st.view === 'entry' && rest.length) o.append(el('div', { className: 'rest' }, el('h2', { textContent: t('also') }), listOf(rest)));
       const rec = st.view === 'entry' && recallBox(e); if (rec) o.append(rec);
+      const told2 = ['entry', 'hand'].includes(st.view) && bulletinBox(e); if (told2) o.append(told2);
       const real = st.view === 'entry' && st.cat === 'coffee' && !(mod() && mod().pod) && Real.brief(e.id, st.lang, openReal); if (real) o.append(real);
       const S = A().S, CHECKED = A().CHECKED, links = el('p', {}, el('b', { textContent: t('src') + (st.lang === 'zh' ? '：' : ': ') }));
       // Grouped by who wrote them, this model's maker first.
