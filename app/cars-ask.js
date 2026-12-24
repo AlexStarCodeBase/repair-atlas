@@ -612,7 +612,7 @@
     oil: P('换机油', 'an oil change', 142, 170, 'capr'), cabin: P('换空调滤芯', 'a cabin air filter', 85, 114, 'capr'), airf: P('换空气滤芯', 'an engine air filter', 75, 96, 'capr'),
     align: P('四轮定位', 'an alignment', 169, 198, 'kbbpr'), wipers: P('换雨刮片', 'wiper blades', 97, 120, 'capr'), psp: P('换转向助力泵', 'a power steering pump', 844, 943, 'kbbpr'),
     trans: P('换变速箱', 'a transmission', 5892, 6402, 'capr'), mount: P('换发动机支架', 'an engine mount', 607, 747, 'capr'), srsmod: P('换气囊控制模块', 'an airbag control module', 845, 914, 'capr'),
-    balance: P('轮胎平衡和换位', 'tire balance and rotation', 108, 159, 'capr')
+    balance: P('轮胎平衡和换位', 'tire balance and rotation', 108, 159, 'capr'), shocks: P('换减震器（一对）', 'shocks or struts', 1144, 1348, 'rpshock')
   };
   // Which of them each answer may lead to, cheapest first.
   const COSTS = {
@@ -620,13 +620,13 @@
     brakenoise: ['pads', 'rotors'], diybrake: ['pads', 'rotors'], wearlife: ['pads', 'rotors'], acwarm: ['acleak', 'acgas', 'compressor'], cabinfilter: ['cabin'], wheelbearing: ['bearing'], cvaxle: ['axle'],
     headgasket: ['headgasket'], fuelpumpbad: ['fuelpump'], catgone: ['cat'], catcode: ['o2', 'cat'], o2code: ['o2'], misfire: ['coil', 'plugs'], overheat: ['thermostat', 'radiator'], tpms: ['tpmssensor'],
     evap: ['purge'], drivebelt: ['belt'], diyoil: ['oil'], service: ['oil'], airfilter: ['airf'], pull: ['align'], wipers: ['wipers'], steering: ['psp'], gearbox: ['trans'], transcode: ['trans'],
-    srs: ['srsmod'], vibration: ['balance', 'align'], acshake: ['mount']
+    srs: ['srsmod'], vibration: ['balance', 'align'], acshake: ['mount'], shocks: ['shocks', 'align'], enginemount: ['mount'], diyplugs: ['plugs']
   };
   // A cost question that landed on the quote answer still gets the figure, when it names the repair.
   const NAMED = [[/电瓶|电池|\bbattery\b/i, ['battery']], [/刹车盘|\brotors?\b/i, ['rotors']], [/刹车|\bbrakes?\b/i, ['pads', 'rotors']], [/发电机|\balternator\b/i, ['alternator']], [/起动机|启动机|\bstarter\b/i, ['starter']],
     [/压缩机|\bcompressor\b/i, ['compressor']], [/空调|制冷剂|冷媒|雪种|\b(ac|a\/c|recharge|freon)\b/i, ['acgas', 'compressor']], [/机油|\boil change\b/i, ['oil']], [/轴承|\bbearing\b/i, ['bearing']], [/火花塞|\bspark plugs?\b/i, ['plugs']],
     [/三元催化|催化器|\bcatalytic\b/i, ['cat']], [/燃油泵|汽油泵|\bfuel pump\b/i, ['fuelpump']], [/缸垫|\bhead gasket\b/i, ['headgasket']], [/节温器|\bthermostat\b/i, ['thermostat']], [/水箱|散热器|\bradiator\b/i, ['radiator']],
-    [/定位|\balignment\b/i, ['align']], [/变速箱|\btransmission\b/i, ['trans']], [/皮带|\bbelt\b/i, ['belt']], [/雨刮|\bwipers?\b/i, ['wipers']], [/半轴|\b(cv )?axle\b/i, ['axle']], [/氧传感器|\bo2 sensor|oxygen sensor\b/i, ['o2']]];
+    [/定位|\balignment\b/i, ['align']], [/变速箱|\btransmission\b/i, ['trans']], [/皮带|\bbelt\b/i, ['belt']], [/雨刮|\bwipers?\b/i, ['wipers']], [/半轴|\b(cv )?axle\b/i, ['axle']], [/减震|避震|\b(shocks?|struts?)\b/i, ['shocks']], [/发动机支架|机脚|\b(engine|motor) mounts?\b/i, ['mount']], [/氧传感器|\bo2 sensor|oxygen sensor\b/i, ['o2']]];
   const $ = n => '$' + n.toLocaleString('en-US');
   const priced = (keys, zh, here) => { const xs = keys.map(k => PRICE[k]); return { kind: 'cost', src: [...new Set(xs.map(x => x.s))], text: (zh ? '美国维修店的平均价（含零件和工钱）：' + xs.map(x => x.zh + $(x.lo) + '–' + $(x.hi)).join('，') + '。地区和车型不同，差得很多。' + (here ? '报价高出很多时，照下面问清楚。' : '先照下面查，常常不用换这么多。拿到报价后，看怎么判断。') : 'Average at a US shop, parts and labor: ' + xs.map(x => x.en + ' ' + $(x.lo) + '–' + $(x.hi)).join(', ') + '. Your area and car can change that a lot.' + (here ? ' If your quote is far above it, ask the questions below.' : ' The steps below often save the bigger job. Once you have a quote, see how to judge it.')) }; };
   const asked = (id, q, zh) => {
