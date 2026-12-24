@@ -48,7 +48,7 @@ const IDEAS = {
   empty:/空(的|了|荡|空|踩)|到底|沉(到|下)|软绵|没(有)?(阻力|劲|力)|硬(得|邦|的)|\b(nothing happens|to the floor|all the way|spongy|mushy|sinks?|drops?|rock hard|stiff|no resistance|soft)\b/,
   speed:/油门|加速|提速|往前(窜|拱|冲)|自己(窜|冲|跑|往前)|转速|越(来越|跑越)快|轰|窜|飙|\b(accelerat\w*|speed(s|ing)? up|gas pedal|throttle|surg\w*|lung\w*|rev(s|ving)?|rpm|faster|took off|bolted|rac(es|ing)|off the gas|jumped forward)\b/,
   self:/自己|自动|没(碰|踩)|松(开|了|脚)|抬(起|脚|开)|挪开|不回(位|来)|弹不|卡(着|住)|勾住|\b(by itself|on its own|own its own|without me|let go|off the (gas|pedal)|foot off|stuck|jammed|hung open|come back up)\b/,
-  wheelst:/方向|转向|打不动|掰|拐弯|转弯|\b(steer\w*|turn(s|ing)? (the wheel|left|right)|steering wheel|the wheel (went|spins?|jerk\w*|locked|jammed|does)|curve|swerv\w*|lane)\b/,
+  wheelst:/方向|转向|打不动|掰|拐弯|转弯|\b(crank\w*|straight (on|ahead)|goes straight|going straight|steer\w*|turn(s|ing)? (the wheel|left|right)|steering wheel|the wheel (went|spins?|jerk\w*|locked|jammed|does)|curve|swerv\w*|lane)\b/,
   road:/高速|路上|开着|行驶|下坡|匝道|路口|对面|弯道|追尾|撞|\b(highway|freeway|interstate|driving|downhill|ramp|intersection|mph|at \d\d|oncoming|shoulder|rail|hit|crash\w*)\b/,
   wheel:/轮(子|胎|圈)|[前后左右]轮|车轮|螺(丝|母|栓)|爆胎|炸胎|\b(wheels?|tires?|tyres?|lug ?nuts?|nuts?|studs?|blowout|rim)\b/,
   loose:/掉(了|下|出)|松(了|动|垮)|没拧|脱落|飞出|歪|晃|甩|散|\b(loose|fell off|came off|fall(ing)? off|wobbl\w*|gone|missing|snapped|backing out|leaning|broke off|detached|shredded|blew (off|out|up)|explod\w*|burst|popped)\b/,
@@ -60,9 +60,10 @@ const IDEAS = {
   press:/压力|锅炉|安全阀|泄压|炸|爆|崩|弹飞|砰|嘭|鼓|胀|膨|噼|啪|滋|\b(pressure|boiler|safety valve|relief valve|explo\w*|bang|boom|pop\w*|bulg\w*|swoll\w*|swell\w*|crackl\w*|gauge|needle|snapp\w*|groan\w*)\b/,
   batt:/电(池|瓶)|蓄电|动力电池|\b(batter\w*|pack|hv|high.voltage)\b/,
   hot:/烫|滚|发热|过热|很热|热得|\b(hot|overheat\w*|scorching|red.hot|warm to|boil\w*)\b/,
+  strap:/(勒|缠|绞|箍|掐)[^，。,.]{0,6}(脖|颈|喉)|(脖|颈|喉)[^，。,.]{0,8}(勒|缠|绞|箍|卡)|喘不|憋气|\b(chok\w*|strangl\w*|can't breathe|neck)\b/,
   bypass:/堵(死|住|上)|短接|剪(掉|了|断)|拆(掉|了)|绕过|还能(用|开)|能不能(用|开)|\b(bypass\w*|tape|cut off|is it (ok|safe|fine)|can i (still|keep)|still (use|drive)|plug the)\b/
 };
-const kindOf = x => { if (!x.danger) return ''; if (x.kind) return x.kind === '-' ? null : x.kind; const h = M.hurt(M.plain(x.q)); if (h) return KINDS.includes(h) ? h : null; const r = risk.check(x.q, x.cat, API); return !r ? null : KINDS.includes(r.kind) ? r.kind : 'gen'; };
+const kindOf = x => { if (!x.danger) return ''; if (x.kind) return x.kind === '-' ? null : x.kind; const h = M.hurt(M.plain(x.q)); if (h) return KINDS.includes(h) ? h : h === 'outgas' ? 'out' : h === 'eye' ? 'burn' : null; const r = risk.check(x.q, x.cat, API); return !r ? null : KINDS.includes(r.kind) ? r.kind : 'gen'; };
 const SIZE = 1 << 14, C = KINDS.length, KEEP = 40000;
 // The parts of a question, each with its strength: words, word beginnings and pairs in one block, ideas and pairs of ideas in the other.
 const make = (N, I) => { const h = s => { let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return (x >>> 0) % N; }, names = Object.keys(I);
@@ -98,8 +99,10 @@ ${Object.entries(IDEAS).map(([k, v]) => `    ${k}: ${v}`).join(',\n')}
   const parts = (${make})(SIZE, IDEAS);
   const odds = ${odds};
   const all = (q, cat) => odds(parts(M.plain(q), cat), W, B), said = q => !!(q || '').trim(), score = (q, cat) => 1 - all(q, cat)[0];
+  // A named danger needs a word that belongs to it. "Cannot breathe" alone is not exhaust, and water around a handle is not a fire. With no such word at all it stays a question, unless the score is very high.
+  const SIGNS = { gen: 'zap fire char smell fuel cord press hot batt bypass bare strap', brake: 'brake pedal nostop', accel: 'speed pedal', steer: 'wheelst', wheel: 'wheel', crush: 'under', exhaust: 'co', wet: 'wet', swallow: 'cell', burn: 'burnt steam hot', poison: 'chem', out: 'out', bleed: 'blood' }, shows = (k, q) => (SIGNS[k] || '').split(' ').some(n => IDEAS[n] && IDEAS[n].test(q));
   // The kind of danger, or null when it is not sure enough. Sure of danger but torn between kinds: the general warning.
-  function kind(q, cat) { if (!said(q)) return null; const p = all(q, cat); let k = 1; for (let i = 2; i < p.length; i++) if (p[i] > p[k]) k = i; return 1 - p[0] >= SURE ? KINDS[p[k] >= .35 ? k : 1] : null; }
+  function kind(q, cat) { if (!said(q)) return null; const p = all(q, cat); let k = 1; for (let i = 2; i < p.length; i++) if (p[i] > p[k]) k = i; if (1 - p[0] < SURE) return null; const t = M.plain(q), name = KINDS[p[k] >= .35 ? k : 1]; return shows(name, t) ? name : shows('gen', t) || 1 - p[0] >= .85 ? 'gen' : null; }
   const api = { score, kind, wary: (q, cat) => said(q) && score(q, cat) >= LIMIT };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasSense = api;
 })(typeof self !== 'undefined' ? self : this);
