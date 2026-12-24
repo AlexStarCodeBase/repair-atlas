@@ -132,6 +132,9 @@ window.buildCar = function (THREE, spec) {
   { const x = bx, y = by, z = bz; add(g, box(3, 2.5, 4, .25), black, x, y, z); add(g, box(3.1, .5, 4.1, .2), M(0x3b4046, 0, .6), x, y + 1.3, z); add(g, cyl(.35, .4, .6, 16), M(0xc2351f, .3, .4), x - .7, y + 1.75, z + 1.3); add(g, cyl(.35, .4, .6, 16), steel, x - .7, y + 1.75, z - 1.3); add(g, tube([[x - .7, y + 1.9, z + 1.3], [x + 1, y + 2.1, z + 2.2], [x + 2.4, y + .6, z + 2.6]], .2), M(0xc2351f, 0, .5)); add(g, tube([[x - .7, y + 1.9, z - 1.3], [x + 1, y + 2, z - 1.9], [x + 2.4, y, z - 2]], .2), black); }
   g = part('fuse', fuses === 'R' || fuses === 'LR' && port < 0 ? -7 : 7, 13, -2);
   for (const s of fuses === 'LR' ? [1, -1] : [both]) { const x = s * (W - 3.6), y = nose - 1.9, z = ws[0] + 2; add(g, box(2.4, 1.6, 3.2, .25), black, x, y, z); for (let i = 0; i < 9; i++) label(g, .5, .7, x - .7 + (i % 3) * .7, y + .84, z - .95 + (i / 3 | 0) * .95, [0xd8372c, 0x2f6fd0, 0xe5c02c, 0x37a35a, 0xe8e4da][i % 5]); }
+  // The posts for jumper cables, on the cars that do not take the clamps on the battery itself: a red one, and a bare bolt for ground.
+  if (spotOf('post')) { const at = spotOf('post'), x = at === 'L' ? W - 7.4 : at === 'R' ? 7.4 - W : 0, y = nose - 1.7, z = ws[0] + (ev ? 3 : 4);
+    g = part('post', x ? Math.sign(x) * 4 : 0, 14, 5); add(g, box(2.6, .5, 1.6, .15), black, x, y, z); add(g, cyl(.5, .5, 1.1, 18), M(0xc2351f, .1, .4), x - .7, y + .8, z).userData.point = true; add(g, cyl(.3, .3, 1, 14), steel, x + .7, y + .7, z); }
   g = part('coolant', 0, 3, 13);
   add(g, box(W * 1.35, nose - sill - 2.4, .9, .2), alu, 0, (nose + sill) / 2 - .4, F - 2.7); for (let i = -9; i <= 9; i++) add(g, box(.08, nose - sill - 3, .1, .03), black, i * W * .068, (nose + sill) / 2 - .4, F - 2.22);
   // The coolant tank stands on the side this car has it (places.js). C = in the middle, on top of the radiator.

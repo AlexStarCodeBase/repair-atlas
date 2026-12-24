@@ -53,10 +53,11 @@
   for (const [part, list] of [['coolant', COOLANT], ['airfilter', AIR], ['cabin', CABIN]]) for (const id of Object.keys(list)) if (P[id]) P[id][part] = list[id];
   // The key in S when the manual with the drawing is not the one the model's figures come from.
   const BOOK = { f150: 'f150om', ram1500: 'ramom', encoregx: 'encom' };
-  const KINDS = ['battery', 'fuse', 'washer', 'fuel', 'charge', 'coolant', 'airfilter', 'cabin'], side = { L: ['驾驶员一侧', "on the driver's side"], R: ['副驾驶一侧', 'on the passenger side'], LR: ['左右两边各有一个', 'one on each side'] };
+  const KINDS = ['battery', 'fuse', 'washer', 'fuel', 'charge', 'coolant', 'airfilter', 'cabin', 'post'], side = { L: ['驾驶员一侧', "on the driver's side"], R: ['副驾驶一侧', 'on the passenger side'], LR: ['左右两边各有一个', 'one on each side'] };
   const under = s => ['在引擎盖下面，' + side[s][0], 'under the hood, ' + side[s][1]];
   const tank = s => ['副水箱在引擎盖下面，' + side[s][0], 'the coolant tank is under the hood, ' + side[s][1]];
   const WORDS = {
+    post: { L: under('L'), R: under('R'), hood: ['在引擎盖下面，哪一侧还没查到', 'under the hood; which side is not confirmed yet'] },
     battery: { L: under('L'), R: under('R'), hood: ['在引擎盖下面，哪一侧还没查到', 'under the hood; which side is not confirmed yet'], frunk: ['在前备箱里的盖板下面', 'under a panel in the front trunk'], seat: ['在副驾驶座椅下面，不在引擎盖下', 'under the front passenger seat, not under the hood'],
       cargo: ['在后备箱，不在引擎盖下', 'in the cargo area, not under the hood'], cargoR: ['在后备箱右侧，不在引擎盖下', 'on the right side of the trunk, not under the hood'], spare: ['在车尾备胎下面，不在引擎盖下', 'at the back under the spare tire, not under the hood'] },
     fuse: { L: under('L'), R: under('R'), LR: under('LR'), hood: ['在引擎盖下面，哪一侧还没查到', 'under the hood; which side is not confirmed yet'], brake: ['在引擎盖下面，刹车油壶旁边', 'under the hood, next to the brake fluid reservoir'], glove: ['在手套箱里，拉下里面的盖子', 'in the glove box, behind the cover that swings down'] }, washer: { L: under('L'), R: under('R'), hood: ['在引擎盖下面，哪一侧还没查到', 'under the hood; which side is not confirmed yet'] },
@@ -67,6 +68,7 @@
   };
   // What to do when the place is not known for this car.
   const ROUGH = {
+    post: ['看手册里“搭电启动”那一节', 'see "Jump starting" in the manual'],
     battery: ['有的车在后备箱或座椅下面。看手册里“12V 电瓶”那一节', 'some cars have it in the trunk or under a seat. See "12-volt battery" in the manual'], fuse: ['很多车不止一个。看手册里“保险丝”那一节', 'many cars have more than one. See "Fuses" in the manual'],
     washer: ['找带挡风玻璃喷水标志的盖子', 'look for the cap with the windshield spray symbol'], fuel: ['看仪表盘油量表旁的小箭头，它指向油箱盖那一侧', 'the small arrow by the fuel gauge points to the filler side'], charge: ['看手册里“充电口”那一节', 'see "Charge port" in the manual'],
     coolant: ['副水箱是半透明的，壶身有上下标记。有的车不止一个。看手册里“冷却液”那一节', 'the tank is see-through with level marks on its side, and some cars have more than one. See "Coolant" in the manual'], airfilter: ['找粗进气管连着的那个盒子', 'look for the box that the wide air duct runs into'],
@@ -77,15 +79,18 @@
   const EVTANK = { ioniq5: ['R', 89], bz4x: ['R', 468] };   // an electric car has no coolant part on the drawing, but its tank can still stand next to the washer tank
   function beside(m, part, at) { const q = PAIR[part], o = q && (P[m.id][q[0]] || part === 'washer' && EVTANK[m.id]); return o && ['L', 'R'].includes(at) && o[0] === at ? q[1] : null; }
   // Cars whose battery is out of reach are jump-started somewhere else, so the drawing must not send the clamps to the battery. [part to point at, words].
-  const BOX = ['fuse', ['搭电接引擎盖下保险丝盒里的端子，不是接电瓶。', 'To jump-start, use the terminal inside the fuse box under the hood, not the battery.']], POST = ['fuse', ['搭电接引擎盖下保险丝盒附近的专用接线柱，不是接电瓶。', 'To jump-start, use the posts near the fuse box under the hood, not the battery.']];
-  const HOOD = ['engine', ['搭电接引擎盖下专用的跨接点，不是接电瓶。', 'To jump-start, use the jump points under the hood, not the battery.']];
-  const JUMP = { prius: BOX, camryh: BOX, gv70: BOX, durango: POST, grandcherokee: POST, r1s: ['body', ['搭电接车尾拖车钩旁边的接线，不是接电瓶。', 'To jump-start, use the leads beside the tow hitch at the back, not the battery.']],
-    xc60: ['engine', ['搭电接引擎盖下专用的正极接线柱和搭铁点，不是接电瓶。', 'To jump-start, use the positive terminal and ground point under the hood, not the battery.']],
+  const BOX = ['fuse', ['搭电接引擎盖下保险丝盒里的端子，不是接电瓶。', 'To jump-start, use the terminal inside the fuse box under the hood, not the battery.']], BESIDE = ['fuse', ['搭电接引擎盖下保险丝盒附近的专用接线柱，不是接电瓶。', 'To jump-start, use the posts near the fuse box under the hood, not the battery.']];
+  const HOOD = ['post', ['搭电接引擎盖下专用的跨接点，不是接电瓶。', 'To jump-start, use the jump points under the hood, not the battery.']];
+  const JUMP = { prius: BOX, camryh: BOX, gv70: BOX, durango: BESIDE, grandcherokee: BESIDE, r1s: ['body', ['搭电接车尾拖车钩旁边的接线，不是接电瓶。', 'To jump-start, use the leads beside the tow hitch at the back, not the battery.']],
+    xc60: ['post', ['搭电接引擎盖下专用的正极接线柱和搭铁点，不是接电瓶。', 'To jump-start, use the positive terminal and ground point under the hood, not the battery.']],
     x3: HOOD, q5: HOOD, cayenne: HOOD, defender: ['body', ['搭电接车上专用的跨接点，不是接电瓶。它在哪里还没查到，看手册“车辆电瓶”那一节的图。', 'To jump-start, use the car\'s own jump points, not the battery. We have not confirmed where they are: see the picture under "Vehicle battery" in the manual.']],
-    ioniq5: ['battery', ['搭电接前舱里的红色跨接端子，不要直接夹在电瓶上。先取下电瓶盖板和前舱保险丝盒的盖子才看得到。', 'To jump-start, use the red jumper terminal in the front compartment, not the battery itself. It shows once the battery cover and the fuse box cover there are off.']],
-    mache: ['battery', ['搭电接前备箱后面和左边盖板下的专用接点，不要直接夹在电瓶上。', 'To jump-start, use the jump points under the rear and left covers of the front trunk, not the battery itself.']],
-    countryman: ['engine', ['搭电接引擎盖下驾驶员一侧的专用接线柱，不是接电瓶。', 'To jump-start, use the posts under the hood on the driver\'s side, not the battery.']],
-    glc: ['engine', ['搭电接引擎盖下专用的接线点，不是接电瓶。', 'To jump-start, use the connection point under the hood, not the battery.']] };
+    ioniq5: ['post', ['搭电接前舱驾驶员一侧的红色跨接端子，不要直接夹在电瓶上。先取下电瓶盖板和前舱保险丝盒的盖子才看得到。', 'To jump-start, use the red jumper terminal in the front compartment, on the driver\'s side, not the battery itself. It shows once the battery cover and the fuse box cover there are off.']],
+    mache: ['post', ['搭电接前备箱后面和左边盖板下的专用接点，不要直接夹在电瓶上。', 'To jump-start, use the jump points under the rear and left covers of the front trunk, not the battery itself.']],
+    countryman: ['post', ['搭电接引擎盖下驾驶员一侧的专用接线柱，不是接电瓶。', 'To jump-start, use the posts under the hood on the driver\'s side, not the battery.']],
+    glc: ['post', ['搭电接引擎盖下专用的接线点，不是接电瓶。', 'To jump-start, use the connection point under the hood, not the battery.']] };
+  // Those jump points are a part of their own on the drawing, so that the line does not end at the battery. hood = the side is not confirmed: called a rough position.
+  const POST = { ioniq5: ['L', 543], mache: ['L', 311], countryman: ['L', 280], glc: ['hood', 403], x3: ['hood', 0, 'x3jump'], q5: ['hood', 0, 'q5jump'], cayenne: ['hood', 0, 'cyjump'], xc60: ['hood', 0, 'vojump'] }, posts = m => !!(m && JUMP[m.id] && JUMP[m.id][0] === 'post');
+  for (const id of Object.keys(JUMP)) if (JUMP[id][0] === 'post') (P[id] ??= {}).post = POST[id];
   const jump = (m, part) => m && part === 'battery' && JUMP[m.id] || null;
   const REAR = ['cargo', 'cargoR', 'spare'];
   const has = part => KINDS.includes(part);
@@ -98,7 +103,7 @@
   const both = (a, b) => a && b ? [a[0] + b[0], a[1] + ' ' + b[1]] : a || b;
   // Where a part is drawn on a model: { at, page, src, sure }. at = null when we do not know.
   function of(m, part) {
-    const p = m && P[m.id] && P[m.id][part]; if (!p) return { at: null, sure: false };
+    const p = m && P[m.id] && P[m.id][part], H = typeof module !== 'undefined' ? require('./held.js') : root.AtlasHeld; if (!p || H && H.WITHDRAWN.has(p[2] || BOOK[m.id] || m.man)) return { at: null, sure: false };   // not known, or known only from a withdrawn manual
     return { at: p[0], page: p[1], src: p[2] || BOOK[m.id] || m.man, sure: !['hood', 'brake'].includes(p[0]) && !(part === 'fuse' && p[0] === 'glove'), note: both(p[3] ? [p[3], p[4]] : part === 'fuse' ? inside(m) : null, beside(m, part, p[0])) };
   }
   // One line for the reader, or null for a part that sits in the same place on every car.
@@ -111,6 +116,6 @@
     const at = of(m, part).at; if (part === 'fuel') return { rear: true, right: at !== 'L' }; if (part === 'charge') return { rear: !['LF', 'NL'].includes(at), right: at === 'RR' };
     return part === 'battery' && REAR.includes(at) ? { rear: true, right: at === 'cargoR' } : null;
   }
-  const API = { P, BOOK, KINDS, WORDS, ROUGH, of, say, view, has, jump, JUMP };
+  const API = { P, BOOK, KINDS, WORDS, ROUGH, of, say, view, has, jump, JUMP, posts };
   if (typeof module !== 'undefined') module.exports = API; else root.CarPlaces = API;
 })(typeof window !== 'undefined' ? window : globalThis);

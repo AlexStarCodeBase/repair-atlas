@@ -92,7 +92,7 @@ for (const m of CAR.MODELS) for (const part of P.KINDS) if (CAR.partsOf(m).inclu
 // The fuse box under the hood is seldom the only one. Where the car's fuse list names another, the page has to name it too.
 for (const m of CAR.MODELS) if (CAR.partsOf(m).includes('fuse')) { const f = require('../app/cars-fuses.js').FUSES[P.BOOK[m.id] || m.man]; if (f && (f.box.i || f.box.r)) ok(P.of(m, 'fuse').note, m.id, 'names only one of its fuse boxes'); }
 // Steps that clamp to jump points must not send the reader to the battery.
-for (const m of CAR.MODELS) { const e = CAR.kbFor(m.id).find(e => e.id === 'jump'); if (e && e.zh[2].some(s => /跨接(正极|负极|端子|点)|正极跨接/.test(s)) && !['pacifica'].includes(m.id)) ok(P.jump(m, 'battery'), m.id, 'the steps use jump points, the page names the battery'); }
+for (const m of CAR.MODELS) { const e = CAR.kbFor(m.id).find(e => e.id === 'jump'); if (e && e.zh[2].some(s => /跨接(正极|负极|端子|点)|正极跨接/.test(s)) && !['pacifica'].includes(m.id)) ok(P.jump(m, 'battery') && P.jump(m, 'battery')[0] !== 'battery', m.id, 'the steps use jump points, the page points at the battery'); }
 // A battery out of reach is not where the clamps go.
 for (const m of CAR.MODELS) if (['cargo', 'cargoR', 'spare', 'seat'].includes(P.of(m, 'battery').at)) ok(P.jump(m, 'battery') && CAR.partsOf(m).includes(P.jump(m, 'battery')[0]), m.id, 'jump start would point at a battery out of reach');
 
@@ -123,7 +123,10 @@ for (const m of COFFEE.MODELS) {
     const w = CP.say(m, part, li); ok(w && w.text && !/undefined/.test(w.text) && (li ? !/[一-鿿]/.test(w.text) : true), m.id, part, 'words'); if (!w) continue;
     ok(w.sure ? COFFEE.S[w.src] && w.page > 0 : !w.page, m.id, part, 'no source or page', w.src, w.page);
   }
-  for (const part of Object.keys(CP.P[m.id] || {})) if (part !== 'on') ok(parts.includes(part) && (CP.P[m.id][part] === null || CP.WORDS[part][CP.at(m, part)]), m.id, part, 'unknown place or part');
+  for (const part of Object.keys(CP.P[m.id] || {})) if (part === 'pad') ok(CP.keysOf(m).length > 2, m.id, 'keys on the panel'); else if (part !== 'on') ok(parts.includes(part) && (CP.P[m.id][part] === null || CP.WORDS[part][CP.at(m, part)]), m.id, part, 'unknown place or part');
+  // A step that names a key on a machine whose keys are drawn lights up that key: the reviewer found the whole panel marked instead of the 1 CUP button.
+  if (m.id === 'bes450') { const n = F.flowOf(m.id, 'nopower', 'coffee').nodes.on; ok(n.part === 'panel' && CP.named(m, n.zh[0]).join() === 'one', m.id, 'switching it on is done with the 1 CUP button'); }
+  if (m.id === 'bes870') ok(!CP.named(m, '按一下任意键唤醒它，电源键（POWER）除外。').length, m.id, 'every key but the power key');
   // A switch on the side is not looked for among the buttons.
   const f = F.flowOf(m.id, 'nopower', 'coffee'), side = ['baseR', 'sideR', 'sideL', 'rearL'].includes(CP.at(m, 'power')); if (f && f.nodes.on) ok((f.nodes.on.part === 'power') === side, m.id, 'the step points at the wrong side for the switch');
 }

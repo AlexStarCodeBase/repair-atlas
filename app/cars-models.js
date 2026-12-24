@@ -516,7 +516,8 @@
   // On a "run" car a knocking engine cannot be checked by its owner, because that would mean starting it again.
   for (const [id, how] of Object.entries({ glc: 'run', x3: 'run', countryman: 'run', xc60: 'run', cayenne: 'off', q5: 'off', defender: 'some' })) { const m = M.find(m => m.id === id); if (!m) continue; m.gauge = how; if (how !== 'some') m.names = { oil: ['机油加注口', 'Oil filler cap'] }; }
 
-  const partsOf = m => Object.keys(PARTS).filter(p => m && m.ev ? !GAS.includes(p) : m && m.hev ? p !== 'charge' : !EV.includes(p));
+  const places = () => typeof module !== 'undefined' ? require('./places.js') : window.CarPlaces;   // loaded after this file
+  const partsOf = m => Object.keys(PARTS).filter(p => p === 'post' ? !!m && !!places() && places().posts(m) : m && m.ev ? !GAS.includes(p) : m && m.hev ? p !== 'charge' : !EV.includes(p));
   const NONE = { where: ['看后备箱或车底有没有备胎。', 'Look in the cargo area or under the car for a spare.'], jackat: ['放在手册标出的顶点', 'at a lift point shown in your manual'], toweye: ['', ''], cross: ['按你车上实际的数目，交叉', 'crosswise, however many nuts your wheel has,'], lug: ['用户手册规定的扭矩', 'the torque in your manual'], lugnote: ['开一小段路后再复查一次。', 'Check them again after a short drive.'], turn: ['半圈到一圈', 'half a turn to one turn'], lift: ['', ''], spare: ['', ''], pin: ['', ''], oilgrade: ['手册规定的机油', 'the oil your manual specifies'], wait: ['几分钟（以手册为准）', 'a few minutes (see your manual)'], cool: ['手册指定的冷却液', 'the coolant your manual specifies'], brake: ['手册和制动液壶盖上写明的型号', 'the type shown in your manual and on the reservoir cap'], key: ['手册或旧电池上写的型号', 'the type printed on the old battery'] };
   const fill = (s, m, L, used) => s.replace(/\{(\w+)\}/g, (_, k) => { k = k === 'oil' ? 'oilgrade' : k; const v = m && m[k]; if (v) used.add(k); return (v || NONE[k])[L]; }).trim().replace(/ {2,}/g, ' ');
   // Which page backs each filled-in number.
@@ -573,6 +574,8 @@
   const H = typeof module !== 'undefined' ? require('./held.js') : root.AtlasHeld, FIGURES = ['oil', 'lug', 'lugnote', 'wait', 'key', 'cool', 'brake'], GIVEN = {};
   const srcOf = (m, k) => (k === 'cross' ? LUGS[m.id] : (FROM[m.id] || {})[k]) || m.man;
   for (const m of M) for (const k of Object.keys(NONE).concat('oil')) if (m[k]) { const src = srcOf(m, k); GIVEN[m.id + '/' + k] = { value: m[k], src }; if (!H.shows(m.id, k, src) || k === 'oilgrade' && !H.shows(m.id, 'oil', src)) { m[k] = null; if (k === 'cross') m.lugs = null; } }
+  // A withdrawn manual is no longer named as the basis or the source of anything on the page. held.js keeps the record of it.
+  for (const m of M) { const left = H.left(m.specs); if (left.length === m.specs.length) continue; m.specs = left; if (!left.length || H.WITHDRAWN.has(m.man)) m.basis = ['这款车原来依据的手册已停用，没有写出的数值请看你自己的手册', 'The manual this car was based on is no longer used here. For figures that are not shown, see your own manual']; }
   const figure = (id, k) => GIVEN[id + '/' + k] || null, say = (m, k) => m[k] || NONE[k];
   const cache = {};
   // Check engine light: cars without a fuel cap to tighten, and cars whose manual leaves the diagnostic port to a shop. Kept the same as the guided checks in cars-flows.js by tests/cars.test.js.
@@ -598,7 +601,7 @@
       const r = Object.assign({}, e, o, { zh, en, src, fell: !o && m && m.kb.some(x => x.id === e.id) ? 1 : 0, kw: e.kw && o && o.kw && o.kw !== e.kw ? e.kw + '|' + o.kw : (o && o.kw) || e.kw, own: o ? 1 : 0, filled: used.size + (!o && e.tuned || 0) });
       // A car sold without a spare: finished means the repaired tire holds, and nobody is warned about a jack that the car does not have.
       if (e.id === 'flat' && o && /has no spare/.test(o.en[1])) { r.kit = 1; if (!/千斤顶|顶起|升车/.test(o.zh[2].join())) r.jack = 0; }
-      r.parts = (o && o.parts || e.parts).filter(p => has.includes(p)); if (!r.parts.length) r.parts = ['dash']; r.keys = r.kw.split('|'); return r;
+      r.parts = (o && o.parts || e.parts).filter(p => has.includes(p)); if (e.id === 'jump' && has.includes('post')) r.parts = [...r.parts, 'post']; if (!r.parts.length) r.parts = ['dash']; r.keys = r.kw.split('|'); return r;
     };
     for (let e of KB) { e = A.tune(e, m); if (e.id === 'mil' && m && !m.ev) e = milFor(e, m); if (e.id === 'enginenoise' && m && m.gauge === 'run') e = knockFor(e); const o = own.get(e.id); own.delete(e.id); if (!o && !H.keeps(e)) continue; if (e.gas && m && m.ev && !o || e.ev && m && !m.ev) continue; out.push(make(e.gas && m && m.ev ? Object.assign({}, e, { kw: '' }) : e, o)); }
     own.forEach(o => out.push(make(o, o)));
@@ -610,7 +613,7 @@
     { id: 'engine', zh: '发动机与供油', en: 'Engine and fuel', parts: ['engine', 'oil', 'airfilter', 'fuel', 'exhaust'] },
     { id: 'drive', zh: '电驱与充电', en: 'Electric drive and charging', parts: ['hv', 'motor', 'charge'] },
     { id: 'cool', zh: '冷却', en: 'Cooling', parts: ['coolant'] },
-    { id: 'power', zh: '12V 供电', en: '12 V power', parts: ['battery', 'fuse'] },
+    { id: 'power', zh: '12V 供电', en: '12 V power', parts: ['battery', 'fuse', 'post'] },
     { id: 'wheels', zh: '轮胎与刹车', en: 'Tires and brakes', parts: ['tire', 'brake'] },
     { id: 'lights', zh: '车灯', en: 'Lights', parts: ['headlight', 'taillight'] },
     { id: 'view', zh: '雨刮与玻璃水', en: 'Wipers and washer', parts: ['wiper', 'washer'] },
