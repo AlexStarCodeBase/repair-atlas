@@ -2,7 +2,6 @@
 // trust, a repair that did not hold, a claim or not, an old car. Same form as cars-ask.js, and loaded right after it.
 (function (root) {
   const node = typeof module !== 'undefined', A = node ? require('./cars-ask.js') : root.CarAtlas, X = node ? require('./pics.js') : root.AtlasPics;
-  const cite = s => s.split(' ');   // Sources that include a model's manual, see cars-ask.js.
   const { p, c, r, t, g, arrow, yes, bad, clock, drop, wheel, car } = X.H;
   Object.assign(A.S, {
     c1modes: ['Capital One: What a drive mode is', 'https://www.capitalone.com/cars/learn/finding-the-right-car/what-is-a-drive-mode-in-a-car-a-basic-primer/1576'],
@@ -37,6 +36,7 @@
     acload: () => c(70, 54, 30, 'mid') + t(70, 62, 'AC', 20, 'inv') + p('M112 40l12-8M114 54h16M112 68l12 8', 'warnl') + g(150, 8, r(0, 20, 70, 52, 8, 'dark') + t(35, 54, 'rpm', 16, 'inv'))
   });
 
+  const cite = s => s.split(' ');
   const E = (id, parts, src, see, kw, zh, en, more) => Object.assign({ id, parts, src, see, kw, zh, en }, more);
   const TRIPGAS = ['看机油、冷却液、玻璃水。不够就补。快到换机油的时间，就出发前换。', 'Check engine oil, coolant and washer fluid, and top up what is low. If an oil change is nearly due, have it done before you go.'], TRIPEV = ['看冷却液和玻璃水。路线上的充电站先查好，每一段都多留 20% 的电，冷天留更多。', 'Check coolant and washer fluid. Plan the chargers on your route, and keep 20% spare on each leg, more in the cold.'];
   const LIST = [

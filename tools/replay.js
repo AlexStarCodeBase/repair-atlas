@@ -43,7 +43,9 @@ function replay(id, log = () => {}, quick) {
     const after = show(); out.same = Object.keys(before).every(k => before[k] === after[k]) && Object.keys(after).length === Object.keys(before).length; log(out.same ? 'Exactly as before.' : 'NOT the same.'); return out;
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
-module.exports = { replay, DATA, strip, knows };
+// The files of page logic that name the model, without taking anything out: quick enough to run for every model.
+const named = id => { const M = [...require('../app/cars-models.js').MODELS, ...require('../app/pod-models.js').MODELS].find(m => m.id === id), files = DATA[M.body ? 'car' : M.bean ? 'bean' : M.pod ? 'pod' : 'semi'], app = path.join(ROOT, 'app'); return fs.readdirSync(app).filter(f => f.endsWith('.js') && !files.includes(f) && !/-kb\.js$/.test(f) && knows(fs.readFileSync(path.join(app, f), 'utf8'), id)); };
+module.exports = { replay, named, DATA, strip };
 if (process.argv[2] === '--one') { const r = replay(process.argv[3], undefined, true); if (!r.gone || r.changed.length || r.known.length) { console.log(r.id + ': ' + (r.gone ? '' : 'still there. ') + (r.changed.length ? r.changed.length + ' other models change (' + r.changed.slice(0, 5) + ' ...). ' : '') + (r.known.length ? 'page logic names it: ' + r.known : '')); process.exit(1); } }
 else if (process.argv[2] === '--all') {
   const { spawn } = require('child_process'), todo = [...require('../app/cars-models.js').MODELS, ...require('../app/pod-models.js').MODELS].map(m => m.id), n = todo.length; let bad = 0;

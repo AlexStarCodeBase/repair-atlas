@@ -132,7 +132,7 @@
           [to(yes('有声音，但不动', 'Sound, but no movement'), 'hand', '后视镜里面的机构坏了', 'broken parts inside the mirror'), to(no('没有声音', 'No sound'), 'hand', '开关、接线或后视镜的电机', 'the switch, the wiring or the mirror motor'), to(DUNNO, 'hand')])
       }),
       keyturn: () => flow(['dash', '钥匙卡住', 'The key is stuck'], 'which', {
-        which: ask('key', 'keyslot', 'lockcyl.gear', ['是拧不动，还是拔不出来？', '不要用力拧，钥匙会断在里面。', 'Will it not turn, or not come out?', 'Do not force it. The key can snap inside.'],
+        which: ask('key', 'keycyl', 'lockcyl.gear', ['是拧不动，还是拔不出来？', '不要用力拧，钥匙会断在里面。', 'Will it not turn, or not come out?', 'Do not force it. The key can snap inside.'],
           [to(['turn', '拧不动', 'It will not turn'], 'wheel'), to(['out', '拔不出来', 'It will not come out'], 'gear'), to(DUNNO, 'wheel')]),
         wheel: act('dash', 'steerkey', 'lockcyl.wheel', ['一只手把方向盘往能动的那边轻轻转，另一只手同时轻轻拧钥匙。', '方向盘锁住时，钥匙也会被卡住。', 'Gently turn the wheel to the side that gives a little and turn the key gently at the same time.', 'A locked steering wheel holds the key too.'],
           [to(yes('拧动了', 'It turns'), 'solved', '方向盘锁住了', 'a locked steering wheel'), to(STILL, 'gear')]),
