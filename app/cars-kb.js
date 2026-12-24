@@ -449,7 +449,7 @@
   }
   // covers: risk() above also reads the coffee list, with car phrases such as "burning oil" taken out first.
   // Things only a car or a garage has, though the words around them (button, unresponsive) also fit a coffee machine.
-  const OWN = /车库门|语音助手|车载蓝牙|\bgarage\b|\bvoice (assistant|control|commands?)\b|\bcar ?play\b|\bandroid auto\b/;
+  const OWN = /尾门|后备箱|车门|保险杠|[abcABC]柱|\b(tailgate|liftgate|trunk|bumper|windshield|[abc]?[- ]?pillars?)\b|车库门|语音助手|车载蓝牙|\bgarage\b|\bvoice (assistant|control|commands?)\b|\bcar ?play\b|\bandroid auto\b/;
 
   const api = { covers: ['coffee'], OWN, KB, PARTS, S, CHECKED: '2026-12-21', KINDS, DANGER, risk, unsure, search, GAS, EV };
   if (typeof module !== 'undefined') module.exports = api; else root.CarAtlas = api;
