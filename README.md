@@ -50,8 +50,8 @@ To go back to an earlier version of the site: Actions, "Test and publish site", 
 - `app/cars-kb.js`, `app/cars-models.js`, `app/cars-model.js`: the same for cars
 - `app/cars-more.js`: everyday car trouble that is not a worn part (windows, doors, wrong fuel, a battery that keeps going flat, resets), with its drawings and the steps that differ by model
 - `app/cars-daily.js`: more everyday car questions in the same form (beeping, cruise control, mirrors, smells, scratches), and what to tell the shop at the end of the older answers
-- `app/coffee-ask.js`: the same kind of questions about a coffee machine that is not broken: how long to warm up, whether it can stay on, which basket or pods, storage by model, what to check on a used one
-- `app/cars-ask.js`: questions people would otherwise ask a search engine, a forum or a shop: what a fault code means and what not to buy yet, whether a service is really due (each car's own schedule), whether a quote is fair, one tire or four, buying used. `info` marks the line that answers the question; these entries show on one page instead of step by step
+- `app/coffee-ask.js`: the same kind of questions about a coffee machine that is not broken: how long to warm up, whether it can stay on, which basket or pods, first use, lattes and iced coffee, what is dishwasher safe, water spilled on it, another voltage, insects, storage by model, what to check on a used one
+- `app/cars-ask.js`: questions people would otherwise ask a search engine, a forum or a shop: fuel grade and EV charging by model, what a fault code means and what not to buy yet, whether a service is really due (each car's own schedule), whether a quote is fair, one tire or four, buying used. `info` marks the line that answers the question; these entries show on one page instead of step by step
 - `app/named.js`: which model a question names, so the page can offer to switch to it
 - `app/match.js`: finds answers by meaning when the exact words do not match; the reader always picks
 - `app/steps.js`: turns each step into a picture, short lines and the part to light up, without changing the words

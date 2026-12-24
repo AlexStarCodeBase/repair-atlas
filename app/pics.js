@@ -447,8 +447,9 @@
   D.tankfilter = () => tankBox(46, 20, 26) + r(64, 56, 22, 30, 4, 'mid') + arrow(120, 56, 148, 56) + r(162, 36, 28, 40, 5, 'act') + yes(206, 32);
   const first = s => s.split('。')[0];
   function pick(s, id, cat) { for (const [k, name, re, ids, head] of R) if (k === cat && (!ids || ids.test(id)) && re.test(head ? first(s) : s)) return name; return ''; }
+  // A drawing that is missing or fails is left out. The words carry the step without it, and the page goes on.
   // s is the Chinese text of the step, id the model: some drawings change with them.
-  const draw = (name, s, id) => D[name] ? `<svg viewBox="0 0 240 110" aria-hidden="true">${D[name](s || '', id)}</svg>` : '';
+  const draw = (name, s, id) => { try { return D[name] ? `<svg viewBox="0 0 240 110" aria-hidden="true">${D[name](s || '', id)}</svg>` : ''; } catch (x) { return ''; } };
   // The shapes, for the drawings in looks.js.
   const H = { p, c, r, t, g, way, arrow, turn, yes, bad, clock, drop, steam, wave, wheel, car, cup, tankBox, cloth, lamp, plug, wall, gauge, bottle, filter };
   const api = { D, R, H, pick, draw };

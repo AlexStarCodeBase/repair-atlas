@@ -454,6 +454,8 @@
     'siren.inside': link('causes', 'body', 'body', '锁车后车里有动静，或车窗开着，也会触发警报。', 'Movement inside a locked car or an open window can set it off.', {}, { general: 'tucson' }),
     'siren.batt': link('causes', 'battery', 'body', '12V 电瓶弱了，警报会乱响。', 'A weak 12 V battery can set the alarm off.', {}, { general: 'rogue' }),
     'strap.lock': link('causes', 'body', 'body', '猛拉或停在很斜的坡上，安全带会锁住，是正常的。', 'A sharp pull or a steep slope locks the belt, which is normal.', {}, { general: 'accordh' }),
+    'strap.child': link('causes', 'body', 'body', '乘客座的安全带拉到头，会启动固定儿童座椅的锁：只收不放，整条收到底才解开。驾驶座没有这个锁。', 'A passenger belt pulled all the way out switches to the child-seat lock: it only winds in, and lets go after winding in fully. The driver belt has no such lock.', {}, { general: 'cx5' }),
+    'strap.grime': link('causes', 'body', 'body', '带子或上方的导环脏了，会收得很慢，或收不回去。', 'A dirty belt, or dirt in the loop it runs through, makes it wind in slowly or not at all.', {}, { general: 'accordh' }),
     'strap.bag': link('causes', 'body', 'dash', '座位上放了重的东西，车会当成有人没系安全带。', 'Something heavy on the seat counts as a person without a belt.', {}, { general: 'tucson' }),
     'strap.dirt': link('causes', 'body', 'body', '硬币、碎屑或拧住的带子，会让插口扣不上。', 'A coin, crumbs or a twisted belt keeps the buckle from latching.', {}, { general: 'accordh' }),
     'pace.lamp': link('causes', 'dash', 'dash', '有故障灯、打滑灯或刹车灯亮着，车会停用巡航。', 'A check engine, traction or brake light makes the car switch cruise off.', {}, { general: 'cruise' }),
