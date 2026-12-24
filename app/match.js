@@ -379,12 +379,77 @@
   // weighs the words against each other, so "battery" and "dead again after two days" together point elsewhere than each one alone. It is
   // worked out in the browser from the files above, once for each list of answers, so a new answer needs no extra step.
   const taught = new Map();
+  // Everyday themes: what a roundabout question is about, whatever words it uses ("the ceiling cloth is on my hair", "头顶的布垂下来"). Only the learning
+  // below sees them, as one more clue beside the words, and it works out by itself what each theme is worth to each answer.
+  const THEMES = {
+    start: /打(得|不)?着|点火|点着|点了火|发动(?!机)|启动|着车|刚着|拧|一开机|\b(start(s|ed|ing|up)?|crank\w*|turn(ed)? the key|fire[sd]? (it )?up|ignition)\b/,
+    halt: /停下|停车|停住|红灯|等灯|路口|刹停|减速|慢下来|\b(at (a |the )?(lights?|stops?|stop sign|intersection)|red lights?|slow(ing|ed)? down|pull(ing|ed)? up|come to a stop|idl(e|es|ing)|standing still)\b/,
+    speed: /高速|快速路|开快|跑快|跑到|一百|超车|上了?\d+|\b(highway|freeway|interstate|mph|speed(s|ing)?|\d\d or so|above \d+|past \d+|passing)\b/,
+    corner: /转弯|拐弯|打方向|打轮|方向打死|掉头|倒库|小弯|\b(turning|u[- ]turns?|corner\w*|steer\w*|crank the wheel|curves?)\b/,
+    hole: /减速带|坑|颠|井盖|坎|马路牙子|路沿|路边石|台阶|石阶|\b(bumps?|potholes?|speed hump|manhole|curbs?|kerb|crater|sidewalk)\b/,
+    back: /倒车|往后(退|倒)|倒挡|\b(revers\w*|back(ing|ed)? (up|out|into))\b/,
+    rain: /雨|\b(rain\w*|storm\w*|pour(s|ing)|downpour|wet road)\b/,
+    snow: /雪|冰(?!箱)|霜|结冻|冻住|零下|\b(snow\w*|ic(e|y)|frost\w*|frozen|slush|freezing|below zero)\b/,
+    winter: /冬天|大冷天|天冷|天一冷|冷车|早晨|早上|\b(winter|cold (day|morning|start|out)|mornings?)\b/,
+    sun: /夏天|太阳|暴晒|大热天|三十\S?度|烤箱|\b(summer|sun\w*|oven|sauna|baking|july|august)\b/,
+    night: /晚上|夜里|半夜|凌晨|夜路|\b(night\w*|midnight|\dam|dark)\b/,
+    money: /多少钱|\d+块|[一二两三四五六七八九十]百|[一二两三四五六七八九十]千|万块|贵|宰|报价|便宜|划算|花钱|价|\$|\b(bucks|dollars|grand|expensive|pric(e|ey)|cheap\w*|pay(ing)?|quote\w*|cost\w*|rip(ped)? ?off|money)\b|\b\d{3,4}\b/,
+    hit: /撞|蹭|刮(?!雨|水|不|得)|剐|磕|碰(?!不)|砸|追尾|\b(hit|scrap(e|ed)|ding(ed|s)?|dent\w*|smash\w*|crash\w*|rear[- ]ended|clipped|ran into|backed into)\b/,
+    away: /出差|出国|旅行|旅游|回老家|个月|半年|学期|没动|没开|放着|搬家|\b(vacation|abroad|months?|away|trip|sitting|sat|parked for|moving)\b/,
+    gone: /不见|没了|丢|空了|找不(到|着)|被偷|偷|\b(missing|gone|lost|vanish\w*|disappear\w*|stole\w*|empty|cant find)\b/,
+    fell: /掉(下|了|在|到|进)|脱(落|开|了)|塌|垂|耷拉|拖着|拖地|开胶|\b(fell|falling|came (off|loose|unglued|unstuck)|dangl\w*|hang(s|ing)?|drag(s|ging)?|sag\w*|droop\w*)\b/,
+    crack: /裂|碎|断|缺口|磕掉|\b(crack\w*|split|snapp\w*|broke|shatter\w*|chip\w*|torn|ripped)\b/,
+    still: /不动|动不了|纹丝|死死|死活|扳不|拽不|拉不|推不|按不|掰不|卡|锈死|\b(budge|stuck|wont move|frozen|jammed|seized|refuses?|doesnt move)\b/,
+    whine: /哨|嗡|轰鸣|呼呼|嘘|\b(whistl\w*|hum\w*|dron\w*|whin\w*|roar\w*|whoosh\w*)\b/,
+    clatter: /哗啦|哗哗|哐|叮|咔|嘎|咯|嗒|哒|咚|铁皮|\b(rattl\w*|clunk\w*|clank\w*|tick\w*|clack\w*|chatter\w*|thud|knock\w*|tinny|pop(s|ping)|clicking)\b/,
+    screech: /尖|吱|刺耳|老鼠叫|金属摩擦|\b(squeal\w*|screech\w*|scream\w*|squeak\w*|shriek\w*|metal on metal|train)\b/,
+    smoke: /烟|(排气|屁股|后面|管子)[^，。]{0,8}雾|\b(smok\w*|puffs?|fumes?)\b/,
+    sticky: /黏|粘(?!着胶带)|胶|树油|\b(sticky|goo\w*|sap|resin|tar|glue\w*|gunk)\b/,
+    bug: /虫|蚂蚁|蟑螂|小强|蜘蛛|\b(bugs?|ants?|roach\w*|spiders?|flies|gnats?|insects?)\b/,
+    beast: /狗|猫|鹿|老鼠|耗子|松鼠|动物|\b(dogs?|cats?|deer|mice|mouse|rats?|squirrels?|raccoon|animal|husky)\b/,
+    kid: /孩子|小孩|宝宝|娃|女儿|儿子|婴儿|\b(kids?|bab(y|ies)|toddler|son|daughter|child(ren)?|newborn|grandkids)\b/,
+    mess: /吐|洒|泼|打翻|翻了|尿|\b(puk\w*|vomit|threw up|spill\w*|tipped over|knocked (a|over)|pee\w*)\b/,
+    icon: /图案|标志|符号|图标|感叹号|小人|仪表(上|盘)|冒出|跳出|\b(icon|symbol|exclamation|picture|cluster|dash(board)?|popped up|showed up|came up)\b/,
+    off2: /关掉|关闭|取消|别管|别熄|不想要|怎么关|停用|\b(turn (it |this |that )?\w* ?off|disable|stop it|make it stop|get rid of)\b/,
+    glass: /玻璃|窗|前挡|\b(glass|windows?|windshield)\b/,
+    seat2: /座椅|座位|屁股|坐垫|后座|副驾|\b(seats?|butt|upholstery|cushion)\b/,
+    top: /车顶|顶上|头顶|顶棚|\b(roof|ceiling|on top|overhead|headliner)\b/,
+    phone2: /手机|蓝牙|app|\b(phone|bluetooth|iphone|android|carplay|cell)\b/,
+    display: /屏|画面|显示|\b(screen|display|picture)\b/,
+    plug: /充电|充到|充满|插|桩|枪|\b(charg\w*|plug\w*|outlet|station|cable|cord)\b/,
+    fuel2: /加油|油箱|汽油|油费|油钱|油枪|油表|一箱|\b(gas(oline)?|fuel|fill(ing|ed)? up|mpg|tank)\b/,
+    ooze: /漏|渗|滴|淌|流口水|漫|溢|冒水|一滩|湿|水珠|\b(leak\w*|drip\w*|drop(s|let)?|puddle|drool\w*|ooz\w*|seep\w*|damp|soak\w*|dribbl\w*|overflow\w*)\b/,
+    soon: /秒|还没来得及|一下(就|子)|哗|冲下来|\b(seconds|gush\w*|rush\w*|too fast|instantly|right away)\b/,
+    long: /半天|老半天|等了|好久|分钟|慢吞吞|才(一|滴|小)|挤牙膏|\b(forever|minutes?|ages|slow\w*|takes so long|barely)\b/,
+    nothing: /啥也没|什么(都|也)没|没动静|没反应|没声|不理|空的|空空|干的|\b(nothing|nada|zero|no response|ignores?|silent|dry|empty|blank)\b/,
+    bad: /难喝|苦|酸|涩|药|刷锅|\b(bitter|sour|nasty|harsh|awful|medicine|lemon|metallic)\b/,
+    light2: /淡|没劲|没味|像水|像茶|稀|\b(weak|watery|like (tea|water)|thin|bland)\b/,
+    hot2: /烫|热|滚|\b(hot(ter)?|heat\w*|warm\w*|scald\w*|burn\w*)\b/,
+    cool: /凉|冷|冰的|冰凉|温吞|温的|\b(cold(?! ?brew)|cool|chilly|lukewarm|tepid|numb)\b/,
+    cup: /杯|马克|\b(cups?|mugs?|glass)\b/,
+    milk: /奶|拿铁|卡布|拉花|\b(milk|latte|cappuccino|froth\w*|foam\w*)\b/,
+    stick: /棒|棍|管子|小管|铁管|\b(wand|pipe|stick|tube|arm|spout)\b/,
+    grit: /渣|沙子|泥|粉末|牙碜|\b(grounds|grit\w*|sand|mud\w*|sludge|crunchy|sediment)\b/,
+    wash2: /洗|冲一|擦|刷|\b(wash\w*|clean\w*|rins\w*|wip\w*|scrub\w*)\b/,
+    may: /能不能|可以吗|行吗|行不行|能[^，。]{0,8}吗|会不会|要不要|\b(can i|is it (ok|safe|fine|bad)|should i|may i|do i (have|need) to|will it|ok to)\b/,
+    howto: /怎么(?!回事|了|办)|教我|步骤|第一步|\b(how (do|to|can)|steps?|walk me|show me)\b/,
+    worth2: /值不值|值得|划不划算|有必要|有用吗|\b(worth|necessary|scam|waste)\b/,
+    often: /多久|几年|几万|多少公里|寿命|到头|\b(how (long|often|many (miles|years)|soon)|last(s)?)\b/,
+    which: /哪个|哪种|哪一|什么牌|选|买(什么|哪)|\b(which|what kind|what (size|type)|choose|pick)\b/,
+    again: /又|第[二三四]回|老是|三天两头|隔(三差五|两天)|每次|\b(again|every (day|time|other|few)|keeps?|always|constantly)\b/,
+    shop: /师傅|店里|修理厂|修车|4s|车行|\b(mechanic|shop|dealer\w*|garage|technician)\b/i,
+    insure: /保险(?!丝)|理赔|定损|赔|\b(insur\w*|adjuster|deductible|claim|premium|payout)\b/,
+    newcar: /新车|刚提|刚买|刚拆|新机|开箱|刚到|\b(brand new|just (got|bought|unboxed|arrived)|new (car|machine)|first (time|week))\b/,
+    oldcar2: /二手|旧|老车|别人开过|多年|十\S?年|\b(used|second ?hand|old(er)?|\d+k miles|years old)\b/,
+    two: /一边|一只|单边|左边|右边|\b(one side|left|right|one (eye|headlight))\b/
+  };
   // What the learning looks at: every word, how longer words begin, words side by side, single Chinese characters and pairs of them.
   function clues(text) {
     const out = new Map(), put = (k, n) => out.set(k, Math.max(out.get(k) || 0, n)), en = (text.replace(/'/g, '').match(/[a-z0-9]+/g) || []).map(w => [stem(w), w]);
     en.forEach(([w, all], i) => { put(w, 1); if (all.length > 4) put('^' + all.slice(0, 4), .5); if (i) put(en[i - 1][0] + ' ' + w, .6); });
     for (const run of text.match(/[\u4e00-\u9fff]+/g) || []) for (let i = 0; i < run.length; i++) { put(run[i], .8); if (i) put(run.slice(i - 1, i + 1), 1); }
     for (const w of read(text).set) put('#' + w, LOOSE.has(w) ? .3 : .9);
+    for (const t in THEMES) if (THEMES[t].test(text)) put('@' + t, .9);
     return out;
   }
   // Learning in small steps, so that a page with nothing else to do can take them one by one. step() works for a moment and says whether it is done.
@@ -393,18 +458,33 @@
     const all = SAYS[name] || {}, own = id => (all[id] || '').split('|').flatMap(l => l[0] === '=' ? own(l.slice(1)) : l ? [l] : []), seen = new Map(), N = list.length + 1;
     // The last outcome is "none of these", from the line '-' in says.js.
     const texts = [...own('-').map(l => [l, N - 1, 2]), ...list.flatMap((e, y) => [...[...own(e.id), e.zh[0], e.en[0]].map(l => [l, y, 2]), ...e.kw.split('|').map(k => [k.replace(/\+/g, ' '), y, 1])])], rows = []; let set, index, rare, W, at = 0;
-    const vec = m => { const at = [], x = []; let n = 0; for (const [k, v] of m) { const i = index.get(k), w = v * (i == null ? Math.log(2 * rows.length + 2) : rare[i]); n += w * w; if (i != null) { at.push(i * N); x.push(w); } } n = Math.sqrt(n) || 1; return { at, x: x.map(v => v / n) }; };
+    // An answer with few sentences would lose to one with many, so each of its sentences counts a little more.
+    const much = new Float64Array(N); for (const t of texts) much[t[1]] += t[2]; const usual = much.reduce((a, b) => a + b, 0) / N; for (const t of texts) t[2] *= Math.min(4, (usual / much[t[1]]) ** .3);
+    const vec = m => { const at = [], x = []; let n = 0; for (const [k, v] of m) { const i = index.get(k), w = v * (i == null ? Math.log(2 * rows.length + 2) : rare[i]); n += w * w; if (i != null) { at.push(i * N); x.push(w); } } n = Math.sqrt(n) || 1; return { at: Int32Array.from(at), x: Float64Array.from(x, v => v / n) }; };
     const odds = v => { const o = new Float64Array(N); v.at.forEach((a, j) => { for (let i = 0; i < N; i++) o[i] += W[a + i] * v.x[j]; }); const top = Math.max(...o); let sum = 0; for (let i = 0; i < N; i++) sum += o[i] = Math.exp(o[i] - top); for (let i = 0; i < N; i++) o[i] /= sum; return o; };
+    // One sentence. Only half of its clues are used each time, not always the same ones, so no answer hangs on one telling word and a question that puts
+    // it another way is still understood. The choice looks random but is always the same for the same files. Answers that are out of the race are left alone.
+    const o = new Float64Array(N), on = new Int32Array(N), at2 = new Int32Array(400), x2 = new Float64Array(400);
+    const learn = (v, y, w, turn) => {
+      let m = 0, n = 0, r = (turn * 2654435761) >>> 0;
+      for (let j = 0; j < v.at.length && m < 400; j++) { r = (Math.imul(r, 1664525) + 1013904223) >>> 0; if (r >= 2147483648) { at2[m] = v.at[j]; n += v.x[j] ** 2; x2[m++] = v.x[j]; } }
+      if (!m) return; n = 1 / Math.sqrt(n); o.fill(0);
+      for (let j = 0; j < m; j++) { const a = at2[j], x = x2[j] *= n; for (let i = 0; i < N; i++) o[i] += W[a + i] * x; }
+      let top = -Infinity, sum = 0, k = 0; for (let i = 0; i < N; i++) if (o[i] > top) top = o[i];
+      for (let i = 0; i < N; i++) { const d = o[i] - top; sum += o[i] = d > -9 ? Math.exp(d) : 0; }
+      for (let i = 0; i < N; i++) { const g = w * ((i === y ? 1 : 0) - o[i] / sum); if (g > .002 || g < -.002) { on[k++] = i; o[i] = g; } }
+      for (let j = 0; j < m; j++) { const a = at2[j], x = x2[j]; for (let i = 0; i < k; i++) W[a + on[i]] += o[on[i]] * x; }
+    };
     const step = (until = Infinity) => {
       while (rows.length < texts.length) { const [l, y, w] = texts[rows.length], m = clues(tidy(l)); rows.push([m, y, w]); for (const k of m.keys()) seen.set(k, (seen.get(k) || 0) + 1); if (performance.now() > until) return false; }
       if (!set) { index = new Map([...seen.keys()].map((k, i) => [k, i])); rare = Float64Array.from([...seen.values()], n => Math.log((rows.length + 1) / (n + .5))); W = new Float32Array(index.size * N); set = rows.map(([m, y, w]) => [vec(m), y, w]); }
       // A fixed order, so the same files always give the same answers.
-      while (at < ROUNDS * set.length) { const turn = at / set.length | 0, [v, y, w] = set[((at % set.length) * 7919 + turn * 13) % set.length], o = odds(v); for (let i = 0; i < N; i++) { const g = w * ((i === y ? 1 : 0) - o[i]); if (g > .002 || g < -.002) v.at.forEach((a, k) => { W[a + i] += g * v.x[k]; }); } at++; if (!(at & 15) && performance.now() > until) return false; }
+      while (at < ROUNDS * set.length) { const turn = at / set.length | 0, [v, y, w] = set[((at % set.length) * 7919 + turn * 13) % set.length]; learn(v, y, w, at); at++; if (!(at & 15) && performance.now() > until) return false; }
       return true;
     };
     const it = { step, odds: q => { step(); return odds(vec(clues(tidy(unnamed(q))))); } }; taught.set(key, it); return it;
   }
-  const ROUNDS = 4;
+  const ROUNDS = 8;
   const likely = (question, list, parts) => { const o = learner(list, parts).odds(question); const m = new Map(list.map((e, i) => [e, o[i]])); m.none = o[list.length]; return m; };
   // Does an answer speak about what was asked? Two signs, both read from the answer itself, so a new answer needs no extra work.
   // cover = how much of the question, rare words counting more, the answer uses anywhere in its words.

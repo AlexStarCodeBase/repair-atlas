@@ -549,7 +549,7 @@
     const parts = names || PARTS, all = list || api.KB, odds = M.likely(question, all, parts), { cover, stray } = M.speaks(question, first, all, parts);
     // A long question thins out every chance. Keywords that name the whole complaint ("tire pressure light") then settle it, if nothing else comes near.
     const second = Math.max(0, ...[...odds].filter(x => x[0].id && x[0] !== first).map(x => x[1])), outright = !r.told && !r.loose && r.hits[0].score >= 10 && odds.get(first) >= .4 && odds.get(first) >= 3 * second;
-    if (!stray && (outright || odds.get(first) >= .6 || (cover >= .5 || first.sure && first.sure.test(norm(question))) && odds.get(first) >= .25)) return r;
+    if (!stray && odds.none < odds.get(first) && (outright || odds.get(first) >= .85 || (cover >= .5 || first.sure && first.sure.test(norm(question))) && odds.get(first) >= .4)) return r;
     const rest = [...odds].filter(x => x[0].id && x[0] !== first).sort((a, b) => b[1] - a[1]).map(x => ({ e: x[0], score: r.hits[0].score * .9 })), named = r.hits.slice(1);
     return { ...r, hits: [r.hits[0], ...named, ...rest.filter(h => !named.some(n => n.e === h.e))].slice(0, 3), ask: true, loose: true, told: false };
   }
@@ -564,10 +564,10 @@
     const near = like(top.e), told = said.find(h => h.e === top.e).told, sure = odds.get(top.e), clear = told >= .5 && (near >= CLEAR && said.every(h => h.e === top.e || h.score <= near - APART) || near >= NEAR && sure >= .7);
     // One word ("leaking"), or a part already picked: the answers that fit it are better than one that happens to be near.
     if ((near < .9 || r.hits.length) && M.wordy(question) < 2 || part && r.hits.length && r.hits[0].e.parts.includes(part)) return { ...r, like: near };
-    // What was learned leaves one answer far ahead of all others: open it, with the next ones named below it. On sentences taken out of the learning
-    // first, all 167 that this opened were right.
+    // What was learned leaves one answer far ahead of all others: open it, with the next ones named below it. The bars here and in search() belong to
+    // the learning in match.js: if its rounds change, measure again how many wrong answers open (tests/says.test.js, says-hard.txt).
     const next = Math.max(0, ...rank.slice(1).map(h => odds.get(h.e))), others = r.hits.filter(h => h.e !== top.e).slice(0, 2);
-    if (!part && sure >= .6 && sure >= 5 * next && M.wordy(question) > 2 && (r.ask || r.loose || !r.hits.length || r.hits[0].e !== top.e)) return { hits: [{ e: top.e, score: 10 * sure + 5 * near }, ...others], ask: false, like: near, told: true };
+    if (!part && sure >= .85 && sure >= 5 * next && M.wordy(question) > 2 && (r.ask || r.loose || !r.hits.length || r.hits[0].e !== top.e)) return { hits: [{ e: top.e, score: 10 * sure + 5 * near }, ...others], ask: false, like: near, told: true };
     if (r.hits.length && !r.loose) {
       const first = r.hits[0].e;
       // The keywords found one answer, but nothing learned from whole sentences supports it: show it among the closest three instead of opening it.

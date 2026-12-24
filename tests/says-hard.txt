@@ -1,0 +1,443 @@
+# Roundabout questions, as people really put them, about common and rare answers alike. They measure the search: never add one of these to app/says.js.
+# First measured on the first 208, which nobody had tuned for: the right answer first for 144, among the first three for 174. Before that work it was 122 and 150. section|answer|question
+car|brakelight|仪表上一个圆圈里带叹号，红的，脚下感觉比平时深
+car|brakelight|my foot goes down further than it used to and theres a red circle lit
+car|belt|后排孩子那边的扣子怎么按都插不进去
+car|belt|the thing across my chest wont pull out anymore
+car|garage|遮阳板上那三个小按键，想让它开我家的门
+car|garage|new opener at home, how do i teach the button above my visor
+car|due|车到八万了，这次去要做大的还是小的
+car|due|what am i supposed to have done at 30k
+car|startstop|等红灯的时候发动机一直转着，原来那功能哪去了
+car|startstop|it used to go quiet at red lights to save gas, not anymore
+car|window|刚才取完快餐，驾驶座那块玻璃就不肯回去了
+car|window|my kid played with the switch and now the back one is stuck open
+car|mil|黄色的，像个小引擎，今早冒出来的
+car|mil|the amber engine shape has been on since tuesday, drives fine
+car|gearbox|一挂 D 车身就顿一下，跑起来偶尔还空转
+car|gearbox|rpm jumps but we barely pick up, like the clutch is greasy
+car|usedcar|闲鱼上一台七万公里的，去看车前想做点功课
+car|usedcar|meeting a guy from craigslist saturday to see his honda, what do i bring
+car|key|站在门边狂按，车连个响都没有
+car|key|i have to press the little clicker against the window for it to notice
+car|nostart|开完会下来，按钮按下去灯亮了，车还是死的
+car|nostart|came out of the gym and she just wont turn over
+car|doorclose|左后门像没关上似的，路上呼呼漏风还亮灯
+car|doorclose|passenger side bounces back every time i shut it
+car|glovebox|副驾膝盖前面那个盖子扣不住了
+car|glovebox|compartment where i keep the manual wont latch
+car|glare|对向车的灯一照，前面一片彩虹似的光晕
+car|glare|on wet nights every headlight turns into a starburst on my windshield
+car|tread|拿硬币插进去，都看得见头像的头发了
+car|tread|my rubber is worn on one edge only
+car|airfilter|店员拿个脏兮兮的纸盒子给我看，说发动机要喘不过气了
+car|airfilter|they showed me a gray dusty panel from the engine and want 45 to swap it
+car|weak|并线的时候给油没反应，差点被后车顶上
+car|weak|merging is scary, it just wont pick up
+car|drain|机场停了四天，回来又得叫道路救援过电
+car|drain|third jump this month
+car|mice|前面打开一股尿骚味，隔音棉被啃得一坨一坨
+car|mice|something is building a home next to my engine
+car|towcar|在五环边上抛锚了，不知道打哪个电话
+car|towcar|we're stranded outside vegas, how do i get someone to haul us
+car|seatheat|冬天就指着它暖屁股，今年开了没感觉
+car|seatheat|bun warmer quit on the drivers side
+car|washer|虫子糊一玻璃，扳了半天杆子也不滋水
+car|washer|squirters are dead, tank is full
+car|assist|跳出来说前方碰撞预警用不了，摄像头那擦过了
+car|assist|dash says pre collision unavailable ever since the snow
+car|fuse|行车电脑和后面的插口一块儿罢工
+car|fuse|plugged in a tire inflator and now half the little gadgets are dead
+car|tpms|黄灯像个横切的轮胎，里面有个叹号，加了气也不灭
+car|tpms|flat tire symbol showed up but they all look round to me
+car|chip|前车溅起个东西，叭一声，玻璃上多了个小白点
+car|chip|crack is creeping across in front of the driver
+car|battclean|那个方盒子的铁头上糊了一层白霜
+car|battclean|crusty stuff growing where the cables hook on
+car|paint|不知道谁拿钥匙划了一条，从前门到后门
+car|paint|bird bombed the hood and it left a mark after washing
+car|gauges|开着开着显示速度的那根针掉到底了
+car|gauges|it says i have a full tank but i ran 300 miles
+car|wrongfuel|加油小哥给我的汽油车灌了柴油
+car|wrongfuel|i grabbed the green handle by accident, havent started it yet
+car|pumpclick|给它喂油，咔哒咔哒老断，得捏着慢慢来
+car|pumpclick|takes me ten minutes to fill up because the nozzle wont stay on
+car|battlight|开夜路，表盘跳出来电池标志，大灯好像也暗了点
+car|battlight|battery symbol came on halfway home
+car|domelight|锁了车走远一看，车厢里还亮堂堂
+car|domelight|the bulb by the mirror wont switch off no matter what
+car|brakerust|轮圈缝里看进去那个铁盘子红红的
+car|brakerust|the shiny plates behind my wheels turned brown over the weekend
+car|lockedin|装完行李手欠把门碰上了，钥匙在外套里，外套在车里
+car|lockedin|baby bag, phone and keys are all inside and every door is shut
+car|cruise|长途想歇歇右脚，设了 110 它不认
+car|cruise|button that holds 70 for me does nothing
+car|srs|开机以后有个红色小人胸前一个圆，不肯走
+car|srs|the crash bag warning never goes off
+car|remotestart|在屋里长按钥匙想让它先热着，没动静
+car|remotestart|used to fire it up from my couch, now it just honks
+car|lugstuck|想卸轮子，四颗下来了，最后一颗跟焊上似的
+car|lugstuck|cheap wrench rounded the corners and now the wheel is staying on
+car|gpsmap|我明明在桥上，它显示我在桥下小路
+car|gpsmap|directions are from 2018, half the exits are wrong
+car|carbugs|晚上开灯看见小东西从空调口爬出来
+car|carbugs|there are ants marching out of my door pocket
+car|watergas|加完那家野鸡加油站，车就开始咳
+car|watergas|ran fine till i filled up at that sketchy place, now it hiccups
+car|catcode|小仪器给了个 P0420
+car|catcode|autozone read it as catalyst efficiency low
+car|blownworth|修理厂开口两万五换总成，这车卖都卖不到两万
+car|blownworth|rod went through the block, do i bother
+car|transcode|借来的读码器显示 P0700
+car|transcode|scan says transmission control module asking for the lamp
+car|hotcabin|停露天，三个小时回来，安全带扣把我烫了一下
+car|hotcabin|steering wheel is too hot to hold after work
+car|batage|这块电瓶是 2020 年的，冬天前该不该动它
+car|batage|is six years too old for the thing under the hood that starts it
+car|coldcode|读出来 P0128，水温老是偏低
+car|coldcode|code says coolant below thermostat temperature
+car|modes|中间旋钮上 ECO、NORMAL、SPORT，平时拧哪个
+car|modes|whats the point of the sport setting
+car|hazards|两边黄灯一起眨，按红三角也不停
+car|hazards|my flashers wont come on, need them for the breakdown lane
+car|evsmog|我那台充电的车也收到年检排放通知了
+car|evsmog|dmv wants an emissions certificate but mine has no engine
+car|headgasket|水壶老少水，机油盖里面一层奶油状的东西
+car|headgasket|coolant goes somewhere, white cloud out back, oil looks creamy
+car|nitrogen|轮胎店推荐打纯氮，一次一百，图个啥
+car|nitrogen|is the green cap air worth it over the free stuff
+car|oilmuch|自己加完一看，尺子上超出去一大截
+car|oilmuch|quick lube overfilled me by like a quart
+car|bumperoff|倒车挂到石墩，后面那块皮耷拉着
+car|bumperoff|plastic shield under the nose is flapping on the road
+car|savegas|上班来回八十公里，怎么开能少去几趟加油站
+car|savegas|gas is five bucks, any habits that actually help
+car|beamaim|换完灯泡，近光射到人家二楼窗户去了
+car|beamaim|oncoming drivers keep flashing me on low beam
+car|acshake|停着等人，一按制冷方向盘就嗡嗡抖
+car|acshake|rough idle but only with the cooling on
+car|plate|洗车机里出来，后面那块牌子没了
+car|plate|someone swiped my tag last night
+car|towedaway|就停了十分钟买奶茶，出来车没影了
+car|towedaway|my car isnt where i left it this morning
+car|roadtrip|国庆带爸妈自驾两千公里，走之前要看看啥
+car|roadtrip|driving coast to coast next week, what do i pack and check
+car|rattle|走烂路的时候，收音机周围塑料吱嘎吱嘎
+car|rattle|some piece of trim by the passenger vent is buzzing and driving me nuts
+car|dashsound|熄火以后面板里面还哒哒哒响半分钟
+car|dashsound|trickling noise behind the radio whenever i pull away
+car|dashcam|网上买了个小摄像头，接哪儿停车才能一直录
+car|dashcam|want something filming while parked, will it flatten my battery
+car|evap|机器读的是 P0442
+car|evap|p0455 came up, they said tiny leak in the fuel vapor stuff
+car|recycle|自己换完，剩一盆黑乎乎的，倒哪里合法
+car|recycle|got four bald ones sitting in my garage, who takes them
+car|chains|过年走川藏，听说要带铁链，套哪俩轮子
+car|chains|sign says carry traction devices, can this one even take them
+car|tiresize|想自己网购，胎边上一长串看不明白
+car|tiresize|205 55 r16 what is all that
+car|outwarranty|三年零一个月，刚好坏了，厂家说不管
+car|outwarranty|it failed 2 weeks past the 36 months, any hope of them covering it
+car|wrongcool|手边只有自来水，能先灌点进那个小壶吗
+car|wrongcool|mixed the pink one with the green one, panic
+car|shieldrattle|热车以后底盘下面有片铁皮在哆嗦，叮叮的
+car|shieldrattle|like a loose cookie sheet buzzing under the floor when i accelerate
+car|evlife|电车开十年那块大的还剩多少，换一块要卖肾吗
+car|evlife|will a leaf from 2015 still go anywhere
+car|washcar|刚提的黑车，怕被洗出一圈圈的丝
+car|washcar|are the drive through ones with the big brushes ok
+car|revgrind|出车位往后挪，轮子那儿嚓嚓响，往前开又没了
+car|revgrind|makes an awful scraping only when i back out
+car|keyturn|钥匙塞进去跟卡住了一样，往哪边都转不了
+car|keyturn|cant get my key back out of the ignition
+car|wipedata|车明天过户，里头存着我家和公司的位置
+car|wipedata|trading it in, my text messages are still showing on the screen
+coffee|noheat|开了一早上，出来的跟自来水一个温度
+coffee|noheat|light says ready but the water never got warm
+coffee|lowp|压的时候针就动一丢丢，离绿区远着呢
+coffee|lowp|cant get anywhere near nine bars
+coffee|channel|底下没嘴的那种把手，一冲就滋我一脸
+coffee|channel|squirts out sideways and paints my backsplash
+coffee|noise|昨天开始它嚎得跟洗衣机甩干一样
+coffee|noise|started making a horrible racket when i press brew
+coffee|cupgrounds|杯底黑黑一层细末
+coffee|cupgrounds|my husband says he chews his coffee
+coffee|taste|涩得舌头发麻，家里人都不肯喝
+coffee|taste|mouth puckers, like biting an unripe grape
+coffee|wetpuck|磕渣的时候啪嗒掉下来一坨稀的
+coffee|wetpuck|used stuff comes out like pudding
+coffee|under|垫在它底下的毛巾每天都是湿的
+coffee|under|water keeps creeping out from beneath it onto my countertop
+coffee|traywater|前面那个格栅底下，两杯就满了
+coffee|traywater|why is there always so much liquid in the pull out bottom part
+coffee|descale|水烧出来有白渣渣，听说要拿柠檬酸跑一遍
+coffee|descale|that orange light says it wants its mineral cleaning, how
+coffee|nopower|今早插上去跟块砖头一样
+coffee|nopower|flipped the switch, absolutely no sign of life
+coffee|trip|咖啡机一烧水，电箱里就啪一声
+coffee|trip|the outlet button pops every time it warms up
+coffee|slip|水压一上来，把手自己往左跑
+coffee|slip|i have to hold the arm or it spins off mid shot
+coffee|noflow|机器哼哼唧唧半天，杯子还是干干净净
+coffee|noflow|its trying but nothing lands in the glass
+coffee|hard|搬到北京以后水壶全是白的，我家这水行不行
+coffee|hard|how can i tell if what comes out of my faucet will crust it up
+coffee|kids|小侄子来过年，这玩意儿又烫又高压，放哪
+coffee|kids|is this thing dangerous with a curious three year old in the house
+coffee|drinks|想喝上面白下面棕那种一层一层的
+coffee|drinks|how would i make something iced and milky like at starbucks
+coffee|crema|冲出来黑黑的一杯，表面啥也没有
+coffee|crema|the tan foam disappears before i pick up the cup
+coffee|dryrun|忘记灌水按了开始，嘎嘎响才发现
+coffee|dryrun|left it going with an empty reservoir, is it toast
+coffee|sink|每天把渣冲进厨房下水，邻居说会堵
+coffee|sink|ok to wash the leftovers down the kitchen drain
+coffee|pull|零基础，装粉压粉按键，顺序是啥
+coffee|pull|explain it to me like im five, from beans to cup
+coffee|place|厨房小，塞在微波炉和吊柜中间行吗
+coffee|place|roommate complains it wakes her, how can i muffle it
+coffee|move|要寄给外地的妹妹，怎么打包才不坏
+coffee|move|changing apartments saturday, can i lay it on its side in the truck
+coffee|first|同事送的新机子，插上电之后该干啥
+coffee|first|fresh out of the box, anything i should do before my first cup
+coffee|usedbuy|旧货市场看到一台意大利的，老板让我试，看啥
+coffee|usedbuy|garage sale has a breville for 60, how do i make sure it works
+coffee|wash|那个漏勺一样的铁碗能丢洗碗机吗
+coffee|wash|top rack ok for the water container
+coffee|odor|洗完水垢以后，喝着像泳池水
+coffee|odor|my first week with it and everything tastes like a garden hose
+coffee|watt|一天到晚插着，电表会不会跑得飞快
+coffee|watt|will my electric bill go up if i use it twice a day
+car|nostart|孩子在后座等着，我一拧，仪表盘亮一下全黑了
+car|nostart|turned it and all it does is a rapid tick tick tick
+car|nostart|昨天还好好的，今天怎么拧它都不醒
+car|jump|隔壁老王有根红黑线，怎么夹才对
+car|jump|which clamp goes on first when a buddy helps me out
+car|battlight|开着开着冒出一个小红盒子，有加号减号
+car|mil|仪表上多了个像水龙头又像潜水艇的黄色图案
+car|mil|a little yellow submarine popped up on my cluster
+car|oillight|那个滴水壶的图案红了，还能撑到家吗
+car|overheat|等红灯时前面冒热气，指针一直往上爬
+car|overheat|temp gauge climbs whenever im crawling in traffic
+car|coolantlow|前面那个半透明小壶里的粉色水见底了
+car|tpms|马蹄形里面一个感叹号，一直不走
+car|flat|扎了，后备箱里那个小轮子怎么装上去
+car|flat|im on the shoulder with a shredded rear, what do i do first
+car|tread|轮子中间磨平了两边还有花
+car|vibration|跑到一百一屁股底下就开始麻
+car|vibration|past 60 my mirror image goes blurry from the shimmy
+car|pull|得一直往右掰着点才能走直
+car|pull|if i relax my hands i drift toward the ditch
+car|brakenoise|每次进小区门口一减速就像老鼠叫
+car|brakenoise|sounds like a train coming into the station whenever i slow down
+car|brakelight|踩下去软绵绵的，仪表上还有个红圈
+car|srs|一个小人抱着个球的红灯
+car|srs|red icon of a guy with a ball in his lap
+car|wipers|过一遍还是花的，跟没擦一样
+car|washer|按那个杆前面玻璃上什么都没滋出来
+car|washer|pull the stalk and nothing squirts on the glass
+car|headlight|晚上对面的人老闪我，下来一看只有一边亮着
+car|taillight|被警察拦了，说我后面有一边不亮
+car|taillight|got pulled over because one side in the back is dark
+car|fuse|点烟口和天窗一起没电了
+car|fuse|the power outlet died right after i plugged in a pump
+car|key|走到车跟前按半天，它装没听见
+car|shift|踩着刹车那杆子也扳不出来
+car|shift|the lever is frozen and i cant get it into drive
+car|acwarm|三十八度的天，出风口跟吹风机似的
+car|acwarm|vents feel like a hair dryer in july
+car|cabinfilter|开到最大档也就蚊子扇翅膀那点风
+car|cabinfilter|fan is on high but barely a breeze comes out
+car|foggy|一下雨我就得拿袖子擦里面的玻璃
+car|glare|晚上下雨对面一来车我就什么都看不见
+car|leaks|车一挪开，水泥地上几个深色的点
+car|leaks|dark spots on my driveway right where the front sits
+car|enginenoise|怠速的时候前盖里哒哒哒像缝纫机
+car|airfilter|那个装在黑盒子里的纸折扇一样的东西多久换
+car|thirsty|以前一箱跑六百，现在四百就见底了
+car|thirsty|used to get two weeks out of a tank, now barely one
+car|gascap|加完油那盖子怎么拧都不咔哒
+car|wrongfuel|迷迷糊糊拿了绿枪往柴油车里灌
+car|lockedin|下车一关门，咔，钥匙还在杯架里
+car|window|后面左边那块玻璃升到一半自己又掉下去
+car|doors|后盖怎么按都弹不开，东西拿不出来
+car|doors|cant get my groceries out, the back wont pop
+car|heater|大冬天开了半小时脚还是冰的
+car|drain|出差五天回来又死了，这个月第三回
+car|weak|踩到底才慢慢悠悠往前挪
+car|weak|foot to the floor and grandma on a bike passes me
+car|gearbox|从二到三那下总要顿一下
+car|gearbox|revs go up but the car doesnt go any faster
+car|slip|下雪天仪表上有个小车后面拖着波浪线一直闪
+car|chip|前面大卡车蹦了个石子，玻璃上一朵小花
+car|wetfloor|脚一踩毯子，咕叽咕叽响
+car|wetfloor|my socks get soaked on the passenger side
+car|phone|中间那块大屏黑了，长按也没用
+car|phone|the big screen froze and ignores my fingers
+car|camera|挂R以后屏幕上一片雪花
+car|parkbrake|那个P圈圈的灯不灭，车像被拽着
+car|nofuel|表针趴在E下面，路边停着动不了
+car|bump|过减速带前面咯噔一下
+car|bump|clunk from the front every time i go over a speed hump
+car|alarm|半夜喇叭乱响，邻居都来敲门了
+car|belt|副驾没人也一直叫我系好
+car|belt|it keeps nagging about buckling up and nobody is sitting there
+car|service|仪表上有个小扳手，不知道要干嘛
+car|service|little wrench showed up on my display
+car|wiperdead|下雨了拨那个杆，前面俩胳膊一动不动
+car|beep|倒车的时候一直嘀嘀嘀，后面啥也没有
+car|cruise|高速上那个自动保持速度的按了没用
+car|assist|仪表说前面的雷达被挡住了，擦了也没用
+car|assist|message says front sensor obstructed but its clean
+car|mirror|右边耳朵被剐掉了，用胶带粘着
+car|mirror|a cyclist clipped my side mirror and its dangling
+car|steering|停车打轮的时候胳膊都要断了
+car|steering|parking takes both arms, wheel feels like concrete
+car|smell|一开暖风甜丝丝的味道
+car|smell|cabin reeks like rotten eggs after a hill
+car|keyturn|插进去了转不动，方向盘也锁着
+car|domelight|锁了车头顶那盏小灯还亮着
+car|alllights|仪表盘像圣诞树一样
+car|alllights|my dash lit up like a christmas tree
+car|battclean|前盖打开，小黑盒子头上长了一层绿毛
+car|brakerust|洗完车第二天轮子里那个圆盘黄了一圈
+car|mice|中午吃饭回来，前盖下面全是棉絮和瓜子壳
+car|paint|被树枝蹭了几道白印子
+car|paint|a shopping cart kissed my door and left a dimple
+car|startstop|以前等灯它会自己歇，现在不歇了
+car|smog|年检排放那一项给我打回来了
+car|pumpclick|加油枪跳了七八次才加进去半箱
+car|gauges|明明在跑，时速显示是零
+car|reardefrost|后面玻璃那些细线不管用了，一直白的
+car|seatheat|屁股底下那个加热按了灯亮就是不热
+car|doorclose|右后门要摔三次才关得上
+car|towcar|半路趴窝了，找谁来拉
+car|windnoise|上了高速左边窗户嘘嘘响像吹口哨
+car|windnoise|a whistle by my ear once i hit highway speed
+car|remotestart|手机上点了启动，车没反应
+car|quote|四百块换个电瓶是不是宰我
+car|quote|they want 1100 to do front pads and rotors, am i getting ripped off
+car|due|到五万公里了，店里列了一长串要做的
+car|due|just hit 60k, what does it actually need
+car|patch|胎上有个小钉子头，气倒是没少
+car|newtires|只有一条破了，非得四条一起换吗
+car|newtires|one is ruined, do i really have to buy the whole set
+car|sat|老妈的车放车库半年没碰
+car|usedcar|周末去看一辆八年的老车，怕踩坑
+car|catgone|早上一打火声音像坦克，底下少了一截管子
+car|catgone|started it and it roared like a race car, a chunk of pipe is missing underneath
+car|stall|一停下来等灯它就自己灭
+car|exhaustsmoke|后面那根管子一直喷蓝雾
+car|warmup|大冬天是不是得先原地开几分钟再走
+car|floaty|风一吹车就晃，像在船上
+car|floaty|feels like a boat on the freeway
+car|revgrind|往后退的时候底下嘎啦嘎啦
+car|lens|前灯罩子蒙了层黄乎乎的东西
+car|octane|便宜的那种油能不能一直加
+car|octane|do i really have to pay for the expensive pump
+car|oilmuch|手一抖多倒了半瓶进去
+car|winter|十一月去山里，四季的够用吗
+car|parkhit|买个菜出来门上多一道，人早跑了
+car|blownworth|师傅说心脏坏了，要不要干脆扔了
+car|snowstuck|轮子一直空转，雪越刨越深
+car|crash|刚被人追尾了，人没事，接下来干嘛
+car|deer|晚上一只小鹿冲出来，撞上了
+car|lostkey|唯一一把丢地铁上了
+car|childseat|宝宝三个月，那个篮子怎么固定
+car|hail|昨晚下冰球，车顶全是小坑
+car|spillseat|女儿在后座吐了一地，味儿散不掉
+car|spillseat|a whole latte went between the seats
+car|carbugs|后座有一串蚂蚁在爬
+car|towedaway|吃完饭出来，停车位空了
+car|towedaway|came out of the restaurant and my spot is empty
+car|canttow|想拉个小船去湖边，带得动吗
+car|washcar|三个月没冲过了，自动的那种会不会刮花
+car|iceglass|早上玻璃上厚厚一层冰，要迟到了
+car|evlimit|晚上插着，设到百分之八十还是一百
+car|evrain|外面打雷下雨，枪能插吗
+car|evlife|五年的电车还值得买吗，电芯会不会不行了
+car|sap|停在松树底下，车顶粘了一堆黏黏的
+car|bumperoff|前面下巴掉了一截，拖着地走
+car|donut|那个细细的临时轮子能撑到周一吗
+car|dashcam|想装个小摄像头录路上的，会不会没电
+car|tint|昨天刚贴黑膜，窗能放下来吗
+car|highidle|刚点着那会儿转得特别猛，过一会就好了
+car|lugstuck|整个人站扳手上那颗都不动
+car|lugstuck|standing on the wrench and the bolt wont budge
+car|curbrash|停车蹭到马路牙子，银色那圈花了
+car|pethair|金毛掉的毛扎进座椅里吸不出来
+car|mirrorfell|开着开着中间那块小镜子砸我腿上了
+car|headliner|头顶的布垂下来碰到我脑袋
+car|headliner|the ceiling cloth is hanging on my hair
+car|totaled|保险公司说不修了直接赔钱，给太少了
+car|lampfog|灯里面全是水珠
+car|wheelbearing|越快越响，左前像飞机在头上飞
+car|evempty|还剩百分之二，最近的桩二十公里
+car|laneoff|方向盘老自己动，跟我抢，想让它别管
+car|diyoil|想自己在车库放油，要准备啥
+car|hotcabin|太阳底下停了一天，进去能煎鸡蛋
+car|drowsy|开夜路眼皮打架
+car|gpsmap|它以为我在海里开
+car|gpsmap|the map thinks im driving through a lake
+coffee|noflow|转了一圈指示灯灭了，杯子原样
+coffee|noflow|did its whole routine and i got an empty mug
+coffee|airlock|加了水以后它光抖，水位没下去
+coffee|noise|平时嗡嗡，今天跟电钻似的
+coffee|gasketleak|水从把手上沿漫出来，杯子里没多少
+coffee|gasketleak|it runs down the outside of the handle instead
+coffee|slip|压着压着那把手自己转开了
+coffee|lock|把手对准了往右推，推到一半就死了
+coffee|fast|哗一下就满了，喝着像水
+coffee|fast|five seconds and done, tastes like nothing
+coffee|slow|我都刷完牙了它才滴了个底
+coffee|slow|drip... drip... been standing here two minutes
+coffee|channel|底下开花，溅得到处都是
+coffee|cupgrounds|最后一口牙碜
+coffee|cupgrounds|my last sip is crunchy
+coffee|froth|拉花怎么都拉不出来，全是大泡
+coffee|water|水箱里滑滑的一层
+coffee|beans|昨天好喝今天难喝，明明一样的做法
+coffee|store|下周出国三个月，放着会不会坏
+coffee|taste|喝完嘴里像嚼了阿司匹林
+coffee|taste|makes my face scrunch up like a lemon
+coffee|lowp|那个指针懒洋洋的，到不了中间
+coffee|lowp|needle barely gets off the zero while brewing
+coffee|steam|打奶那边只呼了一口气就没了
+coffee|wanddrip|关了还一滴一滴，桌上放个杯子接着
+coffee|noheat|等了二十分钟摸着机身还是凉的
+coffee|lukewarm|倒出来温吞吞，加了奶更凉
+coffee|lukewarm|i want it to burn my tongue and its bath temperature
+coffee|nopower|插上了，按哪儿都没动静，一个灯没有
+coffee|trip|一按加热，厨房灯全灭了
+coffee|traywater|下面那个小抽屉一天要倒两次
+coffee|groupdrip|没人用它，上面隔一会儿掉一滴
+coffee|wetpuck|敲出来的渣像稀泥
+coffee|wetpuck|what i knock out is soup, not a cake
+coffee|under|早上起来桌布湿了一片
+coffee|sensor|刚加满它还红灯让我加
+coffee|descale|热水壶里一层白的，这机器是不是也有
+coffee|buttons|几个灯轮流闪，按哪个都不理
+coffee|screen|上面那个带小孔的铁片黑乎乎的
+coffee|warm|早上要赶地铁，提前几分钟开够用
+coffee|usedbuy|二手平台上有台便宜的，去看的时候要试什么
+coffee|first|刚拆箱，能直接做一杯喝吗
+coffee|drinks|女朋友只喝加冰带奶的，怎么弄
+coffee|wash|哪些零件能扔进那个自动刷碗的里
+coffee|spill|儿子把一杯橙汁倒在机器顶上了
+coffee|spill|knocked a glass of juice over the top of it
+coffee|volts|搬去英国，这台能带着用吗
+coffee|bugs|掀开盖子窜出来一只小强
+coffee|strong|喝着没劲，想要冲一点的
+coffee|caff|下午四点喝了会不会睡不着
+coffee|tall|我的保温杯塞不到嘴下面
+coffee|tall|my travel mug wont fit under the spout
+coffee|dryrun|忘了加水，它干响了半天
+coffee|blackout|正做着突然全楼黑了
+coffee|crema|上面没有那层金黄的
+coffee|crema|no golden layer on top anymore
+coffee|dropped|手一滑，铁把手砸瓷砖上了
+coffee|odor|新机器做出来一股塑料壳子味
+coffee|gclean|磨的那个仓里全是油垢
+coffee|kids|两岁的娃老想摸那根管子
+coffee|part|装水那个壳摔了条缝
+coffee|part|dropped the reservoir and it split

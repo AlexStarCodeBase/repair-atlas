@@ -12,6 +12,10 @@ for (const [c, id, q] of rows) {
 }
 // First measured at 68 of 76 with the right answer first.
 assert(first >= rows.length * .86, `first ${first}/${rows.length}\n` + wrong.join('\n')); assert(three >= rows.length * .92, `first three ${three}/${rows.length}`);
+// Roundabout questions. Many are hard, so the bar is lower, but an answer that opens by itself must be the right one.
+{ const hard = fs.readFileSync(at('tests/says-hard.txt'), 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|')); let one = 0, top = 0; const opened = [];
+  for (const [c, id, q] of hard) { assert(!lines.has(q), 'a question that measures the search must not teach it: ' + q); const r = API[c].search(q, null, API[c].kbFor('')), got = (r.hits.length ? r.hits : r.guess || []).map(h => h.e.id); if (got[0] === id) one++; if (got.slice(0, 3).includes(id)) top++; if (r.hits.length && !r.ask && got[0] !== id) opened.push(q + ' > ' + got[0]); }
+  assert(one >= hard.length * .74 && top >= hard.length * .85, `roundabout: first ${one}, first three ${top} of ${hard.length}`); assert(opened.length <= hard.length * .015, 'wrong answers opened:\n' + opened.join('\n')); console.log(`roundabout: first ${one}/${hard.length}, first three ${top}/${hard.length}, wrong ones opened ${opened.length}`); }
 // Prices, brakes and tailpipe smoke are questions, not emergencies; the same words with a real sign of danger still stop.
 const risk = require(at('app/risk.js')), stop = (c, q) => !!risk.check(q, c, API);
 for (const q of ['shop quoted me 1200 for brakes is that fair', '刹车报价合不合理', '排气管冒白烟', 'white smoke from exhaust', 'black smoke from tailpipe when accelerating', '手套箱卡住了', 'brake pedal cover fell off']) assert(!stop('car', q), 'stops: ' + q);
