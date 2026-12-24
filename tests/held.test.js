@@ -39,5 +39,9 @@ for (const src of of ? every.filter((_, i) => i % of === part - 1) : ['camry', '
   for (const [id, k, g] of own) if (g.src === src) ok(x.A.modelOf(id)[k] === null, src + ' ' + id + '/' + k);
   for (const [id, k, g] of figs) if (g.src === src) ok(x.C.modelOf(id)[k] === null, src + ' ' + id + '/' + k);
 }
+// Nor does the page go on naming it: not as the source of the figures, not as the basis, not as the page a place was read on.
+for (const src of ['camry', 'ioniq5', 'BES450', 'silvom']) { x = load([src]); const PL = { C: require('../app/places.js'), A: require('../app/coffee-places.js') };
+  for (const k of ['C', 'A']) for (const m of x[k].MODELS) { ok(!m.specs.includes(src), src + ' ' + m.id + ' is still a source of its figures'); for (const p of x[k].partsOf(m)) { const s = PL[k].say(m, p, 0); ok(!s || s.src !== src, src + ' ' + m.id + ' ' + p + ' still names it for the place'); } }
+  if (src === 'camry') ok(/已停用/.test(x.C.modelOf('camry').basis[0]) && !/用户手册（/.test(x.C.modelOf('camry').basis[0]), 'the withdrawn manual is no basis'); }
 x = load(['camry']); ok(x.C.modelOf('camry').lug === null && x.C.modelOf('rav4').lug && !/103 N·m/.test(all(x, x.C, 'camry')), 'only the Camry loses its torque');
 load(); console.log(n + ' checks, ' + (figs.length + own.length) + ' figures, 0 failed');

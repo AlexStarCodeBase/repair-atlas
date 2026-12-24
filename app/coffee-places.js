@@ -4,10 +4,11 @@
 (function (root) {
   // tank: back = behind the machine, lifted up; top = inside, reached from the top; left = on the left; right = front right, pulled out; under = in the base behind the drip tray.
   // power: where the switch is. knob: sideR, frontR, frontL, leverR. wand (and milk on the automatic ones): R or L. gauge: mid / midR on the panel, the rest lower down. null = the manual does not show it.
+  // pad: the keys on the front panel from left to right, a/b = two small ones above each other (nothing before or after the slash = a key no step names).
   // A place read on another page carries that page: ['keysA', 10].
   // [page of the PDF, source key when it is not the model's first one] stands first and covers the whole row.
   const P = {
-    bes450: { on: [7], tank: 'back', power: ['keysA', 10], wand: 'R' }, bes500: { on: [6], tank: 'back', power: ['keysB', 9], wand: 'R' },
+    bes450: { on: [7], tank: 'back', power: ['keysA', 10], wand: 'R', pad: ['one two water/steam', 10] }, bes500: { on: [6], tank: 'back', power: ['keysB', 9], wand: 'R', pad: 'one two steam /' },
     bes870: { on: [8], tank: 'back', power: 'first', knob: 'sideR', wand: 'R', gauge: 'mid' }, bes878: { on: [7], tank: 'back', power: 'first', knob: 'sideR', wand: 'R' }, bes880: { on: [8], tank: 'back', power: 'first', wand: 'R' },
     bes920: { on: [7], tank: 'back', power: 'first', knob: 'leverR', wand: 'R', tray: 'descale', gauge: 'mid' },
     ec260: { on: [5, 'stilosaman'], tank: 'top', power: 'dial', knob: 'sideR', wand: 'R' }, ec685: { on: [3, 'ec685man'], tank: 'back', power: 'baseR', knob: 'sideR', wand: 'R' }, ec9155: { on: [3], tank: 'back', power: 'sideL', wand: 'R', gauge: 'mid' },
@@ -47,14 +48,20 @@
   const ROUGH = {
     tank: ['手册的文字没写在哪一侧', 'the text of the manual does not say which side it is on'], power: ['手册的文字没写开关在哪一侧，找标着电源符号的键', 'the text of the manual does not say where the switch is. Look for the power symbol'], wand: ['手册的文字没写在左边还是右边', 'the text of the manual does not say left or right'], gauge: ['手册的文字没写在哪一侧', 'the text of the manual does not say which side it is on']
   };
-  const KINDS = Object.keys(WORDS), row = m => m && P[m.id] || null, at = (m, part) => { const r = row(m); return r && [].concat(r[part])[0] || null; };
+  const KINDS = Object.keys(WORDS), held = () => typeof module !== 'undefined' ? require('./held.js') : root.AtlasHeld, gone = (m, r) => !!r && !!held() && held().WITHDRAWN.has(r.on[1] || (m.specs0 || m.specs)[0]), row = m => m && P[m.id] && !gone(m, P[m.id]) ? P[m.id] : null, at = (m, part) => { const r = row(m); return r && [].concat(r[part])[0] || null; };
   // One line for the reader, or null when there is nothing to say about this part.
   function say(m, part, li) {
+    if (m && P[m.id] && gone(m, P[m.id]) && part in P[m.id] && WORDS[part]) return { text: (li ? 'See the overview drawing in your own manual' : '看你自己手册里的机器总图') + (li ? '.' : '。'), sure: false };   // its manual was withdrawn
     const r = row(m); if (!r || !(part in r) || !WORDS[part]) return null; const [place, page] = [].concat(r[part]), w = WORDS[part][place], end = li ? '.' : '。';
     return w ? { text: w[li] + end, src: r.on[1] || m.specs[0], page: page || r.on[0], sure: true } : { text: ROUGH[part][li] + end, sure: false };
   }
+  // Keys that a step can name. Where the drawing has that very key, it is the key that lights up and gets the line, not the whole panel.
+  const KEYS = { one: [/“单杯”|“1 杯”/, '“单杯”键', '1 CUP button'], two: [/“双杯”|“2 杯”/, '“双杯”键', '2 CUP button'], water: [/“热水”/, '“热水”键', 'HOT WATER button'], steam: [/“蒸汽”/, '“蒸汽”键', 'STEAM button'], power: [/电源键|电源开关|总开关|开到 ON/, '电源开关', 'Power switch'] };
+  const keysOf = m => { const pad = at(m, 'pad'), sw = at(m, 'power'); return !m || m.bean || m.pod ? [] : [...(pad ? pad.split(/[ /]/).filter(k => KEYS[k]) : []), ...(['first', 'mid', 'third', 'lowL', 'cornerL', 'dial'].includes(sw) ? ['power'] : [])]; };
+  // The keys a step names, by its Chinese wording: [] = it is about the panel as a whole.
+  const named = (m, text) => { const s = text.replace(/[^，。]*除外/g, ''); return keysOf(m).filter(k => KEYS[k][0].test(s)); };
   // How the drawing has to be turned to show it. null = as the drawing stands.
   const view = (m, part) => part === 'power' && ['sideL', 'rearL'].includes(at(m, part)) ? { rear: true, right: true } : null;
-  const API = { P, KINDS, WORDS, ROUGH, at, say, view };
+  const API = { P, KINDS, WORDS, ROUGH, KEYS, at, say, view, keysOf, named };
   if (typeof module !== 'undefined') module.exports = API; else root.CoffeePlaces = API;
 })(typeof window !== 'undefined' ? window : globalThis);
