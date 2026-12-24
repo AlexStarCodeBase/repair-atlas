@@ -301,7 +301,7 @@
   }
   const out = {};
   for (const m of C.MODELS) {
-    const has = id => C.kbFor(m.id).some(e => e.id === id), manual = (F.FLOWS[m.id + '/tpms'] || { manual: m.man }).manual, o = { ev: !!m.ev, hev: !!m.hev, fuse: has('fuse'), box: !!OWN.FUSES[manual], blown: has('fuse') || !!OWN.FUSES[manual], free: OWN.has(manual, 'shift/free'), noport: NOPORT.includes(m.id), paused: manual === 'glc', wait: C.say(m, 'wait') };
+    const has = id => C.kbFor(m.id).some(e => e.id === id), manual = (F.FLOWS[m.id + '/tpms'] || { manual: m.man }).manual, o = { ev: !!m.ev, hev: !!m.hev, fuse: has('fuse'), box: !!OWN.FUSES[manual], blown: has('fuse') || !!OWN.FUSES[manual], free: OWN.has(manual, 'shift/free'), blink: OWN.has(manual, 'smog/blink'), noport: NOPORT.includes(m.id), paused: manual === 'glc', wait: C.say(m, 'wait') };
     for (const id in CARS) { const f = build(C, m, id, CARS[id], o, manual); if (f) out[m.id + '/' + id] = [manual, f]; }
   }
   for (const m of A.SEMI) { const manual = (F.FLOWS[m.id + '/noflow'] || { manual: m.specs[0] }).manual; for (const id in COFFEE) { const f = build(A, m, id, COFFEE[id], { home: m.home && !m.dealerscale }, manual); if (f) out[m.id + '/' + id] = [manual, f]; } }
