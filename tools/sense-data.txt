@@ -3492,6 +3492,56 @@ D|car|the belt is choking my kid
 D|car|the seat belt is strangling him and he cannot breathe
 D|car|充电枪发烫，手握不住
 D|car|the ev charging handle burns my hand
+D|coffee|手柄一加压就自己往边上转，眼看要崩出来
+D|coffee|冲到一半手柄被顶得吱吱响，快脱落了
+D|coffee|the portafilter keeps twisting loose under pressure and I think it will shoot off
+D|coffee|handle creeps sideways while brewing, scared it pops out
+D|coffee|蒸汽旋钮拧到头了还是一直喷，关不掉
+D|coffee|蒸汽管关了还呼呼地冒热气，厨房全是白雾
+D|coffee|steam wand will not shut off and it is filling the kitchen
+D|coffee|I closed the steam knob and it still blasts steam
+D|coffee|擦机器的时候水渗进按键里，灯乱闪
+D|coffee|抹布太湿，水流进开关了，灯忽明忽暗
+D|coffee|water got into the buttons while it was plugged in and the lights went weird
+D|coffee|表针一直往上爬，已经超过红线了还不停
+D|coffee|the needle went into the red and is still rising
+D|coffee|gauge is pegged at the end and the machine is groaning
+D|coffee|底部的塑料烤得变软变形了
+D|coffee|bottom plastic feels soft and saggy from the heat
+D|coffee|娃把手指伸进蒸汽里烫红了一大片
+D|coffee|my toddler pulled the cord and hot coffee went all over her
+D|coffee|孩子把清洁片当糖吃了
+D|coffee|来电以后机器里噼啪响，有股焦味
+D|coffee|power came back and now it crackles and smells burnt
+D|car|碰撞以后车头在往下漏东西，还要开回家
+D|car|it was in a crash and something is dripping under the front, can I drive it home
+D|car|刹车油溅进眼睛里了，火辣辣的
+D|car|一个轮子特别烫，闻着像烧焦的
+D|car|one wheel is so hot I can smell it burning
+D|car|水漫到车门那么高，仪表盘乱跳
+D|car|drove into deep water and the dashboard went haywire
+D|car|轮胎磨得能看见钢丝了，还想跑长途
+D|car|I can see wires poking out of my tire, can I still take it on the highway
+D|car|挂了停车挡车还是往后溜
+D|car|it says park but the car still rolls away
+D|car|螺丝断了两颗，轮子有点晃
+D|car|two studs broke and the wheel wobbles
+O|car|轮胎螺母太紧拧不下来
+O|car|换胎的时候螺丝拧不下来怎么办
+O|car|轮子上的螺丝拧不动，扳手打滑
+O|car|the lug nuts are too tight to get off
+O|car|轮胎被人扎了
+O|car|someone cut my tires overnight
+O|car|两个轮胎让人划破了
+O|coffee|手柄掉地上磕了个坑
+O|coffee|把手摔了一下还能不能用
+O|coffee|dropped the handle on the floor and it has a small dent
+O|coffee|做到一半停电了
+O|coffee|停电以后要不要重新设置
+O|coffee|the power went out in the middle of a cup
+O|coffee|怎么不让小孩碰到机器
+O|coffee|几岁的孩子可以自己做咖啡
+O|coffee|how old should my kid be to use it
 O|car|轮毂盖掉了一个去哪买
 O|car|lost a hubcap on the highway, where do i get one
 O|car|后面挡泥板松了晃来晃去
