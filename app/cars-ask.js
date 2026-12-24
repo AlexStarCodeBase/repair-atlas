@@ -567,7 +567,7 @@
     if (!e.vary && e.id !== 'evap') return base(e, m);
     const v = e.vary ? e.vary(m) : { sub: ['{cap}', m && A.NOCAP && A.NOCAP.includes(m.id) ? FLAP : CAP], src: e.src, tuned: 0 }, put = (s, i) => v.sub ? s.map(x => x === v.sub[0] ? v.sub[1][i] : x) : i ? v.en : v.zh, zh = put(e.zh[2], 0), see = v.see || e.see;
     zh.forEach((s, i) => { const k = e.id + s; if (!REG.has(k)) { REG.add(k); A.showStep(e.id, s, see[i]); } });
-    return Object.assign({}, e, { zh: [e.zh[0], e.zh[1], zh], en: [e.en[0], e.en[1], put(e.en[2], 1)], src: v.src, tuned: v.tuned, ...(v.kw ? { kw: v.kw, sure: v.sure } : {}), info: e.info && e.info.map(q => typeof q[1] === 'string' ? [q[0], see.indexOf(q[1])] : q).filter(q => q[1] >= 0) });
+    return Object.assign({}, e, { zh: [e.zh[0], e.zh[1], zh], en: [e.en[0], e.en[1], put(e.en[2], 1)], src: v.src || e.src, tuned: v.tuned, ...(v.kw ? { kw: v.kw, sure: v.sure } : {}), info: e.info && e.info.map(q => typeof q[1] === 'string' ? [q[0], see.indexOf(q[1])] : q).filter(q => q[1] >= 0) });
   }
 
   // "Can I still drive it?" and "what does it cost?" are answered in one line above the steps, but only when they were asked.
