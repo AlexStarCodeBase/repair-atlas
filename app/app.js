@@ -388,7 +388,7 @@
     n.append(s.slice(i)); return n;
   }
   // A simple drawing for one step. It is picked from the Chinese words, so both languages show the same one.
-  const draws = (s, id) => el('template', { innerHTML: X.draw(X.pick(s, id, st.cat) || 'look', s) }).content.firstChild;
+  const draws = (s, id) => el('template', { innerHTML: X.draw(X.pick(s, id, st.cat) || 'look', s, st.model) }).content.firstChild;
   const rows = list => el('ul', { className: 'rows' }, ...list.map(r => el('li', { className: r.kind === 'care' ? 'care1' : r.kind }, pic(r.kind || 'dot', 20), marked('span', '', r.all))));
   // Jobs done in order from start to finish, rather than things to try one after another.
   const SEQ = ['jump', 'flat', 'airfilter', 'cabinfilter', 'oilcheck', 'hoodopen', 'descale', 'clean', 'refill', 'coolflush', 'abrewer', 'adescale', 'pneedle', 'pdescale', 'dial', 'froth', 'water', 'service', 'sat', 'catgone', 'lens', 'recall', 'store', 'pstore'];
@@ -430,7 +430,7 @@
     const HALT = { stop: 'wet', trip: 'trip', tow: 'tow', gas: 'fuel', danger: null };
     const pick = b => pickTo([b[0], b[1], b[2], there(b[3])]), pickTo = a => a[3] in HALT && !f.nodes[a[3]] ? () => { if (take()) showStop(); else { st.trail = [...st.trail, [w.at, a[0]]]; halt(st.cat, HALT[a[3]]); showStop(); } } : a[3].startsWith('goto:') ? () => follow(a[3].slice(5), [...st.trail, [w.at, a[0]]]) : go(() => { keepView(st.trail.length + 1); st.trail = [...st.trail, [w.at, a[0]]]; if (['solved', 'hand'].includes(a[3])) st.view = a[3]; else known(); });
     const goal = n.kind === 'do' && L.look(st.cat, seen(st.cat, st.id), true), out = away(), at = aimOf(n.part, n.list === 'jump'), shots = window.AtlasPairs.of(n, st.id);
-    o.append(...[el('div', { className: 'step-card', tabIndex: -1 }, shots ? null : el('div', { className: 'show' + (goal ? ' two' : '') }, el('div', { className: 'pic', ariaHidden: 'true' }, el('template', { innerHTML: X.draw(n.pic, d[0]) }).content.firstChild), goal ? el('div', { className: 'pic goal', ariaHidden: 'true' }, shot(st.cat, st.id, true), el('b', { textContent: t('done') })) : null),
+    o.append(...[el('div', { className: 'step-card', tabIndex: -1 }, shots ? null : el('div', { className: 'show' + (goal ? ' two' : '') }, el('div', { className: 'pic', ariaHidden: 'true' }, el('template', { innerHTML: X.draw(n.pic, n.zh[0], st.model) }).content.firstChild), goal ? el('div', { className: 'pic goal', ariaHidden: 'true' }, shot(st.cat, st.id, true), el('b', { textContent: t('done') })) : null),
         el('div', {}, el('p', { className: 'count' }, g[n.kind](asked() + 1)), el('ul', { className: 'spots' }, ...[(out || shownAt() !== at) && el('li', { className: 'saw' }, seenAs(), el('b', {}, circle(no(shownAt())), pn(shownAt()))), el('li', {}, g.now, out ? el('b', { textContent: out[li()] + g.out }) : el('b', {}, circle(no(at)), pn(at)))].filter(Boolean)), marked('p', 'head', d[0]), rows(G.cut(d[1])), out ? null : whereIs(n.part, n.list === 'jump'))),
       el('div', { className: 'chips act pickone' + (shots ? ' shots' : '') }, ...n.to.map(a => { const b = btn(a[1 + li()], pick(a)); if (shots) a[0] === 'unsure' ? b.className = 'wide' : b.prepend(drawn(X.draw(shots[a[0]], ''), 'shot')); return b; }), el('p', { className: 'short', textContent: t('legal2') })),
       F.canSkip(n) ? btn(F.SKIP[1 + li()], pick(F.answer(n, 'skip')), 'text skip') : null,

@@ -6,8 +6,10 @@
   const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m]);
   const t = (x, y, s, z = 13, k = 't') => `<text x="${x}" y="${y}" font-size="${z}" class="pc-${k}">${esc(s)}</text>`, g = (x, y, s, z = 1, a = 0) => `<g transform="translate(${x} ${y}) scale(${z}) rotate(${a})">${s}</g>`;
   // Shared pieces
-  const arrow = (x1, y1, x2, y2, k = 'go') => { const a = Math.atan2(y2 - y1, x2 - x1), f = o => `${(x2 - 9 * Math.cos(a + o)).toFixed(1)} ${(y2 - 9 * Math.sin(a + o)).toFixed(1)}`; return p(`M${x1} ${y1}L${x2} ${y2}M${f(.55)}L${x2} ${y2}L${f(-.55)}`, k); };
-  const turn = (x, y, q, cw = 1, k = 'go') => { const ex = x + cw * q * .87, ey = y + q * .5; return p(`M${x - cw * q * .87} ${y + q * .5}A${q} ${q} 0 1 ${cw > 0 ? 1 : 0} ${ex.toFixed(1)} ${ey}`, k) + p(`M${ex - 9} ${ey - 4}L${ex.toFixed(1)} ${ey + 1}L${ex + 5} ${ey - 9}`, k); };
+  // way: this stroke says which way the hand moves. The tests look for it (data-way) on every step that turns, pulls, pushes or lifts something.
+  const way = d => p(d, 'go').replace('/>', ' data-way=""/>');
+  const arrow = (x1, y1, x2, y2, k = 'go') => { const a = Math.atan2(y2 - y1, x2 - x1), f = o => `${(x2 - 9 * Math.cos(a + o)).toFixed(1)} ${(y2 - 9 * Math.sin(a + o)).toFixed(1)}`; return p(`M${x1} ${y1}L${x2} ${y2}M${f(.55)}L${x2} ${y2}L${f(-.55)}`, k).replace('/>', ' data-way=""/>'); };
+  const turn = (x, y, q, cw = 1, k = 'go') => { const ex = x + cw * q * .87, ey = y + q * .5; return p(`M${x - cw * q * .87} ${y + q * .5}A${q} ${q} 0 1 ${cw > 0 ? 1 : 0} ${ex.toFixed(1)} ${ey}`, k) + p(`M${ex - 9} ${ey - 4}L${ex.toFixed(1)} ${ey + 1}L${ex + 5} ${ey - 9}`, k).replace('/>', ' data-way=""/>'); };
   const yes = (x, y) => c(x, y, 9, 'ok') + p(`M${x - 4} ${y}l3 3.500 5.500-7`, 'w'), bad = (x, y) => c(x, y, 9, 'no') + p(`M${x - 3.500} ${y - 3.500}l7 7M${x + 3.500} ${y - 3.500}l-7 7`, 'w'), ban = (x, y, q) => c(x, y, q, 'ban') + p(`M${x - q * .7} ${y - q * .7}L${x + q * .7} ${y + q * .7}`, 'banl');
   const clock = (x, y, s, q = 17) => c(x, y, q) + p(`M${x} ${y - q * .6}V${y}L${x + q * .45} ${y + q * .3}`) + (s ? t(x, y + q + 15, s, 13, 'v') : ''), drop = (x, y, z = 1, k = 'water') => g(x, y, p('M0-9C5-2 7 2 7 5A7 7 0 0 1-7 5C-7 2-5-2 0-9z', k), z), steam = (x, y) => p(`M${x} ${y}c-5-6 5-9 0-16M${x + 11} ${y}c-5-6 5-9 0-16M${x + 22} ${y}c-5-6 5-9 0-16`, 'th');
   const wave = (x, y, w, h, k = 'water') => p(`M${x} ${y}q${w / 4}-5 ${w / 2} 0t${w / 2} 0v${h}h${-w}z`, k), ground = (y = 98) => p(`M12 ${y}H228`, 'th');
@@ -23,6 +25,10 @@
   const phone = (x, y) => r(x, y, 32, 58, 6) + r(x + 4, y + 7, 24, 40, 2, 'glass') + c(x + 16, y + 52, 1.800, 'dark'), man = (x, y, k = 'b') => c(x, y, 9, k) + p(`M${x - 16} ${y + 38}q0-24 16-24t16 24z`, k), gauge = (x, y, q, a, s) => c(x, y, q) + p(`M${x - q * .62} ${y + q * .42}A${q * .75} ${q * .75} 0 1 1 ${x + q * .62} ${y + q * .42}`, 'th') + g(x, y, p(`M0 0V${-q * .66}`, 'needle'), 1, a) + c(x, y, 3, 'dark') + (s ? t(x, y + q + 15, s, 13, 'v') : '');
   const tank2 = (x, y, lvl, k = 'cool') => r(x + 18, y - 9, 22, 10, 3, 'dark') + r(x, y, 58, 62, 8) + wave(x + 3, y + lvl, 52, 59 - lvl, k) + p(`M${x + 40} ${y + 16}h18M${x + 40} ${y + 42}h18`) + t(x + 80, y + 21, 'MAX', 11) + t(x + 80, y + 47, 'MIN', 11), air3 = k => r(34, 24, 62, 56, 8, 'dark') + p('M44 38h42M44 52h42M44 66h42', 'w') + [[52, 100], [34, 80], [70, 80]].slice(0, k).map(q => p(`M108 ${q[0]}q14-10 28 0t28 0${k > 1 ? 't28 0' : ''}`, 'flow')).join(''), tank1 = lvl => r(92, 17, 22, 10, 3, 'dark') + r(74, 26, 58, 62, 8) + wave(77, 26 + lvl, 52, 59 - lvl, 'cool') + p('M112 58h20', 'thick'), hood = (x, y, up) => (up ? p(`M${x} ${y}L${x - 52} ${y - 34}`, 'thick') + p(`M${x - 34} ${y - 4}L${x - 38} ${y - 25}`) : p(`M${x} ${y}Q${x - 40} ${y - 6} ${x - 58} ${y + 6}`, 'thick')) + p(`M${x} ${y}l18-18h40M${x} ${y}v34h52M${x - 58} ${y + 8}v26h20`) + wheel(x - 20, y + 34, 14);
   const lights = (n, on) => Array.from({ length: n }, (_, i) => lamp(60 + i * 40, 52, on(i))).join(''), key = (x, y) => r(x, y, 34, 56, 12, 'dark') + r(x + 8, y + 12, 18, 8, 3) + r(x + 8, y + 26, 18, 8, 3), filter = (x, y, k = 'b') => r(x, y, 62, 40, 3, k) + p(Array.from({ length: 7 }, (_, i) => `M${x + 8 + i * 7.700} ${y + 5}v30`).join(''), 'th'), dash = s => p('M20 94Q24 34 78 30H162Q216 34 220 94z') + s, person = (x, y) => man(x, y) + wrench(x + 27, y + 14, 20, .55);
+  // Which way a steam or hot water knob opens: 1 = clockwise, -1 = counterclockwise. Only where the maker's manual says so (coffee/notes/turns.md in the source library).
+  // Every other knob is drawn without a turning arrow. On BES870 the same dial goes right for steam and left for hot water. BUTTON: steam is a button or a touch field, there is no knob.
+  const OPENS = { e24: -1, marax: -1, bianca: -1 }, BUTTON = ['bes450', 'bes500', 'bes880', 'ec9155', 'kes6403', 'kes6551'];
+  const opens = (s, id) => id === 'bes870' ? (/热水/.test(s) ? -1 : 1) : OPENS[id] || 0;
   const amount = s => { const m = /(\d+(?:\.\d+)?(?:\s?[–-]\s?\d+)?)\s*(分钟|秒|小时)/.exec(s); return m ? m[1].replace(/\s/g, '') + { 分钟: ' min', 秒: ' s', 小时: ' h' }[m[2]] : ''; }, find = (s, re) => (re.exec(s) || [''])[0];
 
   const milsign = (x, y, z = 1) => g(x, y, p('M-22 9V-9H-14V-15H6V-9H12L20-1V13H14L10 17H-12L-16 9zM-30-7V7M-30 0H-22M-5-15V-21M-13-21H3M20 4H27M28-3V12', 'litl'), z);
@@ -32,7 +38,7 @@
     // Shared
     call: () => person(74, 30) + phone(142, 24) + p('M182 38q8 14 0 28M190 32q12 20 0 40', 'go'),
     off: () => wall(142, 28) + plug(74, 42) + arrow(128, 84, 84, 84),
-    strip: () => wall(150, 24) + yes(198, 32) + r(28, 48, 84, 24, 5) + p('M44 55v9M52 55v9M72 55v9M80 55v9M28 60H14') + bad(104, 38),
+    strip: s => (/插/.test(s) ? arrow(116, 88, 146, 88) : '') + wall(150, 24) + yes(198, 32) + r(28, 48, 84, 24, 5) + p('M44 55v9M52 55v9M72 55v9M80 55v9M28 60H14') + bad(104, 38),
     breaker: () => r(66, 14, 108, 82, 5) + [0, 1, 2].map(i => r(78 + i * 30, 28, 22, 50, 3) + r(83 + i * 30, i === 1 ? 54 : 32, 12, 18, 2, i === 1 ? 'red' : 'dark')).join('') + arrow(119, 104, 119, 82),
     wait: s => clock(82, 42, amount(s), 26) + r(150, 18, 14, 54, 7) + c(157, 80, 13, 'water') + r(154, 52, 6, 26, 3, 'water') + arrow(186, 28, 186, 72),
     look: () => r(38, 30, 74, 54, 6) + p('M50 46h34M50 58h48M50 70h26', 'th') + c(146, 46, 24, 'glass') + p('M163 64L188 90', 'thick'),
@@ -50,21 +56,23 @@
     screen: () => r(52, 18, 136, 66, 8, 'dark') + r(62, 27, 116, 48, 3, 'glass') + p('M76 42h44M76 54h64') + c(160, 60, 8, 'act') + arrow(182, 100, 166, 70),
     water: () => drop(70, 50, 2.400) + p('M52 84h38', 'th') + yes(96, 30) + drop(166, 50, 2.400, 'b') + bad(194, 30),
     // Coffee machine
-    tank: () => tankBox(92, 28, 18) + p('M136 46h24') + t(180, 50, 'MAX', 12) + drop(121, 14, 1),
+    tank: s => (/到底|装回|压紧|放平/.test(s) ? arrow(72, 34, 72, 92) : '') + tankBox(92, 28, 18) + p('M136 46h24') + t(180, 50, 'MAX', 12) + drop(121, 14, 1),
     seat: () => tankBox(92, 6, 22) + p('M78 70V98H164V70') + arrow(62, 22, 62, 74) + arrow(182, 22, 182, 74),
-    tankwipe: () => tankBox(48, 16, 24) + cloth(126, 60) + p('M120 48q24-14 48 0', 'go'),
-    tankleak: () => tankBox(56, 8, 24) + p('M38 90h98l8 8H30z') + drop(85, 88, .7) + c(172, 44, 20, 'glass') + p('M186 58l18 20', 'thick'),
+    tankwipe: s => (/装回/.test(s) ? arrow(28, 24, 28, 82) : '') + tankBox(48, 16, 24) + cloth(126, 60) + p('M120 48q24-14 48 0', 'go'),
+    tankleak: s => (/取下水箱/.test(s) ? arrow(28, 72, 28, 16) : '') + tankBox(56, 8, 24) + p('M38 90h98l8 8H30z') + drop(85, 88, .7) + c(172, 44, 20, 'glass') + p('M186 58l18 20', 'thick'),
     purge: s => p('M92 8V24Q92 40 78 58L70 72', 'thick') + steam(46, 98) + (amount(s) ? clock(178, 44, amount(s)) : r(140, 80, 74, 14, 3, 'dark')) + c(92, 12, 10, 'mid'),
-    knob: () => c(96, 54, 30) + r(91, 26, 10, 30, 3, 'dark') + turn(96, 54, 42, -1) + steam(176, 62) + p('M170 76h34', 'thick'),
-    knoboff: () => c(96, 54, 30) + r(91, 26, 10, 30, 3, 'dark') + turn(96, 54, 42) + steam(174, 62) + ban(186, 54, 26),
-    flush: s => group(96, 10) + p('M80 38v48M90 38v48M100 38v48M110 38v48', 'flow') + r(58, 88, 76, 10, 3, 'dark') + (amount(s) ? clock(184, 46, amount(s)) : yes(168, 60)),
+    knob: (s, id) => c(96, 54, 30) + r(91, 26, 10, 30, 3, 'dark') + (opens(s, id) ? turn(96, 54, 42, opens(s, id)) : '') + steam(176, 62) + p('M170 76h34', 'thick'),
+    knoboff: (s, id) => (BUTTON.includes(id) ? r(60, 26, 72, 56, 8, 'dark') + c(96, 54, 15, 'act') : c(96, 54, 30) + r(91, 26, 10, 30, 3, 'dark') + (OPENS[id] ? turn(96, 54, 42, -OPENS[id]) : '')) + steam(174, 62) + ban(186, 54, 26),
+    flush: s => /取下手柄/.test(s) ? group(48, 8) + porta(48, 38) + way('M96 82Q50 98 10 80M22 78l-12 2 6 11') + clock(150, 42, amount(s)) + group(204, 8) + p('M192 36v46M204 36v46M216 36v46', 'flow') : group(96, 10) + p('M80 38v48M90 38v48M100 38v48M110 38v48', 'flow') + r(58, 88, 76, 10, 3, 'dark') + (amount(s) ? clock(184, 46, amount(s)) : yes(168, 60)),
     even: () => group(66, 10) + p('M50 38v44M60 38v44M70 38v44M80 38v44', 'flow') + yes(66, 98) + group(172, 10) + p('M156 38v44M164 38q0 24-6 44', 'flow') + bad(172, 98),
-    lock: () => group(92, 14) + porta(92, 42) + p('M56 90Q104 106 150 88M138 86l13 2-8 11', 'go'),
+    lock: () => group(92, 14) + porta(92, 42) + way('M56 90Q104 106 150 88M138 86l13 2-8 11'),
     soak: s => bowl(88, 54, 100) + wave(46, 62, 84, 6, 'water') + r(62, 64, 52, 7, 3, 'mid') + c(72, 40, 4, 'glass') + c(92, 32, 6, 'glass') + c(108, 42, 3, 'glass') + clock(190, 42, amount(s) || ''),
     brush: () => r(40, 68, 76, 14, 5, 'mid') + p('M106 60l54-38', 'thick') + p('M92 66l18-14 6 9-18 13zM88 70l3 6M94 68l4 7', 'act') + drop(182, 66, 1.300) + drop(204, 58, 1),
-    gasket: () => group(82, 8) + `<ellipse cx="82" cy="56" rx="34" ry="9" class="pc-ring"/>` + `<ellipse cx="82" cy="84" rx="28" ry="7" class="pc-mid"/>` + arrow(146, 34, 146, 82),
-    worn: () => c(68, 48, 27, 'ring') + yes(68, 92) + c(172, 48, 27, 'ringbad') + p('M192 24l-8 10 7 5M150 64l7 6', 'l') + bad(172, 92),
-    pry: () => c(88, 54, 34, 'ring') + wrench(154, 32, 58, .9) + p('M118 40q12-12 22-8', 'go'),
+    gasket: s => /逆时针/.test(s) ? D.unscrew() : group(82, 8) + `<ellipse cx="82" cy="56" rx="34" ry="9" class="pc-ring"/>` + `<ellipse cx="82" cy="84" rx="28" ry="7" class="pc-mid"/>` + arrow(146, 34, 146, 82),
+    worn: s => /取出旧/.test(s) ? D.gasket('') : c(68, 48, 27, 'ring') + yes(68, 92) + c(172, 48, 27, 'ringbad') + p('M192 24l-8 10 7 5M150 64l7 6', 'l') + bad(172, 92),
+    // The screen seen from below, with its screw in the middle
+    unscrew: () => c(80, 54, 36) + c(80, 54, 9, 'dark') + p('M75 54h10', 'w') + turn(80, 54, 22, -1) + p('M124 40h46M124 54h46', 'th') + arrow(200, 28, 200, 84),
+    pry: s => /逆时针/.test(s) ? D.unscrew() : c(88, 54, 34, 'ring') + wrench(154, 32, 58, .9) + arrow(128, 60, 156, 78),
     basket: () => p('M34 36h64l-7 38H41z') + yes(66, 94) + p('M142 36h64l-7 38h-20l-4-9-7 9h-19z') + bad(174, 94),
     holes: () => c(86, 54, 34) + [[-14, -12], [0, -14], [14, -12], [-18, 2], [-6, 0], [6, 0], [18, 2], [-10, 14], [4, 15]].map(q => c(86 + q[0], 54 + q[1], 2.500, 'glass')).join('') + lamp(180, 54, 1) + arrow(152, 54, 128, 54),
     dose: () => p('M58 40h84l-9 44H67z') + p('M64 58h72l-5 24H69z', 'cof') + arrow(170, 40, 170, 74) + p('M160 88h20', 'go'),
@@ -99,7 +107,7 @@
     cycle: s => { const m = /(\d+)\s*秒[^，。]*，\s*(?:停|放下等|放下)约?\s*(\d+)\s*秒/.exec(s), k = /重复\s*(\d+)|再做\s*(\d+)|至少\s*(\d+)/.exec(s); return group(74, 6) + p('M60 34v28M74 34v28M88 34v28', 'flow') + porta(74, 70) + turn(180, 46, 26) + t(180, 51, k ? '×' + (k[1] || k[2] || k[3]) : '↻', 16, 'v') + (m ? t(180, 98, m[1] + ' s / ' + m[2] + ' s', 13, 'v') : ''); },
     valve: () => r(86, 34, 44, 34, 4) + r(94, 16, 28, 18, 3, 'dark') + p('M54 51h32M130 51h32M108 68v20', 'thick') + drop(108, 98, .8),
     hopper: () => p('M74 12h72l-14 34H88z', 'glass') + [[92, 24], [108, 22], [124, 25], [100, 36], [116, 36]].map(q => c(q[0], q[1], 5, 'cof')).join('') + r(84, 48, 52, 44, 5) + turn(180, 40, 20) + arrow(56, 18, 56, 50),
-    burr: () => c(78, 54, 34, 'mid') + c(78, 54, 13) + p('M78 20v20M78 68v20M44 54h20M92 54h20M54 30l14 14M102 30L88 44M54 78l14-14M102 78L88 64') + p('M136 76l48-44', 'thick') + p('M126 84l12-14 8 8-13 12z', 'act'),
+    burr: s => (/取下/.test(s) ? arrow(28, 78, 28, 26) : '') + c(78, 54, 34, 'mid') + c(78, 54, 13) + p('M78 20v20M78 68v20M44 54h20M92 54h20M54 30l14 14M102 30L88 44M54 78l14-14M102 78L88 64') + p('M136 76l48-44', 'thick') + p('M126 84l12-14 8 8-13 12z', 'act'),
     stone: () => p('M50 18h72l-14 40H64z', 'glass') + [[70, 30], [88, 28], [104, 32]].map(q => c(q[0], q[1], 5, 'cof')).join('') + p('M78 44l10-5 9 6-3 8h-13z', 'red') + arrow(130, 50, 172, 28) + bad(190, 24),
     pump: () => r(60, 38, 70, 36, 8) + r(130, 48, 20, 16, 3, 'mid') + p('M40 56h20M150 56h26', 'thick') + p('M72 28q8-8 16 0t16 0 16 0M72 84q8 8 16 0t16 0 16 0', 'go'),
     ear: () => p('M66 34H52V62H66L88 80V16z', 'b') + p('M102 34q10 14 0 28M116 26q18 22 0 44M130 18q26 30 0 60', 'go') + r(170, 36, 32, 32, 6, 'mid'),
@@ -142,15 +150,15 @@
     roadside: () => p('M0 92H240', 'th') + p('M14 102h26M60 102h26M106 102h26M152 102h26M198 102h26', 'th') + car(62, 48, 1.200) + p('M56 58l-10-5M56 66H44M176 58l10-5M176 66h12', 'litl') + p('M22 88l10-18 10 18z', 'red') + t(118, 34, 'P', 18, 'v'),
     tow: () => ground(94) + p('M20 86V54h34l14 16h20v16z') + p('M30 62h18l8 10H30z', 'glass') + wheel(42, 86, 9) + p('M88 78h30L150 30', 'thick') + p('M150 30v14') + g(134, 34, car(0, 0, .95), 1, 10) + wheel(76, 86, 9),
     gascap: () => r(44, 18, 70, 74, 10) + c(79, 55, 24, 'dark') + r(75, 34, 8, 42, 3, 'mid') + turn(79, 55, 34) + (p('M160 40l8 8M178 34v12M196 40l-8 8', 'go') + t(178, 74, 'click', 14, 'v')),
-    capseal: () => c(70, 52, 28, 'dark') + c(70, 52, 20, 'ringo') + yes(70, 94) + c(170, 52, 28, 'dark') + c(170, 52, 20, 'ringbad') + p('M184 30l-6 10M156 66l-8 6', 'w') + bad(170, 94),
+    capseal: s => (/取下油箱盖/.test(s) ? turn(70, 52, 38, -1) : /拧紧/.test(s) ? turn(70, 52, 38) : '') + c(70, 52, 28, 'dark') + c(70, 52, 20, 'ringo') + yes(70, 94) + c(170, 52, 28, 'dark') + c(170, 52, 20, 'ringbad') + p('M184 30l-6 10M156 66l-8 6', 'w') + bad(170, 94),
     obd: () => r(130, 16, 66, 74, 8, 'dark') + r(138, 26, 50, 24, 3, 'glass') + t(163, 43, 'P0…', 14) + c(150, 68, 5) + c(176, 68, 5) + p('M130 54H96', 'thick') + p('M44 38h50l-6 32H50z') + p('M56 48h26M58 58h22', 'th'),
-    dip: () => p('M34 54H150', 'thick') + c(24, 54, 10, 'act') + r(140, 44, 80, 20, 4) + r(140, 44, 50, 20, 4, 'oil') + p('M158 38v32M206 38v32') + t(158, 88, 'MIN', 11) + t(206, 88, 'MAX', 11),
+    dip: () => arrow(104, 34, 60, 34) + arrow(60, 76, 104, 76) + p('M34 54H150', 'thick') + c(24, 54, 10, 'act') + r(140, 44, 80, 20, 4) + r(140, 44, 50, 20, 4, 'oil') + p('M158 38v32M206 38v32') + t(158, 88, 'MIN', 11) + t(206, 88, 'MAX', 11),
     oiladd: s => p('M96 22h60l-20 26v22h-20V48z', 'mid') + r(98, 72, 56, 14, 4, 'dark') + p('M40 12l44 6-6 12-38 34-18-24z', 'b') + p('M82 28q20 0 34 18', 'oill') + t(196, 60, find(s, /\d+W-\d+/), 15, 'v'),
     level: s => car(60, 30, 1.200) + ground(77) + p('M96 88h48') + c(120, 88, 4, 'act') + (amount(s) ? t(120, 106, amount(s), 13, 'v') : ''),
     oilleak: () => car(56, 26, 1.250) + ground(74) + p('M76 88q16-8 40-4t26 6-30 6-36-8z', 'oil') + c(182, 78, 15, 'glass') + p('M193 89l12 12', 'thick'),
     steamhood: () => hood(120, 52, 0) + steam(70, 38) + arrow(178, 92, 216, 92) + bad(82, 14),
     fan: () => r(56, 12, 86, 82, 6) + [0, 90, 180, 270].map(a => g(99, 53, p('M0 0Q-14-14-4-32Q14-24 0 0z', 'mid'), 1, a)).join('') + c(99, 53, 6, 'dark') + turn(180, 54, 20),
-    reserve: () => tank2(74, 26, 26),
+    reserve: s => tank2(74, 26, 26) + (/拧开/.test(s) ? turn(40, 42, 20, -1) : ''),
     reservelow: () => tank2(74, 26, 50) + p('M54 62v18M47 73l7 9 7-9', 'redl'),
     reserveempty: () => tank2(74, 26, 58) + bad(103, 54),
     markok: () => tank1(26), marklow: () => tank1(44) + p('M54 56v18M47 67l7 9 7-9', 'redl'), markempty: () => tank1(58) + bad(103, 54),
@@ -183,7 +191,7 @@
     drive: () => p('M0 92H240', 'th') + car(46, 46, 1.300) + arrow(180, 60, 222, 60),
     nail: () => c(90, 52, 38, 'dark') + c(90, 52, 19) + g(132, 34, p('M0 0L-18 9', 'needle') + p('M3-6l5 11', 'thick')) + p('M150 24q8 4 6 12M160 18q12 8 9 20', 'th'),
     chock: () => ground(90) + car(46, 40, 1.450) + p('M58 90l12-16v16zM98 90L86 76v14z', 'act') + man(212, 48) + arrow(184, 26, 224, 26),
-    loosen: () => ground(96) + c(92, 54, 42, 'dark') + c(92, 54, 25) + [0, 72, 144, 216, 288].map(a => g(92, 54, c(0, -14, 4, 'mid'), 1, a)).join('') + p('M92 40L172 24', 'thick') + p('M182 74V40M174 49l8-9 8 9', 'go'),
+    loosen: () => ground(96) + c(92, 54, 42, 'dark') + c(92, 54, 25) + [0, 72, 144, 216, 288].map(a => g(92, 54, c(0, -14, 4, 'mid'), 1, a)).join('') + p('M92 40L172 24', 'thick') + way('M182 74V40M174 49l8-9 8 9'),
     jack: () => ground(98) + p('M20 40H200Q210 40 210 30V14') + c(62, 58, 27, 'dark') + c(62, 58, 13) + p('M122 90h56l-28-24zM122 90l28-24 28 24') + r(140, 46, 20, 18, 2, 'act') + arrow(196, 86, 196, 54) + p('M44 92h36', 'go'),
     swap: () => c(60, 54, 36, 'dark') + c(60, 54, 20) + p('M34 86h52', 'thick') + arrow(104, 54, 138, 54) + c(182, 54, 34, 'dark') + c(182, 54, 20, 'lit') + [0, 72, 144, 216, 288].map(a => g(182, 54, c(0, -12, 3, 'dark'), 1, a)).join('') + bad(60, 100) + yes(182, 100),
     star: s => c(76, 54, 44) + [[0, 1], [144, 2], [288, 3], [72, 4], [216, 5]].map(q => { const a = (q[0] - 90) * Math.PI / 180; return num(76 + 28 * Math.cos(a), 54 + 28 * Math.sin(a), q[1]); }).join('') + turn(180, 40, 18) + (find(s, /\d+(?= N·m)/) ? t(180, 84, find(s, /\d+(?= N·m)/) + ' N·m', 15, 'v') : ''),
@@ -209,12 +217,12 @@
     belt: () => man(80, 28) + p('M70 46L96 82M66 66h32', 'redl') + c(168, 50, 28, 'red') + c(161, 42, 6) + p('M157 50q14 2 10 16h14', 'w') + p('M200 50h10', 'litl'),
     recall: () => car(28, 30, 1.200) + r(152, 18, 56, 74, 5) + p('M162 36h36M162 50h36M162 64h22', 'th') + c(196, 82, 13, 'act') + t(196, 88, '!', 16, 'inv'),
     keycup: () => p('M36 40h64l-8 58H44z') + g(46, 12, key(0, 0), .8) + arrow(20, 14, 44, 34) + c(180, 56, 30, 'mid') + r(174, 32, 12, 48, 6, 'dark') + t(140, 52, '0', 14) + t(222, 52, '2', 14),
-    startknob: () => p('M34 10L52 44', 'thick') + r(28, 44, 52, 18, 4, 'dark') + arrow(94, 16, 70, 38) + c(162, 60, 30, 'mid') + r(155, 36, 14, 48, 7, 'dark') + p('M130 26a46 46 0 0 1 64 0M194 12v14h-14', 'go') + num(54, 80, 1) + num(116, 66, 2),
+    startknob: () => p('M34 10L52 44', 'thick') + r(28, 44, 52, 18, 4, 'dark') + arrow(94, 16, 70, 38) + c(162, 60, 30, 'mid') + r(155, 36, 14, 48, 7, 'dark') + way('M130 26a46 46 0 0 1 64 0M194 12v14h-14') + num(54, 80, 1) + num(116, 66, 2),
     keyreader: () => p('M36 40h64l-8 58H44z') + g(46, 12, key(0, 0), .8) + arrow(20, 14, 44, 34) + c(176, 60, 28, 'mid') + r(169, 38, 14, 44, 7, 'dark') + p('M146 28a44 44 0 0 1 60 0M206 14v14h-14', 'go'),
-    startdial: () => c(120, 60, 34, 'mid') + r(112, 34, 16, 52, 8, 'dark') + t(62, 60, '0', 16) + t(178, 60, '2', 16) + p('M84 26a50 50 0 0 1 72 0M156 10v16h-16', 'go'),
+    startdial: () => c(120, 60, 34, 'mid') + r(112, 34, 16, 52, 8, 'dark') + t(62, 60, '0', 16) + t(178, 60, '2', 16) + way('M84 26a50 50 0 0 1 72 0M156 10v16h-16'),
     ignition: () => c(120, 52, 34, 'dark') + t(120, 50, 'START', 13, 'inv') + t(120, 65, 'STOP', 13, 'inv') + p('M172 52a52 52 0 1 0-16 38M172 38v15h-15', 'go'),
     wiperclean: () => p('M20 90Q120 50 220 90', 'thick') + p('M44 74L150 30', 'thick') + cloth(130, 28) + p('M58 48l22-10', 'go'),
-    wiperup: () => p('M20 96Q120 76 220 96', 'thick') + p('M60 88L92 18', 'thick') + p('M80 14L132 34', 'thick') + p('M150 88Q168 60 158 32M148 40l10-9 8 11', 'go'),
+    wiperup: () => p('M20 96Q120 76 220 96', 'thick') + p('M60 88L92 18', 'thick') + p('M80 14L132 34', 'thick') + way('M150 88Q168 60 158 32M148 40l10-9 8 11'),
     wiperswap: () => p('M44 20L112 56', 'thick') + p('M112 56q12 4 8 14t-14 4', 'l') + r(74, 74, 118, 9, 3, 'dark') + r(118, 60, 28, 14, 3, 'act') + arrow(170, 60, 206, 60) + p('M74 86H192', 'th'),
     wiperfit: () => p('M44 20L118 54', 'thick') + r(74, 70, 118, 9, 3, 'dark') + r(112, 54, 28, 16, 3, 'act') + arrow(210, 62, 150, 62) + t(180, 44, 'click', 14, 'v'),
     wiperban: () => p('M24 94Q120 74 216 94', 'thick') + p('M70 86L110 18', 'thick') + p('M124 24Q150 40 144 74M136 66l8 9 7-10', 'warnl') + p('M140 82l-10-10M150 82l8-14M146 80l2-14', 'l') + ban(190, 38, 20),
@@ -238,15 +246,17 @@
     behind: () => r(34, 22, 104, 54, 10) + r(46, 30, 80, 18, 4, 'glass') + r(38, 54, 18, 12, 2, 'red') + r(116, 54, 18, 12, 2, 'lit') + wheel(54, 82, 10) + wheel(118, 82, 10) + man(194, 36) + arrow(178, 50, 146, 56),
     nodrive: () => p('M0 94H240', 'th') + car(50, 44, 1.300, 'mid') + ban(120, 54, 42),
     fusebox: () => r(50, 12, 140, 86, 6, 'dark') + Array.from({ length: 12 }, (_, i) => r(62 + i % 6 * 20, 24 + (i / 6 | 0) * 34, 14, 24, 2, ['red', 'act', 'lit', 'b'][i % 4])).join('') + p('M122 58h14v24h-14z', 'ringo'),
-    fuse: () => [44, 144].map((x, i) => r(x, 18, 52, 40, 5, 'glass') + p(`M${x + 12} 58v28M${x + 40} 58v28`, 'thick') + p(i ? `M${x + 12} 56V38h8M${x + 40} 56V38h-8` : `M${x + 12} 56V40q14-14 28 0v16`, 'l')).join('') + yes(70, 98) + bad(170, 98),
-    fusesame: () => [36, 148].map(x => r(x, 24, 52, 40, 5, 'act') + t(x + 26, 50, '15', 18, 'inv') + p(`M${x + 12} 64v22M${x + 40} 64v22`, 'thick')).join('') + p('M108 44h20M108 54h20', 'go'),
+    fuse: () => arrow(120, 84, 120, 30) + [44, 144].map((x, i) => r(x, 18, 52, 40, 5, 'glass') + p(`M${x + 12} 58v28M${x + 40} 58v28`, 'thick') + p(i ? `M${x + 12} 56V38h8M${x + 40} 56V38h-8` : `M${x + 12} 56V40q14-14 28 0v16`, 'l')).join('') + yes(70, 98) + bad(170, 98),
+    fusesame: () => arrow(20, 78, 20, 26) + arrow(220, 26, 220, 78) + [36, 148].map(x => r(x, 24, 52, 40, 5, 'act') + t(x + 26, 50, '15', 18, 'inv') + p(`M${x + 12} 64v22M${x + 40} 64v22`, 'thick')).join('') + p('M108 44h20M108 54h20', 'go'),
     allout: () => c(66, 50, 26, 'dark') + t(66, 55, 'OFF', 14, 'inv') + lamp(136, 50, 0) + lamp(176, 50, 0) + p('M122 36l68 28', 'warnl'),
     keyblade: () => key(60, 14) + p('M77 70V100M77 84h8M77 92h6', 'thick') + arrow(110, 70, 110, 98) + r(152, 34, 58, 26, 8) + c(200, 47, 5, 'dark') + p('M118 54h22', 'go'),
-    keyopen: () => g(70, 54, key(-17, -28), 1, -14) + g(150, 54, r(-17, -28, 34, 56, 12) + c(0, 0, 12, 'mid') + t(0, 5, '+', 15), 1, 14) + p('M98 100L112 66', 'needle') + p('M108 14v18', 'go'),
+    keyopen: s => (/逆时针/.test(s) ? turn(150, 54, 24, -1) : '') + g(70, 54, key(-17, -28), 1, -14) + g(150, 54, r(-17, -28, 34, 56, 12) + c(0, 0, 12, 'mid') + t(0, 5, '+', 15), 1, 14) + p('M98 100L112 66', 'needle') + arrow(98, 24, 74, 10) + arrow(122, 24, 146, 10),
     coin: s => c(94, 52, 32, 'mid') + t(94, 48, '+', 24) + t(94, 68, find(s, /CR\d{4}/), 13) + p('M150 28h52v50h-52z') + c(176, 53, 17, 'glass') + arrow(130, 52, 152, 52),
     child: () => c(66, 50, 20, 'mid') + t(66, 57, '+', 20) + c(160, 40, 14) + p('M138 88q0-32 22-32t22 32z') + ban(66, 50, 32) + p('M112 14V96', 'thick'),
-    shiftrel: () => r(50, 30, 90, 60, 8) + p('M94 58V20', 'thick') + c(94, 16, 9, 'dark') + r(112, 40, 16, 12, 2, 'act') + p('M176 14L126 44', 'needle') + p('M176 14l12-7', 'thick'),
+    shiftrel: s => (/撬/.test(s) ? arrow(150, 64, 150, 32) : arrow(120, 8, 120, 36)) + r(50, 30, 90, 60, 8) + p('M94 58V20', 'thick') + c(94, 16, 9, 'dark') + r(112, 40, 16, 12, 2, 'act') + p('M176 14L126 44', 'needle') + p('M176 14l12-7', 'thick'),
     ac: () => c(60, 52, 30) + t(60, 58, 'A/C', 16, 'v') + p('M150 18v68M120 35l60 34M180 35l-60 34', 'flow') + arrow(204, 26, 204, 76),
+    // The cover goes back up into place, then air
+    putback: () => r(30, 14, 90, 30, 4, 'mid') + r(38, 56, 74, 26, 4) + arrow(132, 84, 132, 34) + p('M156 40q10-8 20 0t20 0M156 56q10-8 20 0t20 0', 'flow'),
     vent: () => r(40, 26, 70, 52, 6) + p('M50 38h50M50 50h50M50 62h50') + p('M122 38q12-8 24 0t24 0M122 52q12-8 24 0t24 0M122 66q12-8 24 0t24 0', 'go'),
     grille: () => r(40, 16, 116, 76, 6) + p(Array.from({ length: 8 }, (_, i) => `M${54 + i * 13} 24v60`).join(''), 'th') + p('M68 40q16-14 26 2-12 14-26-2zM108 62q16-14 26 2-12 14-26-2z', 'leaf') + arrow(166, 54, 208, 54),
     glove: () => p('M30 20H210V48H30z') + p('M60 48H180L170 88H70z') + r(112, 56, 16, 6, 2, 'dark') + arrow(198, 58, 198, 94),
@@ -281,7 +291,7 @@
     range: () => r(46, 36, 100, 40, 8) + r(146, 48, 8, 16, 2, 'dark') + r(52, 42, 44, 28, 4, 'ok') + p('M192 20v64M166 36l52 32M218 36l-52 32', 'flow'),
     app: () => phone(60, 26) + p('M70 50h12M70 58h12', 'go') + arrow(100, 54, 130, 54) + person(170, 34),
     card: () => r(48, 34, 74, 46, 6, 'dark') + p('M58 48h22', 'w') + p('M134 40q10 16 0 32M146 34q14 22 0 44', 'go') + r(172, 14, 18, 82, 4, 'mid'),
-    frunk: () => hood(110, 58, 1) + r(62, 46, 34, 18, 3, 'act'),
+    frunk: () => arrow(30, 52, 30, 16) + hood(110, 58, 1) + r(62, 46, 34, 18, 3, 'act'),
     crash: () => ground(92) + p('M20 42H176V54H20z', 'dark') + p('M92 92l16-26 10 10 10-14 12 30z', 'mid') + p('M100 60l-10-8M116 58v-12M134 60l10-8', 'warnl') + man(212, 48),
     outside: () => ground(94) + car(20, 52, 1) + man(182, 48) + arrow(126, 66, 156, 66) + p('M196 14h30v34h-30z', 'th') + bad(212, 58),
     sealant: () => c(74, 52, 36, 'dark') + c(74, 52, 18) + p('M110 52h24', 'thick') + r(134, 34, 60, 42, 6) + gauge(154, 54, 11, 20) + bottle(196, 28),
@@ -295,7 +305,7 @@
     ['coffee', 'beanbag', /^买袋子上/, /^beans$/], ['coffee', 'beanjar', /^一次只买/, /^beans$/], ['coffee', 'dose', /^每次称/, /^beans$/], ['coffee', 'finer', /^同一袋/, /^beans$/], ['coffee', 'note', /^换了一袋/, /^beans$/], ['coffee', 'burr', /^新鲜豆子/, /^beans$/],
     ['coffee', 'flush', /^先放一杯/, /^store$/], ['coffee', 'off', /^关机，拔掉/, /^store$/], ['coffee', 'tray', /^倒空水箱/, /^store$/], ['coffee', 'nofreeze', /^直立放/, /^store$/], ['coffee', 'tank', /^再用时/, /^store$/],
     ['coffee', 'warm', /^预热机器/, /^dial$/], ['coffee', 'dose', /^用双份粉碗/, /^dial$/], ['coffee', 'tamp', /^把粉铺平/, /^dial$/], ['coffee', 'shottime', /^按开始的同时/, /^dial$/], ['coffee', 'finer', /^看时间：25/, /^dial$/], ['coffee', 'tbitter', /^时间对了再尝/, /^dial$/], ['coffee', 'groupbrush', /^不装手柄，放水几秒/, /^cupgrounds$/], ['coffee', 'cloth', /^擦净粉碗边缘/, /^cupgrounds$/], ['coffee', 'dose', /^粉放少一点/, /^cupgrounds$/], ['coffee', 'holes', /^把粉碗对着灯/, /^cupgrounds$/], ['coffee', 'coarser', /^还有渣，研磨/, /^cupgrounds$/], ['coffee', 'milk', /^奶缸倒冷牛奶/, /^froth$/], ['coffee', 'milktip', /^喷嘴刚好没入/, /^froth$/], ['coffee', 'milkspin', /^奶涨起来/, /^froth$/], ['coffee', 'milkhot', /^缸底烫手/, /^froth$/], ['coffee', 'milktap', /^在桌上轻敲/, /^froth$/], ['coffee', 'cloth', /^立刻用湿布/, /^froth$/], ['coffee', 'off', /^关机拔电，倒掉/, /^water$/], ['coffee', 'tankwipe', /^用温水加洗洁精/, /^water$/], ['coffee', 'tankfilter', /^滤芯到期/, /^water$/], ['coffee', 'water', /^用过滤后的/, /^water$/], ['coffee', 'rinse', /^不装咖啡放掉/, /^water$/], ['coffee', 'tank', /^以后每天换新水/, /^water$/],
-    ['coffee', 'pry', /^用竹签清掉/, /seal/], ['coffee', 'soapwash', /温肥皂水/, /seal/], ['coffee', 'worn', /取出旧密封圈/, /seal/], ['coffee', 'gasket', /^装回分水网/, /seal/], ['coffee', 'atwand', /^热水棒在滴/, /wanddrip/], ['coffee', 'purge', /让热水全部流完/, /wanddrip/],
+    ['coffee', 'pry', /^用竹签清掉/, /seal/], ['coffee', 'soapwash', /温肥皂水/, /seal/], ['coffee', 'worn', /取出旧密封圈/, /seal/], ['coffee', 'gasket', /^装回分水网/, /seal/], ['coffee', 'atwand', /^热水棒在滴/, /wanddrip/], ['coffee', 'knob', /让热水全部流完/, /wanddrip/],
     // --- never show the thing the words forbid
     ['coffee', 'badsocket', /不要换到没有漏电/], ['car', 'tow', /^漏水、风扇不转/], ['car', 'nocold', /不要用最冷/], ['car', 'fumes', /持续有汽油味/], ['coffee', 'attach', /必须配专用的喷嘴配件/],
     ['car', 'nightglare', /^正在开车/, /glare/], ['car', 'glassin', /玻璃内侧/, /glare/], ['car', 'glassout', /洗外侧/, /glare/], ['car', 'glasswater', /清水怎么流/, /glare/], ['car', 'glasspolish', /去油膜膏/, /glare/], ['car', 'glasspits', /麻点/, /glare/],
@@ -305,7 +315,7 @@
     // --- hybrids and electric cars with a start button
     ['car', 'nohv', /^不要碰橙色线缆/], ['car', 'readylamp', /^出现 READY|看仪表有没有 READY/], ['car', 'keyslot', /钥匙放进/, /nostart|key/], ['car', 'fobstart', /用钥匙.{0,6}碰一下启动键|直接用钥匙去按启动键/], ['car', 'keyopen', /^换电池：取出机械钥匙/, /key/], ['car', 'charge', /^高压电池快没电了/, /nostart/],
     ['car', 'chargelook', /看充电口和插头里/, /charging/], ['car', 'replug', /^蓝色闪烁：拔下|故障灯亮着，就拔掉/, /charging/], ['car', 'charge', /^对正后用力插|^换一个充电桩/, /charging/], ['car', 'screen', /定时充电：|^在等定时：到仪表/, /charging/],
-    ['car', 'jumpred', /^红线：取下前备箱/, /jump/], ['car', 'nail', /钉子先不要拔/], ['car', 'markok', /从壶身外面看|两个冷却液壶/, /coolantlow/], ['car', 'spray', /^装回去，推到卡住/, /wipers/],
+    ['car', 'jumpred', /^红线：取下前备箱/, /jump/], ['car', 'nail', /钉子先不要拔/], ['car', 'markok', /从壶身外面看|两个冷却液壶/, /coolantlow/], ['car', 'wiperfit', /^装回去，推到卡住/, /wipers/],
     ['car', 'shut', /放低引擎盖|前边缘，确认锁住/, /hoodopen/], ['car', 'lever', /开盖拉手，引擎盖会弹开/, /hoodopen/], ['car', 'lift', /^抬起引擎盖|用支撑杆撑住|走到车头，抬起/, /hoodopen/], ['car', 'gear', /^拔掉充电枪，关闭车辆。打开副驾驶/, /cabinfilter/],
     ['car', 'app', /提示并拍下来/, /hvinfo/], ['car', 'drip', /车底漏出液体/, /hvinfo/], ['car', 'drive', /每隔几个月也要开/, /hvinfo/], ['car', 'wheels', /嗡声越大/, /enginenoise/], ['car', 'lightswitch', /^关闭车辆再启动/, /headlight/],
     ['car', 'acoff', /^关窗，车速/, /range/], ['car', 'charge', /一直插着充电|给高压电池保温/, /range/], ['car', 'screen', /EV 页面|能耗页面|Energy Usage/, /range/],
@@ -357,7 +367,7 @@
     // key and shifter
     ['car', 'keyblade', /机械钥匙打开/], ['car', 'keyopen', /撬开外壳/], ['car', 'coin', /CR\d|新电池：/], ['car', 'child', /误吞/], ['car', 'shiftrel', /解锁(钮|孔|)|撬开|插进孔/, /shift/], ['car', 'batttest', /电瓶|没有电/], ['car', 'call', /经销商/, /key|shift/],
     // air
-    ['car', 'ac', /温度调到最低|A\/C，它/], ['car', 'defrost', /除雾/], ['car', 'fresh', /内循环|外部空气|开窗/], ['car', 'mats', /脚垫/], ['car', 'grille', /散热网/], ['car', 'call', /技师|经销商检查和/], ['car', 'vent', /风量/, /acwarm|cabinfilter/], ['car', 'up', /方向装入|“UP”|箭头|方向和旧/, /cabinfilter/], ['car', 'vent', /开风试/], ['car', 'glovefilter', /滤芯/, /cabinfilter/], ['car', 'glove', /手套箱|面板|座椅/, /cabinfilter/],
+    ['car', 'ac', /温度调到最低|A\/C，它/], ['car', 'defrost', /除雾/], ['car', 'fresh', /内循环|外部空气|开窗/], ['car', 'mats', /脚垫/], ['car', 'grille', /散热网/], ['car', 'call', /技师|经销商检查和/], ['car', 'vent', /风量/, /acwarm|cabinfilter/], ['car', 'up', /方向装入|“UP”|箭头|方向和旧/, /cabinfilter/], ['car', 'putback', /^(装回|全部装回)/, /cabinfilter/], ['car', 'vent', /开风试/], ['car', 'glovefilter', /滤芯/, /cabinfilter/], ['car', 'glove', /手套箱|面板|座椅/, /cabinfilter/],
     ['car', 'boxwipe', /擦净盒子/], ['car', 'filters', /换新的|不要用水洗|同型号的。湿/, /airfilter/, 0], ['car', 'boxshut', /装入|装回/, /airfilter/], ['car', 'obd', /读码器/], ['car', 'airbox', /滤芯|卡箍/, /airfilter/],
     // leaks, hood
     ['car', 'sheet', /纸板/], ['car', 'puddle', /清水|液体|油液/, /leaks/], ['car', 'gear', /挂 P/, /hoodopen/], ['car', 'lever', /引擎盖开关/], ['car', 'latch', /第二道锁扣/], ['car', 'shut', /再放下引擎盖/], ['car', 'lift', /向上提/],
@@ -399,14 +409,14 @@
   D.armdown = () => p('M20 96Q120 76 220 96', 'thick') + p('M80 86L96 20', 'th') + p('M80 86L156 80', 'thick') + arrow(112, 26, 146, 66) + yes(196, 60);
   const flame = (x, y, z = 1) => g(x, y, p('M0 26C-16 26-17 8-7 0Q-6 8-1 9Q-6-6 7-16Q5-4 13 4C21 14 14 26 0 26z', 'red') + p('M1 26q-8-3-4-11 2 3 4 3 0-5 3-8 7 9 3 14-2 2-6 2z', 'lit'), z);
   D.burnplug = () => p('M20 78H96', 'cable') + p('M30 64q-5-7 0-12t0-11M48 64q-5-7 0-12t0-11M66 64q-5-7 0-12t0-11', 'redl') + r(96, 64, 38, 28, 6, 'dark') + p('M134 72h14M134 84h14') + flame(114, 36, 1.15) + p('M196 22L178 52H192L184 84L212 44H197L204 22z', 'lit');
-  D.plugfine = () => wall(150, 28) + plug(82, 43) + yes(214, 40);
+  D.plugfine = s => (/插/.test(s) && !/吗？/.test(s) ? arrow(100, 82, 140, 82) : '') + wall(150, 28) + plug(82, 43) + yes(214, 40);
   D.testlamp = () => wall(36, 28) + p('M76 52C100 52 98 86 128 86H168', 'cable') + r(146, 80, 50, 8, 3, 'dark') + p('M171 80V46', 'thick') + p('M152 46L162 20H180L190 46z', 'lit') + p('M144 30l-8-4M198 30l8-4M171 12V5', 'litl');
   D.heatup = s => c(78, 50, 26) + p('M78 34v16l11 7') + t(78, 95, amount(s), 13) + p('M144 24q0-7 7-7t7 7v38a13 13 0 1 1-14 0z') + c(151, 72, 9, 'red') + r(148, 34, 6, 36, 3, 'red') + arrow(180, 76, 180, 30);
   D.hotrun = () => group(74, 12) + p('M70 38v18M78 38v18', 'cool') + cup(74, 62) + steam(114, 54) + steam(128, 54) + ban(184, 50, 30) + p('M176 66V44q0-5 4-5t4 5v10l10 3q4 2 3 7l-2 8h-14z', 'b');
   D.badsocket = () => wall(100, 26) + ban(120, 50, 40) + p('M22 50h40', 'thick') + r(58, 41, 20, 18, 4, 'dark') + man(200, 34) + wrench(222, 46, 20, .5);
   D.nocold = () => p('M42 88Q48 30 106 26T170 88z', 'glass') + p('M70 86V50M100 86V44M130 86V50M62 58l8-9 8 9M92 52l8-9 8 9M122 58l8-9 8 9', 'flow') + ban(104, 58, 44) + p('M204 28v48M184 40l40 24M224 40l-40 24', 'flow');
   D.attach = () => porta(66, 34) + r(50, 78, 32, 14, 4, 'act') + p('M62 92v8M70 92v8') + arrow(100, 88, 100, 60) + yes(180, 54);
-  D.stalk = s => c(62, 54, 34) + c(62, 54, 9, 'dark') + p('M96 50L166 34', 'thick') + r(160, 24, 26, 14, 4, 'dark') + t(150, 78, /MIST/.test(s) ? 'MIST' : amount(s), 16, 'v');
+  D.stalk = s => (/往上推/.test(s) ? arrow(208, 56, 208, 16) : /压到最低/.test(s) ? arrow(208, 16, 208, 56) : '') + c(62, 54, 34) + c(62, 54, 9, 'dark') + p('M96 50L166 34', 'thick') + r(160, 24, 26, 14, 4, 'dark') + t(150, 78, /MIST/.test(s) ? 'MIST' : amount(s), 16, 'v');
   D.brakeoff = () => c(62, 54, 28) + t(62, 63, 'P', 25) + p('M110 88h84') + p('M122 86L186 72', 'thick') + p('M122 86L168 32', 'th') + arrow(192, 28, 206, 64) + yes(62, 98);
   D.nolock = () => group(92, 14) + porta(92, 42) + p('M58 60l-12 10M62 72l-6 14M128 72l6 14', 'warnl') + steam(146, 40) + ban(92, 54, 44);
   D.switch = () => machine(40, 12) + r(150, 24, 44, 62, 8, 'dark') + r(157, 31, 30, 24, 4, 'act') + p('M172 37v12', 'w') + c(172, 70, 6, 'ring') + arrow(222, 43, 198, 43);
@@ -437,9 +447,10 @@
   D.tankfilter = () => tankBox(46, 20, 26) + r(64, 56, 22, 30, 4, 'mid') + arrow(120, 56, 148, 56) + r(162, 36, 28, 40, 5, 'act') + yes(206, 32);
   const first = s => s.split('。')[0];
   function pick(s, id, cat) { for (const [k, name, re, ids, head] of R) if (k === cat && (!ids || ids.test(id)) && re.test(head ? first(s) : s)) return name; return ''; }
-  const draw = (name, s) => D[name] ? `<svg viewBox="0 0 240 110" aria-hidden="true">${D[name](s || '')}</svg>` : '';
+  // s is the Chinese text of the step, id the model: some drawings change with them.
+  const draw = (name, s, id) => D[name] ? `<svg viewBox="0 0 240 110" aria-hidden="true">${D[name](s || '', id)}</svg>` : '';
   // The shapes, for the drawings in looks.js.
-  const H = { p, c, r, t, g, arrow, turn, yes, bad, clock, drop, steam, wave, wheel, car, cup, tankBox, cloth, lamp, plug, wall, gauge, bottle, filter };
+  const H = { p, c, r, t, g, way, arrow, turn, yes, bad, clock, drop, steam, wave, wheel, car, cup, tankBox, cloth, lamp, plug, wall, gauge, bottle, filter };
   const api = { D, R, H, pick, draw };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasPics = api;
 })(typeof self !== 'undefined' ? self : this);
