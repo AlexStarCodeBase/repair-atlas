@@ -69,7 +69,7 @@
     autorefill: () => tankBox(38, 20, 14) + arrow(110, 28, 110, 80) + drop(158, 40, 1.300) + drop(188, 60, 1.300) + drop(158, 80, 1.300),
     autofloat: () => tray(38, 62, 1) + r(68, 34, 8, 26, 2, 'red') + arrow(92, 56, 92, 28) + arrow(134, 50, 160, 50) + g(174, 40, tray(0, 0, 0), .7, 24),
     autocold: () => body(30, 12) + p('M146 20q0-7 8-7t8 7v44a15 15 0 1 1-16 0z') + c(154, 76, 10, 'water') + arrow(188, 82, 188, 30),
-    autocool: s => body(30, 12) + p('M36 -2q4-4 0-8', 'th') + X.H.clock(176, 46, (/(\d+) 分钟/.exec(s) || ['', ''])[1] && /(\d+) 分钟/.exec(s)[1] + ' min', 28),
+    autocool: s => body(30, 12) + X.H.steam(116, 36) + X.H.clock(176, 46, (/(\d+) 分钟/.exec(s) || ['', ''])[1] && /(\d+) 分钟/.exec(s)[1] + ' min', 28),
     autofinish: () => p('M40 54a34 34 0 1 0 12-26M52 12v18h18', 'go') + yes(74, 54) + mug(170, 50, 'water') + drop(170, 28, .9)
   });
   D.autodrip = () => [40, 120, 200].map((x, i) => r(x - 18, 12, 36, 14, 4, 'mid') + (i ? cup(x, 72) : mug(x, 72)) + (i === 0 ? p(`M${x - 4} 26v44M${x + 4} 26v44`, 'oill') : i === 1 ? drop(x, 46, .7, 'cof') : bad(x, 48))).join('');
