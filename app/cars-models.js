@@ -1,6 +1,6 @@
 // Car models: specs and model-specific steps, in our own words, from the linked manuals. null = the sources we read do not say.
 (function (root) {
-  const A = typeof module !== 'undefined' ? require('./cars-road.js') : root.CarAtlas, { KB, PARTS, GAS, EV } = A;
+  const A = typeof module !== 'undefined' ? require('./cars-keep.js') : root.CarAtlas, { KB, PARTS, GAS, EV } = A;
   const both = s => [s, s], nm = (n, lb) => [n + ' N·m（' + lb + ' lb·ft）', lb + ' lb·ft (' + n + ' N·m)'], min = (n, zh, en) => [(zh || '约') + ' ' + n + ' 分钟', (en || 'about') + ' ' + n + ' minutes'];
   const E = (id, src, zh, en, more) => Object.assign({ id, src, zh, en }, more);
 
@@ -25,7 +25,7 @@
   const toyCabin = (k, zh, en) => E('cabinfilter', [k], ['出风小或有异味：换空调滤芯', '滤芯在手套箱后面，不需要专用工具。', zh], ['Weak airflow or smell: change the cabin filter', 'The filter is behind the glove box. No special tools needed.', en]);
 
   // Search words shared by the electric models.
-  const CHARGEKW = '充不进电|充电枪+没反应|插上+没反应|充不上电|充不了电|不充电|无法充电|充电+不|充电慢|充电口|充电灯|充电+灯|充电枪|充电桩|充电器|won\'t charge|not charging|doesn\'t charge|can\'t charge|charging+stop|charging+slow|slow charging|charge port|charge light|charging light|supercharger|charger|charging cable', SCREENKW = '屏幕死机|死机|黑屏|屏幕+黑|屏幕+卡|屏幕+没反应|屏幕+不亮|重启|中控屏|触摸屏|screen|frozen|freeze|touchscreen|reboot|restart+tesla|restart+rivian|laggy', HVKW = '高压电池|动力电池|电机|high voltage|high-voltage|drive unit|motor|battery health|battery degradation', RANGEKW = '续航|掉电|范围变短|里程+少|里程+短|电量+掉|电+掉得快|耗电|费电|range|losing charge|loses charge|battery+drain|drains fast|phantom drain|vampire drain';
+  const CHARGEKW = '充电速度+慢|家里+充不进|家里+不能充|won\'t charge at home|will not charge at home|home charger+not working|充电+很慢|charges slowly|充不进电|充电枪+没反应|插上+没反应|充不上电|充不了电|不充电|无法充电|充电+不|充电慢|充电口|充电灯|充电+灯|充电枪|充电桩|充电器|won\'t charge|not charging|doesn\'t charge|can\'t charge|charging+stop|charging+slow|slow charging|charge port|charge light|charging light|supercharger|charger|charging cable', SCREENKW = '屏幕死机|死机|黑屏|屏幕+黑|屏幕+卡|屏幕+没反应|屏幕+不亮|重启|中控屏|触摸屏|screen|frozen|freeze|touchscreen|reboot|restart+tesla|restart+rivian|laggy', HVKW = '高压电池|动力电池|电机|high voltage|high-voltage|drive unit|motor|battery health|battery degradation', RANGEKW = '续航|掉电|范围变短|里程+少|里程+短|电量+掉|电+掉得快|耗电|费电|range|losing charge|loses charge|battery+drain|drains fast|phantom drain|vampire drain';
   const rangeKb = (src, habits, screen, parked) => E('range', src, ['续航掉得快', '先看是开车时掉得快，还是停着时掉得快。天冷时续航变短是正常的。', ['屏幕上有红色或黄色的故障提示，就先联系厂家。', '停车 3 小时后量四个轮胎，充到门框标签的数值。胎压低更费电。', habits[0], screen[0], parked[0], '记下电量，停一晚再看。还是掉得很快，联系厂家检查。']],
     ['Range drops faster than expected', 'First see whether it drops while driving or while parked. Less range in the cold is normal.', ['With a red or yellow fault message on the screen, contact the maker first.', 'After 3 hours parked, measure all four tires and fill them to the door label. Low tires use more power.', habits[1], screen[1], parked[1], 'Note the charge level, leave the car overnight and look again. If it still drops fast, have the maker check it.']], { parts: ['hv', 'tire', 'charge', 'dash'], kw: RANGEKW });
   // Jump-start entry. o: red/black/run/off/last are [zh, en] and replace the common wording where a maker differs.
