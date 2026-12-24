@@ -372,7 +372,7 @@
     // oil
     ['car', 'oilleak', /经常需要补油/], ['car', 'tow', /补油后仍亮/], ['car', 'oiladd', /就补|加入/, /oil/], ['car', 'level', /平地/], ['car', 'dip', /油尺|再量/], ['car', 'dip', /查(一下)?机油/],
     // dash and lamps
-    ['car', 'gear', /挡位|踩住刹车(再|换)|再换挡|换挡按钮|挂 P$|挂 P。/, /nostart|shift|screen/], ['car', 'fobstart', /贴近启动|钥匙贴近|顶住启动键/], ['car', 'halves', /车内灯和大灯/], ['car', 'fuelgauge', /油表/], ['car', 'acoff', /关掉空调/, /battlight/], ['car', 'battlamp', /熄火后可能|不要随意熄火/], ['car', 'call', /联系维修人员|联系经销商|^让|叫道路救援|叫救援|联系道路救援/],
+    ['car', 'gear', /挡位|踩住刹车(再|换)|再换挡|换挡按钮|挂 P$|挂 P。/, /nostart|shift|screen/], ['car', 'fobstart', /贴近启动|钥匙贴近|顶住启动键/], ['car', 'halves', /车内灯和大灯/], ['car', 'fuelgauge', /油表/], ['car', 'acoff', /关掉空调/, /battlight/], ['car', 'app', /^停好后拍下灯/, /battlight/], ['car', 'battlamp', /也不要关掉电源/, /battlight/], ['car', 'battlamp', /熄火后可能|不要随意熄火/], ['car', 'call', /联系维修人员|联系经销商|^让|叫道路救援|叫救援|联系道路救援/],
     ['car', 'warnlamp', /^灯(在闪|仍|还)|ABS|开几天灯才|就绪灯/], ['car', 'gascap', /拧到听见|拧紧/, /mil|gascap/], ['car', 'call', /不要自己插读码器/, /mil/], ['car', 'drive', /^灯常亮而车/, /mil/], ['car', 'obd', /故障码|读码器|OBD/], ['car', 'capseal', /密封圈/], ['car', 'gascap', /油箱盖/],
     ['car', 'brakeoff', /驻车制动.{0,6}松开/, /brakelight/], ['car', 'handbrake', /驻车制动/, /brakelight|shift/], ['car', 'softpedal', /踩踏板/], ['car', 'fluid', /制动液/, /brakelight/], ['car', 'belt', /安全带/], ['car', 'recall', /召回/], ['car', 'ignition', /重新启动/],
     // brakes, noise
