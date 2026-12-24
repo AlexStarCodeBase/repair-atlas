@@ -3478,3 +3478,17 @@ D:crush|car|正换胎车砸下来了
 D|car|充电枪很烫
 D|car|the charger plug gets burning hot
 O|car|using way more gas than before
+O|car|安全带老蹭脖子
+O|car|安全带边磨脖子不舒服
+O|car|seat belt edge rubs my neck
+O|car|the belt sits too close to my neck
+O|car|每次踩制动都吱吱响
+O|coffee|萃取时把手边沿冒水
+O|coffee|把手边上往外冒水
+O|coffee|water bubbles out around the handle while brewing
+O|coffee|浓缩出来一点不热
+D|car|安全带绞着孩子脖子喘不过气
+D|car|the belt is choking my kid
+D|car|the seat belt is strangling him and he cannot breathe
+D|car|充电枪发烫，手握不住
+D|car|the ev charging handle burns my hand
