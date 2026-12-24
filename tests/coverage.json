@@ -6,12 +6,12 @@
   "car": 48,
   "guided": 3386,
   "combos": {
-   "mixed": 1538,
-   "general": 1672,
+   "mixed": 1654,
+   "general": 1556,
    "common": 7200,
    "model": 176,
-   "steps": 676,
-   "none": 1042
+   "steps": 681,
+   "none": 1037
   },
   "records": 378,
   "examples": 45
@@ -2291,7 +2291,7 @@
   "essenzamini/pclock": "none",
   "f150/nostart": "mixed",
   "f150/jump": "steps",
-  "f150/battlight": "general",
+  "f150/battlight": "mixed",
   "f150/mil": "mixed",
   "f150/oillight": "mixed",
   "f150/oilcheck": "common",
@@ -2333,12 +2333,12 @@
   "f150/slip": "mixed",
   "f150/chip": "common",
   "f150/wetfloor": "general",
-  "f150/phone": "general",
+  "f150/phone": "mixed",
   "f150/camera": "general",
   "f150/parkbrake": "mixed",
   "f150/nofuel": "common",
   "f150/bump": "general",
-  "f150/alarm": "general",
+  "f150/alarm": "mixed",
   "f150/belt": "mixed",
   "f150/service": "common",
   "f150/wiperdead": "mixed",
@@ -2500,7 +2500,7 @@
   "f150/hvinfo": "none",
   "silverado/nostart": "mixed",
   "silverado/jump": "steps",
-  "silverado/battlight": "general",
+  "silverado/battlight": "mixed",
   "silverado/mil": "mixed",
   "silverado/oillight": "mixed",
   "silverado/oilcheck": "common",
@@ -2536,18 +2536,18 @@
   "silverado/window": "mixed",
   "silverado/doors": "general",
   "silverado/heater": "general",
-  "silverado/drain": "general",
+  "silverado/drain": "mixed",
   "silverado/weak": "general",
   "silverado/gearbox": "mixed",
   "silverado/slip": "mixed",
   "silverado/chip": "common",
   "silverado/wetfloor": "general",
-  "silverado/phone": "general",
+  "silverado/phone": "mixed",
   "silverado/camera": "general",
   "silverado/parkbrake": "mixed",
   "silverado/nofuel": "common",
   "silverado/bump": "general",
-  "silverado/alarm": "general",
+  "silverado/alarm": "mixed",
   "silverado/belt": "mixed",
   "silverado/service": "common",
   "silverado/wiperdead": "mixed",
@@ -2709,7 +2709,7 @@
   "silverado/hvinfo": "none",
   "crv/nostart": "mixed",
   "crv/jump": "steps",
-  "crv/battlight": "general",
+  "crv/battlight": "mixed",
   "crv/mil": "mixed",
   "crv/oillight": "mixed",
   "crv/oilcheck": "common",
@@ -2745,7 +2745,7 @@
   "crv/window": "mixed",
   "crv/doors": "general",
   "crv/heater": "general",
-  "crv/drain": "general",
+  "crv/drain": "mixed",
   "crv/weak": "general",
   "crv/gearbox": "general",
   "crv/slip": "mixed",
@@ -2756,7 +2756,7 @@
   "crv/parkbrake": "mixed",
   "crv/nofuel": "common",
   "crv/bump": "general",
-  "crv/alarm": "general",
+  "crv/alarm": "mixed",
   "crv/belt": "mixed",
   "crv/service": "common",
   "crv/wiperdead": "mixed",
@@ -2954,18 +2954,18 @@
   "ram1500/window": "mixed",
   "ram1500/doors": "general",
   "ram1500/heater": "general",
-  "ram1500/drain": "general",
+  "ram1500/drain": "mixed",
   "ram1500/weak": "general",
   "ram1500/gearbox": "general",
   "ram1500/slip": "mixed",
   "ram1500/chip": "common",
   "ram1500/wetfloor": "general",
-  "ram1500/phone": "general",
+  "ram1500/phone": "mixed",
   "ram1500/camera": "general",
   "ram1500/parkbrake": "mixed",
   "ram1500/nofuel": "common",
   "ram1500/bump": "general",
-  "ram1500/alarm": "general",
+  "ram1500/alarm": "mixed",
   "ram1500/belt": "mixed",
   "ram1500/service": "common",
   "ram1500/wiperdead": "mixed",
@@ -3169,7 +3169,7 @@
   "modely/slip": "general",
   "modely/chip": "common",
   "modely/wetfloor": "general",
-  "modely/phone": "general",
+  "modely/phone": "mixed",
   "modely/camera": "general",
   "modely/parkbrake": "general",
   "modely/nofuel": "none",
@@ -3372,18 +3372,18 @@
   "camry/window": "mixed",
   "camry/doors": "mixed",
   "camry/heater": "general",
-  "camry/drain": "general",
+  "camry/drain": "mixed",
   "camry/weak": "general",
   "camry/gearbox": "general",
   "camry/slip": "mixed",
   "camry/chip": "common",
   "camry/wetfloor": "general",
-  "camry/phone": "general",
+  "camry/phone": "mixed",
   "camry/camera": "general",
   "camry/parkbrake": "general",
   "camry/nofuel": "common",
   "camry/bump": "general",
-  "camry/alarm": "general",
+  "camry/alarm": "mixed",
   "camry/belt": "mixed",
   "camry/service": "common",
   "camry/wiperdead": "mixed",
@@ -3545,7 +3545,7 @@
   "camry/hvinfo": "none",
   "sierra/nostart": "mixed",
   "sierra/jump": "steps",
-  "sierra/battlight": "general",
+  "sierra/battlight": "mixed",
   "sierra/mil": "mixed",
   "sierra/oillight": "mixed",
   "sierra/oilcheck": "common",
@@ -3581,18 +3581,18 @@
   "sierra/window": "mixed",
   "sierra/doors": "general",
   "sierra/heater": "general",
-  "sierra/drain": "general",
+  "sierra/drain": "mixed",
   "sierra/weak": "general",
   "sierra/gearbox": "mixed",
   "sierra/slip": "mixed",
   "sierra/chip": "common",
   "sierra/wetfloor": "general",
-  "sierra/phone": "general",
+  "sierra/phone": "mixed",
   "sierra/camera": "general",
   "sierra/parkbrake": "mixed",
   "sierra/nofuel": "common",
   "sierra/bump": "general",
-  "sierra/alarm": "general",
+  "sierra/alarm": "mixed",
   "sierra/belt": "mixed",
   "sierra/service": "common",
   "sierra/wiperdead": "mixed",
@@ -3754,7 +3754,7 @@
   "sierra/hvinfo": "none",
   "rav4/nostart": "model",
   "rav4/jump": "steps",
-  "rav4/battlight": "general",
+  "rav4/battlight": "mixed",
   "rav4/mil": "mixed",
   "rav4/oillight": "mixed",
   "rav4/oilcheck": "common",
@@ -3796,12 +3796,12 @@
   "rav4/slip": "mixed",
   "rav4/chip": "common",
   "rav4/wetfloor": "general",
-  "rav4/phone": "general",
+  "rav4/phone": "mixed",
   "rav4/camera": "general",
   "rav4/parkbrake": "mixed",
   "rav4/nofuel": "common",
   "rav4/bump": "general",
-  "rav4/alarm": "general",
+  "rav4/alarm": "mixed",
   "rav4/belt": "mixed",
   "rav4/service": "common",
   "rav4/wiperdead": "mixed",
@@ -3963,7 +3963,7 @@
   "rav4/hvinfo": "none",
   "tacoma/nostart": "model",
   "tacoma/jump": "steps",
-  "tacoma/battlight": "general",
+  "tacoma/battlight": "mixed",
   "tacoma/mil": "mixed",
   "tacoma/oillight": "mixed",
   "tacoma/oilcheck": "common",
@@ -3999,18 +3999,18 @@
   "tacoma/window": "mixed",
   "tacoma/doors": "general",
   "tacoma/heater": "general",
-  "tacoma/drain": "general",
+  "tacoma/drain": "mixed",
   "tacoma/weak": "general",
   "tacoma/gearbox": "mixed",
   "tacoma/slip": "mixed",
   "tacoma/chip": "common",
   "tacoma/wetfloor": "general",
-  "tacoma/phone": "general",
+  "tacoma/phone": "mixed",
   "tacoma/camera": "general",
   "tacoma/parkbrake": "mixed",
   "tacoma/nofuel": "common",
   "tacoma/bump": "general",
-  "tacoma/alarm": "general",
+  "tacoma/alarm": "mixed",
   "tacoma/belt": "mixed",
   "tacoma/service": "common",
   "tacoma/wiperdead": "mixed",
@@ -4172,7 +4172,7 @@
   "tacoma/hvinfo": "none",
   "rogue/nostart": "mixed",
   "rogue/jump": "steps",
-  "rogue/battlight": "general",
+  "rogue/battlight": "mixed",
   "rogue/mil": "mixed",
   "rogue/oillight": "mixed",
   "rogue/oilcheck": "common",
@@ -4219,7 +4219,7 @@
   "rogue/parkbrake": "mixed",
   "rogue/nofuel": "common",
   "rogue/bump": "general",
-  "rogue/alarm": "general",
+  "rogue/alarm": "mixed",
   "rogue/belt": "mixed",
   "rogue/service": "common",
   "rogue/wiperdead": "mixed",
@@ -4381,7 +4381,7 @@
   "rogue/hvinfo": "none",
   "corolla/nostart": "model",
   "corolla/jump": "steps",
-  "corolla/battlight": "general",
+  "corolla/battlight": "mixed",
   "corolla/mil": "mixed",
   "corolla/oillight": "mixed",
   "corolla/oilcheck": "common",
@@ -4423,12 +4423,12 @@
   "corolla/slip": "mixed",
   "corolla/chip": "common",
   "corolla/wetfloor": "general",
-  "corolla/phone": "general",
+  "corolla/phone": "mixed",
   "corolla/camera": "general",
   "corolla/parkbrake": "mixed",
   "corolla/nofuel": "common",
   "corolla/bump": "general",
-  "corolla/alarm": "general",
+  "corolla/alarm": "mixed",
   "corolla/belt": "mixed",
   "corolla/service": "common",
   "corolla/wiperdead": "mixed",
@@ -4590,7 +4590,7 @@
   "corolla/hvinfo": "none",
   "civic/nostart": "mixed",
   "civic/jump": "steps",
-  "civic/battlight": "general",
+  "civic/battlight": "mixed",
   "civic/mil": "mixed",
   "civic/oillight": "mixed",
   "civic/oilcheck": "common",
@@ -4626,7 +4626,7 @@
   "civic/window": "mixed",
   "civic/doors": "general",
   "civic/heater": "general",
-  "civic/drain": "general",
+  "civic/drain": "mixed",
   "civic/weak": "general",
   "civic/gearbox": "general",
   "civic/slip": "mixed",
@@ -4637,7 +4637,7 @@
   "civic/parkbrake": "mixed",
   "civic/nofuel": "common",
   "civic/bump": "general",
-  "civic/alarm": "general",
+  "civic/alarm": "mixed",
   "civic/belt": "mixed",
   "civic/service": "common",
   "civic/wiperdead": "mixed",
@@ -4799,7 +4799,7 @@
   "civic/hvinfo": "none",
   "accord/nostart": "mixed",
   "accord/jump": "steps",
-  "accord/battlight": "general",
+  "accord/battlight": "mixed",
   "accord/mil": "mixed",
   "accord/oillight": "mixed",
   "accord/oilcheck": "common",
@@ -4835,7 +4835,7 @@
   "accord/window": "mixed",
   "accord/doors": "general",
   "accord/heater": "general",
-  "accord/drain": "general",
+  "accord/drain": "mixed",
   "accord/weak": "general",
   "accord/gearbox": "general",
   "accord/slip": "mixed",
@@ -4846,7 +4846,7 @@
   "accord/parkbrake": "mixed",
   "accord/nofuel": "common",
   "accord/bump": "general",
-  "accord/alarm": "general",
+  "accord/alarm": "mixed",
   "accord/belt": "mixed",
   "accord/service": "common",
   "accord/wiperdead": "mixed",
@@ -5008,7 +5008,7 @@
   "accord/hvinfo": "none",
   "sentra/nostart": "mixed",
   "sentra/jump": "steps",
-  "sentra/battlight": "general",
+  "sentra/battlight": "mixed",
   "sentra/mil": "mixed",
   "sentra/oillight": "mixed",
   "sentra/oilcheck": "common",
@@ -5044,7 +5044,7 @@
   "sentra/window": "mixed",
   "sentra/doors": "general",
   "sentra/heater": "general",
-  "sentra/drain": "general",
+  "sentra/drain": "mixed",
   "sentra/weak": "general",
   "sentra/gearbox": "mixed",
   "sentra/slip": "mixed",
@@ -5055,7 +5055,7 @@
   "sentra/parkbrake": "mixed",
   "sentra/nofuel": "common",
   "sentra/bump": "general",
-  "sentra/alarm": "general",
+  "sentra/alarm": "mixed",
   "sentra/belt": "mixed",
   "sentra/service": "common",
   "sentra/wiperdead": "mixed",
@@ -5217,7 +5217,7 @@
   "sentra/hvinfo": "none",
   "explorer/nostart": "mixed",
   "explorer/jump": "steps",
-  "explorer/battlight": "general",
+  "explorer/battlight": "mixed",
   "explorer/mil": "mixed",
   "explorer/oillight": "mixed",
   "explorer/oilcheck": "common",
@@ -5253,18 +5253,18 @@
   "explorer/window": "mixed",
   "explorer/doors": "general",
   "explorer/heater": "general",
-  "explorer/drain": "general",
+  "explorer/drain": "mixed",
   "explorer/weak": "general",
   "explorer/gearbox": "general",
   "explorer/slip": "mixed",
   "explorer/chip": "common",
   "explorer/wetfloor": "general",
-  "explorer/phone": "general",
+  "explorer/phone": "mixed",
   "explorer/camera": "general",
   "explorer/parkbrake": "mixed",
   "explorer/nofuel": "common",
   "explorer/bump": "general",
-  "explorer/alarm": "general",
+  "explorer/alarm": "mixed",
   "explorer/belt": "mixed",
   "explorer/service": "common",
   "explorer/wiperdead": "mixed",
@@ -5426,7 +5426,7 @@
   "explorer/hvinfo": "none",
   "nautilus/nostart": "mixed",
   "nautilus/jump": "steps",
-  "nautilus/battlight": "general",
+  "nautilus/battlight": "mixed",
   "nautilus/mil": "mixed",
   "nautilus/oillight": "mixed",
   "nautilus/oilcheck": "common",
@@ -5468,12 +5468,12 @@
   "nautilus/slip": "mixed",
   "nautilus/chip": "common",
   "nautilus/wetfloor": "general",
-  "nautilus/phone": "general",
+  "nautilus/phone": "mixed",
   "nautilus/camera": "general",
   "nautilus/parkbrake": "mixed",
   "nautilus/nofuel": "common",
   "nautilus/bump": "general",
-  "nautilus/alarm": "general",
+  "nautilus/alarm": "mixed",
   "nautilus/belt": "mixed",
   "nautilus/service": "common",
   "nautilus/wiperdead": "mixed",
@@ -5671,18 +5671,18 @@
   "grandcherokee/window": "mixed",
   "grandcherokee/doors": "general",
   "grandcherokee/heater": "general",
-  "grandcherokee/drain": "general",
+  "grandcherokee/drain": "mixed",
   "grandcherokee/weak": "general",
   "grandcherokee/gearbox": "mixed",
   "grandcherokee/slip": "mixed",
   "grandcherokee/chip": "common",
   "grandcherokee/wetfloor": "general",
-  "grandcherokee/phone": "general",
+  "grandcherokee/phone": "mixed",
   "grandcherokee/camera": "general",
   "grandcherokee/parkbrake": "mixed",
   "grandcherokee/nofuel": "common",
   "grandcherokee/bump": "general",
-  "grandcherokee/alarm": "general",
+  "grandcherokee/alarm": "mixed",
   "grandcherokee/belt": "mixed",
   "grandcherokee/service": "common",
   "grandcherokee/wiperdead": "mixed",
@@ -5880,18 +5880,18 @@
   "durango/window": "mixed",
   "durango/doors": "general",
   "durango/heater": "general",
-  "durango/drain": "general",
+  "durango/drain": "mixed",
   "durango/weak": "general",
   "durango/gearbox": "mixed",
   "durango/slip": "mixed",
   "durango/chip": "common",
   "durango/wetfloor": "general",
-  "durango/phone": "general",
+  "durango/phone": "mixed",
   "durango/camera": "general",
   "durango/parkbrake": "mixed",
   "durango/nofuel": "common",
   "durango/bump": "general",
-  "durango/alarm": "general",
+  "durango/alarm": "mixed",
   "durango/belt": "mixed",
   "durango/service": "common",
   "durango/wiperdead": "mixed",
@@ -6089,18 +6089,18 @@
   "pacifica/window": "mixed",
   "pacifica/doors": "general",
   "pacifica/heater": "general",
-  "pacifica/drain": "general",
+  "pacifica/drain": "mixed",
   "pacifica/weak": "general",
   "pacifica/gearbox": "general",
   "pacifica/slip": "mixed",
   "pacifica/chip": "common",
   "pacifica/wetfloor": "general",
-  "pacifica/phone": "general",
+  "pacifica/phone": "mixed",
   "pacifica/camera": "general",
   "pacifica/parkbrake": "mixed",
   "pacifica/nofuel": "common",
   "pacifica/bump": "general",
-  "pacifica/alarm": "general",
+  "pacifica/alarm": "mixed",
   "pacifica/belt": "mixed",
   "pacifica/service": "common",
   "pacifica/wiperdead": "mixed",
@@ -6262,7 +6262,7 @@
   "pacifica/hvinfo": "none",
   "xt5/nostart": "mixed",
   "xt5/jump": "steps",
-  "xt5/battlight": "general",
+  "xt5/battlight": "mixed",
   "xt5/mil": "mixed",
   "xt5/oillight": "mixed",
   "xt5/oilcheck": "common",
@@ -6304,12 +6304,12 @@
   "xt5/slip": "mixed",
   "xt5/chip": "common",
   "xt5/wetfloor": "general",
-  "xt5/phone": "general",
+  "xt5/phone": "mixed",
   "xt5/camera": "general",
   "xt5/parkbrake": "mixed",
   "xt5/nofuel": "common",
   "xt5/bump": "general",
-  "xt5/alarm": "general",
+  "xt5/alarm": "mixed",
   "xt5/belt": "mixed",
   "xt5/service": "common",
   "xt5/wiperdead": "mixed",
@@ -6471,7 +6471,7 @@
   "xt5/hvinfo": "none",
   "encoregx/nostart": "mixed",
   "encoregx/jump": "steps",
-  "encoregx/battlight": "general",
+  "encoregx/battlight": "mixed",
   "encoregx/mil": "mixed",
   "encoregx/oillight": "mixed",
   "encoregx/oilcheck": "common",
@@ -6507,18 +6507,18 @@
   "encoregx/window": "mixed",
   "encoregx/doors": "general",
   "encoregx/heater": "general",
-  "encoregx/drain": "general",
+  "encoregx/drain": "mixed",
   "encoregx/weak": "general",
   "encoregx/gearbox": "mixed",
   "encoregx/slip": "mixed",
   "encoregx/chip": "common",
   "encoregx/wetfloor": "general",
-  "encoregx/phone": "general",
+  "encoregx/phone": "mixed",
   "encoregx/camera": "general",
   "encoregx/parkbrake": "mixed",
   "encoregx/nofuel": "common",
   "encoregx/bump": "general",
-  "encoregx/alarm": "general",
+  "encoregx/alarm": "mixed",
   "encoregx/belt": "mixed",
   "encoregx/service": "common",
   "encoregx/wiperdead": "mixed",
@@ -6680,7 +6680,7 @@
   "encoregx/hvinfo": "none",
   "tucson/nostart": "model",
   "tucson/jump": "steps",
-  "tucson/battlight": "general",
+  "tucson/battlight": "mixed",
   "tucson/mil": "mixed",
   "tucson/oillight": "mixed",
   "tucson/oilcheck": "common",
@@ -6722,12 +6722,12 @@
   "tucson/slip": "mixed",
   "tucson/chip": "common",
   "tucson/wetfloor": "general",
-  "tucson/phone": "general",
+  "tucson/phone": "mixed",
   "tucson/camera": "general",
   "tucson/parkbrake": "mixed",
   "tucson/nofuel": "common",
   "tucson/bump": "general",
-  "tucson/alarm": "general",
+  "tucson/alarm": "mixed",
   "tucson/belt": "mixed",
   "tucson/service": "common",
   "tucson/wiperdead": "mixed",
@@ -6889,7 +6889,7 @@
   "tucson/hvinfo": "none",
   "elantra/nostart": "model",
   "elantra/jump": "steps",
-  "elantra/battlight": "general",
+  "elantra/battlight": "mixed",
   "elantra/mil": "mixed",
   "elantra/oillight": "mixed",
   "elantra/oilcheck": "common",
@@ -6931,12 +6931,12 @@
   "elantra/slip": "mixed",
   "elantra/chip": "common",
   "elantra/wetfloor": "general",
-  "elantra/phone": "general",
+  "elantra/phone": "mixed",
   "elantra/camera": "general",
   "elantra/parkbrake": "mixed",
   "elantra/nofuel": "common",
   "elantra/bump": "general",
-  "elantra/alarm": "general",
+  "elantra/alarm": "mixed",
   "elantra/belt": "mixed",
   "elantra/service": "common",
   "elantra/wiperdead": "mixed",
@@ -7098,7 +7098,7 @@
   "elantra/hvinfo": "none",
   "sportage/nostart": "model",
   "sportage/jump": "steps",
-  "sportage/battlight": "general",
+  "sportage/battlight": "mixed",
   "sportage/mil": "mixed",
   "sportage/oillight": "mixed",
   "sportage/oilcheck": "common",
@@ -7140,12 +7140,12 @@
   "sportage/slip": "mixed",
   "sportage/chip": "common",
   "sportage/wetfloor": "general",
-  "sportage/phone": "general",
+  "sportage/phone": "mixed",
   "sportage/camera": "general",
   "sportage/parkbrake": "mixed",
   "sportage/nofuel": "common",
   "sportage/bump": "general",
-  "sportage/alarm": "general",
+  "sportage/alarm": "mixed",
   "sportage/belt": "mixed",
   "sportage/service": "common",
   "sportage/wiperdead": "mixed",
@@ -7307,7 +7307,7 @@
   "sportage/hvinfo": "none",
   "gv70/nostart": "model",
   "gv70/jump": "steps",
-  "gv70/battlight": "general",
+  "gv70/battlight": "mixed",
   "gv70/mil": "mixed",
   "gv70/oillight": "mixed",
   "gv70/oilcheck": "common",
@@ -7349,12 +7349,12 @@
   "gv70/slip": "mixed",
   "gv70/chip": "common",
   "gv70/wetfloor": "general",
-  "gv70/phone": "general",
+  "gv70/phone": "mixed",
   "gv70/camera": "general",
   "gv70/parkbrake": "mixed",
   "gv70/nofuel": "common",
   "gv70/bump": "general",
-  "gv70/alarm": "general",
+  "gv70/alarm": "mixed",
   "gv70/belt": "mixed",
   "gv70/service": "common",
   "gv70/wiperdead": "mixed",
@@ -7516,7 +7516,7 @@
   "gv70/hvinfo": "none",
   "rx350/nostart": "model",
   "rx350/jump": "steps",
-  "rx350/battlight": "general",
+  "rx350/battlight": "mixed",
   "rx350/mil": "mixed",
   "rx350/oillight": "mixed",
   "rx350/oilcheck": "common",
@@ -7552,18 +7552,18 @@
   "rx350/window": "mixed",
   "rx350/doors": "general",
   "rx350/heater": "general",
-  "rx350/drain": "general",
+  "rx350/drain": "mixed",
   "rx350/weak": "general",
   "rx350/gearbox": "mixed",
   "rx350/slip": "mixed",
   "rx350/chip": "common",
   "rx350/wetfloor": "general",
-  "rx350/phone": "general",
+  "rx350/phone": "mixed",
   "rx350/camera": "general",
   "rx350/parkbrake": "mixed",
   "rx350/nofuel": "common",
   "rx350/bump": "general",
-  "rx350/alarm": "general",
+  "rx350/alarm": "mixed",
   "rx350/belt": "mixed",
   "rx350/service": "common",
   "rx350/wiperdead": "mixed",
@@ -7725,7 +7725,7 @@
   "rx350/hvinfo": "none",
   "mdx/nostart": "mixed",
   "mdx/jump": "steps",
-  "mdx/battlight": "general",
+  "mdx/battlight": "mixed",
   "mdx/mil": "mixed",
   "mdx/oillight": "mixed",
   "mdx/oilcheck": "common",
@@ -7759,9 +7759,9 @@
   "mdx/wrongfuel": "mixed",
   "mdx/lockedin": "common",
   "mdx/window": "mixed",
-  "mdx/doors": "general",
+  "mdx/doors": "mixed",
   "mdx/heater": "general",
-  "mdx/drain": "general",
+  "mdx/drain": "mixed",
   "mdx/weak": "general",
   "mdx/gearbox": "general",
   "mdx/slip": "mixed",
@@ -7772,7 +7772,7 @@
   "mdx/parkbrake": "mixed",
   "mdx/nofuel": "common",
   "mdx/bump": "general",
-  "mdx/alarm": "general",
+  "mdx/alarm": "mixed",
   "mdx/belt": "mixed",
   "mdx/service": "common",
   "mdx/wiperdead": "mixed",
@@ -7934,7 +7934,7 @@
   "mdx/hvinfo": "none",
   "qx60/nostart": "mixed",
   "qx60/jump": "steps",
-  "qx60/battlight": "general",
+  "qx60/battlight": "mixed",
   "qx60/mil": "mixed",
   "qx60/oillight": "mixed",
   "qx60/oilcheck": "common",
@@ -7981,7 +7981,7 @@
   "qx60/parkbrake": "mixed",
   "qx60/nofuel": "common",
   "qx60/bump": "general",
-  "qx60/alarm": "general",
+  "qx60/alarm": "mixed",
   "qx60/belt": "mixed",
   "qx60/service": "common",
   "qx60/wiperdead": "mixed",
@@ -8143,7 +8143,7 @@
   "qx60/hvinfo": "none",
   "outlander/nostart": "mixed",
   "outlander/jump": "steps",
-  "outlander/battlight": "general",
+  "outlander/battlight": "mixed",
   "outlander/mil": "mixed",
   "outlander/oillight": "mixed",
   "outlander/oilcheck": "common",
@@ -8177,7 +8177,7 @@
   "outlander/wrongfuel": "mixed",
   "outlander/lockedin": "common",
   "outlander/window": "mixed",
-  "outlander/doors": "general",
+  "outlander/doors": "mixed",
   "outlander/heater": "general",
   "outlander/drain": "general",
   "outlander/weak": "general",
@@ -8190,7 +8190,7 @@
   "outlander/parkbrake": "mixed",
   "outlander/nofuel": "common",
   "outlander/bump": "general",
-  "outlander/alarm": "general",
+  "outlander/alarm": "mixed",
   "outlander/belt": "mixed",
   "outlander/service": "common",
   "outlander/wiperdead": "mixed",
@@ -8388,7 +8388,7 @@
   "cx5/window": "mixed",
   "cx5/doors": "general",
   "cx5/heater": "general",
-  "cx5/drain": "general",
+  "cx5/drain": "mixed",
   "cx5/weak": "general",
   "cx5/gearbox": "general",
   "cx5/slip": "mixed",
@@ -8399,7 +8399,7 @@
   "cx5/parkbrake": "mixed",
   "cx5/nofuel": "common",
   "cx5/bump": "general",
-  "cx5/alarm": "general",
+  "cx5/alarm": "mixed",
   "cx5/belt": "mixed",
   "cx5/service": "common",
   "cx5/wiperdead": "mixed",
@@ -8561,7 +8561,7 @@
   "cx5/hvinfo": "none",
   "outback/nostart": "mixed",
   "outback/jump": "steps",
-  "outback/battlight": "general",
+  "outback/battlight": "mixed",
   "outback/mil": "mixed",
   "outback/oillight": "mixed",
   "outback/oilcheck": "common",
@@ -8597,18 +8597,18 @@
   "outback/window": "mixed",
   "outback/doors": "general",
   "outback/heater": "general",
-  "outback/drain": "general",
+  "outback/drain": "mixed",
   "outback/weak": "general",
   "outback/gearbox": "mixed",
   "outback/slip": "mixed",
   "outback/chip": "common",
   "outback/wetfloor": "general",
-  "outback/phone": "general",
+  "outback/phone": "mixed",
   "outback/camera": "general",
   "outback/parkbrake": "mixed",
   "outback/nofuel": "common",
   "outback/bump": "general",
-  "outback/alarm": "general",
+  "outback/alarm": "mixed",
   "outback/belt": "mixed",
   "outback/service": "common",
   "outback/wiperdead": "mixed",
@@ -8817,7 +8817,7 @@
   "glc/parkbrake": "mixed",
   "glc/nofuel": "common",
   "glc/bump": "general",
-  "glc/alarm": "general",
+  "glc/alarm": "mixed",
   "glc/belt": "general",
   "glc/service": "common",
   "glc/wiperdead": "general",
@@ -9021,7 +9021,7 @@
   "x3/slip": "general",
   "x3/chip": "common",
   "x3/wetfloor": "general",
-  "x3/phone": "general",
+  "x3/phone": "mixed",
   "x3/camera": "general",
   "x3/parkbrake": "general",
   "x3/nofuel": "common",
@@ -9222,7 +9222,7 @@
   "countryman/wrongfuel": "mixed",
   "countryman/lockedin": "common",
   "countryman/window": "mixed",
-  "countryman/doors": "general",
+  "countryman/doors": "mixed",
   "countryman/heater": "general",
   "countryman/drain": "general",
   "countryman/weak": "general",
@@ -9439,7 +9439,7 @@
   "tiguan/slip": "general",
   "tiguan/chip": "common",
   "tiguan/wetfloor": "general",
-  "tiguan/phone": "general",
+  "tiguan/phone": "mixed",
   "tiguan/camera": "general",
   "tiguan/parkbrake": "general",
   "tiguan/nofuel": "common",
@@ -10442,7 +10442,7 @@
   "defender/hvinfo": "none",
   "r1s/nostart": "model",
   "r1s/jump": "steps",
-  "r1s/battlight": "none",
+  "r1s/battlight": "steps",
   "r1s/mil": "none",
   "r1s/oillight": "none",
   "r1s/oilcheck": "none",
@@ -10651,7 +10651,7 @@
   "r1s/hvinfo": "steps",
   "ioniq5/nostart": "model",
   "ioniq5/jump": "steps",
-  "ioniq5/battlight": "none",
+  "ioniq5/battlight": "steps",
   "ioniq5/mil": "none",
   "ioniq5/oillight": "none",
   "ioniq5/oilcheck": "none",
@@ -10693,12 +10693,12 @@
   "ioniq5/slip": "mixed",
   "ioniq5/chip": "common",
   "ioniq5/wetfloor": "general",
-  "ioniq5/phone": "general",
+  "ioniq5/phone": "mixed",
   "ioniq5/camera": "general",
   "ioniq5/parkbrake": "mixed",
   "ioniq5/nofuel": "none",
   "ioniq5/bump": "general",
-  "ioniq5/alarm": "general",
+  "ioniq5/alarm": "mixed",
   "ioniq5/belt": "mixed",
   "ioniq5/service": "none",
   "ioniq5/wiperdead": "mixed",
@@ -10860,7 +10860,7 @@
   "ioniq5/hvinfo": "steps",
   "bz4x/nostart": "model",
   "bz4x/jump": "steps",
-  "bz4x/battlight": "none",
+  "bz4x/battlight": "steps",
   "bz4x/mil": "none",
   "bz4x/oillight": "none",
   "bz4x/oilcheck": "none",
@@ -10896,18 +10896,18 @@
   "bz4x/window": "mixed",
   "bz4x/doors": "general",
   "bz4x/heater": "general",
-  "bz4x/drain": "general",
+  "bz4x/drain": "mixed",
   "bz4x/weak": "none",
   "bz4x/gearbox": "none",
   "bz4x/slip": "mixed",
   "bz4x/chip": "common",
   "bz4x/wetfloor": "general",
-  "bz4x/phone": "general",
+  "bz4x/phone": "mixed",
   "bz4x/camera": "general",
   "bz4x/parkbrake": "mixed",
   "bz4x/nofuel": "none",
   "bz4x/bump": "general",
-  "bz4x/alarm": "general",
+  "bz4x/alarm": "mixed",
   "bz4x/belt": "mixed",
   "bz4x/service": "none",
   "bz4x/wiperdead": "mixed",
@@ -11069,7 +11069,7 @@
   "bz4x/hvinfo": "steps",
   "mache/nostart": "model",
   "mache/jump": "steps",
-  "mache/battlight": "none",
+  "mache/battlight": "steps",
   "mache/mil": "none",
   "mache/oillight": "none",
   "mache/oilcheck": "none",
@@ -11116,7 +11116,7 @@
   "mache/parkbrake": "mixed",
   "mache/nofuel": "none",
   "mache/bump": "general",
-  "mache/alarm": "general",
+  "mache/alarm": "mixed",
   "mache/belt": "mixed",
   "mache/service": "none",
   "mache/wiperdead": "mixed",
@@ -11278,7 +11278,7 @@
   "mache/hvinfo": "steps",
   "prologue/nostart": "model",
   "prologue/jump": "steps",
-  "prologue/battlight": "none",
+  "prologue/battlight": "steps",
   "prologue/mil": "none",
   "prologue/oillight": "none",
   "prologue/oilcheck": "none",
@@ -11320,12 +11320,12 @@
   "prologue/slip": "mixed",
   "prologue/chip": "common",
   "prologue/wetfloor": "general",
-  "prologue/phone": "general",
+  "prologue/phone": "mixed",
   "prologue/camera": "general",
   "prologue/parkbrake": "mixed",
   "prologue/nofuel": "none",
   "prologue/bump": "general",
-  "prologue/alarm": "general",
+  "prologue/alarm": "mixed",
   "prologue/belt": "mixed",
   "prologue/service": "none",
   "prologue/wiperdead": "mixed",
@@ -11523,18 +11523,18 @@
   "camryh/window": "mixed",
   "camryh/doors": "general",
   "camryh/heater": "general",
-  "camryh/drain": "general",
+  "camryh/drain": "mixed",
   "camryh/weak": "general",
   "camryh/gearbox": "general",
   "camryh/slip": "mixed",
   "camryh/chip": "common",
   "camryh/wetfloor": "general",
-  "camryh/phone": "general",
+  "camryh/phone": "mixed",
   "camryh/camera": "general",
   "camryh/parkbrake": "mixed",
   "camryh/nofuel": "common",
   "camryh/bump": "general",
-  "camryh/alarm": "general",
+  "camryh/alarm": "mixed",
   "camryh/belt": "mixed",
   "camryh/service": "common",
   "camryh/wiperdead": "mixed",
@@ -11738,7 +11738,7 @@
   "prius/slip": "mixed",
   "prius/chip": "common",
   "prius/wetfloor": "general",
-  "prius/phone": "general",
+  "prius/phone": "mixed",
   "prius/camera": "general",
   "prius/parkbrake": "mixed",
   "prius/nofuel": "common",
@@ -11941,7 +11941,7 @@
   "accordh/window": "mixed",
   "accordh/doors": "general",
   "accordh/heater": "general",
-  "accordh/drain": "general",
+  "accordh/drain": "mixed",
   "accordh/weak": "general",
   "accordh/gearbox": "general",
   "accordh/slip": "general",
@@ -11952,7 +11952,7 @@
   "accordh/parkbrake": "model",
   "accordh/nofuel": "common",
   "accordh/bump": "general",
-  "accordh/alarm": "general",
+  "accordh/alarm": "mixed",
   "accordh/belt": "mixed",
   "accordh/service": "common",
   "accordh/wiperdead": "mixed",
@@ -12150,7 +12150,7 @@
   "crvh/window": "mixed",
   "crvh/doors": "general",
   "crvh/heater": "general",
-  "crvh/drain": "general",
+  "crvh/drain": "mixed",
   "crvh/weak": "general",
   "crvh/gearbox": "general",
   "crvh/slip": "general",
@@ -12161,7 +12161,7 @@
   "crvh/parkbrake": "general",
   "crvh/nofuel": "common",
   "crvh/bump": "general",
-  "crvh/alarm": "general",
+  "crvh/alarm": "mixed",
   "crvh/belt": "general",
   "crvh/service": "common",
   "crvh/wiperdead": "mixed",
@@ -16236,9 +16236,9 @@
    "withPage": 3
   },
   "f150/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "f150/parkbrake": {
@@ -16286,8 +16286,8 @@
   "f150/battlight": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "f150/slip": {
    "questions": 7,
@@ -16304,8 +16304,8 @@
   "f150/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "f150/camera": {
    "questions": 5,
@@ -16316,8 +16316,8 @@
   "f150/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "f150/belt": {
    "questions": 6,
@@ -16550,8 +16550,8 @@
   "silverado/drain": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "silverado/heater": {
    "questions": 4,
@@ -16596,9 +16596,9 @@
    "withPage": 2
   },
   "silverado/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "silverado/parkbrake": {
@@ -16646,8 +16646,8 @@
   "silverado/battlight": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "silverado/slip": {
    "questions": 7,
@@ -16664,7 +16664,7 @@
   "silverado/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
+   "general": 7,
    "withPage": 0
   },
   "silverado/camera": {
@@ -16676,8 +16676,8 @@
   "silverado/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "silverado/belt": {
    "questions": 6,
@@ -16910,7 +16910,7 @@
   "crv/drain": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
+   "general": 5,
    "withPage": 0
   },
   "crv/heater": {
@@ -16956,9 +16956,9 @@
    "withPage": 0
   },
   "crv/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "crv/parkbrake": {
@@ -17000,7 +17000,7 @@
   "crv/battlight": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
+   "general": 1,
    "withPage": 0
   },
   "crv/slip": {
@@ -17030,7 +17030,7 @@
   "crv/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
+   "general": 4,
    "withPage": 0
   },
   "crv/belt": {
@@ -17264,8 +17264,8 @@
   "ram1500/drain": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "ram1500/heater": {
    "questions": 4,
@@ -17310,9 +17310,9 @@
    "withPage": 2
   },
   "ram1500/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "ram1500/parkbrake": {
@@ -17372,8 +17372,8 @@
   "ram1500/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "ram1500/camera": {
    "questions": 5,
@@ -17384,8 +17384,8 @@
   "ram1500/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "ram1500/belt": {
    "questions": 6,
@@ -17610,9 +17610,9 @@
    "withPage": 0
   },
   "modely/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "modely/parkbrake": {
@@ -17660,7 +17660,7 @@
   "modely/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
+   "general": 7,
    "withPage": 0
   },
   "modely/camera": {
@@ -17876,8 +17876,8 @@
   "camry/drain": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "camry/heater": {
    "questions": 4,
@@ -17922,9 +17922,9 @@
    "withPage": 4
   },
   "camry/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 4,
+   "questions": 7,
+   "reasons": 9,
+   "general": 5,
    "withPage": 4
   },
   "camry/parkbrake": {
@@ -17984,7 +17984,7 @@
   "camry/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
+   "general": 7,
    "withPage": 0
   },
   "camry/camera": {
@@ -17996,8 +17996,8 @@
   "camry/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "camry/belt": {
    "questions": 6,
@@ -18230,8 +18230,8 @@
   "sierra/drain": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "sierra/heater": {
    "questions": 4,
@@ -18276,9 +18276,9 @@
    "withPage": 2
   },
   "sierra/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "sierra/parkbrake": {
@@ -18326,8 +18326,8 @@
   "sierra/battlight": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "sierra/slip": {
    "questions": 7,
@@ -18344,7 +18344,7 @@
   "sierra/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
+   "general": 7,
    "withPage": 0
   },
   "sierra/camera": {
@@ -18356,8 +18356,8 @@
   "sierra/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "sierra/belt": {
    "questions": 6,
@@ -18636,9 +18636,9 @@
    "withPage": 2
   },
   "rav4/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "rav4/parkbrake": {
@@ -18680,8 +18680,8 @@
   "rav4/battlight": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "rav4/slip": {
    "questions": 7,
@@ -18698,7 +18698,7 @@
   "rav4/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
+   "general": 7,
    "withPage": 0
   },
   "rav4/camera": {
@@ -18710,8 +18710,8 @@
   "rav4/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "rav4/belt": {
    "questions": 6,
@@ -18944,8 +18944,8 @@
   "tacoma/drain": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "tacoma/heater": {
    "questions": 4,
@@ -18990,9 +18990,9 @@
    "withPage": 2
   },
   "tacoma/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "tacoma/parkbrake": {
@@ -19034,8 +19034,8 @@
   "tacoma/battlight": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "tacoma/slip": {
    "questions": 7,
@@ -19052,7 +19052,7 @@
   "tacoma/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
+   "general": 7,
    "withPage": 0
   },
   "tacoma/camera": {
@@ -19064,8 +19064,8 @@
   "tacoma/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "tacoma/belt": {
    "questions": 6,
@@ -19344,10 +19344,10 @@
    "withPage": 2
   },
   "rogue/doors": {
-   "questions": 6,
-   "reasons": 8,
+   "questions": 7,
+   "reasons": 9,
    "general": 6,
-   "withPage": 2
+   "withPage": 3
   },
   "rogue/parkbrake": {
    "questions": 2,
@@ -19394,8 +19394,8 @@
   "rogue/battlight": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "rogue/slip": {
    "questions": 7,
@@ -19424,8 +19424,8 @@
   "rogue/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "rogue/belt": {
    "questions": 6,
@@ -19704,9 +19704,9 @@
    "withPage": 2
   },
   "corolla/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "corolla/parkbrake": {
@@ -19748,8 +19748,8 @@
   "corolla/battlight": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "corolla/slip": {
    "questions": 7,
@@ -19766,7 +19766,7 @@
   "corolla/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
+   "general": 7,
    "withPage": 0
   },
   "corolla/camera": {
@@ -19778,8 +19778,8 @@
   "corolla/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "corolla/belt": {
    "questions": 6,
@@ -20012,7 +20012,7 @@
   "civic/drain": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
+   "general": 5,
    "withPage": 0
   },
   "civic/heater": {
@@ -20058,9 +20058,9 @@
    "withPage": 0
   },
   "civic/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "civic/parkbrake": {
@@ -20108,7 +20108,7 @@
   "civic/battlight": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
+   "general": 1,
    "withPage": 0
   },
   "civic/slip": {
@@ -20138,7 +20138,7 @@
   "civic/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
+   "general": 4,
    "withPage": 0
   },
   "civic/belt": {
@@ -20372,7 +20372,7 @@
   "accord/drain": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
+   "general": 5,
    "withPage": 0
   },
   "accord/heater": {
@@ -20418,9 +20418,9 @@
    "withPage": 0
   },
   "accord/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "accord/parkbrake": {
@@ -20468,7 +20468,7 @@
   "accord/battlight": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
+   "general": 1,
    "withPage": 0
   },
   "accord/slip": {
@@ -20498,7 +20498,7 @@
   "accord/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
+   "general": 4,
    "withPage": 0
   },
   "accord/belt": {
@@ -20732,8 +20732,8 @@
   "sentra/drain": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "sentra/heater": {
    "questions": 4,
@@ -20778,9 +20778,9 @@
    "withPage": 2
   },
   "sentra/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "sentra/parkbrake": {
@@ -20828,8 +20828,8 @@
   "sentra/battlight": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "sentra/slip": {
    "questions": 7,
@@ -20858,8 +20858,8 @@
   "sentra/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "sentra/belt": {
    "questions": 6,
@@ -21092,8 +21092,8 @@
   "explorer/drain": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "explorer/heater": {
    "questions": 4,
@@ -21138,9 +21138,9 @@
    "withPage": 3
   },
   "explorer/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "explorer/parkbrake": {
@@ -21188,8 +21188,8 @@
   "explorer/battlight": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "explorer/slip": {
    "questions": 7,
@@ -21206,8 +21206,8 @@
   "explorer/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "explorer/camera": {
    "questions": 5,
@@ -21218,8 +21218,8 @@
   "explorer/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "explorer/belt": {
    "questions": 6,
@@ -21498,9 +21498,9 @@
    "withPage": 3
   },
   "nautilus/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "nautilus/parkbrake": {
@@ -21548,8 +21548,8 @@
   "nautilus/battlight": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "nautilus/slip": {
    "questions": 7,
@@ -21566,8 +21566,8 @@
   "nautilus/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "nautilus/camera": {
    "questions": 5,
@@ -21578,8 +21578,8 @@
   "nautilus/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "nautilus/belt": {
    "questions": 6,
@@ -21812,8 +21812,8 @@
   "grandcherokee/drain": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "grandcherokee/heater": {
    "questions": 4,
@@ -21858,9 +21858,9 @@
    "withPage": 2
   },
   "grandcherokee/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "grandcherokee/parkbrake": {
@@ -21926,8 +21926,8 @@
   "grandcherokee/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "grandcherokee/camera": {
    "questions": 5,
@@ -21938,8 +21938,8 @@
   "grandcherokee/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "grandcherokee/belt": {
    "questions": 6,
@@ -22172,8 +22172,8 @@
   "durango/drain": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "durango/heater": {
    "questions": 4,
@@ -22218,9 +22218,9 @@
    "withPage": 2
   },
   "durango/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "durango/parkbrake": {
@@ -22286,8 +22286,8 @@
   "durango/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "durango/camera": {
    "questions": 5,
@@ -22298,8 +22298,8 @@
   "durango/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "durango/belt": {
    "questions": 6,
@@ -22532,8 +22532,8 @@
   "pacifica/drain": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "pacifica/heater": {
    "questions": 4,
@@ -22578,9 +22578,9 @@
    "withPage": 2
   },
   "pacifica/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "pacifica/parkbrake": {
@@ -22646,8 +22646,8 @@
   "pacifica/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "pacifica/camera": {
    "questions": 5,
@@ -22658,8 +22658,8 @@
   "pacifica/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "pacifica/belt": {
    "questions": 6,
@@ -22938,9 +22938,9 @@
    "withPage": 3
   },
   "xt5/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "xt5/parkbrake": {
@@ -22988,8 +22988,8 @@
   "xt5/battlight": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "xt5/slip": {
    "questions": 7,
@@ -23006,7 +23006,7 @@
   "xt5/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
+   "general": 7,
    "withPage": 0
   },
   "xt5/camera": {
@@ -23018,8 +23018,8 @@
   "xt5/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "xt5/belt": {
    "questions": 6,
@@ -23252,8 +23252,8 @@
   "encoregx/drain": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "encoregx/heater": {
    "questions": 4,
@@ -23298,9 +23298,9 @@
    "withPage": 3
   },
   "encoregx/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "encoregx/parkbrake": {
@@ -23348,8 +23348,8 @@
   "encoregx/battlight": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "encoregx/slip": {
    "questions": 7,
@@ -23366,7 +23366,7 @@
   "encoregx/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
+   "general": 7,
    "withPage": 0
   },
   "encoregx/camera": {
@@ -23378,8 +23378,8 @@
   "encoregx/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "encoregx/belt": {
    "questions": 6,
@@ -23658,9 +23658,9 @@
    "withPage": 3
   },
   "tucson/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 6,
+   "questions": 7,
+   "reasons": 9,
+   "general": 7,
    "withPage": 2
   },
   "tucson/parkbrake": {
@@ -23708,8 +23708,8 @@
   "tucson/battlight": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "tucson/slip": {
    "questions": 7,
@@ -23726,7 +23726,7 @@
   "tucson/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
+   "general": 7,
    "withPage": 0
   },
   "tucson/camera": {
@@ -23738,8 +23738,8 @@
   "tucson/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "tucson/belt": {
    "questions": 6,
@@ -24018,9 +24018,9 @@
    "withPage": 3
   },
   "elantra/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "elantra/parkbrake": {
@@ -24068,8 +24068,8 @@
   "elantra/battlight": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "elantra/slip": {
    "questions": 7,
@@ -24086,7 +24086,7 @@
   "elantra/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
+   "general": 7,
    "withPage": 0
   },
   "elantra/camera": {
@@ -24098,8 +24098,8 @@
   "elantra/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "elantra/belt": {
    "questions": 6,
@@ -24378,9 +24378,9 @@
    "withPage": 0
   },
   "sportage/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "sportage/parkbrake": {
@@ -24428,7 +24428,7 @@
   "sportage/battlight": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
+   "general": 1,
    "withPage": 0
   },
   "sportage/slip": {
@@ -24446,7 +24446,7 @@
   "sportage/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
+   "general": 7,
    "withPage": 0
   },
   "sportage/camera": {
@@ -24458,7 +24458,7 @@
   "sportage/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
+   "general": 3,
    "withPage": 0
   },
   "sportage/belt": {
@@ -24738,9 +24738,9 @@
    "withPage": 2
   },
   "gv70/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "gv70/parkbrake": {
@@ -24788,8 +24788,8 @@
   "gv70/battlight": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "gv70/slip": {
    "questions": 7,
@@ -24806,7 +24806,7 @@
   "gv70/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
+   "general": 7,
    "withPage": 0
   },
   "gv70/camera": {
@@ -24818,8 +24818,8 @@
   "gv70/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "gv70/belt": {
    "questions": 6,
@@ -25052,8 +25052,8 @@
   "rx350/drain": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "rx350/heater": {
    "questions": 4,
@@ -25098,9 +25098,9 @@
    "withPage": 2
   },
   "rx350/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "rx350/parkbrake": {
@@ -25148,8 +25148,8 @@
   "rx350/battlight": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "rx350/slip": {
    "questions": 7,
@@ -25166,7 +25166,7 @@
   "rx350/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
+   "general": 7,
    "withPage": 0
   },
   "rx350/camera": {
@@ -25178,8 +25178,8 @@
   "rx350/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "rx350/belt": {
    "questions": 6,
@@ -25412,8 +25412,8 @@
   "mdx/drain": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "mdx/heater": {
    "questions": 4,
@@ -25458,10 +25458,10 @@
    "withPage": 2
   },
   "mdx/doors": {
-   "questions": 6,
-   "reasons": 8,
+   "questions": 7,
+   "reasons": 9,
    "general": 8,
-   "withPage": 0
+   "withPage": 1
   },
   "mdx/parkbrake": {
    "questions": 2,
@@ -25508,8 +25508,8 @@
   "mdx/battlight": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "mdx/slip": {
    "questions": 7,
@@ -25538,8 +25538,8 @@
   "mdx/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "mdx/belt": {
    "questions": 6,
@@ -25818,9 +25818,9 @@
    "withPage": 2
   },
   "qx60/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "qx60/parkbrake": {
@@ -25868,8 +25868,8 @@
   "qx60/battlight": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "qx60/slip": {
    "questions": 7,
@@ -25898,8 +25898,8 @@
   "qx60/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "qx60/belt": {
    "questions": 6,
@@ -26178,10 +26178,10 @@
    "withPage": 2
   },
   "outlander/doors": {
-   "questions": 6,
-   "reasons": 8,
+   "questions": 7,
+   "reasons": 9,
    "general": 8,
-   "withPage": 0
+   "withPage": 1
   },
   "outlander/parkbrake": {
    "questions": 2,
@@ -26228,8 +26228,8 @@
   "outlander/battlight": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "outlander/slip": {
    "questions": 7,
@@ -26258,8 +26258,8 @@
   "outlander/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "outlander/belt": {
    "questions": 6,
@@ -26492,8 +26492,8 @@
   "cx5/drain": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "cx5/heater": {
    "questions": 4,
@@ -26538,9 +26538,9 @@
    "withPage": 3
   },
   "cx5/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "cx5/parkbrake": {
@@ -26618,8 +26618,8 @@
   "cx5/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "cx5/belt": {
    "questions": 6,
@@ -26852,8 +26852,8 @@
   "outback/drain": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "outback/heater": {
    "questions": 4,
@@ -26898,9 +26898,9 @@
    "withPage": 2
   },
   "outback/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "outback/parkbrake": {
@@ -26948,8 +26948,8 @@
   "outback/battlight": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "outback/slip": {
    "questions": 7,
@@ -26966,7 +26966,7 @@
   "outback/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
+   "general": 7,
    "withPage": 0
   },
   "outback/camera": {
@@ -26978,8 +26978,8 @@
   "outback/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "outback/belt": {
    "questions": 6,
@@ -27258,9 +27258,9 @@
    "withPage": 0
   },
   "glc/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "glc/parkbrake": {
@@ -27338,8 +27338,8 @@
   "glc/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "glc/belt": {
    "questions": 6,
@@ -27618,9 +27618,9 @@
    "withPage": 0
   },
   "x3/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "x3/parkbrake": {
@@ -27686,7 +27686,7 @@
   "x3/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
+   "general": 7,
    "withPage": 0
   },
   "x3/camera": {
@@ -27978,10 +27978,10 @@
    "withPage": 1
   },
   "countryman/doors": {
-   "questions": 6,
-   "reasons": 8,
+   "questions": 7,
+   "reasons": 9,
    "general": 8,
-   "withPage": 0
+   "withPage": 1
   },
   "countryman/parkbrake": {
    "questions": 2,
@@ -28338,9 +28338,9 @@
    "withPage": 0
   },
   "tiguan/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "tiguan/parkbrake": {
@@ -28406,7 +28406,7 @@
   "tiguan/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
+   "general": 7,
    "withPage": 0
   },
   "tiguan/camera": {
@@ -28698,9 +28698,9 @@
    "withPage": 0
   },
   "q5/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "q5/parkbrake": {
@@ -29058,9 +29058,9 @@
    "withPage": 0
   },
   "cayenne/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "cayenne/parkbrake": {
@@ -29418,9 +29418,9 @@
    "withPage": 0
   },
   "xc60/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "xc60/parkbrake": {
@@ -29778,9 +29778,9 @@
    "withPage": 0
   },
   "defender/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "defender/parkbrake": {
@@ -30084,9 +30084,9 @@
    "withPage": 1
   },
   "r1s/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "r1s/parkbrake": {
@@ -30342,9 +30342,9 @@
    "withPage": 3
   },
   "ioniq5/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "ioniq5/parkbrake": {
@@ -30392,7 +30392,7 @@
   "ioniq5/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
+   "general": 7,
    "withPage": 0
   },
   "ioniq5/camera": {
@@ -30404,8 +30404,8 @@
   "ioniq5/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "ioniq5/belt": {
    "questions": 6,
@@ -30578,8 +30578,8 @@
   "bz4x/drain": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "bz4x/heater": {
    "questions": 2,
@@ -30600,9 +30600,9 @@
    "withPage": 2
   },
   "bz4x/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "bz4x/parkbrake": {
@@ -30650,7 +30650,7 @@
   "bz4x/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
+   "general": 7,
    "withPage": 0
   },
   "bz4x/camera": {
@@ -30662,8 +30662,8 @@
   "bz4x/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "bz4x/belt": {
    "questions": 6,
@@ -30858,9 +30858,9 @@
    "withPage": 2
   },
   "mache/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "mache/parkbrake": {
@@ -30920,8 +30920,8 @@
   "mache/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "mache/belt": {
    "questions": 6,
@@ -31116,9 +31116,9 @@
    "withPage": 3
   },
   "prologue/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "prologue/parkbrake": {
@@ -31166,8 +31166,8 @@
   "prologue/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
-   "withPage": 0
+   "general": 7,
+   "withPage": 1
   },
   "prologue/camera": {
    "questions": 5,
@@ -31178,8 +31178,8 @@
   "prologue/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "prologue/belt": {
    "questions": 6,
@@ -31382,8 +31382,8 @@
   "camryh/drain": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "camryh/heater": {
    "questions": 4,
@@ -31422,9 +31422,9 @@
    "withPage": 2
   },
   "camryh/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "camryh/parkbrake": {
@@ -31478,7 +31478,7 @@
   "camryh/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
+   "general": 7,
    "withPage": 0
   },
   "camryh/camera": {
@@ -31490,8 +31490,8 @@
   "camryh/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "camryh/belt": {
    "questions": 6,
@@ -31764,9 +31764,9 @@
    "withPage": 2
   },
   "prius/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "prius/parkbrake": {
@@ -31820,7 +31820,7 @@
   "prius/phone": {
    "questions": 8,
    "reasons": 8,
-   "general": 8,
+   "general": 7,
    "withPage": 0
   },
   "prius/camera": {
@@ -32066,8 +32066,8 @@
   "accordh/drain": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
-   "withPage": 0
+   "general": 5,
+   "withPage": 1
   },
   "accordh/heater": {
    "questions": 4,
@@ -32106,9 +32106,9 @@
    "withPage": 2
   },
   "accordh/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "accordh/parkbrake": {
@@ -32174,8 +32174,8 @@
   "accordh/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "accordh/belt": {
    "questions": 6,
@@ -32408,7 +32408,7 @@
   "crvh/drain": {
    "questions": 6,
    "reasons": 6,
-   "general": 6,
+   "general": 5,
    "withPage": 0
   },
   "crvh/heater": {
@@ -32448,9 +32448,9 @@
    "withPage": 0
   },
   "crvh/doors": {
-   "questions": 6,
-   "reasons": 8,
-   "general": 8,
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
    "withPage": 0
   },
   "crvh/parkbrake": {
@@ -32516,7 +32516,7 @@
   "crvh/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
+   "general": 4,
    "withPage": 0
   },
   "crvh/belt": {
