@@ -3668,3 +3668,25 @@ O|car|infotainment stuck on the loading screen
 O|car|轮毂中间的小盖子丢了一个
 O|car|轮子中心盖少了一个
 O|car|hubcap fell off somewhere
+O|car|可乐在车里爆了
+O|car|汽水罐在车里热爆了，到处黏糊糊
+O|car|soda exploded in car
+O|car|a can of soda burst in the hot car, everything is sticky
+O|car|车道保持老拉方向盘
+O|car|车道保持一直扯方向盘，怎么关
+O|car|lane assist keeps tugging the wheel, how do i turn it off
+O|car|the steering wheel is burning hot in summer
+O|car|夏天方向盘晒得烫手
+O|car|can i do the brakes in my driveway
+O|car|自己在家换刹车片难不难
+O|car|车里放灭火器哪种
+O|car|which fire extinguisher should i keep in the car
+O|car|饮料在后备箱炸开了
+O|car|一箱啤酒在后备箱冻炸了
+O|car|beer cans froze and burst in the trunk
+O|car|the wheel shimmies at 60
+O|car|wheel shimmy at highway speed
+O|car|steering wheel shimmies a little around 65
+O|car|过了一百方向盘有点抖
+O|car|trunk popped open while parked
+O|car|tailgate opens by itself in the garage

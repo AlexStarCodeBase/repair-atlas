@@ -552,6 +552,10 @@
     const near = like(top.e), told = said.find(h => h.e === top.e).told, sure = odds.get(top.e), clear = told >= .5 && (near >= CLEAR && said.every(h => h.e === top.e || h.score <= near - APART) || near >= NEAR && sure >= .7);
     // One word ("leaking"), or a part already picked: the answers that fit it are better than one that happens to be near.
     if ((near < .9 || r.hits.length) && M.wordy(question) < 2 || part && r.hits.length && r.hits[0].e.parts.includes(part)) return { ...r, like: near };
+    // What was learned leaves one answer far ahead of all others: open it, with the next ones named below it. On sentences taken out of the learning
+    // first, all 167 that this opened were right.
+    const next = Math.max(0, ...rank.slice(1).map(h => odds.get(h.e))), others = r.hits.filter(h => h.e !== top.e).slice(0, 2);
+    if (!part && sure >= .6 && sure >= 5 * next && M.wordy(question) > 2 && (r.ask || r.loose || !r.hits.length || r.hits[0].e !== top.e)) return { hits: [{ e: top.e, score: 10 * sure + 5 * near }, ...others], ask: false, like: near, told: true };
     if (r.hits.length && !r.loose) {
       const first = r.hits[0].e;
       // The keywords found one answer, but nothing learned from whole sentences supports it: show it among the closest three instead of opening it.

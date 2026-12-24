@@ -75,14 +75,15 @@ const NEAR = ['brakelight', 'overheat', 'oillight', 'leaks', 'smell', 'exhaustsm
 const parts = make(SIZE, IDEAS), words = ['coffee', 'car'].flatMap(cat => API[cat].kbFor('').filter(e => !NEAR.includes(e.id)).flatMap(e => [...e.kw.split('|'), e.zh[0], e.en[0]].map(k => [cat, k.replace(/\+/g, ' ')])));
 const everyday = Object.entries(SAYS).flatMap(([cat, all]) => Object.entries(all).filter(([id]) => !NEAR.includes(id)).flatMap(([, l]) => l.split('|').filter(q => q[0] !== '=').map(q => [cat, q]))).filter(([cat, q]) => !risk.check(q, cat, API));
 const rows = [...read(at('tools/sense-data.txt')).map(x => ({ ...x, y: KINDS.indexOf(kindOf(x)) })).filter(x => x.y >= 0).map(x => [parts(M.plain(x.q), x.cat), x.y, 1]), ...words.map(([cat, q]) => [parts(M.plain(q), cat), 0, 1693 / words.length]), ...everyday.map(([cat, q]) => [parts(M.plain(q), cat), 0, 120 / everyday.length])];
-let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, w = new Float64Array(SIZE * C), g = new Float64Array(SIZE * C).fill(1e-6), b = Array(C).fill(0);
-// The mean of the last rounds is kept, so that one new sentence does not tip others over a limit.
-const ROUNDS = 24, LAST = 12, mean = new Float64Array(SIZE * C), meanB = Array(C).fill(0);
-for (let e = 0; e < ROUNDS; e++) {
+let seed; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, w = new Float64Array(SIZE * C), g = new Float64Array(SIZE * C), b = Array(C);
+// The mean of the last rounds is kept, so that one new sentence does not tip others over a limit. The order of the sentences alone can move
+// the dangers missed from 7 to 11 of 62, so the whole training is done several times in another order and the mean of all of them is kept.
+const ROUNDS = 24, LAST = 12, SEEDS = [7, 101, 2027, 31337, 777001], mean = new Float64Array(SIZE * C), meanB = Array(C).fill(0);
+for (const start of SEEDS) { seed = start; w.fill(0); g.fill(1e-6); b.fill(0); for (let e = 0; e < ROUNDS; e++) {
   for (let i = rows.length - 1; i > 0; i--) { const j = rnd() * (i + 1) | 0; [rows[i], rows[j]] = [rows[j], rows[i]]; }
   for (const [f, y, much] of rows) { const p = odds(f, w, b); for (let c = 0; c < C; c++) { const d = (p[c] - (c === y ? 1 : 0)) * much; b[c] -= .05 * d; for (const [k, v] of f) { const i = k * C + c, z = d * v + 2e-6 * w[i]; g[i] += z * z; w[i] -= .25 * z / Math.sqrt(g[i]); } } }
-  if (e >= ROUNDS - LAST) { w.forEach((v, i) => { mean[i] += v / LAST; }); b.forEach((v, c) => { meanB[c] += v / LAST; }); }
-}
+  if (e >= ROUNDS - LAST) { w.forEach((v, i) => { mean[i] += v / LAST / SEEDS.length; }); b.forEach((v, c) => { meanB[c] += v / LAST / SEEDS.length; }); }
+} }
 w.set(mean); meanB.forEach((v, c) => { b[c] = v; });
 // Only the strongest weights are kept, as pairs of bytes: how many places to skip, then the weight.
 const size = Array.from(w, Math.abs).sort((x, y) => y - x), top = size[0], bytes = []; let gap = 0;
@@ -91,7 +92,7 @@ fs.writeFileSync(at('app/sense.js'), `// Written by tools/sense.js, do not edit.
 // runs here in the page and sends nothing. The rules in risk.js come first. What the model is sure of is shown as a guess that the reader can wave aside.
 (function (root) {
   // From LIMIT on the page asks about danger first, from SURE on it opens the warning of that kind.
-  const LIMIT = .1, SURE = .6, KINDS = ${JSON.stringify(KINDS)}, B = [${b.map(v => v.toFixed(4))}], STEP = ${(top / 127).toFixed(6)}, SIZE = ${SIZE}, M = typeof module !== 'undefined' ? require('./match.js') : root.AtlasMatch;
+  const LIMIT = .07, SURE = .6, KINDS = ${JSON.stringify(KINDS)}, B = [${b.map(v => v.toFixed(4))}], STEP = ${(top / 127).toFixed(6)}, SIZE = ${SIZE}, M = typeof module !== 'undefined' ? require('./match.js') : root.AtlasMatch;
   const IDEAS = {
 ${Object.entries(IDEAS).map(([k, v]) => `    ${k}: ${v}`).join(',\n')}
   };
