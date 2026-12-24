@@ -4912,3 +4912,12 @@ O|coffee|the pump is louder than before
 O|coffee|机器用完要不要拔插头
 O|car|车里有小孩怎么装安全座椅
 O|car|tail light has moisture
+O|car|how do I set up a profile for each driver
+O|car|change the name shown on my driver profile
+O|car|which driver profile is active
+O|car|how do I delete an old driver profile
+O|car|the driver display shows the wrong name
+O|car|怎么新建一个驾驶员档案
+O|car|车机里我的名字怎么改
+O|car|how do I rename my phone in the bluetooth list
+O|car|where do I change the welcome message
