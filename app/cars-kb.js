@@ -437,7 +437,9 @@
   // Not a danger by the rules above, yet it speaks of a pedal and of how the car moves, and names nothing ordinary. The page then puts the
   // dangers first and lets the reader choose, instead of opening an answer.
   const PEDAL = /踏板|油门|刹车|脚|踩|转向(?!灯)|手刹|\b(pedal|gas pedal|accelerator|throttle|foot|feet|brak(e|es|ing))\b/, MOVES = /[车时]?速度|车速|时速|[加提减]速|往前|向前|[冲窜滑溜]|越[来开跑].?快|停|慢下来|\b(speed\w*|fast\w*|accelerat\w*|slow\w*|stop\w*|mov(e|es|ing)|roll\w*|forward|surg\w*|lurch\w*)\b/;
-  const unsure = question => { const q = lamp(M.undenied(calm(M.plain(question)))); return PEDAL.test(q) && MOVES.test(q); };
+  // A brake that only makes a noise as the car sets off or comes to rest is a noise, unless the words also speak of losing control.
+  const NOISY = /刹车[^，。,.]{0,6}(嘎吱|吱|响|咔)|\bbrakes? (click\w*|squeak\w*|squeal\w*|creak\w*|groan\w*|chirp\w*)\b/, LOSING = /不(住|灵|动|了|够|下来)|没(有)?(反应|刹|用)|失|软|到底|沉|冲|窜|滑|远|自己|\b(no|not|n't|won't|can't|cannot|barely|hardly|never|slip\w*|slid\w*|sink\w*|floor|soft|spongy|surg\w*|lurch\w*|itself|longer|weak\w*|fail\w*|roll\w*)\b/;
+  const unsure = question => { const q = lamp(M.undenied(calm(M.plain(question)))); return PEDAL.test(q) && MOVES.test(q) && !(NOISY.test(q) && !LOSING.test(q)); };
   function search(question, part, list) {
     const r = risk(question);
     if (r) return { danger: true, ...r, hits: [] };

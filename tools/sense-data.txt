@@ -3641,3 +3641,30 @@ O|car|brakes groan at low speed
 O|car|brakes creak as i come to a stop
 O|car|提示前方紧急制动不可用
 O|car|front emergency braking unavailable message
+O|car|门把手下面的漆起泡了
+O|car|车门下面的漆鼓包起泡
+O|car|引擎盖上的漆起了小泡
+O|car|paint is bubbling near the wheel arch
+O|car|jumped it and now it won't crank
+O|car|got a jump start, still won't crank
+O|car|jump started it yesterday and today nothing
+O|car|whoosh sound when I let off the gas
+O|car|whooshing noise when I lift off the throttle
+O|car|turbo whistles when I let off the gas
+O|car|松油门的时候有呼的一声
+O|car|speakers crackling
+O|car|speaker crackles on one side
+O|car|音响有噼啪的杂音
+O|car|front bumper is popping out
+O|car|bumper corner popped out of its clip
+O|car|保险杠一角翘起来了
+O|car|brakes click when I start moving
+O|car|a click from the brakes when I first drive off
+O|car|快停下来时刹车嘎吱响
+O|car|刹停前那一下嘎吱一声
+O|car|中控屏卡住了一直在加载
+O|car|中控屏幕一直转圈进不去
+O|car|infotainment stuck on the loading screen
+O|car|轮毂中间的小盖子丢了一个
+O|car|轮子中心盖少了一个
+O|car|hubcap fell off somewhere
