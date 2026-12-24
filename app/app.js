@@ -154,12 +154,12 @@
   // the part being checked now. They are kept apart because the first is seldom the cause.
   const shownAt = () => { const f = guided(); return f ? st.spot || f.seen[0] : null; }, seenAs = () => st.spot ? t('guide').seen : flow().seen[1 + li()];
   const showing = () => ['entry', 'works'].includes(st.view) && st.show || shownAt() || st.part, apart = () => !!shownAt() && shownAt() !== showing();
-  const tagOf = id => { const now = st.view === 'entry' && id === showing(); return guided() && (now || id === shownAt()) ? (now && !away() ? t('guide').now : seenAs()) + (unproven(id) ? t('guide').roughly : '') + ' · ' + pn(id) : pn(id); };
-  // What a step is about when it is not on the drawing (aim.js), and where a part sits on this car (places.js).
+  const tagOf = id => { const now = st.view === 'entry' && id === showing(); return guided() && (now || id === shownAt()) ? (now && !away() ? t('guide').now : seenAs()) + (unproven(id) ? t('guide').roughly : '') + ' · ' + pn(id) : pn(id) + (id === showing() && unproven(id) ? t('guide').roughly : ''); };
+  // What a step is about when it is not on the drawing (aim.js), and where a part sits on this car (places.js, coffee-places.js).
   const away = () => { const f = st.view === 'entry' && flow(); if (!f) return null; const at = F.walk(f, st.trail).at; return window.AtlasAim.off(st.id, at, f.nodes[at]); };
   const jumpAt = (id, on) => on && st.cat === 'car' ? window.CarPlaces.jump(mod(), id) : null, aimOf = (id, on) => (jumpAt(id, on) || [id])[0];
-  const unproven = id => { const w = st.cat === 'car' && window.CarPlaces.say(mod(), id, 0); return !!w && !w.sure; };
-  const whereIs = (id, on) => { const j = jumpAt(id, on); if (j) return el('p', { className: 'soft where' }, el('b', { textContent: t('guide').at }), j[1][li()]); const w = st.cat === 'car' && id && window.CarPlaces.say(mod(), id, li()), g = t('guide'); if (!w) return null; const src = w.page || w.src ? A().S[w.src] : null;
+  const placed = () => st.cat === 'car' ? window.CarPlaces : window.CoffeePlaces, unproven = id => { const w = id && placed().say(mod(), id, 0); return !!w && !w.sure; };
+  const whereIs = (id, on) => { const j = jumpAt(id, on); if (j) return el('p', { className: 'soft where' }, el('b', { textContent: t('guide').at }), j[1][li()]); const w = id && placed().say(mod(), id, li()), g = t('guide'); if (!w) return null; const src = w.page || w.src ? A().S[w.src] : null;
     return el('p', { className: 'soft where' }, el('b', { textContent: src ? g.at : g.rough }), w.text, src ? el('span', {}, st.lang === 'zh' ? '（' : ' (', el('a', { href: src[1] + (w.page ? '#page=' + w.page : ''), target: '_blank', rel: 'noopener', textContent: src[0] + (w.page ? g.page(w.page) : '') }), st.lang === 'zh' ? '）' : ')') : null); };
   // views[0] = the drawing as it was before the steps opened, views[n] = as it was at guided check n. Going back puts it back.
   // Looking at one part, or one system of parts, alone: { key: 'part' or a system id, ids }. The view from before is kept and put back.
@@ -463,7 +463,7 @@
     const pick = b => pickTo([b[0], b[1], b[2], there(b[3])]), pickTo = a => a[3] in HALT && !f.nodes[a[3]] ? () => { if (take()) showStop(); else { st.trail = [...st.trail, [w.at, a[0]]]; halt(st.cat, HALT[a[3]]); showStop(); } } : a[3].startsWith('goto:') ? () => follow(a[3].slice(5), [...st.trail, [w.at, a[0]]]) : go(() => { keepView(st.trail.length + 1); st.trail = [...st.trail, [w.at, a[0]]]; if (['solved', 'hand'].includes(a[3])) st.view = a[3]; else known(); });
     const goal = n.kind === 'do' && L.look(st.cat, seen(st.cat, st.id), true), out = away(), at = aimOf(n.part, n.list === 'jump'), shots = window.AtlasPairs.of(n, st.id);
     o.append(...[el('div', { className: 'step-card', tabIndex: -1 }, shots ? null : show(X.draw(n.pic, n.zh[0], mod()), '', goal ? shot(st.cat, st.id, true) : null, t('done')),
-        el('div', {}, el('p', { className: 'count' }, g[n.kind](asked() + 1)), el('ul', { className: 'spots' }, ...[(out || shownAt() !== at) && el('li', { className: 'saw' }, seenAs(), el('b', {}, circle(no(shownAt())), pn(shownAt()))), el('li', {}, g.now, out ? el('b', { textContent: out[li()] + g.out }) : el('b', {}, circle(no(at)), pn(at)))].filter(Boolean)), marked('p', 'head', d[0]), rows(G.cut(d[1])), out || n.placed ? null : whereIs(n.part, n.list === 'jump'))),
+        el('div', {}, el('p', { className: 'count' }, g[n.kind](asked() + 1)), el('ul', { className: 'spots' }, ...[(out || shownAt() !== at) && el('li', { className: 'saw' }, seenAs(), el('b', {}, circle(no(shownAt())), pn(shownAt()))), el('li', {}, g.now, out ? el('b', { textContent: out[li()] + g.out }) : el('b', {}, circle(no(at)), pn(at)))].filter(Boolean)), marked('p', 'head', d[0]), rows(G.cut(d[1])), out || n.placed ? null : whereIs(st.cat === 'coffee' && n.pic === 'switch' ? 'power' : n.part, n.list === 'jump'))),
       el('div', { className: 'chips act pickone' + (shots ? ' shots' : '') }, ...n.to.map(a => { const b = btn(a[1 + li()], pick(a)); if (shots) a[0] === 'unsure' ? b.className = 'wide' : b.prepend(drawn(X.draw(shots[a[0]], ''), 'shot') || ''); return b; }), el('p', { className: 'short', textContent: t('legal2') })),
       F.canSkip(n) ? btn(F.SKIP[1 + li()], pick(F.answer(n, 'skip')), 'text skip') : null,
       // Why this part, though the problem shows somewhere else.
@@ -936,13 +936,17 @@
     const calm = matchMedia('(prefers-reduced-motion: reduce)'), ray = new THREE.Raycaster(), v = new THREE.Vector3();
     orbit.enablePan = false; const touch = () => { renderer.domElement.style.touchAction = narrow.matches ? 'pan-y' : 'none'; }; touch(); narrow.addEventListener('change', touch, { signal }); orbit.minDistance = 25; orbit.maxDistance = 400; orbit.maxPolarAngle = 1.62; orbit.enableDamping = true;
     let gutter = 165; // room kept free on each side for the part names
+    // In a check the names may all stand on one side. The other side then needs no room, and the drawing moves over into it.
+    let sides = null; const shiftX = () => sides ? (sides[0] - sides[1]) / 2 : 0;
+    function aimCam() { const x = shiftX(); if (x) cam.setViewOffset(W, Hh, -x, 0, W, Hh); else if (cam.view && cam.view.enabled) cam.clearViewOffset(); }
+    function keepSides(next) { if (next && moved) return; const a = sides || [gutter, gutter], b = next || [gutter, gutter]; if (Math.abs(a[0] - b[0]) < 7 && Math.abs(a[1] - b[1]) < 7) return; sides = next; aimCam(); if (!moved) frameAll(); kick(); }
     let ex = 0, hover = null, want = null, pending = false, W = 1, Hh = 1;
     const dir = new THREE.Vector3(.62, .34, 1).normalize(), box3 = new THREE.Box3(); let way = dir; // the side it is looked at from, so that what sticks out there, such as the power cord, is framed too
     const corners = (f, ids) => { for (const m of meshes) { if (ids && !ids.includes(m.userData.part)) continue; if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox; for (let i = 0; i < 8; i++) f(v.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).applyMatrix4(m.matrixWorld)); } };
     // Middle of the drawing as it stands now, and the distance from which all of it fits between the part names.
     const mid = ids => { box3.makeEmpty(); corners(p => box3.expandByPoint(p), ids); return box3.getCenter(new THREE.Vector3()); };
-    function fit(ids, room = gutter) {
-      const c = mid(ids), x = new THREE.Vector3(0, 1, 0).cross(way).normalize(), y = way.clone().cross(x), t = Math.tan(cam.fov * Math.PI / 360), side = narrow.matches ? 16 : room, ty = t * Math.max(.4, (Hh - 40) / Hh), tx = t * Math.max(120, W - 2 * side) / Hh; let d = 0;
+    function fit(ids, room) {
+      const c = mid(ids), x = new THREE.Vector3(0, 1, 0).cross(way).normalize(), y = way.clone().cross(x), t = Math.tan(cam.fov * Math.PI / 360), spare = narrow.matches ? 32 : room ? 2 * room : sides ? sides[0] + sides[1] : 2 * gutter, ty = t * Math.max(.4, (Hh - 40) / Hh), tx = t * Math.max(120, W - spare) / Hh; let d = 0;
       corners(p => { p.sub(c); const z = p.dot(way); d = Math.max(d, z + Math.abs(p.dot(x)) / tx, z + Math.abs(p.dot(y)) / ty); }, ids); return d;
     }
     const centre = id => new THREE.Box3().setFromObject(parts[id]).getCenter(new THREE.Vector3());
@@ -1002,18 +1006,18 @@
     }
     let pins = false;
     function labels() {
-      const one = inStep(), shown = [], cx = W / 2, cur = showing(), zoomable = systems() && !narrow.matches && !one, layered = zoomable && tags === 'line';
+      const one = inStep(), shown = [], cx = W / 2 + shiftX(), cur = showing(), zoomable = systems() && !narrow.matches && !one, layered = zoomable && tags === 'line';
       if (zoomable) closeness(); else level = 1;
       // Names stand in the margins only while the drawing leaves them free. Zoomed in, numbers sit on the parts instead.
       let lo = 1e9, hi = -1e9; corners(p => { p.project(cam); if (p.z < 1) { const x = (p.x + 1) / 2 * W; lo = Math.min(lo, x); hi = Math.max(hi, x); } });
-      const slack = pins ? 12 : -14; pins = !layered && (narrow.matches || tags !== 'line' || lo < gutter - 16 + slack || hi > W - gutter + 16 - slack); $('view').classList.toggle('near', !!layered && level === 2);
-      const two = apart(); const stack = two && W >= 560 && W < 1150; $('view').classList.toggle('two', two && W < 560); $('view').classList.toggle('stack', stack); $('view').classList.toggle('pins', pins); wires.classList.toggle('hov', !!hoverSys && layered && level === 1 || !!hover && hover !== cur);
+      const slack = pins ? 12 : -14; pins = !layered && (narrow.matches || tags !== 'line' || lo < (sides ? sides[0] : gutter) - 16 + slack || hi > W - (sides ? sides[1] : gutter) + 16 - slack); $('view').classList.toggle('near', !!layered && level === 2);
+      const two = apart(); if (sides && (!one || !two || alone || narrow.matches)) keepSides(null); const stack = two && W >= 560 && W < 1150; $('view').classList.toggle('two', two && W < 560); $('view').classList.toggle('stack', stack); $('view').classList.toggle('pins', pins); wires.classList.toggle('hov', !!hoverSys && layered && level === 1 || !!hover && hover !== cur);
       for (const id in labs) {
         const L = labs[id], on = id === cur, saw = !on && id === shownAt(), hot = id === hover && !on, inside = P().hidden.includes(id) && ex < .35 && !st.xray;
         v.copy(anchors[id].c).applyMatrix4(anchors[id].m.matrixWorld).project(cam); L.x = (v.x + 1) / 2 * W; L.y = (1 - v.y) / 2 * Hh;
         const inView = v.z < 1 && L.x > 0 && L.x < W && L.y > 0 && L.y < Hh, show = inView && (!alone || alone.ids.includes(id)) && (on || saw || hot || !one && (!inside || !!alone) && tags !== 'off' && (!layered || level === 2));
         L.b.hidden = !show; L.line.style.display = L.dot.style.display = show ? '' : 'none'; if (!show) { L.side = 0; continue; }
-        L.dot.style.display = pins && !on && !saw && !hot ? 'none' : ''; const text = tagOf(id); if (L.text !== text) { const cut = text === pn(id) ? 0 : text.length - pn(id).length - 3; // the part's name, with the dot before it, is dropped where space is short
+        L.dot.style.display = pins && !on && !saw && !hot ? 'none' : ''; const text = tagOf(id); if (L.text !== text) { const cut = text.startsWith(pn(id)) ? 0 : text.length - pn(id).length - 3; // the part's name, with the dot before it, is dropped where space is short
           L.text = text; L.nm.replaceChildren(text.slice(0, cut), el('span', { className: cut ? 'pt' : '' }, cut ? el('span', { className: 'sep', textContent: ' · ' }) : '', cut ? text.slice(cut + 3) : text)); L.b.setAttribute('aria-label', text); L.w = 0; }
         L.b.setAttribute('aria-pressed', on); L.b.classList.toggle('hot', hot); L.b.classList.toggle('saw', saw); L.line.setAttribute('class', on ? 'on' : saw || hot ? 'hot' : ''); { const now = guided() && on; L.dot.setAttribute('class', 'dot' + (now && id !== shownAt() ? ' now' : saw || now ? ' saw' : '')); L.dot.setAttribute('r', now || saw ? 7 : 4); }
         L.big = on || saw || hot; shown.push(L);
@@ -1057,6 +1061,8 @@
       const cap = Math.max(1, Math.floor((Hh - 16) / tall));
       for (const L of shown) if (!L.side || Math.abs(L.x - cx) > 24) L.side = L.x < cx ? -1 : 1;
       for (const s of [-1, 1]) { const col = shown.filter(L => L.side === s).sort((a, b) => Math.abs(a.x - cx) - Math.abs(b.x - cx)); const over = () => shown.length - col.length; while (col.length > over() && (col.length > cap || col.length > shown.length * .62 + 1)) { col.shift().side = -s; if (over() >= cap && col.length <= over() + 1) break; } }
+      const wing = s => { const col = shown.filter(L => L.side === s); return col.length ? Math.ceil(Math.max(...col.map(L => L.w)) + 40) : 40; };
+      keepSides(one && apart() && !alone && !narrow.matches && shown.length ? [wing(-1), wing(1)] : null);
       for (const s of [-1, 1]) {
         const col = shown.filter(L => L.side === s).sort((a, b) => a.y - b.y); if (!col.length) continue;
         const edge = tall / 2 + 3, gap = Math.min(tall + 8, (Hh - 2 * edge) / Math.max(1, col.length - 1)), ys = []; let y = edge;
@@ -1108,11 +1114,11 @@
     orbit.addEventListener('start', () => { $('view').classList.add('drag'); if (!$('tools').classList.contains('moved')) { turned = view(); $('tools').classList.add('moved'); } }); orbit.addEventListener('end', () => { $('view').classList.remove('drag'); kick(); });
     // Until the reader turns or zooms the drawing, it is re-framed whenever the space for it changes.
     let moved = false, autoX = false;
-    const spot = id => window.CarPlaces && st.cat === 'car' ? CarPlaces.view(mod(), id) : null, atRear = id => (spot(id) || { rear: P().rear.includes(id) }).rear;
+    const spot = id => mod() ? placed().view(mod(), id) : null, atRear = id => (spot(id) || { rear: P().rear.includes(id) }).rear;
     const back = id => new THREE.Vector3((spot(id) || {}).right ? -.75 : .75, .35, -1).normalize(); // seen from behind, on the side the part is
     const soloWant = () => { const only = alone.ids.length === 1 && alone.ids[0], w = { ids: alone.ids, dist: () => Math.max(fit(alone.ids) * 1.1, fit() * .4), dir: atRear(only) ? back(only) : cam.position.z < orbit.target.z ? dir : want && want.dir }; return w; };
     const frameAll = () => { if (alone) { want = soloWant(); return; } const near = showing() && inStep() && !apart(); want = { id: near ? showing() : null, dist: () => fit() * (near ? .8 : 1), dir: want && want.dir }; };
-    const size = () => { W = box.clientWidth; Hh = box.clientHeight; if (!W || !Hh) return; renderer.setSize(W, Hh, false); cam.aspect = W / Hh; cam.updateProjectionMatrix(); if (!moved) frameAll(); kick(); };
+    const size = () => { W = box.clientWidth; Hh = box.clientHeight; if (!W || !Hh) return; renderer.setSize(W, Hh, false); cam.aspect = W / Hh; aimCam(); cam.updateProjectionMatrix(); if (!moved) frameAll(); kick(); };
     const ro = new ResizeObserver(size); size(); ro.observe(box); undo.push(() => ro.disconnect());
     // True when other parts cover nearly all of this one from where the drawing will be seen, such as the fuel tank behind the body.
     function unseen(id, turn) {
