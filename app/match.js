@@ -459,14 +459,15 @@
     // The last outcome is "none of these", from the line '-' in says.js.
     const texts = [...own('-').map(l => [l, N - 1, 2]), ...list.flatMap((e, y) => [...[...own(e.id), e.zh[0], e.en[0]].map(l => [l, y, 2]), ...e.kw.split('|').map(k => [k.replace(/\+/g, ' '), y, 1])])], rows = []; let set, index, rare, W, at = 0;
     // An answer with few sentences would lose to one with many, so each of its sentences counts a little more.
-    const much = new Float64Array(N); for (const t of texts) much[t[1]] += t[2]; const usual = much.reduce((a, b) => a + b, 0) / N; for (const t of texts) t[2] *= Math.min(4, (usual / much[t[1]]) ** .3);
+    const much = new Float64Array(N); for (const t of texts) much[t[1]] += t[2]; const usual = much.reduce((a, b) => a + b, 0) / N; for (const t of texts) { t[2] *= Math.min(4, (usual / much[t[1]]) ** .3); t[3] = mark(t[0] + t[1]); }
+    texts.sort((a, b) => a[3] - b[3]);
     const vec = m => { const at = [], x = []; let n = 0; for (const [k, v] of m) { const i = index.get(k), w = v * (i == null ? Math.log(2 * rows.length + 2) : rare[i]); n += w * w; if (i != null) { at.push(i * N); x.push(w); } } n = Math.sqrt(n) || 1; return { at: Int32Array.from(at), x: Float64Array.from(x, v => v / n) }; };
     const odds = v => { const o = new Float64Array(N); v.at.forEach((a, j) => { for (let i = 0; i < N; i++) o[i] += W[a + i] * v.x[j]; }); const top = Math.max(...o); let sum = 0; for (let i = 0; i < N; i++) sum += o[i] = Math.exp(o[i] - top); for (let i = 0; i < N; i++) o[i] /= sum; return o; };
     // One sentence. Only half of its clues are used each time, not always the same ones, so no answer hangs on one telling word and a question that puts
-    // it another way is still understood. The choice looks random but is always the same for the same files. Answers that are out of the race are left alone.
+    // it another way is still understood. Answers that are out of the race are left alone.
     const o = new Float64Array(N), on = new Int32Array(N), at2 = new Int32Array(400), x2 = new Float64Array(400);
     const learn = (v, y, w, turn) => {
-      let m = 0, n = 0, r = (turn * 2654435761) >>> 0;
+      let m = 0, n = 0, r = turn;
       for (let j = 0; j < v.at.length && m < 400; j++) { r = (Math.imul(r, 1664525) + 1013904223) >>> 0; if (r >= 2147483648) { at2[m] = v.at[j]; n += v.x[j] ** 2; x2[m++] = v.x[j]; } }
       if (!m) return; n = 1 / Math.sqrt(n); o.fill(0);
       for (let j = 0; j < m; j++) { const a = at2[j], x = x2[j] *= n; for (let i = 0; i < N; i++) o[i] += W[a + i] * x; }
@@ -476,15 +477,17 @@
       for (let j = 0; j < m; j++) { const a = at2[j], x = x2[j]; for (let i = 0; i < k; i++) W[a + on[i]] += o[on[i]] * x; }
     };
     const step = (until = Infinity) => {
-      while (rows.length < texts.length) { const [l, y, w] = texts[rows.length], m = clues(tidy(l)); rows.push([m, y, w]); for (const k of m.keys()) seen.set(k, (seen.get(k) || 0) + 1); if (performance.now() > until) return false; }
-      if (!set) { index = new Map([...seen.keys()].map((k, i) => [k, i])); rare = Float64Array.from([...seen.values()], n => Math.log((rows.length + 1) / (n + .5))); W = new Float32Array(index.size * N); set = rows.map(([m, y, w]) => [vec(m), y, w]); }
-      // A fixed order, so the same files always give the same answers.
-      while (at < ROUNDS * set.length) { const turn = at / set.length | 0, [v, y, w] = set[((at % set.length) * 7919 + turn * 13) % set.length]; learn(v, y, w, at); at++; if (!(at & 15) && performance.now() > until) return false; }
+      while (rows.length < texts.length) { const [l, y, w, s] = texts[rows.length], m = clues(tidy(l)); rows.push([m, y, w, s]); for (const k of m.keys()) seen.set(k, (seen.get(k) || 0) + 1); if (performance.now() > until) return false; }
+      if (!set) { index = new Map([...seen.keys()].map((k, i) => [k, i])); rare = Float64Array.from([...seen.values()], n => Math.log((rows.length + 1) / (n + .5))); W = new Float32Array(index.size * N); set = rows.map(([m, y, w, s]) => [vec(m), y, w, s]); }
+      // The order and the clues left out hang on each sentence alone, so the same files always give the same answers and one new sentence moves little.
+      while (at < ROUNDS * set.length) { const turn = at / set.length | 0, [v, y, w, s] = set[turn & 1 ? set.length - 1 - at % set.length : at % set.length]; learn(v, y, w, (s ^ (turn + 1) * 2654435761) >>> 0); at++; if (!(at & 15) && performance.now() > until) return false; }
       return true;
     };
     const it = { step, odds: q => { step(); return odds(vec(clues(tidy(unnamed(q))))); } }; taught.set(key, it); return it;
   }
   const ROUNDS = 8;
+  // A number that belongs to a sentence (FNV).
+  const mark = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822519); return (h ^ h >>> 13) >>> 0; };
   const likely = (question, list, parts) => { const o = learner(list, parts).odds(question); const m = new Map(list.map((e, i) => [e, o[i]])); m.none = o[list.length]; return m; };
   // Does an answer speak about what was asked? Two signs, both read from the answer itself, so a new answer needs no extra work.
   // cover = how much of the question, rare words counting more, the answer uses anywhere in its words.
