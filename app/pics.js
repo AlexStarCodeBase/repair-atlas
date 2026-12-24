@@ -1,6 +1,6 @@
 // Simple drawings for the repair steps. All of them are drawn here by hand as shapes; nothing is traced or copied from a manual.
 // pick(text, id, cat) reads the Chinese step text (so both languages get the same drawing) and returns the name of a drawing.
-// draw(name, text) returns it as SVG. Colours come from the page through the pc-* classes.
+// draw(name, text, model) returns it as SVG. Colours come from the page through the pc-* classes.
 (function (root) {
   const p = (d, c = 'l') => (c === 'cable' ? `<path d="${d}" class="pc-case"/>` : '') + `<path d="${d}" class="pc-${c}"/>`, c = (x, y, r, k = 'b') => `<circle cx="${x}" cy="${y}" r="${r}" class="pc-${k}"/>`, r = (x, y, w, h, q = 3, k = 'b') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" class="pc-${k}"/>`;
   const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m]);
@@ -25,10 +25,9 @@
   const phone = (x, y) => r(x, y, 32, 58, 6) + r(x + 4, y + 7, 24, 40, 2, 'glass') + c(x + 16, y + 52, 1.800, 'dark'), man = (x, y, k = 'b') => c(x, y, 9, k) + p(`M${x - 16} ${y + 38}q0-24 16-24t16 24z`, k), gauge = (x, y, q, a, s) => c(x, y, q) + p(`M${x - q * .62} ${y + q * .42}A${q * .75} ${q * .75} 0 1 1 ${x + q * .62} ${y + q * .42}`, 'th') + g(x, y, p(`M0 0V${-q * .66}`, 'needle'), 1, a) + c(x, y, 3, 'dark') + (s ? t(x, y + q + 15, s, 13, 'v') : '');
   const tank2 = (x, y, lvl, k = 'cool') => r(x + 18, y - 9, 22, 10, 3, 'dark') + r(x, y, 58, 62, 8) + wave(x + 3, y + lvl, 52, 59 - lvl, k) + p(`M${x + 40} ${y + 16}h18M${x + 40} ${y + 42}h18`) + t(x + 80, y + 21, 'MAX', 11) + t(x + 80, y + 47, 'MIN', 11), air3 = k => r(34, 24, 62, 56, 8, 'dark') + p('M44 38h42M44 52h42M44 66h42', 'w') + [[52, 100], [34, 80], [70, 80]].slice(0, k).map(q => p(`M108 ${q[0]}q14-10 28 0t28 0${k > 1 ? 't28 0' : ''}`, 'flow')).join(''), tank1 = lvl => r(92, 17, 22, 10, 3, 'dark') + r(74, 26, 58, 62, 8) + wave(77, 26 + lvl, 52, 59 - lvl, 'cool') + p('M112 58h20', 'thick'), hood = (x, y, up) => (up ? p(`M${x} ${y}L${x - 52} ${y - 34}`, 'thick') + p(`M${x - 34} ${y - 4}L${x - 38} ${y - 25}`) : p(`M${x} ${y}Q${x - 40} ${y - 6} ${x - 58} ${y + 6}`, 'thick')) + p(`M${x} ${y}l18-18h40M${x} ${y}v34h52M${x - 58} ${y + 8}v26h20`) + wheel(x - 20, y + 34, 14);
   const lights = (n, on) => Array.from({ length: n }, (_, i) => lamp(60 + i * 40, 52, on(i))).join(''), key = (x, y) => r(x, y, 34, 56, 12, 'dark') + r(x + 8, y + 12, 18, 8, 3) + r(x + 8, y + 26, 18, 8, 3), filter = (x, y, k = 'b') => r(x, y, 62, 40, 3, k) + p(Array.from({ length: 7 }, (_, i) => `M${x + 8 + i * 7.700} ${y + 5}v30`).join(''), 'th'), dash = s => p('M20 94Q24 34 78 30H162Q216 34 220 94z') + s, person = (x, y) => man(x, y) + wrench(x + 27, y + 14, 20, .55);
-  // Which way a steam or hot water knob opens: 1 = clockwise, -1 = counterclockwise. Only where the maker's manual says so (coffee/notes/turns.md in the source library).
-  // Every other knob is drawn without a turning arrow. On BES870 the same dial goes right for steam and left for hot water. BUTTON: steam is a button or a touch field, there is no knob.
-  const OPENS = { e24: -1, marax: -1, bianca: -1 }, BUTTON = ['bes450', 'bes500', 'bes880', 'ec9155', 'kes6403', 'kes6551'];
-  const opens = (s, id) => id === 'bes870' ? (/热水/.test(s) ? -1 : 1) : OPENS[id] || 0;
+  // m is the model's own record in models.js. `opens` there says which way its steam and hot water knobs open: 1 = clockwise, -1 = counterclockwise.
+  // It is filled in only where the maker's manual says so; every other knob is drawn without a turning arrow. `water` is there only when it differs from steam.
+  const opens = (s, m) => { const o = m?.opens || {}; return !o.water ? o.steam || 0 : /蒸汽或热水/.test(s) ? 0 : /热水/.test(s) ? o.water : o.steam; }, pressed = m => ['button', 'screen'].includes(m?.steam);
   const amount = s => { const m = /(\d+(?:\.\d+)?(?:\s?[–-]\s?\d+)?)\s*(分钟|秒|小时)/.exec(s); return m ? m[1].replace(/\s/g, '') + { 分钟: ' min', 秒: ' s', 小时: ' h' }[m[2]] : ''; }, find = (s, re) => (re.exec(s) || [''])[0];
 
   const milsign = (x, y, z = 1) => g(x, y, p('M-22 9V-9H-14V-15H6V-9H12L20-1V13H14L10 17H-12L-16 9zM-30-7V7M-30 0H-22M-5-15V-21M-13-21H3M20 4H27M28-3V12', 'litl'), z);
@@ -61,8 +60,8 @@
     tankwipe: s => (/装回/.test(s) ? arrow(28, 24, 28, 82) : '') + tankBox(48, 16, 24) + cloth(126, 60) + p('M120 48q24-14 48 0', 'go'),
     tankleak: s => (/取下水箱/.test(s) ? arrow(28, 72, 28, 16) : '') + tankBox(56, 8, 24) + p('M38 90h98l8 8H30z') + drop(85, 88, .7) + c(172, 44, 20, 'glass') + p('M186 58l18 20', 'thick'),
     purge: s => p('M92 8V24Q92 40 78 58L70 72', 'thick') + steam(46, 98) + (amount(s) ? clock(178, 44, amount(s)) : r(140, 80, 74, 14, 3, 'dark')) + c(92, 12, 10, 'mid'),
-    knob: (s, id) => c(96, 54, 30) + r(91, 26, 10, 30, 3, 'dark') + (opens(s, id) ? turn(96, 54, 42, opens(s, id)) : '') + steam(176, 62) + p('M170 76h34', 'thick'),
-    knoboff: (s, id) => (BUTTON.includes(id) ? r(60, 26, 72, 56, 8, 'dark') + c(96, 54, 15, 'act') : c(96, 54, 30) + r(91, 26, 10, 30, 3, 'dark') + (OPENS[id] ? turn(96, 54, 42, -OPENS[id]) : '')) + steam(174, 62) + ban(186, 54, 26),
+    knob: (s, m) => c(96, 54, 30) + r(91, 26, 10, 30, 3, 'dark') + (opens(s, m) ? turn(96, 54, 42, opens(s, m)) : '') + steam(176, 62) + p('M170 76h34', 'thick'),
+    knoboff: (s, m) => (pressed(m) ? r(60, 26, 72, 56, 8, 'dark') + c(96, 54, 15, 'act') : c(96, 54, 30) + r(91, 26, 10, 30, 3, 'dark') + (opens(s, m) ? turn(96, 54, 42, -opens(s, m)) : '')) + steam(174, 62) + ban(186, 54, 26),
     flush: s => /取下手柄/.test(s) ? group(48, 8) + porta(48, 38) + way('M96 82Q50 98 10 80M22 78l-12 2 6 11') + clock(150, 42, amount(s)) + group(204, 8) + p('M192 36v46M204 36v46M216 36v46', 'flow') : group(96, 10) + p('M80 38v48M90 38v48M100 38v48M110 38v48', 'flow') + r(58, 88, 76, 10, 3, 'dark') + (amount(s) ? clock(184, 46, amount(s)) : yes(168, 60)),
     even: () => group(66, 10) + p('M50 38v44M60 38v44M70 38v44M80 38v44', 'flow') + yes(66, 98) + group(172, 10) + p('M156 38v44M164 38q0 24-6 44', 'flow') + bad(172, 98),
     lock: () => group(92, 14) + porta(92, 42) + way('M56 90Q104 106 150 88M138 86l13 2-8 11'),
@@ -448,8 +447,8 @@
   const first = s => s.split('。')[0];
   function pick(s, id, cat) { for (const [k, name, re, ids, head] of R) if (k === cat && (!ids || ids.test(id)) && re.test(head ? first(s) : s)) return name; return ''; }
   // A drawing that is missing or fails is left out. The words carry the step without it, and the page goes on.
-  // s is the Chinese text of the step, id the model: some drawings change with them.
-  const draw = (name, s, id) => { try { return D[name] ? `<svg viewBox="0 0 240 110" aria-hidden="true">${D[name](s || '', id)}</svg>` : ''; } catch (x) { return ''; } };
+  // s is the Chinese text of the step, m the record of the model: some drawings change with them.
+  const draw = (name, s, m) => { try { return D[name] ? `<svg viewBox="0 0 240 110" aria-hidden="true">${D[name](s || '', m)}</svg>` : ''; } catch (x) { return ''; } };
   // The shapes, for the drawings in looks.js.
   const H = { p, c, r, t, g, way, arrow, turn, yes, bad, clock, drop, steam, wave, wheel, car, cup, tankBox, cloth, lamp, plug, wall, gauge, bottle, filter };
   const api = { D, R, H, pick, draw };

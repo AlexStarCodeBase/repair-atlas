@@ -31,15 +31,15 @@ const why = Object.fromEntries(Object.entries(TOLD).flatMap(([k, [, list]]) => l
 const HAND = /拧|拔|推(?=[到回进上离])|拉(?=[出开住起])|撬|掀|拆下|取下|取出|抽出|抬起|抬离|压到底|插到底|插进|插紧|装回|装上|装到位|装到底|转到|转下|转紧/;
 const act = s => (s.split(/(?<=[。？])/).find(x => !/^(先|绝对)?(不要|别)/.test(x)) || '').replace(/(不要|不用|不能|别)[^，。；]*/g, '');
 let moves = 0, shown = 0; const seen = new Set();
-const hand = (pic, s, id, at) => { const key = pic + '|' + s + '|' + (/knob/.test(pic) ? id : ''); if (seen.has(key) || !HAND.test(act(s))) return; seen.add(key); moves++; if (/data-way/.test(X.draw(pic, s, id))) { shown++; return; } told.add(pic); ok(why[pic], at, 'moves something, but the drawing does not show which way:', pic, s); };
+const hand = (pic, s, m, at) => { const key = pic + '|' + s + '|' + (/knob/.test(pic) ? m.id : ''); if (seen.has(key) || !HAND.test(act(s))) return; seen.add(key); moves++; if (/data-way/.test(X.draw(pic, s, m))) { shown++; return; } told.add(pic); ok(why[pic], at, 'moves something, but the drawing does not show which way:', pic, s); };
 for (const [cat, A] of [['coffee', COFFEE], ['car', CAR]]) for (const m of [{ id: '' }, ...A.MODELS]) for (const e of A.kbFor(m.id)) {
-  e.zh[2].forEach(s => hand(X.pick(s, e.id, cat) || 'look', s, m.id, m.id + '/' + e.id));
-  const f = F.flowOf(m.id, e.id, cat); if (f) for (const [k, x] of Object.entries(f.nodes)) if (x.zh) hand(x.pic, x.zh[0], m.id, m.id + '/' + e.id + '#' + k);
+  e.zh[2].forEach(s => hand(X.pick(s, e.id, cat) || 'look', s, m, m.id + '/' + e.id));
+  const f = F.flowOf(m.id, e.id, cat); if (f) for (const [k, x] of Object.entries(f.nodes)) if (x.zh) hand(x.pic, x.zh[0], m, m.id + '/' + e.id + '#' + k);
 }
 for (const p of Object.keys(why)) ok(told.has(p), p, 'has a reason but no step needs it');
 ok(shown > moves * .75, 'steps with a direction', shown, 'of', moves);
 // A knob gets a turning arrow only on the machines whose manual names the direction.
-ok(/data-way/.test(X.draw('knob', '', 'e24')) && !/data-way/.test(X.draw('knob', '', 'silvia')) && X.draw('knob', '转到热水', 'bes870') !== X.draw('knob', '转到蒸汽', 'bes870'), 'knobs');
+ok(/data-way/.test(X.draw('knob', '', COFFEE.modelOf('e24'))) && !/data-way/.test(X.draw('knob', '', COFFEE.modelOf('silvia'))) && X.draw('knob', '转到热水', COFFEE.modelOf('bes870')) !== X.draw('knob', '转到蒸汽', COFFEE.modelOf('bes870')), 'knobs');
 const both = (p, a, b) => ok(X.draw(p, a) !== X.draw(p, b), p, 'taking out and putting back look the same'); both('glovefilter', '拉出滤芯。', '换空调滤芯。'); both('gasket', '取下', '装回分水网。'); both('charge', '拔下来', '插上附近的充电桩'); both('flush', '慢慢取下手柄', '放水'); both('stalk', '往上推', '压到最低');
 
 // Steps about something that is not on the machine.
