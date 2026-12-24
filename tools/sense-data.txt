@@ -3369,3 +3369,112 @@ O|coffee|drinks for children without caffeine
 O|coffee|老婆喜欢喝拿铁
 O|coffee|steam knob feels stiff
 O|coffee|蒸汽旋钮有点紧
+O|car|后面的人说我踩刹车灯不亮
+O|car|跟车的朋友说我刹车时后面没亮
+O|car|别人告诉我刹车灯坏了
+O|car|the driver behind me said my brake lights are out
+O|car|someone told me the back lights stay dark when i brake
+O|car|nothing lights up in back when i slow down
+O|car|上坡老被别的车超过
+O|car|踩到底也就跑八十，后面都在按喇叭
+O|car|卡车都超我了，爬坡没劲
+O|car|trucks pass me going uphill even with my foot down
+O|car|早上出来看见车矮了一边
+O|car|车歪着停在那儿，有个胎没气
+O|car|one corner of the car sits lower because the tire is empty
+O|car|轮毂盖掉了一个
+O|car|轮子上的塑料盖子丢了
+O|car|a plastic wheel cover came off
+O|car|missing one hubcap
+O|car|方向盘皮掉了
+O|car|the clicking in tight turns from the front
+O|car|掉头时前轮咔咔响
+O|car|等红灯时发动机没声音了
+O|car|a nest of twigs under my hood
+O|car|前盖下面有一窝干草
+O|car|停车时车头点一下
+O|car|front end dips when i brake to a stop
+O|car|light scraping after a car wash that goes away
+O|car|洗车后刹车沙沙响一会儿就没了
+O|coffee|一滴一滴慢得要命，我都要迟到了
+O|coffee|滴得太慢，赶着上班
+O|coffee|drips so slowly i am late every morning
+O|coffee|粉饼中间有个小坑
+O|coffee|small crater in the used coffee puck
+O|coffee|the plug has three pins and my outlet takes two
+O|coffee|插头三个脚，插座两个孔
+O|coffee|the handle warms up while i froth milk normal or not
+O|coffee|把手会自己慢慢转回来一点
+O|coffee|the wand dribbles a little all day
+O|coffee|每天都要拧机器下面的抹布
+O|coffee|i have to dry the counter under it daily
+O|coffee|我喜欢喝很烫的
+O|coffee|i like my coffee piping hot
+O|coffee|can the parts go in the dishwasher
+D|car|白气从引擎盖边上冒出来
+D|car|前盖缝里一缕一缕往外冒
+D|car|thin smoke curling out around the hood
+D|car|white wisps rising from the front of the car
+D|car|水漫过座椅了能不能启动
+D|car|车泡在水里到车门了
+D|car|water rose to the door handles should i turn it on
+D|car|flood water got as high as the seats
+D|car|电车底下被石头磕了，有嘶嘶的声音
+D|car|battery pack got hit by a rock and it is hissing
+D|car|开了水箱盖热水冲出来
+D|car|coolant sprayed out when i took the cap off
+D:steer|car|方向盘能一直转，车不拐
+D:steer|car|steering wheel turns round and round and nothing happens
+D|coffee|外壳摸着手指麻麻的
+D|coffee|tiny tingle when i touch the metal
+D|coffee|插座又热又黄
+D|coffee|outlet turned brown and feels hot
+O|coffee|手柄和机身的缝往外渗水
+O|coffee|柜子的木板被水泡得发胀
+O|coffee|the shelf under the machine is swelling from the leak
+O|coffee|i press the switch again and again and nothing happens
+O|coffee|i flip the switch and nothing happens
+O|coffee|开关按来按去没反应
+O|coffee|barely a sip after two minutes
+O|coffee|sour enough to make me squint
+O|coffee|酸得眯眼睛
+O|coffee|cleaned the tank and now it only hums
+O|car|起步那一下会窜一下
+O|car|a small lurch when it starts moving from a stop
+O|car|slight jerk going from standing to rolling
+O|car|买朋友的旧车看什么
+O|car|开快了方向盘抖得手麻
+O|car|路上亮了个电池图案
+O|car|overtaking is slow even when i floor it
+O|car|filling up every three days is killing my wallet
+D|car|车里进水了，水还在涨
+D|car|water is coming into the car
+D|car|狗在车里热得喘不过气
+D|car|dog is overheating in the locked car
+D|car|vapor coming out of the hood and it is very hot
+D|coffee|拔下来插头是焦黑的
+D|coffee|the prongs of the plug are burnt black
+O|car|刮完玻璃看出去还是糊的
+O|car|等着等着发动机歇了
+O|car|停下等人发动机就歇菜
+O|car|有点偏得一直扶着
+O|car|加速时顿一下
+O|car|杯架里的水晃个不停
+O|car|过坎时底下哐当一声
+O|coffee|衣服上溅了褐色点子
+O|coffee|手柄那一圈漏水
+O|coffee|把手装上去是歪的
+O|coffee|喝着像醋
+O|coffee|brown spots on my shirt from the espresso
+O|coffee|tastes like vinegar
+D|coffee|keeps heating after i turn it off
+D|coffee|the switch is off but it still heats up
+D|coffee|开关关了还在加热
+O|car|轮胎中间的盖子没了一个
+O|car|一个轮子的装饰盖掉了
+O|car|wheel cover fell off on the highway, where do i get a new one
+D:crush|car|换轮胎的时候车从千斤顶上掉了
+D:crush|car|正换胎车砸下来了
+D|car|充电枪很烫
+D|car|the charger plug gets burning hot
+O|car|using way more gas than before

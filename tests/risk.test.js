@@ -1541,7 +1541,7 @@ for (const m of API.coffee.MODELS) {
 }
 // First aid is shown only for what it is about, and vague signs of an accident put the dangers first without stopping.
 { const M = require('../app/match.js'), aid = q => M.hurt(M.plain(q));
-  for (const [q, want] of [['小狗喝了防冻液', 'poison'], ['battery acid got in my eye', 'poison'], ['手被蒸汽烫起泡了', 'burn'], ['I scalded my hand', 'burn'], ['手指卡在引擎盖里', true], ['怎么避免烫伤', false], ['怎么除垢', false], ['手柄烫手', false]]) count('first aid', aid(q) === want, q, aid(q));
+  for (const [q, want] of [['小狗喝了防冻液', 'poison'], ['battery acid got in my eye', 'poison'], ['手被蒸汽烫起泡了', 'burn'], ['I scalded my hand', 'burn'], ['手指卡在引擎盖里', true], ['孩子锁在后座里了，外面很热', 'shut'], ['my toddler is locked in the back seat', 'shut'], ['dog locked in car', 'shut'], ['keys locked in the car', false], ['my dog sheds hair in the car', false], ['怎么避免烫伤', false], ['怎么除垢', false], ['手柄烫手', false]]) count('first aid', aid(q) === want, q, aid(q));
   for (const [q, want] of [['差点出事', true], ['it smells weird', true], ['咖啡太酸', false], ['打不着火', false], ['how to install a child seat', false]]) count('dangers first', M.uneasy(q) === want, q); }
 
 // Which warning the page shows, whichever section is open. [open section, question, section whose warning is right, family] or null for no warning.
