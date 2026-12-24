@@ -60,9 +60,9 @@
   // The exact place inside a part, for steps whose hand or eye goes to one small thing there: the pedal and not the dashboard, the lever and not
   // the whole group head. The drawings carry the same names (userData.spot). Only what is drawn where this model has it, or where every one has it.
   const SPOT = {
-    brakepedal: ['刹车踏板', 'brake pedal'], gaspedal: ['油门踏板', 'gas pedal'], wheel: ['方向盘', 'steering wheel'], gauges: ['仪表', 'gauges'], screen: ['中控屏', 'center screen'],
-    fluid: ['制动液壶', 'brake fluid reservoir'], dipstick: ['机油尺', 'oil dipstick'], oilcap: ['机油盖', 'oil filler cap'],
-    lever: ['拨杆', 'lever'], mains: ['电源开关', 'power switch'], rear: ['背后的总开关', 'main switch at the back'], plug: ['插头', 'plug'], water: ['热水旋钮', 'hot water knob'], hopper: ['豆仓', 'bean hopper'], basket: ['粉碗', 'basket'], tip: ['蒸汽喷嘴', 'steam tip']
+    brakepedal: ['刹车踏板', 'Brake pedal'], gaspedal: ['油门踏板', 'Gas pedal'], wheel: ['方向盘', 'Steering wheel'], gauges: ['仪表', 'Gauges'], screen: ['中控屏', 'Center screen'],
+    fluid: ['制动液壶', 'Brake fluid reservoir'], dipstick: ['机油尺', 'Oil dipstick'], oilcap: ['机油盖', 'Oil filler cap'],
+    lever: ['拨杆', 'Lever'], mains: ['电源开关', 'Power switch'], rear: ['背后的总开关', 'Main switch at the back'], plug: ['插头', 'Plug'], water: ['热水旋钮', 'Hot water knob'], hopper: ['豆仓', 'Bean hopper'], basket: ['粉碗', 'Basket'], tip: ['蒸汽喷嘴', 'Steam tip']
   };
   const set = s => new Set(s.split(' ')), LAMPS = set('fuelgauge tempgauge coldgauge tripmeter warnlamp brakered brakeamber absonly redoil millamp milred tirelamp skidlamp twolamps alllamps keywarn padlife'),
     READ = set('screen oilscreen tpmsset oilreset skidoff app roadside gearmsg beepdash stopstart battlamp rssetting wheels'), KEYS = set('switch podon heatup wait autooff');
