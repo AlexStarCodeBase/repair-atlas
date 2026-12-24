@@ -229,7 +229,7 @@
         'Tap the pitcher once or twice to break big bubbles, swirl until glossy, and pour at once.',
         'Wipe the wand with a damp cloth right away and purge again. Dried milk blocks the holes.']] },
     { id: 'water', parts: ['tank'], src: ['hardwater', 'moldtank'],
-      kw: 'metallic|metal taste|taste+metal|金属味|铁锈味|用什么水|哪种水|什么水+好|纯净水|蒸馏水|自来水|矿泉水|过滤水|滤芯|滤水器|水箱+霉|水箱+发霉|水箱+绿|水箱+黏|水箱+臭|水箱+味|发霉|霉味|塑料味|水+有味|which water|what water|what kind of water|distilled|bottled water|tap water|water filter|filter+replace|filter+change|mold|mould|mildew|slime|algae|musty|plastic taste|tank+smell|reservoir+smell|reservoir+clean',
+      kw: 'metallic|metal taste|taste+metal|金属味|铁锈味|用什么水|哪种水|什么水+好|纯净水|蒸馏水|自来水|矿泉水|过滤水|滤芯|滤水器|水箱+霉|水箱+发霉|水箱+绿|水箱+黏|水箱+臭|水箱+味|发霉|霉味|水+有味|which water|what water|what kind of water|distilled|bottled water|tap water|water filter|filter+replace|filter+change|mold|mould|mildew|slime|algae|musty|tank+smell|reservoir+smell|reservoir+clean',
       zh: ['水有异味、水箱发霉，或不知道用什么水', '咖啡大部分是水。水不对，味道会怪，机器也容易结垢。', [
         '关机拔电，倒掉剩水，取下水箱和滤芯。',
         '用温水加洗洁精刷水箱、盖子和角落，冲到没有泡沫，晾干再装回。机身里面不要泼水。',
