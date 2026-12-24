@@ -261,7 +261,7 @@
         'A new bag means dialing in again. Note the old setting and start from there.',
         'Fresh beans, same dose, and the time still jumps around: look for old coffee packed in the grinder, then check the shower screen.']] },
     { id: 'store', topic: 1, parts: ['tank', 'tray'], src: ['brevman', 'gagman'], sure: /收起来|存放|过冬|冻坏|\b(stor(e|ing|age)|put it away|winteri\w+|vacation)\b/i,
-      kw: '长期不用|很久不用|一段时间不用|几个月不用|月不用|月+不用|周不用|怎么收|going away|收起来|存放|出远门|度假|过冬|结冰|冻坏|搬家|store it|store my|storing|storage|put it away|not using it for|for months|vacation|on holiday|winterize|freez|frozen|moving house|drain the machine',
+      kw: '停用+月|停用一个月|长期不用|很久不用|一段时间不用|几个月不用|月不用|月+不用|周不用|怎么收|going away|收起来|存放|出远门|度假|过冬|结冰|冻坏|搬家|store it|store my|storing|storage|put it away|not using it for|for months|vacation|on holiday|winterize|freez|frozen|moving house|drain the machine',
       zh: ['长期不用，怎么收起来', '最怕两件事：旧水和咖啡渣发霉，或水在里面结冰冻坏机器。', [
         '先放一杯清水冲干净，再擦净冲煮头、分水网和蒸汽棒。',
         '关机，拔掉插头，等它完全放凉。',

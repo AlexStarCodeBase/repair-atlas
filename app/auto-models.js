@@ -275,7 +275,7 @@
   const KEYS = {
     anocoffee: '不出咖啡|没有咖啡|没咖啡|咖啡+出不来|咖啡+不出来|不出水|咖啡+很慢|一滴一滴|几滴|drops come out|few drops|只磨豆|磨豆+不出|出得慢|咖啡出口+堵|出口+堵|咖啡豆+没有|不磨豆|磨豆机+堵|磨豆机+不|no coffee|coffee+not coming|coffee+won\'t come|nothing comes out|nothing came out|coffee+slow|drip by drip|only drips|grinds but|won\'t brew|not brewing|spout+block|spout+clog|not grinding|won\'t grind|grinder+not|grinder+block|grinder+jam|no water',
     aweak: '咖啡+稀|咖啡+淡|没有油脂|像水|太稀|太淡|没味道|watery|weak coffee|coffee+weak|coffee+thin|no crema|tastes like water',
-    acold: '咖啡+不热|咖啡+不烫|咖啡+凉|咖啡+冷|温的|不够热|coffee+not hot|coffee+cold|lukewarm|not hot enough|coffee+cool',
+    acold: '预热杯子|烫杯子|warm the cup|preheat the cup|咖啡+不热|咖啡+不烫|咖啡+凉|咖啡+冷|温的|不够热|coffee+not hot|coffee+cold|lukewarm|not hot enough|coffee+cool',
     amilk: '奶泡|打奶|没有泡|牛奶+不出|奶+不出来|牛奶+不热|奶壶|奶管|奶+喷|蒸汽|froth|foam|milk+not|milk+no|lattego|lattecrema|milk container|milk carafe|steam|cappuccino maker|pannarello|milk+spray|milk pipe',
     astuck: '冲泡组件+取不|冲泡组件+拿不|冲泡组件+装不|冲泡组件+卡|冲泡器+取不|冲泡器+装不|冲泡器+卡|brew group+stuck|brew group+won\'t|brew group+can\'t|brew group+cannot|brewing unit+stuck|infuser+stuck|infuser+won\'t|infuser+can\'t|brewer+stuck|can\'t remove+brew|brewing group+stuck|brewing group+won\'t',
     abrewer: '冲泡组件|冲泡器|清洗冲泡|润滑|clean+brew group|brew group+clean|brew group|brewing group|infuser|grease|lubricat|brew unit',
