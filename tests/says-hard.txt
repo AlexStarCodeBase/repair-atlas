@@ -1,5 +1,5 @@
 # Roundabout questions, as people really put them, about common and rare answers alike. They measure the search: never add one of these to app/says.js.
-# First measured on the first 208, which nobody had tuned for: the right answer first for 144, among the first three for 174. Before that work it was 122 and 150. section|answer|question
+# A slash means either answer is right. The last 108 were written after the code was settled and measured once: the right answer first for 99 of them, among the first three for 101, none opened wrongly. Before this work it was 91, 100 and 1. The 208 before them, harder and half of them rare: 140, 176 and 1, against 123, 149 and 3.
 car|brakelight|仪表上一个圆圈里带叹号，红的，脚下感觉比平时深
 car|brakelight|my foot goes down further than it used to and theres a red circle lit
 car|belt|后排孩子那边的扣子怎么按都插不进去
@@ -441,3 +441,111 @@ coffee|gclean|磨的那个仓里全是油垢
 coffee|kids|两岁的娃老想摸那根管子
 coffee|part|装水那个壳摔了条缝
 coffee|part|dropped the reservoir and it split
+car|nostart/startsort/drain/jump|早上拧钥匙只听见哒哒哒，车没反应
+car|battlight|a little red box with a plus and minus came on while I was on the freeway
+car|foggy|下雨天里面白蒙蒙一片，擦了又来
+car|glare|对面车灯一照，前面整块玻璃都是花的
+car|wipers|扫过去还是一道一道的水
+car|cabinfilter/smell|吹出来的风一股霉味
+car|acwarm|夏天开到最冷吹出来还是跟外面一样
+car|heater|it's freezing out and all I get from the vents is cold
+car|window|左后边那块玻璃降下去就上不来了
+car|hoodopen|前面那个盖子怎么掀起来
+car|leaks|停车的地方每天早上多一滩东西
+car|pull|手一松方向盘，车自己往右边跑
+car|vibration|过了六十迈方向盘就开始抖
+car|key|I press the little button and nothing clicks anymore
+car|lockedin|我把遥控落车里，门自己锁上了
+car|domelight|车顶那个小灯关不掉，亮了一晚上
+car|smog|年检说尾气超标不给过
+car|thirsty/savegas|以前一箱能跑一个礼拜，现在四天就见底
+car|gascap/evap|fuel door area, forgot to twist it tight, now a yellow light
+car|mice|引擎那里有个窝，线好像被咬了
+car|wetfloor|副驾脚下踩上去吱吱冒水
+car|camera|倒车的时候屏幕一片黑
+car|phone|车里听不了我手机的歌，连不上
+car|squeak|every time I open the driver side it groans like a haunted house
+car|headliner|头顶那层布掉下来蹭到我头发了
+car|lampfog|大灯罩子里头有水珠
+car|lens|前灯外壳发黄，晚上照不远
+car|curbrash|靠边停车把轮圈刮花了
+car|sellcar|这车毛病不少，我想脱手，要跟买家讲吗
+car|childseat|宝宝三岁了，还要不要背对着坐
+car|snowstuck|轮子在雪里空转，越陷越深
+car|hotcabin|it's like an oven in there after work, how do I cool it quick
+car|drowsy|开着开着眼皮打架怎么办
+car|crash|刚刚跟别人碰了，接下来该干嘛
+car|towedaway|I came back and my car isn't where I left it
+car|parkhit|在超市停着，回来发现门上一道口子，人跑了
+car|lostkey|唯一一把钥匙找不到了，去哪配
+car|quote/findshop|他们张口要一千八，是不是坑我
+car|oldcar/blownworth|开了二十万英里了，再花钱修值不值
+car|seatstuck|座椅前后推不动
+car|pethair|家里金毛掉一车毛，吸不干净
+car|sap|停树底下，车顶一层黏的
+car|octane|是不是非得加最贵的那种油
+car|wrongfuel|I think I just put diesel in it
+car|service/due|到底多少公里该做一次保养
+car|patch|轮胎上扎了个螺丝，还没瘪
+car|tread/newtires/wearlife|轮胎的花纹都快磨平了
+car|wheelbearing|越快越响，像飞机一样的嗡嗡声
+car|turnnoise/cvaxle|parking lot full lock and it goes click click click
+car|bump/shocks|过减速带后面咯噔一下
+car|warmup|冬天要不要先让它原地转几分钟再走
+car|longpark|我要回国三个月，车放着怎么弄
+car|sat|the car's been in my dad's barn for two years
+car|tint|刚贴完膜，窗户能不能摇
+car|isgoff|红灯一停它就自己熄火，好烦，能关吗
+car|laneoff|方向盘老是自己拽我回去，怎么关掉
+car|cruise|高速上设定的那个速度定不住了
+car|seatheat|屁股底下不热了
+car|reardefrost|后面那块玻璃上的细线不起作用，霜化不掉
+car|remotestart|用手机提前发动不了
+car|radio|只有沙沙声，听不到台
+car|gpsmap|地图把我放在河里
+car|plate|后面那块牌子不见了
+car|leaseend|租的车下个月要还，怎么少扣钱
+car|extinguisher|要不要在后备箱放个灭火的瓶子
+car|roofmax|上面能放多重的东西
+coffee|noflow|按了键嗡嗡响，杯子里一滴都没有
+coffee|gasketleak|水从把手边上一圈往外冒
+coffee|channel|底下喷得到处都是，像花洒
+coffee|fast|十秒钟就流满一杯，跟茶水一样
+coffee|slow|一滴一滴往下掉，半天才小半杯
+coffee|taste|喝起来像没熟的柠檬
+coffee|taste|it tastes like burnt toast every time
+coffee|crema|上面那层金黄色的泡没有了
+coffee|froth|打出来全是大泡泡，不细
+coffee|steam|那根管子只喷一点点气
+coffee|wanddrip|the little pipe for the milk keeps leaking after I shut it
+coffee|noheat/lukewarm|机器开了半小时摸着还是凉的
+coffee|lukewarm|倒出来喝着温吞吞的
+coffee|nopower|插上电，一个灯都不亮
+coffee|trip|一开它整个厨房都断电
+coffee|under|台面上老有一滩水，机器底下来的
+coffee|traywater|下面那个盘子两天就满了
+coffee|sensor|明明加满了水它还叫我加
+coffee|descale/buttons|有个橙色的灯一闪一闪叫我洗它
+coffee|odor|新机器冲出来一股塑料味
+coffee|wetpuck|the used grounds come out like mud
+coffee|nogrounds|磨豆子那个在转但是不出粉
+coffee|gclean|里面掉进一个小石子，磨不动了
+coffee|grinder/dial|粉要磨多细才对
+coffee|beans|超市那么多豆子选哪种
+coffee|caff|喝两杯晚上还睡得着吗
+coffee|strong|想要更浓一点
+coffee|tall|我的大马克杯塞不进去
+coffee|pair|家里来六个人怎么连着做
+coffee|store|出门两个月，机器要怎么收
+coffee|move|we're moving across the country, how do I pack it
+coffee|volts|从国内带过来的，这边插座能用吗
+coffee|timer|能不能我起床前它自己先热好
+coffee|sink|用过的粉能冲下水道吗
+coffee|usedbuy|闲鱼上淘一台要看哪里
+coffee|milkpick|燕麦奶能打出奶泡吗
+coffee|bugs|机器后面爬出来小虫子
+coffee|dryrun|忘了加水空转了好一会儿
+coffee|wash|能丢洗碗机里洗吗
+coffee|shine|不锈钢面上全是手印
+coffee|seal|那个橡胶圈硬了要怎么换
+coffee|volume|每次出来的量太多，想少点
