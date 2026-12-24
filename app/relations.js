@@ -400,6 +400,7 @@
     'door.child': link('causes', 'body', 'body', '开着儿童锁时，后门从里面打不开。', 'With the child lock on, a rear door cannot be opened from inside.', { camry: 152, rogue: '3-7' }, { general: 'camry' }),
     'door.ice': link('causes', 'body', 'body', '门缝结冰会把车门冻住。往里压几下，冰会裂开。', 'Ice in the gap freezes a door shut. Leaning on the door cracks it.', {}, { general: 'frozen' }),
     'door.key': link('causes', 'body', 'body', '车门开着、车还通电或钥匙在车里，车会锁不上。', 'The car will not lock with a door open, the power on or the key inside.', { camry: 151 }, { general: 'camry' }),
+    'door.self': link('causes', 'body', 'body', '尾门能用脚感应打开时，洗车、下大雨或有人在车尾走动都可能让它自己打开。', 'Where a foot under the bumper opens the liftgate, a car wash, heavy rain or people near the rear can open it too.', { mdx: 154, f60om: 70, rogue: '3-25', outlander: '4-21' }, { general: 'mdx' }),
     'door.flat': link('causes', 'battery', 'body', '电瓶没电时，电动尾门打不开。', 'A powered liftgate will not open with a flat battery.', { tucson: '5-31' }, { general: 'tucson' }),
     'gear.pedal': link('operates', 'brake', 'dash', '通电并踩住刹车，才能离开 P 挡。', 'The car leaves Park only with the power on and the brake pressed.', { rogue: '5-19', sentra: '5-19' }, { general: 'rogue' }),
     'gear.lamp': link('signals', 'taillight', 'dash', '踩住刹车也挂不出 P 挡，可能是刹车灯这一路有故障。', 'If it will not leave Park with the brake pressed, the brake light circuit may be at fault.', { sentra: '5-19' }, { general: 'sentra' }),
