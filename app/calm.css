@@ -12,3 +12,7 @@
 /* The end of a check that did not solve it: a step that was left out, one click away. */
 .redo{margin:6px 0 12px}.redo button{text-align:start}
 @media(max-width:980px){#more3{flex:1 1 130px}}
+/* The one question asked when a search is not sure. */
+.sorts{margin-top:20px;scroll-margin-top:12px}.sorts h2{margin-bottom:8px;font-size:17px}.sorts .chips{gap:8px}.sorts .chips button{min-height:40px;padding:6px 14px;font-size:15px;border-radius:20px}.sorts button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}.sorts .pick{margin-top:14px}
+.pick.near{grid-template-columns:1fr;gap:8px}.pick.near button{position:relative;justify-content:center;min-height:76px;padding:8px 0 8px 92px}.pick.near .shot{position:absolute;inset:0 auto 0 0;width:84px;margin:0}.pick.near .shot svg{height:100%}.pick.near .match{padding-block:0}.pick.near .where{margin-top:2px}
+.first.mild .chips{gap:6px 8px}.first.mild button{min-height:36px;padding:4px 12px;font-size:14px}

@@ -535,7 +535,7 @@
   // Three readings of the question, put together: `find` below goes by keywords and meaning, M.said by the closest everyday sentence, and
   // M.likely by what it learned from all of them. An answer opens
   // without asking when both agree, or when the sentences leave no doubt. Otherwise the reader picks, the likeliest first.
-  const CLEAR = .55, APART = .15, NEAR = .36;
+  const CLEAR = .55, APART = .15, NEAR = .36, DOUBT = .3;
   // A price, a size or a count is a fact about the product, not a fault. Sharing a few words with a fault is not enough for these.
   const FACT = /多少(钱|升|$)|多[大重长高宽]|价格|价钱|平均油耗|\bhow (much|many|fast|big|heavy|tall|wide)\b|\b(price|capacity|worth|cost)\b|\bwhich \w+ should i (get|buy)\b/i;
   // like = how close the best answer is to a whole sentence, so that the page can tell which section a question belongs to.
@@ -550,7 +550,10 @@
     // One word ("leaking"), or a part already picked: the answers that fit it are better than one that happens to be near.
     if ((near < .9 || r.hits.length) && M.wordy(question) < 2 || part && r.hits.length && r.hits[0].e.parts.includes(part)) return { ...r, like: near };
     if (r.hits.length && !r.loose) {
-      const first = r.hits[0].e; if (first === top.e || !(near >= .45 && like(first) <= near - .15 || told >= .5 && near >= NEAR && sure > 2 * odds.get(first))) return { ...r, like: near };
+      const first = r.hits[0].e;
+      // The keywords found one answer, but nothing learned from whole sentences supports it: show it among the closest three instead of opening it.
+      if (!r.ask && !part && odds.get(first) < DOUBT && like(first) < .6 && M.wordy(question) > 1) { const two = rank.filter(h => h.e !== first).slice(0, 2).map(h => h.e); return { hits: (first === top.e || odds.get(first) >= odds.get(two[0]) ? [first, ...two] : [two[0], first, two[1]]).filter(Boolean).map(e => ({ e, score: r.hits[0].score })), ask: true, loose: true, like: near }; }
+      if (first === top.e || !(near >= .45 && like(first) <= near - .15 || told >= .5 && near >= NEAR && sure > 2 * odds.get(first))) return { ...r, like: near };
       return { hits: [{ e: top.e, score: r.hits[0].score }, ...r.hits.filter(h => h.e !== top.e)].slice(0, 4), ask: true, like: near };
     }
     const rest = rank.filter(h => h.score >= top.score * .5), as = l => l.map(h => ({ e: h.e, score: h.score * 10 }));
