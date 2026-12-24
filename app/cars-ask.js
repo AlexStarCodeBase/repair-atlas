@@ -141,6 +141,7 @@
     chalarm: ['Honda CR-V Hybrid 2025 manual: Security system', HON + 'A3D42525IOM/enu/details/131241047-6615.html'],
     chsocket: ['Honda CR-V Hybrid 2025 manual: Accessory power socket', HON + 'A3D42525IOM/enu/details/131229047-292306.html'],
     kialarm: ['Kia Sportage 2024 manual: Turning the alarm off', 'https://ownersmanual.kia.com/full_webhelp/NQ5/2024/en_US/topics/t00092.html'],
+    kihot: ['Kia Sportage 2024 manual: Transmission too hot', 'https://ownersmanual.kia.com/full_webhelp/NQ5/2024/en_US/topics/t00312.html'],
     kilamp: ['Kia Sportage 2024 manual: Warning lights', 'https://ownersmanual.kia.com/full_webhelp/NQ5/2024/en_US/topics/t00193.html'],
     crvmm: ['Honda CR-V Hybrid 2025 manual: Maintenance codes', HON + 'A3D42525IOM/enu/details/131229047-12935.html'], crvgmm: ['Honda CR-V 2024 manual: Maintenance codes', HON + 'A3A02424IOM/enu/details/131240047-391987.html'], civicmm: ['Honda Civic 2024 manual: Maintenance codes', HON + 'AT202424IOM/enu/details/131229047-12935.html'], accordmm: ['Honda Accord 2023 manual: Maintenance codes', HON + 'A30A2323IOM/enu/details/131236047-12935.html'],
     crvtw: ['Honda CR-V 2024 manual: Replacing tires', HON + 'A3A02424IOM/enu/details/131240047-14857.html'], civictw: ['Honda Civic 2024 manual: Replacing tires', HON + 'AT202424IOM/enu/details/131229047-14857.html'], accordtw: ['Honda Accord 2023 manual: Replacing tires', HON + 'A30A2323IOM/enu/details/131244047-14857.html'],

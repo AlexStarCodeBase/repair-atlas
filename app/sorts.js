@@ -19,12 +19,13 @@
       when: four('dash', 'steer.lamp', ['方向盘什么时候变重？', '还在路上，就先双手握紧方向盘，慢慢停到安全的地方。', 'When does the wheel get heavy?', 'If you are still on the road, hold the wheel with both hands, slow down gently and stop somewhere safe first.'],
         [to(['drive', '开着时突然变重，或灯亮', 'Suddenly while driving, or a light is on'], 'restart'), to(['spot', '刚在原地来回打方向', 'After turning it back and forth on the spot'], 'rest'), to(['always', '没有灯，一直重', 'No light, but always heavy'], 'tires'), to(DUNNO, 'restart')], ['warnlamp', 'steerstop', 'tgauge', 'look']),
       restart: act('dash', 'startpress', 'steer.lamp', ['停好，关掉车，等一会儿再启动。灯灭了，方向盘也变轻了吗？', '停着轻轻转一下方向盘就行，不要开出去试。', 'Park, switch the car off, wait a moment and start again. Is the light out and the wheel light?', 'Turning the wheel a little while parked is enough. Do not drive off to test it.'],
-        [to(yes('灯灭了，也轻了', 'Light out and wheel light'), 'solved', '助力系统临时停过一次。以后再出现，就要送检', 'steering assist that dropped out once. If it comes back, have it checked'), to(no('灯还亮，或还是重', 'Still lit or still heavy'), 'tow', '转向助力停了。不要再开，叫拖车', 'steering assist that has stopped. Do not drive it, have it towed')]),
+        [to(yes('灯灭了，也轻了', 'Light out and wheel light'), 'solved', '助力系统临时停过一次。以后再出现，就要送检', 'steering assist that dropped out once. If it comes back, have it checked'), ...(o.limps ? [to(['lit', '灯还亮，但转得动', 'Still lit, but it steers'], 'hand', '转向助力有故障，但还转得动。慢慢开到最近的维修店，马上检查', 'a fault in the steering assist, with the wheel still working. Drive slowly to the nearest shop and have it checked right away'), to(no('很重，或提示不要开', 'Heavy, or it says not to drive'), 'tow', '转向助力停了。不要再开，叫拖车', 'steering assist that has stopped. Do not drive it, have it towed')]
+          : [to(no('灯还亮，或还是重', 'Still lit or still heavy'), 'tow', '转向助力停了。不要再开，叫拖车', 'steering assist that has stopped. Do not drive it, have it towed')])]),
       rest: act('dash', 'steerstop', 'steer.spot', ['停几分钟，不要转方向盘，再试一次。', '系统凉下来，多半就会恢复。', 'Leave the wheel alone for a few minutes, then try again.', 'It usually recovers once it has cooled.'],
         [to(yes('变轻了', 'It is light again'), 'solved', '助力系统在保护自己，凉了就恢复', 'the steering system protecting itself from heat'), to(no('还是重', 'Still heavy'), 'restart', null)]),
-      tires: act('tire', 'tgauge', 'steer.tire', ['量四个轮胎，充到驾驶侧门框标签上的数值。方向盘变轻了吗？', '轮胎要在停车 3 小时后量。', 'Measure all four tires and fill them to the label in the driver\'s door frame. Is the wheel lighter?', 'Measure after the car has been parked for 3 hours.'],
-        [to(yes('变轻了', 'Yes, it is lighter'), 'solved', '轮胎气不够', 'low tire pressure'), to(no('气够，还是重', 'Tires fine, still heavy'), o.ev ? 'tow' : 'fluid', o.ev ? '转向系统有故障。不要再开，叫拖车' : null, 'a fault in the steering. Do not drive it, have it towed')]),
-      ...(o.ev ? {} : { fluid: ask('hood', 'psbottle', 'steer.fluid', ['引擎盖下面，有盖子上画着方向盘的壶吗？', '先关掉车。很多新车是电动助力，没有这个壶。', 'Under the hood, is there a bottle with a steering wheel on its cap?', 'Switch off first. Many newer cars have electric assist and no such bottle.'],
+      tires: act('tire', 'tgauge', o.epas ? ['steer.tire', o.epas] : 'steer.tire', ['量四个轮胎，充到驾驶侧门框标签上的数值。方向盘变轻了吗？', '轮胎要在停车 3 小时后量。' + (o.epas ? '这款车是电动助力，没有助力油要补。' : ''), 'Measure all four tires and fill them to the label in the driver\'s door frame. Is the wheel lighter?', 'Measure after the car has been parked for 3 hours.' + (o.epas ? ' The steering is electric, so there is no fluid to top up.' : '')],
+        [to(yes('变轻了', 'Yes, it is lighter'), 'solved', '轮胎气不够', 'low tire pressure'), to(no('气够，还是重', 'Tires fine, still heavy'), o.ev || o.epas ? 'tow' : 'fluid', o.ev || o.epas ? '转向系统有故障。不要再开，叫拖车' : null, 'a fault in the steering. Do not drive it, have it towed')]),
+      ...(o.ev || o.epas ? {} : { fluid: ask('hood', 'psbottle', 'steer.fluid', ['引擎盖下面，有盖子上画着方向盘的壶吗？', '先关掉车。很多新车是电动助力，没有这个壶。', 'Under the hood, is there a bottle with a steering wheel on its cap?', 'Switch off first. Many newer cars have electric assist and no such bottle.'],
         [to(yes('有，低于 MIN', 'Yes, and it is below MIN'), 'hand', '助力油少了，可能在漏。照手册补到标记，再请人查哪里漏', 'low steering fluid, probably from a leak. Top it up as your manual says and have the leak found'), to(no('没有，或油够', 'No bottle, or it is full enough'), 'tow', '转向系统有故障。不要再开，叫拖车', 'a fault in the steering. Do not drive it, have it towed'), to(DUNNO, 'tow', '方向盘很重，原因不明。不要再开，叫拖车', 'heavy steering with no clear cause. Do not drive it, have it towed')]) })
     }),
     weak: o => flow(['engine', '没劲或熄火', 'Weak or stalling'], 'bad', {
@@ -58,15 +59,21 @@
       rest: four('dash', 'code.kind', ['那么，代码怎么开头？', '没有代码，就请维修店或配件店读出来。', 'Then how does it start?', 'With no code yet, have a shop or a parts store read it.'],
         [to(['gear', 'P07、P08 或 P09', 'P07, P08 or P09'], 'goto:transcode'), to(['maker', 'P1 开头', 'P1'], 'hand', '厂家自己的代码，各品牌意思不同。用“品牌加代码”去查，或问经销商', 'the maker\'s own code, which means something different on each brand. Look it up with the brand name, or ask a dealer'), to(['other', 'C、B 或 U 开头', 'C, B or U'], 'hand', 'C 是刹车和底盘，B 是车身，U 是电脑之间的通讯。刹车或气囊灯也亮，就先不要开', 'C is brakes and chassis, B is the body, U is the computers talking to each other. If the brake or airbag light is on too, do not drive yet'), to(DUNNO, 'hand', '还不清楚是哪个系统。先请维修店读出完整的代码，再决定修什么', 'a system that is not known yet. Have a shop read the full code before anything is repaired')], ['codegear', 'codenote', 'codeany', 'obd'])
     }),
-    gearbox: () => flow(['engine', '换挡不正常', 'Rough shifting'], 'bad', {
-      bad: ask('dash', 'gear', 'shiftbad.stop', ['挂了挡不走、突然没动力，或有焦味吗？', '有一样就停下，不要再试。', 'In gear but not moving, a sudden loss of drive, or a burning smell?', 'With any of these, stop and do not keep trying.'],
-        [to(yes('有', 'Yes'), 'tow', '变速箱可能坏了。不要再开，叫拖车', 'a failing transmission. Do not drive it, have it towed'), to(no('都没有', 'No, none'), 'simple'), to(DUNNO, 'tow', '变速箱可能坏了。先不要开，叫拖车', 'a transmission that may be failing. Do not drive it for now, have it towed')]),
+    gearbox: o => flow(['engine', '换挡不正常', 'Rough shifting'], 'bad', {
+      // With a reset in the manual, a burning smell is asked on its own: it never leads to trying the reset.
+      bad: ask('dash', o.reset ? 'carburn' : 'gear', 'shiftbad.stop', o.reset ? ['车下或车里有焦味，或在冒烟吗？', '先停到安全的地方。', 'Is there a burning smell or smoke, under the car or inside it?', 'Stop somewhere safe first.'] : ['挂了挡不走、突然没动力，或有焦味吗？', '有一样就停下，不要再试。', 'In gear but not moving, a sudden loss of drive, or a burning smell?', 'With any of these, stop and do not keep trying.'],
+        [to(yes('有', 'Yes'), 'tow', '变速箱可能坏了。不要再开，叫拖车', 'a failing transmission. Do not drive it, have it towed'), to(no('都没有', 'No, none'), o.reset ? 'moves' : 'simple'), to(DUNNO, 'tow', '变速箱可能坏了。先不要开，叫拖车', 'a transmission that may be failing. Do not drive it for now, have it towed')]),
+      ...(o.reset ? { moves: ask('dash', 'gear', 'shiftbad.stop', ['挂了挡不走，或突然没动力吗？', '踩住刹车再挂挡，慢慢松开刹车看。', 'In gear but not moving, or a sudden loss of drive?', 'Hold the brake while you select a gear, then ease off it and see.'],
+        [to(yes('是', 'Yes'), 'reset'), to(no('能走', 'No, it drives'), 'simple'), to(DUNNO, 'reset')]) } : {}),
       simple: act('dash', 'gearmsg', 'shiftbad.hot', ['停稳，松开驻车制动，看挡位显示对不对，仪表有没有过热提示。', '踩住刹车再松驻车制动。', 'Park, release the parking brake, check the gear shown and look for an overheating message.', 'Hold the brake pedal while you release the parking brake.'],
         [to(['yes', '是没松开或挂错挡，现在好了', 'It was the brake or the wrong gear'], 'solved', '驻车制动没松开，或挡位不对', 'a parking brake left on, or the wrong gear'), to(['hot', '提示变速箱过热', 'It says the transmission is hot'], 'cool'), to(['no', '都正常', 'All fine'], 'fluid')]),
       cool: act('engine', 'wait', 'shiftbad.hot', ['停在安全的地方，等它降温，提示消失后慢慢开一小段。', '拖重物、长上坡都会让它变热。', 'Stop somewhere safe and let it cool. Once the message is gone, drive a short way gently.', 'Towing and long climbs heat it up.'],
         [to(yes('换挡正常了', 'It shifts normally'), 'solved', '变速箱过热过。再次出现就要送检', 'a transmission that ran hot. If it happens again, have it checked'), to(no('还是不正常', 'Still not right'), 'fluid', '变速箱过热过', 'a transmission that ran hot')]),
       fluid: ask('body', 'lookunder', 'shiftbad.leak', ['停一晚，看车底中间有没有红色或棕色的油？', '只蹲下看，不要钻到车底。', 'After a night parked, is there red or brown fluid under the middle of the car?', 'Crouch and look. Do not go under the car.'],
-        [to(yes('有', 'Yes'), 'goto:leaks'), to(no('没有', 'No'), 'note'), to(DUNNO, 'note')]),
+        [to(yes('有', 'Yes'), 'goto:leaks'), to(no('没有', 'No'), o.reset ? 'reset' : 'note'), to(DUNNO, o.reset ? 'reset' : 'note')]),
+      // Only where the manual gives the owner a reset. It clears a passing fault, so the car still goes to a shop.
+      ...(o.reset ? { reset: act('dash', 'startpress', 'shiftbad.stop', ['', '', '', ''],
+        [to(yes('恢复正常了', 'It is back to normal'), 'hand', '变速箱进过保护模式，现在恢复了。尽快去读故障码，先不要答应换变速箱', 'a gearbox that had gone into its protection mode and is back. Have the codes read soon, and do not agree to a new gearbox before that'), to(['rough', '能走，但还是不顺', 'It drives, but not smoothly'], 'note'), to(no('还是不走，或有焦味', 'No drive, or a burning smell'), 'tow', '变速箱可能坏了。不要再开，叫拖车', 'a failing transmission. Do not drive it, have it towed')]) } : {}),
       note: ask('engine', 'record', 'shiftbad.shop', ['主要是哪一种？', '用手机录下来，给维修店看最管用。', 'What is it mostly?', 'A phone video helps the shop most.'],
         [to(['revs', '转速一直高，但开得动', 'Steady high revs, but it drives'], 'hand', '无级变速加速时可能就是这样。请维修店确认是不是正常', 'a CVT, which can sound like this under acceleration. Ask a shop to confirm that it is normal'), to(['jerk', '顿挫，或转速突然升高', 'Jerks, or the revs jump'], 'hand', '变速箱油或变速箱本身。请维修店先读故障码、查油，再报价', 'the transmission or its fluid. Ask for codes and a fluid check before a quote'), to(DUNNO, 'hand', '变速箱需要检查。先读故障码、查油，再报价', 'a transmission that needs checking. Ask for codes and a fluid check before a quote')])
     }),
@@ -189,10 +196,13 @@
       pedal: act('brake', 'gear', 'gear.pedal', ['启动车，用力踩住刹车，再换挡。', '换挡杆上有按钮的，要同时按住。', 'Start the car, press the brake hard, then shift.', 'If the lever has a button, hold it at the same time.'],
         [to(yes('能换挡了', 'It shifts now'), 'solved', '刚才刹车没踩够，或车没通电', 'the brake not pressed far enough, or the power off'), to(['dim', '仪表很暗或不亮', 'The dash is dim or dead'], 'goto:jump'), to(no('还是换不了', 'Still stuck'), 'lamps')]),
       lamps: ask('taillight', 'behind', 'gear.lamp', ['踩住刹车，请人看车后。刹车灯亮吗？', '没有人帮忙，就看墙上或后车玻璃上的反光。', 'Hold the brake and have someone look at the rear. Do the brake lights come on?', 'On your own, look for the reflection on a wall or a car behind.'],
-        [o.free ? to(yes('亮', 'Yes'), 'free') : to(yes('亮', 'Yes'), 'hand', '换挡锁或它的线路。手册有应急解锁的话，先拉紧驻车制动再照做，并尽快送检', 'the shift lock or its wiring. If your manual shows an emergency release, set the parking brake first, follow it exactly and have the car checked soon'), to(no('不亮', 'No'), 'hand', '刹车灯开关或保险丝。刹车灯不亮，不要上路', 'the brake light switch or its fuse. Do not drive without brake lights'), to(DUNNO, 'hand', '换挡锁或刹车灯这一路。请先确认刹车灯亮不亮再上路', 'the shift lock or the brake light circuit. Make sure the brake lights work before you drive')]),
+        [o.free ? to(yes('亮', 'Yes'), 'free') : o.park ? to(yes('亮', 'Yes'), 'park') : to(yes('亮', 'Yes'), 'hand', '换挡锁或它的线路。手册有应急解锁的话，先拉紧驻车制动再照做，并尽快送检', 'the shift lock or its wiring. If your manual shows an emergency release, set the parking brake first, follow it exactly and have the car checked soon'), to(no('不亮', 'No'), 'hand', '刹车灯开关或保险丝。刹车灯不亮，不要上路', 'the brake light switch or its fuse. Do not drive without brake lights'), to(DUNNO, 'hand', '换挡锁或刹车灯这一路。请先确认刹车灯亮不亮再上路', 'the shift lock or the brake light circuit. Make sure the brake lights work before you drive')]),
       // Only where the manual gives the owner a release (cars-steps.js). It frees the lever, not the fault, so it never ends as fixed.
       ...(o.free ? { free: act('dash', 'gear', 'gear.pedal', ['', '', '', ''],
-        [to(yes('能换挡了', 'It shifts now'), 'hand', '换挡锁坏了。尽快送检，修好前不要反复这样用', 'a failed shift lock. Have it checked soon and do not keep driving this way'), to(no('还是不行', 'Still stuck'), 'hand', '换挡锁或换挡机构。请叫拖车', 'the shift lock or the shifter. Have the car towed'), to(CANNOT(), 'hand')]) } : {})
+        [to(yes('能换挡了', 'It shifts now'), 'hand', '换挡锁坏了。尽快送检，修好前不要反复这样用', 'a failed shift lock. Have it checked soon and do not keep driving this way'), to(no('还是不行', 'Still stuck'), 'hand', '换挡锁或换挡机构。请叫拖车', 'the shift lock or the shifter. Have the car towed'), to(CANNOT(), 'hand')]) } : {}),
+      // An electronic gearbox: the release only lets the car be moved. It is not for driving on.
+      ...(o.park ? { park: act('dash', 'gear', 'gear.pedal', ['', '', '', ''],
+        [to(yes('离开 P 了', 'It is out of Park'), 'hand', '只能用来挪车或拖车，不能就这样开走。送修后按手册把它复位', 'a release that is only for moving or towing the car. Do not drive like this. Have it repaired and reset it the way the manual says'), to(no('还是不行', 'Still in Park'), 'hand', '换挡锁或换挡机构。请叫拖车', 'the shift lock or the shifter. Have the car towed'), to(CANNOT(), 'hand')]) } : {})
     }),
     wiperdead: o => flow(['wiper', '雨刮不动', 'Wipers stuck'], 'clear', {
       clear: act('wiper', 'wiperice', 'sweep.ice', ['关掉雨刮开关，清掉玻璃和雨刮臂上的冰雪、树叶，等几分钟再开。', '下雨看不清，就停在安全的地方，不要开。', 'Turn the wiper switch off, clear ice, snow and leaves off the glass and arms, wait a few minutes and switch on again.', 'If you cannot see in the rain, stay parked somewhere safe.'],
@@ -298,7 +308,8 @@
     const f = make(o), has = A.partsOf(m), at = p => has.includes(p) ? p : A === C ? 'dash' : 'panel';
     f.seen[0] = at(f.seen[0]);
     for (const n of Object.values(f.nodes)) { n.part = at(n.part); n.why = n.why.filter(w => { const l = R.LINKS[w]; return has.includes(l.from) && has.includes(l.to); }); }
-    if (A === C && m) { for (const n of Object.values(f.nodes)) if (n.list === 'fuse' && !o.fuse) delete n.list; OWN.apply(f, id, manual, o); }
+    if (A === C && m) { for (const n of Object.values(f.nodes)) if (n.list === 'fuse' && !o.fuse) delete n.list; }
+    if (m) OWN.apply(f, id, manual, o);
     return Object.assign(f, { manual });
   }
   const LETGO = {
@@ -308,14 +319,14 @@
   };
   const out = {};
   for (const m of C.MODELS) {
-    const has = id => C.kbFor(m.id).some(e => e.id === id), manual = (F.FLOWS[m.id + '/tpms'] || { manual: m.man }).manual, o = { ev: !!m.ev, hev: !!m.hev, fuse: has('fuse'), box: !!OWN.FUSES[manual], blown: has('fuse') || !!OWN.FUSES[manual], free: OWN.has(manual, 'shift/free'), blink: OWN.has(manual, 'smog/blink'), noport: !!m.noport, paused: !!m.stopamber, wait: C.say(m, 'wait'), gauge: m.gauge };
+    const has = id => C.kbFor(m.id).some(e => e.id === id), manual = (F.FLOWS[m.id + '/tpms'] || { manual: m.man }).manual, o = { ev: !!m.ev, hev: !!m.hev, fuse: has('fuse'), box: !!OWN.FUSES[manual], blown: has('fuse') || !!OWN.FUSES[manual], free: OWN.has(manual, 'shift/free'), park: OWN.has(manual, 'shift/park'), reset: OWN.has(manual, 'gearbox/reset'), limps: OWN.limps(manual), epas: OWN.epas(manual), blink: OWN.has(manual, 'smog/blink'), noport: !!m.noport, paused: !!m.stopamber, wait: C.say(m, 'wait'), gauge: m.gauge };
     for (const id in CARS) { const f = build(C, m, id, CARS[id], o, manual); if (f) out[m.id + '/' + id] = [manual, f]; }
     // How the parking brake is worked, for the drawings. Left out where no manual was read, or where one model comes with two kinds.
     { const park = OWN.has(manual, 'parkbrake/press') && out[m.id + '/parkbrake']; m.park = m.parks === 'auto' ? 'auto' : park && !m.parks ? park[1].nodes.press.pic : null;
       // The brake light check asks for the same thing, so it names the same movement.
       const n = LETGO[m.park] && (F.FLOWS[m.id + '/brakelight'] || { nodes: {} }).nodes.park; if (n) { n.zh[1] = LETGO[m.park][0] + '车留在 P 挡，不要开走。'; n.en[1] = LETGO[m.park][1] + ' Leave the car in Park and do not drive off.'; } }
   }
-  for (const m of A.SEMI) { const manual = (F.FLOWS[m.id + '/noflow'] || { manual: m.specs[0] }).manual; for (const id in COFFEE) { const f = build(A, m, id, COFFEE[id], { home: m.home && !m.dealerscale }, manual); if (f) out[m.id + '/' + id] = [manual, f]; } }
+  for (const m of A.SEMI) { const manual = (F.FLOWS[m.id + '/noflow'] || { manual: m.specs[0] }).manual; for (const id in COFFEE) { const f = build(A, m, id, COFFEE[id], { home: m.home && !m.dealerscale, more: OWN.has(manual, 'wetpuck/more'), blind: OWN.has(manual, 'lowp/blind') }, manual); if (f) out[m.id + '/' + id] = [manual, f]; } }
   F.add(out);
   // A tripped breaker is the same question on every machine, with or without a portafilter.
   for (const m of A.MODELS.filter(m => m.bean || m.pod)) { const manual = m.specs[0], f = build(A, m, 'trip', COFFEE.trip, {}, manual); if (f) F.add({ [m.id + '/trip']: [manual, f] }); }
