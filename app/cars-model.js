@@ -109,7 +109,7 @@ window.buildCar = function (THREE, spec) {
     const tyre = new THREE.LatheGeometry([[R * .66, -1.15], [R * .9, -1.3], [R * .98, -1.05], [R, -.6], [R, .6], [R * .98, 1.05], [R * .9, 1.3], [R * .66, 1.15]].map(q => new THREE.Vector2(...q)), 48);
     add(w, tyre, rubber, 0, 0, 0, 0, 0, H); add(w, cyl(R * .67, R * .67, 2.1, 40, true), M(0xaab0b5, .8, .35, { side: THREE.DoubleSide }), 0, 0, 0, 0, 0, H);
     for (let i = 0; i < 5; i++) { const a = i * Math.PI * .4, m = add(w, box(.4, R * .6, .75, .15), alu, s * .75, Math.cos(a) * R * .36, Math.sin(a) * R * .36, a); }
-    add(w, cyl(.95, .95, .5, 24), alu, s * .85, 0, 0, 0, 0, H); for (let i = 0; i < 5; i++) { const a = (i + .5) * Math.PI * .4; add(w, cyl(.15, .15, .3, 6), steel, s * 1.1, Math.cos(a) * .6, Math.sin(a) * .6, 0, 0, H); }
+    add(w, cyl(.95, .95, .5, 24), alu, s * .85, 0, 0, 0, 0, H); for (let i = 0, n = spec && spec.lugs || 0; i < n; i++) { const a = (i + .5) * 2 * Math.PI / n; add(w, cyl(.15, .15, .3, 6), steel, s * 1.1, Math.cos(a) * .6, Math.sin(a) * .6, 0, 0, H); }
     const b = new THREE.Group(); b.position.set(s * (W - 2.6), R, z); b.userData.side = s * 4; brk.add(b);
     add(b, cyl(R * .56, R * .56, .35, 40), steel, 0, 0, 0, 0, 0, H); add(b, cyl(R * .24, R * .24, .8, 24), iron, 0, 0, 0, 0, 0, H); add(b, box(1.2, 1.8, 1.1, .3), M(0xb8452f, .2, .5), 0, R * .42, z > 0 ? -.7 : .7, z > 0 ? -.5 : .5);
   }

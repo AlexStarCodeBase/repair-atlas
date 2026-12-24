@@ -6,7 +6,7 @@
 // model names it with cite('camry tucson'), not in a list that looks like a list of models. The manual is a source in the library and stays when the model goes.
 const fs = require('fs'), os = require('os'), path = require('path'), { execFileSync } = require('child_process'), ROOT = path.join(__dirname, '..');
 // Files that hold data, in the order in which a new model fills them. Anything else that had to be touched would be page logic.
-const DATA = { car: ['cars-models.js', 'cars-more.js', 'cars-ask.js', 'cars-road.js', 'named.js', 'relations.js', 'cars-flows.js', 'cars-fuses.js', 'cars-steps.js', 'cars-works.js', 'places.js', 'recalls.js'], semi: ['models.js', 'coffee-ask.js', 'named.js', 'relations.js', 'flows.js', 'brew-flows.js', 'works.js', 'decide.js'], bean: ['auto-models.js', 'coffee-ask.js', 'named.js', 'relations.js', 'auto-flows.js', 'auto-works.js', 'decide.js'], pod: ['pod-models.js', 'coffee-ask.js', 'named.js', 'relations.js', 'pod-flows.js', 'pod-works.js', 'decide.js'] };
+const DATA = { car: ['cars-models.js', 'cars-more.js', 'cars-ask.js', 'cars-road.js', 'named.js', 'relations.js', 'cars-flows.js', 'cars-fuses.js', 'cars-steps.js', 'cars-works.js', 'places.js', 'recalls.js', 'bulletins.js'], semi: ['models.js', 'coffee-ask.js', 'named.js', 'relations.js', 'flows.js', 'brew-flows.js', 'works.js', 'decide.js'], bean: ['auto-models.js', 'coffee-ask.js', 'named.js', 'relations.js', 'auto-flows.js', 'auto-works.js', 'decide.js'], pod: ['pod-models.js', 'coffee-ask.js', 'named.js', 'relations.js', 'pod-flows.js', 'pod-works.js', 'decide.js'] };
 
 // The end of the value that starts at i: a bracket is followed to its partner, everything else to the next comma or closing bracket.
 function end(s, i) { let deep = 0; for (; i < s.length; i++) { const c = s[i]; if (c === "'" || c === '"' || c === '`') { for (i++; s[i] !== c; i++) if (s[i] === '\\') i++; } else if (c === '/' && s[i + 1] === '/') { i = s.indexOf('\n', i); } else if ('([{'.includes(c)) deep++; else if (')]}'.includes(c)) { if (!deep) return i; if (!--deep && !/[.?]/.test(s[i + 1])) return i + 1; } else if (c === ',' && !deep) return i; } return i; }
@@ -43,7 +43,9 @@ function replay(id, log = () => {}, quick) {
     const after = show(); out.same = Object.keys(before).every(k => before[k] === after[k]) && Object.keys(after).length === Object.keys(before).length; log(out.same ? 'Exactly as before.' : 'NOT the same.'); return out;
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
-module.exports = { replay, DATA, strip };
+// The files of page logic that name the model, without taking anything out: quick enough to run for every model.
+const named = id => { const M = [...require('../app/cars-models.js').MODELS, ...require('../app/pod-models.js').MODELS].find(m => m.id === id), files = DATA[M.body ? 'car' : M.bean ? 'bean' : M.pod ? 'pod' : 'semi'], app = path.join(ROOT, 'app'); return fs.readdirSync(app).filter(f => f.endsWith('.js') && !files.includes(f) && !/-kb\.js$/.test(f) && knows(fs.readFileSync(path.join(app, f), 'utf8'), id)); };
+module.exports = { replay, named, DATA, strip };
 if (process.argv[2] === '--one') { const r = replay(process.argv[3], undefined, true); if (!r.gone || r.changed.length || r.known.length) { console.log(r.id + ': ' + (r.gone ? '' : 'still there. ') + (r.changed.length ? r.changed.length + ' other models change (' + r.changed.slice(0, 5) + ' ...). ' : '') + (r.known.length ? 'page logic names it: ' + r.known : '')); process.exit(1); } }
 else if (process.argv[2] === '--all') {
   const { spawn } = require('child_process'), todo = [...require('../app/cars-models.js').MODELS, ...require('../app/pod-models.js').MODELS].map(m => m.id), n = todo.length; let bad = 0;

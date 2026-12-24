@@ -312,6 +312,15 @@
     ZHCARS = /(丰田|本田|福特|雪佛兰|日产|尼桑|特斯拉|林肯|吉普|道奇|克莱斯勒|凯迪拉克|别克|北京现代|起亚|捷尼赛思|雷克萨斯|讴歌|英菲尼迪|三菱|马自达|斯巴鲁|奔驰|宝马|奥迪|保时捷|沃尔沃|路虎|比亚迪|蔚来|理想汽车|小鹏)(凯美瑞|思域|雅阁|卡罗拉|荣放|奇骏|轩逸|途胜|普锐斯)?的?车?|(凯美瑞|思域|雅阁|卡罗拉|荣放|奇骏|轩逸|途胜|普锐斯)的?车?/g,
     MAKERS = /\b(?:(?:my|the|our) )?(?:breville|sage|de'?longhi|gaggia|rancilio|lelit|profitec|la marzocco|kitchen ?aid|philips|jura|keurig|nespresso)(?: (?:bambino(?: plus)?|barista (?:express|pro|touch)|stilosa|dedica|classic(?: pro)?|silvia|anna|mara ?x|bianca|linea mini|lattego|magnifica(?: evo)?|dinamica|k-?(?:mini|slim|select|elite|supreme)(?: plus)?|vertuo(?: ?plus| next)?|essenza(?: mini)?))?\b/gi;
   const unnamed = q => q.replace(CARS, m => m.trim() ? 'car' + (/ $/.test(m) ? ' ' : '') : m).replace(ZHCARS, '车').replace(MAKERS, 'my machine');
+  // A reader who corrects the question says what it is not first: "it's not leaking, no water comes out". Only what it is counts for finding
+  // the answer. The danger check always reads the whole question.
+  const TURNS = [/^.*(?<!是)(?:不是|并不是|不关)(?![很太特一每总])[^，,。；;]{1,16}(?:[，,。；;]\s*|而)(?:而)?(?:是|就是|其实是?|应该是)?(?=.)/, /^.*[，,。；;]\s*(?:其实是?|实际上是?|应该说是?|准确说是?|就是(?!说))(?=.)/, /^(?:说错了|不对|搞错了|更正)[，,。；; ]*(?:还是|是|应该是)?(?=.)/,
+    /^\W*(?:no\W+|sorry\W+|actually\W+)?(?:(?:it'?s|it is|the problem is)\s+)?not (?:[\w']+ ){0,4}?[\w']+(?:\s*[,;.]\s*(?:but |it'?s |it is |rather |just )*| (?:but|it'?s|it is) )(?=.)/i, /^.*\b(?:i meant?|but actually|what i mean is|correction)\b[ ,:]*(?:that |it'?s |the )?(?=.)/i];
+  function meant(question) {
+    const q = question.replace(/[’‘]/g, "'"), told = s => wordy(s) >= 2 || (s.match(/[\u4e00-\u9fff]/g) || []).length >= 3;
+    for (const re of TURNS) { const m = re.exec(q); if (!m) continue; const rest = q.slice(m[0].length).trim(); if (rest && told(rest)) return rest; }
+    return question;
+  }
   function said(question, list, parts) {
     question = unnamed(question);
     const { of, worth, size } = sort(parts.engine ? 'car' : 'coffee'), q = bits(tidy(question)), n = size(q);
@@ -379,6 +388,6 @@
   }
   // A part name and nothing else.
   const onlyPart = q => { const r = read(q); return !r.rest && r.set.size && [...r.set].every(isPart); };
-  const api = { unnamed, WORDS, read, tidy, meaning, guess, said, likely, learner, wordy, shared, mentions, onlyPart, hurt, uneasy, SMOKY, untold, plain, undenied, tailpipe };
+  const api = { meant, unnamed, WORDS, read, tidy, meaning, guess, said, likely, learner, wordy, shared, mentions, onlyPart, hurt, uneasy, SMOKY, untold, plain, undenied, tailpipe };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasMatch = api;
 })(typeof self !== 'undefined' ? self : this);

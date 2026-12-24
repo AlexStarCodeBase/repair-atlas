@@ -1,5 +1,5 @@
 // A model of a known kind needs data only: one model of each kind (gasoline car, electric car, machine with a portafilter, fully automatic, pods) is taken out of a copy of the site and put back, file by file. See tools/replay.js.
-const assert = require('assert'), { replay } = require('../tools/replay.js');
+const assert = require('assert'), { replay, named } = require('../tools/replay.js');
 for (const id of ['sentra', 'ioniq5', 'bes500', 'magentaplus', 'kslim']) {
   const r = replay(id); assert(r.gone && r.same, id + ' does not come back exactly as it was'); assert.deepStrictEqual([r.changed, r.known], [[], []], 'another model changed, or page logic knows ' + id);
   assert(r.steps[0][1].length > 1 && !r.steps[r.steps.length - 1][1].length && r.steps.every(([, g]) => !g.some(l => /Error/.test(l))), id + ': tools/model.js must name what is still missing at every step, and nothing at the end');
@@ -13,4 +13,6 @@ for (const m of require('fs').readFileSync(require('path').join(__dirname, '../a
 const ids = [...A.MODELS, ...C.MODELS].map(m => m.id); assert.equal(new Set(ids).size, ids.length, 'the same model id twice');
 // The ones that used to pull others along: their manuals are also quoted by general answers, or their name was used twice. All models: node tools/replay.js --all
 for (const id of ['camry', 'tucson', 'accordh', 'countryman', 'mini', 'e8', 'glc', 'modely', 'rogue']) { const r = replay(id, undefined, true); assert(r.gone, id); assert.deepStrictEqual([r.changed, r.known], [[], []], id + ': another model changed, or page logic knows it'); }
+// No page logic knows any model by name.
+for (const m of [...require('../app/cars-models.js').MODELS, ...require('../app/pod-models.js').MODELS]) assert.deepStrictEqual(named(m.id), [], m.id + ' is named in page logic; quote its manual with cite()');
 console.log('replay ok');

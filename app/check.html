@@ -32,7 +32,7 @@
   else if (/^\w{2,20}\/\w{2,20}$/.test(hold || '')) { before('says.js', "AtlasHeld.HELD['" + hold + "']='check page'"); what = '数值 / figure: ' + hold; }
   if (!what) return;
   // The words come from the list above or were matched letter by letter, so nothing from the address is run as code.
-  page = page.replace('</body>', '<p style="position:fixed;left:8px;bottom:8px;z-index:99;margin:0;padding:6px 14px;border-radius:6px;background:#ffc93c;color:#14232b;font-size:14px">检查页，已拿掉 / Check page, taken away: <b>' + what + '</b> · <a style="color:inherit" href="check.html">换一个 / Another</a></p></body>').replace('<head>', '<head><meta name="robots" content="noindex">');
+  page = page.replace('</body>', '<p style="position:fixed;left:50%;top:8px;transform:translateX(-50%);white-space:nowrap;z-index:99;margin:0;padding:6px 14px;border-radius:6px;background:#ffc93c;color:#14232b;font-size:14px">检查页，已拿掉 / Check page, taken away: <b>' + what + '</b> · <a style="color:inherit" href="check.html">换一个 / Another</a></p></body>').replace('<head>', '<head><meta name="robots" content="noindex">');
   document.open(); document.write(page); document.close();
 })();
 </script></body></html>

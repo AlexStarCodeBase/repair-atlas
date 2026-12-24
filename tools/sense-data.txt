@@ -3542,3 +3542,82 @@ O|coffee|the power went out in the middle of a cup
 O|coffee|怎么不让小孩碰到机器
 O|coffee|几岁的孩子可以自己做咖啡
 O|coffee|how old should my kid be to use it
+O|car|轮毂盖掉了一个去哪买
+O|car|lost a hubcap on the highway, where do i get one
+O|car|后面挡泥板松了晃来晃去
+O|car|mud flap is hanging loose
+O|car|座椅坐久了腰酸
+O|car|my back aches on long drives, seat position
+O|car|太阳晃眼睛遮阳板不够长
+O|car|sun is in my eyes, visor is too short
+O|car|车停稳的时候车头往下点一点
+O|car|front dips a little when i come to a stop
+O|car|安全带卡在肩膀上不舒服，高度怎么调
+O|car|shoulder belt rubs me, how do i change the height
+O|car|要按两下启动键才着
+O|car|have to press start twice
+O|car|车载灭火器放哪里合适
+O|car|where do i keep a fire extinguisher in the car
+O|car|洗完车轮子里有点沙沙声一会就好
+O|car|light rubbing noise after a car wash that goes away
+O|car|方向盘能不能往上调一点
+O|car|steering wheel sits too low, can i move it
+O|car|孩子的座椅放中间还是右边
+O|car|which seat is best for my kids booster
+O|car|狗毛粘在座椅上怎么弄
+O|car|dog hair everywhere on the seats
+O|car|喇叭声音太小
+O|car|my horn is too quiet
+O|car|前车灯太亮晃得头疼
+O|car|bright headlights behind me give me a headache
+O|coffee|女儿想学拉花
+O|coffee|my daughter wants to learn latte art
+O|coffee|喝完咖啡手抖
+O|coffee|coffee makes me jittery
+O|coffee|空腹喝胃疼换什么豆子
+O|coffee|coffee upsets my stomach, milder beans
+O|coffee|豆子烤得有点焦
+O|coffee|these beans look burnt from roasting
+O|coffee|打奶时杯子烫手，牛奶多少度
+O|coffee|pitcher gets hot to hold, how warm should milk be
+O|coffee|蒸汽把旁边的柜子弄湿了
+O|coffee|steam makes the cabinet above damp
+O|coffee|关机后机器还温一会正常吗
+O|coffee|stays warm a while after i switch it off, normal
+O|coffee|咖啡液上面冒小泡泡
+O|coffee|little bubbles on top of the shot
+O|coffee|粉饼中间一个小洞
+O|coffee|small hole in the middle of the puck
+O|coffee|猫老跳到咖啡机上
+O|coffee|my cat keeps jumping on the machine
+O|coffee|插头三脚的墙上只有两孔
+O|coffee|three prong plug and only a two prong wall
+O|car|冬天下车关门老被静电打
+O|car|get zapped by static every time i get out of the car
+O|car|女儿一坐车就晕车想吐，开窗有用吗
+O|car|my son gets carsick
+O|car|孩子把零食撒了一车
+O|coffee|孩子把水箱的盖子弄丢了
+O|coffee|my son lost a part of it
+O|car|static electricity from the car door in dry weather
+O|car|the car gives me a static shock in winter
+O|car|static shock getting out of the seat
+O|car|how do i stop static when i touch the car
+O|car|冬天一摸车门就有静电
+O|car|下车碰门把手啪一下静电
+O|car|怎么去掉车上的静电
+O|car|车钥匙进水了
+O|car|key fob went through the wash
+O|car|不踩刹车也抖，跑高速才抖
+O|car|踩不踩刹车都抖
+O|car|shakes at speed even without braking
+O|car|不踩刹车也有响声
+O|car|dont want to get ripped off at the dealer
+O|car|afraid of getting burned on a used car deal
+O|car|找人过电搭线
+O|car|请邻居帮忙过电
+O|car|胎纹磨平了摸着光光的
+O|car|过了个大坑咣一声，要不要检查
+O|car|hit a big pothole with a bang, car drives fine
+D|car|now it wont turn at all while driving
+D|car|开着车突然转不动了
