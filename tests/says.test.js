@@ -22,3 +22,7 @@ for (const [c, id, q] of [['car', 'headlight', '昨晚两只前灯全黑了'], [
 // The two sections do not claim each other's questions, and learning the sentences is quick.
 assert(API.car.search('grinding noise when reversing', null, API.car.kbFor('')).hits.some(h => h.e.id === 'revgrind'));
 console.log(`says ok: first ${first}/${rows.length}, first three ${three}/${rows.length}`);
+// An answer that never mentions what was asked does not open by itself: the reader picks. One that does still opens.
+{ const K = require('../app/kb.js'), P = { car: require('../app/cars-kb.js').PARTS, coffee: K.PARTS }, L = { car: require('../app/cars-models.js').kbFor(''), coffee: require('../app/models.js').kbFor('') }, opens = (c, q) => { const r = K.search(q, null, L[c], P[c]); return r.hits.length && !r.ask ? r.hits[0].e.id : null; };
+  for (const [c, q] of [['coffee', 'drip tray is rusting'], ['car', '行李架怎么拆'], ['car', '想把座椅换成真皮的要多少钱'], ['car', 'is a small rock chip in the hood worth fixing'], ['car', '油箱盖那边的漆掉了']]) require('assert').strictEqual(opens(c, q), null, q);
+  for (const [c, q, id] of [['coffee', '水加满了还说缺水', 'sensor'], ['car', '喇叭按了不响', 'fuse'], ['car', '轮胎侧面扎了个钉子能补吗', 'patch']]) require('assert').strictEqual(opens(c, q), id, q); }
