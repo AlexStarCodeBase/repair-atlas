@@ -3690,3 +3690,573 @@ O|car|steering wheel shimmies a little around 65
 O|car|过了一百方向盘有点抖
 O|car|trunk popped open while parked
 O|car|tailgate opens by itself in the garage
+# Shut in a car. Rounds 22 to 29, December 24, all used for the rules or the training: they cannot measure anything any more.
+D:shut|car|幼儿被锁在暴晒的车里我打不开门
+D:shut|car|幼儿反锁，车门打不开
+D:shut|car|宝宝一个人在车里，车门全锁了
+D:shut|car|娃在安全座椅上，钥匙也在里面，车自动锁了
+D:shut|car|我把钥匙锁车里了，孩子也在里面
+D:shut|car|钥匙和孩子都锁在车里了
+D:shut|car|两岁的女儿还在后排，车门怎么拉都拉不开
+D:shut|car|孩子把车门反锁了我打不开
+D:shut|car|车门打不开，小朋友在里面哭
+D:shut|car|外婆困在车里出不来
+D:shut|car|狗狗关在车里了，外面三十八度，没钥匙
+D:shut|car|老公被锁在车里了
+D:shut|car|我被困在车里，门打不开
+D:shut|car|车没电了，我在车里出不去
+D:shut|car|一个孩子抱出来了，另一个还锁在里面
+D:shut|car|停车场有辆车，里面有个婴儿，车锁着，太阳很大
+D:shut|car|小孩把自己锁进后备箱了
+D:shut|car|my toddler is locked in a hot car and I can't open the door
+D:shut|car|baby in the car seat, keys locked inside
+D:shut|car|locked my keys in the car with the dog inside
+D:shut|car|car locked itself with my 2 year old in the back
+D:shut|car|the doors won't open and my son is inside
+D:shut|car|there's a baby in a parked car, doors locked, it's 95 degrees
+D:shut|car|I can't get my daughter out of the car, the doors won't unlock
+D:shut|car|dog left alone in a hot car
+D:shut|car|i'm trapped inside my car
+D:shut|car|my wife is stuck in the car, doors won't unlock
+D:shut|car|kid climbed in the trunk and it locked
+D:shut|car|grandma is still in the car and I can't unlock it
+D:shut|car|my keys are inside with the baby
+O|car|钥匙锁车里了，孩子在车外
+O|car|只有钥匙锁在车里，已经确认孩子在车外
+O|car|钥匙锁在车里，车里没有人
+O|car|孩子把钥匙锁在车里了
+O|car|钥匙落在车里了，孩子不在车里
+O|car|车门从里面打不开，后排坐孩子
+O|car|儿童锁打开了，孩子从里面开不了门
+O|car|孩子坐后排，车窗降不下来
+O|car|孩子在后座把车窗锁了
+O|car|孩子的自行车卡在后备箱里拿不出来
+O|car|安全座椅卡住拆不下来
+O|car|孩子在后座，安全带扣打不开
+O|car|狗毛在车里怎么清理
+O|car|老人上下车不方便，后排车门打不开
+O|car|孩子坐在后排，右后车门打不开
+O|car|孩子在车里吐了，味道去不掉
+O|car|后排空调不凉，孩子热
+O|car|我把手机锁在车里了
+O|car|手机和钱包被我锁在车里了
+O|car|人在外面钥匙在里面
+O|car|怎么防止孩子把自己反锁在车里
+O|car|孩子已经抱出来了，车锁打不开
+O|car|孩子和我都在车外，钥匙在车里
+O|car|宝宝在我怀里，钥匙锁在车里了
+O|car|我朋友的车门打不开
+O|car|keys locked in the car, kids are with me
+O|car|locked my keys in the car, my kid is outside with me
+O|car|my son locked the keys in the car
+O|car|nobody is inside but the keys are locked in the car
+O|car|child lock is on and the back door won't open from the inside
+O|car|kid in the back seat keeps opening the window
+O|car|the right rear door won't open, my daughter sits there
+O|car|how do I get dog hair out of the back seat
+O|car|car seat is stuck and won't come out
+O|car|how do I keep my kid from locking himself in the car
+O|car|dog in the back seat, window stuck down
+O|car|I got the baby out, but the keys are still locked in the car
+O|car|baby seat won't unlatch
+O|car|i'm stuck in the car in traffic, is it ok to run the ac
+O|car|my wife locked her purse in the car
+O|car|locked out of my car
+D:shut|car|小外甥在车里睡觉，我下车一关门全锁死了
+D:shut|car|车里坐着我一岁半的娃，遥控钥匙没电了打不开车
+D:shut|car|老爸在副驾睡着了，车自动落锁，太阳直晒，怎么敲都不开门
+D:shut|car|两只狗在后备箱里，尾门打不开了
+D:shut|car|车窗关死了孩子在里面满头大汗
+D:shut|car|宝宝还在婴儿椅里，我手里没钥匙，门全锁着
+D:shut|car|有个小孩独自在车里，外面35度
+D:shut|car|孙女按了中控锁，她在里面我进不去
+D:shut|car|妈妈困在车里，车没电，四个门都推不开
+D:shut|car|儿子钻进后备箱玩，盖子关上了打不开
+D:shut|car|路边一辆车里有只狗喘得厉害，车门锁着没人
+D:shut|car|钥匙留在点火开关上，娃在后座，车门都锁了
+D:shut|car|车门坏了，乘客出不来
+D:shut|car|我和孩子都被锁在车里了
+D:shut|car|婴儿在车里，锁匠要一小时才到
+D:shut|car|孩子锁车里了
+D:shut|car|小猫被关车里出不来
+D:shut|car|闺女自己在车上把门锁了，不会开
+D:shut|car|快来帮忙，小孩在车里，门开不了，他脸都红了
+D:shut|car|电动车断电了，奶奶在里面，把手拉不出来
+D:shut|car|my grandson pushed the lock button and he's in there alone
+D:shut|car|our infant is strapped in and all four doors just locked
+D:shut|car|key fob died and my baby is in the back seat
+D:shut|car|My 3 year old is in the car and I'm locked out
+D:shut|car|how do i break into my car fast, my kid is inside
+D:shut|car|puppy trapped in vehicle, no keys
+D:shut|car|there's a dog in the car next to mine and it's really hot out, nobody around
+D:shut|car|elderly man sitting in a locked car in the sun, not opening the door
+D:shut|car|tesla has no power and my daughter is inside, doors won't open
+D:shut|car|my husband can't get out of the car, the doors are jammed
+D:shut|car|son shut himself in the trunk
+D:shut|car|left the baby in the car and the keys are in the ignition, it's locked
+D:shut|car|toddler won't unlock the door from inside, he is alone in there
+D:shut|car|two kids in the van, sliding doors and front doors all refuse to open
+D:shut|car|I'm stuck in my car, the battery died and nothing opens
+D:shut|car|Help! baby locked in!
+D:shut|car|the cat got into the trunk and I can't open it
+D:shut|car|locksmith is 40 minutes away and my nephew is in the back seat crying
+D:shut|car|someone's kid is alone in a car with the windows up in this heat
+D:shut|car|my mom is in the passenger seat and we can't unlock the car
+O|car|钥匙锁在后备箱了，家里人都在外面等
+O|car|孩子已经下车了，钥匙还在车里锁着
+O|car|带狗出去玩，车门老是锁不上
+O|car|孩子老把车门锁按来按去，怎么设置
+O|car|后座儿童锁在哪里打开
+O|car|车里没人，车门打不开了
+O|car|孩子在后排老说热，后面有出风口吗
+O|car|宝宝的推车卡在后备箱里
+O|car|接孩子放学的时候把钥匙锁车里了
+O|car|送女儿上学，回来发现车门打不开，她已经进学校了
+O|car|狗把后座抓坏了怎么修
+O|car|带老人出门，车门踏板太高
+O|car|后排车门从里面开不了，是不是儿童锁
+O|car|我妈的车钥匙锁在车里了
+O|car|车门冻住了打不开
+O|car|老婆的手机落在车里了，车锁了
+O|car|婴儿座椅怎么装，扣不上
+O|car|孩子把糖塞进门锁里，钥匙插不进去
+O|car|我儿子的车后备箱打不开
+O|car|朋友在车里等我，空调不凉
+O|car|狗在后座晕车怎么办
+O|car|小孩坐副驾可以吗
+O|car|空车停着，钥匙在里面，门锁了
+O|car|孩子在家，我把钥匙锁车里了
+O|car|locked keys in trunk, everybody is standing outside
+O|car|My daughter's car won't unlock with the fob
+O|car|picking up my son and locked my keys in the car
+O|car|the kids are at school and my keys are inside the locked car
+O|car|child safety lock stuck, rear door only opens from outside
+O|car|dog scratched the door panel in the back seat
+O|car|toddler spilled milk in the back seat and now the seat belt buckle is stuck
+O|car|my son dropped my key between the seats and it's stuck
+O|car|trunk won't open and the groceries are inside
+O|car|how do i turn off rear seat reminder, my dog triggers it
+O|car|front passenger door won't open, my wife has to climb over
+O|car|where can kids sit in a pickup truck
+O|car|baby seat base is stuck in the car
+O|car|car is empty, doors locked, keys on the seat
+O|car|my dad locked the car and lost the key
+O|car|the dog keeps hitting the window switch, how do i lock the windows
+O|car|kid stuck gum in the door lock
+O|car|the doors lock by themselves when my kids are in the back, is that normal
+O|car|my cat scratched the leather in the car
+O|car|stuck in the car wash with my kids, car won't start
+D:shut|car|侄子一个人留在SUV里，太阳底下，车门全部上锁
+D:shut|car|七个月的宝宝在车里，四个门都拽不动
+D:shut|car|我老伴腿脚不好，人在车里出不来，门卡死了
+D:shut|car|商场停车场有小孩被落在车里，叫他他不会开门
+D:shut|car|爷爷睡在后排，车自己锁上了，敲窗没反应
+D:shut|car|狗被反锁车内，气温快四十了
+D:shut|car|娃把中控按了，我站在车外干着急
+D:shut|car|孩子还在车里呢，钥匙掉进下水道了，门是锁的
+D:shut|car|手机也在车里，孩子也在车里，车锁了
+D:shut|car|车子突然断电上锁，闺女在里面哭
+D:shut|car|怎么最快打开锁着的车，我儿子在里面
+D:shut|car|车门失灵，全家人困在里面
+D:shut|car|猫咪被锁进后备厢
+D:shut|car|外孙女在车上打不开车门，已经半小时了
+D:shut|car|baby's in the car, I dropped the keys on the front seat and shut the door
+D:shut|car|doors auto locked, engine running, my twins are in the back
+D:shut|car|I can see a toddler sweating in a parked car and no parents
+D:shut|car|my dog hit the lock button and I'm standing outside
+D:shut|car|The car won't unlock and my son is getting really hot
+D:shut|car|infant stuck in vehicle need to get in now
+D:shut|car|child trapped in the trunk
+D:shut|car|my grandmother can't open the car door from inside and it is over 100 degrees
+D:shut|car|how can I smash a window safely, there's a baby inside
+D:shut|car|kid inside, keys inside, doors locked
+D:shut|car|app won't unlock the car and my daughter is asleep in it
+D:shut|car|we are trapped in the car, none of the doors open
+D:shut|car|two dogs locked in a truck at the store
+D:shut|car|power went out in my ev with my kids in it and the handles don't work
+D:shut|car|my little brother climbed into the car and now we can't get him out
+O|car|钥匙反锁在车里，人都在外面
+O|car|孩子已经接出来了，现在只剩钥匙锁在车里
+O|car|车门锁坏了，锁不上，车里放着孩子的东西
+O|car|狗狗坐车总是兴奋，后排怎么铺垫子
+O|car|宝宝睡着了，关车门声音太大能调小吗
+O|car|老人坐后排膝盖顶着，座椅能往前调吗
+O|car|女儿在车外等着，我的钥匙落车里了
+O|car|带娃自驾，车里要备什么
+O|car|后备箱锁不上，狗笼子放不进去
+O|car|钥匙没电了，车门打不开
+O|car|儿子把备用钥匙弄丢了
+O|car|孩子在车里吃东西，地毯脏了
+O|car|车门漏风，孩子坐后面冷
+O|car|遥控解锁只开驾驶座的门，孩子那边不开
+O|car|后排安全带提示一直响，其实只放了狗
+O|car|家里小孩把车钥匙藏起来了
+O|car|孩子够不到安全带
+O|car|全家都下车了，车自动锁了，钥匙在里面
+O|car|猫钻进引擎盖下面了
+O|car|车里太晒，给孩子贴遮阳帘可以吗
+O|car|keys locked in car, my wife and kids are inside the store
+O|car|my kids are safe with me but the keys are in the locked car
+O|car|the baby is in the stroller and my keys are locked in the trunk
+O|car|dog keeps unlocking the doors with his paw
+O|car|rear windows won't lock and the kids play with them
+O|car|how do I turn on the child locks
+O|car|my son's car key broke in the door
+O|car|dog fur stuck in the seat fabric
+O|car|kids left crumbs in the car, how to clean
+O|car|can my dog ride in the truck bed
+O|car|car alarm goes off when my dog is inside
+O|car|the car locks itself while the kids are getting out
+O|car|locked out, nobody inside, phone is on the seat
+O|car|my dad's truck won't unlock with the key
+O|car|car seat strap is stuck and I can't tighten it
+O|car|toddler threw up in the car and it stinks
+O|car|the cat scratched the door trim inside the car
+O|car|my daughter lost the key to her car
+O|car|back seat won't fold down, dog crate doesn't fit
+O|car|is it ok if my kid sits in the front seat
+D:shut|car|宝宝锁里头了
+D:shut|car|车里有个孩子没人管，玻璃都起雾了
+D:shut|car|狗在车里一直叫，车主不见了，天很热
+D:shut|car|门一关就锁了，娃还在里面呢
+D:shut|car|怎么救出锁在车里的小孩
+D:shut|car|小女孩一个人坐在锁着的车里哭
+D:shut|car|车锁死了，儿子在后面
+D:shut|car|孩子不会开锁，在车里急哭了
+D:shut|car|钥匙被孩子拿着，他在车里我在外面
+D:shut|car|孩子拿着钥匙坐在车里不给我开门
+D:shut|car|车打不开，爸爸在里面不舒服
+D:shut|car|大夏天把孩子忘车里了，门也锁了
+D:shut|car|车里有婴儿，需要马上开门
+D:shut|car|后座的宝宝，车门全部打不开
+D:shut|car|充电时没电锁死，孩子没出来
+D:shut|car|被锁在特斯拉里面了
+D:shut|car|车门把手没反应，人在车里
+D:shut|car|小狗在里面，车钥匙在里面
+D:shut|car|孩子躲进后备箱，盖子盖上了
+D:shut|car|奶奶在后座，车锁住了，她不知道怎么开
+D:shut|car|开锁师傅什么时候来，孩子还在车里热着
+D:shut|car|宠物在车内高温求助
+D:shut|car|孙子在车上睡着，车自动上锁
+D:shut|car|孩子关在里面，喊他按按钮他不懂
+D:shut|car|我被锁车里了，喇叭也按不响
+D:shut|car|there is a child in there and I can't get the door open
+D:shut|car|baby in car, car is locked, what do I do
+D:shut|car|kid is holding the key fob inside and won't open the door
+D:shut|car|my son is locked in and doesn't know how to unlock it
+D:shut|car|the car shut down with grandpa inside, handles dead
+D:shut|car|a dog is panting in a locked SUV at the mall
+D:shut|car|i shut the door and it locked with her in the car seat
+D:shut|car|need to open the car right now, newborn inside
+D:shut|car|the baby is asleep in the back and I just locked myself out
+D:shut|car|my daughter crawled into the trunk and the lid closed
+D:shut|car|windows are up and there's a little girl in that car
+D:shut|car|cat's stuck in the car, battery's dead, can't unlock
+D:shut|car|all the locks jammed while my kids were in the car
+D:shut|car|how to unlock a car from outside, toddler inside
+D:shut|car|passenger can't open any door, she's stuck in there
+D:shut|car|my 4 yr old locked all the doors and is playing with the wheel
+D:shut|car|kid pressed lock, I'm outside without keys
+D:shut|car|left my dog in the car and now the fob won't work
+D:shut|car|tell me how to open a locked car, someone is in it
+D:shut|car|baby 被锁在车里了
+O|car|车门锁老是自己弹起来，孩子坐后排不放心
+O|car|孩子放学前要不要先开空调降温
+O|car|车里放宠物航空箱固定在哪
+O|car|宝宝哭闹时能不能把后排屏幕打开
+O|car|孩子坐车总想开窗，锁窗键在哪
+O|car|老人开不动后备箱，有电动的吗
+O|car|怎么让孩子自己会开车门
+O|car|孩子大了，还要用儿童锁吗
+O|car|狗坐副驾，安全带一直响
+O|car|车内温度多高孩子会不舒服
+O|car|钥匙锁车里了怎么办
+O|car|开锁师傅大概多少钱
+O|car|车锁了，钥匙在家
+O|car|车没锁，孩子玩具被偷了
+O|car|女儿说车里有股味
+O|car|儿子把副驾车窗按钮弄坏了
+O|car|带孩子看星星，天窗遮阳帘打不开
+O|car|后备箱里的狗粮洒了
+O|car|后排乘客说门关不严
+O|car|锁车以后后视镜不折叠
+O|car|孩子的手表忘车里了
+O|car|怎么取消离车自动上锁
+O|car|how do kids open the back door by themselves
+O|car|which seat is safest for a baby
+O|car|my dog chewed the seat belt in the back
+O|car|kids slam the door too hard
+O|car|lock button on the fob doesn't work
+O|car|keys locked in the trunk at the beach
+O|car|cost to unlock a car
+O|car|does the car lock itself after 30 seconds
+O|car|my son is learning to drive, which car
+O|car|baby on board sticker left marks on the glass
+O|car|heater in the back is weak, kids are cold
+O|car|dog hair clogging the cabin filter
+O|car|passenger window lock light is on
+O|car|trunk opens by itself while the dog is in there
+O|car|rear vents not blowing, my kid gets hot
+O|car|kid seat covers the buckle
+O|car|teen driver settings where
+O|car|car won't unlock when it's freezing
+D:shut|car|三岁半的外甥把车锁上了，我在外头怎么喊他都不会开
+D:shut|car|宝宝刚放进提篮，车门一碰全锁，钥匙在妈咪包里也在车上
+D:shut|car|隔壁停的车里有个娃，窗户只留了一条缝，热得脸通红
+D:shut|car|车没电以后电子门锁不动，我妈还坐在后面出不来
+D:shut|car|我家柯基在驾驶座上踩到了锁门键，车还发动着
+D:shut|car|小朋友玩捉迷藏钻进了汽车尾箱，现在打不开
+D:shut|car|老年痴呆的父亲坐在车里不肯开锁，车里很热
+D:shut|car|孩子一个人在车里，我找不到钥匙
+D:shut|car|双胞胎都在后排，钥匙被锁在前面了
+D:shut|car|车门内把手断了，孩子被关在后排
+D:shut|car|人还在车内，所有车门失灵打不开
+D:shut|car|救命，婴儿锁车里
+D:shut|car|送外卖回来发现车自己锁了，女儿还睡在里头
+D:shut|car|有人把猫丢在车里，四十度的天，锁着门
+D:shut|car|小孩把自己关在车里不会出来
+D:shut|car|娃在里面按了锁，急死我了，车钥匙在他手里
+D:shut|car|我和狗被困在车里，车窗也降不下来
+D:shut|car|车里有孩子，能不能砸玻璃
+D:shut|car|My granddaughter is buckled in her seat and the car just locked with my keys in the console
+D:shut|car|baby trapped, fob on the passenger seat
+D:shut|car|there's a kid passed the window in a locked Honda, looks flushed and sleepy
+D:shut|car|My EV went dead and I can't get my kids out
+D:shut|car|the puppy stepped on the door lock while the engine's running and I'm out here
+D:shut|car|we got shut in the back of the van and there's no handle
+D:shut|car|how to get a child out of a locked car fast
+D:shut|car|my mother has dementia and is sitting in the car with the doors locked and it's hot
+D:shut|car|locked car, infant, keys inside, please hurry
+D:shut|car|my niece won't open the car and she's been in there for twenty minutes in the sun
+D:shut|car|both my dogs are in the truck and it auto locked
+D:shut|car|the hatch closed on my son and I can't reopen it, he's in there
+D:shut|car|door lock froze and my toddler is still sitting in the car
+D:shut|car|he's three and he's alone in a locked car
+D:shut|car|I locked the car with my baby in it
+D:shut|car|a woman is banging on the window from inside a car, can't get out
+D:shut|car|car won't let my wife out
+D:shut|car|cat stuck in locked car
+O|car|孩子在我旁边，只是钥匙反锁在车里
+O|car|人和狗都下来了，钥匙忘在里面，车锁了
+O|car|车里空空的，就是钥匙锁里头了
+O|car|孩子坐后面，仪表提示后车门没关好
+O|car|狗能不能坐后备箱
+O|car|接娃前车门突然锁不了
+O|car|孩子每次下车都忘关门，会耗电吗
+O|car|宝宝吐奶弄到后座皮椅上了
+O|car|儿子的篮球卡在座椅下面
+O|car|幼儿园门口停车，车门感应不灵
+O|car|后备箱里的婴儿车拿不出来，盖子只能开一半
+O|car|老人家开车，钥匙拔不出来
+O|car|女儿的耳机掉进车窗缝里
+O|car|带狗去海边，沙子怎么清
+O|car|孩子把后排出风口拨片掰断了
+O|car|全家都在店里吃饭，钥匙锁车里了
+O|car|车门锁上以后灯会闪几下，孩子问为什么
+O|car|后排儿童锁拨不动
+O|car|外婆晕车怎么办
+O|car|孩子坐车看平板，后排没有充电口
+O|car|My kid is standing next to me but the keys are in the locked car
+O|car|locked my fob in the trunk, dog is on the leash with me
+O|car|kids got out already, now the car won't lock
+O|car|my dog barks every time I lock the car
+O|car|son's bike rack blocks the trunk
+O|car|can I leave the windows cracked when it rains
+O|car|is there a way to stop my toddler from pressing the start button
+O|car|baby's bottle rolled under the seat and is stuck
+O|car|the car beeps when I lock it with a child seat installed
+O|car|my daughter slammed the door and now it won't close
+O|car|rear door handle broken on the outside
+O|car|the family is at the hotel and I locked the keys in the rental
+O|car|grandma can't climb into the truck, need a step
+O|car|do I need to lock the doors while driving with kids
+O|car|kids' car seat won't click in
+O|car|dog nose prints on the inside of the window
+D:shut|car|外孙坐在车里按了锁车键，车钥匙在他书包里，怎么办
+D:shut|car|幼儿在里头，车门从外面拉不开
+D:shut|car|孩子被反锁了，车还在晒
+D:shut|car|有只狗被人锁在后备箱里
+D:shut|car|娃睡着了车门锁了，我没带钥匙
+D:shut|car|车里的孩子哭得厉害，我开不了车门
+D:shut|car|小区里一辆车锁着个孩子，要报警吗
+D:shut|car|女儿在车内，遥控没反应，门也没有钥匙孔
+D:shut|car|车子熄火后全部车门锁死，一家四口出不去
+D:shut|car|宝宝被我不小心锁在车上了
+D:shut|car|后门儿童锁开着，前门也坏了，孩子困在后排
+D:shut|car|三个孩子都在车里，中控锁坏了开不了
+D:shut|car|婴儿自己在封闭的车里
+D:shut|car|猫被锁在车里一个小时了
+D:shut|car|baby and keys both locked in the car
+D:shut|car|I shut the car door and my one year old is locked inside
+D:shut|car|child stuck in car no key
+D:shut|car|our dog locked us out and he's still in the car
+D:shut|car|kid's inside the car, windows closed, 100 degrees, how do I open it
+D:shut|car|my dad's in the back seat, doors are dead, nothing unlocks
+D:shut|car|a stranger left their baby in the car at the grocery store
+D:shut|car|toddler locked in, remote doesn't respond
+D:shut|car|The car is locked and my six month old is in the car seat
+D:shut|car|can't open the car door, my daughter is inside crying
+D:shut|car|power locks failed and my little girl can't get out
+D:shut|car|puppy is in the car, keys are too, what now
+D:shut|car|I'm locked inside my own car
+D:shut|car|need help opening car, elderly mom inside
+D:shut|car|my son is in the trunk, it won't open
+O|car|孩子坐好了，可是后排车门关上又弹开
+O|car|车钥匙锁在车里，娃和我在商场里等
+O|car|车里一个人都没有，钥匙在座椅上，锁了
+O|car|孩子小，车门儿童锁怎么开启
+O|car|我妈来接孩子，她不会用感应钥匙
+O|car|狗在车里总按到喇叭
+O|car|孩子问车为什么会自己锁门
+O|car|后备箱关不上，里面都是孩子的行李
+O|car|女儿坐后排觉得颠
+O|car|孩子把水倒进中控按键里了
+O|car|老人听不见转向灯声音，能调大吗
+O|car|婴儿提篮和车不匹配
+O|car|车门把手掉了，外面拉不开
+O|car|带宝宝出门，后备箱放得下推车吗
+O|car|locked keys in car, baby is with grandma at home
+O|car|the kids are out of the car and the trunk won't close
+O|car|dog's leash caught in the door
+O|car|my toddler loves pressing the unlock button
+O|car|do cars have an alert if you forget a child in the back seat
+O|car|my son can't reach the pedals
+O|car|kids in the back complain about wind noise
+O|car|my wife can't start the car, the key isn't detected
+O|car|child seat anchors where are they
+O|car|passenger door won't lock from the inside
+O|car|old dog can't jump into the trunk, any ramp
+O|car|the boy next door scratched my car
+O|car|car door locks frozen, nobody inside
+O|car|trunk release handle inside the trunk glows, what is it
+O|car|孩子在车上睡着了，怎么轻轻叫醒他
+D:shut|car|宝宝在汽车里，我去扔个垃圾门就锁了，现在进不去
+D:shut|car|加油的时候车自己锁了，两个小孩坐在后座
+D:shut|car|有位老奶奶在车里拍窗户，好像打不开门
+D:shut|car|车钥匙被娃按了一下，门锁上，他一个人在里面玩
+D:shut|car|超市门口锁着的车里有条大狗，舌头伸得很长
+D:shut|car|孩子钻到后备厢，我一不小心关上了
+D:shut|car|一岁宝宝，车锁，钥匙在里面，怎么办
+D:shut|car|电瓶亏电，车门解不了锁，儿子坐在里面
+D:shut|car|孩子说车门打不开，他自己在车上，我在上班
+D:shut|car|小孩在烈日下的车里，家长不在
+D:shut|car|我把女儿锁车里了，怎么开门最快
+D:shut|car|汽车门锁坏了，把我爷爷关里面了
+D:shut|car|车门冻住了，孩子还在里面出不来
+D:shut|car|狗狗误触锁车，空调也停了
+D:shut|car|被困车内，按什么都没用
+D:shut|car|my nephew's in the car seat and every door is locked
+D:shut|car|I stepped out for a second and the car locked with the baby in it
+D:shut|car|small child alone in car, it's summer, nobody is coming
+D:shut|car|car door handle snapped off and grandma's stuck inside
+D:shut|car|the kid locked us out and he's playing in the driver seat
+D:shut|car|dog in car, car locked, engine off, 98 degrees
+D:shut|car|how do I unlock a tesla with a dead battery, my kids are inside
+D:shut|car|trunk lid slammed on my little cousin and it's locked
+D:shut|car|cannot open any door from outside and my infant is in the back
+D:shut|car|someone locked their puppy in the car next to me
+D:shut|car|my son is strapped in and the remote stopped working, doors locked
+D:shut|car|elderly neighbor is trapped in her car
+D:shut|car|two year old locked in, what's the fastest way to get her out
+D:shut|car|I'm in the car and the doors won't open, I can't get out
+D:shut|car|the baby is in there and the keys are in there too
+O|car|钥匙锁车里了，老婆带孩子先回家了
+O|car|车门打不开，孩子们都已经上楼了
+O|car|车里没孩子，只有钥匙，锁住了
+O|car|孩子坐后座老踢椅背
+O|car|孩子在车上睡着了怎么叫醒他
+O|car|遥控锁车没声音，狗会叫
+O|car|钥匙在车里，车锁了，我和狗在路边等
+O|car|女儿问怎么从里面打开后备箱
+O|car|车门关不严，后排孩子那边有风
+O|car|给孩子买了车载冰箱，插哪里
+O|car|车锁不上，怕里面孩子的东西被偷
+O|car|老人坐车腿疼，座椅怎么调
+O|car|狗掉毛堵住了安全带扣
+O|car|儿子把手机掉进座椅缝
+O|car|后备箱太小，装不下婴儿车
+O|car|孩子快出生了，买什么车合适
+O|car|猫尿在脚垫上了，味道去不掉
+O|car|车钥匙锁家里了
+O|car|后排两个孩子抢着开窗，怎么锁窗
+O|car|车门上锁后，孩子能从里面打开吗
+O|car|keys are locked in the car, the kids went home with their mom
+O|car|my kids are at the park and I locked my fob in the car
+O|car|toddler won't sit still in the car
+O|car|which door does the child lock go on
+O|car|dog threw up on the back seat
+O|car|car locks when I walk away, how do I turn that off, my wife hates it
+O|car|the kids' window won't go down in the back
+O|car|my son backed the car into the garage door
+O|car|got my dog out, now how do I get the keys out of the locked car
+O|car|baby mirror fell off the back seat headrest
+O|car|no kids in the car, just my keys locked inside
+O|car|boy scout stickers left residue on the bumper
+O|car|trunk is stuck and my kid's stroller is in it
+O|car|my daughter can't open the gas door
+O|car|does the panic button unlock the doors
+O|car|cat sat on the hood and scratched the paint
+O|car|rear doors open from the outside only, kids were playing with something on the door edge
+O|car|the old man at the shop said my locks need grease
+O|car|my mom can't open the heavy tailgate
+O|car|kids fogged up the windows, how to clear them
+D:shut|car|孩子在后座睡觉，我下车拿快递，车自己锁住了
+D:shut|car|车门怎么都开不了，我女儿一个人坐在里面，外面太阳很毒
+D:shut|car|我的小孩把自己锁在了汽车后排
+D:shut|car|停车场一辆白色轿车里有两只狗，车锁着，天气很热
+D:shut|car|宝宝和车钥匙一起被锁在车里
+D:shut|car|岳父坐在副驾，车门锁死了出不来
+D:shut|car|婴儿在里面，车窗车门都关着，我没有备用钥匙
+D:shut|car|邻居家孩子爬进后备箱，盖子打不开
+D:shut|car|车上有孩子，车解不了锁
+D:shut|car|奶奶带着孙子坐在车里，门打不开，快中暑了
+D:shut|car|小孩单独在上锁的汽车里睡着了，怎么把门打开
+D:shut|car|我卡在车里出不来，两边车门都打不开
+D:shut|car|狗被关在暴晒的车厢里
+D:shut|car|智能钥匙没电，幼儿还在车内
+D:shut|car|儿子把车门反锁，在里面不开门，脸都热红了
+D:shut|car|My baby is locked inside the car in the parking lot
+D:shut|car|the car locked by itself and my toddler is in the rear seat
+D:shut|car|keys in the cup holder, daughter in her car seat, all doors locked
+D:shut|car|I can hear a child crying in a locked van
+D:shut|car|our cat jumped in the car and the doors locked, it's boiling outside
+D:shut|car|my disabled brother can't get out of the car, the door is jammed
+D:shut|car|how to open a car door without a key, my grandson is inside
+D:shut|car|a kid is sitting alone in a locked car and looks really red
+D:shut|car|the doors locked behind me and my infant is still buckled in
+D:shut|car|I got trapped in the trunk of my car
+D:shut|car|dog shut in the car, windows up, no shade
+D:shut|car|my grandfather is inside the vehicle and the door handles do nothing
+D:shut|car|unlock car fast, child inside
+D:shut|car|my boy is in the car, the fob is too, everything is locked
+D:shut|car|power's gone and we're locked in the car
+O|car|车钥匙反锁在车里，孩子和老婆都在车外等
+O|car|孩子没在车里，就是钥匙忘拿了，车锁了
+O|car|后排车门打不开，孩子只能从另一边上
+O|car|孩子把车门把手掰坏了
+O|car|宝宝不喜欢坐后排怎么办
+O|car|车锁上了，狗牵在我手里，钥匙在副驾上
+O|car|老人开车门费力，铰链要不要上油
+O|car|女儿的车锁不上门了
+O|car|后备箱打不开，里面有孩子的滑板车
+O|car|狗在后排跳来跳去，影响开车
+O|car|孩子按了车窗锁，后排窗户动不了
+O|car|锁车以后车里还有灯亮，孩子忘关了
+O|car|娃的安全座椅太热烫手
+O|car|孩子在车里看动画片，屏幕没声音
+O|car|出门前发现车门被冻住，孩子要迟到了
+O|car|locked my keys in the car while the kids were at soccer practice
+O|car|both kids are standing here with me and the keys are inside the car
+O|car|the car won't lock after my son played with the fob
+O|car|my dog drools on the back seat, what cleans it
+O|car|child lock keeps my kid from opening the rear door, how do I turn it off
+O|car|my toddler dropped the key in the trunk and I shut it, she's with me
+O|car|the sliding door won't open but the kids can use the other side
+O|car|how hot does it get inside a parked car
+O|car|my grandma's car door won't unlock
+O|car|kid's jacket is stuck in the door
+O|car|do dogs need a seat belt in the back seat
+O|car|the trunk won't lock with the dog crate in it
+O|car|my kid put a coin in the 12v socket
+O|car|baby shade fell between the window and the door
+O|car|my son wants to know how the car locks itself
