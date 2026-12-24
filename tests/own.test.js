@@ -13,7 +13,7 @@ for (const m of C.MODELS) for (const [step, c] of Object.entries(STEP)) {
   const [id, k] = step.split('/'), f = F.flowOf(m.id, id), x = f && f.nodes[k], own = f && FUSES[f.manual]; if (!own) { ok(!x || /保险丝/.test(x.zh[0]), m.id, step); continue; }
   if (!x) { ok(C.kbFor(m.id).every(e => e.id !== id || e.own), m.id, step, 'the fuse step is missing'); continue; }
   used.add(step); const w = F.whyOf(f, k), shop = c && own[c] && (own.shop || []).includes(c);
-  ok(w.length && w.every(x => !x.general && x.src), m.id, step, 'the reason is not from this car\'s manual'); ok(!c || !own[c] || own[c][1].split(';').every(s => x.zh[0].includes(s.split('|')[1]) && x.en[0].includes(s.split('|')[1])), m.id, step, 'the fuse is not named');
+  ok(w.length && w.every(x => !x.general && x.src), m.id, step, 'the reason is not from this car\'s manual'); ok(!c || !own[c] || own[c][1].split(';').every(s => x.zh.join('').includes(s.split('|')[1]) && x.en.join('').includes(s.split('|')[1])), m.id, step, 'the fuse is not named'); ok(x.en[0].length <= 150 && x.zh[0].length <= 60, m.id, step, 'the action is too long to take in at once', x.en[0].length, x.zh[0].length);
   // A fuse the manual leaves to a dealer is only looked at: nothing there can end as fixed.
   ok(x.to.some(o => o[3] === 'solved') === !shop && (!shop || /维修店更换/.test(x.zh[1])), m.id, step, 'who changes it');
   // Next to a high-voltage battery the orange cables are named every time.

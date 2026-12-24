@@ -24,6 +24,9 @@ function probe({ at, how }) {
   // Whatever is on screen must say something and offer a way on, or be a clear end.
   const alive = () => { const s = st(), out = $('#out'), words = out ? out.innerText.trim().length : 0;
     if (window.pageErrors.length) return 'page error: ' + window.pageErrors[0]; if (words < 40) return 'empty page';
+    // Words must stand on their own: no frame around nothing, and nothing the page failed to fill in.
+    if (out && /(^|\s)(undefined|null|NaN|false)(\s|$)/.test(out.innerText)) return 'shows an empty value'; if ([...out.querySelectorAll('.pic, .shot')].some(e => !e.querySelector('svg'))) return 'an empty picture frame';
+    if ($('.step-card.shots, .pickone') && [...document.querySelectorAll('.pickone button')].some(b => !b.innerText.trim())) return 'an answer without words';
     if (s.view === 'entry') return $('#out .pickone button, #out .act button, #out .step-card') || $('#back') && words > 80 ? '' : 'nothing to press'; if (s.view === 'solved') return $('[data-end=still]') ? '' : 'no "still not fixed"';
     if (s.view === 'hand') return $('.rec .ans') ? '' : 'no record at the end'; return s.view === 'danger' ? $('#out .warn') ? '' : 'no warning' : 'left the check: ' + s.view; };
   const tell = (where, what) => { if (what) bad.push(where + ': ' + what); return !what; };
@@ -62,11 +65,19 @@ function probe({ at, how }) {
 
 module.exports = async function (t, { APP, open }) {
   const W = work(APP), jobs = ['full', 'rest', 'plain'].flatMap(how => W[how].map(at => ({ at, how }))), count = { full: 0, rest: 0, plain: 0 }, failed = [], total = jobs.length;
+  const watch = lang => open({ flat: true, lang, init: () => { window.pageErrors = []; addEventListener('error', e => { if (!/THREE|Script error/.test(e.message)) window.pageErrors.push(e.message); }); } });
   // Four pages side by side, half in English and half in Chinese.
   await Promise.all(['en', 'zh', 'en', 'zh'].map(async lang => {
-    const g = await open({ flat: true, lang, init: () => { window.pageErrors = []; addEventListener('error', e => { if (!/THREE|Script error/.test(e.message)) window.pageErrors.push(e.message); }); } });
+    const g = await watch(lang);
     for (let j; (j = jobs.shift());) { const r = await g.evaluate(probe, j).catch(e => ({ n: 0, bad: [e.message.split('\n')[0]] })); count[j.how] += r.n; t.ok(!r.bad.length, j.at + ' (' + lang + ')', r.bad.slice(0, 5)); if (r.bad.length) failed.push(j.at); }
     await g.context().close();
   }));
+  // Without the drawings: each one missing or broken. Every fifth check and list still works, and says all it has to in words.
+  const some = [...W.full.filter((_, i) => i % 5 === 0).map(at => ({ at, how: 'full' })), ...W.plain.filter((_, i) => i % 5 === 0).map(at => ({ at, how: 'plain' }))]; let blank = 0;
+  await Promise.all(['en', 'zh'].map(async lang => {
+    const g = await watch(lang); blank += await g.evaluate(() => { const D = AtlasPics.D, all = Object.keys(D); all.forEach((k, i) => { if (i % 2) delete D[k]; else D[k] = () => { throw new Error('no drawing'); }; }); return all.length; });
+    for (let j; (j = some.shift());) { const r = await g.evaluate(probe, j).catch(e => ({ bad: [e.message.split('\n')[0]] })); t.ok(!r.bad.length, 'no drawings: ' + j.at + ' (' + lang + ')', r.bad.slice(0, 5)); }
+    t.ok(!await g.locator('.pickone .shot svg').count(), 'the drawings were really gone'); await g.context().close();
+  })); t.ok(blank > 800, 'all drawings were taken away', blank);
   t.ok(W.full.length > 300 && count.full > 5000, 'enough was clicked', count); t.note('answers', { ...count, pages: total, failed: failed.length }); console.log('answers clicked', JSON.stringify(count), 'on', total, 'pages');
 };
