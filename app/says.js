@@ -71,7 +71,21 @@
       acaff: '=caff', ashine: '=shine', apart: '=part', atall: '=tall', ahard: '=hard', pcaff: '=caff', pshine: '=shine', ppart: '=part', ptall: '=tall', phard: '=hard',
       preset: '=reset',
       pmove: '=move',
-      psupport: '=support'
+      psupport: '=support',
+      milkpick: '哪种奶打奶泡最细腻|打奶打到多少度合适|隔夜的牛奶还能打吗|which milk gives the best foam|how hot should i steam the milk|can i save the leftover steamed milk',
+      feed: '表面油亮的豆子能放进去吗|香草味的豆子会不会弄坏机器|雀巢速溶倒进去行不行|can i put greasy dark roast beans in|will vanilla beans ruin it|could i put nescafe in the portafilter',
+      pair: '家里两个人怎么同时出两杯|客人多连着做十杯行不行|how do i pull two at the same time|i have guests can it do six in a row',
+      watt: '开一天要花多少电费|这台机器费不费电|does it run up my power bill|how much does it cost to leave on all day',
+      dryrun: '水箱没水我还按了开始|忘加水泵一直响会烧掉吗|i started it with an empty tank|the pump ran dry for a minute',
+      odor: '新买的喝起来有股塑料味|洗完机器咖啡有肥皂味|the first cups taste like plastic|coffee has a soapy taste after cleaning',
+      amilkpick: '=milkpick',
+      afeed: '=feed',
+      apair: '=pair',
+      awatt: '=watt',
+      adryrun: '=dryrun',
+      aodor: '=odor',
+      pdryrun: '=dryrun',
+      podor: '=odor'
     },
     car: {
       // '-' = questions that no answer here is about, so that the search can tell them apart.
@@ -187,7 +201,28 @@
       snowstuck: '车陷在雪里出不来|车陷进泥坑了|my car is stuck in the snow|stuck in snow what do i do|stuck in mud how do i get out|车陷雪里出不来|轮子在雪里空转|陷泥里了怎么开出来|雪堆里挖不出来|stuck in the snow and the wheels just spin|my car is buried in a snowbank|cant get out of the mud|how do i rock the car out of the snow|轮子在泥里越陷越深|车库口的雪把我困住|沙滩上开不出来|wheels just dig deeper|buried in my own driveway|beached in sand|铲雪车把我的车埋了|雪太厚车挪不动|plowed in and cant get out|wheels just spin in deep snow|stuck in the driveway after the storm|昨晚大雪，车在门口动弹不得|plow buried my car and it wont climb out|湖边停了一天，轮子陷进沙子里去了|parked by the lake and the wheels sank in',
       longpark: '出国两个月车怎么停|车放一个月不开要怎么办|how long can i leave the car parked without driving|leaving my car for two months what should i do|要出国三个月车怎么停|车长期不开要做什么准备|停一个月要不要断电瓶|leaving my car parked for three months|how do i store my car for the winter|going away for a month what about the car|should i disconnect the battery before a long trip|要出国三个月车放家里|冬天这车封存|leaving the country for three months, what about the car|storing it over winter',
       oilwhich: '全合成机油值得买吗|这车要加几升机油|不同牌子机油能混吗|is synthetic oil better|how many quarts of oil does it need|can i mix oil brands|我的车用什么型号的机油|0w20 还是 5w30|全合成还是半合成|which oil does my car take|0w20 or 5w30|synthetic or regular oil|what kind of oil do i buy|货架上那么多机油买哪瓶|粘度写着几的|which bottle off the shelf|what weight oil',
-      e15: '这车能加乙醇汽油吗|unleaded 88 能不能加|加了 E85 怎么办|what is unleaded 88 and can i use it|is e15 safe for my car|i filled up with e85 by accident|is my car flex fuel|put e85 in by mistake|加油站有个蓝色把手 88 便宜|黄色把手的能加吗|玉米做的那种油行不行|88 at the pump is cheaper, can i|yellow handle gas, ok or not|the corn gas, can my car drink it'
+      e15: '这车能加乙醇汽油吗|unleaded 88 能不能加|加了 E85 怎么办|what is unleaded 88 and can i use it|is e15 safe for my car|i filled up with e85 by accident|is my car flex fuel|put e85 in by mistake|加油站有个蓝色把手 88 便宜|黄色把手的能加吗|玉米做的那种油行不行|88 at the pump is cheaper, can i|yellow handle gas, ok or not|the corn gas, can my car drink it',
+      modes: '经济和运动模式差在哪|雪地模式什么时候用|whats the point of eco mode|should i drive in sport all the time',
+      downhill: '下山一直踩刹车可以吗用几挡|挂空挡下坡能省油吗|what does the b on my shifter do',
+      rain: '下大雨高速怎么开才安全|车轮在积水上飘起来了怎么办|how do i drive safely in a downpour|what do i do when the car slides on ice',
+      sleepcar: '想在车里过一夜能开着空调吗|停着等人能一直开空调吗|is it safe to sleep in the car with the heat on|can i let it idle for an hour while i wait',
+      findshop: '附近哪家修车不坑人|怎么跟师傅砍价|how can i tell if a mechanic is honest|how do i avoid getting overcharged at the shop',
+      cameback: '上周刚修好这周老毛病又犯了|修车的把我门刮了不认账|i paid for a repair and it is doing it again|the garage dented my door and wont pay',
+      claim: '倒车蹭了柱子报不报保险|自己蹭的要不要走保险|is it worth using insurance for a scrape|will my rates go up if i make a claim',
+      roadtrip: '过年开车回老家前要看哪些地方|后备箱常备些什么|what should i check before driving across the country|what goes in a roadside emergency box',
+      wrongcool: '红色和绿色防冻液倒一起了|玻璃水倒进水箱了|i poured washer fluid where the coolant goes|is it ok to top off coolant with tap water',
+      battswap: '换电瓶先拆正极还是负极|自己动手换个电瓶难吗|which cable comes off first on the battery|can i put in a new battery myself',
+      lightgone: '黄灯亮了两天自己没了|the engine light came on and then went off on its own',
+      drovebrake: '手刹拉着开了五公里|i drove a few miles with the handbrake up',
+      sap: '停树下车上滴了好多黏黏的东西|高速回来车头全是死虫子|how to get sticky sap off the hood|bugs baked onto the front of the car',
+      bumperoff: '前杠一边耷拉下来了|车底下有块塑料刮地|the front bumper is half off|a plastic panel is scraping the road',
+      oldcar: '十五年的老车还要不要继续修|when is it time to give up on an old car|is it smarter to fix it or get another one',
+      donut: '那个小号备胎能上高速吗|how many miles can i go on the little spare',
+      seatstuck: '驾驶座推不动|the drivers seat is jammed and wont slide',
+      autohold: '那个自动驻车怎么取消|what does the hold button do',
+      rattle: '中控台里面咯吱咯吱|过减速带仪表台里面响|the dashboard trim squeaks over every bump',
+      sellcar: '车有故障想卖掉怎么弄|how do i sell my car when it needs repairs',
+      acshake: '开冷气的时候车身发抖|the car shudders when the air conditioning kicks in'
     }
   };
   if (typeof module !== 'undefined') module.exports = SAYS; else root.AtlasSays = SAYS;
