@@ -89,7 +89,7 @@
         el('div', { className: 'dc-when' }, el('b', { textContent: t.bought }), ...when),
         v ? el('div', { className: 'dc-line ' + v.cover }, el('div', { className: 'track' }, el('i', { style: `width:${v.part * 100}%` }), el('b', { style: `left:${v.part * 100}%`, title: t.today })), el('p', {}, el('span', { textContent: month(d.bought) }), el('span', { textContent: v.cover === 'no' ? t.was(month(v.late || v.end)) : t.until(month(v.end)) + (v.late ? (zh ? '；' : '. ') + t.maybe(month(v.late)) : '') }))) : '',
         el('ul', { className: 'dc-facts' }, ...facts.map(([s, k]) => el('li', {}, s, k ? cite(k) : ''))),
-        el('p', { className: 'soft' }, c.cat === 'car' ? '' : t.place + ' ', el('a', { href: K.S[c.cat === 'car' ? 'nhtsa' : 'cpsc'][1], target: '_blank', rel: 'noopener', textContent: t.recall }), (zh ? '。' : '. ') + t.chk + ' ' + K.CHECKED)];
+        el('p', { className: 'soft' }, c.cat === 'car' ? '' : t.place + ' ', el('a', { href: K.S[c.cat === 'car' ? 'nhtsarecalls' : 'cpsc'][1], target: '_blank', rel: 'noopener', textContent: t.recall }), (zh ? '。' : '. ') + t.chk + ' ' + K.CHECKED)];
     }
     const bars = el('div', { className: 'dc-bars' }), out = el('div', { className: 'dc-next', role: 'status' });
     const name = o => of(t.opt[o]), text = o => { const x = K.total(d.cost, o); return x.sum === null ? t.unknown : money(x.sum) + (x.missing.length ? t.plus : ''); };

@@ -1504,28 +1504,28 @@
   "countryman": {
    "oil": {
     "value": "0W-20 meeting BMW Longlife-17 FE+",
-    "src": "mini",
+    "src": "f60om",
     "page": "286",
     "how": "original",
     "checked": "2026-12-23"
    },
    "lug": {
     "value": "101 lb·ft (140 N·m)",
-    "src": "mini",
+    "src": "f60om",
     "page": "278",
     "how": "original",
     "checked": "2026-12-23"
    },
    "key": {
     "value": "CR2032",
-    "src": "mini",
+    "src": "f60om",
     "page": "63",
     "how": "original",
     "checked": "2026-12-23"
    },
    "cool": {
     "value": "the maker's coolant of the same colour, half and half with water",
-    "src": "mini",
+    "src": "f60om",
     "page": "287",
     "how": "original",
     "checked": "2026-12-23"

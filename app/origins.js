@@ -17,7 +17,7 @@
     if (COPY.test(host) || /\bcopy\b|hosted by/i.test(title)) return 'copy';
     if (/\.gov$/.test(host) && !MAKER.test(title)) return 'public';
     if (!MAKER.test(title) || SHOP.test(title)) return 'third';
-    return m && (m.man === key || (m.specs || []).includes(key) || (N.find(title)[0] || {}).id === m.id || names(title, m) || m.id === 'modely' && /modely/i.test(url)) ? 'own' : 'maker';
+    return m && (m.man === key || (m.specs || []).includes(key) || (N.find(title)[0] || {}).id === m.id || names(title, m) || m.site && url.includes(m.site)) ? 'own' : 'maker';
   }
   // The keys sorted into kinds, nearest to this model first.
   const sorted = (keys, S, m) => Object.keys(KIND).map(k => [k, keys.filter(x => kind(S[x], x, m) === k)]).filter(g => g[1].length);
