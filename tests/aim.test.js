@@ -23,7 +23,7 @@ for (const [pic, m] of Object.entries(Pairs.MAP)) { ok(X.D[pic], pic, 'no such q
 const TOLD = {
   unknown: ['no source says which way it turns, so no arrow is drawn', 'knob autodial autosteam nozzle soak'],
   look: ['the drawing shows what to look at once it is off, out or plugged in', 'chargelamp portblue portlook chargelook askwalls worn automark battlamp warnlamp lamps tankleak pressure'],
-  order: ['the drawing shows what goes where, in which order, or how the arrow on the part must point', 'jumpred up descale container askflush autotankdry podon podreset podneedle podenter testlamp offlights hotplugs flush'],
+  order: ['the drawing shows what goes where, in which order, or how the arrow on the part must point', 'jumpred nosepower up descale container askflush autotankdry podon podreset podneedle podenter testlamp offlights hotplugs flush'],
   clean: ['the drawing shows the cleaning, which is what the step is about', 'soapwash brush groupwipe rimwipe dryoff askdry burr askbugs keyblow'],
   leave: ['a warning, or a job for somebody else', 'autostone call roadside nolock tow fuelpump plugpatch wiperban fusebox basket podalt bulb'],
 };
@@ -87,13 +87,22 @@ for (const m of CAR.MODELS) { const e = CAR.kbFor(m.id).find(e => e.id === 'cabi
 const CP = require('../app/coffee-places.js');
 for (const m of COFFEE.MODELS) {
   ok(CP.P[m.id], m.id, 'no places'); const parts = COFFEE.partsOf(m);
-  for (const part of ['tank', 'power', 'knob', 'wand', 'milk']) if (parts.includes(part)) for (const li of [0, 1]) {
+  for (const part of ['tank', 'power', 'knob', 'wand', 'milk', 'gauge']) if (parts.includes(part)) for (const li of [0, 1]) {
     const w = CP.say(m, part, li); ok(w && w.text && !/undefined/.test(w.text) && (li ? !/[一-鿿]/.test(w.text) : true), m.id, part, 'words'); if (!w) continue;
     ok(w.sure ? COFFEE.S[w.src] && w.page > 0 : !w.page, m.id, part, 'no source or page', w.src, w.page);
   }
   for (const part of Object.keys(CP.P[m.id] || {})) if (part !== 'on') ok(parts.includes(part) && (CP.P[m.id][part] === null || CP.WORDS[part][CP.at(m, part)]), m.id, part, 'unknown place or part');
   // A switch on the side is not looked for among the buttons.
   const f = F.flowOf(m.id, 'nopower', 'coffee'), side = ['baseR', 'sideR', 'sideL', 'rearL'].includes(CP.at(m, 'power')); if (f && f.nodes.on) ok((f.nodes.on.part === 'power') === side, m.id, 'the step points at the wrong side for the switch');
+}
+
+// When a machine is ready: some lamps go off at that moment, others give way to a number. And a machine with a gauge is never told that it has none.
+{
+  const text = (id, e, li) => (x => x ? (li ? x.en : x.zh)[2].join(' ') : '')(COFFEE.kbFor(id).find(x => x.id === e));
+  for (const id of ['silvia', 'go']) ok(/加热灯灭/.test(text(id, 'steam', 0)) && /light goes off/.test(text(id, 'steam', 1)), id, 'steam is ready when the heating light goes off');
+  for (const e of ['warm', 'first', 'pull']) ok(/加热灯灭/.test(text('silvia', e, 0)) && !/steady ready light|stays on/.test(text('silvia', e, 1)), 'silvia', e, 'the light is on while it heats');
+  for (const m of COFFEE.MODELS) for (const e of ['screen', 'noflow', 'cupgrounds']) if (m.nobrush) ok(!/软刷|刷[^，。]*分水网/.test(text(m.id, e, 0)) && !/soft brush|brush the gasket and shower/.test(text(m.id, e, 1)), m.id, e, 'its manual says not to brush the screen');
+  for (const m of COFFEE.MODELS) if (COFFEE.partsOf(m).includes('gauge')) { ok(!/no gauge/.test(text(m.id, 'gauge', 1)), m.id, 'has a gauge'); ok(require('../app/steps.js').part(COFFEE.kbFor(m.id).find(x => x.id === 'gauge').zh[2][0], 'coffee', COFFEE.partsOf(m), ['gauge']) === 'gauge', m.id, 'reading the gauge points at something else'); }
 }
 
 // Kinds of sources: this model's maker, the maker in general, a copy, a government body, anybody else.

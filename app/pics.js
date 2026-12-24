@@ -306,6 +306,8 @@
     range: () => r(46, 36, 100, 40, 8) + r(146, 48, 8, 16, 2, 'dark') + r(52, 42, 44, 28, 4, 'ok') + p('M192 20v64M166 36l52 32M218 36l-52 32', 'flow'),
     app: () => phone(60, 26) + p('M70 50h12M70 58h12', 'go') + arrow(100, 54, 130, 54) + person(170, 34),
     card: () => r(48, 34, 74, 46, 6, 'dark') + p('M58 48h22', 'w') + p('M134 40q10 16 0 32M146 34q14 22 0 44', 'go') + r(172, 14, 18, 82, 4, 'mid'),
+    // Front of a car with no power: the small cover below the headlight is off and its two wires go to a jump pack.
+    nosepower: () => p('M14 22Q60 14 96 30L104 40V92H14z') + p('M72 34q18 0 28 10l-4 6q-14-6-26-6z', 'lit') + r(72, 62, 20, 16, 3, 'dark') + p('M80 68C104 50 130 40 160 46', 'redl') + p('M84 74C110 84 134 84 160 72', 'thick') + r(160, 32, 56, 52, 6, 'act') + t(168, 54, '+', 17, 'inv') + t(168, 78, '−', 17, 'inv') + t(184, 65, '12V', 14, 'inv'),
     frunk: () => arrow(30, 52, 30, 16) + hood(110, 58, 1) + r(62, 46, 34, 18, 3, 'act'),
     crash: () => ground(92) + p('M20 42H176V54H20z', 'dark') + p('M92 92l16-26 10 10 10-14 12 30z', 'mid') + p('M100 60l-10-8M116 58v-12M134 60l10-8', 'warnl') + man(212, 48),
     outside: () => ground(94) + car(20, 52, 1) + man(182, 48) + arrow(126, 66, 156, 66) + p('M196 14h30v34h-30z', 'th') + bad(212, 58),
@@ -354,7 +356,7 @@
     ['car', 'hotplug', /发烫/, /charging/], ['car', 'mix', /^不同类型|^不要混/], ['car', 'nodrive', /不要上路/, null, 1],
     ['car', 'app', /手机 ?App/], ['car', 'card', /钥匙卡/], ['car', 'app', /手机钥匙/], ['car', 'app', /(在|到) ?App ?里/, null, 1],
     // jump
-    ['car', 'frunk', /前备箱/], ['car', 'twocars', /两台车(都)?.{0,4}(熄火|关闭)/, /jump/], ['car', 'jumpoff', /拆线/, /jump/], ['car', 'jumpblack', /^黑线/, /jump/], ['car', 'jumpred', /^红线/, /jump/], ['car', 'jumpother', /红线到|锂电池/, /jump/], ['car', 'jumprun', /(启动|^)救援车/, /jump/], ['car', 'screen', /屏幕亮起/, /jump/], ['car', 'ignition', /打火不要超过/], ['car', 'batttest', /电瓶/, /jump/],
+    ['car', 'nosepower', /大灯下方有个小盖/], ['car', 'frunk', /前备箱/], ['car', 'twocars', /两台车(都)?.{0,4}(熄火|关闭)/, /jump/], ['car', 'jumpoff', /拆线/, /jump/], ['car', 'jumpblack', /^黑线/, /jump/], ['car', 'jumpred', /^红线/, /jump/], ['car', 'jumpother', /红线到|锂电池/, /jump/], ['car', 'jumprun', /(启动|^)救援车/, /jump/], ['car', 'screen', /屏幕亮起/, /jump/], ['car', 'ignition', /打火不要超过/], ['car', 'batttest', /电瓶/, /jump/],
     // wheels and tires
     ['car', 'star', /对角顺序|交叉|螺母.{0,8}拧|套筒/, /flat|vibration|tread/, 1], ['car', 'star', /螺母是否拧紧|装回车轮/], ['car', 'loosen', /拧松/], ['car', 'jack', /千斤顶只/], ['car', 'chock', /挡住/], ['car', 'swap', /装上备胎/], ['car', 'spare', /小备胎/], ['car', 'hole', /洞大于/], ['car', 'sealant', /补胎套装|补胎液/], ['car', 'tgauge', /psi/], ['car', 'drive', /补好后/],
     ['car', 'penny', /硬币|美分头朝下/], ['car', 'treadbar', /指示条/], ['car', 'sidewall', /胎侧有没有|鼓包/], ['car', 'dot', /DOT 后/], ['car', 'rotate', /换位/], ['car', 'align', /四轮定位/, /tread/], ['car', 'flat', /瘪掉/], ['car', 'nail', /补胎店|掉气/], ['car', 'tgauge', /胎压计|冷胎|四个轮胎/], ['car', 'doorlabel', /门框/], ['car', 'warnlamp', /再常亮/, /tpms/], ['car', 'drive', /开一(小)?段/, /tpms/],

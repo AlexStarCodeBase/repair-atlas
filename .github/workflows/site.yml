@@ -67,8 +67,10 @@ jobs:
     if: ${{ !cancelled() && needs.test.result == 'success' && needs.browser.result != 'failure' && contains(fromJSON('["success", "skipped"]'), needs.answers.result) && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !github.event.repository.private }}
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
+      deployments: read
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -77,13 +79,34 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # Runs of two merges can finish in the wrong order. The older one must not put its version back over the newer one.
+      - id: newer
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch -q origin main
+          gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=15" -q '.[] | "\(.id) \(.sha)"' > /tmp/published
+          while read -r id sha; do
+            [ "$sha" != "$GITHUB_SHA" ] && git merge-base --is-ancestor "$GITHUB_SHA" "$sha" 2>/dev/null || continue
+            if gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" -q '.[].state' | grep -qx success; then
+              echo "::notice::$sha is newer and already published, so this one is left out."
+              echo "skip=yes" >> "$GITHUB_OUTPUT"; break
+            fi
+          done < /tmp/published
       - uses: actions/checkout@v4
+        if: steps.newer.outputs.skip != 'yes'
         with:
           ref: ${{ inputs.ref }}
           path: publish
-      - run: node tools/stamp.js publish/app "$(git -C publish log -1 --format=%cd-%h --date=format:%Y%m%d)"
+      - if: steps.newer.outputs.skip != 'yes'
+        run: node tools/stamp.js publish/app "$(git -C publish log -1 --format=%cd-%h --date=format:%Y%m%d)"
       - uses: actions/upload-pages-artifact@v3
+        if: steps.newer.outputs.skip != 'yes'
         with:
           path: publish/app
       - id: deployment
+        if: steps.newer.outputs.skip != 'yes'
         uses: actions/deploy-pages@v4
