@@ -246,7 +246,7 @@ const GUESS = [
   ["mirror fog", "car", ["foggy"]],
   ["door problem", "car", ["doors", "doorclose"]],
   ["engine broken", "car", ["enginenoise", "nostart", "mil", "overheat"]],
-  ["battery problem", "car", ["nostart", "battlight", "jump", "key"]],
+  ["battery problem", "car", ["nostart", "battlight", "jump", "key","drain"]],
   ["brake stuck", "car", ["brakelight", "brakenoise"]],
   ["radiator broken", "car", ["overheat", "coolantlow", "leaks"]],
   ["灯坏了", "car", ["headlight", "taillight"]],

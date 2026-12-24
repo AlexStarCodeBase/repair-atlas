@@ -319,10 +319,10 @@
     st.untold = ['entry', 'choose'].includes(st.view) && !!st.q.trim() && (M.untold(st.q, r.hits.slice(0, 3).map(h => h.e)) && !asksOnly(r.hits[0].e) || sensed(st.q));
     // A pedal and the car's speed in one question, the words of an accident, or a high score from the model: close to a danger, so rule that out before opening an answer.
     // known = everything learned points to one ordinary answer. A low score is then no reason to ask first: the line above the answers still leads to the dangers.
-    const risky = st.cleared === st.q ? 0 : dangerous(st.q), known = st.hits.length && M.likely(st.q, KB(), A().PARTS).get(KB().find(e => e.id === st.hits[0])) >= .5;
+    const risky = st.cleared === st.q ? 0 : dangerous(st.q), known = st.hits.length && M.likely(st.q, KB(), A().PARTS).get(KB().find(e => e.id === st.hits[0])) >= .75;
     if ((st.view === 'guess' || st.view === 'choose' && st.loose) && sensed(st.q) && !(known && risky < .2)) st.wary = 'mild';
     // The other way round, a sentence that is almost word for word a known question and scores low opens its answer, with the dangers in one line above it.
-    const odd = M.uneasy(st.q) && !(risky < .03 && known || risky < .2 && !M.uneasy(st.q.replace(WHOM, ' '))), firm = st.view === 'entry' && r.like >= .6 && risky < (odd ? .05 : .5) && M.likely(st.q, KB(), A().PARTS).get(r.hits[0].e) >= .7;
+    const odd = M.uneasy(st.q) && !(risky < .03 && known || risky < .2 && !M.uneasy(st.q.replace(WHOM, ' '))), firm = st.view === 'entry' && r.like >= .6 && risky < (odd ? .05 : .5) && M.likely(st.q, KB(), A().PARTS).get(r.hits[0].e) >= .9;
     if (firm && (odd || risky >= .3)) st.untold = true;
     else if (['entry', 'choose', 'guess'].includes(st.view) && (odd || A().unsure && A().unsure(st.q) || risky >= .3)) { st.wary = odd || risky >= .5 || A().unsure && A().unsure(st.q) ? true : 'mild'; if (st.view === 'entry') { st.view = 'choose'; st.hits = st.hits.slice(0, 3); } }
     if (st.view === 'entry') { st.id = st.hits[0]; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } }
