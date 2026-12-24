@@ -120,7 +120,7 @@
   function rims(ids, own) {
     const n = {}; ids.filter(id => RIM[id]).forEach((id, i) => { n[id] = mend(...RIM[id], ids[i + 1] || 'worn'); });
     n.worn = { kind: 'ask', part: 'gasket', pic: 'worn', why: ['leak.worn'], zh: ['关机、拔电并放凉。冲煮头里的密封圈发硬、发亮或有裂纹吗？', '好的橡胶圈是软的。手柄要比以前拧得更靠右才不漏，也算“是”。'], en: ['Switch off, unplug and let it cool. Is the gasket in the group head hard, shiny or cracked?', 'A good rubber ring is soft. If the handle has to go further right than before to stop the leak, answer "Yes".'],
-      to: [[...YES, own ? 'renew' : 'hand', AGED], [...NO, 'hand'], [...DUNNO, 'hand']] };
+      to: [[...YES, own ? 'renew' : 'hand', AGED], [...NO, 'hand', ['粉碗的边可能有凹陷，因为密封圈看着没坏。边不平就换粉碗', 'a dented basket rim, since the gasket looks fine. If the rim is not even, replace the basket']], [...DUNNO, 'hand']] };
     if (own) n.renew = mend('gasket', 'gasket', 'leak.worn', ['换一个新的密封圈，再做一杯。', '下面有完整步骤。要买这个型号专用的，没把握就请维修点换。'], ['Fit a new gasket, then make another cup.', 'The full steps are below. Buy the one made for this model, or ask a service centre if you are unsure.'], 'hand', own);
     return n;
   }
@@ -492,26 +492,35 @@
     for (let n; (n = f.nodes[at]);) { const a = had.get(n.zh[0]) ?? had.get(id + '.' + at), o = a && n.to.find(o => o[0] === a); if (!o || !f.nodes[o[3]] || out.some(x => x[0] === at)) break; out = [...out, [at, a, true]]; at = o[3]; }
     return out;
   }
+  // A step that was left out before the end, done after all: the answers given after it still hold, so they are put back up to the first step that was left out too. rest = those answers.
+  function regain(f, trail, rest) {
+    let { at, trail: out } = walk(f, trail);
+    for (let n; (n = f.nodes[at]);) { const r = rest.find(r => r[0] === at), o = r && !undone(n, r[1]) && answer(n, r[1]); if (!o || !f.nodes[o[3]] && o[3] !== 'hand' || out.some(x => x[0] === at)) break; out = [...out, r]; at = o[3]; }
+    return out;
+  }
   // "It is still not fixed", said after the end: the one answer that means just that, or none when the step has to be asked again.
   const unsolved = (f, n) => { const rest = n.to.filter(o => o[3] !== 'solved' && o[0] !== 'cannot'), [o] = rest; return rest.length === 1 && ['no', 'on', 'done'].includes(o[0]) && (f.nodes[o[3]] || o[3] === 'hand') ? o : null; };
   // What the person saw, what they tried, and what it may point to. L: 0 = 中文, 1 = English.
-  // A conclusion marked 'all' holds only because everything before it was tried, so a skipped step takes it back.
-  const UNCLEAR = ['还不能确定，因为前面有检查没做', 'not clear yet, because an earlier check was not done'];
+  // A conclusion marked 'all' holds only because everything before it was tried, so a skipped step takes it back. The page then says that it is not clear yet.
   function facts(f, trail, L) {
-    const out = { seen: [], unsure: [], tried: [], skipped: [], maybe: null, until: null };
+    const out = { seen: [], unsure: [], tried: [], skipped: [], maybe: null, by: null, open: false, until: null };
+    let missed = false;   // a step was left out since the last conclusion
     for (const [id, a, again] of walk(f, trail).trail) {
       const n = f.nodes[id], o = answer(n, a);
       // Answered in an earlier check already, which is where it is listed.
-      if (again) { if (o.length > 4 && o[4]) out.maybe = o[4][L]; continue; }
+      if (again) { if (o.length > 4 && o[4]) { out.maybe = o[4][L]; out.by = [(L ? n.en : n.zh)[0], o[1 + L]]; } continue; }
       // Not done: it is listed as such, and what the earlier answers point to stays exactly as it was.
-      if (undone(n, a)) { out.skipped.push((L ? n.en : n.zh)[0]); if (o[4] && o[4][2] === 'until') out.until = o[4][L]; continue; }
+      if (undone(n, a)) { out.skipped.push((L ? n.en : n.zh)[0]); missed = true; if (o[4] && o[4][2] === 'until') out.until = o[4][L]; continue; }
       // Looked, but could not tell: that is not something that was seen, so it has a list of its own.
       (n.kind !== 'ask' ? out.tried : a === 'unsure' && /不确定|不清|看不/.test(o[1]) ? out.unsure : out.seen).push([(L ? n.en : n.zh)[0], o[1 + L]]);
-      if (o.length > 4) out.maybe = o[4] && (o[4][2] === 'all' && out.skipped.length ? UNCLEAR : o[4])[L];
+      // by = the answer that the conclusion rests on, so that the reader and the technician can both check it.
+      // One more try that did not help says nothing about a cause whose own step was left out, so that cause stands.
+      if (o.length > 4 && !(o[4] === null && n.kind === 'do' && out.maybe && missed)) { const open = o[4] && o[4][2] === 'all' && out.skipped.length; out.maybe = o[4] && !open ? o[4][L] : null; out.by = out.maybe ? [(L ? n.en : n.zh)[0], o[1 + L]] : null; missed = false; }
     }
-    return out;
+    // open = the conclusion itself says that the cause was not found or not ruled out.
+    const zh = out.maybe && walk(f, trail).trail.map(([id, a]) => answer(f.nodes[id], a)[4]).filter(m => m && m[L] === out.maybe).pop(); out.open = !zh || /^(还(不|没|分)|没(排除|有存下|发现))/.test(zh[0]); return out;
   }
   Object.values(COMMON).forEach(f => Object.values(f.nodes).forEach(n => own(n, f.manual)));
-  const api = { FLOWS, COMMON, SORTS, own, SKIP, answer, canSkip, add, flowOf, whyOf, sourcesOf, walk, fill, unsolved, facts };
+  const api = { FLOWS, COMMON, SORTS, own, SKIP, answer, canSkip, undone, regain, add, flowOf, whyOf, sourcesOf, walk, fill, unsolved, facts };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasFlows = api;
 })(typeof self !== 'undefined' ? self : this);

@@ -13,5 +13,6 @@ for (const [c, s, p] of PART) { n++; const K = c === 'car' ? A : C, g = S.part(s
 for (const [s, own] of [['松开卡扣或螺丝，抬起盖子，取出滤芯。', 'airfilter'], ['打开滤芯盖，取出旧滤芯。', 'cabin'], ['用湿布加玻璃水擦干净挡风玻璃和胶条。', 'wiper'], ['轻轻放回，喷玻璃水试刮一次。', 'wiper'], ['松开滤芯盖的锁扣，拉出滤芯盒。', 'cabin']]) { n++; const g = S.part(s, 'car', A.partsOf(null), [own]); if (g !== own) no(s, 'want', own, 'got', g); }
 for (const [s, own, want] of [['马上停止研磨，拔掉电源。', 'grinder', 'grinder'], ['同时按一下“单杯”和“蒸汽”键关机，拔掉电源。', 'board', 'panel']]) { n++; const g = S.part(s, 'coffee', C.partsOf(C.modelOf('bes870')), [own]); if (g !== want) no(s, 'want', want, 'got', g); }
 n++; if (S.cut('不要打开热的水箱盖。')[0].kind !== 'ban' || S.cut('Never open a hot cap.')[0].kind !== 'ban') no('a warning is not marked');
+n++; if (S.help(['查一下。', '仍然没水，联系客服。修好后，水流稳定。'], ['Look.', 'Still dry: contact support. When it is right, water flows.']) !== 'Still dry: contact support.' || S.help(['有汽油味：不要启动，联系救援。'], ['Fuel smell: do not start it. Call for help.'])) no('who to turn to');
 n++; if (S.cut('Fuses: driver no. 1 (30 A), rear left no. 4 (30 A). Where: under the dashboard.').length !== 2) no('a fuse number ends the sentence');
 console.log(n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);
