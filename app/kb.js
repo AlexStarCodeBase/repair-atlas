@@ -542,6 +542,18 @@
   const FACT = /多少(钱|升|$)|多[大重长高宽]|价格|价钱|平均油耗|\bhow (much|many|fast|big|heavy|tall|wide)\b|\b(price|capacity|worth|cost)\b|\bwhich \w+ should i (get|buy)\b/i;
   // like = how close the best answer is to a whole sentence, so that the page can tell which section a question belongs to.
   function search(question, part, list, names) {
+    const r = sort(question, part, list, names), first = r.hits[0] && r.hits[0].e;
+    if (!first || r.ask || part || r.danger || r.hurt || r.like >= .9 || M.wordy(question) < 3) return r;
+    // An answer is about to open. Is it really about this? When little speaks for it, or the question wants something this answer never mentions, the
+    // reader picks among the closest three instead, under a line that says no exact match was found. An unrelated page is worse than one more press.
+    const parts = names || PARTS, all = list || api.KB, odds = M.likely(question, all, parts), { cover, stray } = M.speaks(question, first, all, parts);
+    // A long question thins out every chance. Keywords that name the whole complaint ("tire pressure light") then settle it, if nothing else comes near.
+    const second = Math.max(0, ...[...odds].filter(x => x[0].id && x[0] !== first).map(x => x[1])), outright = !r.told && !r.loose && r.hits[0].score >= 10 && odds.get(first) >= .4 && odds.get(first) >= 3 * second;
+    if (!stray && (outright || odds.get(first) >= .6 || (cover >= .5 || first.sure && first.sure.test(norm(question))) && odds.get(first) >= .25)) return r;
+    const rest = [...odds].filter(x => x[0].id && x[0] !== first).sort((a, b) => b[1] - a[1]).map(x => ({ e: x[0], score: r.hits[0].score * .9 })), named = r.hits.slice(1);
+    return { ...r, hits: [r.hits[0], ...named, ...rest.filter(h => !named.some(n => n.e === h.e))].slice(0, 3), ask: true, loose: true, told: false };
+  }
+  function sort(question, part, list, names) {
     let r = find(question, part, list, names); if (r.danger || r.hurt || !norm(question)) return r;
     const now = M.meant(question); if (now !== question && Math.max(...[...M.likely(now, list || api.KB, names || PARTS)].filter(x => x[0].id).map(x => x[1])) >= .2) { question = now; r = find(question, part, list, names); }
     const parts = names || PARTS, said = M.said(question, list || api.KB, parts), odds = M.likely(question, list || api.KB, parts), sum = new Map(said.map(h => [h.e, .5 * Math.log(odds.get(h.e) + 1e-4) + h.score + (part && h.e.parts.includes(part) ? .4 : 0)]));
