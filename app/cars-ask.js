@@ -6,6 +6,9 @@
   const { p, c, r, t, g, arrow, turn, yes, bad, clock, drop, steam, wave, wheel, car, cloth, lamp, gauge, bottle } = X.H, D = X.D;
   const OR = 'https://www.oreillyauto.com/how-to-hub/', KB = 'https://www.kbb.com/';
   Object.assign(A.S, {
+    kbbpr: ['Kelley Blue Book: Average repair costs', 'https://www.kbb.com/car-advice/average-vehicle-repair-costs/'], capr: ['ConsumerAffairs: Car maintenance and repair costs (RepairPal data)', 'https://www.consumeraffairs.com/automotive/average-car-maintenance-costs.html'],
+    rpac: ['RepairPal: AC recharge cost', 'https://repairpal.com/estimator/ac-recharge-cost'], caac: ['ConsumerAffairs: Car AC repair cost', 'https://www.consumeraffairs.com/automotive/cost-of-car-ac-repair.html'],
+    rpbear: ['RepairPal: Wheel bearing replacement cost', 'https://repairpal.com/estimator/wheel-bearing-replacement-cost'], sgpr: ['SlashGear: What common parts cost to replace', 'https://www.slashgear.com/2312454/common-car-parts-cost-to-replace/'],
     dtcold: ['Discount Tire: Tires below 45 °F', 'https://www.discounttire.com/learn/tires-below-45'], tycold: ['Toyota Canada: Winter tires at 7 °C', 'https://www.toyota.ca/en/connect/2024/winter-tires/'], michrepair: ['Michelin: Can my tire be repaired?', 'https://www.michelinman.com/auto/auto-tips-and-advice/tire-maintenance/can-my-tire-be-repaired'], optbatt: ['Optima: When a battery needs replacing', 'https://www.optimabatteries.com/experience/blog/how-do-i-know-when-my-car-battery-needs-replacing'], slashbatt: ['SlashGear: Letters on a car battery', 'https://www.slashgear.com/1746262/what-do-letters-on-car-battery-mean/'], orcodes: ["O'Reilly: What check engine codes mean", 'https://www.oreillyauto.com/how-to-hub/articles/tools-and-equipment/what-common-check-engine-light-codes-may-mean'],
     dtc: ['Haynes: What trouble codes mean', 'https://haynes.com/en-us/tips-tutorials/what-are-diagnostic-trouble-codes'],
     or0300: ['O\'Reilly: Code P0300, misfire', OR + 'check-engine-light-code-p0300-random-or-multiple-cylinder-misfire-detected'], kb0300: ['Kelley Blue Book: Code P0300', KB + 'obd-ii/p0300'],
@@ -592,9 +595,48 @@
     e15: SOON('加了一次 E85 但跑得正常：可以，尽快加普通汽油冲淡。抖、没劲或灯在闪：不要开。', 'One tank of E85 and it runs normally: yes, and top up with regular gasoline soon. Shaking, weak or a flashing light: no.'), octane: GO('加错一次低标号：可以，轻踩油门，下次加对的。加的是柴油：不要启动。', 'One tank of a lower grade: yes, gently, and use the right grade next time. If it was diesel: do not start it.'), oilmuch: STOP('多出约 1 夸脱（1 升）以上，或加的不是机油：不要开。只高一点点：再量一次再决定。', 'About a quart or more over, or something that is not oil: no. Only slightly over: measure again before you decide.'), turnnoise: SOON('方向盘正常、只是咔咔响：可以近距离慢慢开去修。方向盘发重、发松或有撞击声：不要开。', 'Steering feels normal and it only clicks: yes, a short way to the shop. Heavy or loose steering, or banging: no.'), parkhit: SOON('轮胎、车灯、方向盘都正常，也没有滴东西：可以。有一样不对：叫拖车。', 'Tires, lights and steering are fine and nothing drips: yes. If anything is off: call a tow.'), batage: SOON('能启动就可以，但不要停在不方便的地方，尽快检测。', 'If it starts, yes, but do not park somewhere awkward, and have it tested soon.'),
     stall: STOP('原因没查清，不要上高速。熄火后刹车和方向盘会变重。', 'Not on a highway until you know why. When it dies, brakes and steering get heavy.'), exhaustsmoke: STOP('冷车时淡淡的白气：可以。又浓又白或发甜：不要开。', 'Thin white vapor on a cold start: yes. Thick white or sweet-smelling: no.'), catgone: STOP('不要开。废气会从车底进到车里。', 'No. Exhaust under the car can get into the cabin.'), vibration: SOON('突然抖起来、越来越重：不要开。一直轻轻抖：慢慢开去检查。', 'Sudden or growing: no. A steady, light shake: yes, slowly, to have it checked.'), leaks: SOON('车轮旁有油，或有汽油味：不要开。空调滴的清水：没事。', 'Fluid near a wheel or a gasoline smell: no. Clear water from the AC: fine.')
   };
-  // [kind, sentence] for this answer and this question, or null. Cost is not guessed: the answer says how to judge a quote.
+  // [kind, sentence] for this answer and this question, or null. Cost is a US average range with its survey named, never a price for this car.
   const EVERY = /多久|多少公里|几个月|几公里|什么时候换|\bhow (often|many miles|long between)\b|\bwhen (should|do|to)\b|\bintervals?\b/i;
-  const asked = (id, q, zh) => { if (id === 'service' && EVERY.test(q || '')) return { kind: 'go', text: zh ? '用全合成机油，多数车每 5,000–7,500 英里（约 8,000–12,000 公里）换一次，至少每年一次。以手册为准。' : 'With synthetic oil, most cars every 5,000 to 7,500 miles, and at least once a year. Your manual has the last word.' }; const a = DRIVE.test(q || '') && ASKED[id]; return a ? { kind: a[0], text: a[zh ? 1 : 2] } : COST.test(q || '') && id !== 'quote' && id !== 'usedcar' ? { kind: 'cost', text: zh ? '价钱看地区和车型，网上的平均数帮不了你。先照下面查，很多时候不用换大件。拿到报价后，看怎么判断。' : 'Prices depend on your area and car, so an average from the web is little help. Check the steps first, because it is often not the big part. Once you have a quote, see how to judge it.', to: 'quote' } : null; };
-  Object.assign(A, { tune, asked, ASKED, DUE, ASK: LIST.map(e => e.id) });
+  // What a common repair costs at a US shop, parts and labor, as the named survey has it. A range to check a quote against, never a price for this car.
+  // kbbpr: KBB's averages from real repair orders (2025). capr: ConsumerAffairs' averages, sourced to RepairPal (2026). The rest are single RepairPal pages
+  // (updated Sep 3, 2026), ConsumerAffairs on AC repair, and SlashGear for the belt. Notes and dates: repair-atlas-sources cars/notes/prices.md.
+  const P = (zh, en, lo, hi, s) => ({ zh, en, lo, hi, s });
+  const PRICE = {
+    battery: P('换 12 伏电瓶', 'a new 12-volt battery', 412, 448, 'capr'), pads: P('换刹车片（一个轴）', 'brake pads, one axle', 320, 379, 'capr'), rotors: P('刹车片连刹车盘', 'pads and rotors', 549, 629, 'kbbpr'),
+    alternator: P('换发电机', 'an alternator', 754, 850, 'kbbpr'), starter: P('换起动机', 'a starter', 744, 837, 'kbbpr'), acgas: P('空调加制冷剂', 'an AC recharge', 285, 369, 'rpac'),
+    acleak: P('空调查漏', 'an AC leak test', 122, 179, 'caac'), compressor: P('换空调压缩机', 'an AC compressor', 1081, 1463, 'caac'), bearing: P('换轮毂轴承', 'a wheel bearing', 346, 504, 'rpbear'),
+    axle: P('换半轴', 'an axle shaft', 974, 1094, 'capr'), headgasket: P('换缸垫', 'a head gasket', 2475, 3246, 'capr'), fuelpump: P('换燃油泵', 'a fuel pump', 1125, 1247, 'kbbpr'),
+    cat: P('换三元催化器', 'a catalytic converter', 2164, 2483, 'capr'), o2: P('换氧传感器', 'an oxygen sensor', 434, 537, 'capr'), coil: P('换一个点火线圈', 'an ignition coil', 231, 333, 'capr'),
+    plugs: P('换火花塞', 'spark plugs', 369, 431, 'kbbpr'), thermostat: P('换节温器', 'a thermostat', 745, 838, 'kbbpr'), radiator: P('换水箱（散热器）', 'a radiator', 1307, 1471, 'capr'),
+    tpmssensor: P('换一个胎压传感器', 'a tire pressure sensor', 321, 377, 'kbbpr'), purge: P('换炭罐电磁阀', 'an EVAP purge valve', 327, 384, 'kbbpr'), belt: P('换发动机皮带', 'a serpentine belt', 150, 212, 'sgpr'),
+    oil: P('换机油', 'an oil change', 142, 170, 'capr'), cabin: P('换空调滤芯', 'a cabin air filter', 85, 114, 'capr'), airf: P('换空气滤芯', 'an engine air filter', 75, 96, 'capr'),
+    align: P('四轮定位', 'an alignment', 169, 198, 'kbbpr'), wipers: P('换雨刮片', 'wiper blades', 97, 120, 'capr'), psp: P('换转向助力泵', 'a power steering pump', 844, 943, 'kbbpr'),
+    trans: P('换变速箱', 'a transmission', 5892, 6402, 'capr'), mount: P('换发动机支架', 'an engine mount', 607, 747, 'capr'), srsmod: P('换气囊控制模块', 'an airbag control module', 845, 914, 'capr'),
+    balance: P('轮胎平衡和换位', 'tire balance and rotation', 108, 159, 'capr')
+  };
+  // Which of them each answer may lead to, cheapest first.
+  const COSTS = {
+    battswap: ['battery'], drain: ['battery'], batage: ['battery'], startsort: ['battery', 'starter', 'alternator'], nostart: ['battery', 'starter'], battlight: ['alternator', 'belt'],
+    brakenoise: ['pads', 'rotors'], diybrake: ['pads', 'rotors'], wearlife: ['pads', 'rotors'], acwarm: ['acleak', 'acgas', 'compressor'], cabinfilter: ['cabin'], wheelbearing: ['bearing'], cvaxle: ['axle'],
+    headgasket: ['headgasket'], fuelpumpbad: ['fuelpump'], catgone: ['cat'], catcode: ['o2', 'cat'], o2code: ['o2'], misfire: ['coil', 'plugs'], overheat: ['thermostat', 'radiator'], tpms: ['tpmssensor'],
+    evap: ['purge'], drivebelt: ['belt'], diyoil: ['oil'], service: ['oil'], airfilter: ['airf'], pull: ['align'], wipers: ['wipers'], steering: ['psp'], gearbox: ['trans'], transcode: ['trans'],
+    srs: ['srsmod'], vibration: ['balance', 'align'], acshake: ['mount']
+  };
+  // A cost question that landed on the quote answer still gets the figure, when it names the repair.
+  const NAMED = [[/电瓶|电池|\bbattery\b/i, ['battery']], [/刹车盘|\brotors?\b/i, ['rotors']], [/刹车|\bbrakes?\b/i, ['pads', 'rotors']], [/发电机|\balternator\b/i, ['alternator']], [/起动机|启动机|\bstarter\b/i, ['starter']],
+    [/压缩机|\bcompressor\b/i, ['compressor']], [/空调|制冷剂|冷媒|雪种|\b(ac|a\/c|recharge|freon)\b/i, ['acgas', 'compressor']], [/机油|\boil change\b/i, ['oil']], [/轴承|\bbearing\b/i, ['bearing']], [/火花塞|\bspark plugs?\b/i, ['plugs']],
+    [/三元催化|催化器|\bcatalytic\b/i, ['cat']], [/燃油泵|汽油泵|\bfuel pump\b/i, ['fuelpump']], [/缸垫|\bhead gasket\b/i, ['headgasket']], [/节温器|\bthermostat\b/i, ['thermostat']], [/水箱|散热器|\bradiator\b/i, ['radiator']],
+    [/定位|\balignment\b/i, ['align']], [/变速箱|\btransmission\b/i, ['trans']], [/皮带|\bbelt\b/i, ['belt']], [/雨刮|\bwipers?\b/i, ['wipers']], [/半轴|\b(cv )?axle\b/i, ['axle']], [/氧传感器|\bo2 sensor|oxygen sensor\b/i, ['o2']]];
+  const $ = n => '$' + n.toLocaleString('en-US');
+  const priced = (keys, zh, here) => { const xs = keys.map(k => PRICE[k]); return { kind: 'cost', src: [...new Set(xs.map(x => x.s))], text: (zh ? '美国维修店的平均价（含零件和工钱）：' + xs.map(x => x.zh + $(x.lo) + '–' + $(x.hi)).join('，') + '。地区和车型不同，差得很多。' + (here ? '报价高出很多时，照下面问清楚。' : '先照下面查，常常不用换这么多。拿到报价后，看怎么判断。') : 'Average at a US shop, parts and labor: ' + xs.map(x => x.en + ' ' + $(x.lo) + '–' + $(x.hi)).join(', ') + '. Your area and car can change that a lot.' + (here ? ' If your quote is far above it, ask the questions below.' : ' The steps below often save the bigger job. Once you have a quote, see how to judge it.')) }; };
+  const asked = (id, q, zh) => {
+    if (id === 'service' && EVERY.test(q || '')) return { kind: 'go', text: zh ? '用全合成机油，多数车每 5,000–7,500 英里（约 8,000–12,000 公里）换一次，至少每年一次。以手册为准。' : 'With synthetic oil, most cars every 5,000 to 7,500 miles, and at least once a year. Your manual has the last word.' };
+    const a = DRIVE.test(q || '') && ASKED[id]; if (a) return { kind: a[0], text: a[zh ? 1 : 2] };
+    if (!COST.test(q || '') || id === 'usedcar') return null;
+    const named = NAMED.find(n => n[0].test(q)), keys = COSTS[id] || (id === 'quote' && named && named[1]);
+    if (keys) return Object.assign(priced(keys, zh, id === 'quote'), id === 'quote' ? {} : { to: 'quote' });
+    return id === 'quote' ? null : { kind: 'cost', text: zh ? '价钱看地区和车型，网上的平均数帮不了你。先照下面查，很多时候不用换大件。拿到报价后，看怎么判断。' : 'Prices depend on your area and car, so an average from the web is little help. Check the steps first, because it is often not the big part. Once you have a quote, see how to judge it.', to: 'quote' };
+  };
+  Object.assign(A, { tune, asked, ASKED, PRICE, COSTS, DUE, ASK: LIST.map(e => e.id) });
   if (node) module.exports = A;
 })(typeof self !== 'undefined' ? self : this);
