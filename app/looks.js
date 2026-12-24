@@ -83,6 +83,7 @@
       coolantlow: [r(26, 24, 52, 62, 8) + r(42, 14, 20, 10, 3, 'dark') + wave(29, 76, 46, 8, 'cool') + p('M62 40h16M62 66h16') + t(98, 44, 'MAX', 11) + t(98, 70, 'MIN', 11), r(26, 24, 52, 62, 8) + r(42, 14, 20, 10, 3, 'dark') + wave(29, 50, 46, 34, 'cool') + p('M62 40h16M62 66h16') + t(98, 44, 'MAX', 11) + t(98, 70, 'MIN', 11), '液位在两个标记之间，几天后也不降', 'The level sits between the marks and stays there'],
       tpms: [sign('tire', 'litl'), sign('tire', 'th'), '充到门框标签的数字，开一段路后灯灭', 'Tires match the door label and the light goes off after a short drive'],
       flat: [slump + p('M4 90H116', 'th'), tire(60, 50, 38) + p('M4 90H116', 'th'), '备胎装好，螺母都拧紧了', 'The spare is on and every nut is tight'],
+      flatkit: [slump + p('M4 90H116', 'th'), tire(60, 50, 38) + p('M4 90H116', 'th'), '开约 10 分钟再量，胎压没有往下掉，慢慢开去轮胎店', 'After a short drive the pressure still holds, and you head slowly to a tire shop'],
       tread: [p('M10 90V52h20v4h20v-4h20v4h20v-4h20v38z', 'dark') + bad(60, 26), p('M10 90V30h20v32h20V30h20v32h20V30h20v60z', 'dark') + yes(60, 14), '花纹够深，胎侧没有鼓包', 'Deep grooves and no bulges on the side'],
       vibration: [auto + p('M8 34q6-6 0-14M112 34q-6-6 0-14M20 24q6-6 0-14M100 24q-6-6 0-14', 'warnl'), auto + yes(60, 24), '各种速度下都不抖', 'Smooth at every speed'],
       pull: [r(44, 40, 32, 52, 10) + r(50, 52, 20, 12, 3, 'glass') + p('M60 34Q60 16 88 12M78 6l11 6-6 10', 'warnl'), r(44, 40, 32, 52, 10) + r(50, 52, 20, 12, 3, 'glass') + arrow(60, 34, 60, 6), '在平直路上能走直', 'It tracks straight on a flat road'],
