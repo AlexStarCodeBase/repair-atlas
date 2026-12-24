@@ -52,6 +52,12 @@ When a check ends without a repair, the page says, in this order: how to stay sa
 - "Who to turn to" comes from the answer's own steps (`help` in `steps.js`): the step that begins with "still" and names a workshop, or the sentences that say what to tell them.
 - The record ends with what the technician is asked to confirm. A kept record remembers the place in the check, so the reader can go on after a repair that did not help.
 
+### When a file does not arrive
+
+The script at the end of `index.html` watches every file. If one that the answers or the danger rules need is missing, or a script stops, the page gives no answers, says so and offers to load again. If the rest works without it (`SPARE`), one line on top says that something is missing. Put a new file into `SPARE` only if `node tests/browser/run.js lost` passes with it.
+
+`check.html` lets a reviewer see this by hand: no pictures, no WebGL, a missing file, a withdrawn source. It opens the same page with one thing taken away and can do nothing else.
+
 A reload goes on where the reader was. `app.js` keeps that in the browser tab only (`atlas-state`), for the same address and the same version of the page.
 
 ### Where a step points, and what it shows

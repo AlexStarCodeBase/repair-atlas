@@ -53,6 +53,30 @@ const mapPiece = async (t, piece, table) => {
     await close(t, g, 'map ' + piece);
 };
 const GROUPS = {
+  // Each file of the site is taken away in turn. Either the page says that it did not load, or it says that something is missing and what is left works,
+  // danger first. It is never empty, never silent, and one click loads it again.
+  async lost(t) {
+    const page = fs.readFileSync(path.join(APP, 'index.html'), 'utf8'), files = [...page.matchAll(/<(?:script|link)[^>]* (?:src|href)="([\w./-]+\.(?:js|css))"/g)].map(m => m[1]).filter(f => !f.startsWith('vendor/')); t.ok(files.length > 50, 'the files are found', files.length);
+    const fresh = async () => { const c = await browser.newContext({ viewport: { width: 1440, height: 780 } }); await c.route(u => /\/vendor\//.test(u.pathname) || u.origin !== new URL(url).origin, r => r.abort()); const g = await c.newPage(); g.errs = []; g.on('pageerror', e => g.errs.push(e.message)); return g; }, left = files.slice(), kinds = { whole: 0, part: 0 };
+    const one = async f => {
+      const g = await fresh(), at = u => u.pathname === '/' + f; await g.route(at, r => r.abort()); await g.goto(url);
+      if (await g.locator('#partly').count()) {
+        kinds.part++; for (const h of ['cars/camry/nostart', 'cars/ioniq5/charging', 'coffee/bes870/noflow', 'coffee/ep2220/acold', 'coffee/go/noflow']) { await g.evaluate(h => { location.hash = '#' + h; }, h); await g.waitForTimeout(60); t.ok(await g.locator('.step-card, .full').count() === 1 && await g.isVisible('#partly button'), f + ' missing: ' + h + ' still works and the line stays', (await text(g)).slice(0, 80)); }
+        await g.goto(url + '?q'); await find(g, 'smoke coming out'); t.ok(await stops(g), f + ' missing: danger still stops'); t.ok(!g.errs.length, f + ' missing: no page errors', g.errs);
+      } else { kinds.whole++; const s = await text(g); t.ok(/did not load completely/.test(s) && /emergency number/.test(s) && await g.isVisible('#again') && !await g.isVisible('#ask'), f + ' missing: the page says so and gives no answers', s.slice(0, 80)); }
+      if (['kb.js', 'recalls.js'].includes(f)) { await g.unroute(at); await g.locator('#again, #partly button').first().click(); await g.waitForFunction(() => window.atlasState && document.readyState === 'complete' && !document.querySelector('#partly, #again')); t.ok(!await g.locator('#partly, #again').count() && await g.isVisible('#ask'), f + ': one click loads it again'); }
+      await g.context().close();
+    };
+    await Promise.all([1, 2, 3].map(async () => { while (left.length) await one(left.shift()); })); t.note('lost', kinds); t.ok(kinds.whole && kinds.part, 'both kinds are seen', kinds);
+    // A file that takes very long: the page explains the wait, and goes on by itself when the file is here.
+    const g = await fresh(); let go; const gate = new Promise(r => { go = r; }); await g.route(u => u.pathname === '/flows.js', async r => { await gate; await r.continue(); }); await g.goto(url, { waitUntil: 'commit' }); await g.waitForSelector('#again', { timeout: 20000 }); t.ok(/Still loading/.test(await text(g)), 'slow: says that it is still loading'); go(); await g.waitForSelector('#out .pick button'); t.ok(!await g.locator('#again, #partly').count(), 'slow: works once everything is here'); await close(t, g, 'slow');
+    // The page for reviewers (check.html) shows the same things by hand. It only takes away: danger still stops, and what it cannot read it does not run.
+    const c = await fresh(), see = async (q, sel) => { await c.goto(url + 'check.html?' + q); await c.reload(); await c.waitForSelector(sel); return text(c, 'body'); };
+    t.ok(/Another/.test(await see('without=pictures#coffee/bes450/under', '.pickone')) && !await c.locator('.pickone svg').count(), 'reviewers: no pictures'); await c.goto(url + 'check.html?without=pictures'); await c.waitForSelector('#out .pick button'); await find(c, 'smoke coming out'); t.ok(await stops(c), 'reviewers: danger still stops');
+    t.ok(/did not load completely/.test(await see('file=risk.js', '#again')), 'reviewers: a file that is missing'); t.ok(/incomplete/.test(await see('file=recalls.js#cars/camry/recall', '#partly')), 'reviewers: a file the rest works without');
+    const oil = /0W-16/, spec = async q => { await see(q + '#cars/camry', '#out .pick button'); return c.locator('#spec').textContent(); }; t.ok(oil.test(await spec('hold=xx/yy')) && !oil.test(await spec('hold=camry/oil')) && !oil.test(await spec('withdraw=camry')), 'reviewers: a figure held back, a source withdrawn');
+    await c.goto(url + "check.html?withdraw=x');window.bad=1;('&file=../x.js&hold=a/b'"); await c.waitForTimeout(300); t.ok(await c.evaluate(() => !window.bad && !window.atlasState), 'reviewers: nothing in the address is run'); await c.context().close();
+  },
   // Every answer of every check leads somewhere. See answers.js.
   answers: t => require('./answers.js')(t, { APP, open }),
   // What the reader sees first is short: one row of tools, one line for everything that is not needed to act.

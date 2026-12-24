@@ -10,5 +10,9 @@
 #foot{margin-top:24px}#foot summary{color:var(--soft);font-size:15px}
 #spec.line details dl{margin:8px 0}
 /* The end of a check that did not solve it: a step that was left out, one click away. */
+/* What it may be is what the reader came for, so it is the largest line after the title. */
+.key1 li{font-size:19px;font-weight:700;line-height:1.4}.key1 .rows svg{margin-top:4px}
 .redo{margin:6px 0 12px}.redo button{text-align:start}
 @media(max-width:980px){#more3{flex:1 1 130px}}
+/* A laptop window: under the warning lights the common problems are rows with a small picture, so the first ones are in sight. */
+@media(min-width:981px) and (max-height:840px){.lamps .shot svg{height:48px}.lamps~.pick{gap:8px}.lamps~.pick button{display:grid;grid-template-columns:72px 1fr;align-content:center;gap:0 4px;padding:0 6px 0 0}.lamps~.pick .shot{grid-row:1/3;margin:0}.lamps~.pick .shot svg{height:56px}.lamps~.pick .name{align-self:end;padding:0 4px;font-size:15px}.lamps~.pick .where{align-self:start;margin:0;padding:0 4px}.lamps~.pick .where:only-of-type{grid-column:2}}

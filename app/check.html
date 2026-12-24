@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Repair Atlas: check page</title>
+<style>:root{color-scheme:light dark}body{font:16px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;max-width:760px;margin:32px auto;padding:0 20px}h1{font-size:24px}h2{font-size:17px;margin:24px 0 4px}li{margin:4px 0}select,button{font:inherit;min-height:40px}</style></head><body>
+<h1>检查页 / Check page</h1>
+<p>给审查的人用。它打开的是同一个网站，只是先拿掉一样东西，看页面怎么应对。它只能拿掉，不能加内容，也不能关掉危险提醒。普通用户不会从网站走到这里。</p>
+<p>For reviewers. It opens the same site with one thing taken away, to see how the page copes. It can only take away. It cannot add content or turn off the danger checks. No page of the site links here.</p>
+<h2>07 没有图 / No pictures</h2><ul>
+<li><a href="?without=pictures#coffee/bes450/under">BES450，机器下面有水 / Water under the machine</a></li>
+<li><a href="?without=pictures#cars/crv/overheat">CR-V，水温过高 / Engine overheating</a></li></ul>
+<h2>13 没有显卡绘图或 3D / No WebGL, no 3D</h2><ul>
+<li><a href="?without=webgl#cars/ioniq5/charging">没有 WebGL，改用简单画法 / No WebGL, drawn the plain way</a></li>
+<li><a href="?without=drawing#cars/ioniq5/charging">完全画不出来 / Nothing can be drawn</a></li></ul>
+<h2>13 资料文件没有加载 / A file did not load</h2><ul>
+<li><a href="?file=kb.js">咖啡机资料（kb.js），整页停用并说明 / The coffee answers: the page stops and says so</a></li>
+<li><a href="?file=risk.js">危险识别（risk.js），整页停用并说明 / The danger rules: the page stops and says so</a></li>
+<li><a href="?file=recalls.js#cars/camry/recall">召回资料（recalls.js），其余照常，上面有提示 / The recalls: the rest works, with a line on top</a></li></ul>
+<form><label>任选一个文件 / Any file: <select name="file"></select></label> <button>打开 / Open</button></form>
+<h2>10 来源撤回，或数值有冲突 / A source taken back, or a figure in dispute</h2><ul>
+<li><a href="?withdraw=camry#cars/camry/nostart">撤回 Camry 手册 / The Camry manual is withdrawn</a>（<a href="./#cars/camry/nostart">正常 / normal</a>）</li>
+<li><a href="?hold=camry/oil#cars/camry">Camry 机油数值有冲突，暂不显示 / The Camry oil figure is held back</a>（看“常用规格” / see Common specs）</li></ul>
+<script>
+(async function () {
+  var ask = new URLSearchParams(location.search), page = await (await fetch('index.html', { cache: 'no-cache' })).text();
+  var files = [...page.matchAll(/<script src="([\w./-]+\.js)(\?[^"]*)?"/g)].map(function (m) { return m[1]; }), pick = document.querySelector('select'); files.filter(function (f) { return f.indexOf('vendor/') && f !== 'app.js'; }).forEach(function (f) { pick.add(new Option(f, f)); });
+  var file = ask.get('file'), off = ask.get('without'), back = ask.get('withdraw'), hold = ask.get('hold'), what = '';
+  // before(f, code) = runs just before that file; gone(f) = its address leads nowhere, as when a download fails.
+  var before = function (f, code) { page = page.replace('<script src="' + f, function (s) { return '<script>' + code + '<\/script>' + s; }); }, gone = function (f) { page = page.replace('<script src="' + f, '<script src="not-there/' + f); };
+  if (files.includes(file)) { gone(file); what = file; }
+  else if (off === 'pictures') { before('app.js', "(function(){var D=AtlasPics.D;Object.keys(D).forEach(function(k,i){if(i%2)delete D[k];else D[k]=function(){throw new Error('no drawing')}})})()"); what = '图片 / the pictures'; }
+  else if (off === 'webgl' || off === 'drawing') { before(files[0], "(function(){var P=HTMLCanvasElement.prototype,g=P.getContext;P.getContext=function(k){return " + (off === 'webgl' ? "/webgl/.test(k)?null:g.apply(this,arguments)" : 'null') + "}})()"); what = off === 'webgl' ? 'WebGL' : '全部 3D 图 / every 3D drawing'; }
+  else if (/^\w{2,30}$/.test(back || '')) { before('says.js', "AtlasHeld.WITHDRAWN.add('" + back + "')"); what = '来源 / source: ' + back; }
+  else if (/^\w{2,20}\/\w{2,20}$/.test(hold || '')) { before('says.js', "AtlasHeld.HELD['" + hold + "']='check page'"); what = '数值 / figure: ' + hold; }
+  if (!what) return;
+  // The words come from the list above or were matched letter by letter, so nothing from the address is run as code.
+  page = page.replace('</body>', '<p style="position:fixed;left:8px;bottom:8px;z-index:99;margin:0;padding:6px 14px;border-radius:6px;background:#ffc93c;color:#14232b;font-size:14px">检查页，已拿掉 / Check page, taken away: <b>' + what + '</b> · <a style="color:inherit" href="check.html">换一个 / Another</a></p></body>').replace('<head>', '<head><meta name="robots" content="noindex">');
+  document.open(); document.write(page); document.close();
+})();
+</script></body></html>
