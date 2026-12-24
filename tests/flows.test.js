@@ -59,7 +59,10 @@ const cut = F.walk(f, [['tank', 'yes'], ['blink', 'no'], ['reseat', 'flash']]); 
 ok(F.flowOf('nosuch', 'noflow') === null && F.flowOf('silvia', 'nosuch') === null, 'flow used for an unknown machine');
 // "Everything else was ruled out" is not said when a step before it was skipped, and is said again once the step was done.
 { const g = F.flowOf('bes450', 'fast'), done = [], left = []; for (let at = g.start; g.nodes[at];) { const n = g.nodes[at], o = n.kind === 'ask' ? n.to[0] : n.to.find(x => x[3] !== 'solved'); done.push([at, o[0]]); left.push([at, n.kind === 'do' && F.canSkip(n) && !left.some(x => x[1] === 'skip') ? 'skip' : o[0]]); at = o[3]; }
-  ok(/都试过了/.test(F.facts(g, done, 0).maybe) && /没做/.test(F.facts(g, left, 0).maybe) && /not done/.test(F.facts(g, left, 1).maybe), 'a conclusion that rests on skipped steps', JSON.stringify([done, left])); }
+  ok(/都试过了/.test(F.facts(g, done, 0).maybe) && !F.facts(g, left, 0).maybe && F.facts(g, left, 1).skipped.length === 1 && F.facts(g, left, 1).open, 'a conclusion that rests on skipped steps', JSON.stringify([done, left])); }
+// The answer behind a conclusion is named, a try that did not help leaves the cause of a skipped step standing, and doing that step later keeps the answers after it.
+{ const g = F.flowOf('camry', 'nostart'), dim = g.nodes[g.start].to.find(o => o[0] === 'dim'), rest = [['hold', 'no']], left = F.facts(g, [[g.start, 'dim'], ['jump', 'cannot'], ...rest], 0);
+  ok(left.maybe === dim[4][0] && left.by[1] === dim[1] && !left.open, 'cause and reason', JSON.stringify(left)); const back = F.regain(g, [[g.start, 'dim'], ['jump', 'no']], rest); ok(F.walk(g, back).at === 'hand' && back.length === 3 && F.facts(g, back, 0).open, 'answers kept', JSON.stringify(back)); }
 // Problems every car or every machine with a portafilter has (sorts.js): danger comes first, "not sure" is never waved past it, and each answer leads on by itself.
 { const end = (m, p, t) => { const f = F.flowOf(m, p); return f && F.walk(f, t).at; }, both = (m, p, k, to, before = []) => ['yes', 'unsure'].every(a => end(m, p, [...before, [k, a]]) === to);
   for (const { id: m, ev, hev } of [...CAR.MODELS, { id: '' }]) {

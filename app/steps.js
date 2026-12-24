@@ -73,8 +73,17 @@
       return { kind, tag: m ? m[1] : '', text: m ? x.slice(m[0].length) : x, all: x };
     });
   }
+  // Who to turn to when the checks did not help, from an answer's own steps: the step for "it is still not right", or else the sentences that say what to tell the workshop. '' = the answer does not say.
+  // zh picks the place, because both languages have the same steps with the same sentences.
+  const STILL = /^(仍|还是|还不|还有|还找|还在|都不行|都正常还|补油后仍|换(电池|灯泡)?[后了]?仍|几天内又|除垢后仍|几个星期都没)/, HELP = /联系|客服|送修|送检|拖车|救援|经销商|维修店|维修人员|厂家|配件店/, TELL = /^(送修时)?(请他们|告诉|说明声音)|，告诉维修店/;
+  function help(zh, steps) {
+    const i = zh.findLastIndex(s => STILL.test(s) && HELP.test(s)); const j = i >= 0 ? i : zh.findLastIndex(s => cut(s).some(r => TELL.test(r.all))); if (j < 0) return '';
+    // What it is like once it is right has its own line on the page.
+    const a = cut(zh[j]), b = cut(steps[j]), tell = a.findIndex(r => TELL.test(r.all)), at = i >= 0 || /哪一种/.test(a[tell].all) ? 0 : tell;   // "which one you heard" needs the sounds before it
+    return a.length === b.length ? b.filter((r, k) => k >= at && !/^(正常时|修好后|修好的样子)/.test(a[k].all)).map(r => r.all).join(/[一-龥]/.test(steps[j]) ? '' : ' ') : steps[j];
+  }
   // Amounts worth spotting at a glance: times, pressures, torques, grades.
   const VALUE = /\d[\d,.]*(?:\s?(?:[–-]|到|to)\s?\d[\d,.]*)?\s?(?:分钟|秒|小时|天|英里|毫升|克|升|杯|bar\b|N·m|lb·ft|°C|°F|psi\b|qt\b|mm\b|ml\b|g\b|minutes?\b|seconds?\b|hours?\b|miles\b|rpm\b|转)|\b\d+W-\d+\b|\bDOT \d\b|\bCR\d{4}\b|\d\/32 (?:英寸|inch)/g;
-  const api = { PART, ICON, part, icon, cut, VALUE };
+  const api = { PART, ICON, part, icon, cut, help, VALUE };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasSteps = api;
 })(typeof self !== 'undefined' ? self : this);

@@ -9,4 +9,6 @@
 .fold{margin:20px 0 0;border-top:1px solid var(--line);padding-top:6px}.fold>summary{color:var(--soft);font-size:15px}.fold>summary~*{margin-top:12px}
 #foot{margin-top:24px}#foot summary{color:var(--soft);font-size:15px}
 #spec.line details dl{margin:8px 0}
+/* The end of a check that did not solve it: a step that was left out, one click away. */
+.redo{margin:6px 0 12px}.redo button{text-align:start}
 @media(max-width:980px){#more3{flex:1 1 130px}}
