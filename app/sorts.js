@@ -14,6 +14,8 @@
   const FIXED = ['yes', '好了', 'It works now'], STILL = ['no', '还是不行', 'Still not working'];
 
   // o: ev, hev = the kind of car. fuse = this car has the "check the fuse" answer. noport = its manual leaves the diagnostic port to a shop. wait = how long before the oil can be read. paused = a yellow start-stop light only means that the conditions are not met.
+  // A hybrid or an electric car has no ordinary alternator: its main battery charges the 12-volt one.
+  const DRAW = o => o.ev || o.hev ? ['给 12V 电瓶充电的部分，或停车后有东西在偷偷耗电。请维修店测“12V 充电”和“静态耗电”', 'the 12-volt charging, or something that draws power while parked. Ask a shop to test the 12-volt charging and the parasitic draw'] : ['发电机，或停车后有东西在偷偷耗电。请维修店测“发电机”和“静态耗电”', 'the alternator, or something that draws power while parked. Ask a shop to test the alternator and the parasitic draw'];
   const CARS = {
     steering: o => flow(['dash', '灯亮或变重的地方', 'The light, or the heavy wheel'], 'when', {
       when: four('dash', 'steer.lamp', ['方向盘什么时候变重？', '还在路上，就先双手握紧方向盘，慢慢停到安全的地方。', 'When does the wheel get heavy?', 'If you are still on the road, hold the wheel with both hands, slow down gently and stop somewhere safe first.'],
@@ -70,7 +72,7 @@
       note: ask('engine', 'record', 'shiftbad.shop', ['主要是哪一种？', '用手机录下来，给维修店看最管用。', 'What is it mostly?', 'A phone video helps the shop most.'],
         [to(['revs', '转速一直高，但开得动', 'Steady high revs, but it drives'], 'hand', '无级变速加速时可能就是这样。请维修店确认是不是正常', 'a CVT, which can sound like this under acceleration. Ask a shop to confirm that it is normal'), to(['jerk', '顿挫，或转速突然升高', 'Jerks, or the revs jump'], 'hand', '变速箱油或变速箱本身。请维修店先读故障码、查油，再报价', 'the transmission or its fluid. Ask for codes and a fluid check before a quote'), to(DUNNO, 'hand', '变速箱需要检查。先读故障码、查油，再报价', 'a transmission that needs checking. Ask for codes and a fluid check before a quote')])
     }),
-    drain: () => flow(['battery', '电瓶老是没电', 'Battery keeps going flat'], 'glow', {
+    drain: o => flow(['battery', '电瓶老是没电', 'Battery keeps going flat'], 'glow', {
       glow: ask('body', 'offlights', 'drain.light', ['下车锁好，等一会儿，隔着玻璃看。车里有灯亮着吗？', '晚上看最清楚。', 'Lock the car, wait a little and look in through the glass. Is a light still on inside?', 'It is easiest to see at night.'],
         [to(yes('有', 'Yes'), 'shut', '有灯一直亮着', 'a light that stays on'), to(no('都灭了', 'No, all dark'), 'plug'), to(DUNNO, 'plug')]),
       shut: act('body', 'doorshut', 'drain.light', ['把车门、后备箱和手套箱重新关严。灯灭了吗？', '再把车内灯开关拨到自动。', 'Shut every door, the trunk and the glove box again. Is the light out?', 'Also set the cabin light switch to automatic.'],
@@ -80,9 +82,9 @@
       age: ask('battery', 'batttest', 'drain.old', ['看电瓶上的日期，用了几年？', '很热或很冷的地方，2 到 3 年就算旧。', 'Read the date on the battery. How old is it?', 'In very hot or cold places, 2 to 3 years already counts as old.'],
         [to(['old', '5 年左右或更久', 'About 5 years or more'], 'hand', '电瓶老了。先请配件店检测，很多地方免费', 'an old battery. Have a parts store test it first, often for free'), to(['new', '比较新', 'Fairly new'], 'trips'), to(['unsure', '看不到日期', 'Cannot find a date'], 'trips', '电瓶可能老了，请配件店检测', 'a battery that may be old, so have it tested')]),
       trips: ask('battery', 'shorttrip', 'drain.short', ['平时多半每次只开几分钟吗？', '每周至少要连续开 15 分钟以上，电才补得回来。', 'Are most of your drives only a few minutes long?', 'It takes at least 15 minutes in one go every week to put the charge back.'],
-        [to(yes('是', 'Yes'), 'longer', '每次开得太短，电补不回来', 'drives too short to recharge the battery'), to(no('不是', 'No'), 'hand', '发电机，或停车后有东西在偷偷耗电。请维修店测“发电机”和“静态耗电”', 'the alternator, or something that draws power while parked. Ask a shop to test the alternator and the parasitic draw'), to(DUNNO, 'longer')]),
+        [to(yes('是', 'Yes'), 'longer', '每次开得太短，电补不回来', 'drives too short to recharge the battery'), to(no('不是', 'No'), 'hand', ...DRAW(o)), to(DUNNO, 'longer')]),
       longer: act('battery', 'drive', 'drain.short', ['接下来两周，每周至少连续开 15 分钟以上。还会没电吗？', '记下停多久会没电，维修店用得上。', 'For two weeks, drive at least 15 minutes in one go every week. Does it still go flat?', 'Note how long it takes to go flat. The shop will want to know.'],
-        [to(yes('不再没电', 'No, it starts every time'), 'solved', '以前开得太短', 'drives that were too short'), to(no('还是会没电', 'Yes, it still goes flat'), 'hand', '发电机，或停车后有东西在偷偷耗电。请维修店测“发电机”和“静态耗电”', 'the alternator, or something that draws power while parked. Ask a shop to test the alternator and the parasitic draw')])
+        [to(yes('不再没电', 'No, it starts every time'), 'solved', '以前开得太短', 'drives that were too short'), to(no('还是会没电', 'Yes, it still goes flat'), 'hand', ...DRAW(o))])
     }),
     heater: o => flow(['cabin', '吹出来是冷的', 'Cold air here'], 'set', {
       set: act('dash', 'heatset', 'warm.set', [`温度调到最热，关掉 A/C，风量开到中档${o.ev ? '' : '，开 10 分钟'}。`, '双区空调两边都要调。', `Turn the temperature to the hottest, A/C off and fan at medium${o.ev ? '' : ', then drive for 10 minutes'}.`, 'With two zones, set both sides.'],
@@ -163,10 +165,10 @@
       ...(o.box ? { blown: act('fuse', 'fusesame', 'glass.fuse', ['关掉车，查车窗的保险丝。断了就换同样安培数的。', '换了又断，就不要再换。', 'Switch the car off and check the window fuse. If it has blown, fit one with the same amp rating.', 'If the new one blows too, stop there.'],
         [to(yes('换了，好了', 'Replaced, and it works'), 'solved', '保险丝断了', 'a blown fuse'), to(no('没断，或还是不行', 'Not blown, or still not working'), 'hand', '车窗总开关或线路', 'the main window switch or the wiring'), to(CANNOT(), 'hand')], { list: 'fuse' }) } : {})
     }),
-    doors: () => flow(['body', '打不开或锁不上', 'Will not open or lock'], 'which', {
+    doors: o => flow(['body', '打不开或锁不上', 'Will not open or lock'], 'which', {
       which: four('body', ['door.child', 'door.key'], ['是哪一种？', '有人或宠物被关在里面，先打急救电话。', 'Which is it?', 'If a person or pet is shut inside, call emergency services first.'],
         [to(['all', '所有门都没反应', 'No door reacts'], 'goto:key'), to(['inside', '后门从里面打不开', 'A rear door will not open from inside'], 'child'), to(['lock', '门锁不上', 'It will not lock'], 'close'), to(['self', '后备箱自己弹开', 'The trunk opens by itself'], 'self'), to(['unsure', '一扇门或后备箱打不开', 'One door or the trunk will not open'], 'cold')], ['doorkey', 'childlock', 'doorshut', 'keyaway', 'trunkbtn']),
-      self: act('body', 'keyaway', 'door.self', ['关严后备箱，把遥控器拿远。能用脚开尾门的车，在设置里关掉它。还会自己开吗？', '洗车、大雨或有人在车尾走动，也会触动它。后备箱关不严就不要开走，废气会进车里。', 'Shut the trunk and move the fob away. If a foot can open the liftgate, turn that off in the settings. Does it still open?', 'A car wash, heavy rain or people near the rear can set it off. Do not drive with the trunk open: exhaust can get in.'],
+      self: act('body', 'keyaway', 'door.self', ['关严后备箱，把遥控器拿远。能用脚开尾门的车，在设置里关掉它。还会自己开吗？', o.ev ? '洗车、大雨或有人在车尾走动，也会触动它。后备箱关不严就不要开走，东西会掉出来。' : '洗车、大雨或有人在车尾走动，也会触动它。后备箱关不严就不要开走，废气会进车里。', 'Shut the trunk and move the fob away. If a foot can open the liftgate, turn that off in the settings. Does it still open?', o.ev ? 'A car wash, heavy rain or people near the rear can set it off. Do not drive with the trunk open: things can fall out.' : 'A car wash, heavy rain or people near the rear can set it off. Do not drive with the trunk open: exhaust can get in.'],
         [to(yes('不再自己开', 'No, it stays shut'), 'solved', '脚感应，或遥控器被压到了', 'the foot sensor, or the fob being pressed'), to(no('还会', 'Yes, it still opens'), 'hand', '后备箱的锁或它的开关。告诉维修店是停着还是开着时弹开、有没有下雨', 'the trunk latch or its switch. Tell the shop whether it opens parked or moving, and whether it was raining'), to(DUNNO, 'hand', '后备箱的锁、开关或脚感应。先把脚感应关掉，记下它什么时候自己开', 'the trunk latch, its switch or the foot sensor. Keep the foot sensor off and note when it opens')]),
       child: act('body', 'childlock', 'door.child', ['从外面打开后门，把门侧边的儿童锁拨回来，再从里面试。', '后门侧边有个小拨片或钥匙孔。', 'Open the rear door from outside, flip the child lock on the edge of the door, then try from inside.', 'Look for a small lever or keyhole on the edge of the door.'],
         [to(FIXED, 'solved', '儿童锁开着', 'the child lock was on'), to(STILL, 'hand', '门里面的拉手或锁坏了。里面打不开的座位先不要坐人', 'a broken handle or latch inside the door. Do not seat anyone there until it opens from inside')]),
@@ -308,8 +310,10 @@
   };
   const out = {};
   for (const m of C.MODELS) {
-    const has = id => C.kbFor(m.id).some(e => e.id === id), manual = (F.FLOWS[m.id + '/tpms'] || { manual: m.man }).manual, o = { ev: !!m.ev, hev: !!m.hev, fuse: has('fuse'), box: !!OWN.FUSES[manual], blown: has('fuse') || !!OWN.FUSES[manual], free: OWN.has(manual, 'shift/free'), blink: OWN.has(manual, 'smog/blink'), noport: !!m.noport, paused: !!m.stopamber, wait: C.say(m, 'wait'), gauge: m.gauge };
+    const has = id => C.kbFor(m.id).some(e => e.id === id), manual = (F.FLOWS[m.id + '/tpms'] || { manual: m.man }).manual, o = { ev: !!m.ev, hev: !!m.hev, fuse: has('fuse'), box: !!OWN.FUSES[manual], blown: has('fuse') || !!OWN.FUSES[manual], free: OWN.has(manual, 'shift/free'), blink: OWN.has(manual, 'smog/blink'), nocap: C.NOCAP.includes(m.id), card: !!m.cardkey, noport: !!m.noport, paused: !!m.stopamber, wait: C.say(m, 'wait'), gauge: m.gauge };
     for (const id in CARS) { const f = build(C, m, id, CARS[id], o, manual); if (f) out[m.id + '/' + id] = [manual, f]; }
+    // No spare to have fitted: the tire light check asks about changed wheels only.
+    if (C.nospare(m)) for (const n of Object.values((F.FLOWS[m.id + '/tpms'] || { nodes: {} }).nodes)) for (const [k, was, now] of [['zh', '，或装着备胎吗？', '吗？'], ['en', ' lately, or is the spare on?', ' lately?'], ['zh', '装着小备胎时不能校准。', ''], ['en', /[^.]*\bspare\b[^.]*\./, '']]) if (n[k]) n[k] = n[k].map(s => typeof s === 'string' ? s.replace(was, now).trim() : s);
     // How the parking brake is worked, for the drawings. Left out where no manual was read, or where one model comes with two kinds.
     { const park = OWN.has(manual, 'parkbrake/press') && out[m.id + '/parkbrake']; m.park = m.parks === 'auto' ? 'auto' : park && !m.parks ? park[1].nodes.press.pic : null;
       // The brake light check asks for the same thing, so it names the same movement.

@@ -72,6 +72,9 @@
     autocool: s => body(30, 12) + X.H.steam(116, 36) + X.H.clock(176, 46, (/(\d+) 分钟/.exec(s) || ['', ''])[1] && /(\d+) 分钟/.exec(s)[1] + ' min', 28),
     autofinish: () => p('M40 54a34 34 0 1 0 12-26M52 12v18h18', 'go') + yes(74, 54) + mug(170, 50, 'water') + drop(170, 28, .9)
   });
+  // The triangle and the lights it is read with: a line under a light is steady, a comb is flashing.
+  { const mark = (x, on) => p(on ? `M${x - 14} 88h28` : `M${x - 14} 92v-10h7v10h7v-10h7v10h7v-10`, 'go'), tri = (x, on) => p(`M${x} 26L${x + 18} 58H${x - 18}Z`, 'lit') + t(x, 54, '!', 20, 'v') + mark(x, on), dot = (x, on) => c(x, 44, 11, 'lit') + mark(x, on);
+    D.autotriangle = s => /只有/.test(s) ? tri(76, 1) + tri(164, 0) : /浓淡/.test(s) ? tri(50, 1) + [104, 144, 184].map(x => dot(x, 0)).join('') : /Steam/.test(s) ? g(20, 24, tankBox(0, 0, 14), .6) + mark(48, 0) + tri(112, 0) + r(150, 32, 62, 26, 8, 'dark') + t(181, 50, 'STEAM', 14, 'inv') + mark(181, 0) : tri(76, 1) + dot(164, 0); }
   D.autodrip = () => [40, 120, 200].map((x, i) => r(x - 18, 12, 36, 14, 4, 'mid') + (i ? cup(x, 72) : mug(x, 72)) + (i === 0 ? p(`M${x - 4} 26v44M${x + 4} 26v44`, 'oill') : i === 1 ? drop(x, 46, .7, 'cof') : bad(x, 48))).join('');
 
   // Which drawing goes with a line of a plain list. The lines that the guided check also uses share its drawing.
@@ -79,7 +82,7 @@
   for (const [key, q] of Object.entries(A.AUTO.GUIDED)) { IDS.add(key.split('/')[1]); for (const [, , pic, , head, more] of q.steps) LINE[head + (more || '')] = pic; }
   for (const id of ['alights', 'abrewer', 'adescale', 'aclean']) IDS.add(id);
   const RULES = [
-    [/^先看插头和插座/, 'wetplug'],    [/联系.{0,12}客服|客服（/, 'call'], [/^只用.*(除垢|EcoDecalk)/, 'descale'], [/^只用 JURA 清洁片/, 'autotab'], [/^“?水箱”?的?灯亮|^Fill tank|^Fill water|^取下水箱，加满/, 'seat'], [/咖啡豆的灯|Fill bean/, 'autobag'], [/饮品的灯/, 'autodrink'], [/所有警示灯/, 'autofilter'], [/总警报|General alarm/, 'autobrush'],
+    [/^只有三角灯|^三角灯(和|亮、)|^水箱灯和三角灯/, 'autotriangle'], [/^水箱灯亮/, 'seat'],    [/^先看插头和插座/, 'wetplug'],    [/联系.{0,12}客服|客服（/, 'call'], [/^只用.*(除垢|EcoDecalk)/, 'descale'], [/^只用 JURA 清洁片/, 'autotab'], [/^“?水箱”?的?灯亮|^Fill tank|^Fill water|^取下水箱，加满/, 'seat'], [/咖啡豆的灯|Fill bean/, 'autobag'], [/饮品的灯/, 'autodrink'], [/所有警示灯/, 'autofilter'], [/总警报|General alarm/, 'autobrush'],
     [/一直亮：渣盒|not fitted/, 'trayin'], [/在闪：冲泡组件|03 或 04/, 'brewrinse'], [/Insert brewing/, 'brewin'], [/水路空了|circuit empty|里面有空气。加满/, 'autoair'], [/^05：/, 'seat'], [/^01：|粉道|咖啡粉口有没有堵|咖啡粉口和水箱|清理咖啡粉口/, 'autochute'], [/Too hot|过热/, 'autocool'], [/太冷/, 'autocold'], [/Ground too fine/, 'autogrind'], [/Set dial/, 'autodial'], [/该除垢了/, 'descale'], [/Clean、Descale/, 'autobutton'],
     [/润滑脂/, 'autogrease'], [/箭头|黄色标记/, 'automark'], [/^按住 PUSH|往里按/, 'brewpull'], [/清水冲干净|泡约 5 分钟|泡水冲洗|泡 5 分钟|冲洗冲泡组件/, 'brewrinse'], [/自然晾干/, 'brewrinse'], [/^顺着|^装回抽屉/, 'brewin'], [/再关门|^关好侧门/, 'autoclose'], [/打开(右边的)?侧门/, 'autodoor'], [/用电源键关机/, 'autooff'], [/剩的咖啡渣|刷掉、吸走/, 'autobrush'],
     [/倒进整瓶|A 线|3 片除垢片/, 'descale'], [/红色标记/, 'autofloat'], [/容器/, 'autopot'], [/^按 (Descale|Clean|CLEAN)|键 3 秒|按快速指南|每月：按/, 'autobutton'], [/Add cleaning tablet/, 'autotab'], [/机器要求再冲|中间不要停|照屏幕提示/, 'autofinish'], [/AquaClean 滤芯|取出软水滤芯|把滤芯装回去/, 'autofilter'],

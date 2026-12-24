@@ -51,7 +51,7 @@
     podbottle: () => p('M62 8h16v12q14 6 14 20v58H48V40q0-14 14-20z', 'glass') + wave(51, 46, 38, 49) + r(62, 4, 16, 8, 2, 'act') + arrow(106, 54, 136, 54) + tankBox(152, 20, 22),
     podclean: () => r(28, 14, 80, 28, 8, 'mid') + run(68, 44) + p('M42 66h54l-6 34H48z') + wave(46, 78, 46, 18) + c(160, 50, 22) + c(160, 50, 9, 'act') + p('M190 34a32 32 0 0 1-8 40M176 78l5-4 5 5', 'go') + bad(214, 24),
     // Only for the plain lists
-    podblink: s => { const n = /闪一下、停/.test(s) ? 1 : /闪两下/.test(s) ? 2 : /闪三下/.test(s) ? 3 : 0, on = i => n ? i < n : true; return [0, 1, 2, 3].map(i => c(44 + i * 34, 44, 12, on(i) && i < (n || 4) ? 'lit' : 'b')).join('') + (n ? p(`M${44 + n * 34} 66v14M${54 + n * 34} 66v14`, 'thick') : arrow(40, 76, 150, 76)) + button(200, 48); },
+    podblink: s => { const n = /亮得久、灭得短/.test(s) ? 1 : /闪两下/.test(s) ? 2 : /闪三下/.test(s) ? 3 : 0, on = i => n ? i < n : true; return [0, 1, 2, 3].map(i => c(44 + i * 34, 44, 12, on(i) && i < (n || 4) ? 'lit' : 'b')).join('') + (n ? p(`M${44 + n * 34} 66v14M${54 + n * 34} 66v14`, 'thick') : arrow(40, 76, 150, 76)) + button(200, 48); },
     podsteady: s => lamp(70, 50, !/灭了/.test(s)) + arrow(100, 50, 132, 50) + (/灭了/.test(s) ? cup(172, 46) + wave(163, 51, 18, 10, 'cof') + yes(212, 74) : pm(150, 12) + yes(224, 74)),
     podbrew: () => pm(26, 12) + run(76, 58, 'oill') + mug(76, 78) + c(176, 50, 28, 'ban') + p('M160 62L194 38', 'thick') + p('M156 70L196 30', 'banl'),
     podall: () => [0, 1, 2, 3, 4, 5].map(i => c(38 + i * 32, 36, 11, 'lit')).join('') + arrow(120, 54, 120, 78) + kcup(150, 72) + arrow(172, 80, 196, 80),
@@ -82,7 +82,7 @@
     [/^(按一下|再按一下|继续按)设置键/, 'podpress'], [/太阳图标/, 'podset'],
     [/^先看插头和插座/, 'wetplug'], [/^只有一点水/, 'podunplug'], [/^(还是不行|其他情况|灯乱闪|4 到 12)/, 'call'], [/^(有焦味)/, 'wetplug'], [/^只用/, 'descale'], [/连按 3 次|最大杯量。冲完|^(倒空水箱，加.*|冲泡键)一闪就按/, 'podpress'], [/^停下后/, 'autorefill'],
     // lights
-    [/ICED 的灯一起亮/, 'podall'], [/小山图标/, 'podalt'], [/(交替)?闪三下|闪两下|闪一下、停/, 'podblink'], [/ADD WATER|加水灯/, 'podtank'], [/^除垢灯|^DESCALE|^提示除垢/, 'descale'], [/不认得胶囊/, 'podwifi'], [/不闪了/, 'podhandle'], [/自己灭|自动关机/, 'podon'], [/冲泡灯灭了/, 'podsteady'], [/正在出咖啡/, 'podbrew'], [/^停着不动/, 'podcool'], [/准备好了/, 'podsteady'], [/杯量键在闪/, 'podpress'], [/在加热|每秒闪|一明一暗/, 'podblink'],
+    [/ICED 的灯一起亮/, 'podall'], [/小山图标/, 'podalt'], [/(交替)?闪三下|闪两下|亮得久、灭得短/, 'podblink'], [/ADD WATER|加水灯/, 'podtank'], [/^除垢灯|^DESCALE|^提示除垢/, 'descale'], [/不认得胶囊/, 'podwifi'], [/不闪了/, 'podhandle'], [/自己灭|自动关机/, 'podon'], [/冲泡灯灭了/, 'podsteady'], [/正在出咖啡/, 'podbrew'], [/^慢慢变暗/, 'podcool'], [/准备好了/, 'podsteady'], [/杯量键在闪/, 'podpress'], [/在加热|每秒闪|一明一暗/, 'podblink'],
     // needles
     [/^关机，拔掉插头/, 'podunplug'], [/把它取出来/, 'podout'], [/^拔下胶囊座/, 'podfunnel'], [/胶囊座底部里面的刺针/, 'podexit'], [/^装回漏斗/, 'podfit'], [/盖子底下刺针/, 'podenter'], [/冲两杯清水/, 'podrinse'], [/清理上下/, 'podneedle'],
     // descaling and cleaning
