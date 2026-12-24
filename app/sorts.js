@@ -3,7 +3,7 @@
 // The facts are those of the plain answers. A model with an answer of its own to a problem (e.own) keeps that answer. The reasons are in relations.js.
 (function (root) {
   const node = typeof module !== 'undefined', F = node ? require('./cars-flows.js') : root.AtlasFlows;
-  const C = node ? require('./cars-models.js') : root.CarAtlas, A = node ? require('./pod-models.js') : root.Atlas, R = node ? require('./relations.js') : root.AtlasLinks, OWN = node ? require('./cars-own.js') : root.CarsOwn;
+  const C = node ? require('./cars-models.js') : root.CarAtlas, A = node ? require('./pod-models.js') : root.Atlas, R = node ? require('./relations.js') : root.AtlasLinks, OWN = node ? require('./cars-own.js') : root.CarsOwn, Aim = node ? require('./aim.js') : root.AtlasAim;
   const DUNNO = ['unsure', '不确定', 'Not sure'], CANNOT = (zh = '没做，或做不了', en = 'Not done, or cannot do it') => ['cannot', zh, en];
   const yes = (zh = '是', en = 'Yes') => ['yes', zh, en], no = (zh = '不是', en = 'No') => ['no', zh, en], to = (a, next, zh, en, all) => zh === undefined ? [...a, next] : [...a, next, zh && (all ? [zh, en, all] : [zh, en])];
   // ask = look, do = try. words = [中文, 中文, English, English]: the question or the action, then one line of help.
@@ -93,14 +93,14 @@
       longer: act('battery', 'drive', 'drain.short', ['接下来两周，每周至少连续开 15 分钟以上。还会没电吗？', '记下停多久会没电，维修店用得上。', 'For two weeks, drive at least 15 minutes in one go every week. Does it still go flat?', 'Note how long it takes to go flat. The shop will want to know.'],
         [to(yes('不再没电', 'No, it starts every time'), 'solved', '以前开得太短', 'drives that were too short'), to(no('还是会没电', 'Yes, it still goes flat'), 'hand', ...DRAW(o))])
     }),
-    heater: o => flow(['cabin', '吹出来是冷的', 'Cold air here'], 'set', {
+    heater: o => flow(['dash', '吹出来是冷的', 'Cold air here'], 'set', {
       set: act('dash', 'heatset', 'warm.set', [`温度调到最热，关掉 A/C，风量开到中档${o.ev ? '' : '，开 10 分钟'}。`, '双区空调两边都要调。', `Turn the temperature to the hottest, A/C off and fan at medium${o.ev ? '' : ', then drive for 10 minutes'}.`, 'With two zones, set both sides.'],
         [to(yes('有热风了', 'Warm air now'), 'solved', '只是设置不对', 'only a setting'), to(['cold', '有风，但是冷的', 'Air, but cold'], o.ev ? 'eco' : 'gauge'), to(['none', '完全不出风', 'No air at all'], o.fuse ? 'goto:fuse' : 'hand', '风扇或它的保险丝', 'the fan or its fuse')]),
       ...(o.ev ? { eco: act('dash', 'screen', 'warm.set', ['看屏幕有没有电量低或省电模式。充上电，或关掉省电模式，再试。', '省电时暖风会变弱，这是正常的。', 'Look for a low battery or eco message on the screen. Charge the car or switch eco off, then try again.', 'Eco mode weakens the heat. That is normal.'],
         [to(yes('热了', 'It is warm'), 'solved', '车在省电', 'the car saving power'), to(no('还是冷', 'Still cold'), 'hand', '加热系统的故障。它连着高压电，不要自己拆，请预约经销商', 'a fault in the heater. It is on the high-voltage system, so do not open it. Book a dealer')]) } : {
         gauge: four('dash', 'warm.thermo', ['开了 10 分钟以上，水温表停在哪里？', '没有水温表，就选“看不出来”。', 'After more than 10 minutes of driving, where does the temperature gauge sit?', 'If there is no gauge, choose "Cannot tell".'],
           [to(['low', '一直在冷的位置', 'It stays on cold'], 'hand', '节温器可能坏了，发动机热不起来', 'a failed thermostat, so the engine never warms up'), to(['mid', '在中间', 'In the middle'], 'signs'), to(['high', '偏高', 'Higher than usual'], 'goto:overheat'), to(['unsure', '看不出来', 'Cannot tell'], 'signs')], ['coldgauge', 'tempgauge', 'redheat', 'look']),
-        signs: ask('cabin', 'mats', 'warm.core', ['车里有甜味、玻璃上有油雾，或副驾驶脚下发湿吗？', '有一样就算“有”。', 'Is there a sweet smell, an oily film on the glass or a wet passenger floor?', 'Any one of these counts as "Yes".'],
+        signs: ask('body', 'mats', 'warm.core', ['车里有甜味、玻璃上有油雾，或副驾驶脚下发湿吗？', '有一样就算“有”。', 'Is there a sweet smell, an oily film on the glass or a wet passenger floor?', 'Any one of these counts as "Yes".'],
           [to(yes('有', 'Yes'), 'hand', '暖风水箱可能漏了，在漏冷却液。尽快送修，途中盯着水温表', 'a leaking heater core, which loses coolant. Have it repaired soon and watch the temperature on the way'), to(no('都没有', 'No, none'), 'level'), to(DUNNO, 'level')]),
         level: ask('coolant', 'reserve', 'warm.low', ['等发动机凉透，从外面看副水箱。液面低于下限吗？', '不要打开热的盖子。', 'Once the engine is fully cold, look at the coolant reservoir from outside. Is it below the low mark?', 'Never open a hot cap.'],
           [to(yes('低于下限', 'Yes, it is low'), 'goto:coolantlow'), to(no('不低', 'No, it is fine'), 'hand', '暖风这一路有故障，冷却液是够的。请维修店检查', 'a fault in the heater itself, since the coolant is fine. Have a shop check it'), to(['unsure', '看不清', 'Cannot tell'], 'hand', '冷却液可能少了，先请人确认液位', 'coolant that may be low, so have the level checked first')])
@@ -121,11 +121,11 @@
         [to(['gas', '汽油味', 'Gasoline'], 'gas', '可能在漏汽油', 'a gasoline leak'), to(['fire', '电线焦味，或车里有尾气', 'Burning wires, or exhaust in the cabin'], 'danger', '可能起火或中毒', 'a risk of fire or poisoning'), to(['no', '都不是', 'None of these'], 'kind'), to(DUNNO, 'gas', '没排除漏油', 'a fuel leak that has not been ruled out')], ['fumes', 'burnplug', 'look', 'nodrive']),
       kind: four('engine', ['odor.sweet', 'odor.egg'], ['那最像哪一种？', '站到车外再闻一次，能分出是车里还是车外。', 'Then which is it most like?', 'Smell again from outside to tell whether it is inside or outside the car.'],
         [to(['sweet', '甜味，像糖浆', 'Sweet, like syrup'], 'floor'), to(['egg', '臭鸡蛋味', 'Rotten eggs'], 'hand', '排气管上的催化转化器，或供油有问题。读一下故障码，尽快送检', 'the catalytic converter or a fuel problem. Have the fault code read and the car checked soon'), to(['damp', '霉味、酸味', 'Musty or sour'], 'filter'), to(['unsure', '橡胶或机油烧焦，或说不清', 'Burning rubber or oil, or not sure'], 'smoke')], ['sweetsmell', 'eggsmell', 'filters', 'beltsmell']),
-      floor: ask('cabin', 'mats', 'odor.sweet', ['玻璃上有油雾，或副驾驶脚下发湿吗？', '开着时盯住水温表，升高就停车。', 'Is there an oily film on the glass, or a wet passenger floor?', 'While driving, watch the temperature gauge and stop if it climbs.'],
+      floor: ask('body', 'mats', 'odor.sweet', ['玻璃上有油雾，或副驾驶脚下发湿吗？', '开着时盯住水温表，升高就停车。', 'Is there an oily film on the glass, or a wet passenger floor?', 'While driving, watch the temperature gauge and stop if it climbs.'],
         [to(yes('有', 'Yes'), 'hand', '暖风水箱可能漏了，在漏冷却液。尽快送修', 'a leaking heater core, which loses coolant. Have it repaired soon'), to(no('没有', 'No'), 'goto:coolantlow'), to(DUNNO, 'goto:coolantlow')]),
       filter: act('cabin', 'glovefilter', 'odor.musty', ['换空调滤芯。以后到家前几分钟关掉 A/C，只开风吹干。', '步骤在下面。', 'Change the cabin filter. From now on, turn the A/C off a few minutes before you get home and leave the fan on.', 'The steps are below.'],
         [to(yes('没味道了', 'The smell is gone'), 'solved', '空调里潮湿，或滤芯脏了', 'damp in the AC or a dirty filter'), to(no('还有味道', 'Still there'), 'hand', '空调里面发霉，或排水管堵了。请维修店清洗', 'mold in the AC or a blocked drain. Have a shop clean it')], { list: 'cabinfilter' }),
-      smoke: ask('engine', 'steamhood', 'odor.rubber', ['停到安全的地方，关掉车。看得到烟吗？', '不要急着开引擎盖，先从外面看。', 'Stop somewhere safe and switch off. Can you see smoke?', 'Do not rush to open the hood. Look from outside first.'],
+      smoke: ask('hood', 'steamhood', 'odor.rubber', ['停到安全的地方，关掉车。看得到烟吗？', '不要急着开引擎盖，先从外面看。', 'Stop somewhere safe and switch off. Can you see smoke?', 'Do not rush to open the hood. Look from outside first.'],
         [to(yes('有烟', 'Yes'), 'danger', '可能要起火', 'a fire that is about to start'), to(no('没有烟', 'No'), 'hand', '皮带、软管或漏出的油碰到了很热的地方。当天就要送检', 'a belt, a hose or leaking oil touching something very hot. Have it checked today'), to(DUNNO, 'danger', '没排除起火', 'a fire that has not been ruled out')])
     }),
     alllights: () => flow(['dash', '灯全亮了', 'All the lights are on'], 'left', {
@@ -191,11 +191,11 @@
     parkbrake: () => flow(['brake', '驻车制动松不开', 'Parking brake stuck'], 'press', {
       press: act('dash', 'pbdown', 'epb.release', ['启动车，用力踩住刹车，松开驻车制动。红灯灭了吗？', '电子的：按下带 P 的开关。手拉的：先提一点，按住按钮再放到底。脚踩的：再踩一下，或拉仪表台下的手柄。', 'Start the car, press the brake pedal hard and release the parking brake. Did the red light go out?', 'Electric: press the P switch. Hand lever: pull up slightly, hold the button and lower it. Foot type: press it again, or pull the handle under the dash.'],
         [to(yes('红灯灭了', 'Yes, it went out'), 'solved', '刚才没踩住刹车，或车没通电', 'the brake pedal not pressed, or the power off'), to(no('还亮着', 'Still on'), 'dim')]),
-      dim: ask('battery', 'battlamp', 'epb.flat', ['车里的灯很暗，或仪表不亮吗？', '红灯不灭就不要硬开，刹车会很烫，可能冒烟。', 'Are the cabin lights dim, or is the dash dead?', 'Do not force the car to move with the red light on. The brakes get very hot and can smoke.'],
+      dim: ask('dash', 'battlamp', 'epb.flat', ['车里的灯很暗，或仪表不亮吗？', '红灯不灭就不要硬开，刹车会很烫，可能冒烟。', 'Are the cabin lights dim, or is the dash dead?', 'Do not force the car to move with the red light on. The brakes get very hot and can smoke.'],
         [to(yes('是', 'Yes'), 'goto:jump'), to(no('灯都正常', 'No, all bright'), 'tow', '驻车制动卡住了。叫平板拖车，说明车轮锁着', 'a jammed parking brake. Ask for a flatbed and say that the wheels are locked'), to(DUNNO, 'tow', '驻车制动松不开。叫平板拖车，说明车轮锁着', 'a parking brake that will not let go. Ask for a flatbed and say that the wheels are locked')])
     }),
     shift: o => flow(['dash', '挂不出 P 挡', 'Stuck in Park'], 'pedal', {
-      pedal: act('brake', 'gear', 'gear.pedal', ['启动车，用力踩住刹车，再换挡。', '换挡杆上有按钮的，要同时按住。', 'Start the car, press the brake hard, then shift.', 'If the lever has a button, hold it at the same time.'],
+      pedal: act('dash', 'gear', 'gear.pedal', ['启动车，用力踩住刹车，再换挡。', '换挡杆上有按钮的，要同时按住。', 'Start the car, press the brake hard, then shift.', 'If the lever has a button, hold it at the same time.'],
         [to(yes('能换挡了', 'It shifts now'), 'solved', '刚才刹车没踩够，或车没通电', 'the brake not pressed far enough, or the power off'), to(['dim', '仪表很暗或不亮', 'The dash is dim or dead'], 'goto:jump'), to(no('还是换不了', 'Still stuck'), 'lamps')]),
       lamps: ask('taillight', 'behind', 'gear.lamp', ['踩住刹车，请人看车后。刹车灯亮吗？', '没有人帮忙，就看墙上或后车玻璃上的反光。', 'Hold the brake and have someone look at the rear. Do the brake lights come on?', 'On your own, look for the reflection on a wall or a car behind.'],
         [o.free ? to(yes('亮', 'Yes'), 'free') : o.park ? to(yes('亮', 'Yes'), 'park') : to(yes('亮', 'Yes'), 'hand', '换挡锁或它的线路。手册有应急解锁的话，先拉紧驻车制动再照做，并尽快送检', 'the shift lock or its wiring. If your manual shows an emergency release, set the parking brake first, follow it exactly and have the car checked soon'), to(no('不亮', 'No'), 'hand', '刹车灯开关或保险丝。刹车灯不亮，不要上路', 'the brake light switch or its fuse. Do not drive without brake lights'), to(DUNNO, 'hand', '换挡锁或刹车灯这一路。请先确认刹车灯亮不亮再上路', 'the shift lock or the brake light circuit. Make sure the brake lights work before you drive')]),
@@ -222,8 +222,8 @@
       ...(o.box ? { blown: act('fuse', 'fusesame', 'jet.fuse', ['关掉车，查喷水的保险丝。断了就换同样安培数的。', '换了又断，就不要再换。', 'Switch the car off and check the washer fuse. If it has blown, fit one with the same amp rating.', 'If the new one blows too, stop there.'],
         [to(yes('换了，好了', 'Replaced, and it works'), 'solved', '保险丝断了', 'a blown fuse'), to(no('没断，或还是不行', 'Not blown, or still not working'), 'hand', '水泵或它的线路', 'the pump or its wiring'), to(CANNOT(), 'hand')], { list: 'fuse' }) } : {})
     }),
-    wetfloor: () => flow(['cabin', '湿在这里', 'Wet here'], 'kind', {
-      kind: ask('cabin', 'sheet', 'wet.kind', ['用白纸巾按一下湿的地方。是什么样的水？', '按完把手洗干净。', 'Press a white tissue on the wet spot. What is it like?', 'Wash your hands afterwards.'],
+    wetfloor: () => flow(['body', '湿在这里', 'Wet here'], 'kind', {
+      kind: ask('body', 'sheet', 'wet.kind', ['用白纸巾按一下湿的地方。是什么样的水？', '按完把手洗干净。', 'Press a white tissue on the wet spot. What is it like?', 'Wash your hands afterwards.'],
         [to(['clear', '清水', 'Clear water'], 'when'), to(['color', '带颜色、发黏或有甜味', 'Colored, sticky or sweet'], 'hand', '冷却液漏进车里了，要尽快修', 'coolant leaking into the cabin, which needs repair soon'), to(DUNNO, 'when')]),
       when: four('cabin', ['wet.drain', 'wet.rain'], ['什么时候会湿？', '先擦干，放一张干纸，看它什么时候变湿。', 'When does it get wet?', 'Dry it, lay down dry paper and see when that gets wet.'],
         [to(['ac', '只在开空调时', 'Only when the AC runs'], 'hand', '空调排水管堵了，请维修店疏通', 'a blocked AC drain, which a shop can clear'), to(['rain', '下雨或洗车以后', 'After rain or a wash'], 'leaves'), to(['always', '不下雨、不开空调也湿', 'Even when dry and with the AC off'], 'hand', '可能是冷却液，先查副水箱液位，再送修', 'possibly coolant. Check the reservoir level, then have it repaired'), to(DUNNO, 'leaves')], ['ac', 'roofdrain', 'mats', 'look']),
@@ -312,6 +312,8 @@
     for (const n of Object.values(f.nodes)) { n.part = at(n.part); n.why = n.why.filter(w => { const l = R.LINKS[w]; return has.includes(l.from) && has.includes(l.to); }); }
     if (A === C && m) { for (const n of Object.values(f.nodes)) if (n.list === 'fuse' && !o.fuse) delete n.list; }
     if (m) OWN.apply(f, id, manual, o);
+    // This model's own words can move the hand somewhere else, so the mark is set again from what the step now shows (aim.js).
+    for (const n of Object.values(f.nodes)) n.part = Aim.part(A === C ? 'car' : 'coffee', n.pic, n.zh[0], has) || n.part;
     return Object.assign(f, { manual });
   }
   const LETGO = {

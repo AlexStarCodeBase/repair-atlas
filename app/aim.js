@@ -13,6 +13,53 @@
     const t = BY[n.pic]; if (!t || n.kind === 'ask' && t !== 'socket' || n.part === 'grinder') return null; // a built-in grinder and its hopper are on the drawing
     return id === 'noflow' && key === 'coffee' ? null : THING[t]; // that step also changes the dose and the tamp, which is done at the portafilter
   }
-  const API = { off, THING };
+  // Which part a step is about, by its own drawing: the drawing shows what the hand does, so the mark has to stand where that is done. The words alone
+  // mislead: "reset the oil life in the menu" names the oil and is done at the dash. A part, or the first of several that this model has, or a function
+  // of the Chinese text. '' = done with nothing on the machine (a call, a photo): the mark stays where the problem shows. Not listed = read from the words (steps.js).
+  const list = (part, pics) => Object.fromEntries(pics.split(/\s+/).map(p => [p, part]));
+  const HOOD = ['hood', 'body'], WHERE = {
+    car: Object.assign(
+      // At the driver's seat: pedals, shifter, parking brake, stalks, switches, screen, the lever that opens the hood
+      list('dash', `startpress startdial startknob starthold gaspedal fuelgauge tripmeter coldgauge warnlamp millamp milonly milred obd brakeamber brakered absonly redoil tempgauge tirelamp smogready padlife twolamps readylamp
+        brakeoff handbrake pbdown pbpull pbutton pbtoggle pbpedal softpedal gear gearmsg shiftrel parkfoot steerkey steerstop keyblow stalk allout lightswitch lever ac acoff defrost heatset nocold fresh mirrorswitch dimmer domeswitch
+        oilreset oilscreen tpmsset screen wheels battlamp ignition fastdrive hazardbtn rearbtn seatwarm cruisebtn skidlamp skidbtn skidoff btpair usbphone keywarn speedphone rssetting rshazard glovelap gloveempty glovelatch glovesides glovestuck`),
+      list('battery', 'twocars jumpred jumprun jumpoff batttest posts clamps gloves battbrush battwipe battswap'), list('tire', 'flat tgauge tirecheck inflate sealant chock loosen jack swap star spare penny treadbar sidewall dot rotate align nail wheelbent mudwheel flatspot hotwheel windspeed'),
+      list('fuel', 'refuel gascap capseal capless fueldoor funnel nozzlestop nozzleslow nozzleturn fuelpump2'), list('body', 'glassin glassout glasswater glasspolish glasspits sheet sensorwipe photocar flatbed doorkey hanger roofload lookunder towport'),
+      list('wiper', 'wiperclean wiperfit wiperban wiperup wiperswap armdown wiperdown wiperice'), list('washer', 'washerfill cold noneedle nospill'), list('coolant', 'reserve refill markok mix'), list('airfilter', 'airbox boxwipe boxshut'), list('cabin', 'glove glovefilter'),
+      list(HOOD, 'steamhood standback latch shut lift press lookengine chewed'), list('taillight', 'behind'), list('', 'call note tow record belt recall quotetwo napcoffee lockkey outside'),
+      {
+        // The black clamp goes to bare metal away from the battery. On the battery itself a spark can set off its gas.
+        jumpblack: z => /保险丝盒/.test(z) ? 'fuse' : /正极端子旁/.test(z) ? 'battery' : ['engine', 'body'], fan: z => /压缩机/.test(z) ? 'engine' : ['coolant', 'dash'], grille: ['coolant', 'body'], hotcap: ['coolant', 'hv'], roadside: z => /离开车/.test(z) ? '' : /双闪|熄火|减速|停到|靠边|停车|开得动|空调/.test(z) ? 'dash' : '',
+        vent: z => /滤芯/.test(z) ? 'cabin' : 'dash', puddle: z => /冷凝水|关掉空调/.test(z) ? 'body' : undefined, mats: 'body', shake: z => /什么时候/.test(z) ? undefined : 'tire', softbrake: z => /应该是硬/.test(z) ? 'dash' : 'brake', throttle: ['engine', 'dash']
+      }),
+    coffee: Object.assign(
+      list('panel', 'temp autotriangle podon podpress askoff nolock'), list('tank', 'seat podtank tankwipe tankfilter autofilter'), list('porta', 'dose tamp holes lock basket'), list('grinder', 'hopper burr stone autohopper'), list('brewer', 'brewpull brewrinse autogrease brewin'),
+      {
+        beans: '', off: z => /拔|通电/.test(z) ? 'power' : 'panel', hold: z => /拔掉插头/.test(z) ? 'power' : 'panel', screen: z => /加满水箱|水箱加满/.test(z) ? 'tank' : 'panel',
+        // On lever machines the lever sits on the group head.
+        lever: ['group', 'wand'], lamps: z => /拨杆(完全)?抬起|抬起.*拨杆/.test(z) ? 'group' : /加水|水箱/.test(z) ? undefined : 'panel', flush: z => /拨杆抬起/.test(z) ? 'group' : undefined,
+        // "The dial" without "steam" is the main one on the front, and the second knob on lever machines is for hot water: both belong to the front panel.
+        knob: z => /^旋钮|功能旋钮|按 OK|按咖啡键，让它|慢慢打开热水旋钮/.test(z) ? 'panel' : /蒸汽旋钮|打开旋钮/.test(z) ? ['knob', 'wand'] : undefined,
+        knoboff: z => /蒸汽开关|回咖啡位置/.test(z) ? 'panel' : ['knob', 'panel'], wait: z => /蒸汽开关|马上(停止|再按)/.test(z) ? 'panel' : undefined
+      })
+  };
+  // A mark on something that must be left alone for now says so, instead of "check now".
+  const CARE = { standback: 'shut', hotcap: 'shut', steamhood: 'shut', hotwheel: 'look', chewed: 'look', plugfine: 'look', wetplug: 'look', beltnoise: 'look' };
+  const LEAVE = /(不要|不能|别)[^，。；]*(碰|摸|伸手|伸进|打开|开盖|开引擎盖|拆|拧开)|只看|先不要开|离[^，。；]*远/;
+  // undefined = no opinion. has = the parts this model has.
+  function part(cat, pic, zh, has) {
+    let w = WHERE[cat][pic]; if (typeof w === 'function') w = w(zh); if (w === undefined || w === '') return w;
+    return [].concat(w).find(p => has.includes(p));
+  }
+  // One step of a plain list. words = part() of steps.js, jump = jump() of places.js: where the clamps go on a car whose battery is out of reach.
+  function step(cat, e, i, pic, m, has, words, jump) {
+    const zh = e.zh[2][i], w = part(cat, pic, zh, has), id = w !== undefined ? w : words(zh, cat, has, e.parts) || (e.id === 'jump' ? 'battery' : null), j = e.id === 'jump' && jump && jump(m, 'battery');
+    // Testing the battery afterwards is about the battery itself. Where the jump points are not under the hood, the black clamp goes there too.
+    return j && (id === 'battery' && pic !== 'batttest' || pic === 'jumpblack' && j[0] === 'body') ? j[0] : id || null;
+  }
+  const care = (pic, zh) => LEAVE.test(zh) && CARE[pic] || null;
+  // The fan and the air intake carry the number of the radiator. The line that says where the coolant tank stands would only confuse there.
+  const AIRY = ['fan', 'grille'];
+  const API = { off, THING, part, step, care, WHERE, CARE, AIRY };
   if (typeof module !== 'undefined') module.exports = API; else root.AtlasAim = API;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -12,7 +12,7 @@
       slip: () => flow(['dash', '灯在这里亮', 'The light is here'], 'lamp', {
         lamp: four('dash', ['grip.flash', 'grip.off'], ['打滑灯是什么样子？', '图案是一辆小车，后面两道弯线。', 'What does the slip light do?', 'It shows a small car with two wavy lines behind it.'],
           [to(['flash', '路滑时闪几下', 'It flashes on slippery roads'], 'ease'), to(['off', '旁边写着 OFF', 'It says OFF beside it'], 'press'), to(['on', '不写 OFF，一直亮', 'Always on, without OFF'], 'brakes'), to(NOTSURE('没有灯，但车打滑', 'No light, but the car slips'), 'tread')], ['skidlamp', 'skidoff', 'warnlamp', 'mudwheel']),
-        ease: act('tire', 'skidlamp', 'grip.flash', ['松一点油门，开慢一点。灯不闪了吗？', '轮子打滑时闪，是系统在帮你。', 'Ease off and slow down. Has it stopped flashing?', 'It flashes while a wheel slips, because the system is helping you.'],
+        ease: act('dash', 'skidlamp', 'grip.flash', ['松一点油门，开慢一点。灯不闪了吗？', '轮子打滑时闪，是系统在帮你。', 'Ease off and slow down. Has it stopped flashing?', 'It flashes while a wheel slips, because the system is helping you.'],
           [to(yes('不闪了', 'Yes, it stopped'), 'solved', '路滑，系统在工作，是正常的', 'a slippery road and the system at work, which is normal'), to(no('干路上也常闪', 'It flashes on dry roads too'), 'tread')]),
         press: act('dash', 'skidbtn', 'grip.off', ['按一下同样图案的按键。灯灭了吗？', '按键多半在仪表旁边或中间。', 'Press the button with the same symbol. Is the light out?', 'It is usually beside the dash or in the middle.'],
           [to(yes('灭了', 'Yes'), 'solved', '有人把它关掉了', 'a system that someone had switched off'), to(no('还亮着', 'No, still on'), 'brakes')]),
@@ -25,14 +25,14 @@
         stuck: act('dash', 'skidoff', 'grip.stuck', ['陷在雪或泥里，就按 OFF 键关掉防滑，慢慢前后挪。出来了吗？', '车前后不要站人。出来后马上再打开。', 'If you are stuck in snow or mud, press the OFF button and rock the car gently. Are you out?', 'Keep people away from the front and back. Switch it on again as soon as you are out.'],
           [to(yes('出来了', 'Yes'), 'solved', '地面太滑', 'ground too slippery to grip'), to(no('还陷着', 'No, still stuck'), 'hand', '轮子抓不住地。不要一直踩，叫道路救援', 'wheels that find no grip. Do not keep spinning them, call roadside help'), to(CANNOT('没陷住，平时也滑', 'Not stuck, it just slips'), 'hand')])
       }),
-      foggy: () => flow(['cabin', '起雾', 'Mist here'], 'side', {
-        side: ask('cabin', 'glassin', 'mist.damp', ['用手指在玻璃里面抹一下。雾是在里面吗？', '还在开、看不清，就先停到安全的地方。', 'Wipe the inside of the glass with a finger. Is the mist on the inside?', 'If you are driving and cannot see, stop somewhere safe first.'],
+      foggy: () => flow(['body', '起雾', 'Mist here'], 'side', {
+        side: ask('body', 'glassin', 'mist.damp', ['用手指在玻璃里面抹一下。雾是在里面吗？', '还在开、看不清，就先停到安全的地方。', 'Wipe the inside of the glass with a finger. Is the mist on the inside?', 'If you are driving and cannot see, stop somewhere safe first.'],
           [to(['in', '在里面', 'Yes, inside'], 'clear'), to(['out', '在外面', 'No, outside'], 'warm'), to(DUNNO, 'clear')]),
         warm: act('dash', 'nocold', 'mist.cold', ['不要用最冷的风对着玻璃吹，再开一下雨刮。变清楚了吗？', '很潮湿的天气，冷玻璃的外面会起雾。', 'Keep the coldest air off the glass and run the wipers once. Is it clear?', 'In very humid weather, cold glass mists on the outside.'],
           [to(yes('清楚了', 'Yes'), 'solved', '冷风把玻璃吹得太凉', 'cold air on the glass'), to(no('还是起雾', 'No, still misty'), 'clear')]),
         clear: act('dash', 'defrost', 'mist.damp', ['按前挡除雾键，风量开大，打开 A/C，关掉内循环。', 'A/C 能除湿，冬天也有用。', 'Press the front defrost button, turn the fan up, switch the A/C on and recirculation off.', 'A/C dries the air, in winter too.'],
           [to(yes('清楚了', 'It is clear'), 'solved', '车里湿气太重', 'damp air in the car'), to(no('还是起雾', 'Still misty'), 'mats')]),
-        mats: act('cabin', 'mats', 'mist.wet', ['收走湿脚垫、湿衣服，再除一次雾。', '车里有水，雾会一直回来。', 'Take out wet mats and clothes, then clear the glass again.', 'With water in the car, the mist keeps coming back.'],
+        mats: act('body', 'mats', 'mist.wet', ['收走湿脚垫、湿衣服，再除一次雾。', '车里有水，雾会一直回来。', 'Take out wet mats and clothes, then clear the glass again.', 'With water in the car, the mist keeps coming back.'],
           [to(yes('不起雾了', 'It stays clear'), 'solved', '车里有湿的东西', 'wet things in the car'), to(no('很快又起雾', 'It mists again'), 'air')]),
         air: ask('cabin', 'airweak', ['mist.wet', 'mist.damp'], ['地板是湿的，或出风很小吗？', '掀开脚垫摸一下。', 'Is the floor wet, or is the airflow weak?', 'Lift the mats and feel underneath.'],
           [to(['wet', '地板湿', 'The floor is wet'], 'goto:wetfloor'), to(['weak', '出风很小', 'Weak airflow'], 'goto:cabinfilter'), to(NOTSURE('都不是，或不确定', 'Neither, or not sure'), 'hand', '空调除不了湿。请维修店检查空调', 'an AC that no longer dries the air. Have a shop check it', 'all')])
@@ -196,7 +196,7 @@
           [to(o.blink ? yes('开完了，灯不再闪', 'Done, and the light no longer blinks') : yes('通过了', 'It passed'), 'solved', '刚断过电瓶，或刚清过故障码', 'a battery that was disconnected or a code that was cleared'), to(o.blink ? no('开了几天，还是闪', 'Still blinks after some days') : no('还是“未就绪”', 'Still "not ready"'), 'hand', '有一项自检一直做不完。请维修店查是哪一项', 'a self-test that never finishes. Have a shop find out which one')])
       }),
       pumpclick: () => flow(['fuel', '老是跳枪', 'It clicks off here'], 'gauge', {
-        gauge: ask('fuel', 'fuelgauge', 'fill.full', ['油表已经快满了吗？', '看加油前的油量，和已经加进去多少。', 'Is the tank already almost full?', 'Think of the level before and how much has gone in.'],
+        gauge: ask('dash', 'fuelgauge', 'fill.full', ['油表已经快满了吗？', '看加油前的油量，和已经加进去多少。', 'Is the tank already almost full?', 'Think of the level before and how much has gone in.'],
           [to(yes('快满了', 'Yes'), 'enough'), to(no('还差很多', 'No, far from it'), 'slow'), to(DUNNO, 'slow')]),
         enough: act('fuel', 'nozzlestop', 'fill.full', ['第一次跳停就停手，不要再硬加。', '多加的油会流进油气回收系统，把它弄坏。', 'Stop at the first click. Do not force more in.', 'Extra fuel runs into the vapor system and ruins it.'],
           [to(yes('好，不加了', 'Done, I stopped'), 'solved', '油箱满了，油枪停是正常的', 'a full tank, where stopping is normal'), to(no('其实没满', 'It is not full after all'), 'slow')]),
@@ -214,7 +214,7 @@
           [to(yes('亮着', 'Yes'), 'hand', '车速传感器或它的线。先不要开快，尽快修', 'the speed sensor or its wiring. Keep your speed down and repair it soon'), to(no('没有', 'No'), 'reset'), to(DUNNO, 'reset')]),
         reset: act('dash', 'startpress', 'dial.all', ['靠边停稳，关掉车，等一分钟再启动。车速表好了吗？', '好了也记下来，再出现就送修。', 'Pull over, switch off, wait a minute and start again. Is the speedometer right?', 'Note it down even so. If it happens again, have it repaired.'],
           [to(FIXED, 'solved', '仪表卡住过一次', 'a dash that had frozen once'), to(STILL, 'hand', '车速传感器或仪表。尽快修', 'the speed sensor or the dash itself. Repair it soon')]),
-        full: ask('fuel', 'tripmeter', 'dial.fuel', ['加满油后，指针会到 F 吗？', '修好之前把里程清零，跑到平时一半的里程就加油。', 'After filling up, does the needle reach F?', 'Until it is fixed, reset the trip meter and refuel at half your usual distance.'],
+        full: ask('dash', 'tripmeter', 'dial.fuel', ['加满油后，指针会到 F 吗？', '修好之前把里程清零，跑到平时一半的里程就加油。', 'After filling up, does the needle reach F?', 'Until it is fixed, reset the trip meter and refuel at half your usual distance.'],
           [to(yes('会到 F', 'Yes'), 'hand', '油表在中间的位置不准。用里程估算油量，请维修店检查油箱里的浮子', 'a gauge that is off in the middle. Go by distance and have the float in the tank checked'), to(no('不会，或乱跳', 'No, or it jumps'), 'hand', '油箱里的浮子多半坏了', 'the float in the tank, most likely'), to(DUNNO, 'hand')]),
         again: act('dash', 'startpress', 'dial.all', ['靠边停稳，关掉车，等一分钟再启动。表都动了吗？', '好了也记下来，再出现就送修。', 'Pull over, switch off, wait a minute and start again. Do the gauges move?', 'Note it down even so. If it happens again, have it repaired.'],
           [to(FIXED, 'solved', '仪表卡住过一次', 'a dash that had frozen once'), to(STILL, o.blown ? 'blown' : 'hand')]),
@@ -305,24 +305,24 @@
         poke: act('dash', 'hazardbtn', 'blink.stuck', ['把红色三角按键按到底几次。双闪亮了吗？', '转向灯正常，说明灯泡没坏。', 'Press the red triangle button all the way in a few times. Do they flash?', 'Working turn signals mean the bulbs are fine.'],
           [to(yes('亮了', 'Yes'), 'solved', '按键接触不好', 'a button with a poor contact'), to(no('还是不亮', 'No'), 'hand', '双闪按键或它的接线', 'the hazard button or its wiring')])
       }),
-      glovebox: () => flow(['cabin', '手套箱', 'Glove box'], 'which', {
-        which: ask('cabin', 'glovelap', 'bin.full', ['是关不上，还是打不开？', '开着的时候不要坐副驾，撞车时会伤到腿。', 'Will it not close, or not open?', 'While it hangs open, nobody should sit there. It injures the legs in a crash.'],
+      glovebox: () => flow(['dash', '手套箱', 'Glove box'], 'which', {
+        which: ask('dash', 'glovelap', 'bin.full', ['是关不上，还是打不开？', '开着的时候不要坐副驾，撞车时会伤到腿。', 'Will it not close, or not open?', 'While it hangs open, nobody should sit there. It injures the legs in a crash.'],
           [to(['close', '关不上', 'Will not close'], 'empty'), to(['open', '打不开', 'Will not open'], 'push'), to(DUNNO, 'empty')]),
-        empty: act('cabin', 'gloveempty', 'bin.full', ['把东西全拿出来，看上边和两侧有没有纸卡住，再慢慢关。', '最常见的是塞得太满。', 'Take everything out, look for paper caught at the top and sides, then close it slowly.', 'Too much inside is the most common cause.'],
+        empty: act('dash', 'gloveempty', 'bin.full', ['把东西全拿出来，看上边和两侧有没有纸卡住，再慢慢关。', '最常见的是塞得太满。', 'Take everything out, look for paper caught at the top and sides, then close it slowly.', 'Too much inside is the most common cause.'],
           [to(yes('关上了', 'It closes'), 'solved', '东西塞得太满，或有东西卡住', 'too much inside, or something caught'), to(STILL, 'lately')]),
         lately: ask('cabin', 'glovefilter', 'bin.filter', ['最近换过空调滤芯吗？', '换滤芯要拆开手套箱，容易没装回原位。', 'Was the cabin filter changed lately?', 'That means taking the glove box down, and it is easy to refit it wrongly.'],
           [to(yes('换过', 'Yes'), 'clips'), to(no('没有', 'No'), 'latch'), to(DUNNO, 'latch')]),
-        clips: act('cabin', 'glovesides', 'bin.filter', ['把两侧的卡脚扣回去，挂好小拉杆，把里面的滤芯盖按到咔一声。', '两侧要对齐，再慢慢关。', 'Snap both side stops back in, hook up the small arm and press the filter cover until it clicks.', 'Line up both sides, then close it slowly.'],
+        clips: act('dash', 'glovesides', 'bin.filter', ['把两侧的卡脚扣回去，挂好小拉杆，把里面的滤芯盖按到咔一声。', '两侧要对齐，再慢慢关。', 'Snap both side stops back in, hook up the small arm and press the filter cover until it clicks.', 'Line up both sides, then close it slowly.'],
           [to(yes('关上了', 'It closes'), 'solved', '换滤芯后没装回原位', 'a glove box that was not refitted properly after the filter change'), to(STILL, 'latch')]),
-        latch: act('cabin', 'glovelatch', 'bin.latch', ['看锁舌和上面的扣环对不对得上。扣环松了，就拧紧螺丝。', '裂了就要换。', 'See whether the latch meets the loop above it. Tighten the screws if the loop is loose.', 'A cracked one has to be replaced.'],
+        latch: act('dash', 'glovelatch', 'bin.latch', ['看锁舌和上面的扣环对不对得上。扣环松了，就拧紧螺丝。', '裂了就要换。', 'See whether the latch meets the loop above it. Tighten the screws if the loop is loose.', 'A cracked one has to be replaced.'],
           [to(yes('关上了', 'It closes'), 'solved', '扣环松了', 'a loose loop'), to(STILL, 'hand', '锁舌、扣环或阻尼杆坏了，要换', 'a broken latch, loop or damper that has to be replaced')]),
-        push: act('cabin', 'glovestuck', 'bin.stuck', ['先用钥匙开锁。再一手往里按住箱门，一手拉把手。', '多半是说明书顶住了。不要硬撬。', 'Unlock it with the key. Then push the lid in with one hand and pull the handle with the other.', 'The manual inside usually presses on it. Do not pry.'],
+        push: act('dash', 'glovestuck', 'bin.stuck', ['先用钥匙开锁。再一手往里按住箱门，一手拉把手。', '多半是说明书顶住了。不要硬撬。', 'Unlock it with the key. Then push the lid in with one hand and pull the handle with the other.', 'The manual inside usually presses on it. Do not pry.'],
           [to(yes('打开了', 'It opens'), 'solved', '锁着，或里面的东西顶住了', 'a lock, or something inside pressing on it'), to(STILL, 'hand', '锁扣或把手里面坏了。不要硬撬', 'a failed latch or handle. Do not pry it open')])
       }),
       wrongfuel: () => flow(['fuel', '加错了油', 'Wrong fuel here'], 'run', {
-        run: ask('engine', 'roadside', 'fuelmix.run', ['发动机现在在转吗？', '没启动，就不要启动，也不要通电。', 'Is the engine running now?', 'If it is off, do not start it or switch the power on.'],
+        run: ask('dash', 'roadside', 'fuelmix.run', ['发动机现在在转吗？', '没启动，就不要启动，也不要通电。', 'Is the engine running now?', 'If it is off, do not start it or switch the power on.'],
           [to(yes('在转', 'Yes'), 'off'), to(no('没有启动', 'No'), 'type'), to(DUNNO, 'off')]),
-        off: act('engine', 'roadside', 'fuelmix.run', ['慢慢靠边，停到安全的地方，熄火。', '熄火后不要再启动。', 'Pull over somewhere safe and switch the engine off.', 'Do not start it again.'],
+        off: act('dash', 'roadside', 'fuelmix.run', ['慢慢靠边，停到安全的地方，熄火。', '熄火后不要再启动。', 'Pull over somewhere safe and switch the engine off.', 'Do not start it again.'],
           [to(['done', '熄火了', 'It is off'], 'type'), to(CANNOT('还停不下来', 'Cannot stop yet'), 'type')]),
         type: ask('fuel', 'fuelask', ['fuelmix.kind', 'fuelmix.grade'], ['加错的是哪一种？', '看小票，或问加油站的人。留好小票。', 'What went in by mistake?', 'Check the receipt or ask the station. Keep the receipt.'],
           [to(['mix', '汽油和柴油弄混了', 'Gas and diesel mixed up'], 'hand', '油箱里有错的油。不要启动，叫拖车，告诉对方“加错油了，需要放油并清洗油路”', 'the wrong fuel in the tank. Do not start it. Have it towed and say "wrong fuel, needs draining and flushing"'), to(['grade', '只是标号低了', 'Only a lower octane'], 'gentle'), to(DUNNO, 'hand', '还不知道是什么油。先不要启动，叫拖车', 'an unknown fuel. Do not start it, have it towed')]),
@@ -334,7 +334,7 @@
     // o.home = its owner may descale it.
     const COFFEE = {
       slip: () => flow(['porta', '手柄松动', 'The handle comes loose'], 'off', {
-        off: act('porta', 'wait', 'loose.press', ['马上停止做咖啡，关机。等水停下，再等 1–2 分钟，然后慢慢取下手柄。', '脸和手离远。不要去扶或拧还在出水的手柄。', 'Stop the shot at once and switch off. Once the water has stopped, wait 1–2 minutes, then take the portafilter off slowly.', 'Keep your face and hands away. Do not hold or tighten it while water flows.'],
+        off: act('panel', 'wait', 'loose.press', ['马上停止做咖啡，关机。等水停下，再等 1–2 分钟，然后慢慢取下手柄。', '脸和手离远。不要去扶或拧还在出水的手柄。', 'Stop the shot at once and switch off. Once the water has stopped, wait 1–2 minutes, then take the portafilter off slowly.', 'Keep your face and hands away. Do not hold or tighten it while water flows.'],
           [to(['done', '取下来了', 'It is off'], 'worn'), to(['stuck', '有嘶嘶声，或转不动', 'It hisses or will not turn'], 'hand', '里面还有压力。停手，等机器完全放凉，再联系厂家', 'pressure still inside. Stop, let the machine cool down fully, then call the maker'), to(CANNOT(), 'hand')]),
         worn: ask('gasket', 'worn', 'loose.gasket', ['放凉后看密封圈。磨薄、发硬或有裂纹吗？', '密封圈是冲煮头里的一圈橡胶。', 'Once it is cool, look at the gasket. Is it thin, hard or cracked?', 'The gasket is the rubber ring inside the group head.'],
           [to(yes('有', 'Yes'), 'hand', '密封圈磨损了，要换。用适合这台机器的', 'a worn gasket that needs replacing with one made for this machine'), to(no('没有', 'No'), 'lock'), to(DUNNO, 'lock')]),
