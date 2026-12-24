@@ -40,7 +40,9 @@ A check starts with the one try or look that tells the most causes apart, and of
 - **Will not start**: at most 4 steps, or 6 on the two electric cars without a start button. One press of the button shows the lights, the key message, the sound and the fuel or charge level, so none of them has a question of its own. What is left are separate things to try: the key held close, a jump start, the maker's emergency start. The Model Y and R1S need 6 because the screens may be dead first (wake, restart, 12-volt supply) and the car may then still refuse to shift (key, restart).
 - **Engine overheating**: at most 7 steps. Three of them must stay apart, because skipping any one can burn someone or ruin the engine: steam or no steam, a full cool-down of at least 30 minutes before looking, and a few minutes parked before driving. In between, the makers that say so have the engine idle first. Adding coolant is a job of its own, and the last step is a short drive under watch.
 
-`tests/browser/answers.js` clicks every answer of every check in the real page before each publish, with leaving a step out, going back, changing an answer and "still not fixed". A page that is empty, throws an error or offers nothing to press stops the publish.
+`tests/browser/answers.js` clicks every answer of every check in the real page before each publish, with leaving a step out, going back, changing an answer and "still not fixed". A page that is empty, throws an error or offers nothing to press stops the publish. The same run takes the drawings away and checks that the words alone still carry every step and answer.
+
+The action of a step is one short sentence. Lists that belong to it, such as four fuses with their numbers, go in the rows under it, and a place is named once on the page.
 
 A reload goes on where the reader was. `app.js` keeps that in the browser tab only (`atlas-state`), for the same address and the same version of the page.
 
