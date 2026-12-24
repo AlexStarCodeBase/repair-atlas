@@ -56,7 +56,7 @@
     screen: () => r(52, 18, 136, 66, 8, 'dark') + r(62, 27, 116, 48, 3, 'glass') + p('M76 42h44M76 54h64') + c(160, 60, 8, 'act') + arrow(182, 100, 166, 70),
     water: () => drop(70, 50, 2.400) + p('M52 84h38', 'th') + yes(96, 30) + drop(166, 50, 2.400, 'b') + bad(194, 30),
     // Coffee machine
-    tank: s => (/到底|装回|压紧|放平/.test(s) ? arrow(72, 34, 72, 92) : '') + tankBox(92, 28, 18) + p('M136 46h24') + t(180, 50, 'MAX', 12) + drop(121, 14, 1),
+    tank: s => (/到底|装回|装到位|压紧|放平/.test(s) ? arrow(72, 34, 72, 92) : '') + tankBox(92, 28, 18) + p('M136 46h24') + t(180, 50, 'MAX', 12) + drop(121, 14, 1),
     seat: () => tankBox(92, 6, 22) + p('M78 70V98H164V70') + arrow(62, 22, 62, 74) + arrow(182, 22, 182, 74),
     tankwipe: s => (/装回/.test(s) ? arrow(28, 24, 28, 82) : '') + tankBox(48, 16, 24) + cloth(126, 60) + p('M120 48q24-14 48 0', 'go'),
     tankleak: s => (/取下水箱/.test(s) ? arrow(28, 72, 28, 16) : '') + tankBox(56, 8, 24) + p('M38 90h98l8 8H30z') + drop(85, 88, .7) + c(172, 44, 20, 'glass') + p('M186 58l18 20', 'thick'),
@@ -68,7 +68,7 @@
     lock: () => group(92, 14) + porta(92, 42) + way('M56 90Q104 106 150 88M138 86l13 2-8 11'),
     soak: s => bowl(88, 54, 100) + wave(46, 62, 84, 6, 'water') + r(62, 64, 52, 7, 3, 'mid') + c(72, 40, 4, 'glass') + c(92, 32, 6, 'glass') + c(108, 42, 3, 'glass') + clock(190, 42, amount(s) || ''),
     brush: () => r(40, 68, 76, 14, 5, 'mid') + p('M106 60l54-38', 'thick') + p('M92 66l18-14 6 9-18 13zM88 70l3 6M94 68l4 7', 'act') + drop(182, 66, 1.300) + drop(204, 58, 1),
-    gasket: s => /逆时针/.test(s) ? D.unscrew() : group(82, 8) + `<ellipse cx="82" cy="56" rx="34" ry="9" class="pc-ring"/>` + `<ellipse cx="82" cy="84" rx="28" ry="7" class="pc-mid"/>` + arrow(146, 34, 146, 82),
+    gasket: s => /逆时针/.test(s) ? D.unscrew() : group(82, 8) + `<ellipse cx="82" cy="56" rx="34" ry="9" class="pc-ring"/>` + `<ellipse cx="82" cy="84" rx="28" ry="7" class="pc-mid"/>` + (/装回|装上/.test(s) ? arrow(146, 82, 146, 34) : arrow(146, 34, 146, 82)),
     worn: s => /取出旧/.test(s) ? D.gasket('') : c(68, 48, 27, 'ring') + yes(68, 92) + c(172, 48, 27, 'ringbad') + p('M192 24l-8 10 7 5M150 64l7 6', 'l') + bad(172, 92),
     // The screen seen from below, with its screw in the middle
     unscrew: () => c(80, 54, 36) + c(80, 54, 9, 'dark') + p('M75 54h10', 'w') + turn(80, 54, 22, -1) + p('M124 40h46M124 54h46', 'th') + arrow(200, 28, 200, 84),
@@ -87,7 +87,7 @@
     beans: () => [[78, 40], [108, 34], [94, 62], [126, 58], [70, 72], [112, 84], [146, 80]].map((q, i) => g(q[0], q[1], '<ellipse rx="14" ry="9" class="pc-cof"/>' + p('M-11 0q6-5 11 0t11 0', 'w'), 1, i * 37)).join('') + p('M174 24h34v34h-34zM174 34h34') + t(191, 52, '3–4', 12),
     pressure: s => gauge(120, 50, 36, /低|0|不到|没有/.test(s) && !/9/.test(s) ? -80 : 20, find(s, /\d+(?:[–-]\d+)?(?= bar)/) + ' bar'),
     nozzle: s => p('M64 10V58', 'thick') + p('M52 56h24l-4 22H56z', 'mid') + c(60, 70, 2, 'dark') + c(68, 70, 2, 'dark') + p('M104 92L70 72', 'needle') + (amount(s) ? bowl(136, 62, 44) + p('M126 70h20', 'flow') + clock(198, 40, amount(s), 14) : arrow(126, 98, 104, 90)),
-    warm: () => cup(70, 56) + steam(58, 48) + group(162, 10) + porta(150, 38) + steam(144, 92),
+    warm: s => (/装上空手柄/.test(s) ? way('M112 74Q142 92 182 72M171 71l11 1-6 10') : '') + cup(70, 56) + steam(58, 48) + group(162, 10) + porta(150, 38) + (/装上空手柄/.test(s) ? '' : steam(144, 92)),
     milk: () => p('M70 38h54l6 50H64z') + p('M124 48q20 2 4 28') + wave(68, 60, 58, 26, 'milk') + p('M150 6L108 24L98 66', 'thick') + c(98, 72, 4, 'glass') + c(88, 66, 3, 'glass'),
     cloth: () => porta(72, 40) + cloth(132, 58) + p('M126 46q26-14 52 0', 'go'),
     rimwipe: () => p('M40 44h84l-9 42H49z') + p('M46 50h72l-7 32H53z', 'cof') + [[46, 40], [62, 38], [104, 38], [118, 40]].map(q => c(q[0], q[1], 3, 'cof')).join('') + cloth(150, 26) + p('M42 28Q82 8 136 26M126 18l11 9-13 4', 'go'),
@@ -180,7 +180,7 @@
     tirelamp: () => { const l = (x, k) => g(x, 40, p('M-13-20Q-28 0-14 14H14Q28 0 13-20M0-14V4M0 10v.01', k)); return r(12, 10, 98, 72, 10, 'dark') + l(61, 'litl') + r(130, 10, 98, 72, 10, 'dark') + l(179, 'litl') + p('M146 24l-6-6M142 40h-8M212 24l6-6M216 40h8M146 58l-6 6M212 58l6 6', 'litl') + p('M34 98H88', 'litl') + p('M140 98h10M158 98h10M176 98h10M194 98h24', 'litl'); },
     // Measure, then compare with the label in the door opening.
     shorttrip: () => ground(94) + g(34, 62, p('M-20 0L0-18 20 0M-14-4V30H14V-4')) + car(66, 52, .8) + arrow(150, 74, 172, 74) + r(180, 50, 36, 42, 3) + r(186, 58, 10, 10, 1, 'glass') + r(200, 58, 10, 10, 1, 'glass') + p('M112 10v32M98 18l28 16M126 18l-28 16', 'flow'),
-    roofload: () => ground(96) + car(62, 48, 1.250) + r(94, 30, 54, 16, 5, 'act') + p('M100 46v4M142 46v4', 'thick') + p('M226 22h-52q-9 0-9 8M226 38h-48M226 54h-40', 'flow'),
+    roofload: s => (/拆下/.test(s) ? arrow(40, 50, 40, 14) : '') + ground(96) + car(62, 48, 1.250) + r(94, 30, 54, 16, 5, 'act') + p('M100 46v4M142 46v4', 'thick') + p('M226 22h-52q-9 0-9 8M226 38h-48M226 54h-40', 'flow'),
     fastdrive: () => gauge(56, 48, 34, 62) + car(122, 40, 1.050) + p('M104 48h12M98 60h16M104 72h12', 'go') + ground(80),
     hotwheel: () => ground(96) + wheel(62, 62, 32) + p('M96 40q10-8 0-16t0-16M112 48q10-8 0-16t0-16M28 40q-10-8 0-16t0-16', 'redl') + c(62, 62, 17, 'red') + g(176, 60, p('M-6 26V-14q0-6 5-6t5 6V2q5-6 9 0 5-4 9 2 5-2 6 4v12q0 12-10 12h-10q-6 0-14-6z')) + ban(182, 62, 36),
     tripcalc: s => r(18, 24, 32, 62, 4, 'mid') + r(24, 32, 20, 14, 2, 'glass') + p('M50 40h7q7 0 7 9v18', 'thick') + (zh => t(104, 50, zh ? 'L' : 'miles', 17, 'v') + p('M84 60h40', 'thick') + t(104, 82, zh ? 'km' : 'gal', 17, 'v') + (zh ? t(147, 66, '× 100', 13) : ''))(/[\u4e00-\u9fff]/.test(s)) + r(172, 34, 56, 44, 8, 'dark') + t(200, 60, '0.0', 18, 'inv') + t(200, 72, 'TRIP', 8, 'inv'),
@@ -260,7 +260,7 @@
     vent: () => r(40, 26, 70, 52, 6) + p('M50 38h50M50 50h50M50 62h50') + p('M122 38q12-8 24 0t24 0M122 52q12-8 24 0t24 0M122 66q12-8 24 0t24 0', 'go'),
     grille: () => r(40, 16, 116, 76, 6) + p(Array.from({ length: 8 }, (_, i) => `M${54 + i * 13} 24v60`).join(''), 'th') + p('M68 40q16-14 26 2-12 14-26-2zM108 62q16-14 26 2-12 14-26-2z', 'leaf') + arrow(166, 54, 208, 54),
     glove: () => p('M30 20H210V48H30z') + p('M60 48H180L170 88H70z') + r(112, 56, 16, 6, 2, 'dark') + arrow(198, 58, 198, 94),
-    glovefilter: () => r(38, 16, 90, 76, 4) + r(50, 30, 66, 34, 3, 'dark') + filter(136, 28) + arrow(166, 82, 122, 82),
+    glovefilter: s => r(38, 16, 90, 76, 4) + r(50, 30, 66, 34, 3, 'dark') + filter(136, 28) + (/取出|拉出|抽出|取下|拉下/.test(s) ? arrow(122, 82, 166, 82) : arrow(166, 82, 122, 82)),
     up: s => {
       const way = /朝下/.test(s) ? 'down' : /朝车厢/.test(s) ? 'in' : /UP/.test(s) ? 'up' : 'same';
       if (way === 'same') return [30, 148].map(x => filter(x, 44) + p(`M${x + 31} 38V12M${x + 21} 21l10-10 10 10`, 'go')).join('') + p('M110 58h20M110 68h20', 'go');
@@ -284,7 +284,7 @@
     record: () => phone(56, 26) + c(72, 50, 8, 'red') + p('M104 54h6v-14h6v28h6v-42h6v56h6v-34h6v20h6v-10h8', 'go'),
     cv: () => c(120, 54, 36) + c(120, 54, 9, 'dark') + p('M120 45V20M112 60L90 74M128 60l22 14') + turn(120, 54, 48) + p('M196 30l8 8M206 50h10M198 72l8-6', 'warnl'),
     exhaust: () => p('M20 46H90q12 0 12-12h64q12 0 12 14t-12 14h-64q-4 6-12 6H20z', 'mid') + p('M178 48h26', 'thick') + p('M56 78q-8 10 0 18M72 78q-8 10 0 18', 'warnl') + p('M210 40q10-6 14 4M210 54q10 6 14-2', 'th'),
-    charge: () => r(34, 30, 52, 50, 10, 'dark') + c(52, 48, 5) + c(68, 48, 5) + c(60, 64, 5) + p('M100 55h34', 'go') + p('M124 46l10 9-10 9', 'go') + r(144, 32, 44, 46, 10) + p('M188 55h30', 'thick') + p('M168 40l-8 16h10l-6 14', 'litl'),
+    charge: s => r(34, 30, 52, 50, 10, 'dark') + c(52, 48, 5) + c(68, 48, 5) + c(60, 64, 5) + (/^[^拔]*插(上|到底|稳|紧)/.test(s) && !/没插/.test(s) ? arrow(136, 55, 100, 55) : arrow(100, 55, 136, 55)) + r(144, 32, 44, 46, 10) + p('M188 55h30', 'thick') + p('M168 40l-8 16h10l-6 14', 'litl'),
     chargelamp: s => r(48, 22, 60, 66, 12, 'dark') + c(78, 46, 12) + r(72, 70, 12, 8, 3, /红/.test(s) ? 'red' : /橙/.test(s) ? 'lit' : /绿/.test(s) && !/蓝/.test(s) ? 'ok' : 'water') + p('M130 40h70M130 56h50M130 72h62', 'th'),
     hotplug: () => wall(70, 28) + p('M124 30q8 8 0 16t0 16M138 30q8 8 0 16t0 16', 'redl') + ban(90, 52, 38) + person(188, 40),
     wheels: s => c(94, 54, 40) + c(94, 54, 28) + c(76, 54, 6, 'act') + c(112, 54, 6, 'act') + arrow(28, 54, 62, 54) + arrow(160, 54, 126, 54) + (amount(s) ? clock(204, 40, amount(s)) : ''),
@@ -305,7 +305,7 @@
     ['coffee', 'beanbag', /^买袋子上/, /^beans$/], ['coffee', 'beanjar', /^一次只买/, /^beans$/], ['coffee', 'dose', /^每次称/, /^beans$/], ['coffee', 'finer', /^同一袋/, /^beans$/], ['coffee', 'note', /^换了一袋/, /^beans$/], ['coffee', 'burr', /^新鲜豆子/, /^beans$/],
     ['coffee', 'flush', /^先放一杯/, /^store$/], ['coffee', 'off', /^关机，拔掉/, /^store$/], ['coffee', 'tray', /^倒空水箱/, /^store$/], ['coffee', 'nofreeze', /^直立放/, /^store$/], ['coffee', 'tank', /^再用时/, /^store$/],
     ['coffee', 'warm', /^预热机器/, /^dial$/], ['coffee', 'dose', /^用双份粉碗/, /^dial$/], ['coffee', 'tamp', /^把粉铺平/, /^dial$/], ['coffee', 'shottime', /^按开始的同时/, /^dial$/], ['coffee', 'finer', /^看时间：25/, /^dial$/], ['coffee', 'tbitter', /^时间对了再尝/, /^dial$/], ['coffee', 'groupbrush', /^不装手柄，放水几秒/, /^cupgrounds$/], ['coffee', 'cloth', /^擦净粉碗边缘/, /^cupgrounds$/], ['coffee', 'dose', /^粉放少一点/, /^cupgrounds$/], ['coffee', 'holes', /^把粉碗对着灯/, /^cupgrounds$/], ['coffee', 'coarser', /^还有渣，研磨/, /^cupgrounds$/], ['coffee', 'milk', /^奶缸倒冷牛奶/, /^froth$/], ['coffee', 'milktip', /^喷嘴刚好没入/, /^froth$/], ['coffee', 'milkspin', /^奶涨起来/, /^froth$/], ['coffee', 'milkhot', /^缸底烫手/, /^froth$/], ['coffee', 'milktap', /^在桌上轻敲/, /^froth$/], ['coffee', 'cloth', /^立刻用湿布/, /^froth$/], ['coffee', 'off', /^关机拔电，倒掉/, /^water$/], ['coffee', 'tankwipe', /^用温水加洗洁精/, /^water$/], ['coffee', 'tankfilter', /^滤芯到期/, /^water$/], ['coffee', 'water', /^用过滤后的/, /^water$/], ['coffee', 'rinse', /^不装咖啡放掉/, /^water$/], ['coffee', 'tank', /^以后每天换新水/, /^water$/],
-    ['coffee', 'pry', /^用竹签清掉/, /seal/], ['coffee', 'soapwash', /温肥皂水/, /seal/], ['coffee', 'worn', /取出旧密封圈/, /seal/], ['coffee', 'gasket', /^装回分水网/, /seal/], ['coffee', 'atwand', /^热水棒在滴/, /wanddrip/], ['coffee', 'knob', /让热水全部流完/, /wanddrip/],
+    ['coffee', 'pry', /^用竹签清掉/, /seal/], ['coffee', 'soapwash', /温肥皂水/, /seal/], ['coffee', 'worn', /取出旧密封圈/, /seal/], ['coffee', 'gasket', /^装回分水网/, /seal/], ['coffee', 'atwand', /^热水棒在滴/, /wanddrip/], ['coffee', 'knob', /让热水全部流完/, /wanddrip/], ['coffee', 'knob', /旋钮转到出蒸汽的位置/, /descale/],
     // --- never show the thing the words forbid
     ['coffee', 'badsocket', /不要换到没有漏电/], ['car', 'tow', /^漏水、风扇不转/], ['car', 'nocold', /不要用最冷/], ['car', 'fumes', /持续有汽油味/], ['coffee', 'attach', /必须配专用的喷嘴配件/],
     ['car', 'nightglare', /^正在开车/, /glare/], ['car', 'glassin', /玻璃内侧/, /glare/], ['car', 'glassout', /洗外侧/, /glare/], ['car', 'glasswater', /清水怎么流/, /glare/], ['car', 'glasspolish', /去油膜膏/, /glare/], ['car', 'glasspits', /麻点/, /glare/],
@@ -367,7 +367,7 @@
     // key and shifter
     ['car', 'keyblade', /机械钥匙打开/], ['car', 'keyopen', /撬开外壳/], ['car', 'coin', /CR\d|新电池：/], ['car', 'child', /误吞/], ['car', 'shiftrel', /解锁(钮|孔|)|撬开|插进孔/, /shift/], ['car', 'batttest', /电瓶|没有电/], ['car', 'call', /经销商/, /key|shift/],
     // air
-    ['car', 'ac', /温度调到最低|A\/C，它/], ['car', 'defrost', /除雾/], ['car', 'fresh', /内循环|外部空气|开窗/], ['car', 'mats', /脚垫/], ['car', 'grille', /散热网/], ['car', 'call', /技师|经销商检查和/], ['car', 'vent', /风量/, /acwarm|cabinfilter/], ['car', 'up', /方向装入|“UP”|箭头|方向和旧/, /cabinfilter/], ['car', 'putback', /^(装回|全部装回)/, /cabinfilter/], ['car', 'vent', /开风试/], ['car', 'glovefilter', /滤芯/, /cabinfilter/], ['car', 'glove', /手套箱|面板|座椅/, /cabinfilter/],
+    ['car', 'ac', /温度调到最低|A\/C，它/], ['car', 'defrost', /除雾/], ['car', 'fresh', /内循环|外部空气|开窗/], ['car', 'mats', /脚垫/], ['car', 'grille', /散热网/], ['car', 'call', /技师|经销商检查和/], ['car', 'vent', /风量/, /acwarm|cabinfilter/], ['car', 'up', /方向装入|“UP”|箭头|方向和旧/, /cabinfilter/], ['car', 'putback', /^(装回|全部装回|按相反顺序装回)/, /cabinfilter/], ['car', 'vent', /开风试/], ['car', 'glovefilter', /滤芯/, /cabinfilter/], ['car', 'glove', /手套箱|面板|座椅/, /cabinfilter/],
     ['car', 'boxwipe', /擦净盒子/], ['car', 'filters', /换新的|不要用水洗|同型号的。湿/, /airfilter/, 0], ['car', 'boxshut', /装入|装回/, /airfilter/], ['car', 'obd', /读码器/], ['car', 'airbox', /滤芯|卡箍/, /airfilter/],
     // leaks, hood
     ['car', 'sheet', /纸板/], ['car', 'puddle', /清水|液体|油液/, /leaks/], ['car', 'gear', /挂 P/, /hoodopen/], ['car', 'lever', /引擎盖开关/], ['car', 'latch', /第二道锁扣/], ['car', 'shut', /再放下引擎盖/], ['car', 'lift', /向上提/],
