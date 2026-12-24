@@ -542,11 +542,12 @@
   const FACT = /多少(钱|升|$)|多[大重长高宽]|价格|价钱|平均油耗|\bhow (much|many|fast|big|heavy|tall|wide)\b|\b(price|capacity|worth|cost)\b|\bwhich \w+ should i (get|buy)\b/i;
   // like = how close the best answer is to a whole sentence, so that the page can tell which section a question belongs to.
   function search(question, part, list, names) {
-    const r = find(question, part, list, names); if (r.danger || r.hurt || !norm(question)) return r;
-    const parts = names || PARTS, said = M.said(question, list || api.KB, parts), odds = M.likely(question, list || api.KB, parts), sum = new Map(said.map(h => [h.e, odds.get(h.e) + h.score * .5 + (part && h.e.parts.includes(part) ? .1 : 0)]));
+    let r = find(question, part, list, names); if (r.danger || r.hurt || !norm(question)) return r;
+    const now = M.meant(question); if (now !== question && Math.max(...[...M.likely(now, list || api.KB, names || PARTS)].filter(x => x[0].id).map(x => x[1])) >= .2) { question = now; r = find(question, part, list, names); }
+    const parts = names || PARTS, said = M.said(question, list || api.KB, parts), odds = M.likely(question, list || api.KB, parts), sum = new Map(said.map(h => [h.e, .5 * Math.log(odds.get(h.e) + 1e-4) + h.score + (part && h.e.parts.includes(part) ? .4 : 0)]));
     if (!said.length || odds.none > .5 && said[0].score < .75 || FACT.test(question) && (said[0].score < .75 || M.wordy(question) < 3)) return { ...r, like: said.length ? said[0].score * .3 : 0 };
-    const more = (l, w) => l.forEach((h, i) => sum.set(h.e, (sum.get(h.e) || 0) + w(h, i)));
-    more(r.guess || M.guess(question, list || api.KB, parts, part), h => .03 * h.score); more(r.hits, (h, i) => (r.loose ? .08 : .15) / (i + 1));
+    // What was learned from all the sentences and the closest single sentence decide the order. Single keywords do not: "the battery light" is about
+    // the light. Measured on sentences taken out of the learning first, adding the keywords' order made it worse.
     const rank = [...sum].map(([e, score]) => ({ e, score })).sort((a, b) => b.score - a.score), top = rank[0], like = e => said.find(h => h.e === e).score;
     const near = like(top.e), told = said.find(h => h.e === top.e).told, sure = odds.get(top.e), clear = told >= .5 && (near >= CLEAR && said.every(h => h.e === top.e || h.score <= near - APART) || near >= NEAR && sure >= .7);
     // One word ("leaking"), or a part already picked: the answers that fit it are better than one that happens to be near.
@@ -555,16 +556,16 @@
       const first = r.hits[0].e;
       // The keywords found one answer, but nothing learned from whole sentences supports it: show it among the closest three instead of opening it.
       if (!r.ask && !part && odds.get(first) < DOUBT && like(first) < .6 && M.wordy(question) > 1) { const two = rank.filter(h => h.e !== first).slice(0, 2).map(h => h.e); return { hits: (first === top.e || odds.get(first) >= odds.get(two[0]) ? [first, ...two] : [two[0], first, two[1]]).filter(Boolean).map(e => ({ e, score: r.hits[0].score })), ask: true, loose: true, like: near }; }
-      if (first === top.e || !(near >= .45 && like(first) <= near - .15 || told >= .5 && near >= NEAR && sure > 2 * odds.get(first))) return { ...r, like: near };
+      if (first === top.e || like(first) >= .75 && odds.get(first) > .2 || top.score < sum.get(first) + .1) return { ...r, like: near };
       return { hits: [{ e: top.e, score: r.hits[0].score }, ...r.hits.filter(h => h.e !== top.e)].slice(0, 4), ask: true, like: near };
     }
-    const rest = rank.filter(h => h.score >= top.score * .5), as = l => l.map(h => ({ e: h.e, score: h.score * 10 }));
+    const rest = rank.filter(h => h.score >= top.score - 1.2), as = l => l.map(h => ({ e: h.e, score: 10 * odds.get(h.e) + 5 * like(h.e) }));
     // Two words, such as "brake stuck", can mean several things: only a guess, unless a sentence says exactly that.
     const few = near < .9 && M.wordy(question) < 3 && !r.hits.length;
     if (clear && !few) return { hits: as([top]), ask: false, like: near, told: true };
     if (!few && near >= NEAR && told >= .5) return { hits: as(rest.slice(0, 3)), ask: true, loose: true, like: near };
     // Nothing close enough: what was found before, in the new order.
-    return r.hits.length ? { ...r, like: near, hits: rank.map(h => r.hits.find(x => x.e === h.e)).filter(Boolean).slice(0, 3) } : { hits: [], like: near, guess: r.guess.length || near >= .12 ? as(rank.filter((h, i) => i < 3 || h.score >= top.score * .35).slice(0, 5)) : [] };
+    return r.hits.length ? { ...r, like: near, hits: as(rank.slice(0, 3)) } : { hits: [], like: near, guess: r.guess.length || near >= .12 ? as(rank.filter((h, i) => i < 3 || h.score >= top.score - 1.2).slice(0, 5)) : [] };
   }
   function find(question, part, list, names) {
     const KB = list || api.KB;
