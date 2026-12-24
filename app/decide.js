@@ -11,13 +11,13 @@
     ka6551: ['KitchenAid: KES6551 manual, p. 19', 'https://www.kitchenaid.com/content/dam/global/documents/202409/owners-manual-w11556263-revc.pdf'],
     gaggia: ['Gaggia: warranty booklet', 'https://www.gaggia.com/app/uploads/2023/11/4219-466-00221-WARRANTY-ASSIST.-CENTERS-GAGGIA-V5-Rev-00.pdf'],
     lelit: ['Lelit: US warranty', 'https://lelit.com/en-us/support/warranty'],
-    rocket: ['Rocket: dealers', 'https://rocket-espresso.com/dealers'],
+    rocketshop: ['Rocket: dealers', 'https://rocket-espresso.com/dealers'],
     lm: ['La Marzocco Home: US warranty', 'https://home.lamarzoccousa.com/warranty/'],
-    ph3200: ['Philips: EP3241 data sheet', 'https://www.documents.philips.com/assets/20211008/b2b38fa4a6e1419dbaafadbb008db560.pdf'], ph2200: ['Philips: EP2220 data sheet', 'https://cdn.shopify.com/s/files/1/0080/8727/3524/files/ep2220_14_pss_aenca.pdf'],
+    ph3241: ['Philips: EP3241 data sheet', 'https://www.documents.philips.com/assets/20211008/b2b38fa4a6e1419dbaafadbb008db560.pdf'], ph2200: ['Philips: EP2220 data sheet', 'https://cdn.shopify.com/s/files/1/0080/8727/3524/files/ep2220_14_pss_aenca.pdf'],
     jura: ['Jura: US warranty', 'https://us.jura.com/en/customer-care/terms-conditions/warranty'],
     keurig: ['Keurig: K-Elite guide, p. 6', 'https://m.media-amazon.com/images/I/916mxT1UYVL.pdf'], kmini: ['Keurig: K-Mini guide, p. 22', 'https://m.media-amazon.com/images/I/B1BMG5daFnL.pdf'], kminiplus: ['Keurig: K-Mini Plus guide, p. 5', 'https://m.media-amazon.com/images/I/A1+j4AUPIJL.pdf'], kslim: ['Keurig: K-Slim guide, p. 6', 'https://m.media-amazon.com/images/I/B143uHEv3-L.pdf'], kselect: ['Keurig: K-Select guide, p. 6', 'https://m.media-amazon.com/images/I/A1rhDadKd9L.pdf'], ksupreme: ['Keurig: K-Supreme Plus Smart guide, p. 8', 'https://m.media-amazon.com/images/I/A1L3dAS8qCL.pdf'],
     vertuoplus: ['Nespresso: VertuoPlus manual, p. 25', 'https://assets.breville.com/BNV220/BNV220_IB.pdf'], vertuonext: ['Nespresso: Vertuo Next manual, p. 33', 'https://assets.breville.com/BNV520/US_VERTUO_NEXT_USER_MANUAL.pdf'], essenza: ['Nespresso: Essenza Mini manual, p. 17', 'https://cdn.shopify.com/s/files/1/0099/2251/0926/files/en85b-manual_Home_Outlet_Direct.pdf'],
-    nhtsa: ['NHTSA: recalls', 'https://www.nhtsa.gov/recalls'], cpsc: ['CPSC: recalls', 'https://www.cpsc.gov/Recalls'],
+    nhtsarecalls: ['NHTSA: recalls', 'https://www.nhtsa.gov/recalls'], cpsc: ['CPSC: recalls', 'https://www.cpsc.gov/Recalls'],
     ftc: ['FTC: auto warranties', 'https://www.ftc.gov/news-events/news/press-releases/2011/01/ftc-offers-tips-making-most-your-auto-warranty'],
     epa: ['EPA: electronics recycling', 'https://www.epa.gov/recycle/electronics-donation-and-recycling']
   };
@@ -30,9 +30,9 @@
     KitchenAid: { src: 'ka6403', months: 12, call: MAKER, phone: '1-800-541-6390', alter: 1 },
     Gaggia: { src: 'gaggia', months: 12, call: MAKER, phone: '1-888-389-4123', alter: 1, receipt: 1 },
     Lelit: { src: 'lelit', months: 12, call: MAKER, open: 1, receipt: 1 },
-    Rocket: { src: 'rocket', months: null, call: SELLER },
+    Rocket: { src: 'rocketshop', months: null, call: SELLER },
     'La Marzocco': { src: 'lm', months: 24, call: SELLER, open: 1 },
-    Philips: { src: 'ph3200', months: 24, call: MAKER },
+    Philips: { src: 'ph3241', months: 24, call: MAKER },
     Keurig: { src: 'keurig', months: 12, call: MAKER, phone: '1-866-901-2739', open: 1, receipt: 1, note: ['寄回以前，要先打电话拿退货编号。用非 Keurig 胶囊弄坏的，可能不保。', 'Call for a return number before you send it back. Damage from pods that are not Keurig may not be covered.'] },
     Nespresso: { src: 'vertuoplus', months: 12, call: ['Nespresso', 'Nespresso'], phone: '1-877-964-6299' },
     Jura: { src: 'jura', months: 24, call: MAKER, phone: '1-800-220-5701', open: 1, note: ['做满 6,000 杯，保修也会提前结束。只在美国有效。', 'It ends sooner if the machine reaches 6,000 brews. Valid in the USA only.'] }

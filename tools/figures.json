@@ -1504,28 +1504,28 @@
   "countryman": {
    "oil": {
     "value": "0W-20 meeting BMW Longlife-17 FE+",
-    "src": "mini",
+    "src": "f60om",
     "page": "286",
     "how": "original",
     "checked": "2026-12-23"
    },
    "lug": {
     "value": "101 lb·ft (140 N·m)",
-    "src": "mini",
+    "src": "f60om",
     "page": "278",
     "how": "original",
     "checked": "2026-12-23"
    },
    "key": {
     "value": "CR2032",
-    "src": "mini",
+    "src": "f60om",
     "page": "63",
     "how": "original",
     "checked": "2026-12-23"
    },
    "cool": {
     "value": "the maker's coolant of the same colour, half and half with water",
-    "src": "mini",
+    "src": "f60om",
     "page": "287",
     "how": "original",
     "checked": "2026-12-23"
@@ -1585,10 +1585,10 @@
    },
    "lug": {
     "value": "100 lb·ft (140 N·m)",
-    "src": "q5jump",
-    "page": null,
-    "how": "online",
-    "checked": "2026-12-21"
+    "src": "q5torque",
+    "page": "17",
+    "how": "original",
+    "checked": "2026-12-24"
    },
    "wait": {
     "value": "about 2 minutes",
@@ -1629,10 +1629,10 @@
    },
    "lug": {
     "value": "118 lb·ft (160 N·m)",
-    "src": "cylug",
-    "page": null,
-    "how": "online",
-    "checked": "2026-12-21"
+    "src": "cytorque",
+    "page": "11",
+    "how": "original",
+    "checked": "2026-12-24"
    },
    "wait": {
     "value": "at least 1 minute",
@@ -1654,6 +1654,13 @@
     "page": null,
     "how": "online",
     "checked": "2026-12-21"
+   },
+   "brake": {
+    "value": "Porsche AfterSales brake fluid (part 000.043.210.82). It is a DOT 4 fluid, but Porsche allows only this one in your car",
+    "src": "cybrake",
+    "page": "1",
+    "how": "original",
+    "checked": "2026-12-24"
    }
   },
   "xc60": {

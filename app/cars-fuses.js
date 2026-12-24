@@ -56,7 +56,7 @@
       wiper: ['e', 'F|F27|30', 362], head: ['e', 'L|F61|15; R|F55|15', 363], seat: ['i', 'D|F13|20; P|F03|20', [365, 364]], cluster: ['i', '|F27|5', 365], defrost: ['e', '|F47|30', 362] },
     // These manuals show where the boxes are, but not which fuse is which.
     camry: { box: { e: ['发动机舱的盒子，按住卡扣往上提盖', 'the box in the engine compartment; squeeze its tabs and lift off the cover', 499], i: ['驾驶座仪表台下面的盒子，取下小盖', 'the box under the dash on the driver side; remove the lid', 499] } },
-    rav4: { box: { e: ['发动机舱的盒子，按卡扣松开再往上提盖', 'the box in the engine compartment; push the claws to release it and lift the cover', 427] } },
+    rav4: { box: { e: ['发动机舱的盒子，按卡扣松开再往上提盖', 'the box in the engine compartment; push the claws to release it and lift the cover', 427], i: ['仪表台左侧的盒子，取下小盖', 'the box at the left of the dash; remove the lid', 427] } },
     corolla: { box: { e: ['发动机舱的盒子，按住卡扣往上提盖', 'the box in the engine compartment; squeeze its tabs and lift off the cover', 306], i: ['驾驶座仪表台下面的盒子，取下小盖', 'the box under the dash on the driver side; remove the lid', 307] } },
     lexrx: { box: { e: ['发动机舱的盒子，按住卡扣取下盖', 'the box in the engine compartment; press its catch and take off the cover', 462], i: ['驾驶座那一侧仪表台的盒子，取下小盖', 'the box in the dash on the driver side; remove the lid', 462] } },
     tacoma: { box: { e: ['发动机舱的盒子，按住卡扣往上提盖', 'the box in the engine compartment; squeeze its tabs and lift off the cover', 557], i: ['副驾那一侧仪表台的盒子，取下盖子', 'the box in the dash on the passenger side; remove the cover', 557], r: ['右后座椅下面的盒子', 'the box under the right rear seat', 557] } },

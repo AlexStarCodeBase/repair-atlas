@@ -1,6 +1,6 @@
 // Brand and model data. Specs and steps come from the linked sources, in our own words. null = the sources we read do not say.
 (function (root) {
-  const A = typeof module !== 'undefined' ? require('./kb.js') : root.Atlas, { KB, PARTS, S } = A;
+  const A = typeof module !== 'undefined' ? require('./kb.js') : root.Atlas, PLACES = typeof module !== 'undefined' ? require('./coffee-places.js') : root.CoffeePlaces, { KB, PARTS, S } = A;
   const src = (key, title, url) => { S[key] = [title, url]; return key; };
   const ab = 'https://assets.breville.com/', ws = 'https://www.williams-sonoma.com/netstorage/pdf/', scg = 'https://www.seattlecoffeegear.com/';
   src('BES450', 'Breville: BES450 manual', ab + 'Instruction-Booklets/USCM/BES450_Instruction_Manual.pdf');
@@ -322,6 +322,8 @@
   // General steps reworded or dropped so they never point at something this machine does not have.
   function fit(text, m, L) {
     const zh = L === 0; let t = text;
+    // Where the switch is depends on the machine, and some have none of their own.
+    if (/总开关，确认已打开|the main switch on the back or side/.test(t)) { const w = PLACES.say(m, 'power', L); return zh ? w.text + '确认机器已打开。有的机器待机时屏幕是黑的。' : w.text + ' Make sure the machine is on. Some go dark in standby.'; }
     if (!m.gauge) { if (/能到 9–10 bar|gauge reaches 9–10/.test(t)) return null; t = t.replace('，再看压力表', '，再计时对比').replace(', then watch the gauge', ', then time the shot'); }
     if (m.boilerGauge && /能到 9–10 bar|gauge reaches 9–10/.test(t)) return null;
     if (m.boilerGauge) t = t.replace('，再看压力表', '，再计时对比').replace(', then watch the gauge', ', then time the shot');
