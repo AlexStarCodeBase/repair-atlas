@@ -26,14 +26,14 @@
       list('battery', 'twocars jumpred jumprun jumpoff batttest posts clamps gloves battbrush battwipe battswap'), list('tire', 'flat tgauge tirecheck inflate sealant chock loosen jack swap star spare penny treadbar sidewall dot rotate align nail wheelbent mudwheel flatspot hotwheel windspeed'),
       list('fuel', 'refuel gascap capseal capless fueldoor funnel nozzlestop nozzleslow nozzleturn fuelpump2'), list('body', 'glassin glassout glasswater glasspolish glasspits sheet sensorwipe photocar flatbed doorkey hanger roofload lookunder towport'),
       list('wiper', 'wiperclean wiperfit wiperban wiperup wiperswap armdown wiperdown wiperice'), list('washer', 'washerfill cold noneedle nospill'), list('coolant', 'reserve refill markok mix'), list('airfilter', 'airbox boxwipe boxshut'), list('cabin', 'glove glovefilter'),
-      list(HOOD, 'steamhood standback latch shut lift press lookengine chewed'), list('taillight', 'behind'), list('', 'call note tow record belt recall quotetwo napcoffee lockkey outside'),
+      list(HOOD, 'steamhood standback latch shut lift press lookengine chewed'), list('taillight', 'behind'), list('oil', 'oiladd'), list('key', 'fobstart'), list(['exhaust', 'body'], 'catmark'), list('', 'call note tow record belt recall quotetwo napcoffee lockkey outside'),
       {
         // The black clamp goes to bare metal away from the battery. On the battery itself a spark can set off its gas.
         jumpblack: z => /保险丝盒/.test(z) ? 'fuse' : /正极端子旁/.test(z) ? 'battery' : ['engine', 'body'], fan: z => /压缩机/.test(z) ? 'engine' : ['coolant', 'dash'], grille: ['coolant', 'body'], hotcap: ['coolant', 'hv'], roadside: z => /离开车/.test(z) ? '' : /双闪|熄火|减速|停到|靠边|停车|开得动|空调/.test(z) ? 'dash' : '',
         vent: z => /滤芯/.test(z) ? 'cabin' : 'dash', puddle: z => /冷凝水|关掉空调/.test(z) ? 'body' : undefined, mats: 'body', shake: z => /什么时候/.test(z) ? undefined : 'tire', softbrake: z => /应该是硬/.test(z) ? 'dash' : 'brake', throttle: ['engine', 'dash']
       }),
     coffee: Object.assign(
-      list('panel', 'temp autotriangle podon podpress askoff nolock'), list('tank', 'seat podtank tankwipe tankfilter autofilter'), list('porta', 'dose tamp holes lock basket'), list('grinder', 'hopper burr stone autohopper'), list('brewer', 'brewpull brewrinse autogrease brewin'),
+      list('panel', 'temp autotriangle podon podpress askoff nolock'), list('tank', 'seat podtank tankwipe tankfilter autofilter'), list('porta', 'dose tamp holes lock basket'), list('grinder', 'hopper burr stone autohopper'), list('brewer', 'brewpull brewrinse autogrease brewin'), list(['needle', 'lever'], 'podenter'),
       {
         beans: '', off: z => /拔|通电/.test(z) ? 'power' : 'panel', hold: z => /拔掉插头/.test(z) ? 'power' : 'panel', screen: z => /加满水箱|水箱加满/.test(z) ? 'tank' : 'panel',
         // On lever machines the lever sits on the group head.
