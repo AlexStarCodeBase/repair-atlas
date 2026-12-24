@@ -6,12 +6,12 @@
   "car": 48,
   "guided": 3386,
   "combos": {
-   "mixed": 1475,
-   "general": 1735,
-   "common": 2502,
+   "mixed": 1536,
+   "general": 1674,
+   "common": 2544,
    "model": 176,
    "steps": 508,
-   "none": 664
+   "none": 670
   },
   "records": 378,
   "examples": 45
@@ -1446,7 +1446,7 @@
   "f150/thirsty": "mixed",
   "f150/gascap": "common",
   "f150/hoodopen": "common",
-  "f150/wrongfuel": "general",
+  "f150/wrongfuel": "mixed",
   "f150/lockedin": "common",
   "f150/window": "mixed",
   "f150/doors": "general",
@@ -1519,6 +1519,7 @@
   "f150/revgrind": "common",
   "f150/lens": "common",
   "f150/octane": "common",
+  "f150/e15": "common",
   "f150/oilmuch": "common",
   "f150/turnnoise": "common",
   "f150/winter": "common",
@@ -1564,7 +1565,7 @@
   "silverado/thirsty": "mixed",
   "silverado/gascap": "common",
   "silverado/hoodopen": "common",
-  "silverado/wrongfuel": "general",
+  "silverado/wrongfuel": "mixed",
   "silverado/lockedin": "common",
   "silverado/window": "mixed",
   "silverado/doors": "general",
@@ -1599,7 +1600,7 @@
   "silverado/mice": "common",
   "silverado/paint": "common",
   "silverado/startstop": "mixed",
-  "silverado/smog": "general",
+  "silverado/smog": "mixed",
   "silverado/pumpclick": "general",
   "silverado/wheellock": "common",
   "silverado/gauges": "mixed",
@@ -1637,6 +1638,7 @@
   "silverado/revgrind": "common",
   "silverado/lens": "common",
   "silverado/octane": "common",
+  "silverado/e15": "common",
   "silverado/oilmuch": "common",
   "silverado/turnnoise": "common",
   "silverado/winter": "common",
@@ -1682,7 +1684,7 @@
   "crv/thirsty": "mixed",
   "crv/gascap": "common",
   "crv/hoodopen": "common",
-  "crv/wrongfuel": "general",
+  "crv/wrongfuel": "mixed",
   "crv/lockedin": "common",
   "crv/window": "mixed",
   "crv/doors": "general",
@@ -1717,7 +1719,7 @@
   "crv/mice": "common",
   "crv/paint": "common",
   "crv/startstop": "mixed",
-  "crv/smog": "general",
+  "crv/smog": "mixed",
   "crv/pumpclick": "general",
   "crv/wheellock": "common",
   "crv/gauges": "mixed",
@@ -1755,6 +1757,7 @@
   "crv/revgrind": "common",
   "crv/lens": "common",
   "crv/octane": "common",
+  "crv/e15": "common",
   "crv/oilmuch": "common",
   "crv/turnnoise": "common",
   "crv/winter": "common",
@@ -1800,7 +1803,7 @@
   "ram1500/thirsty": "mixed",
   "ram1500/gascap": "common",
   "ram1500/hoodopen": "common",
-  "ram1500/wrongfuel": "general",
+  "ram1500/wrongfuel": "mixed",
   "ram1500/lockedin": "common",
   "ram1500/window": "mixed",
   "ram1500/doors": "general",
@@ -1835,7 +1838,7 @@
   "ram1500/mice": "common",
   "ram1500/paint": "common",
   "ram1500/startstop": "mixed",
-  "ram1500/smog": "general",
+  "ram1500/smog": "mixed",
   "ram1500/pumpclick": "general",
   "ram1500/wheellock": "common",
   "ram1500/gauges": "mixed",
@@ -1873,6 +1876,7 @@
   "ram1500/revgrind": "common",
   "ram1500/lens": "common",
   "ram1500/octane": "common",
+  "ram1500/e15": "common",
   "ram1500/oilmuch": "common",
   "ram1500/turnnoise": "common",
   "ram1500/winter": "common",
@@ -1991,6 +1995,7 @@
   "modely/revgrind": "common",
   "modely/lens": "common",
   "modely/octane": "none",
+  "modely/e15": "none",
   "modely/oilmuch": "none",
   "modely/turnnoise": "common",
   "modely/winter": "common",
@@ -2036,7 +2041,7 @@
   "camry/thirsty": "mixed",
   "camry/gascap": "common",
   "camry/hoodopen": "common",
-  "camry/wrongfuel": "general",
+  "camry/wrongfuel": "mixed",
   "camry/lockedin": "common",
   "camry/window": "mixed",
   "camry/doors": "mixed",
@@ -2071,7 +2076,7 @@
   "camry/mice": "common",
   "camry/paint": "common",
   "camry/startstop": "general",
-  "camry/smog": "general",
+  "camry/smog": "mixed",
   "camry/pumpclick": "general",
   "camry/wheellock": "common",
   "camry/gauges": "mixed",
@@ -2109,6 +2114,7 @@
   "camry/revgrind": "common",
   "camry/lens": "common",
   "camry/octane": "common",
+  "camry/e15": "common",
   "camry/oilmuch": "common",
   "camry/turnnoise": "common",
   "camry/winter": "common",
@@ -2154,7 +2160,7 @@
   "sierra/thirsty": "mixed",
   "sierra/gascap": "common",
   "sierra/hoodopen": "common",
-  "sierra/wrongfuel": "general",
+  "sierra/wrongfuel": "mixed",
   "sierra/lockedin": "common",
   "sierra/window": "mixed",
   "sierra/doors": "general",
@@ -2189,7 +2195,7 @@
   "sierra/mice": "common",
   "sierra/paint": "common",
   "sierra/startstop": "mixed",
-  "sierra/smog": "general",
+  "sierra/smog": "mixed",
   "sierra/pumpclick": "general",
   "sierra/wheellock": "common",
   "sierra/gauges": "mixed",
@@ -2227,6 +2233,7 @@
   "sierra/revgrind": "common",
   "sierra/lens": "common",
   "sierra/octane": "common",
+  "sierra/e15": "common",
   "sierra/oilmuch": "common",
   "sierra/turnnoise": "common",
   "sierra/winter": "common",
@@ -2272,7 +2279,7 @@
   "rav4/thirsty": "mixed",
   "rav4/gascap": "common",
   "rav4/hoodopen": "common",
-  "rav4/wrongfuel": "general",
+  "rav4/wrongfuel": "mixed",
   "rav4/lockedin": "common",
   "rav4/window": "mixed",
   "rav4/doors": "general",
@@ -2307,7 +2314,7 @@
   "rav4/mice": "common",
   "rav4/paint": "common",
   "rav4/startstop": "mixed",
-  "rav4/smog": "general",
+  "rav4/smog": "mixed",
   "rav4/pumpclick": "general",
   "rav4/wheellock": "common",
   "rav4/gauges": "mixed",
@@ -2345,6 +2352,7 @@
   "rav4/revgrind": "common",
   "rav4/lens": "common",
   "rav4/octane": "common",
+  "rav4/e15": "common",
   "rav4/oilmuch": "common",
   "rav4/turnnoise": "common",
   "rav4/winter": "common",
@@ -2390,7 +2398,7 @@
   "tacoma/thirsty": "mixed",
   "tacoma/gascap": "common",
   "tacoma/hoodopen": "common",
-  "tacoma/wrongfuel": "general",
+  "tacoma/wrongfuel": "mixed",
   "tacoma/lockedin": "common",
   "tacoma/window": "mixed",
   "tacoma/doors": "general",
@@ -2425,7 +2433,7 @@
   "tacoma/mice": "common",
   "tacoma/paint": "common",
   "tacoma/startstop": "mixed",
-  "tacoma/smog": "general",
+  "tacoma/smog": "mixed",
   "tacoma/pumpclick": "general",
   "tacoma/wheellock": "common",
   "tacoma/gauges": "mixed",
@@ -2463,6 +2471,7 @@
   "tacoma/revgrind": "common",
   "tacoma/lens": "common",
   "tacoma/octane": "common",
+  "tacoma/e15": "common",
   "tacoma/oilmuch": "common",
   "tacoma/turnnoise": "common",
   "tacoma/winter": "common",
@@ -2508,7 +2517,7 @@
   "rogue/thirsty": "mixed",
   "rogue/gascap": "common",
   "rogue/hoodopen": "common",
-  "rogue/wrongfuel": "general",
+  "rogue/wrongfuel": "mixed",
   "rogue/lockedin": "common",
   "rogue/window": "mixed",
   "rogue/doors": "mixed",
@@ -2543,7 +2552,7 @@
   "rogue/mice": "common",
   "rogue/paint": "common",
   "rogue/startstop": "mixed",
-  "rogue/smog": "general",
+  "rogue/smog": "mixed",
   "rogue/pumpclick": "general",
   "rogue/wheellock": "common",
   "rogue/gauges": "mixed",
@@ -2581,6 +2590,7 @@
   "rogue/revgrind": "common",
   "rogue/lens": "common",
   "rogue/octane": "common",
+  "rogue/e15": "common",
   "rogue/oilmuch": "common",
   "rogue/turnnoise": "common",
   "rogue/winter": "common",
@@ -2626,7 +2636,7 @@
   "corolla/thirsty": "mixed",
   "corolla/gascap": "common",
   "corolla/hoodopen": "common",
-  "corolla/wrongfuel": "general",
+  "corolla/wrongfuel": "mixed",
   "corolla/lockedin": "common",
   "corolla/window": "mixed",
   "corolla/doors": "general",
@@ -2661,7 +2671,7 @@
   "corolla/mice": "common",
   "corolla/paint": "common",
   "corolla/startstop": "general",
-  "corolla/smog": "general",
+  "corolla/smog": "mixed",
   "corolla/pumpclick": "general",
   "corolla/wheellock": "common",
   "corolla/gauges": "mixed",
@@ -2699,6 +2709,7 @@
   "corolla/revgrind": "common",
   "corolla/lens": "common",
   "corolla/octane": "common",
+  "corolla/e15": "common",
   "corolla/oilmuch": "common",
   "corolla/turnnoise": "common",
   "corolla/winter": "common",
@@ -2744,7 +2755,7 @@
   "civic/thirsty": "mixed",
   "civic/gascap": "common",
   "civic/hoodopen": "common",
-  "civic/wrongfuel": "general",
+  "civic/wrongfuel": "mixed",
   "civic/lockedin": "common",
   "civic/window": "mixed",
   "civic/doors": "general",
@@ -2779,7 +2790,7 @@
   "civic/mice": "common",
   "civic/paint": "common",
   "civic/startstop": "mixed",
-  "civic/smog": "general",
+  "civic/smog": "mixed",
   "civic/pumpclick": "general",
   "civic/wheellock": "common",
   "civic/gauges": "mixed",
@@ -2817,6 +2828,7 @@
   "civic/revgrind": "common",
   "civic/lens": "common",
   "civic/octane": "common",
+  "civic/e15": "common",
   "civic/oilmuch": "common",
   "civic/turnnoise": "common",
   "civic/winter": "common",
@@ -2862,7 +2874,7 @@
   "accord/thirsty": "mixed",
   "accord/gascap": "common",
   "accord/hoodopen": "common",
-  "accord/wrongfuel": "general",
+  "accord/wrongfuel": "mixed",
   "accord/lockedin": "common",
   "accord/window": "mixed",
   "accord/doors": "general",
@@ -2897,7 +2909,7 @@
   "accord/mice": "common",
   "accord/paint": "common",
   "accord/startstop": "mixed",
-  "accord/smog": "general",
+  "accord/smog": "mixed",
   "accord/pumpclick": "general",
   "accord/wheellock": "common",
   "accord/gauges": "mixed",
@@ -2935,6 +2947,7 @@
   "accord/revgrind": "common",
   "accord/lens": "common",
   "accord/octane": "common",
+  "accord/e15": "common",
   "accord/oilmuch": "common",
   "accord/turnnoise": "common",
   "accord/winter": "common",
@@ -2980,7 +2993,7 @@
   "sentra/thirsty": "mixed",
   "sentra/gascap": "common",
   "sentra/hoodopen": "common",
-  "sentra/wrongfuel": "general",
+  "sentra/wrongfuel": "mixed",
   "sentra/lockedin": "common",
   "sentra/window": "mixed",
   "sentra/doors": "general",
@@ -3015,7 +3028,7 @@
   "sentra/mice": "common",
   "sentra/paint": "common",
   "sentra/startstop": "mixed",
-  "sentra/smog": "general",
+  "sentra/smog": "mixed",
   "sentra/pumpclick": "general",
   "sentra/wheellock": "common",
   "sentra/gauges": "mixed",
@@ -3053,6 +3066,7 @@
   "sentra/revgrind": "common",
   "sentra/lens": "common",
   "sentra/octane": "common",
+  "sentra/e15": "common",
   "sentra/oilmuch": "common",
   "sentra/turnnoise": "common",
   "sentra/winter": "common",
@@ -3098,7 +3112,7 @@
   "explorer/thirsty": "mixed",
   "explorer/gascap": "common",
   "explorer/hoodopen": "common",
-  "explorer/wrongfuel": "general",
+  "explorer/wrongfuel": "mixed",
   "explorer/lockedin": "common",
   "explorer/window": "mixed",
   "explorer/doors": "general",
@@ -3171,6 +3185,7 @@
   "explorer/revgrind": "common",
   "explorer/lens": "common",
   "explorer/octane": "common",
+  "explorer/e15": "common",
   "explorer/oilmuch": "common",
   "explorer/turnnoise": "common",
   "explorer/winter": "common",
@@ -3216,7 +3231,7 @@
   "nautilus/thirsty": "mixed",
   "nautilus/gascap": "common",
   "nautilus/hoodopen": "common",
-  "nautilus/wrongfuel": "general",
+  "nautilus/wrongfuel": "mixed",
   "nautilus/lockedin": "common",
   "nautilus/window": "mixed",
   "nautilus/doors": "general",
@@ -3289,6 +3304,7 @@
   "nautilus/revgrind": "common",
   "nautilus/lens": "common",
   "nautilus/octane": "common",
+  "nautilus/e15": "common",
   "nautilus/oilmuch": "common",
   "nautilus/turnnoise": "common",
   "nautilus/winter": "common",
@@ -3334,7 +3350,7 @@
   "grandcherokee/thirsty": "mixed",
   "grandcherokee/gascap": "common",
   "grandcherokee/hoodopen": "common",
-  "grandcherokee/wrongfuel": "general",
+  "grandcherokee/wrongfuel": "mixed",
   "grandcherokee/lockedin": "common",
   "grandcherokee/window": "mixed",
   "grandcherokee/doors": "general",
@@ -3369,7 +3385,7 @@
   "grandcherokee/mice": "common",
   "grandcherokee/paint": "common",
   "grandcherokee/startstop": "mixed",
-  "grandcherokee/smog": "general",
+  "grandcherokee/smog": "mixed",
   "grandcherokee/pumpclick": "general",
   "grandcherokee/wheellock": "common",
   "grandcherokee/gauges": "mixed",
@@ -3407,6 +3423,7 @@
   "grandcherokee/revgrind": "common",
   "grandcherokee/lens": "common",
   "grandcherokee/octane": "common",
+  "grandcherokee/e15": "common",
   "grandcherokee/oilmuch": "common",
   "grandcherokee/turnnoise": "common",
   "grandcherokee/winter": "common",
@@ -3452,7 +3469,7 @@
   "durango/thirsty": "mixed",
   "durango/gascap": "common",
   "durango/hoodopen": "common",
-  "durango/wrongfuel": "general",
+  "durango/wrongfuel": "mixed",
   "durango/lockedin": "common",
   "durango/window": "mixed",
   "durango/doors": "general",
@@ -3487,7 +3504,7 @@
   "durango/mice": "common",
   "durango/paint": "common",
   "durango/startstop": "mixed",
-  "durango/smog": "general",
+  "durango/smog": "mixed",
   "durango/pumpclick": "general",
   "durango/wheellock": "common",
   "durango/gauges": "mixed",
@@ -3525,6 +3542,7 @@
   "durango/revgrind": "common",
   "durango/lens": "common",
   "durango/octane": "common",
+  "durango/e15": "common",
   "durango/oilmuch": "common",
   "durango/turnnoise": "common",
   "durango/winter": "common",
@@ -3570,7 +3588,7 @@
   "pacifica/thirsty": "mixed",
   "pacifica/gascap": "common",
   "pacifica/hoodopen": "common",
-  "pacifica/wrongfuel": "general",
+  "pacifica/wrongfuel": "mixed",
   "pacifica/lockedin": "common",
   "pacifica/window": "mixed",
   "pacifica/doors": "general",
@@ -3605,7 +3623,7 @@
   "pacifica/mice": "common",
   "pacifica/paint": "common",
   "pacifica/startstop": "mixed",
-  "pacifica/smog": "general",
+  "pacifica/smog": "mixed",
   "pacifica/pumpclick": "general",
   "pacifica/wheellock": "common",
   "pacifica/gauges": "mixed",
@@ -3643,6 +3661,7 @@
   "pacifica/revgrind": "common",
   "pacifica/lens": "common",
   "pacifica/octane": "common",
+  "pacifica/e15": "common",
   "pacifica/oilmuch": "common",
   "pacifica/turnnoise": "common",
   "pacifica/winter": "common",
@@ -3688,7 +3707,7 @@
   "xt5/thirsty": "mixed",
   "xt5/gascap": "common",
   "xt5/hoodopen": "common",
-  "xt5/wrongfuel": "general",
+  "xt5/wrongfuel": "mixed",
   "xt5/lockedin": "common",
   "xt5/window": "mixed",
   "xt5/doors": "general",
@@ -3723,7 +3742,7 @@
   "xt5/mice": "common",
   "xt5/paint": "common",
   "xt5/startstop": "mixed",
-  "xt5/smog": "general",
+  "xt5/smog": "mixed",
   "xt5/pumpclick": "general",
   "xt5/wheellock": "common",
   "xt5/gauges": "mixed",
@@ -3761,6 +3780,7 @@
   "xt5/revgrind": "common",
   "xt5/lens": "common",
   "xt5/octane": "common",
+  "xt5/e15": "common",
   "xt5/oilmuch": "common",
   "xt5/turnnoise": "common",
   "xt5/winter": "common",
@@ -3806,7 +3826,7 @@
   "encoregx/thirsty": "mixed",
   "encoregx/gascap": "common",
   "encoregx/hoodopen": "common",
-  "encoregx/wrongfuel": "general",
+  "encoregx/wrongfuel": "mixed",
   "encoregx/lockedin": "common",
   "encoregx/window": "mixed",
   "encoregx/doors": "general",
@@ -3841,7 +3861,7 @@
   "encoregx/mice": "common",
   "encoregx/paint": "common",
   "encoregx/startstop": "mixed",
-  "encoregx/smog": "general",
+  "encoregx/smog": "mixed",
   "encoregx/pumpclick": "general",
   "encoregx/wheellock": "common",
   "encoregx/gauges": "mixed",
@@ -3879,6 +3899,7 @@
   "encoregx/revgrind": "common",
   "encoregx/lens": "common",
   "encoregx/octane": "common",
+  "encoregx/e15": "common",
   "encoregx/oilmuch": "common",
   "encoregx/turnnoise": "common",
   "encoregx/winter": "common",
@@ -3924,7 +3945,7 @@
   "tucson/thirsty": "mixed",
   "tucson/gascap": "common",
   "tucson/hoodopen": "common",
-  "tucson/wrongfuel": "general",
+  "tucson/wrongfuel": "mixed",
   "tucson/lockedin": "common",
   "tucson/window": "mixed",
   "tucson/doors": "mixed",
@@ -3997,6 +4018,7 @@
   "tucson/revgrind": "common",
   "tucson/lens": "common",
   "tucson/octane": "common",
+  "tucson/e15": "common",
   "tucson/oilmuch": "common",
   "tucson/turnnoise": "common",
   "tucson/winter": "common",
@@ -4042,7 +4064,7 @@
   "elantra/thirsty": "mixed",
   "elantra/gascap": "common",
   "elantra/hoodopen": "common",
-  "elantra/wrongfuel": "general",
+  "elantra/wrongfuel": "mixed",
   "elantra/lockedin": "common",
   "elantra/window": "mixed",
   "elantra/doors": "general",
@@ -4115,6 +4137,7 @@
   "elantra/revgrind": "common",
   "elantra/lens": "common",
   "elantra/octane": "common",
+  "elantra/e15": "common",
   "elantra/oilmuch": "common",
   "elantra/turnnoise": "common",
   "elantra/winter": "common",
@@ -4160,7 +4183,7 @@
   "sportage/thirsty": "mixed",
   "sportage/gascap": "common",
   "sportage/hoodopen": "common",
-  "sportage/wrongfuel": "general",
+  "sportage/wrongfuel": "mixed",
   "sportage/lockedin": "common",
   "sportage/window": "mixed",
   "sportage/doors": "general",
@@ -4233,6 +4256,7 @@
   "sportage/revgrind": "common",
   "sportage/lens": "common",
   "sportage/octane": "common",
+  "sportage/e15": "common",
   "sportage/oilmuch": "common",
   "sportage/turnnoise": "common",
   "sportage/winter": "common",
@@ -4278,7 +4302,7 @@
   "gv70/thirsty": "mixed",
   "gv70/gascap": "common",
   "gv70/hoodopen": "common",
-  "gv70/wrongfuel": "general",
+  "gv70/wrongfuel": "mixed",
   "gv70/lockedin": "common",
   "gv70/window": "mixed",
   "gv70/doors": "general",
@@ -4351,6 +4375,7 @@
   "gv70/revgrind": "common",
   "gv70/lens": "common",
   "gv70/octane": "common",
+  "gv70/e15": "common",
   "gv70/oilmuch": "common",
   "gv70/turnnoise": "common",
   "gv70/winter": "common",
@@ -4396,7 +4421,7 @@
   "rx350/thirsty": "mixed",
   "rx350/gascap": "common",
   "rx350/hoodopen": "common",
-  "rx350/wrongfuel": "general",
+  "rx350/wrongfuel": "mixed",
   "rx350/lockedin": "common",
   "rx350/window": "mixed",
   "rx350/doors": "general",
@@ -4431,7 +4456,7 @@
   "rx350/mice": "common",
   "rx350/paint": "common",
   "rx350/startstop": "mixed",
-  "rx350/smog": "general",
+  "rx350/smog": "mixed",
   "rx350/pumpclick": "general",
   "rx350/wheellock": "common",
   "rx350/gauges": "mixed",
@@ -4469,6 +4494,7 @@
   "rx350/revgrind": "common",
   "rx350/lens": "common",
   "rx350/octane": "common",
+  "rx350/e15": "common",
   "rx350/oilmuch": "common",
   "rx350/turnnoise": "common",
   "rx350/winter": "common",
@@ -4514,7 +4540,7 @@
   "mdx/thirsty": "mixed",
   "mdx/gascap": "common",
   "mdx/hoodopen": "common",
-  "mdx/wrongfuel": "general",
+  "mdx/wrongfuel": "mixed",
   "mdx/lockedin": "common",
   "mdx/window": "mixed",
   "mdx/doors": "general",
@@ -4549,7 +4575,7 @@
   "mdx/mice": "common",
   "mdx/paint": "common",
   "mdx/startstop": "mixed",
-  "mdx/smog": "general",
+  "mdx/smog": "mixed",
   "mdx/pumpclick": "general",
   "mdx/wheellock": "common",
   "mdx/gauges": "mixed",
@@ -4587,6 +4613,7 @@
   "mdx/revgrind": "common",
   "mdx/lens": "common",
   "mdx/octane": "common",
+  "mdx/e15": "common",
   "mdx/oilmuch": "common",
   "mdx/turnnoise": "common",
   "mdx/winter": "common",
@@ -4632,7 +4659,7 @@
   "qx60/thirsty": "mixed",
   "qx60/gascap": "common",
   "qx60/hoodopen": "common",
-  "qx60/wrongfuel": "general",
+  "qx60/wrongfuel": "mixed",
   "qx60/lockedin": "common",
   "qx60/window": "mixed",
   "qx60/doors": "general",
@@ -4667,7 +4694,7 @@
   "qx60/mice": "common",
   "qx60/paint": "common",
   "qx60/startstop": "mixed",
-  "qx60/smog": "general",
+  "qx60/smog": "mixed",
   "qx60/pumpclick": "general",
   "qx60/wheellock": "common",
   "qx60/gauges": "mixed",
@@ -4705,6 +4732,7 @@
   "qx60/revgrind": "common",
   "qx60/lens": "common",
   "qx60/octane": "common",
+  "qx60/e15": "common",
   "qx60/oilmuch": "common",
   "qx60/turnnoise": "common",
   "qx60/winter": "common",
@@ -4750,7 +4778,7 @@
   "outlander/thirsty": "mixed",
   "outlander/gascap": "common",
   "outlander/hoodopen": "common",
-  "outlander/wrongfuel": "general",
+  "outlander/wrongfuel": "mixed",
   "outlander/lockedin": "common",
   "outlander/window": "mixed",
   "outlander/doors": "general",
@@ -4785,7 +4813,7 @@
   "outlander/mice": "common",
   "outlander/paint": "common",
   "outlander/startstop": "general",
-  "outlander/smog": "general",
+  "outlander/smog": "mixed",
   "outlander/pumpclick": "general",
   "outlander/wheellock": "common",
   "outlander/gauges": "mixed",
@@ -4823,6 +4851,7 @@
   "outlander/revgrind": "common",
   "outlander/lens": "common",
   "outlander/octane": "common",
+  "outlander/e15": "common",
   "outlander/oilmuch": "common",
   "outlander/turnnoise": "common",
   "outlander/winter": "common",
@@ -4868,7 +4897,7 @@
   "cx5/thirsty": "mixed",
   "cx5/gascap": "common",
   "cx5/hoodopen": "common",
-  "cx5/wrongfuel": "general",
+  "cx5/wrongfuel": "mixed",
   "cx5/lockedin": "common",
   "cx5/window": "mixed",
   "cx5/doors": "general",
@@ -4941,6 +4970,7 @@
   "cx5/revgrind": "common",
   "cx5/lens": "common",
   "cx5/octane": "common",
+  "cx5/e15": "common",
   "cx5/oilmuch": "common",
   "cx5/turnnoise": "common",
   "cx5/winter": "common",
@@ -4986,7 +5016,7 @@
   "outback/thirsty": "mixed",
   "outback/gascap": "common",
   "outback/hoodopen": "common",
-  "outback/wrongfuel": "general",
+  "outback/wrongfuel": "mixed",
   "outback/lockedin": "common",
   "outback/window": "mixed",
   "outback/doors": "general",
@@ -5021,7 +5051,7 @@
   "outback/mice": "common",
   "outback/paint": "common",
   "outback/startstop": "mixed",
-  "outback/smog": "general",
+  "outback/smog": "mixed",
   "outback/pumpclick": "general",
   "outback/wheellock": "common",
   "outback/gauges": "mixed",
@@ -5059,6 +5089,7 @@
   "outback/revgrind": "common",
   "outback/lens": "common",
   "outback/octane": "common",
+  "outback/e15": "common",
   "outback/oilmuch": "common",
   "outback/turnnoise": "common",
   "outback/winter": "common",
@@ -5177,6 +5208,7 @@
   "glc/revgrind": "common",
   "glc/lens": "common",
   "glc/octane": "common",
+  "glc/e15": "common",
   "glc/oilmuch": "common",
   "glc/turnnoise": "common",
   "glc/winter": "common",
@@ -5295,6 +5327,7 @@
   "x3/revgrind": "common",
   "x3/lens": "common",
   "x3/octane": "common",
+  "x3/e15": "common",
   "x3/oilmuch": "common",
   "x3/turnnoise": "common",
   "x3/winter": "common",
@@ -5340,7 +5373,7 @@
   "countryman/thirsty": "mixed",
   "countryman/gascap": "common",
   "countryman/hoodopen": "common",
-  "countryman/wrongfuel": "general",
+  "countryman/wrongfuel": "mixed",
   "countryman/lockedin": "common",
   "countryman/window": "mixed",
   "countryman/doors": "general",
@@ -5413,6 +5446,7 @@
   "countryman/revgrind": "common",
   "countryman/lens": "common",
   "countryman/octane": "common",
+  "countryman/e15": "common",
   "countryman/oilmuch": "common",
   "countryman/turnnoise": "common",
   "countryman/winter": "common",
@@ -5531,6 +5565,7 @@
   "tiguan/revgrind": "common",
   "tiguan/lens": "common",
   "tiguan/octane": "common",
+  "tiguan/e15": "common",
   "tiguan/oilmuch": "common",
   "tiguan/turnnoise": "common",
   "tiguan/winter": "common",
@@ -5649,6 +5684,7 @@
   "q5/revgrind": "common",
   "q5/lens": "common",
   "q5/octane": "common",
+  "q5/e15": "common",
   "q5/oilmuch": "common",
   "q5/turnnoise": "common",
   "q5/winter": "common",
@@ -5767,6 +5803,7 @@
   "cayenne/revgrind": "common",
   "cayenne/lens": "common",
   "cayenne/octane": "common",
+  "cayenne/e15": "common",
   "cayenne/oilmuch": "common",
   "cayenne/turnnoise": "common",
   "cayenne/winter": "common",
@@ -5885,6 +5922,7 @@
   "xc60/revgrind": "common",
   "xc60/lens": "common",
   "xc60/octane": "common",
+  "xc60/e15": "common",
   "xc60/oilmuch": "common",
   "xc60/turnnoise": "common",
   "xc60/winter": "common",
@@ -6003,6 +6041,7 @@
   "defender/revgrind": "common",
   "defender/lens": "common",
   "defender/octane": "common",
+  "defender/e15": "common",
   "defender/oilmuch": "common",
   "defender/turnnoise": "common",
   "defender/winter": "common",
@@ -6121,6 +6160,7 @@
   "r1s/revgrind": "common",
   "r1s/lens": "common",
   "r1s/octane": "none",
+  "r1s/e15": "none",
   "r1s/oilmuch": "none",
   "r1s/turnnoise": "common",
   "r1s/winter": "common",
@@ -6239,6 +6279,7 @@
   "ioniq5/revgrind": "common",
   "ioniq5/lens": "common",
   "ioniq5/octane": "none",
+  "ioniq5/e15": "none",
   "ioniq5/oilmuch": "none",
   "ioniq5/turnnoise": "common",
   "ioniq5/winter": "common",
@@ -6357,6 +6398,7 @@
   "bz4x/revgrind": "common",
   "bz4x/lens": "common",
   "bz4x/octane": "none",
+  "bz4x/e15": "none",
   "bz4x/oilmuch": "none",
   "bz4x/turnnoise": "common",
   "bz4x/winter": "common",
@@ -6475,6 +6517,7 @@
   "mache/revgrind": "common",
   "mache/lens": "common",
   "mache/octane": "none",
+  "mache/e15": "none",
   "mache/oilmuch": "none",
   "mache/turnnoise": "common",
   "mache/winter": "common",
@@ -6593,6 +6636,7 @@
   "prologue/revgrind": "common",
   "prologue/lens": "common",
   "prologue/octane": "none",
+  "prologue/e15": "none",
   "prologue/oilmuch": "none",
   "prologue/turnnoise": "common",
   "prologue/winter": "common",
@@ -6638,7 +6682,7 @@
   "camryh/thirsty": "mixed",
   "camryh/gascap": "common",
   "camryh/hoodopen": "common",
-  "camryh/wrongfuel": "general",
+  "camryh/wrongfuel": "mixed",
   "camryh/lockedin": "common",
   "camryh/window": "mixed",
   "camryh/doors": "general",
@@ -6673,7 +6717,7 @@
   "camryh/mice": "common",
   "camryh/paint": "common",
   "camryh/startstop": "general",
-  "camryh/smog": "general",
+  "camryh/smog": "mixed",
   "camryh/pumpclick": "general",
   "camryh/wheellock": "common",
   "camryh/gauges": "mixed",
@@ -6711,6 +6755,7 @@
   "camryh/revgrind": "common",
   "camryh/lens": "common",
   "camryh/octane": "common",
+  "camryh/e15": "common",
   "camryh/oilmuch": "common",
   "camryh/turnnoise": "common",
   "camryh/winter": "common",
@@ -6756,7 +6801,7 @@
   "prius/thirsty": "mixed",
   "prius/gascap": "common",
   "prius/hoodopen": "common",
-  "prius/wrongfuel": "general",
+  "prius/wrongfuel": "mixed",
   "prius/lockedin": "common",
   "prius/window": "mixed",
   "prius/doors": "general",
@@ -6791,7 +6836,7 @@
   "prius/mice": "common",
   "prius/paint": "common",
   "prius/startstop": "general",
-  "prius/smog": "general",
+  "prius/smog": "mixed",
   "prius/pumpclick": "general",
   "prius/wheellock": "common",
   "prius/gauges": "mixed",
@@ -6829,6 +6874,7 @@
   "prius/revgrind": "common",
   "prius/lens": "common",
   "prius/octane": "common",
+  "prius/e15": "common",
   "prius/oilmuch": "common",
   "prius/turnnoise": "common",
   "prius/winter": "common",
@@ -6874,7 +6920,7 @@
   "accordh/thirsty": "mixed",
   "accordh/gascap": "common",
   "accordh/hoodopen": "common",
-  "accordh/wrongfuel": "general",
+  "accordh/wrongfuel": "mixed",
   "accordh/lockedin": "common",
   "accordh/window": "mixed",
   "accordh/doors": "general",
@@ -6909,7 +6955,7 @@
   "accordh/mice": "common",
   "accordh/paint": "common",
   "accordh/startstop": "general",
-  "accordh/smog": "general",
+  "accordh/smog": "mixed",
   "accordh/pumpclick": "general",
   "accordh/wheellock": "common",
   "accordh/gauges": "mixed",
@@ -6947,6 +6993,7 @@
   "accordh/revgrind": "common",
   "accordh/lens": "common",
   "accordh/octane": "common",
+  "accordh/e15": "common",
   "accordh/oilmuch": "common",
   "accordh/turnnoise": "common",
   "accordh/winter": "common",
@@ -6992,7 +7039,7 @@
   "crvh/thirsty": "mixed",
   "crvh/gascap": "common",
   "crvh/hoodopen": "common",
-  "crvh/wrongfuel": "general",
+  "crvh/wrongfuel": "mixed",
   "crvh/lockedin": "common",
   "crvh/window": "mixed",
   "crvh/doors": "general",
@@ -7027,7 +7074,7 @@
   "crvh/mice": "common",
   "crvh/paint": "common",
   "crvh/startstop": "general",
-  "crvh/smog": "general",
+  "crvh/smog": "mixed",
   "crvh/pumpclick": "general",
   "crvh/wheellock": "common",
   "crvh/gauges": "mixed",
@@ -7065,6 +7112,7 @@
   "crvh/revgrind": "common",
   "crvh/lens": "common",
   "crvh/octane": "common",
+  "crvh/e15": "common",
   "crvh/oilmuch": "common",
   "crvh/turnnoise": "common",
   "crvh/winter": "common",
@@ -11192,8 +11240,8 @@
   "f150/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "silverado/nostart": {
    "questions": 6,
@@ -11486,8 +11534,8 @@
   "silverado/smog": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "silverado/pumpclick": {
    "questions": 5,
@@ -11551,9 +11599,9 @@
   },
   "silverado/wrongfuel": {
    "questions": 4,
-   "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "reasons": 6,
+   "general": 4,
+   "withPage": 2
   },
   "crv/nostart": {
    "questions": 6,
@@ -11838,8 +11886,8 @@
    "withPage": 0
   },
   "crv/smog": {
-   "questions": 4,
-   "reasons": 5,
+   "questions": 5,
+   "reasons": 6,
    "general": 5,
    "withPage": 0
   },
@@ -11906,7 +11954,7 @@
   "crv/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
+   "general": 4,
    "withPage": 0
   },
   "ram1500/nostart": {
@@ -12192,10 +12240,10 @@
    "withPage": 1
   },
   "ram1500/smog": {
-   "questions": 4,
-   "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "questions": 5,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 2
   },
   "ram1500/pumpclick": {
    "questions": 5,
@@ -12260,8 +12308,8 @@
   "ram1500/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "modely/nostart": {
    "questions": 6,
@@ -12806,8 +12854,8 @@
   "camry/smog": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "camry/pumpclick": {
    "questions": 5,
@@ -12872,8 +12920,8 @@
   "camry/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "sierra/nostart": {
    "questions": 6,
@@ -13166,8 +13214,8 @@
   "sierra/smog": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "sierra/pumpclick": {
    "questions": 5,
@@ -13232,8 +13280,8 @@
   "sierra/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "rav4/nostart": {
    "questions": 7,
@@ -13520,8 +13568,8 @@
   "rav4/smog": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "rav4/pumpclick": {
    "questions": 5,
@@ -13586,8 +13634,8 @@
   "rav4/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "tacoma/nostart": {
    "questions": 7,
@@ -13874,8 +13922,8 @@
   "tacoma/smog": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "tacoma/pumpclick": {
    "questions": 5,
@@ -13940,8 +13988,8 @@
   "tacoma/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "rogue/nostart": {
    "questions": 6,
@@ -14232,10 +14280,10 @@
    "withPage": 3
   },
   "rogue/smog": {
-   "questions": 4,
-   "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "questions": 5,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 2
   },
   "rogue/pumpclick": {
    "questions": 5,
@@ -14300,8 +14348,8 @@
   "rogue/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "corolla/nostart": {
    "questions": 7,
@@ -14588,8 +14636,8 @@
   "corolla/smog": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "corolla/pumpclick": {
    "questions": 5,
@@ -14654,8 +14702,8 @@
   "corolla/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "civic/nostart": {
    "questions": 7,
@@ -14946,9 +14994,9 @@
    "withPage": 0
   },
   "civic/smog": {
-   "questions": 4,
-   "reasons": 5,
-   "general": 5,
+   "questions": 5,
+   "reasons": 6,
+   "general": 4,
    "withPage": 0
   },
   "civic/pumpclick": {
@@ -15014,7 +15062,7 @@
   "civic/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
+   "general": 4,
    "withPage": 0
   },
   "accord/nostart": {
@@ -15306,9 +15354,9 @@
    "withPage": 0
   },
   "accord/smog": {
-   "questions": 4,
-   "reasons": 5,
-   "general": 5,
+   "questions": 5,
+   "reasons": 6,
+   "general": 4,
    "withPage": 0
   },
   "accord/pumpclick": {
@@ -15374,7 +15422,7 @@
   "accord/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
+   "general": 4,
    "withPage": 0
   },
   "sentra/nostart": {
@@ -15666,10 +15714,10 @@
    "withPage": 3
   },
   "sentra/smog": {
-   "questions": 4,
-   "reasons": 5,
+   "questions": 5,
+   "reasons": 6,
    "general": 5,
-   "withPage": 0
+   "withPage": 1
   },
   "sentra/pumpclick": {
    "questions": 5,
@@ -15734,8 +15782,8 @@
   "sentra/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "explorer/nostart": {
    "questions": 6,
@@ -16094,8 +16142,8 @@
   "explorer/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "nautilus/nostart": {
    "questions": 6,
@@ -16454,8 +16502,8 @@
   "nautilus/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "grandcherokee/nostart": {
    "questions": 6,
@@ -16746,10 +16794,10 @@
    "withPage": 1
   },
   "grandcherokee/smog": {
-   "questions": 4,
-   "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "questions": 5,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 2
   },
   "grandcherokee/pumpclick": {
    "questions": 5,
@@ -16814,8 +16862,8 @@
   "grandcherokee/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "durango/nostart": {
    "questions": 6,
@@ -17106,10 +17154,10 @@
    "withPage": 1
   },
   "durango/smog": {
-   "questions": 4,
-   "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "questions": 5,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 2
   },
   "durango/pumpclick": {
    "questions": 5,
@@ -17174,8 +17222,8 @@
   "durango/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "pacifica/nostart": {
    "questions": 6,
@@ -17466,10 +17514,10 @@
    "withPage": 1
   },
   "pacifica/smog": {
-   "questions": 4,
-   "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "questions": 5,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 2
   },
   "pacifica/pumpclick": {
    "questions": 5,
@@ -17534,8 +17582,8 @@
   "pacifica/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "xt5/nostart": {
    "questions": 6,
@@ -17828,8 +17876,8 @@
   "xt5/smog": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "xt5/pumpclick": {
    "questions": 5,
@@ -17894,8 +17942,8 @@
   "xt5/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "encoregx/nostart": {
    "questions": 6,
@@ -18188,8 +18236,8 @@
   "encoregx/smog": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "encoregx/pumpclick": {
    "questions": 5,
@@ -18254,8 +18302,8 @@
   "encoregx/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "tucson/nostart": {
    "questions": 5,
@@ -18614,8 +18662,8 @@
   "tucson/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "elantra/nostart": {
    "questions": 5,
@@ -18974,8 +19022,8 @@
   "elantra/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "sportage/nostart": {
    "questions": 5,
@@ -19334,7 +19382,7 @@
   "sportage/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
+   "general": 4,
    "withPage": 0
   },
   "gv70/nostart": {
@@ -19694,8 +19742,8 @@
   "gv70/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "rx350/nostart": {
    "questions": 7,
@@ -19988,8 +20036,8 @@
   "rx350/smog": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "rx350/pumpclick": {
    "questions": 5,
@@ -20054,8 +20102,8 @@
   "rx350/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "mdx/nostart": {
    "questions": 7,
@@ -20346,10 +20394,10 @@
    "withPage": 4
   },
   "mdx/smog": {
-   "questions": 4,
-   "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "questions": 5,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 2
   },
   "mdx/pumpclick": {
    "questions": 5,
@@ -20414,8 +20462,8 @@
   "mdx/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "qx60/nostart": {
    "questions": 6,
@@ -20706,10 +20754,10 @@
    "withPage": 3
   },
   "qx60/smog": {
-   "questions": 4,
-   "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "questions": 5,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 2
   },
   "qx60/pumpclick": {
    "questions": 5,
@@ -20774,8 +20822,8 @@
   "qx60/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "outlander/nostart": {
    "questions": 6,
@@ -21066,10 +21114,10 @@
    "withPage": 0
   },
   "outlander/smog": {
-   "questions": 4,
-   "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "questions": 5,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 2
   },
   "outlander/pumpclick": {
    "questions": 5,
@@ -21134,8 +21182,8 @@
   "outlander/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "cx5/nostart": {
    "questions": 6,
@@ -21494,8 +21542,8 @@
   "cx5/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "outback/nostart": {
    "questions": 6,
@@ -21788,8 +21836,8 @@
   "outback/smog": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "outback/pumpclick": {
    "questions": 5,
@@ -21854,8 +21902,8 @@
   "outback/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "glc/nostart": {
    "questions": 5,
@@ -22934,8 +22982,8 @@
   "countryman/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "tiguan/nostart": {
    "questions": 6,
@@ -26300,8 +26348,8 @@
   "camryh/smog": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "camryh/pumpclick": {
    "questions": 5,
@@ -26366,8 +26414,8 @@
   "camryh/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "prius/nostart": {
    "questions": 6,
@@ -26642,8 +26690,8 @@
   "prius/smog": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "prius/pumpclick": {
    "questions": 5,
@@ -26708,8 +26756,8 @@
   "prius/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "accordh/nostart": {
    "questions": 6,
@@ -26982,10 +27030,10 @@
    "withPage": 0
   },
   "accordh/smog": {
-   "questions": 4,
-   "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "questions": 5,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 2
   },
   "accordh/pumpclick": {
    "questions": 5,
@@ -27050,8 +27098,8 @@
   "accordh/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "crvh/nostart": {
    "questions": 6,
@@ -27324,9 +27372,9 @@
    "withPage": 0
   },
   "crvh/smog": {
-   "questions": 4,
-   "reasons": 5,
-   "general": 5,
+   "questions": 5,
+   "reasons": 6,
+   "general": 4,
    "withPage": 0
   },
   "crvh/pumpclick": {
@@ -27392,7 +27440,7 @@
   "crvh/wrongfuel": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
+   "general": 4,
    "withPage": 0
   }
  },
