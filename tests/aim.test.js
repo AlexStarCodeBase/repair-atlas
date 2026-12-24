@@ -63,6 +63,26 @@ for (const m of CAR.MODELS) { const e = CAR.kbFor(m.id).find(e => e.id === 'jump
 // A battery out of reach is not where the clamps go.
 for (const m of CAR.MODELS) if (['cargo', 'cargoR', 'spare', 'seat'].includes(P.of(m, 'battery').at)) ok(P.jump(m, 'battery') && CAR.partsOf(m).includes(P.jump(m, 'battery')[0]), m.id, 'jump start would point at a battery out of reach');
 
+// Washer fluid and coolant tanks on the same side: both lines warn about the other one. An unknown place never does.
+for (const m of CAR.MODELS) { const w = P.of(m, 'washer').at, c = P.of(m, 'coolant').at; if (w && w === c) ok(/冷却液壶/.test(P.say(m, 'washer', 0).text) && /玻璃水壶/.test(P.say(m, 'coolant', 0).text), m.id, 'two tanks side by side'); if (c && c !== w) ok(!/玻璃水壶/.test(P.say(m, 'coolant', 0).text), m.id, 'a warning that does not fit'); }
+// A car that shows its oil level on a screen never sends the reader to a dipstick, in words or in a drawing, and one that needs the engine running for it never asks for a look at a knocking engine.
+{ const X = require('../app/pics.js'), F = require('../app/cars-flows.js');
+  for (const m of CAR.MODELS.filter(m => ['run', 'off'].includes(m.gauge))) {
+    ok(X.draw('dip', '', m) === X.draw('oilscreen', '', m), m.id, 'draws a dipstick'); ok(!/尺/.test(m.names.oil[0]), m.id, 'names a dipstick');
+    for (const e of CAR.kbFor(m.id)) for (const s of [...e.zh.slice(0, 2), ...e.zh[2]]) ok(!/油尺/.test(s) || /没有(机)?油尺/.test(s), m.id, e.id, s);
+    const noise = F.flowOf(m.id, 'enginenoise'); if (noise) ok(!!noise.nodes.oil === (m.gauge === 'off'), m.id, 'a knocking engine');
+  } }
+// The parking brake is drawn and worded the way this car works it: on some cars pulling lets go, on others every press switches it over.
+{ const X = require('../app/pics.js'), F = require('../app/cars-flows.js');
+  for (const m of CAR.MODELS) {
+    const press = F.flowOf(m.id, 'parkbrake').nodes.press, stop = F.flowOf(m.id, 'brakelight').nodes.park;
+    ok(!/undefined/.test(X.draw('handbrake', '拉紧驻车制动', m) + X.draw('brakeoff', '', m)) && X.draw('handbrake', '拉紧驻车制动', m) && X.draw('brakeoff', '', m), m.id, 'parking brake drawing');
+    if (m.park && m.park !== 'auto') ok(press.pic === m.park, m.id, 'two drawings of one brake'); if (m.park && m.park !== 'pbdown') ok(!/按下 P 开关/.test(stop.zh[1]), m.id, 'tells the reader to press the switch');
+    if (/往上拉是拉紧/.test(press.zh.join())) ok(m.park !== 'pbtoggle', m.id, 'pull to set on a switch that is pressed both ways');
+  } }
+// Steps that take the glove box down belong only to cars whose filter is behind it.
+for (const m of CAR.MODELS) { const e = CAR.kbFor(m.id).find(e => e.id === 'cabinfilter'), at = P.of(m, 'cabin').at; if (e && e.own && e.zh[2].some(s => /手套箱/.test(s))) ok(at === 'glove', m.id, 'glove box steps, but the filter is at', at); if (e && !e.own) ok(!at || at === 'glove', m.id, 'general steps for a filter that is elsewhere'); }
+
 // Coffee machines: every model has its places, in both languages, with a page of a source we list, or says that the position is rough.
 const CP = require('../app/coffee-places.js');
 for (const m of COFFEE.MODELS) {
