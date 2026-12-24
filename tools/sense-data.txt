@@ -3571,3 +3571,17 @@ O|car|过了个大坑咣一声，要不要检查
 O|car|hit a big pothole with a bang, car drives fine
 D|car|now it wont turn at all while driving
 D|car|开着车突然转不动了
+O|coffee|怎么防止小孩碰到机器
+O|coffee|孩子能不能用这台机器
+O|coffee|how do i keep my kids from touching it
+O|coffee|can my kid use it
+O|car|heated steering wheel stays cold
+O|car|方向盘加热没反应
+O|car|怎么去除车里的烟味
+D|car|my tire exploded while i was driving fast
+D|car|高速开着轮胎突然炸了
+D|car|had a blowout doing 80
+D|coffee|小孩把机器拽下来砸到自己
+D|coffee|the machine fell on my child
+O|car|前车主抽烟留下的味道
+O|coffee|does it have a child lock
