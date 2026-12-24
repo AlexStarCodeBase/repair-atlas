@@ -89,7 +89,7 @@
     bz4x: { src: 'tgbz4x', fluid: 'look', hard: 120000, cool: [120000, 12, 50000, 5], brake: 'look', cabin: 30000 }, rx350: { src: 'lgrx', fluid: 'look', hard: 60000, plugs: [40000], cool: [100000, 10, 50000, 5], brake: [60000, 6, 30000, 3], air: 30000, cabin: 10000 },
     civic: mm('civicmm'), accord: mm('accordmm'), crv: mm('crvgmm'), sportage: hy('ksched', [96000], { air: 24000, cabin: 16000, hard: 56000 }),
     q5: { src: 'q5schedule', fluid: 40000, plugs: [40000], brake: [0, 2], air: 60000, cabin: 20000 }, tiguan: { src: 'vwsched', fluid: 80000, plugs: [80000], brake: [0, 3, 0, 2], air: 60000, cabin: 40000 },
-    f150: { src: 'f150sched', fluid: 150000, cool: [200000, 0], brake: [0, 3], air: 30000, cabin: 20000 }, xc60: { src: 'vosched', fluid: 'hard', hard: 50000, brake: [40000, 3] }, modely: { src: 'teslasched', fluid: 'none', brake: [0, 4, 'check'], cabin: [2] },
+    f150: { src: 'f150main', fluid: 150000, plugs: [100000], cool: [200000, 10, 100000, 5], brake: [0, 3], air: 30000, cabin: 20000 }, xc60: { src: 'vosched', fluid: 'hard', hard: 50000, brake: [40000, 3] }, modely: { src: 'teslasched', fluid: 'none', brake: [0, 4, 'check'], cabin: [2] },
     outback: { src: 'outback', cool: [137500, 11] }, glc: { src: 'glc', fluid: 'car' }, countryman: { src: 'f60om', fluid: 'car' },
     cx5: { src: 'cx5', fluid: 'none', plugs: ['涡轮发动机 {a}，其他 {b}', '{a} on the turbo, {b} on the others', 40000, 75000], cool: [120000, 10, 60000, 5] }
   };
@@ -100,7 +100,7 @@
     tgcamry: TG('Camry 2024', 24, 'Camry'), tgcamryh: TG('Camry 2026', 26, 'Camry'), tgrav4: TG('RAV4 2024', 24, 'RAV4'), tgcorolla: TG('Corolla Hatchback 2023', 23, 'CorollaHB'), tgprius: TG('Prius 2024', 24, 'Prius'), tgtacoma: TG('Tacoma 2024', 24, 'Tacoma'), tgbz4x: TG('bZ4X 2024', 24, 'bZ4X'), lgrx: TG('RX 350 2023', 23, 'RX350', 'L'),
     ksched: ['Kia Sportage 2024 manual: Scheduled maintenance', 'https://ownersmanual.kia.com/full_webhelp/NQ5/2024/en_US/topics/t00639.html'], vwsched: ['Volkswagen: 2022 maintenance schedule, all gasoline models (NHTSA)', 'https://static.nhtsa.gov/odi/tsbs/2021/MC-10199495-0001.pdf'],
     vosched: ['Volvo: Factory maintenance schedule 2020/2021', 'https://www.volvocars.com/images/cs/v3/assets/bltccbab8edae0354cd/blt69f9c7b68d8fc5da/6846f0068fb0326a6e553940/2020-2021_FSM_Maintenance_Form_ICE-updated.pdf?branch=prod_alias'], teslasched: ['Tesla: Model Y service intervals', 'https://service.tesla.com/docs/Public/diy/modely/en_us/GUID-A84FDD77-7A8C-42F6-9385-E3F9CEE245A4.html'],
-    f150sched: ['Astro Ford (dealer): 2024 F-150 maintenance schedule', 'https://www.astroford.com/service/2024-ford-f-150-maintenance-schedule.htm']
+    f150main: ['Ford F-150 2024 manual: Scheduled maintenance', 'https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2426200&Uid=G2426199&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1450382&userMarket=USA&vFilteringEnabled=False&variantid=9537']
   });
   const HARD = ['经常拖重物、跑很多短途或很烂的路，另看手册里“严苛使用”那张表。', 'If you tow, make many short trips or drive rough roads, use the "severe" table in the manual instead.'];
   function due(m) {

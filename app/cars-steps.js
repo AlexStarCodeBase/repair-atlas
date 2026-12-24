@@ -20,6 +20,7 @@
     rogue: teach('2-88', '关好车门，通电。拉住开关升到关严，松手，再拉住 5 秒。按住降到底，松手，再按住 5 秒。最后升到关严。', 'Shut the door and turn the power on. Hold the switch up until shut, let go, then hold it up for 5 seconds. Hold it down until fully open, let go, then hold it down for 5 seconds. Last, close the window.'),
     cx5: teach('3-38', '通电，先确认驾驶座的车窗锁没按下。把窗降到底。拉住开关升到关严，再多拉 2 秒。', 'Turn the power on and check that the window lock on the driver door is off. Lower the window fully. Hold the switch up until shut plus 2 seconds.'),
     outback: teach(141, '关好车门，通电。降到底，再按住 1 秒。升到关严，再拉住 1 秒。', 'Shut the door and turn the power on. Lower the window fully and hold the switch down 1 second. Raise it until shut and hold the switch up 1 second.'),
+    xc60: teach(['vowin'], '先把窗升到关严。再用手动档位，把开关往关窗方向拨三次。', 'Shut the window fully first. Then move the switch toward closed three times, only as far as the manual (first) step.'),
     f60om: teach(81, '停稳，发动机开着。先把窗降到底。把开关拉到有阻力的位置，一直拉住。窗关上约 15 秒后会自己开关一两次，那时再松手。', 'Stand still with the engine running. Open the window fully. Pull the switch to the point where it resists and keep holding. About 15 seconds after it shuts, the window opens and closes by itself once or twice. Then let go.'),
     rivian: teach(448, '先在中控屏关掉车窗锁。把窗降到底，再按住 5 秒。升到关严，再拉住 5 秒。', 'Switch the window lock off on the center screen first. Lower the window fully and hold the switch down 5 more seconds. Raise it until shut and hold it up 5 more seconds.')
   };

@@ -9,6 +9,7 @@ const A = require('../app/pod-models.js'), C = require('../app/cars-models.js');
 const D = require('../app/decide.js').S; for (const k in D) { const o = A.S[k] || C.S[k]; assert(!o || o[1] === D[k][1], k + ' stands for two sources'); }
 // A source that the page itself names has to exist, or the page does not open at all.
 for (const m of require('fs').readFileSync(require('path').join(__dirname, '../app/app.js'), 'utf8').matchAll(/\.S\.(\w+)/g)) assert(A.S[m[1]] || C.S[m[1]], 'app.js names a source that is gone: ' + m[1]);
+for (const m of require('fs').readFileSync(require('path').join(__dirname, '../app/decide-view.js'), 'utf8').matchAll(/\[t\.\w+, '(\w+)'\]|cite\('(\w+)'\)|K\.S\[[^\]]*\? '(\w+)' : '(\w+)'\]/g)) for (const k of m.slice(1).filter(Boolean)) assert(D[k], 'decide-view.js names a source that is gone: ' + k);
 const ids = [...A.MODELS, ...C.MODELS].map(m => m.id); assert.equal(new Set(ids).size, ids.length, 'the same model id twice');
 // The ones that used to pull others along: their manuals are also quoted by general answers, or their name was used twice. All models: node tools/replay.js --all
 for (const id of ['camry', 'tucson', 'accordh', 'countryman', 'mini', 'e8', 'glc', 'modely', 'rogue']) { const r = replay(id, undefined, true); assert(r.gone, id); assert.deepStrictEqual([r.changed, r.known], [[], []], id + ': another model changed, or page logic knows it'); }
