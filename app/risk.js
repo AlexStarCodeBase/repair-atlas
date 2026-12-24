@@ -9,6 +9,8 @@
   function check(question, cat, apis) {
     const named = Object.keys(apis).filter(c => NAMES[c].test(question)), covers = c => apis[c].covers || [];
     const own = apis[cat].risk(question);
+    // A fire is handled one way at an outlet and another way in a car, and both sections see it.
+    if (own && own.kind === 'fire') return { from: named.length === 1 ? named[0] : cat, kind: 'fire' };
     if (own && own.kind) return { from: cat, kind: own.kind };
     const others = Object.keys(apis).filter(c => c !== cat).map(c => ({ c, r: apis[c].risk(question) })).filter(o => o.r && !((o.r.kind === 'wet' || o.r.vague) && !NAMES[o.c].test(question)));   // a wet cord typed among the cars is about the car, and "it won't stop" typed among the coffee machines is not
     // A named emergency, such as failed brakes, comes first wherever it was typed.
