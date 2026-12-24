@@ -279,6 +279,7 @@
     jeepl: cHush(45), durango: cHush(20), ramom: cHush(25), pacifica: either(30, '电瓶断过电再接回，警报响是正常的。', ' It may sound when a disconnected battery is reconnected. That is normal.'),
     sentra: only('2-55'), qx60: only('2-72', '要开驾驶座的门或尾门。', ' It has to be the driver\'s door or the liftgate.'), outlander: only('3-48'),
     elantra: half(177, 30), tucson: half('5-34', 30), gv70: half(184, 30), ioniq5: half('5-34', 30),
+    rivian: hush(317, '用钥匙开锁或锁车，哪一种都能停。', '用手机、钥匙卡或遥控器都行。不管它，30 秒后也会自己停，可是原因没找到，还会再响。', 'Unlock or lock the car with a key. Either one stops it.', 'Phone, key card or fob all work. Left alone it stops after 30 seconds, but it goes off again until the cause is found.'),
     sportage: hush(['kialarm'], REMOTE[0], '还在响时不要启动，这时启动机是锁住的。没停就换遥控器电池再按。', REMOTE[1], 'Do not try to start it while the alarm sounds: the starter is blocked. If the button fails, change the fob battery.'),
     outback: hush(138, '按遥控器上任何一个键。', '遥控器没电，就把它贴近启动按键，把车通电，也会停。', 'Press any button on the fob.', 'With a flat fob, hold it against the start button and switch the power on. That stops it too.'),
     glc: hush(96, '按遥控器的开锁键或锁车键。', '也可以带着钥匙握住门把手外侧，或把钥匙放进车里的置物格再按启动键。', 'Press unlock or lock on the fob.', 'Or grasp the outside door handle with the key on you, or put the key in the storage compartment and press the start button.') };

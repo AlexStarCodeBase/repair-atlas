@@ -6,11 +6,11 @@
   "car": 48,
   "guided": 3387,
   "combos": {
-   "mixed": 1743,
-   "general": 1468,
-   "common": 7200,
+   "mixed": 1747,
+   "general": 1464,
+   "common": 7197,
    "model": 176,
-   "steps": 680,
+   "steps": 683,
    "none": 1037
   },
   "records": 378,
@@ -520,7 +520,7 @@
   "ec260/under": "mixed",
   "ec260/sensor": "mixed",
   "ec260/descale": "steps",
-  "ec260/buttons": "common",
+  "ec260/buttons": "steps",
   "ec260/screen": "common",
   "ec260/warm": "common",
   "ec260/basket": "common",
@@ -757,7 +757,7 @@
   "e24/under": "mixed",
   "e24/sensor": "general",
   "e24/descale": "steps",
-  "e24/buttons": "common",
+  "e24/buttons": "steps",
   "e24/screen": "steps",
   "e24/warm": "steps",
   "e24/basket": "common",
@@ -1073,7 +1073,7 @@
   "bianca/under": "mixed",
   "bianca/sensor": "steps",
   "bianca/descale": "steps",
-  "bianca/buttons": "common",
+  "bianca/buttons": "steps",
   "bianca/screen": "common",
   "bianca/warm": "steps",
   "bianca/basket": "common",
@@ -2357,7 +2357,7 @@
   "f150/mice": "common",
   "f150/paint": "common",
   "f150/startstop": "mixed",
-  "f150/smog": "general",
+  "f150/smog": "mixed",
   "f150/pumpclick": "general",
   "f150/wheellock": "common",
   "f150/gauges": "mixed",
@@ -5283,7 +5283,7 @@
   "explorer/mice": "common",
   "explorer/paint": "common",
   "explorer/startstop": "mixed",
-  "explorer/smog": "general",
+  "explorer/smog": "mixed",
   "explorer/pumpclick": "general",
   "explorer/wheellock": "common",
   "explorer/gauges": "mixed",
@@ -5492,7 +5492,7 @@
   "nautilus/mice": "common",
   "nautilus/paint": "common",
   "nautilus/startstop": "mixed",
-  "nautilus/smog": "general",
+  "nautilus/smog": "mixed",
   "nautilus/pumpclick": "general",
   "nautilus/wheellock": "common",
   "nautilus/gauges": "mixed",
@@ -10489,7 +10489,7 @@
   "r1s/parkbrake": "general",
   "r1s/nofuel": "none",
   "r1s/bump": "general",
-  "r1s/alarm": "general",
+  "r1s/alarm": "mixed",
   "r1s/belt": "mixed",
   "r1s/service": "none",
   "r1s/wiperdead": "general",
@@ -16147,9 +16147,9 @@
   },
   "f150/brakelight": {
    "questions": 4,
-   "reasons": 7,
+   "reasons": 8,
    "general": 2,
-   "withPage": 5
+   "withPage": 6
   },
   "f150/leaks": {
    "questions": 8,
@@ -16370,8 +16370,8 @@
   "f150/smog": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "f150/pumpclick": {
    "questions": 5,
@@ -16507,9 +16507,9 @@
   },
   "silverado/brakelight": {
    "questions": 4,
-   "reasons": 7,
+   "reasons": 8,
    "general": 2,
-   "withPage": 5
+   "withPage": 6
   },
   "silverado/leaks": {
    "questions": 8,
@@ -16730,8 +16730,8 @@
   "silverado/smog": {
    "questions": 4,
    "reasons": 5,
-   "general": 4,
-   "withPage": 1
+   "general": 3,
+   "withPage": 2
   },
   "silverado/pumpclick": {
    "questions": 5,
@@ -16867,7 +16867,7 @@
   },
   "crv/brakelight": {
    "questions": 4,
-   "reasons": 6,
+   "reasons": 7,
    "general": 4,
    "withPage": 0
   },
@@ -17221,9 +17221,9 @@
   },
   "ram1500/brakelight": {
    "questions": 4,
-   "reasons": 7,
+   "reasons": 8,
    "general": 2,
-   "withPage": 5
+   "withPage": 6
   },
   "ram1500/leaks": {
    "questions": 8,
@@ -17839,9 +17839,9 @@
   },
   "camry/brakelight": {
    "questions": 4,
-   "reasons": 6,
+   "reasons": 7,
    "general": 3,
-   "withPage": 3
+   "withPage": 4
   },
   "camry/leaks": {
    "questions": 8,
@@ -18193,9 +18193,9 @@
   },
   "sierra/brakelight": {
    "questions": 4,
-   "reasons": 7,
+   "reasons": 8,
    "general": 2,
-   "withPage": 5
+   "withPage": 6
   },
   "sierra/leaks": {
    "questions": 8,
@@ -18416,8 +18416,8 @@
   "sierra/smog": {
    "questions": 4,
    "reasons": 5,
-   "general": 4,
-   "withPage": 1
+   "general": 3,
+   "withPage": 2
   },
   "sierra/pumpclick": {
    "questions": 5,
@@ -18553,9 +18553,9 @@
   },
   "rav4/brakelight": {
    "questions": 4,
-   "reasons": 6,
+   "reasons": 7,
    "general": 3,
-   "withPage": 3
+   "withPage": 4
   },
   "rav4/leaks": {
    "questions": 8,
@@ -18907,9 +18907,9 @@
   },
   "tacoma/brakelight": {
    "questions": 4,
-   "reasons": 6,
+   "reasons": 7,
    "general": 3,
-   "withPage": 3
+   "withPage": 4
   },
   "tacoma/leaks": {
    "questions": 8,
@@ -19261,9 +19261,9 @@
   },
   "rogue/brakelight": {
    "questions": 4,
-   "reasons": 7,
+   "reasons": 8,
    "general": 2,
-   "withPage": 5
+   "withPage": 6
   },
   "rogue/leaks": {
    "questions": 8,
@@ -19621,9 +19621,9 @@
   },
   "corolla/brakelight": {
    "questions": 4,
-   "reasons": 6,
+   "reasons": 7,
    "general": 3,
-   "withPage": 3
+   "withPage": 4
   },
   "corolla/leaks": {
    "questions": 8,
@@ -19975,7 +19975,7 @@
   },
   "civic/brakelight": {
    "questions": 4,
-   "reasons": 6,
+   "reasons": 7,
    "general": 4,
    "withPage": 0
   },
@@ -20335,7 +20335,7 @@
   },
   "accord/brakelight": {
    "questions": 4,
-   "reasons": 6,
+   "reasons": 7,
    "general": 4,
    "withPage": 0
   },
@@ -21055,9 +21055,9 @@
   },
   "explorer/brakelight": {
    "questions": 4,
-   "reasons": 7,
+   "reasons": 8,
    "general": 2,
-   "withPage": 5
+   "withPage": 6
   },
   "explorer/leaks": {
    "questions": 8,
@@ -21278,8 +21278,8 @@
   "explorer/smog": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "explorer/pumpclick": {
    "questions": 5,
@@ -21415,9 +21415,9 @@
   },
   "nautilus/brakelight": {
    "questions": 4,
-   "reasons": 7,
+   "reasons": 8,
    "general": 3,
-   "withPage": 4
+   "withPage": 5
   },
   "nautilus/leaks": {
    "questions": 8,
@@ -21638,8 +21638,8 @@
   "nautilus/smog": {
    "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "nautilus/pumpclick": {
    "questions": 5,
@@ -21775,9 +21775,9 @@
   },
   "grandcherokee/brakelight": {
    "questions": 4,
-   "reasons": 7,
+   "reasons": 8,
    "general": 2,
-   "withPage": 5
+   "withPage": 6
   },
   "grandcherokee/leaks": {
    "questions": 8,
@@ -22495,9 +22495,9 @@
   },
   "pacifica/brakelight": {
    "questions": 4,
-   "reasons": 7,
+   "reasons": 8,
    "general": 2,
-   "withPage": 5
+   "withPage": 6
   },
   "pacifica/leaks": {
    "questions": 8,
@@ -22855,9 +22855,9 @@
   },
   "xt5/brakelight": {
    "questions": 4,
-   "reasons": 7,
+   "reasons": 8,
    "general": 2,
-   "withPage": 5
+   "withPage": 6
   },
   "xt5/leaks": {
    "questions": 8,
@@ -23078,8 +23078,8 @@
   "xt5/smog": {
    "questions": 4,
    "reasons": 5,
-   "general": 4,
-   "withPage": 1
+   "general": 3,
+   "withPage": 2
   },
   "xt5/pumpclick": {
    "questions": 5,
@@ -23215,9 +23215,9 @@
   },
   "encoregx/brakelight": {
    "questions": 4,
-   "reasons": 7,
+   "reasons": 8,
    "general": 2,
-   "withPage": 5
+   "withPage": 6
   },
   "encoregx/leaks": {
    "questions": 8,
@@ -23438,8 +23438,8 @@
   "encoregx/smog": {
    "questions": 4,
    "reasons": 5,
-   "general": 4,
-   "withPage": 1
+   "general": 3,
+   "withPage": 2
   },
   "encoregx/pumpclick": {
    "questions": 5,
@@ -23575,9 +23575,9 @@
   },
   "tucson/brakelight": {
    "questions": 4,
-   "reasons": 6,
+   "reasons": 7,
    "general": 1,
-   "withPage": 5
+   "withPage": 6
   },
   "tucson/leaks": {
    "questions": 8,
@@ -23935,9 +23935,9 @@
   },
   "elantra/brakelight": {
    "questions": 4,
-   "reasons": 6,
+   "reasons": 7,
    "general": 1,
-   "withPage": 5
+   "withPage": 6
   },
   "elantra/leaks": {
    "questions": 8,
@@ -24295,7 +24295,7 @@
   },
   "sportage/brakelight": {
    "questions": 4,
-   "reasons": 7,
+   "reasons": 8,
    "general": 1,
    "withPage": 0
   },
@@ -24655,9 +24655,9 @@
   },
   "gv70/brakelight": {
    "questions": 4,
-   "reasons": 6,
+   "reasons": 7,
    "general": 1,
-   "withPage": 5
+   "withPage": 6
   },
   "gv70/leaks": {
    "questions": 8,
@@ -25015,9 +25015,9 @@
   },
   "rx350/brakelight": {
    "questions": 4,
-   "reasons": 6,
+   "reasons": 7,
    "general": 3,
-   "withPage": 3
+   "withPage": 4
   },
   "rx350/leaks": {
    "questions": 8,
@@ -25375,9 +25375,9 @@
   },
   "mdx/brakelight": {
    "questions": 4,
-   "reasons": 7,
+   "reasons": 8,
    "general": 2,
-   "withPage": 5
+   "withPage": 6
   },
   "mdx/leaks": {
    "questions": 8,
@@ -25735,9 +25735,9 @@
   },
   "qx60/brakelight": {
    "questions": 4,
-   "reasons": 7,
+   "reasons": 8,
    "general": 3,
-   "withPage": 4
+   "withPage": 5
   },
   "qx60/leaks": {
    "questions": 8,
@@ -26095,9 +26095,9 @@
   },
   "outlander/brakelight": {
    "questions": 4,
-   "reasons": 7,
+   "reasons": 8,
    "general": 2,
-   "withPage": 5
+   "withPage": 6
   },
   "outlander/leaks": {
    "questions": 8,
@@ -26455,9 +26455,9 @@
   },
   "cx5/brakelight": {
    "questions": 4,
-   "reasons": 7,
+   "reasons": 8,
    "general": 1,
-   "withPage": 6
+   "withPage": 7
   },
   "cx5/leaks": {
    "questions": 8,
@@ -27175,9 +27175,9 @@
   },
   "glc/brakelight": {
    "questions": 4,
-   "reasons": 6,
+   "reasons": 7,
    "general": 3,
-   "withPage": 3
+   "withPage": 4
   },
   "glc/leaks": {
    "questions": 8,
@@ -30152,8 +30152,8 @@
   "r1s/alarm": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "r1s/belt": {
    "questions": 6,
@@ -30307,9 +30307,9 @@
   },
   "ioniq5/brakelight": {
    "questions": 4,
-   "reasons": 6,
+   "reasons": 7,
    "general": 1,
-   "withPage": 5
+   "withPage": 6
   },
   "ioniq5/leaks": {
    "questions": 5,
@@ -30565,9 +30565,9 @@
   },
   "bz4x/brakelight": {
    "questions": 4,
-   "reasons": 6,
+   "reasons": 7,
    "general": 3,
-   "withPage": 3
+   "withPage": 4
   },
   "bz4x/leaks": {
    "questions": 5,
@@ -30823,9 +30823,9 @@
   },
   "mache/brakelight": {
    "questions": 4,
-   "reasons": 7,
+   "reasons": 8,
    "general": 3,
-   "withPage": 4
+   "withPage": 5
   },
   "mache/leaks": {
    "questions": 5,
@@ -31081,9 +31081,9 @@
   },
   "prologue/brakelight": {
    "questions": 4,
-   "reasons": 7,
+   "reasons": 8,
    "general": 1,
-   "withPage": 6
+   "withPage": 7
   },
   "prologue/leaks": {
    "questions": 5,
@@ -31345,9 +31345,9 @@
   },
   "camryh/brakelight": {
    "questions": 4,
-   "reasons": 6,
+   "reasons": 7,
    "general": 3,
-   "withPage": 3
+   "withPage": 4
   },
   "camryh/leaks": {
    "questions": 8,
@@ -31687,9 +31687,9 @@
   },
   "prius/brakelight": {
    "questions": 4,
-   "reasons": 6,
+   "reasons": 7,
    "general": 3,
-   "withPage": 3
+   "withPage": 4
   },
   "prius/leaks": {
    "questions": 8,
@@ -32029,9 +32029,9 @@
   },
   "accordh/brakelight": {
    "questions": 4,
-   "reasons": 7,
+   "reasons": 8,
    "general": 2,
-   "withPage": 5
+   "withPage": 6
   },
   "accordh/leaks": {
    "questions": 8,
@@ -32371,7 +32371,7 @@
   },
   "crvh/brakelight": {
    "questions": 4,
-   "reasons": 7,
+   "reasons": 8,
    "general": 3,
    "withPage": 0
   },

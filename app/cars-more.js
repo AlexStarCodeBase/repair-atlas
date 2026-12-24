@@ -238,6 +238,8 @@
   // A sentence added to a step keeps the drawing that step had.
   const extend = (id, step, more) => { const x = step + more; if (!seen.has(id + '|' + x)) seen.set(id + '|' + x, X.pick(step, id, 'car')); return x; };
   const showStep = (id, step, k) => seen.set(id + '|' + step, k);
-  Object.assign(A, { tune, addCar, extend, showStep, MORE: MORE.map(e => e.id) });
+  // A step reworded for one car keeps the drawing of the general step, unless another one is named.
+  const restep = (id, step, now, k) => { if (!seen.has(id + '|' + now)) seen.set(id + '|' + now, k || X.pick(step, id, 'car')); return now; };
+  Object.assign(A, { tune, addCar, extend, showStep, restep, MORE: MORE.map(e => e.id) });
   if (node) module.exports = A;
 })(typeof self !== 'undefined' ? self : this);

@@ -67,10 +67,10 @@
         lid: ask('body', 'record', 'cam.wire', ['开关尾门时，画面会变吗？', '请人看着屏幕，你慢慢开关尾门。', 'Does the picture change when the trunk lid moves?', 'Have someone watch the screen while you move the lid slowly.'],
           [to(yes('会变', 'Yes'), 'hand', '尾门里的线多半断了', 'a wire in the lid that has probably broken'), to(no('不变，一直没有', 'No, always the same'), 'hand', '摄像头、屏幕或接线。告诉维修店画面一直没有，开关尾门也不变', 'the camera, the screen or the wiring. Tell the shop that moving the lid changes nothing'), to(DUNNO, 'hand')])
       }),
-      alarm: () => flow(['body', '一直响', 'It keeps going'], 'stop1', {
-        stop1: act('key', 'alarmoff', 'siren.stop', ['按遥控器的开锁键。没停，再按一次红色喇叭键。停了吗？', '先让它停下来，再找原因。', 'Press unlock on the fob. If it goes on, press the red horn button once. Has it stopped?', 'Stop it first, then look for the reason.'],
+      alarm: o => flow(['body', '一直响', 'It keeps going'], 'stop1', {
+        stop1: act('key', 'alarmoff', 'siren.stop', o.card ? ['用手机、钥匙卡或遥控器开锁。停了吗？', '先让它停下来，再找原因。', 'Unlock the car with your phone, key card or fob. Has it stopped?', 'Stop it first, then look for the reason.'] : ['按遥控器的开锁键。没停，再按一次红色喇叭键。停了吗？', '先让它停下来，再找原因。', 'Press unlock on the fob. If it goes on, press the red horn button once. Has it stopped?', 'Stop it first, then look for the reason.'],
           [to(['quiet', '停了', 'Yes'], 'shut'), to(no('还在响', 'No, still going'), 'start')]),
-        start: act('dash', 'startpress', 'siren.stop', ['用钥匙进车，踩住刹车启动。停了吗？', '遥控器没电，就把它贴近启动按键再按。', 'Get in with the key, hold the brake and start the car. Has it stopped?', 'With a flat fob, hold it against the start button and press.'],
+        start: act('dash', 'startpress', 'siren.stop', o.card ? ['换另一把钥匙进车，踩住刹车挂挡。停了吗？', '手机不行就用钥匙卡。', 'Get in with another key, hold the brake and shift out of Park. Has it stopped?', 'If the phone does not work, use the key card.'] : ['用钥匙进车，踩住刹车启动。停了吗？', '遥控器没电，就把它贴近启动按键再按。', 'Get in with the key, hold the brake and start the car. Has it stopped?', 'With a flat fob, hold it against the start button and press.'],
           [to(['quiet', '停了', 'Yes'], 'shut'), to(no('还在响', 'No, still going'), 'hand', '警报系统或钥匙没被认出来。请经销商或道路救援处理', 'the alarm system, or a key the car does not recognize. Call a dealer or roadside help')]),
         shut: act('body', 'doorshut', 'siren.door', ['把每扇门、后备箱和引擎盖重新关严，再锁车。还会自己响吗？', '没关严的那一个，常会反复触发它。', 'Shut every door, the trunk and the hood again firmly, then lock. Does it still go off?', 'One that is not fully shut often sets it off again and again.'],
           [to(yes('不响了', 'No, it is quiet'), 'solved', '有一扇门或盖子没关严', 'a door or lid that was not fully shut'), to(no('还会自己响', 'Yes, it still does'), 'empty')]),
@@ -94,7 +94,7 @@
           [to(yes('能扣上，也能弹出', 'It latches and releases'), 'solved', '插口里有东西，或带子拧住了', 'something in the buckle or a twisted belt'), to(STILL, 'hand', '安全带的插口坏了。这个座位先不要坐人，请经销商修', 'a failed buckle. Let nobody use that seat and have a dealer repair it')])
       }),
       cruise: o => flow(['dash', '巡航用不了', 'Cruise will not work'], 'lamp', {
-        lamp: ask('dash', 'warnlamp', 'pace.lamp', ['仪表上有故障灯、打滑灯或刹车灯亮着吗？', '停好车再看。', 'Is a check engine, traction or brake light on?', 'Look while parked.'],
+        lamp: ask('dash', 'warnlamp', 'pace.lamp', [o.ev ? '仪表上有故障提示、打滑灯或刹车灯亮着吗？' : '仪表上有故障灯、打滑灯或刹车灯亮着吗？', '停好车再看。', o.ev ? 'Is a fault message, or a traction or brake light, on?' : 'Is a check engine, traction or brake light on?', 'Look while parked.'],
           [to(yes('有', 'Yes'), 'hand', '那盏灯说的问题。先处理它，巡航多半会自己恢复', 'the fault behind that light. Deal with it first, and cruise often comes back by itself'), to(no('都没有', 'No, none'), 'set'), to(DUNNO, 'set')]),
         set: act('dash', 'cruisebtn', 'pace.set', ['挂 D 挡，车速稳定后按巡航总开关，再按 SET。', '车太慢，或踩着刹车时，都设不上。只在安全的路上试。', 'In Drive at a steady speed, press the cruise button, then SET.', 'It will not set if you are too slow or touching the brake. Try only where it is safe.'],
           [to(yes('设上了', 'It holds the speed'), 'solved', '设定的顺序或车速不对', 'the order of the buttons, or too low a speed'), to(STILL, 'rear')]),
@@ -187,7 +187,8 @@
         // Only where the manual says how the light tells it: whether the self-tests are done, before paying for a test.
         ...(o.blink ? { blink: act('dash', 'milonly', 'test.ready', ['打开电源但不启动，看故障灯。过一会儿它闪了吗？', '闪，是自检还没做完。', 'Switch on without starting and watch the check engine light. Does it blink after a while?', 'Blinking means the self-tests are not finished.'],
           [to(no('没闪', 'No'), 'solved', '自检已经做完。启动后故障灯也灭，就可以去检', 'self-tests that are done. If the light also goes out once the engine runs, go and get it tested'), to(yes('闪了', 'Yes'), 'miles'), to(CANNOT(), 'miles')]) } : {}),
-        cap: act('fuel', 'capseal', 'test.cap', ['看油箱盖密封圈有没有裂，再把盖子拧紧，开几天。', '这是最便宜的原因。', 'Check the fuel cap seal for cracks, tighten the cap and drive for a few days.', 'This is the cheapest cause.'],
+        cap: o.nocap ? act('fuel', 'capless', 'test.flap', ['打开加油口，看小挡板边上有没有脏东西、漏斗有没有忘在里面。关严小门，开几天。', '这款车没有油箱盖。', 'Open the fuel door and check the flap for dirt or a funnel left inside. Shut the door firmly and drive for a few days.', 'This car has no fuel cap.'],
+          [to(yes('故障灯灭了', 'The light went out'), 'solved', '加油口没关严。复检前先正常开几天', 'a filler that was not closed properly. Drive normally for some days before the retest'), to(no('还亮着', 'Still on'), 'code')]) : act('fuel', 'capseal', 'test.cap', ['看油箱盖密封圈有没有裂，再把盖子拧紧，开几天。', '这是最便宜的原因。', 'Check the fuel cap seal for cracks, tighten the cap and drive for a few days.', 'This is the cheapest cause.'],
           [to(yes('故障灯灭了', 'The light went out'), 'solved', '油箱盖没拧紧，或密封圈坏了。复检前先正常开几天', 'a loose or worn fuel cap. Drive normally for some days before the retest'), to(no('还亮着', 'Still on'), 'code')]),
         code: act('dash', 'obd', 'test.lamp', o.noport ? ['请维修店读故障码，先修好它，再去复检。', '不要只清除故障码去碰运气，那样会变成“未就绪”。', 'Have a shop read the code and fix that fault before the retest.', 'Do not just clear the code and hope. That turns it into "not ready".'] : ['读故障码，先修好它，再去复检。', '配件店常可以代读。不要只清除故障码去碰运气，那样会变成“未就绪”。', 'Read the code and fix that fault before the retest.', 'Parts stores often read it for you. Do not just clear it and hope. That turns it into "not ready".'],
           [to(['got', '有代码', 'There is a code'], 'hand', '代码指出的那个系统。修好以后再复检', 'the system the code names. Repair it, then retest'), to(CANNOT('还没读', 'Not read yet'), 'hand')]),
