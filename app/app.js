@@ -142,11 +142,12 @@
     return true;
   }
   // The small model (sense.js) only brings the danger choices forward. Without it, or if it fails, the page works by the rules alone.
-  const bare = q => { const p = M.plain(q), t = M.tailpipe(p); return t === p ? q : t; };
-  const sensed = q => { try { return !!window.AtlasSense && window.AtlasSense.wary(bare(q), st.cat); } catch (e) { return false; } };
-  const dangerous = q => { try { return window.AtlasSense && q.trim() ? window.AtlasSense.score(bare(q), st.cat) : 0; } catch (e) { return NaN; } };
+  // settle() = a section's own harmless reading, such as a nose that dips while the car still stops well. Nothing but keys locked in: the child in the sentence is no sign of danger.
+  const bare = q => { const p = M.plain(q), t = M.tailpipe(A().settle ? A().settle(p) : p); return t === p ? q : t; };
+  const sensed = q => { try { return !!window.AtlasSense && !M.keysOnly(q) && window.AtlasSense.wary(bare(q), st.cat); } catch (e) { return false; } };
+  const dangerous = q => { try { return window.AtlasSense && q.trim() && !M.keysOnly(q) ? window.AtlasSense.score(bare(q), st.cat) : 0; } catch (e) { return NaN; } };
   // When it is sure which danger is meant, that warning opens as a guess, and one press sets it aside. Returns what halt() needs, or null.
-  const AID = ['burn', 'poison', 'out', 'bleed', 'shut'], likely = q => { try { const k = window.AtlasSense ? window.AtlasSense.kind(bare(q), st.cat) : null; return !k ? null : k === 'gen' || k === 'wet' && st.cat === 'car' ? [st.cat, null] : k === 'wet' ? ['coffee', k] : AID.includes(k) ? [st.cat, 'aid-' + k] : ['car', k]; } catch (e) { return null; } };
+  const AID = ['burn', 'poison', 'out', 'bleed', 'shut', 'shock', 'eye', 'sink'], likely = q => { try { const k = window.AtlasSense ? window.AtlasSense.kind(bare(q), st.cat) : null; return !k ? null : k === 'gen' || k === 'wet' && st.cat === 'car' ? [st.cat, null] : k === 'wet' ? ['coffee', k] : AID.includes(k) ? [st.cat, 'aid-' + k] : ['car', k]; } catch (e) { return null; } };
   // Danger ends everything else. What was seen so far is kept only as text for a technician, never to carry on from.
   function halt(from, kind) { const log = st.id && inStep() ? { text: record(true), lang: st.lang } : null; stopWeb(); Object.assign(st, { view: 'danger', from, kind, log, like: false, hits: [], alt: null, id: null, wary: false, misfit: null }, fresh()); }
   const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props || {}); n.append(...kids.filter(k => k != null)); return n; };
@@ -322,7 +323,7 @@
     const risky = st.cleared === st.q ? 0 : dangerous(st.q), known = st.hits.length && M.likely(st.q, KB(), A().PARTS).get(KB().find(e => e.id === st.hits[0])) >= .75;
     if ((st.view === 'guess' || st.view === 'choose' && st.loose) && sensed(st.q) && !(known && risky < .2)) st.wary = 'mild';
     // The other way round, a sentence that is almost word for word a known question and scores low opens its answer, with the dangers in one line above it.
-    const odd = M.uneasy(st.q) && !(risky < .03 && known || risky < .2 && !M.uneasy(st.q.replace(WHOM, ' '))), firm = st.view === 'entry' && r.like >= .6 && risky < (odd ? .05 : .5) && M.likely(st.q, KB(), A().PARTS).get(r.hits[0].e) >= .9;
+    const odd = !M.keysOnly(st.q) && M.uneasy(st.q) && !(risky < .03 && known || risky < .2 && !M.uneasy(st.q.replace(WHOM, ' '))), firm = st.view === 'entry' && r.like >= .6 && risky < (odd ? .05 : .5) && M.likely(st.q, KB(), A().PARTS).get(r.hits[0].e) >= .9;
     if (firm && (odd || risky >= .3)) st.untold = true;
     else if (['entry', 'choose', 'guess'].includes(st.view) && (odd || A().unsure && A().unsure(st.q) || risky >= .3)) { st.wary = odd || risky >= .5 || A().unsure && A().unsure(st.q) ? true : 'mild'; if (st.view === 'entry') { st.view = 'choose'; st.hits = st.hits.slice(0, 3); } }
     if (st.view === 'entry') { st.id = st.hits[0]; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } }
