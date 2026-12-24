@@ -525,10 +525,12 @@
   Object.assign(S, ASK.S); KB.push(...ASK.SEMI);
   KB.forEach(e => { e.keys = e.kw.split('|'); });
 
+  // Something is burning with a flame. Nobody should then reach for the plug first, as the general warning says.
+  const FLAME = /(?<!没)着火|起火|失火|火苗|明火|火焰|烧起来|(?<!没)着(起来|了火)|(冒|喷|窜|蹿|有|出)[^，。,.]{0,2}火(?!车|候|力|花|星|灾|警|锅|气|险|烧)|火(在|正)?[^，。,.]{0,3}(窜|蹿|往外|越烧|往上)|\b(flames?|ablaze|on fire|(caught|catch(es|ing)?|catches) (on )?fire|(small|little|big|a|the) fire(?! (extinguisher|alarm|station|department|truck|hazard|risk|safety|engine|wall|pit|place|drill))|burst into)\b/i;
   const M = typeof module !== 'undefined' ? require('./match.js') : root.AtlasMatch;
   // null, or an object when the question describes a danger. Every section has one, and risk.js asks all of them.
   // kind 'wet' = water has reached a plug, outlet or cord. It has its own warning, because pulling a wet plug is the wrong first move.
-  const risk = question => { const q = M.undenied(M.plain(question)).replace(M.SMOKY, ' ').replace(FLAVOUR, ' '); return DANGER.test(q) ? {} : WET.test(q) ? { kind: 'wet' } : null; };
+  const risk = question => { const q = M.undenied(M.plain(question)).replace(M.SMOKY, ' ').replace(FLAVOUR, ' '); return FLAME.test(q) ? { kind: 'fire' } : DANGER.test(q) ? {} : WET.test(q) ? { kind: 'wet' } : null; };
   // Returns {danger} or {hits:[{e,score}], ask}. An empty list means "no basis", and the app must not guess.
   // guess = with no hits, the closest entries. They are never an answer, only a list the app labels as guesses.
   // ask = the words fit more than one answer, or only fit by meaning, so the reader picks instead of being sent to the first one.
@@ -603,6 +605,6 @@
     top.sort((a, b) => b.score - a.score);
     return { hits: top.slice(0, m.broad ? 6 : 4), ask: true, loose: true };
   }
-  const api = { KB, PARTS, S, CHECKED, FLAVOUR, risk, search };
+  const api = { KB, PARTS, S, CHECKED, FLAVOUR, FLAME, risk, search };
   if (typeof module !== 'undefined') module.exports = api; else root.Atlas = api;
 })(typeof self !== 'undefined' ? self : this);
