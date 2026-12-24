@@ -1,0 +1,34 @@
+// One question for when a search is not sure: what kind of trouble is it? The kinds are what people notice first, not which part is to
+// blame, and an answer may stand under more than one. After a kind is picked, only its answers are left, the closest first.
+(function (root) {
+  const KINDS = {
+    car: [
+      ['start', '打不着火、没电或停在半路', 'Will not start, or stopped', 'nostart jump drain stall nofuel key keyturn towcar remotestart wrongfuel sat shift lockedin battclean startstop charging range hvinfo batage evlimit evrain snowstuck blownworth longpark'],
+      ['light', '仪表亮了灯或跳出提示', 'Dash light or message', 'battlight mil oillight tpms brakelight srs overheat coolantlow slip service assist alllights steering codes startstop belt gascap parkbrake gauges screen'],
+      ['drive', '开起来不对劲', 'It drives differently', 'vibration pull floaty weak gearbox steering bump flat thirsty brakelight brakenoise slip stall tread cruise parkbrake brakerust shift turnnoise winter octane snowstuck'],
+      ['noise', '有响声', 'Noise', 'brakenoise enginenoise windnoise beep alarm squeak revgrind bump catgone gearbox pumpclick belt turnnoise shieldrattle'],
+      ['leak', '漏水、漏油、有怪味或冒烟', 'Leak, smell or smoke', 'leaks wetfloor smell exhaustsmoke cabinfilter coolantlow overheat oilcheck foggy mice gascap oilmuch'],
+      ['inside', '车里的东西不好用', 'Something inside is broken', 'acwarm heater cabinfilter window phone camera fuse seatheat glovebox domelight belt garage cruise gauges foggy reardefrost mirror screen'],
+      ['outside', '车灯、玻璃、雨刮、门锁或外观', 'Lights, glass, doors, paint', 'headlight taillight lens wipers wiperdead washer chip glare foggy reardefrost doors doorclose squeak window mirror paint hazards hoodopen catgone lockedin brakerust wheellock gascap parkhit'],
+      ['cost', '保养、轮胎、花钱或买卖', 'Service, tires, cost', 'quote due service e15 newtires patch tread flat usedcar recall smog oilcheck airfilter cabinfilter warmup sat codes wheellock range hvinfo octane oilmuch winter batage parkhit evlife evlimit blownworth outwarranty oilwhich longpark']
+    ],
+    coffee: [
+      ['none', '不出咖啡，或出得不对', 'No coffee, or it flows wrong', 'noflow airlock slow fast channel lowp screen stops cupgrounds wetpuck sensor nogrounds anocoffee aweak abeans awater pnocoffee ppartial poverflow pneedle pwater pstuck pgrounds agrit'],
+      ['taste', '味道、浓淡或温度不对', 'Taste, strength or temperature', 'taste dial lukewarm noheat fast slow water beans basket cupgrounds coolflush warm aweak acold ataste ahopper pweak pcold ptaste pfit pgrounds akind agrit pkind'],
+      ['milk', '蒸汽或奶泡', 'Steam or milk foam', 'steam froth wanddrip milk refill amilk drinks adrinks piced'],
+      ['leak', '漏水、滴水或溅出来', 'Leaking, dripping or spraying', 'gasketleak under groupdrip wanddrip traywater slip channel seal wetpuck aleak awetpucks pleak poverflow spill aspill pspill'],
+      ['power', '没电、亮灯、提示或响声', 'Power, lights, messages or noise', 'nopower trip buttons sensor noise noheat beeps grindnoise airlock apower alights apucks awater anoise abeans aidle arinse ppower plights pnoise pwater pclock pnoclock volts spill avolts aspill pvolts pspill reset areset preset'],
+      ['stuck', '手柄或零件卡住、装不上', 'A handle or part is stuck', 'lock slip seal screen basket astuck abrewer pstuck'],
+      ['care', '清洁、怎么用或买卖', 'Cleaning, how to use it, or buying', 'descale clean store water warm basket beans dial froth usedbuy seal aclean adescale astore aidle aused ahopper abrewer pclean pdescale pstore pidle pused pfit phot pclock pneedle first drinks wash spill volts bugs afirst adrinks awash akind aspill avolts abugs pfirst piced pwash pkind pspill pvolts pbugs reset move support sink areset amove asupport asink preset pmove psupport']
+    ]
+  };
+  const sorts = Object.fromEntries(Object.entries(KINDS).map(([c, l]) => [c, l.map(([key, zh, en, ids]) => ({ key, zh, en, ids: ids.split(' ') }))]));
+  // An answer nobody has given a kind yet stands under the last one, which holds upkeep and general questions, so it can always be reached.
+  const listed = Object.fromEntries(Object.entries(sorts).map(([c, l]) => [c, new Set(l.flatMap(k => k.ids))])), fits = (cat, k, e) => k.ids.includes(e.id) || !e.sub && !listed[cat].has(e.id) && k === sorts[cat][sorts[cat].length - 1];
+  // The kinds that still have something to offer: at least one answer of this machine that is not on the screen already.
+  const kinds = (cat, kb, shown = []) => (sorts[cat] || []).filter(k => kb.some(e => fits(cat, k, e) && !shown.includes(e.id)));
+  // The answers of one kind, best first. score(e) says how well an answer fits the question.
+  const within = (cat, key, kb, score, shown = []) => { const k = (sorts[cat] || []).find(x => x.key === key); return k ? kb.filter(e => fits(cat, k, e) && !shown.includes(e.id)).map(e => [score(e), e.id]).sort((a, b) => b[0] - a[0]).map(x => x[1]) : []; };
+  const api = { sorts, kinds, within };
+  if (typeof module !== 'undefined') module.exports = api; else root.AtlasNarrow = api;
+})(typeof self !== 'undefined' ? self : this);

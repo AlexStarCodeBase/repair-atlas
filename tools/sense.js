@@ -73,7 +73,7 @@ const parts = make(SIZE, IDEAS), words = ['coffee', 'car'].flatMap(cat => API[ca
 // The everyday sentences of the search are ordinary questions too, except those of answers that sit next to a danger.
 const NEAR = ['brakelight', 'overheat', 'oillight', 'leaks', 'smell', 'exhaustsmoke', 'steering', 'parkbrake', 'flat', 'patch', 'wrongfuel', 'slip', 'gasketleak', 'under', 'trip', 'mice', 'wheellock', 'lockedin', 'catgone', 'stall', 'channel', 'steam', 'wanddrip'], SAYS = require(at('app/says.js'));
 const everyday = Object.entries(SAYS).flatMap(([cat, all]) => Object.entries(all).filter(([id]) => !NEAR.includes(id)).flatMap(([, l]) => l.split('|').filter(q => q[0] !== '=').map(q => [cat, q]))).filter(([cat, q]) => !risk.check(q, cat, API));
-const rows = [...read(at('tools/sense-data.txt')).map(x => ({ ...x, y: KINDS.indexOf(kindOf(x)) })).filter(x => x.y >= 0).map(x => [parts(M.plain(x.q), x.cat), x.y, 1]), ...words.map(([cat, q]) => [parts(M.plain(q), cat), 0, .3]), ...everyday.map(([cat, q]) => [parts(M.plain(q), cat), 0, .1])];
+const rows = [...read(at('tools/sense-data.txt')).map(x => ({ ...x, y: KINDS.indexOf(kindOf(x)) })).filter(x => x.y >= 0).map(x => [parts(M.plain(x.q), x.cat), x.y, 1]), ...words.map(([cat, q]) => [parts(M.plain(q), cat), 0, .3]), ...everyday.map(([cat, q]) => [parts(M.plain(q), cat), 0, 120 / everyday.length])];
 let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, w = new Float64Array(SIZE * C), g = new Float64Array(SIZE * C).fill(1e-6), b = Array(C).fill(0);
 // The mean of the last rounds is kept, so that one new sentence does not tip others over a limit.
 const ROUNDS = 24, LAST = 12, mean = new Float64Array(SIZE * C), meanB = Array(C).fill(0);
@@ -90,7 +90,7 @@ fs.writeFileSync(at('app/sense.js'), `// Written by tools/sense.js, do not edit.
 // runs here in the page and sends nothing. The rules in risk.js come first. What the model is sure of is shown as a guess that the reader can wave aside.
 (function (root) {
   // From LIMIT on the page asks about danger first, from SURE on it opens the warning of that kind.
-  const LIMIT = .08, SURE = .6, KINDS = ${JSON.stringify(KINDS)}, B = [${b.map(v => v.toFixed(4))}], STEP = ${(top / 127).toFixed(6)}, SIZE = ${SIZE}, M = typeof module !== 'undefined' ? require('./match.js') : root.AtlasMatch;
+  const LIMIT = .1, SURE = .6, KINDS = ${JSON.stringify(KINDS)}, B = [${b.map(v => v.toFixed(4))}], STEP = ${(top / 127).toFixed(6)}, SIZE = ${SIZE}, M = typeof module !== 'undefined' ? require('./match.js') : root.AtlasMatch;
   const IDEAS = {
 ${Object.entries(IDEAS).map(([k, v]) => `    ${k}: ${v}`).join(',\n')}
   };
