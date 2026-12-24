@@ -169,6 +169,9 @@ window.buildMachine = function (THREE, model) {
   else if (c.ctl === 'lamps') { lamp(-10.6, 29, 1); lamp(-9.2, 29, 0); add(g, box(1.4, 2.2, .7, .2), dark(), -7.2, 29, 4.5); }
   else if (c.ctl === 'switch') for (let i = 0; i < 3; i++) { add(g, box(2.2, 3.4, .7, .3), dark(), -9.8 + i * 3, 28.4, 4.5); lamp(-9.8 + i * 3, 31.4, !i); }
   else if (c.ctl === 'dial') { add(g, cyl(2.2, 2.4, 1.5, 36), dark(), -8, 28.8, 5, H).userData.spot = sw === 'dial' ? 'mains' : ''; add(g, box(.3, 1.8, .2, .05), M(0xf7f1e4), -8, 29.6, 5.85); lamp(-4.6, 29.6, 1); lamp(-4.6, 28, 0); }
+  else if (spot('pad')) { // the very keys this machine has, in their own order (coffee-places.js)
+    let x = -10; for (const k of spot('pad').split(' ')) { const small = k.includes('/'); if (small) x -= .5; k.split('/').forEach((id, i) => { add(g, cyl(small ? .75 : 1.25, small ? .75 : 1.25, .8, 28), M(0xf7f1e4, .1, .4), x, small ? 30.1 - i * 2.4 : 28.6, 4.7, H).userData.key = id; if (!small) lamp(x, 31.2, id === 'one'); }); x += 3; }
+  }
   else for (let i = 0; i < 3; i++) { add(g, cyl(1.05, 1.05, .8, 28), M(0xf7f1e4, .1, .4), -9.6 + i * 3, 28.4, 4.7, H); lamp(-9.6 + i * 3, 30.8, !i); }
   // With the steam knob on the left, the controls stand to the right of it.
   if (left) g.children.slice(held).forEach(o => { o.position.x += 5; });

@@ -117,7 +117,7 @@
 
   // heat: jet | coil | block | single | hx | dual. steam: how steam is started. valve: true = solenoid listed, 'lever' = lever group.
   const M = [
-    { id: 'bes450', brand: 'Breville', name: 'Bambino', code: 'BES450', heat: 'jet', pf: '54 mm', tank: '1.4 L', grinder: 0, gauge: 0, steam: 'button', valve: null, ctl: 'buttons', ready: ['等“1 杯”键的灯亮起来', 'Wait until the 1 CUP button lights up'], steamready: ['等机器热好，“1 杯”键的灯亮着', 'Wait until the machine is hot and the 1 CUP button is lit'], specs: ['BES450', 'brevspec'], home: 1, kb: [
+    { id: 'bes450', brand: 'Breville', name: 'Bambino', code: 'BES450', heat: 'jet', pf: '54 mm', tank: '1.4 L', grinder: 0, gauge: 0, steam: 'button', valve: null, ctl: 'buttons', ready: ['按一下“1 杯”键，等几秒让它热好', 'Press 1 CUP once and give it a few seconds to heat up'], steamready: ['等几秒，让机器热好', 'Give the machine a few seconds to heat up'], specs: ['BES450', 'brevspec'], home: 1, kb: [
       ...flowB('BES450', { descale: ['很久没清洁除垢，就运行一次清洁除垢程序。这台机器两者是同一个程序。', 'If cleaning is overdue, run the clean and descale cycle. On this machine they are one cycle.'] }),
       E('buttons', 'BES450', ['指示灯和按键怎么看', '这台机器用按键灯提示状态。', ['“双杯”键一直闪：提示要清洁和除垢。按任意键可以先取消提示。', '按键灯快速闪 6 下：没检测到水。', '给水箱加水并装紧，再试一次。', '按键完全没反应，拔电等一分钟再开。仍然不行，联系 Breville 客服。']],
         ['What the lights mean', 'This machine uses its button lights to show status.', ['2 CUP keeps flashing: a clean and descale is due. Press any button to dismiss it for now.', 'Lights flash 6 times quickly: no water was detected.', 'Fill the tank, seat it firmly and try again.', 'No response at all: unplug for a minute and try again. If that fails, contact Breville support.']]),
@@ -314,7 +314,7 @@
       if (H.shows(m.id, k, src)) continue;
       m[k] = null; if (m.about) m.about = m.about.map((s, i) => s.split(i ? ', ' : '，').filter(x => !x.includes(value[i])).join(i ? ', ' : '，'));
     }
-    m.specs = H.left(m.specs);
+    const left = H.left(m.specs); if (left.length < m.specs.length) { m.specs0 = m.specs; m.specs = left; }   // specs0: the places in coffee-places.js are tied to the first source
   } };
   A.hold(M); for (const m of M) m.kb = m.kb.filter(e => H.keeps(e, true));
   M.forEach(m => { m.full = m.brand + ' ' + m.name + (m.code && m.code !== m.name && !m.name.includes(m.code) ? ' ' + m.code : ''); });

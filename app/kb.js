@@ -522,7 +522,7 @@
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   // English phrases must begin at a word boundary, so "dead" does not match inside other words.
   const has = (q, k) => /^[\x00-\x7f]+$/.test(k) ? new RegExp('(^|[^a-z0-9])' + esc(k)).test(q) : q.includes(k);
-  Object.assign(S, ASK.S); KB.push(...ASK.SEMI);
+  Object.assign(S, ASK.S); KB.push(...ASK.SEMI); KB.find(e => e.id === 'store').by = ASK.storeBy;
   KB.forEach(e => { e.keys = e.kw.split('|'); });
 
   // Something is burning with a flame. Nobody should then reach for the plug first, as the general warning says.

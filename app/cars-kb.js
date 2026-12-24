@@ -209,7 +209,7 @@
     tire: ['轮胎', 'Tires'], brake: ['刹车', 'Brakes'], battery: ['12V 电瓶', '12 V battery'], engine: ['发动机', 'Engine'], oil: ['机油口与油尺', 'Oil cap and dipstick'], coolant: ['散热器与冷却液', 'Radiator and coolant'],
     airfilter: ['发动机空气滤芯', 'Engine air filter'], cabin: ['空调滤芯', 'Cabin air filter'], fuse: ['保险丝盒', 'Fuse box'], wiper: ['雨刮', 'Wipers'], washer: ['玻璃水', 'Washer fluid'], headlight: ['前大灯', 'Headlights'], taillight: ['尾灯与转向灯', 'Tail and turn lights'],
     dash: ['仪表与中控', 'Dashboard and controls'], key: ['车钥匙', 'Key fob'], exhaust: ['排气管', 'Exhaust'], fuel: ['油箱与加油口', 'Fuel tank and filler'], charge: ['充电口', 'Charge port'], motor: ['驱动电机', 'Drive motors'], hv: ['高压电池', 'High-voltage battery'],
-    hood: ['引擎盖', 'Hood'], body: ['车身', 'Body']
+    hood: ['引擎盖', 'Hood'], body: ['车身', 'Body'], post: ['搭电端子', 'Jump terminals']
   };
   const GAS = ['engine', 'oil', 'coolant', 'airfilter', 'fuse', 'hood', 'exhaust', 'fuel'], EV = ['charge', 'motor', 'hv'];
 
@@ -394,7 +394,10 @@
   // A chewed brake or fuel line does stop the reader.
   const RODENT = /老鼠|耗子|松鼠|\b(mice|mouse|rats?|rodents?|squirrels?|chipmunks?)\b/i, BITE = /咬|啃|\b(chew\w*|ate|eat\w*|gnaw\w*|bit|bitten)\b/i;
   const gnawed = q => !RODENT.test(q) || !BITE.test(q) ? null : /刹车[^，。,.]{0,3}(管|线)|\bbrake (lines?|hoses?|pipes?|wir\w+)\b/i.test(q) ? { kind: 'brake' } : /油管|\b(fuel|gas|gasoline) (lines?|hoses?|pipes?)\b/i.test(q) ? {} : null;
-  const calm = q => calmer(LIVE.test(q) ? q : q.replace(CHEWED, m => /[a-z]/i.test(m) ? 'mice' : '老鼠'));
+  // The nose dips when braking: that is what worn shocks do. The brakes themselves are in doubt only when the same sentence says so.
+  const DIVE = /(?=[^。]*刹)[^，。,.]*(?:车头[^，。,.]{0,4}(?:往下|向下|前倾|下)[点沉栽扎倾]?|点头)[^，。,.]*|\b(?:the )?(?:nose|front(?: end)?|hood)(?: of (?:the|my) car)? (?:dips?|dives?|nose ?dives?|drops?)\b[^.!?]{0,20}\b(?:brak\w*|stop\w*)\b/g, STOPS = /不住|失灵|没反应|没用|软|到底|变长|变远|滑|冲|抖|异响|吱|\b(?:won't|can't|not|soft|spongy|longer|floor|fail\w*|barely|slid\w*|shak\w*)\b/i;
+  const dive = q => STOPS.test(q) ? q : q.replace(DIVE, m => /[a-z]{3}/i.test(m) ? 'worn struts' : '减震器坏了');
+  const calm = q => { q = dive(q); return calmer(LIVE.test(q) ? q : q.replace(CHEWED, m => /[a-z]/i.test(m) ? 'mice' : '老鼠')); };
   // A spark of static from a door handle on a dry day is ordinary. At a charger or a pump it is not.
   const STATIC = q => /充电|充着|加油|汽油|油枪|\b(charg\w*|plug\w*|gas|fuel\w*|pump\w*|wire|cable)\b/i.test(q) ? q : q.replace(/(被|有|起|带|放)?静电[^，。,.]{0,3}(电[到了]?|打[到了]?)?(手|我)?/g, '干燥').replace(/\bstatic( electricity)?( shocks?)?\b|\bshocks? (from|of) static\b/gi, 'dry air');
   // A heated steering wheel that stays cold has nothing to do with steering, and asking how to get an old smoke smell out is no fire.
