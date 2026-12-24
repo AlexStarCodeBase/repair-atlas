@@ -76,7 +76,7 @@
     const key = (x, y, z, r = .75, rx = H, on) => add(g, cyl(r, r, .5, 28), on ? M(0xffc65a, 0, .4, { emissive: 0xffa520, emissiveIntensity: .9 }) : M(0xf7f1e4, .1, .4), x, y, z, rx);
     if (m.kind === 'k') {
       // All controls are on top: a row beside the handle, or on the lid itself.
-      const y = T + 1.9, on = (x, z, r = .8) => add(g, cyl(r, r, .6, 28), M(0xc2351f, 0, .4), x, y + .4, z);
+      const y = T + 1.9, on = (x, z, r = .8) => { add(g, cyl(r, r, .6, 28), M(0xc2351f, 0, .4), x, y + .4, z).userData.spot = 'mains'; };
       if (sw === 'stripR') { add(g, box(3, .7, 12, .3), red(), x1 - 1.6, y - .2, F / 2 - .4); on(x1 - 1.6, 2); for (let i = 0; i < 4; i++) key(x1 - 1.6, y + .3, 4.6 + i * 2.1, .8, 0); }
       else {
         add(g, box(W - 3.4, .7, 9.6, .3), red(), 0, y - .2, 5.8);
@@ -92,7 +92,7 @@
     add(g, box(W - 1.6, 1.8, tl, .6), dark(), 0, 3.4, F / 2 + .8); add(g, box(W - 2.6, .3, tl - 1, .12), steel(), 0, 4.4, F / 2 + .8);
     const slot = M(0x1b1918, 0, .9), ns = Math.floor((W - 4) / 2 / 1.1); for (let i = -ns; i <= ns; i++) add(g, box(.42, .12, tl - 2.4, .05), slot, i * 1.1, 4.58, F / 2 + .8);
     g = part('power', 7, -3, -15); const px = x1 - 2, pz = m.kind === 'v' ? -B - 1 : -B;
-    add(g, box(2.6, 2.2, .9, .3), dark(), px, 4.4, pz - .4); add(g, tube([[px, 4.4, pz - .8], [px + 2.4, 3, pz - 3], [px + 3, .7, pz - 6], [px - 2, .5, pz - 8], [px - 6, .5, pz - 8]], .35), dark()); add(g, box(2.4, 1.6, 2, .3), dark(), px - 7, .9, pz - 8); for (const s of [-.45, .45]) add(g, box(1.2, .2, .4, .05), brass(), px - 8.7, .9, pz - 8 + s);
+    add(g, box(2.6, 2.2, .9, .3), dark(), px, 4.4, pz - .4); add(g, tube([[px, 4.4, pz - .8], [px + 2.4, 3, pz - 3], [px + 3, .7, pz - 6], [px - 2, .5, pz - 8], [px - 6, .5, pz - 8]], .35), dark()); add(g, box(2.4, 1.6, 2, .3), dark(), px - 7, .9, pz - 8).userData.spot = 'plug'; for (const s of [-.45, .45]) add(g, box(1.2, .2, .4, .05), brass(), px - 8.7, .9, pz - 8 + s);
 
     for (const id in parts) if (!keep.includes(id)) { root.remove(parts[id]); delete parts[id]; }
     root.traverse(o => { if (o.isMesh) { let p = o; while (!p.userData.id) p = p.parent; o.userData.part = p.userData.id; o.material.userData = { o: o.material.opacity, t: o.material.transparent, e: o.material.emissive.getHex(), ei: o.material.emissiveIntensity }; } });

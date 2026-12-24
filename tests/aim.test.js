@@ -9,6 +9,39 @@ const flows = [...Object.entries(F.FLOWS), ...Object.entries(F.COMMON).map(([id,
 const SEALED = ['pump', 'boiler', 'solenoid', 'valve', 'board', 'heater', 'thermoblock'], EAR = /听|声|响|嗡|噪|hum|sound|noise/i;
 for (const [key, f] of flows) for (const [k, x] of Object.entries(f.nodes)) if (SEALED.includes(x.part)) ok(EAR.test(x.zh.join('')), key, k, 'points at a sealed part:', x.part);
 
+// The part a step marks is the one its drawing works on (WHERE in aim.js), in every check and in every plain list, on every model.
+const S = require('../app/steps.js'), FU = require('../app/cars-fuses.js').FUSES; let marked = 0;
+for (const [cat, A] of [['coffee', COFFEE], ['car', CAR]]) {
+  for (const [p, w] of Object.entries(Aim.WHERE[cat])) { ok(X.D[p], cat, p, 'a rule for a drawing that does not exist'); if (typeof w !== 'function') ok([].concat(w).every(id => !id || A.PARTS[id]), cat, p, 'a rule for a part that does not exist'); }
+  for (const m of [null, ...A.MODELS]) { const has = A.partsOf(m), id = m ? m.id : '';
+    for (const e of A.kbFor(id)) { const f = F.flowOf(id, e.id, cat), at = id + '/' + e.id;
+      if (f) for (const [k, x] of Object.entries(f.nodes)) { const w = Aim.part(cat, x.pic, x.zh[0], has); if (!w || Aim.off(e.id, k, x) || x.placed) continue; marked++; ok(x.part === w, at, k, 'the drawing', x.pic, 'is about', w, 'but the step marks', x.part, x.zh[0]); }
+      if (!e.info) e.zh[2].forEach((s, i) => {
+        const pic = X.pick(s, e.id, cat) || 'look', w = Aim.step(cat, e, i, pic, m, has, S.part, cat === 'car' ? P.jump : null); marked++;
+        ok(w === null || has.includes(w), at, i, 'marks a part this model does not have', w);
+        // The clamp that must not touch the battery, the menu that is not at the oil cap, the plug that comes first.
+        if (/黑线/.test(s) && e.id === 'jump' && !/正极端子旁/.test(s) && id !== 'modely') ok(w !== 'battery', at, i, 'the black clamp is marked on the battery', s);
+        if (/归零/.test(s) && pic === 'oilreset') ok(w === 'dash', at, i, w, s); if (cat === 'coffee' && pic === 'off' && /拔/.test(s)) ok(['power', null].includes(w), at, i, 'unplug first, but it marks', w, s);
+      });
+    } }
+}
+ok(marked > 20000, 'steps with a marked part', marked);
+// Where a step names one small place inside a part (SPOT in aim.js), this model's drawing has that place, and the step goes to it.
+const CP = require('../app/coffee-places.js'), THREE = require('../app/vendor/three.min.js'), was = global.window, spots = {}; let exact = 0;
+global.window = { CoffeePlaces: CP, CarPlaces: P, Atlas: COFFEE, CarAtlas: CAR, AtlasCars: CAR }; for (const f of ['model', 'auto-model', 'pod-model', 'cars-model']) require('../app/' + f + '.js');
+for (const [cat, A] of [['coffee', COFFEE], ['car', CAR]]) for (const m of [null, ...A.MODELS]) {
+  const { root } = cat === 'car' ? window.buildCar(THREE, m) : window.buildMachine(THREE, m), drawn = new Set(), has = A.partsOf(m), id = m ? m.id : ''; root.traverse(o => { if (o.userData.spot) drawn.add(o.userData.spot); });
+  const check = (pic, zh, part, at) => { const s = Aim.spot(cat, pic, zh, part, m, p => CP.at(m, p)); if (!s) return; exact++; (spots[s] ||= new Set()).add(id); ok(Aim.SPOT[s] && drawn.has(s), at, 'marks', s, 'which is not drawn on this model', zh); };
+  for (const e of A.kbFor(id)) { const f = F.flowOf(id, e.id, cat), at = id + '/' + e.id;
+    if (f) for (const [k, x] of Object.entries(f.nodes)) if (!Aim.off(e.id, k, x)) check(x.pic, x.zh.join(''), x.part, at + '#' + k);
+    if (!e.info && e.id !== 'jump') e.zh[2].forEach((s, i) => { const pic = X.pick(s, e.id, cat) || 'look'; check(pic, s, Aim.step(cat, e, i, pic, m, has, S.part, cat === 'car' ? P.jump : null), at + ' ' + i); }); }
+}
+global.window = was; for (const s in Aim.SPOT) ok(spots[s], s, 'is named but no step goes to it'); ok(exact > 1500, 'steps with an exact place', exact);
+// Something hot, under pressure or live is marked "do not touch" or "do not open yet", never "check now".
+for (const [k, x] of [...flows].flatMap(([key, f]) => Object.entries(f.nodes).map(([k, x]) => [key + '#' + k, x]))) if (['hotcap', 'standback', 'wetplug', 'plugfine'].includes(x.pic)) ok(Aim.care(x.pic, x.zh.join('')) || !/不要|只看/.test(x.zh.join('')), k, 'is marked as something to work on', x.zh.join(''));
+// A fuse is looked for in the box its step names.
+for (const m of CAR.MODELS) for (const e of CAR.kbFor(m.id)) { const f = F.flowOf(m.id, e.id, 'car'); if (f) for (const [k, x] of Object.entries(f.nodes)) if (x.placed) { const s = x.zh[1].replace(/^保险丝：[^。]*。/, ''), inside = /^在(车内|车里|仪表台|手套箱|副驾|驾驶座|中控)/.test(s); ok(inside ? x.part === 'dash' : x.part !== 'dash', m.id, e.id, k, 'names one box and marks another', x.part, x.zh[1]); } }
+
 // Every answer to a question for the eyes has its own drawing, and no two different answers share one.
 let pictured = 0;
 for (const [key, f] of flows) for (const [k, x] of Object.entries(f.nodes)) {
@@ -84,7 +117,6 @@ for (const m of CAR.MODELS) { const w = P.of(m, 'washer').at, c = P.of(m, 'coola
 for (const m of CAR.MODELS) { const e = CAR.kbFor(m.id).find(e => e.id === 'cabinfilter'), at = P.of(m, 'cabin').at; if (e && e.own && e.zh[2].some(s => /手套箱/.test(s))) ok(at === 'glove', m.id, 'glove box steps, but the filter is at', at); if (e && !e.own) ok(!at || at === 'glove', m.id, 'general steps for a filter that is elsewhere'); }
 
 // Coffee machines: every model has its places, in both languages, with a page of a source we list, or says that the position is rough.
-const CP = require('../app/coffee-places.js');
 for (const m of COFFEE.MODELS) {
   ok(CP.P[m.id], m.id, 'no places'); const parts = COFFEE.partsOf(m);
   for (const part of ['tank', 'power', 'knob', 'wand', 'milk', 'gauge']) if (parts.includes(part)) for (const li of [0, 1]) {

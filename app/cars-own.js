@@ -15,6 +15,8 @@
     const off = f.off && (!hit || hit[0] === 'e') ? ['手册要求换大电流的保险丝前先断开电瓶，盖好盒盖再接回；没把握就交给维修店。', ' The manual says to disconnect the battery before changing a high-current fuse and to put the cover back before reconnecting. Leave it to a shop if unsure.'] : ['', ''];
     const more = shop || off[0] ? ['', ''] : f.print ? ['每个孔管什么，印在盒盖背面。', ' What each fuse feeds is printed on the back of the cover.'] : hit ? ['年份和配置不同，先对照盒盖或手册的表。', ' Check the lid or the table in your manual first: years and versions differ.'] : ['', ''];
     n.placed = true; // The step says which box itself, so the page does not name the fuse boxes a second time.
+    // The mark goes to the box the step names: under the hood, by the dash, or at the back of the car. An electric car has no part for the first, so its body is marked.
+    { const at = hit ? hit[0] : Object.keys(f.box)[0]; n.part = at === 'e' ? o.ev ? 'body' : 'fuse' : at === 'r' ? 'body' : 'dash'; }
     // One fuse is named in the action. Several are listed under it, so that the action itself stays short.
     const many = hit && hit[1].includes(';'), name = L => hit && !many ? (L ? ': ' : '：') + all(hit[1], L) : '', list = L => many ? (L ? `Fuses: ${all(hit[1], 1)}. ` : `保险丝：${all(hit[1], 0)}。`) : '';
     n.zh = [`关掉车，查${what[0]}的保险丝${name(0)}。${shop ? '只看断没断。' : '断了就换同样安培数的。'}`, `${list(0)}在${hit ? box[0] : join(0)}。${more[0]}${off[0]}${shop ? '这一个手册要求由维修店更换。' : '换了又断，就不要再换。'}${hv[0]}`];

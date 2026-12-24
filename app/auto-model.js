@@ -49,7 +49,7 @@
 
     // Bean hopper, burrs, and the knob that sets the grind
     g = part('grinder', 0, 13, -3);
-    add(g, box(13, 5.4, 11, 1.2), M(0xd9c9b4, 0, .1, { transparent: true, opacity: .4 }), -3.4, 38.2, -8.4);
+    add(g, box(13, 5.4, 11, 1.2), M(0xd9c9b4, 0, .1, { transparent: true, opacity: .4 }), -3.4, 38.2, -8.4).userData.spot = 'hopper';
     add(g, box(11.4, 3, 9.4, 1), coffee(), -3.4, 37.2, -8.4);
     for (let i = 0; i < 26; i++) { const b = add(g, new THREE.SphereGeometry(.62, 12, 8), coffee(), -8.4 + i * 2.7 % 10, 38.9, -12 + i * 1.9 % 7.4, 0, i, .4); b.scale.set(1, .6, 1.5); }
     add(g, box(13.4, .7, 11.4, .5), dark(), -3.4, 41.3, -8.4);
@@ -97,7 +97,7 @@
     else { for (let i = 0; i < 5; i++) key(-9.2 + i * 3.2, 31.2, 1.1); for (let i = 0; i < 4; i++) lamp((m.dial ? -4 : -9.2) + i * 1.6, 28.2, i === 1); if (sw !== 'last') key(9.6, 30.4, 1.5); }
     if (m.dial) { add(g, cyl(1.7, 1.8, 1.6, 36), dark(), hand * 10.4, 27.9, 10.6, H); add(g, box(.3, 1.4, .2, .05), M(0xf7f1e4), hand * 10.4, 28.3, 11.5); }
     // The power button is red, where this machine has it.
-    const on = (x, y, z, rx) => add(g, cyl(1.15, 1.15, .7, 28), M(0xc2351f, 0, .4), x, y, z, rx);
+    const on = (x, y, z, rx) => { add(g, cyl(1.15, 1.15, .7, 28), M(0xc2351f, 0, .4), x, y, z, rx).userData.spot = 'mains'; };
     if (sw === 'first') on(-9.2, 31.2, face + .1, H); else if (sw === 'last') on(9.6, 32.2, face + .1, H); else if (sw === 'topR') on(9.6, 35.3, 5.6, 0); else if (sw === 'both') on(0, 35.3, 7, 0);
 
     // Coffee spout, sliding up and down on the front
@@ -126,8 +126,8 @@
 
     // Power cord, inlet and switch
     g = part('power', 6, -3, -17);
-    add(g, box(4, 3, 1, .3), dark(), 7, 6, -20); if (m.mains) add(g, box(1.8, 1.6, .5, .15), M(0xc2351f, 0, .4), 6.4, 9, -20);
-    add(g, tube([[7.6, 6, -20.4], [8.4, 4, -22.6], [7.6, .7, -24.4], [3, .5, -25.4], [-2, .5, -24.6]], .4), dark()); add(g, box(2.4, 1.6, 2, .3), dark(), -3, .9, -24.6); for (const s of [-.45, .45]) add(g, box(1.2, .2, .4, .05), brass(), -4.7, .9, -24.6 + s);
+    add(g, box(4, 3, 1, .3), dark(), 7, 6, -20); if (m.mains) add(g, box(1.8, 1.6, .5, .15), M(0xc2351f, 0, .4), 6.4, 9, -20).userData.spot = 'rear';
+    add(g, tube([[7.6, 6, -20.4], [8.4, 4, -22.6], [7.6, .7, -24.4], [3, .5, -25.4], [-2, .5, -24.6]], .4), dark()); add(g, box(2.4, 1.6, 2, .3), dark(), -3, .9, -24.6).userData.spot = 'plug'; for (const s of [-.45, .45]) add(g, box(1.2, .2, .4, .05), brass(), -4.7, .9, -24.6 + s);
 
     // The front wall behind the spout belongs to the housing.
     parts.spout.children.filter(o => o.userData.back).forEach(o => parts.shell.add(o));
