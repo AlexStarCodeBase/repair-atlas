@@ -161,8 +161,8 @@ window.buildCar = function (THREE, spec) {
   // Cabin: dashboard with warning lights, cabin filter behind the glove box, key
   g = part('dash', 0, 15, -2);
   const dz = ws[0] - 1.8, dy = belt - 1.6;
-  // The pedals: the brake on the driver's left, the accelerator to the right of it. A Model Y has no gauges behind the wheel, everything is on its screen.
-  const mark = (name, m) => { m.userData.spot = name; }, gauges = !(spec && spec.id === 'modely');
+  // The pedals: the brake on the driver's left, the accelerator to the right of it. A car with onscreen has no gauges behind the wheel.
+  const mark = (name, m) => { m.userData.spot = name; }, gauges = !(spec && spec.onscreen);
   add(g, box(W * 1.72, 2.6, 2.4, .7), M(0x35383d, 0, .75), 0, dy, dz); if (gauges) mark('gauges', add(g, box(4.4, 1.7, .4, .3), M(0x10151b, 0, .3), 4, dy + 1.5, dz - 1.2));
   for (const [name, x, w, h] of [['brakepedal', 4.5, 1.5, .9], ['gaspedal', 2.7, .7, 1.7]]) { mark(name, add(g, box(w, h, .3, .12), black, x, dy - 4.4, dz - 1.2, .35)); mark(name, add(g, tube([[x, dy - 4.3, dz - 1], [x, dy - 2.6, dz - .3], [x, dy - .8, dz]], .16), steel)); }
   if (gauges) for (const [i, c] of [[0, 0xff5a3c], [1, 0xffb52e], [2, 0xffb52e]]) add(g, cyl(.24, .24, .14, 16), M(c, 0, .4, { emissive: c, emissiveIntensity: .8 }), 2.8 + i * 1.2, dy + 1.5, dz - 1.45, H).userData.spot = 'gauges';

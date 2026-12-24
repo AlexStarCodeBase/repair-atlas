@@ -85,7 +85,7 @@
     if (id !== 'dash') return null;
     if (pic === 'gaspedal') return 'gaspedal'; if (['softpedal', 'softbrake'].includes(pic)) return 'brakepedal';
     if (pic === 'steerkey' || /^(挂 P，|挂 P 停稳。)?(同时)?按住方向盘/.test(zh)) return 'wheel';
-    const gauges = m && m.id === 'modely' ? 'screen' : 'gauges', dials = /仪表(?!台|旁|亮度|或|的保险)/.test(zh), centre = /中控屏|中间的?屏幕/.test(zh);
+    const gauges = m && m.onscreen ? 'screen' : 'gauges', dials = /仪表(?!台|旁|亮度|或|的保险)/.test(zh), centre = /中控屏|中间的?屏幕/.test(zh);
     if (LAMPS.has(pic)) return /灯|表|亮|屏/.test(zh) ? gauges : null;
     return !READ.has(pic) || dials && centre || /仪表或/.test(zh) ? null : centre || gauges === 'screen' && /屏幕/.test(zh) ? 'screen' : dials ? gauges : null;
   }
