@@ -589,6 +589,8 @@
       if (e.id === 'towcar' && m && m.toweye) { const i = zh[2].findIndex(s => /^装车前/.test(s)); zh[2][i] = A.extend(e.id, zh[2][i], m.toweye[0]); en[2][i] += ' ' + m.toweye[1]; used.add('toweye'); }
       const src = H.left(o ? o.src : e.src); used.forEach(k => { const s = srcOf(m, k); if (!src.includes(s)) src.push(s); });
       const r = Object.assign({}, e, o, { zh, en, src, fell: !o && m && m.kb.some(x => x.id === e.id) ? 1 : 0, kw: e.kw && o && o.kw && o.kw !== e.kw ? e.kw + '|' + o.kw : (o && o.kw) || e.kw, own: o ? 1 : 0, filled: used.size + (!o && e.tuned || 0) });
+      // A car sold without a spare: finished means the repaired tire holds, and nobody is warned about a jack that the car does not have.
+      if (e.id === 'flat' && o && /has no spare/.test(o.en[1])) { r.kit = 1; if (!/千斤顶|顶起|升车/.test(o.zh[2].join())) r.jack = 0; }
       r.parts = (o && o.parts || e.parts).filter(p => has.includes(p)); if (!r.parts.length) r.parts = ['dash']; r.keys = r.kw.split('|'); return r;
     };
     for (let e of KB) { e = A.tune(e, m); if (e.id === 'mil' && m && !m.ev) e = milFor(e, m); if (e.id === 'enginenoise' && m && m.gauge === 'run') e = knockFor(e); const o = own.get(e.id); own.delete(e.id); if (!o && !H.keeps(e)) continue; if (e.gas && m && m.ev && !o || e.ev && m && !m.ev) continue; out.push(make(e.gas && m && m.ev ? Object.assign({}, e, { kw: '' }) : e, o)); }

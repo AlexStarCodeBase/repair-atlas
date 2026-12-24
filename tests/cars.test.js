@@ -99,6 +99,7 @@ for (const m of A.MODELS) { n++; const g = id => A.kbFor(m.id).find(e => e.id ==
 // Six models are read from copies without those pages, and say so by pointing at the manual.
 for (const m of A.MODELS) { n++; const f = A.kbFor(m.id).find(e => e.id === 'flat'), en = f.en[2], up = en.findIndex(s => /\bjack only\b|Put the jack/.test(s));
   if (['accordh', 'crvh'].includes(m.id) && (up >= 0 || !/kit/.test(en.join(' ')))) no(m.id, 'flat: this car has no jack');
+  if (/has no spare/.test(f.en[1]) !== !!f.kit || f.kit && (/\bspare is on\b/.test(require('../app/looks.js').right('car', 'flatkit', 1)) || f.jack && !/lift/i.test(en.join(' ')))) no(m.id, 'flat: no spare, but the page talks of one or of a jack');
   const under = en.findIndex(s => /hangs under/.test(s)); if (under >= 0 && up >= 0 && (under >= up || !/before/i.test(en[under]))) no(m.id, 'flat: the spare comes out from under the car before it is raised');
   if (!f.own && up >= 0 && /at a lift point shown in your manual/.test(en[up]) !== ['x3', 'tiguan', 'q5', 'cayenne', 'xc60', 'defender'].includes(m.id)) no(m.id, 'flat: where the jack goes', en[up]); }
 // Models read only from online copies carry the "check your own manual" line; every one of them has its own wheel steps, not just the torque.
