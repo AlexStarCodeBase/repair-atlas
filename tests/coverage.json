@@ -4,13 +4,13 @@
   "auto": 6,
   "pod": 9,
   "car": 48,
-  "guided": 3386,
+  "guided": 3387,
   "combos": {
-   "mixed": 1654,
-   "general": 1556,
+   "mixed": 1743,
+   "general": 1468,
    "common": 7200,
    "model": 176,
-   "steps": 681,
+   "steps": 680,
    "none": 1037
   },
   "records": 378,
@@ -18,10 +18,10 @@
  },
  "combos": {
   "bes450/noflow": "mixed",
-  "bes450/airlock": "general",
+  "bes450/airlock": "mixed",
   "bes450/noise": "mixed",
   "bes450/gasketleak": "mixed",
-  "bes450/slip": "general",
+  "bes450/slip": "mixed",
   "bes450/lock": "general",
   "bes450/fast": "mixed",
   "bes450/slow": "mixed",
@@ -42,9 +42,9 @@
   "bes450/trip": "general",
   "bes450/traywater": "general",
   "bes450/groupdrip": "general",
-  "bes450/wetpuck": "general",
+  "bes450/wetpuck": "mixed",
   "bes450/under": "mixed",
-  "bes450/sensor": "general",
+  "bes450/sensor": "mixed",
   "bes450/descale": "steps",
   "bes450/buttons": "steps",
   "bes450/screen": "steps",
@@ -97,10 +97,10 @@
   "bes450/refill": "none",
   "bes450/coolflush": "none",
   "bes500/noflow": "model",
-  "bes500/airlock": "general",
+  "bes500/airlock": "mixed",
   "bes500/noise": "mixed",
   "bes500/gasketleak": "mixed",
-  "bes500/slip": "general",
+  "bes500/slip": "mixed",
   "bes500/lock": "general",
   "bes500/fast": "mixed",
   "bes500/slow": "mixed",
@@ -121,7 +121,7 @@
   "bes500/trip": "general",
   "bes500/traywater": "general",
   "bes500/groupdrip": "general",
-  "bes500/wetpuck": "general",
+  "bes500/wetpuck": "mixed",
   "bes500/under": "mixed",
   "bes500/sensor": "general",
   "bes500/descale": "steps",
@@ -176,10 +176,10 @@
   "bes500/refill": "none",
   "bes500/coolflush": "none",
   "bes870/noflow": "mixed",
-  "bes870/airlock": "general",
+  "bes870/airlock": "mixed",
   "bes870/noise": "mixed",
   "bes870/gasketleak": "model",
-  "bes870/slip": "general",
+  "bes870/slip": "mixed",
   "bes870/lock": "general",
   "bes870/fast": "mixed",
   "bes870/slow": "mixed",
@@ -200,7 +200,7 @@
   "bes870/trip": "general",
   "bes870/traywater": "steps",
   "bes870/groupdrip": "general",
-  "bes870/wetpuck": "general",
+  "bes870/wetpuck": "mixed",
   "bes870/under": "mixed",
   "bes870/sensor": "general",
   "bes870/descale": "steps",
@@ -255,7 +255,7 @@
   "bes870/refill": "none",
   "bes870/coolflush": "none",
   "bes878/noflow": "mixed",
-  "bes878/airlock": "general",
+  "bes878/airlock": "mixed",
   "bes878/noise": "mixed",
   "bes878/gasketleak": "mixed",
   "bes878/slip": "general",
@@ -279,7 +279,7 @@
   "bes878/trip": "general",
   "bes878/traywater": "general",
   "bes878/groupdrip": "general",
-  "bes878/wetpuck": "general",
+  "bes878/wetpuck": "mixed",
   "bes878/under": "mixed",
   "bes878/sensor": "general",
   "bes878/descale": "steps",
@@ -334,10 +334,10 @@
   "bes878/refill": "none",
   "bes878/coolflush": "none",
   "bes880/noflow": "mixed",
-  "bes880/airlock": "general",
+  "bes880/airlock": "mixed",
   "bes880/noise": "mixed",
   "bes880/gasketleak": "model",
-  "bes880/slip": "general",
+  "bes880/slip": "mixed",
   "bes880/lock": "general",
   "bes880/fast": "mixed",
   "bes880/slow": "mixed",
@@ -356,9 +356,9 @@
   "bes880/lukewarm": "mixed",
   "bes880/nopower": "mixed",
   "bes880/trip": "general",
-  "bes880/traywater": "general",
+  "bes880/traywater": "mixed",
   "bes880/groupdrip": "general",
-  "bes880/wetpuck": "general",
+  "bes880/wetpuck": "mixed",
   "bes880/under": "mixed",
   "bes880/sensor": "general",
   "bes880/descale": "steps",
@@ -413,10 +413,10 @@
   "bes880/refill": "none",
   "bes880/coolflush": "none",
   "bes920/noflow": "model",
-  "bes920/airlock": "general",
+  "bes920/airlock": "mixed",
   "bes920/noise": "mixed",
   "bes920/gasketleak": "mixed",
-  "bes920/slip": "general",
+  "bes920/slip": "mixed",
   "bes920/lock": "general",
   "bes920/fast": "mixed",
   "bes920/slow": "mixed",
@@ -439,7 +439,7 @@
   "bes920/groupdrip": "general",
   "bes920/wetpuck": "general",
   "bes920/under": "mixed",
-  "bes920/sensor": "general",
+  "bes920/sensor": "mixed",
   "bes920/descale": "steps",
   "bes920/buttons": "steps",
   "bes920/screen": "steps",
@@ -492,10 +492,10 @@
   "bes920/refill": "none",
   "bes920/coolflush": "none",
   "ec260/noflow": "mixed",
-  "ec260/airlock": "general",
+  "ec260/airlock": "mixed",
   "ec260/noise": "mixed",
   "ec260/gasketleak": "model",
-  "ec260/slip": "general",
+  "ec260/slip": "mixed",
   "ec260/lock": "general",
   "ec260/fast": "general",
   "ec260/slow": "mixed",
@@ -516,9 +516,9 @@
   "ec260/trip": "general",
   "ec260/traywater": "general",
   "ec260/groupdrip": "general",
-  "ec260/wetpuck": "general",
+  "ec260/wetpuck": "mixed",
   "ec260/under": "mixed",
-  "ec260/sensor": "general",
+  "ec260/sensor": "mixed",
   "ec260/descale": "steps",
   "ec260/buttons": "common",
   "ec260/screen": "common",
@@ -571,10 +571,10 @@
   "ec260/refill": "none",
   "ec260/coolflush": "none",
   "ec685/noflow": "model",
-  "ec685/airlock": "general",
+  "ec685/airlock": "mixed",
   "ec685/noise": "general",
   "ec685/gasketleak": "model",
-  "ec685/slip": "general",
+  "ec685/slip": "mixed",
   "ec685/lock": "general",
   "ec685/fast": "mixed",
   "ec685/slow": "mixed",
@@ -597,7 +597,7 @@
   "ec685/groupdrip": "general",
   "ec685/wetpuck": "general",
   "ec685/under": "mixed",
-  "ec685/sensor": "general",
+  "ec685/sensor": "mixed",
   "ec685/descale": "steps",
   "ec685/buttons": "steps",
   "ec685/screen": "common",
@@ -650,11 +650,11 @@
   "ec685/refill": "none",
   "ec685/coolflush": "none",
   "ec9155/noflow": "mixed",
-  "ec9155/airlock": "general",
+  "ec9155/airlock": "mixed",
   "ec9155/noise": "general",
   "ec9155/gasketleak": "model",
-  "ec9155/slip": "general",
-  "ec9155/lock": "general",
+  "ec9155/slip": "mixed",
+  "ec9155/lock": "mixed",
   "ec9155/fast": "mixed",
   "ec9155/slow": "mixed",
   "ec9155/channel": "general",
@@ -672,11 +672,11 @@
   "ec9155/lukewarm": "mixed",
   "ec9155/nopower": "mixed",
   "ec9155/trip": "general",
-  "ec9155/traywater": "general",
+  "ec9155/traywater": "mixed",
   "ec9155/groupdrip": "general",
   "ec9155/wetpuck": "general",
   "ec9155/under": "mixed",
-  "ec9155/sensor": "general",
+  "ec9155/sensor": "mixed",
   "ec9155/descale": "steps",
   "ec9155/buttons": "steps",
   "ec9155/screen": "common",
@@ -729,10 +729,10 @@
   "ec9155/refill": "none",
   "ec9155/coolflush": "none",
   "e24/noflow": "model",
-  "e24/airlock": "general",
+  "e24/airlock": "mixed",
   "e24/noise": "general",
   "e24/gasketleak": "mixed",
-  "e24/slip": "general",
+  "e24/slip": "mixed",
   "e24/lock": "general",
   "e24/fast": "mixed",
   "e24/slow": "mixed",
@@ -752,7 +752,7 @@
   "e24/nopower": "mixed",
   "e24/trip": "general",
   "e24/traywater": "general",
-  "e24/groupdrip": "general",
+  "e24/groupdrip": "mixed",
   "e24/wetpuck": "general",
   "e24/under": "mixed",
   "e24/sensor": "general",
@@ -808,7 +808,7 @@
   "e24/refill": "steps",
   "e24/coolflush": "none",
   "silvia/noflow": "mixed",
-  "silvia/airlock": "general",
+  "silvia/airlock": "mixed",
   "silvia/noise": "general",
   "silvia/gasketleak": "mixed",
   "silvia/slip": "general",
@@ -830,7 +830,7 @@
   "silvia/lukewarm": "mixed",
   "silvia/nopower": "mixed",
   "silvia/trip": "general",
-  "silvia/traywater": "general",
+  "silvia/traywater": "mixed",
   "silvia/groupdrip": "general",
   "silvia/wetpuck": "general",
   "silvia/under": "mixed",
@@ -887,7 +887,7 @@
   "silvia/refill": "none",
   "silvia/coolflush": "none",
   "anna/noflow": "model",
-  "anna/airlock": "general",
+  "anna/airlock": "mixed",
   "anna/noise": "general",
   "anna/gasketleak": "model",
   "anna/slip": "general",
@@ -966,10 +966,10 @@
   "anna/refill": "steps",
   "anna/coolflush": "none",
   "marax/noflow": "model",
-  "marax/airlock": "general",
+  "marax/airlock": "mixed",
   "marax/noise": "general",
   "marax/gasketleak": "mixed",
-  "marax/slip": "general",
+  "marax/slip": "mixed",
   "marax/lock": "general",
   "marax/fast": "mixed",
   "marax/slow": "mixed",
@@ -981,18 +981,18 @@
   "marax/beans": "common",
   "marax/store": "common",
   "marax/taste": "mixed",
-  "marax/lowp": "general",
+  "marax/lowp": "mixed",
   "marax/steam": "model",
   "marax/wanddrip": "steps",
   "marax/noheat": "mixed",
   "marax/lukewarm": "mixed",
   "marax/nopower": "mixed",
   "marax/trip": "general",
-  "marax/traywater": "general",
+  "marax/traywater": "mixed",
   "marax/groupdrip": "general",
   "marax/wetpuck": "general",
   "marax/under": "mixed",
-  "marax/sensor": "general",
+  "marax/sensor": "mixed",
   "marax/descale": "steps",
   "marax/buttons": "steps",
   "marax/screen": "common",
@@ -1045,11 +1045,11 @@
   "marax/refill": "none",
   "marax/coolflush": "none",
   "bianca/noflow": "model",
-  "bianca/airlock": "general",
+  "bianca/airlock": "mixed",
   "bianca/noise": "general",
   "bianca/gasketleak": "mixed",
-  "bianca/slip": "general",
-  "bianca/lock": "general",
+  "bianca/slip": "mixed",
+  "bianca/lock": "mixed",
   "bianca/fast": "mixed",
   "bianca/slow": "mixed",
   "bianca/channel": "general",
@@ -1124,10 +1124,10 @@
   "bianca/refill": "none",
   "bianca/coolflush": "none",
   "go/noflow": "mixed",
-  "go/airlock": "general",
+  "go/airlock": "mixed",
   "go/noise": "general",
   "go/gasketleak": "model",
-  "go/slip": "general",
+  "go/slip": "mixed",
   "go/lock": "general",
   "go/fast": "mixed",
   "go/slow": "mixed",
@@ -1139,7 +1139,7 @@
   "go/beans": "common",
   "go/store": "common",
   "go/taste": "mixed",
-  "go/lowp": "general",
+  "go/lowp": "mixed",
   "go/steam": "model",
   "go/wanddrip": "general",
   "go/noheat": "mixed",
@@ -1203,10 +1203,10 @@
   "go/refill": "steps",
   "go/coolflush": "steps",
   "appartamento/noflow": "model",
-  "appartamento/airlock": "general",
+  "appartamento/airlock": "mixed",
   "appartamento/noise": "mixed",
   "appartamento/gasketleak": "model",
-  "appartamento/slip": "general",
+  "appartamento/slip": "mixed",
   "appartamento/lock": "general",
   "appartamento/fast": "mixed",
   "appartamento/slow": "mixed",
@@ -1229,7 +1229,7 @@
   "appartamento/groupdrip": "general",
   "appartamento/wetpuck": "general",
   "appartamento/under": "mixed",
-  "appartamento/sensor": "general",
+  "appartamento/sensor": "mixed",
   "appartamento/descale": "steps",
   "appartamento/buttons": "steps",
   "appartamento/screen": "common",
@@ -2311,7 +2311,7 @@
   "f150/taillight": "mixed",
   "f150/fuse": "common",
   "f150/key": "mixed",
-  "f150/shift": "general",
+  "f150/shift": "mixed",
   "f150/acwarm": "mixed",
   "f150/cabinfilter": "steps",
   "f150/foggy": "general",
@@ -2346,7 +2346,7 @@
   "f150/cruise": "mixed",
   "f150/assist": "mixed",
   "f150/mirror": "mixed",
-  "f150/steering": "general",
+  "f150/steering": "mixed",
   "f150/smell": "general",
   "f150/keyturn": "general",
   "f150/domelight": "mixed",
@@ -2520,7 +2520,7 @@
   "silverado/taillight": "mixed",
   "silverado/fuse": "common",
   "silverado/key": "mixed",
-  "silverado/shift": "general",
+  "silverado/shift": "mixed",
   "silverado/acwarm": "mixed",
   "silverado/cabinfilter": "common",
   "silverado/foggy": "general",
@@ -2555,7 +2555,7 @@
   "silverado/cruise": "mixed",
   "silverado/assist": "mixed",
   "silverado/mirror": "mixed",
-  "silverado/steering": "general",
+  "silverado/steering": "mixed",
   "silverado/smell": "general",
   "silverado/keyturn": "general",
   "silverado/domelight": "mixed",
@@ -2764,7 +2764,7 @@
   "crv/cruise": "mixed",
   "crv/assist": "mixed",
   "crv/mirror": "mixed",
-  "crv/steering": "general",
+  "crv/steering": "mixed",
   "crv/smell": "general",
   "crv/keyturn": "general",
   "crv/domelight": "general",
@@ -2938,7 +2938,7 @@
   "ram1500/taillight": "mixed",
   "ram1500/fuse": "common",
   "ram1500/key": "mixed",
-  "ram1500/shift": "steps",
+  "ram1500/shift": "mixed",
   "ram1500/acwarm": "mixed",
   "ram1500/cabinfilter": "steps",
   "ram1500/foggy": "general",
@@ -2956,7 +2956,7 @@
   "ram1500/heater": "general",
   "ram1500/drain": "mixed",
   "ram1500/weak": "general",
-  "ram1500/gearbox": "general",
+  "ram1500/gearbox": "mixed",
   "ram1500/slip": "mixed",
   "ram1500/chip": "common",
   "ram1500/wetfloor": "general",
@@ -2973,7 +2973,7 @@
   "ram1500/cruise": "mixed",
   "ram1500/assist": "mixed",
   "ram1500/mirror": "mixed",
-  "ram1500/steering": "general",
+  "ram1500/steering": "mixed",
   "ram1500/smell": "general",
   "ram1500/keyturn": "general",
   "ram1500/domelight": "mixed",
@@ -3565,7 +3565,7 @@
   "sierra/taillight": "mixed",
   "sierra/fuse": "common",
   "sierra/key": "mixed",
-  "sierra/shift": "general",
+  "sierra/shift": "mixed",
   "sierra/acwarm": "mixed",
   "sierra/cabinfilter": "common",
   "sierra/foggy": "general",
@@ -3600,7 +3600,7 @@
   "sierra/cruise": "mixed",
   "sierra/assist": "mixed",
   "sierra/mirror": "mixed",
-  "sierra/steering": "general",
+  "sierra/steering": "mixed",
   "sierra/smell": "general",
   "sierra/keyturn": "general",
   "sierra/domelight": "mixed",
@@ -4645,7 +4645,7 @@
   "civic/cruise": "mixed",
   "civic/assist": "mixed",
   "civic/mirror": "mixed",
-  "civic/steering": "general",
+  "civic/steering": "mixed",
   "civic/smell": "general",
   "civic/keyturn": "general",
   "civic/domelight": "mixed",
@@ -4854,7 +4854,7 @@
   "accord/cruise": "mixed",
   "accord/assist": "mixed",
   "accord/mirror": "mixed",
-  "accord/steering": "general",
+  "accord/steering": "mixed",
   "accord/smell": "general",
   "accord/keyturn": "general",
   "accord/domelight": "mixed",
@@ -5063,7 +5063,7 @@
   "sentra/cruise": "mixed",
   "sentra/assist": "mixed",
   "sentra/mirror": "mixed",
-  "sentra/steering": "general",
+  "sentra/steering": "mixed",
   "sentra/smell": "general",
   "sentra/keyturn": "general",
   "sentra/domelight": "general",
@@ -5237,7 +5237,7 @@
   "explorer/taillight": "mixed",
   "explorer/fuse": "common",
   "explorer/key": "mixed",
-  "explorer/shift": "general",
+  "explorer/shift": "mixed",
   "explorer/acwarm": "mixed",
   "explorer/cabinfilter": "common",
   "explorer/foggy": "general",
@@ -5272,7 +5272,7 @@
   "explorer/cruise": "mixed",
   "explorer/assist": "mixed",
   "explorer/mirror": "mixed",
-  "explorer/steering": "general",
+  "explorer/steering": "mixed",
   "explorer/smell": "general",
   "explorer/keyturn": "general",
   "explorer/domelight": "mixed",
@@ -5481,7 +5481,7 @@
   "nautilus/cruise": "mixed",
   "nautilus/assist": "mixed",
   "nautilus/mirror": "mixed",
-  "nautilus/steering": "general",
+  "nautilus/steering": "mixed",
   "nautilus/smell": "general",
   "nautilus/keyturn": "general",
   "nautilus/domelight": "mixed",
@@ -5655,7 +5655,7 @@
   "grandcherokee/taillight": "mixed",
   "grandcherokee/fuse": "common",
   "grandcherokee/key": "mixed",
-  "grandcherokee/shift": "general",
+  "grandcherokee/shift": "mixed",
   "grandcherokee/acwarm": "mixed",
   "grandcherokee/cabinfilter": "steps",
   "grandcherokee/foggy": "general",
@@ -5690,7 +5690,7 @@
   "grandcherokee/cruise": "mixed",
   "grandcherokee/assist": "mixed",
   "grandcherokee/mirror": "mixed",
-  "grandcherokee/steering": "general",
+  "grandcherokee/steering": "mixed",
   "grandcherokee/smell": "general",
   "grandcherokee/keyturn": "general",
   "grandcherokee/domelight": "mixed",
@@ -5864,7 +5864,7 @@
   "durango/taillight": "mixed",
   "durango/fuse": "common",
   "durango/key": "mixed",
-  "durango/shift": "general",
+  "durango/shift": "mixed",
   "durango/acwarm": "mixed",
   "durango/cabinfilter": "steps",
   "durango/foggy": "general",
@@ -5899,7 +5899,7 @@
   "durango/cruise": "mixed",
   "durango/assist": "mixed",
   "durango/mirror": "mixed",
-  "durango/steering": "general",
+  "durango/steering": "mixed",
   "durango/smell": "general",
   "durango/keyturn": "general",
   "durango/domelight": "mixed",
@@ -6073,7 +6073,7 @@
   "pacifica/taillight": "mixed",
   "pacifica/fuse": "common",
   "pacifica/key": "mixed",
-  "pacifica/shift": "general",
+  "pacifica/shift": "mixed",
   "pacifica/acwarm": "mixed",
   "pacifica/cabinfilter": "steps",
   "pacifica/foggy": "general",
@@ -6091,7 +6091,7 @@
   "pacifica/heater": "general",
   "pacifica/drain": "mixed",
   "pacifica/weak": "general",
-  "pacifica/gearbox": "general",
+  "pacifica/gearbox": "mixed",
   "pacifica/slip": "mixed",
   "pacifica/chip": "common",
   "pacifica/wetfloor": "general",
@@ -6108,7 +6108,7 @@
   "pacifica/cruise": "mixed",
   "pacifica/assist": "mixed",
   "pacifica/mirror": "mixed",
-  "pacifica/steering": "general",
+  "pacifica/steering": "mixed",
   "pacifica/smell": "general",
   "pacifica/keyturn": "general",
   "pacifica/domelight": "mixed",
@@ -6317,7 +6317,7 @@
   "xt5/cruise": "mixed",
   "xt5/assist": "mixed",
   "xt5/mirror": "mixed",
-  "xt5/steering": "general",
+  "xt5/steering": "mixed",
   "xt5/smell": "general",
   "xt5/keyturn": "general",
   "xt5/domelight": "general",
@@ -6491,7 +6491,7 @@
   "encoregx/taillight": "mixed",
   "encoregx/fuse": "common",
   "encoregx/key": "mixed",
-  "encoregx/shift": "general",
+  "encoregx/shift": "mixed",
   "encoregx/acwarm": "mixed",
   "encoregx/cabinfilter": "steps",
   "encoregx/foggy": "general",
@@ -6526,7 +6526,7 @@
   "encoregx/cruise": "mixed",
   "encoregx/assist": "mixed",
   "encoregx/mirror": "mixed",
-  "encoregx/steering": "general",
+  "encoregx/steering": "mixed",
   "encoregx/smell": "general",
   "encoregx/keyturn": "general",
   "encoregx/domelight": "general",
@@ -6735,7 +6735,7 @@
   "tucson/cruise": "mixed",
   "tucson/assist": "mixed",
   "tucson/mirror": "mixed",
-  "tucson/steering": "general",
+  "tucson/steering": "mixed",
   "tucson/smell": "general",
   "tucson/keyturn": "general",
   "tucson/domelight": "mixed",
@@ -6944,7 +6944,7 @@
   "elantra/cruise": "mixed",
   "elantra/assist": "mixed",
   "elantra/mirror": "mixed",
-  "elantra/steering": "general",
+  "elantra/steering": "mixed",
   "elantra/smell": "general",
   "elantra/keyturn": "general",
   "elantra/domelight": "mixed",
@@ -7136,7 +7136,7 @@
   "sportage/heater": "general",
   "sportage/drain": "general",
   "sportage/weak": "general",
-  "sportage/gearbox": "general",
+  "sportage/gearbox": "mixed",
   "sportage/slip": "mixed",
   "sportage/chip": "common",
   "sportage/wetfloor": "general",
@@ -7362,7 +7362,7 @@
   "gv70/cruise": "mixed",
   "gv70/assist": "mixed",
   "gv70/mirror": "mixed",
-  "gv70/steering": "general",
+  "gv70/steering": "mixed",
   "gv70/smell": "general",
   "gv70/keyturn": "general",
   "gv70/domelight": "mixed",
@@ -7780,7 +7780,7 @@
   "mdx/cruise": "mixed",
   "mdx/assist": "mixed",
   "mdx/mirror": "mixed",
-  "mdx/steering": "general",
+  "mdx/steering": "mixed",
   "mdx/smell": "general",
   "mdx/keyturn": "general",
   "mdx/domelight": "mixed",
@@ -8181,7 +8181,7 @@
   "outlander/heater": "general",
   "outlander/drain": "general",
   "outlander/weak": "general",
-  "outlander/gearbox": "general",
+  "outlander/gearbox": "mixed",
   "outlander/slip": "general",
   "outlander/chip": "common",
   "outlander/wetfloor": "general",
@@ -8616,7 +8616,7 @@
   "outback/cruise": "mixed",
   "outback/assist": "general",
   "outback/mirror": "mixed",
-  "outback/steering": "general",
+  "outback/steering": "mixed",
   "outback/smell": "general",
   "outback/keyturn": "general",
   "outback/domelight": "general",
@@ -8825,7 +8825,7 @@
   "glc/cruise": "general",
   "glc/assist": "mixed",
   "glc/mirror": "general",
-  "glc/steering": "general",
+  "glc/steering": "mixed",
   "glc/smell": "general",
   "glc/keyturn": "general",
   "glc/domelight": "general",
@@ -9243,7 +9243,7 @@
   "countryman/cruise": "general",
   "countryman/assist": "mixed",
   "countryman/mirror": "general",
-  "countryman/steering": "general",
+  "countryman/steering": "mixed",
   "countryman/smell": "general",
   "countryman/keyturn": "general",
   "countryman/domelight": "mixed",
@@ -11124,7 +11124,7 @@
   "mache/cruise": "mixed",
   "mache/assist": "mixed",
   "mache/mirror": "mixed",
-  "mache/steering": "general",
+  "mache/steering": "mixed",
   "mache/smell": "none",
   "mache/keyturn": "general",
   "mache/domelight": "mixed",
@@ -11333,7 +11333,7 @@
   "prologue/cruise": "mixed",
   "prologue/assist": "mixed",
   "prologue/mirror": "mixed",
-  "prologue/steering": "general",
+  "prologue/steering": "mixed",
   "prologue/smell": "none",
   "prologue/keyturn": "general",
   "prologue/domelight": "mixed",
@@ -12169,7 +12169,7 @@
   "crvh/cruise": "mixed",
   "crvh/assist": "general",
   "crvh/mirror": "mixed",
-  "crvh/steering": "general",
+  "crvh/steering": "mixed",
   "crvh/smell": "general",
   "crvh/keyturn": "general",
   "crvh/domelight": "general",
@@ -12392,14 +12392,14 @@
   "bes450/airlock": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 2,
+   "withPage": 2
   },
   "bes450/sensor": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "bes450/groupdrip": {
    "questions": 4,
@@ -12428,8 +12428,8 @@
   "bes450/slip": {
    "questions": 3,
    "reasons": 3,
-   "general": 3,
-   "withPage": 0
+   "general": 2,
+   "withPage": 1
   },
   "bes450/channel": {
    "questions": 6,
@@ -12456,10 +12456,10 @@
    "withPage": 0
   },
   "bes450/wetpuck": {
-   "questions": 3,
-   "reasons": 3,
+   "questions": 4,
+   "reasons": 4,
    "general": 3,
-   "withPage": 0
+   "withPage": 1
   },
   "bes500/nopower": {
    "questions": 7,
@@ -12530,8 +12530,8 @@
   "bes500/airlock": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 2,
+   "withPage": 2
   },
   "bes500/sensor": {
    "questions": 4,
@@ -12566,8 +12566,8 @@
   "bes500/slip": {
    "questions": 3,
    "reasons": 3,
-   "general": 3,
-   "withPage": 0
+   "general": 2,
+   "withPage": 1
   },
   "bes500/channel": {
    "questions": 6,
@@ -12594,10 +12594,10 @@
    "withPage": 0
   },
   "bes500/wetpuck": {
-   "questions": 3,
-   "reasons": 3,
+   "questions": 4,
+   "reasons": 4,
    "general": 3,
-   "withPage": 0
+   "withPage": 1
   },
   "bes870/nopower": {
    "questions": 7,
@@ -12668,8 +12668,8 @@
   "bes870/airlock": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 2,
+   "withPage": 2
   },
   "bes870/sensor": {
    "questions": 4,
@@ -12704,8 +12704,8 @@
   "bes870/slip": {
    "questions": 3,
    "reasons": 3,
-   "general": 3,
-   "withPage": 0
+   "general": 2,
+   "withPage": 1
   },
   "bes870/channel": {
    "questions": 6,
@@ -12726,10 +12726,10 @@
    "withPage": 0
   },
   "bes870/wetpuck": {
-   "questions": 3,
-   "reasons": 3,
+   "questions": 4,
+   "reasons": 4,
    "general": 3,
-   "withPage": 0
+   "withPage": 1
   },
   "bes878/nopower": {
    "questions": 7,
@@ -12800,8 +12800,8 @@
   "bes878/airlock": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 2,
+   "withPage": 2
   },
   "bes878/sensor": {
    "questions": 4,
@@ -12864,10 +12864,10 @@
    "withPage": 0
   },
   "bes878/wetpuck": {
-   "questions": 3,
-   "reasons": 3,
+   "questions": 4,
+   "reasons": 4,
    "general": 3,
-   "withPage": 0
+   "withPage": 1
   },
   "bes880/nopower": {
    "questions": 7,
@@ -12938,8 +12938,8 @@
   "bes880/airlock": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 2,
+   "withPage": 2
   },
   "bes880/sensor": {
    "questions": 4,
@@ -12974,8 +12974,8 @@
   "bes880/slip": {
    "questions": 3,
    "reasons": 3,
-   "general": 3,
-   "withPage": 0
+   "general": 2,
+   "withPage": 1
   },
   "bes880/channel": {
    "questions": 6,
@@ -12997,15 +12997,15 @@
   },
   "bes880/traywater": {
    "questions": 2,
-   "reasons": 3,
-   "general": 3,
-   "withPage": 0
+   "reasons": 2,
+   "general": 1,
+   "withPage": 1
   },
   "bes880/wetpuck": {
-   "questions": 3,
-   "reasons": 3,
+   "questions": 4,
+   "reasons": 4,
    "general": 3,
-   "withPage": 0
+   "withPage": 1
   },
   "bes920/nopower": {
    "questions": 7,
@@ -13076,14 +13076,14 @@
   "bes920/airlock": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "bes920/sensor": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "bes920/groupdrip": {
    "questions": 4,
@@ -13112,8 +13112,8 @@
   "bes920/slip": {
    "questions": 3,
    "reasons": 3,
-   "general": 3,
-   "withPage": 0
+   "general": 2,
+   "withPage": 1
   },
   "bes920/channel": {
    "questions": 6,
@@ -13207,15 +13207,15 @@
   },
   "ec260/airlock": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "ec260/sensor": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "ec260/groupdrip": {
    "questions": 4,
@@ -13244,8 +13244,8 @@
   "ec260/slip": {
    "questions": 3,
    "reasons": 3,
-   "general": 3,
-   "withPage": 0
+   "general": 2,
+   "withPage": 1
   },
   "ec260/channel": {
    "questions": 6,
@@ -13272,10 +13272,10 @@
    "withPage": 0
   },
   "ec260/wetpuck": {
-   "questions": 3,
-   "reasons": 3,
+   "questions": 4,
+   "reasons": 4,
    "general": 3,
-   "withPage": 0
+   "withPage": 1
   },
   "ec685/nopower": {
    "questions": 6,
@@ -13346,14 +13346,14 @@
   "ec685/airlock": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "ec685/sensor": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "ec685/groupdrip": {
    "questions": 4,
@@ -13382,8 +13382,8 @@
   "ec685/slip": {
    "questions": 3,
    "reasons": 3,
-   "general": 3,
-   "withPage": 0
+   "general": 2,
+   "withPage": 1
   },
   "ec685/channel": {
    "questions": 6,
@@ -13484,14 +13484,14 @@
   "ec9155/airlock": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "ec9155/sensor": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "ec9155/groupdrip": {
    "questions": 4,
@@ -13508,8 +13508,8 @@
   "ec9155/lock": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "ec9155/trip": {
    "questions": 2,
@@ -13520,8 +13520,8 @@
   "ec9155/slip": {
    "questions": 3,
    "reasons": 3,
-   "general": 3,
-   "withPage": 0
+   "general": 2,
+   "withPage": 1
   },
   "ec9155/channel": {
    "questions": 6,
@@ -13543,9 +13543,9 @@
   },
   "ec9155/traywater": {
    "questions": 2,
-   "reasons": 3,
-   "general": 3,
-   "withPage": 0
+   "reasons": 2,
+   "general": 1,
+   "withPage": 1
   },
   "ec9155/wetpuck": {
    "questions": 3,
@@ -13622,8 +13622,8 @@
   "e24/airlock": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "e24/sensor": {
    "questions": 4,
@@ -13634,8 +13634,8 @@
   "e24/groupdrip": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "e24/wanddrip": {
    "questions": 3,
@@ -13658,8 +13658,8 @@
   "e24/slip": {
    "questions": 3,
    "reasons": 3,
-   "general": 3,
-   "withPage": 0
+   "general": 2,
+   "withPage": 1
   },
   "e24/cupgrounds": {
    "questions": 4,
@@ -13754,8 +13754,8 @@
   "silvia/airlock": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "silvia/sensor": {
    "questions": 4,
@@ -13813,9 +13813,9 @@
   },
   "silvia/traywater": {
    "questions": 2,
-   "reasons": 3,
-   "general": 3,
-   "withPage": 0
+   "reasons": 2,
+   "general": 1,
+   "withPage": 1
   },
   "silvia/wetpuck": {
    "questions": 3,
@@ -13891,9 +13891,9 @@
   },
   "anna/airlock": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "anna/sensor": {
    "questions": 4,
@@ -14024,14 +14024,14 @@
   "marax/airlock": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 2,
+   "withPage": 2
   },
   "marax/sensor": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "marax/groupdrip": {
    "questions": 3,
@@ -14054,8 +14054,8 @@
   "marax/slip": {
    "questions": 3,
    "reasons": 3,
-   "general": 3,
-   "withPage": 0
+   "general": 1,
+   "withPage": 2
   },
   "marax/channel": {
    "questions": 6,
@@ -14070,16 +14070,16 @@
    "withPage": 0
   },
   "marax/lowp": {
-   "questions": 4,
-   "reasons": 5,
+   "questions": 5,
+   "reasons": 6,
    "general": 5,
-   "withPage": 0
+   "withPage": 1
   },
   "marax/traywater": {
    "questions": 2,
-   "reasons": 3,
-   "general": 3,
-   "withPage": 0
+   "reasons": 2,
+   "general": 1,
+   "withPage": 1
   },
   "marax/wetpuck": {
    "questions": 3,
@@ -14156,8 +14156,8 @@
   "bianca/airlock": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 2,
+   "withPage": 2
   },
   "bianca/groupdrip": {
    "questions": 3,
@@ -14174,8 +14174,8 @@
   "bianca/lock": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "bianca/trip": {
    "questions": 2,
@@ -14186,8 +14186,8 @@
   "bianca/slip": {
    "questions": 3,
    "reasons": 3,
-   "general": 3,
-   "withPage": 0
+   "general": 1,
+   "withPage": 2
   },
   "bianca/channel": {
    "questions": 6,
@@ -14288,8 +14288,8 @@
   "go/airlock": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "go/sensor": {
    "questions": 4,
@@ -14324,8 +14324,8 @@
   "go/slip": {
    "questions": 3,
    "reasons": 3,
-   "general": 3,
-   "withPage": 0
+   "general": 2,
+   "withPage": 1
   },
   "go/channel": {
    "questions": 6,
@@ -14340,10 +14340,10 @@
    "withPage": 0
   },
   "go/lowp": {
-   "questions": 4,
-   "reasons": 5,
+   "questions": 5,
+   "reasons": 6,
    "general": 5,
-   "withPage": 0
+   "withPage": 1
   },
   "go/traywater": {
    "questions": 2,
@@ -14426,14 +14426,14 @@
   "appartamento/airlock": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "appartamento/sensor": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "appartamento/groupdrip": {
    "questions": 3,
@@ -14462,8 +14462,8 @@
   "appartamento/slip": {
    "questions": 3,
    "reasons": 3,
-   "general": 3,
-   "withPage": 0
+   "general": 1,
+   "withPage": 2
   },
   "appartamento/channel": {
    "questions": 6,
@@ -16164,10 +16164,10 @@
    "withPage": 2
   },
   "f150/steering": {
-   "questions": 5,
-   "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "questions": 4,
+   "reasons": 6,
+   "general": 3,
+   "withPage": 3
   },
   "f150/weak": {
    "questions": 6,
@@ -16248,10 +16248,10 @@
    "withPage": 1
   },
   "f150/shift": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 3,
    "general": 2,
-   "withPage": 0
+   "withPage": 1
   },
   "f150/wiperdead": {
    "questions": 3,
@@ -16524,10 +16524,10 @@
    "withPage": 5
   },
   "silverado/steering": {
-   "questions": 5,
+   "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "silverado/weak": {
    "questions": 6,
@@ -16610,8 +16610,8 @@
   "silverado/shift": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "silverado/wiperdead": {
    "questions": 3,
@@ -16884,9 +16884,9 @@
    "withPage": 0
   },
   "crv/steering": {
-   "questions": 5,
+   "questions": 4,
    "reasons": 5,
-   "general": 5,
+   "general": 3,
    "withPage": 0
   },
   "crv/weak": {
@@ -17238,10 +17238,10 @@
    "withPage": 2
   },
   "ram1500/steering": {
-   "questions": 5,
+   "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 2,
+   "withPage": 3
   },
   "ram1500/weak": {
    "questions": 6,
@@ -17256,10 +17256,10 @@
    "withPage": 0
   },
   "ram1500/gearbox": {
-   "questions": 5,
-   "reasons": 5,
+   "questions": 7,
+   "reasons": 7,
    "general": 5,
-   "withPage": 0
+   "withPage": 2
   },
   "ram1500/drain": {
    "questions": 6,
@@ -17319,6 +17319,12 @@
    "questions": 2,
    "reasons": 2,
    "general": 1,
+   "withPage": 1
+  },
+  "ram1500/shift": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
    "withPage": 1
   },
   "ram1500/wiperdead": {
@@ -17850,10 +17856,10 @@
    "withPage": 2
   },
   "camry/steering": {
-   "questions": 5,
+   "questions": 4,
    "reasons": 5,
-   "general": 4,
-   "withPage": 1
+   "general": 3,
+   "withPage": 2
   },
   "camry/weak": {
    "questions": 6,
@@ -18204,10 +18210,10 @@
    "withPage": 5
   },
   "sierra/steering": {
-   "questions": 5,
+   "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "sierra/weak": {
    "questions": 6,
@@ -18290,8 +18296,8 @@
   "sierra/shift": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "sierra/wiperdead": {
    "questions": 3,
@@ -18564,10 +18570,10 @@
    "withPage": 2
   },
   "rav4/steering": {
-   "questions": 5,
+   "questions": 4,
    "reasons": 5,
-   "general": 4,
-   "withPage": 1
+   "general": 3,
+   "withPage": 2
   },
   "rav4/weak": {
    "questions": 6,
@@ -18918,10 +18924,10 @@
    "withPage": 2
   },
   "tacoma/steering": {
-   "questions": 5,
+   "questions": 4,
    "reasons": 5,
-   "general": 4,
-   "withPage": 1
+   "general": 3,
+   "withPage": 2
   },
   "tacoma/weak": {
    "questions": 6,
@@ -19272,10 +19278,10 @@
    "withPage": 2
   },
   "rogue/steering": {
-   "questions": 5,
+   "questions": 4,
    "reasons": 5,
-   "general": 4,
-   "withPage": 1
+   "general": 3,
+   "withPage": 2
   },
   "rogue/weak": {
    "questions": 6,
@@ -19632,10 +19638,10 @@
    "withPage": 2
   },
   "corolla/steering": {
-   "questions": 5,
+   "questions": 4,
    "reasons": 5,
-   "general": 4,
-   "withPage": 1
+   "general": 3,
+   "withPage": 2
   },
   "corolla/weak": {
    "questions": 6,
@@ -19986,9 +19992,9 @@
    "withPage": 0
   },
   "civic/steering": {
-   "questions": 5,
+   "questions": 4,
    "reasons": 5,
-   "general": 5,
+   "general": 3,
    "withPage": 0
   },
   "civic/weak": {
@@ -20346,9 +20352,9 @@
    "withPage": 0
   },
   "accord/steering": {
-   "questions": 5,
+   "questions": 4,
    "reasons": 5,
-   "general": 5,
+   "general": 3,
    "withPage": 0
   },
   "accord/weak": {
@@ -20708,8 +20714,8 @@
   "sentra/steering": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "sentra/weak": {
    "questions": 6,
@@ -21066,10 +21072,10 @@
    "withPage": 2
   },
   "explorer/steering": {
-   "questions": 5,
-   "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "questions": 4,
+   "reasons": 6,
+   "general": 3,
+   "withPage": 3
   },
   "explorer/weak": {
    "questions": 6,
@@ -21150,10 +21156,10 @@
    "withPage": 1
   },
   "explorer/shift": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 3,
    "general": 2,
-   "withPage": 0
+   "withPage": 1
   },
   "explorer/wiperdead": {
    "questions": 3,
@@ -21426,10 +21432,10 @@
    "withPage": 2
   },
   "nautilus/steering": {
-   "questions": 5,
-   "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "questions": 4,
+   "reasons": 6,
+   "general": 3,
+   "withPage": 3
   },
   "nautilus/weak": {
    "questions": 6,
@@ -21786,10 +21792,10 @@
    "withPage": 2
   },
   "grandcherokee/steering": {
-   "questions": 5,
+   "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 2,
+   "withPage": 3
   },
   "grandcherokee/weak": {
    "questions": 6,
@@ -21804,10 +21810,10 @@
    "withPage": 0
   },
   "grandcherokee/gearbox": {
-   "questions": 5,
-   "reasons": 5,
-   "general": 4,
-   "withPage": 1
+   "questions": 7,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "grandcherokee/drain": {
    "questions": 6,
@@ -21870,10 +21876,10 @@
    "withPage": 1
   },
   "grandcherokee/shift": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 3,
    "general": 2,
-   "withPage": 0
+   "withPage": 1
   },
   "grandcherokee/wiperdead": {
    "questions": 3,
@@ -22146,10 +22152,10 @@
    "withPage": 2
   },
   "durango/steering": {
-   "questions": 5,
+   "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 2,
+   "withPage": 3
   },
   "durango/weak": {
    "questions": 6,
@@ -22164,10 +22170,10 @@
    "withPage": 0
   },
   "durango/gearbox": {
-   "questions": 5,
-   "reasons": 5,
-   "general": 4,
-   "withPage": 1
+   "questions": 7,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
   },
   "durango/drain": {
    "questions": 6,
@@ -22230,10 +22236,10 @@
    "withPage": 1
   },
   "durango/shift": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 4,
    "general": 2,
-   "withPage": 0
+   "withPage": 2
   },
   "durango/wiperdead": {
    "questions": 3,
@@ -22506,10 +22512,10 @@
    "withPage": 2
   },
   "pacifica/steering": {
-   "questions": 5,
+   "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 2,
+   "withPage": 3
   },
   "pacifica/weak": {
    "questions": 6,
@@ -22524,10 +22530,10 @@
    "withPage": 0
   },
   "pacifica/gearbox": {
-   "questions": 5,
-   "reasons": 5,
+   "questions": 7,
+   "reasons": 7,
    "general": 5,
-   "withPage": 0
+   "withPage": 2
   },
   "pacifica/drain": {
    "questions": 6,
@@ -22590,10 +22596,10 @@
    "withPage": 1
   },
   "pacifica/shift": {
-   "questions": 2,
-   "reasons": 2,
+   "questions": 3,
+   "reasons": 3,
    "general": 2,
-   "withPage": 0
+   "withPage": 1
   },
   "pacifica/wiperdead": {
    "questions": 3,
@@ -22866,10 +22872,10 @@
    "withPage": 5
   },
   "xt5/steering": {
-   "questions": 5,
+   "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "xt5/weak": {
    "questions": 6,
@@ -23226,10 +23232,10 @@
    "withPage": 5
   },
   "encoregx/steering": {
-   "questions": 5,
+   "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "encoregx/weak": {
    "questions": 6,
@@ -23312,8 +23318,8 @@
   "encoregx/shift": {
    "questions": 2,
    "reasons": 2,
-   "general": 2,
-   "withPage": 0
+   "general": 1,
+   "withPage": 1
   },
   "encoregx/wiperdead": {
    "questions": 3,
@@ -23586,10 +23592,10 @@
    "withPage": 5
   },
   "tucson/steering": {
-   "questions": 5,
+   "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "tucson/weak": {
    "questions": 6,
@@ -23946,10 +23952,10 @@
    "withPage": 5
   },
   "elantra/steering": {
-   "questions": 5,
+   "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "elantra/weak": {
    "questions": 6,
@@ -24326,7 +24332,7 @@
   "sportage/gearbox": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
+   "general": 4,
    "withPage": 0
   },
   "sportage/drain": {
@@ -24666,10 +24672,10 @@
    "withPage": 5
   },
   "gv70/steering": {
-   "questions": 5,
+   "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "gv70/weak": {
    "questions": 6,
@@ -25026,10 +25032,10 @@
    "withPage": 2
   },
   "rx350/steering": {
-   "questions": 5,
+   "questions": 4,
    "reasons": 5,
-   "general": 4,
-   "withPage": 1
+   "general": 3,
+   "withPage": 2
   },
   "rx350/weak": {
    "questions": 6,
@@ -25386,10 +25392,10 @@
    "withPage": 5
   },
   "mdx/steering": {
-   "questions": 5,
+   "questions": 4,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 3,
+   "withPage": 2
   },
   "mdx/weak": {
    "questions": 6,
@@ -25746,10 +25752,10 @@
    "withPage": 2
   },
   "qx60/steering": {
-   "questions": 5,
+   "questions": 4,
    "reasons": 5,
-   "general": 4,
-   "withPage": 1
+   "general": 2,
+   "withPage": 3
   },
   "qx60/weak": {
    "questions": 6,
@@ -26106,10 +26112,10 @@
    "withPage": 2
   },
   "outlander/steering": {
-   "questions": 5,
+   "questions": 4,
    "reasons": 5,
-   "general": 4,
-   "withPage": 1
+   "general": 3,
+   "withPage": 2
   },
   "outlander/weak": {
    "questions": 6,
@@ -26125,9 +26131,9 @@
   },
   "outlander/gearbox": {
    "questions": 5,
-   "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "reasons": 6,
+   "general": 4,
+   "withPage": 2
   },
   "outlander/drain": {
    "questions": 6,
@@ -26466,10 +26472,10 @@
    "withPage": 2
   },
   "cx5/steering": {
-   "questions": 5,
+   "questions": 4,
    "reasons": 5,
-   "general": 4,
-   "withPage": 1
+   "general": 2,
+   "withPage": 3
   },
   "cx5/weak": {
    "questions": 6,
@@ -26826,10 +26832,10 @@
    "withPage": 2
   },
   "outback/steering": {
-   "questions": 5,
-   "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "questions": 4,
+   "reasons": 6,
+   "general": 3,
+   "withPage": 3
   },
   "outback/weak": {
    "questions": 6,
@@ -27188,8 +27194,8 @@
   "glc/steering": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "glc/weak": {
    "questions": 6,
@@ -27908,8 +27914,8 @@
   "countryman/steering": {
    "questions": 5,
    "reasons": 5,
-   "general": 5,
-   "withPage": 0
+   "general": 4,
+   "withPage": 1
   },
   "countryman/weak": {
    "questions": 6,
@@ -30829,9 +30835,9 @@
   },
   "mache/steering": {
    "questions": 4,
-   "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
   },
   "mache/drain": {
    "questions": 6,
@@ -31088,8 +31094,8 @@
   "prologue/steering": {
    "questions": 4,
    "reasons": 4,
-   "general": 4,
-   "withPage": 0
+   "general": 3,
+   "withPage": 1
   },
   "prologue/drain": {
    "questions": 6,
@@ -31356,10 +31362,10 @@
    "withPage": 2
   },
   "camryh/steering": {
-   "questions": 5,
+   "questions": 4,
    "reasons": 5,
-   "general": 4,
-   "withPage": 1
+   "general": 3,
+   "withPage": 2
   },
   "camryh/weak": {
    "questions": 6,
@@ -31698,10 +31704,10 @@
    "withPage": 2
   },
   "prius/steering": {
-   "questions": 5,
+   "questions": 4,
    "reasons": 5,
-   "general": 4,
-   "withPage": 1
+   "general": 3,
+   "withPage": 2
   },
   "prius/weak": {
    "questions": 6,
@@ -32040,10 +32046,10 @@
    "withPage": 5
   },
   "accordh/steering": {
-   "questions": 5,
+   "questions": 4,
    "reasons": 5,
-   "general": 4,
-   "withPage": 1
+   "general": 3,
+   "withPage": 2
   },
   "accordh/weak": {
    "questions": 6,
@@ -32382,9 +32388,9 @@
    "withPage": 0
   },
   "crvh/steering": {
-   "questions": 5,
+   "questions": 4,
    "reasons": 5,
-   "general": 5,
+   "general": 3,
    "withPage": 0
   },
   "crvh/weak": {

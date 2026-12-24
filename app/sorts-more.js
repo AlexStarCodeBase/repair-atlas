@@ -372,7 +372,9 @@
         dose: act('porta', 'dose', 'press.dose', ['确认粉量和粉碗匹配，粉少了就加一点。', '双份粉碗不要只放一份的粉。', 'Match the amount of coffee to the basket and add a little if it is low.', 'Do not put a single dose in a double basket.'],
           [to(yes('压力正常了', 'The pressure is right'), 'solved', '粉太少', 'too little coffee'), to(no('还是低', 'Still low'), 'prime')]),
         prime: act('tank', 'tank', 'press.air', ['加满水箱，装到底，放一次热水，再做一杯。', HOT[0], 'Fill the tank, push it all the way in, run hot water once, then make a cup.', HOT[1]],
-          [to(yes('压力正常了', 'The pressure is right'), 'solved', '水泵里有空气', 'air in the pump'), to(no('还是低', 'Still low'), o.home ? 'lime' : 'hand', o.home ? undefined : '水泵或里面的阀门。告诉厂家换过什么粉、流一杯要多少秒', 'the pump or an inner valve. Tell the maker which coffee you tried and how many seconds a shot takes', 'all')]),
+          [to(yes('压力正常了', 'The pressure is right'), 'solved', '水泵里有空气', 'air in the pump'), to(no('还是低', 'Still low'), o.blind ? 'blind' : o.home ? 'lime' : 'hand', o.blind || o.home ? undefined : '水泵或里面的阀门。告诉厂家换过什么粉、流一杯要多少秒', 'the pump or an inner valve. Tell the maker which coffee you tried and how many seconds a shot takes', 'all')]),
+        // Only where the manual gives a pressure test with the basket without holes (coffee-steps.js).
+        ...(o.blind ? { blind: act('porta', 'blindcup', 'press.pump', ['', '', '', ''], [to(yes('到了', 'Yes, it does'), 'solved', '机器是好的，问题在咖啡粉。换新鲜的豆子，再磨细一点', 'a machine that is fine. The coffee is the problem: use fresh beans and grind finer'), ...(o.home ? [to(no('达不到', 'No, it stays below'), 'lime'), to(CANNOT(), 'lime')] : [to(no('达不到', 'No, it stays below'), 'hand', '水泵或里面的阀门。告诉厂家装盲碗时压力表读到多少', 'the pump or an inner valve. Tell the maker what the gauge read with the blind basket', 'all'), to(CANNOT(), 'hand')])]) } : {}),
         ...(o.home ? { lime: act('tank', 'descale', 'press.pump', ['很久没除垢，就除垢一次，再做一杯。', '下面有完整步骤。最近刚做过，就选“还是低”。', 'If descaling is overdue, descale once and make a cup.', 'The full steps are below. If you did it recently, choose "Still low".'],
           [to(yes('压力正常了', 'The pressure is right'), 'solved', '水垢堵住了水路', 'scale in the water path'), to(no('还是低', 'Still low'), 'hand', '水泵或里面的阀门。告诉厂家换过什么粉、流一杯要多少秒', 'the pump or an inner valve. Tell the maker which coffee you tried and how many seconds a shot takes', 'all')], { list: 'descale' }) } : {})
       }),
@@ -382,7 +384,9 @@
         watch: act('tray', 'normal', ['pan.normal', 'pan.idle'], ['倒空接水盘，做一杯，再让机器闲着几分钟。水是什么时候来的？', '做完咖啡、放蒸汽和冲洗时出水，都是正常的。', 'Empty the tray, make a cup, then leave the machine idle for a few minutes. When does water arrive?', 'Water after a shot, steam or a rinse is normal.'],
           [to(['shot', '只在做完咖啡或放蒸汽后', 'Only after a shot or steam'], 'solved', '机器在泄压排水，是正常的。每天倒掉就好', 'the machine releasing its pressure, which is normal. Just empty it every day'), to(['idle', '闲着也一直滴', 'It keeps dripping while idle'], 'goto:groupdrip')])
       }),
-      wetpuck: () => flow(['porta', '粉饼很湿', 'Wet coffee here'], 'fit', {
+      wetpuck: o => flow(['porta', '粉饼很湿', 'Wet coffee here'], o.more ? 'more' : 'fit', {
+        // Where the manual reads a wet puck as water that ran through too fast (coffee-steps.js).
+        ...(o.more ? { more: act('porta', 'finer', 'soggy.valve', ['', '', '', ''], [to(yes('干了，味道也好', 'Drier, and it tastes good'), 'solved', '粉太粗、太少或没压实，水流得太快', 'coffee that was too coarse, too little or loosely tamped, so the water ran through too fast'), to(no('还是很湿', 'Still wet'), 'fit')]) } : {}),
         fit: ask('porta', 'valve', 'soggy.valve', ['做完咖啡，机器会“噗”一声把水排进接水盘吗？', '会，就说明它有泄压用的三通阀。', 'After a shot, does the machine release water into the tray with a short hiss?', 'If so, it has a three-way valve that releases the pressure.'],
           [to(yes('会', 'Yes'), 'clean'), to(no('不会', 'No'), 'taste1'), to(DUNNO, 'taste1')]),
         taste1: act('porta', 'normal', 'soggy.valve', ['再做一杯，尝一下。味道正常吗？', '没有三通阀的机器，粉饼偏湿是正常的。', 'Make another cup and taste it. Is it fine?', 'On a machine without that valve, a wet puck is normal.'],
