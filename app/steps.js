@@ -12,6 +12,8 @@
   function part(zh, cat, list, own = []) {
     if (cat === 'car' && FILTERS.includes(own[0]) && list.includes(own[0]) && /滤芯/.test(zh)) return own[0];
     if (own[0] === 'grinder' && list.includes('grinder') && /磨/.test(zh)) return 'grinder';
+    // Reading the gauge: the eye goes to the needle, not to the pump or boiler whose pressure it shows.
+    if (cat === 'coffee' && list.includes('gauge') && /指针|这个表|\bbar\b/.test(zh) && !/水箱|粉碗/.test(zh)) return 'gauge';
     // Washer fluid is what wipes the glass, not what is being worked on.
     if (cat === 'car' && own[0] === 'wiper' && list.includes('wiper') && /玻璃水/.test(zh)) return 'wiper';
     let best = null, at = 1e9, len = 0;

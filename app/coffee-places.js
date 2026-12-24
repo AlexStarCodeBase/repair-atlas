@@ -3,18 +3,18 @@
 // auto-model.js, pod-model.js) follow this list, and what a manual does not show is called a rough position. Never fill one in from memory.
 (function (root) {
   // tank: back = behind the machine, lifted up; top = inside, reached from the top; left = on the left; right = front right, pulled out; under = in the base behind the drip tray.
-  // power: where the switch is. knob: sideR, frontR, frontL, leverR. wand (and milk on the automatic ones): R or L. null = the manual does not show it.
+  // power: where the switch is. knob: sideR, frontR, frontL, leverR. wand (and milk on the automatic ones): R or L. gauge: mid / midR on the panel, the rest lower down. null = the manual does not show it.
   // A place read on another page carries that page: ['keysA', 10].
   // [page of the PDF, source key when it is not the model's first one] stands first and covers the whole row.
   const P = {
     bes450: { on: [7], tank: 'back', power: ['keysA', 10], wand: 'R' }, bes500: { on: [6], tank: 'back', power: ['keysB', 9], wand: 'R' },
-    bes870: { on: [8], tank: 'back', power: 'first', knob: 'sideR', wand: 'R' }, bes878: { on: [7], tank: 'back', power: 'first', knob: 'sideR', wand: 'R' }, bes880: { on: [8], tank: 'back', power: 'first', wand: 'R' },
-    bes920: { on: [7], tank: 'back', power: 'first', knob: 'leverR', wand: 'R', tray: 'descale' },
-    ec260: { on: [5, 'stilosaman'], tank: 'top', power: 'dial', knob: 'sideR', wand: 'R' }, ec685: { on: [3, 'ec685man'], tank: 'back', power: 'baseR', knob: 'sideR', wand: 'R' }, ec9155: { on: [3], tank: 'back', power: 'sideL', wand: 'R' },
-    e24: { on: [2], tank: 'top', power: 'first', knob: 'sideR', wand: 'R' }, silvia: { on: [6], tank: 'top', power: 'mid', knob: 'frontR', wand: 'R' }, anna: { on: [1], tank: 'top', power: 'sideR', knob: 'sideR', wand: 'R' },
-    marax: { on: [7], tank: 'top', power: 'lowL', knob: 'frontL', wand: 'L' }, bianca: { on: [7], tank: 'top', power: 'lowL', knob: 'frontL', wand: 'L' },
-    go: { on: [23], tank: 'top', power: 'third', knob: 'frontR', wand: 'R' }, appartamento: { on: [15, 'rockettca'], tank: 'top', power: 'cornerL', knob: 'frontL', wand: 'L' }, mini: { on: [8], tank: ['under', 9], power: 'rearL', knob: 'frontR', wand: 'R' },
-    kes6403: { on: [0], tank: null, power: null, wand: null }, kes6551: { on: [5], tank: 'back', power: ['panel', 6], wand: null },
+    bes870: { on: [8], tank: 'back', power: 'first', knob: 'sideR', wand: 'R', gauge: 'mid' }, bes878: { on: [7], tank: 'back', power: 'first', knob: 'sideR', wand: 'R' }, bes880: { on: [8], tank: 'back', power: 'first', wand: 'R' },
+    bes920: { on: [7], tank: 'back', power: 'first', knob: 'leverR', wand: 'R', tray: 'descale', gauge: 'mid' },
+    ec260: { on: [5, 'stilosaman'], tank: 'top', power: 'dial', knob: 'sideR', wand: 'R' }, ec685: { on: [3, 'ec685man'], tank: 'back', power: 'baseR', knob: 'sideR', wand: 'R' }, ec9155: { on: [3], tank: 'back', power: 'sideL', wand: 'R', gauge: 'mid' },
+    e24: { on: [2], tank: 'top', power: 'first', knob: 'sideR', wand: 'R' }, silvia: { on: [6], tank: 'top', power: 'mid', knob: 'frontR', wand: 'R' }, anna: { on: [1], tank: 'top', power: 'sideR', knob: 'sideR', wand: 'R', gauge: 'midR' },
+    marax: { on: [7], tank: 'top', power: 'lowL', knob: 'frontL', wand: 'L', gauge: 'groupL' }, bianca: { on: [7], tank: 'top', power: 'lowL', knob: 'frontL', wand: 'L', gauge: 'groupLR' },
+    go: { on: [23], tank: 'top', power: 'third', knob: 'frontR', wand: 'R', gauge: 'lowL' }, appartamento: { on: [15, 'rockettca'], tank: 'top', power: 'cornerL', knob: 'frontL', wand: 'L', gauge: 'behind' }, mini: { on: [8], tank: ['under', 9], power: 'rearL', knob: 'frontR', wand: 'R', gauge: 'pair' },
+    kes6403: { on: [0], tank: null, power: null, wand: null }, kes6551: { on: [5], tank: 'back', power: ['panel', 6], wand: null, gauge: null },
     ep3241: { on: [3], tank: 'right', power: 'first', milk: 'L' }, ep2220: { on: [3], tank: 'right', power: 'first', milk: 'L' }, ecam29043: { on: [3], tank: 'right', power: ['last', 5], milk: 'L' },
     ecam35075: { on: [2], tank: 'right', power: 'both', milk: 'L' }, e8: { on: [8], tank: 'left', power: 'topR', milk: 'R' }, magentaplus: { on: [2], tank: 'topL', power: ['maybe', 6], milk: 'L' },
     kmini: { on: [19], tank: 'fixed', power: 'lidR' }, kminiplus: { on: [2], tank: 'back', power: 'lidR' }, kslim: { on: [3], tank: 'back', power: 'lidR' }, kselect: { on: [3], tank: 'left', power: 'stripR' }, kelite: { on: [2], tank: 'left', power: 'lid' },
@@ -37,10 +37,15 @@
     },
     knob: { sideR: ['在机器右侧面，靠上', 'on the right side of the machine, near the top'], frontR: ['在正面右上方', 'at the upper right of the front'], frontL: ['在正面左上方。右边那个是热水', 'at the upper left of the front. The one on the right is for hot water'], leverR: ['在机器右侧面，是一根拨杆。左侧面的旋钮是热水', 'on the right side, as a lever. The dial on the left side is for hot water'] },
     wand: WAND, milk: WAND,
+    gauge: {
+      mid: ['在正面面板中间', 'in the middle of the front panel'], midR: ['在正面，冲煮头的右上方', 'on the front, above and right of the group head'], groupL: ['在正面，冲煮头左边。一个表里有两根针：水泵和蒸汽', 'on the front, left of the group head. One dial has two needles: pump and steam'],
+      groupLR: ['大表在正面，冲煮头的右下方，两根针是水泵和蒸汽锅炉。冲煮头上的小表是冲咖啡的压力', 'on the front, below and right of the group head, with two needles for pump and steam boiler. The small gauge on the group itself shows the brewing pressure'],
+      lowL: ['在正面左下方，接水盘上方', 'at the lower left of the front, above the drip tray'], behind: ['在冲煮头后面靠下的地方，接水盘上方。它量的是锅炉', 'low down behind the group head, above the drip tray. It shows the boiler'], pair: ['冲煮头下方左右各一个：左边是蒸汽锅炉，右边是冲咖啡的压力', 'two of them below the group head: steam boiler on the left, brewing pressure on the right']
+    },
     tray: { descale: ['在正面最下面。除垢口在它后面的墙上，灰色盖子，写着 DESCALE ACCESS', 'at the bottom of the front. The descaling ports are on the wall behind it, under a grey cover marked DESCALE ACCESS'] }
   };
   const ROUGH = {
-    tank: ['手册的文字没写在哪一侧', 'the text of the manual does not say which side it is on'], power: ['手册的文字没写开关在哪一侧，找标着电源符号的键', 'the text of the manual does not say where the switch is. Look for the power symbol'], wand: ['手册的文字没写在左边还是右边', 'the text of the manual does not say left or right']
+    tank: ['手册的文字没写在哪一侧', 'the text of the manual does not say which side it is on'], power: ['手册的文字没写开关在哪一侧，找标着电源符号的键', 'the text of the manual does not say where the switch is. Look for the power symbol'], wand: ['手册的文字没写在左边还是右边', 'the text of the manual does not say left or right'], gauge: ['手册的文字没写在哪一侧', 'the text of the manual does not say which side it is on']
   };
   const KINDS = Object.keys(WORDS), row = m => m && P[m.id] || null, at = (m, part) => { const r = row(m); return r && [].concat(r[part])[0] || null; };
   // One line for the reader, or null when there is nothing to say about this part.

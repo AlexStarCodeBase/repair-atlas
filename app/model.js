@@ -177,18 +177,22 @@ window.buildMachine = function (THREE, model) {
   if (sw === 'first') { if (c.ctl === 'touch') key(-10.9, 29, 4.7, .8); else if (c.ctl === 'lcd') key(-10, 26.3, 4.8, .85); else if (c.ctl === 'switch') add(g, box(2.3, 3.5, .8, .3), M(0xc2351f, 0, .4), -9.8, 28.4, 4.6); else key(-9.6, 28.4, 4.8, 1.1); }
   else if (sw === 'mid') add(g, box(2.2, 3, .8, .3), M(0xc2351f, 0, .4), .4, 30, 4.6);
   else if (sw === 'third') key(-8.8, 26.6, 4.8, .85);
-  else if (sw === 'lowL') key(-6.4, 15.6, 2.7); else if (sw === 'cornerL') key(-9.4, 9.4, 2.7, .7);
+  else if (sw === 'lowL') key(-6.4, spot('gauge') === 'groupL' ? 10.4 : 15.6, 2.7); else if (sw === 'cornerL') key(-9.4, 9.4, 2.7, .7);
   // The other knob on machines with two is for hot water.
   if (left || tankAt === 'under') { add(g, cyl(1.9, 2.1, 1.7, 12), dark(), left ? 9.4 : -9.4, 29, 5.6, H); add(g, cyl(1.2, 1.2, .3, 24), steel(), left ? 9.4 : -9.4, 29, 6.55, H); } else if (turnAt === 'leverR') add(g, cyl(1.7, 1.9, 1.5, 32), dark(), -13.7, 29, 0, 0, 0, H);
 
   // Pressure gauges
-  g = part('gauge', 0, 13, 15);
-  for (const x of c.gauge === 2 ? [-3, 2.6] : [2.6]) {
+  const dial = { midR: [[4, 28]], groupL: [[-6.2, 15.4]], groupLR: [[6.4, 13]], lowL: [[-7.4, 13]], behind: [[4.4, 13]], pair: [[-7.6, 13.4], [7.6, 13.4]] }[spot('gauge')] || (c.gauge === 2 ? [[-3, 29], [2.6, 29]] : [[2.6, 29]]), sunk = dial[0][1] < 20;
+  g = part('gauge', sunk ? dial.length > 1 ? 0 : Math.sign(dial[0][0]) * 9 : 0, sunk ? 0 : 13, sunk ? 17 : 15);
+  for (const [x, y] of dial) {
+    const from = g.children.length;
     add(g, cyl(2.5, 2.5, 1.2, 48), steel(), x, 29, 4.9, H);
     add(g, cyl(2.15, 2.15, .1, 48), M(0xfffdf6, 0, .5), x, 29, 5.52, H);
     for (let i = 0; i <= 10; i++) { const a = Math.PI * 1.25 - i * Math.PI * .15; add(g, box(.12, .5, .06, .02), i > 7 ? M(0xc2351f) : dark(), x + Math.cos(a) * 1.75, 29 + Math.sin(a) * 1.75, 5.6, 0, 0, a - H); }
     add(g, box(.16, 1.6, .08, .03), M(0xc2351f), x - .25, 29.6, 5.68, 0, 0, .45);
     add(g, cyl(.25, .25, .2, 16), dark(), x, 29, 5.7, H);
+    // On some machines it sits lower, on the plate behind the drip tray.
+    if (y !== 29) g.children.slice(from).forEach(o => { o.position.y += y - 29; if (sunk) o.position.z -= 1.9; });
   }
 
   // Built-in grinder: hopper with beans, burrs, chute
