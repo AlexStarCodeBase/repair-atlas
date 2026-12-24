@@ -24,7 +24,7 @@ const TOLD = {
   unknown: ['no source says which way it turns, so no arrow is drawn', 'knob autodial autosteam nozzle soak'],
   look: ['the drawing shows what to look at once it is off, out or plugged in', 'chargelamp portblue portlook chargelook askwalls worn automark battlamp warnlamp lamps tankleak pressure'],
   order: ['the drawing shows what goes where, in which order, or how the arrow on the part must point', 'jumpred up descale container askflush autotankdry podon podreset podneedle podenter testlamp offlights hotplugs flush'],
-  clean: ['the drawing shows the cleaning, which is what the step is about', 'soapwash brush groupwipe rimwipe dryoff askdry burr askbugs podmyk keyblow'],
+  clean: ['the drawing shows the cleaning, which is what the step is about', 'soapwash brush groupwipe rimwipe dryoff askdry burr askbugs keyblow'],
   leave: ['a warning, or a job for somebody else', 'autostone call roadside nolock tow fuelpump plugpatch wiperban fusebox basket podalt bulb'],
 };
 const why = Object.fromEntries(Object.entries(TOLD).flatMap(([k, [, list]]) => list.split(' ').map(p => [p, k]))), told = new Set();

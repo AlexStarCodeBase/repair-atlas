@@ -26,7 +26,7 @@
     podrinse: () => arrow(14, 16, 14, 52) + pm(28, 12) + run(78, 60) + cup(78, 82) + bad(116, 24) + kcup(142, 14) + t(186, 82, '× 2', 22, 'v') + cup(148, 70) + wave(139, 75, 18, 10),
     podholder: () => holder(36, 20) + arrow(58, 104, 58, 82) + funnel(43, 54) + arrow(104, 34, 130, 34) + r(150, 6, 34, 10, 3, 'dark') + p('M174 16v8', 'thick') + p('M168 26v16M176 26v16', 'flow') + holder(142, 54) + drop(204, 72, .8),
     podlevel: () => g(66, 48, kcup(0, -12), 1, 20) + bad(66, 14) + p('M34 76h64l-6 24H40z', 'dark') + arrow(108, 60, 134, 60) + kcup(176, 34) + p('M144 60h64l-6 26h-52z', 'dark') + yes(176, 14),
-    podcapsule: s => /Vertuo|圆顶/.test(s) ? dome(64, 36, 'cof') + arrow(64, 60, 64, 84) + yes(100, 30) + g(174, 56, dome(0, 0), 1, 180) + bad(210, 30) : kcup(64, 40, 'cof') + yes(100, 30) + kcup(172, 40) + c(166, 40, 2, 'dark') + c(178, 40, 2, 'dark') + bad(208, 30),
+    podcapsule: (s, m) => /Vertuo|圆顶/.test(s + (m ? m.name : '')) ? dome(64, 36, 'cof') + arrow(64, 60, 64, 84) + yes(100, 30) + g(174, 56, dome(0, 0), 1, 180) + bad(210, 30) : kcup(64, 40, 'cof') + yes(100, 30) + kcup(172, 40) + c(166, 40, 2, 'dark') + c(178, 40, 2, 'dark') + bad(208, 30),
     podlock: () => c(78, 52, 36, 'mid') + c(78, 52, 24) + p('M78 52L42 52', 'thick') + turn(78, 52, 44, -1) + r(158, 46, 46, 38, 6, 'dark') + p('M168 46v-10q0-13 13-13t13 13v10', 'thick') + c(181, 64, 5, 'lit'),
     podeject: s => (/往右转/.test(s) ? turn(212, 26, 16) : '') + p('M30 84h80l-6 16H36z', 'dark') + r(36, 60, 68, 24, 5) + p('M38 58L100 18', 'thick') + arrow(118, 52, 118, 18) + dome(172, 40, 'cof') + arrow(172, 64, 172, 84) + p('M146 88h54v12h-54z', 'mid'),
     podair: () => tankBox(28, 20, 16) + [[44, 66], [54, 56], [66, 70]].map(a => c(a[0], a[1], 4)).join('') + arrow(94, 56, 126, 56) + r(138, 14, 60, 18, 5, 'mid') + run(168, 34) + p('M142 58h56l-6 40h-44z') + wave(146, 70, 48, 24),
@@ -42,7 +42,7 @@
     podbin: () => r(26, 20, 62, 72, 5) + r(34, 54, 46, 28, 3, 'dark') + arrow(94, 68, 126, 68) + p('M136 50h72l-5 44h-62z') + kcup(158, 64, 'cof') + kcup(186, 68, 'cof'),
     podstuck: () => pm(28, 14, 1) + g(76, 44, kcup(0, 0, 'cof'), .8, 28) + c(178, 48, 28, 'ban') + finger(168, 36) + p('M158 68L198 28', 'banl'),
     podspoon: () => p('M30 58h76l-8 40H38z', 'dark') + g(68, 50, kcup(0, 0, 'cof'), 1, 24) + p('M92 46L150 16', 'thick') + p('M80 52q4-10 14-8l-2 8q-8 6-12 0z', 'mid') + arrow(166, 62, 192, 62) + yes(208, 62),
-    podcool: s => (/压下/.test(s) ? arrow(12, 66, 12, 92) + arrow(12, 48, 12, 22) : '') + pm(24, 14) + clock(132, 46, minutes(s) || '', 26) + p('M196 24v52M180 36l32 28M212 36l-32 28', 'flow'),
+    podcool: s => (/压下/.test(s) ? arrow(12, 66, 12, 92) + arrow(12, 48, 12, 22) : '') + pm(24, 14) + clock(132, 46, minutes(s.replace(/^.*?等 ?(?=\d)/, '')) || '', 26) + p('M196 24v52M180 36l32 28M212 36l-32 28', 'flow'),
     podunplug: s => plugs(44, 42) + arrow(90, 82, 40, 82) + wall(104, 28) + (/10 秒/.test(s) ? clock(190, 44, '10 s', 26) : /30 分钟/.test(s) ? clock(190, 44, '30 min', 26) : r(170, 22, 32, 58, 6) + r(174, 29, 24, 40, 2, 'glass') + c(186, 74, 2, 'dark')),
     podwipe: () => r(30, 16, 76, 24, 6, 'mid') + r(60, 40, 16, 12, 2, 'dark') + cloth(76, 48) + drop(56, 70, .7) + arrow(130, 44, 156, 44) + r(168, 30, 50, 22, 6, 'mid') + yes(194, 72),
     podmax: () => tankBox(60, 20, 10) + p('M54 40h70', 'redl') + t(144, 45, 'MAX', 14, 'v') + drop(50, 30, .8) + drop(134, 74, .8) + arrow(176, 30, 176, 66),
@@ -52,7 +52,7 @@
     podclean: () => r(28, 14, 80, 28, 8, 'mid') + run(68, 44) + p('M42 66h54l-6 34H48z') + wave(46, 78, 46, 18) + c(160, 50, 22) + c(160, 50, 9, 'act') + p('M190 34a32 32 0 0 1-8 40M176 78l5-4 5 5', 'go') + bad(214, 24),
     // Only for the plain lists
     podblink: s => { const n = /闪一下、停/.test(s) ? 1 : /闪两下/.test(s) ? 2 : /闪三下/.test(s) ? 3 : 0, on = i => n ? i < n : true; return [0, 1, 2, 3].map(i => c(44 + i * 34, 44, 12, on(i) && i < (n || 4) ? 'lit' : 'b')).join('') + (n ? p(`M${44 + n * 34} 66v14M${54 + n * 34} 66v14`, 'thick') : arrow(40, 76, 150, 76)) + button(200, 48); },
-    podsteady: () => lamp(70, 50, 1) + arrow(100, 50, 132, 50) + pm(150, 12) + yes(224, 74),
+    podsteady: s => lamp(70, 50, !/灭了/.test(s)) + arrow(100, 50, 132, 50) + (/灭了/.test(s) ? cup(172, 46) + wave(163, 51, 18, 10, 'cof') + yes(212, 74) : pm(150, 12) + yes(224, 74)),
     podbrew: () => pm(26, 12) + run(76, 58, 'oill') + mug(76, 78) + c(176, 50, 28, 'ban') + p('M160 62L194 38', 'thick') + p('M156 70L196 30', 'banl'),
     podall: () => [0, 1, 2, 3, 4, 5].map(i => c(38 + i * 32, 36, 11, 'lit')).join('') + arrow(120, 54, 120, 78) + kcup(150, 72) + arrow(172, 80, 196, 80),
     podalt: () => p('M28 92L76 24l24 34 14-18 36 52z', 'mid') + p('M64 41l12-17 13 18-12-4z') + c(192, 52, 24, 'ban') + r(188, 34, 8, 30, 3, 'red') + p('M175 69L209 35', 'banl'),
@@ -61,7 +61,7 @@
     podfit: () => holder(52, 16) + arrow(74, 50, 74, 70) + p('M28 74h92v24H28z') + r(50, 74, 48, 24, 2, 'dark') + p('M130 30l12 12M142 24v16M156 30l-10 12', 'go') + yes(190, 54),
     podout: () => pm(28, 14, 1) + arrow(76, 88, 76, 68) + holder(140, 30) + arrow(162, 92, 162, 68),
     podused: () => pm(28, 14, 1) + arrow(108, 44, 138, 44) + kcup(168, 32, 'cof') + p('M148 72h42l-4 28h-34z', 'mid'),
-    podhold: s => r(22, 26, 90, 48, 8, 'dark') + (/8 oz|两个(按键|箭头)|12 oz 键/.test(s) ? button(50, 50, 2) + finger(48, 60) + finger(76, 60) : button(66, 50) + finger(64, 60)) + clock(178, 46, minutes(s) || '', 26),
+    podhold: s => r(22, 26, 90, 48, 8, 'dark') + (/8 oz|两个(按?键|箭头)|1[02] oz 键/.test(s) ? button(50, 50, 2) + finger(48, 60) + finger(76, 60) : button(66, 50) + finger(64, 60)) + clock(178, 46, minutes(s.replace(/^.*?按住/, '')) || '', 26),
     podpress: s => r(26, 26, 74, 48, 8, 'dark') + button(63, 50) + finger(60, 58) + (/3 次/.test(s) ? t(122, 58, '× 3', 24, 'v') : arrow(116, 50, 142, 50)) + r(168, 14, 44, 14, 4, 'mid') + run(190, 30) + p('M168 54h44l-4 40h-36z') + wave(171, 66, 38, 24),
     podpot: () => r(38, 12, 74, 20, 5, 'mid') + run(75, 34) + p('M46 56h58v44H46z', 'glass') + wave(49, 74, 52, 24) + steam(120, 58) + arrow(178, 78, 130, 78),
     poddishes: () => r(36, 10, 78, 88, 5) + p('M36 30h78') + c(48, 20, 3, 'act') + r(48, 40, 54, 22, 2, 'mid') + p('M46 66h58M46 86h58', 'th') + yes(140, 28) + tankBox(160, 24, 60),
@@ -69,7 +69,7 @@
     podsoak: () => pm(28, 12) + p('M42 44q6 8 0 16M50 40q6 10 0 20', 'flow') + clock(156, 46, '30 min', 30),
     podupright: () => r(40, 14, 60, 80, 8) + r(48, 22, 44, 18, 4, 'dark') + arrow(112, 88, 112, 26) + p('M170 26v44M151 37l38 22M189 37l-38 22', 'flow') + c(170, 48, 32, 'ban') + p('M147 25L193 71', 'banl'), podthaw: () => r(40, 22, 54, 66, 8) + r(48, 30, 38, 16, 4, 'dark') + clock(176, 48, '2 h', 26),
     podplughold: () => c(66, 50, 26, 'dark') + c(66, 50, 15, 'act') + arrow(66, 6, 66, 32) + t(116, 62, '+', 30) + r(142, 36, 36, 26, 5, 'dark') + p('M178 43h14M178 55h14M142 49h-14', 'thick') + arrow(196, 49, 222, 49),
-    podtwelve: s => cup(56, 44) + wave(47, 49, 18, 10) + arrow(82, 54, 108, 54) + t(140, 64, '× ' + ((/至少 (\d+) 次/.exec(s) || /冲(两)遍/.exec(s) || /重复(两)次/.exec(s) || ['', '2'])[1].replace('两', '2')), 28, 'v') + drop(200, 50, 1.300)
+    podtwelve: s => cup(56, 44) + wave(47, 49, 18, 10) + arrow(82, 54, 108, 54) + t(140, 64, '× ' + ((/至少 (\d+) 次/.exec(s) || /冲(两)遍/.exec(s) || (/重复两次|冲三次/.test(s) ? ['', '3'] : null) || ['', '2'])[1].replace('两', '2')), 28, 'v') + drop(200, 50, 1.300)
   });
 
   // Which drawing goes with a line of a plain list. The lines that the guided check also uses share its drawing.
@@ -77,8 +77,8 @@
   for (const [key, q] of Object.entries(A.PODS.GUIDED)) { IDS.add(key.split('/')[1]); for (const [, , pic, , head, more, , , o] of q.steps) LINE[(o && o.tag ? o.tag[0] : '') + head + (more || '')] = pic; }
   const RULES = [
     // putting it away
-    [/^关机，拔掉插头，取出用过/, 'podout'], [/^倒空水箱/, 'podtank'], [/^直立放在/, 'podupright'], [/^再用时：.*除一次垢/, 'descale'], [/^再用时/, 'podtwelve'], [/^在零度以下/, 'podthaw'], [/^拔掉插头。打开机头/, 'podeject'], [/^合上机头/, 'podlock'], [/^按住按键不放/, 'podplughold'], [/^大约 30 秒后|^排空后它|^排完它会/, 'podcool'], [/^同时按 Espresso/, 'podpress'], [/^取下水箱，抬起/, 'podpot'], [/^同时按住两个键/, 'podhold'], [/^压下把手，倒空/, 'trayout'],
-    [/^要用的时候再开机/, 'podon'], [/^(停用 |平时它停用).*自己关机/, 'podcool'], [/^想改成 30 分钟|^不想让它自动关机/, 'podhold'], [/^先把机器连上/, 'podwifi'], [/^打开 Keurig App/, 'podset'], [/^到时间之前/, 'podfill'],
+    [/^关机，拔掉插头，取出用过/, 'podout'], [/^倒空水箱/, 'podtank'], [/^直立放在/, 'podupright'], [/^再用时：.*除一次垢/, 'descale'], [/^再用时/, 'podtwelve'], [/^在零度以下/, 'podthaw'], [/^拔掉插头。打开机头/, 'podeject'], [/^合上机头/, 'podlock'], [/^按住按键不放/, 'podplughold'], [/^大约 30 秒后|^排空后它|^排完它会/, 'askoff'], [/^同时按 Espresso/, 'podpress'], [/^取下水箱，抬起/, 'podpot'], [/^同时按住两个键/, 'podhold'], [/^压下把手，倒空/, 'trayout'],
+    [/^要用的时候再开机/, 'podon'], [/^(停用 |平时它停用).*自己关机/, 'askoff'], [/^想改成 30 分钟|^不想让它自动关机/, 'podhold'], [/^先把机器连上/, 'podwifi'], [/^打开 Keurig App/, 'podset'], [/^到时间之前/, 'podfill'],
     [/^(按一下|再按一下|继续按)设置键/, 'podpress'], [/太阳图标/, 'podset'],
     [/^先看插头和插座/, 'wetplug'], [/^只有一点水/, 'podunplug'], [/^(还是不行|其他情况|灯乱闪|4 到 12)/, 'call'], [/^(有焦味)/, 'wetplug'], [/^只用/, 'descale'], [/连按 3 次|最大杯量。冲完|^(倒空水箱，加.*|冲泡键)一闪就按/, 'podpress'], [/^停下后/, 'autorefill'],
     // lights
