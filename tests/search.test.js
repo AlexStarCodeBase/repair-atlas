@@ -29,7 +29,7 @@ const T = [
  // symptom reported on the wrong part
  ['蒸汽很弱','pump','steam'],['Water leaks around the portafilter','tray','gasketleak'],
  // must not answer
- ['这台机器多少钱','shell',null],['Where can I buy spare parts?','porta','part'],['怀孕能喝咖啡吗','shell','caff'],['coffee is too weak','porta','strong'],['how do I test my water hardness','tank','hard'],['mug is too tall to fit','tray','tall'],['不锈钢外壳怎么擦亮','shell','shine'],['保修期多久','power','support'],['Can I paint the housing red?','shell',null],
+ ['这台机器多少钱','shell',null],['Where can I buy spare parts?','porta','part'],['怀孕能喝咖啡吗','shell','caff'],['哪种牛奶好打泡','wand','milkpick'],['can I use oily beans','porta','feed'],['怎么一次做两杯','porta','pair'],['耗电多少','power','watt'],['ran it without water','tank','dryrun'],['咖啡有塑料味','tank','odor'],['coffee is too weak','porta','strong'],['how do I test my water hardness','tank','hard'],['mug is too tall to fit','tray','tall'],['不锈钢外壳怎么擦亮','shell','shine'],['保修期多久','power','support'],['Can I paint the housing red?','shell',null],
  ['怎么连接 WiFi','panel',null],['Can I control it from my phone?','board',null],['能做冷萃吗','group',null],['What is the tank capacity?','tank',null],
  ['推荐一款咖啡豆','porta',null],['How heavy is it?','shell',null],['能换成 58 毫米手柄吗','porta',null],['Which grinder should I get?','porta',null],
  ['今天天气怎么样','tank',null],['How do I make a latte?','wand','drinks'],['可以放在橱柜里吗','shell',null],['Who designed this machine?','shell',null],

@@ -254,7 +254,7 @@ const GUESS = [
   ["空调坏了", "car", ["acwarm", "cabinfilter"]],
   ["轮子有问题", "car", ["flat", "tpms", "vibration", "tread", "pull"]],
   ["车门打不开", "car", ["doors"]],
-  ["座椅不动", "car", ["fuse"]],
+  ["座椅不动", "car", ["fuse", "seatstuck"]],
   ["喇叭坏了", "car", ["fuse"]],
   ["变速箱坏了", "car", ["gearbox"]],
   ["排气管坏了", "car", ["enginenoise", "leaks"]],

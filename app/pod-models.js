@@ -269,7 +269,7 @@
     pstuck: '胶囊+卡|卡住|把手+压不|把手+转不|把手+锁不|把手+打不开|盖子+合不|盖子+关不|盖子+打不开|机头+打不开|合不上|关不上|锁不上|stuck|jammed|won\'t close|not closing|doesn\'t close|won\'t open|not open|handle+won\'t|lever+won\'t|handle+down|lid+won\'t|won\'t lock|not locking|弹不出|不弹出|退不出|won\'t eject|not eject|capsule+won\'t|pod+won\'t|my k-cup|reusable filter',
     pleak: '漏水|下面有水|底下有水|台面+水|接水盘+水|接水盘+满|胶囊盒+水|渗水|leak|water under|water underneath|puddle|water on the counter|drip tray+full|drip tray+water|capsule container+water',
     ppower: '开不了机|不开机|没反应|没有反应|没电|不通电|自己关|自动关机|won\'t turn on|not turning on|doesn\'t turn on|no power|dead|no response|won\'t power|turns off|turning off|shuts off|shuts itself off|shutting itself off|turns itself off|switches itself off|shutting off|switches off|keeps turning off|no lights',
-    ptaste: '怪味|异味|难喝|塑料味|霉味|漂白|焦味+咖啡|太苦|发苦|太酸|发酸|苦|酸|taste|tastes bad|tastes odd|plastic taste|bitter|sour|burnt taste|stale|moldy|chlorine',
+    ptaste: '异味|难喝|霉味|漂白|焦味+咖啡|太苦|发苦|太酸|发酸|苦|酸|taste|tastes bad|tastes odd|bitter|sour|burnt taste|stale|moldy|chlorine',
     plights: '指示灯|灯+闪|灯+亮|灯+意思|橙灯|橙色|屏幕|提示|报警|warning light|light+flash|light+blink|lights+on|light+mean|blinking|flashing|orange light|red light|error|message|not recognized|won\'t recognize|doesn\'t recognize',
     pneedle: '刺针|clean+needle|针头|针+堵|针+清|清理针|回形针|needle|paper clip|paperclip|exit needle|entrance needle|clogged|unclog|blocked|堵',
     pdescale: '一次垢|除垢|水垢|除水垢|除垢灯|descal|limescale|scale|vinegar|calcium',
