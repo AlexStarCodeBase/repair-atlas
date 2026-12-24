@@ -172,6 +172,7 @@ details.all li.at{color:var(--ink);font-weight:700}
 .rest b{flex:none;width:20px;font:700 17px/24px var(--num)}
 #tools.flat>:not(#part){display:none}
 .first{margin:12px 0 18px}.first p{margin:0 0 6px;font-size:15px;font-weight:700}.first.small{margin:6px 0 10px}.first.small p{font-size:14px;margin-bottom:4px}.first.small .chips{gap:6px}.first.small button{min-height:32px;padding:4px 9px;font-size:13px}
+#partly{margin:0 0 14px;padding:8px 14px;background:var(--fill);border-inline-start:4px solid var(--care);font-size:15px}#partly button{min-height:0;padding:2px 6px}
 .src{border-top:1px solid var(--line);padding-top:12px;margin-top:20px;font-size:14px;color:var(--soft)}
 .ans{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--fill);border-radius:6px;padding:14px 16px;margin:12px 0}
 .short{display:none}
@@ -213,19 +214,33 @@ details.all li.at{color:var(--ink);font-weight:700}
 <details id="foot"><summary id="legals"></summary><p class="soft" id="note"></p></details><button type="button" class="text" id="wrong"></button>
 </div><p id="legal"></p></main>
 <script>
-// If a file the answers or the danger checks need did not arrive, the page must not look as if it works: it says so and offers to load again.
-// The drawing, the small models and the extra pictures may be missing; the rest works without them.
+// If a file did not arrive, the page must not look as if nothing happened: it says so and offers to load again.
+// broken = a script stopped, or a file that every answer and danger check needs is missing: no answers at all. part = the rest still works, but some answers,
+// pictures or records may be missing: one line on top. The drawing files in vendor/ have a message and a button of their own (app.js).
 (function () {
-  var lost = false, SPARE = /vendor\/|(sense|says|trace|sorts(-more)?|decide|[a-z]+-(pics|works|model)|(pod|auto|brew)-flows)\.js/;
-  addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'SCRIPT' && !SPARE.test(t.getAttribute('src') || '')) lost = true; }, true);
+  var broken = false, part = false, zh = false, slow, SPARE = /(sense|says|recalls|plain3d|cars-ask|sorts|decide|(cars|auto|pod)-model|(auto|pod)-pics|(cars|brew|pod)-flows|pod-works)\.js/, $ = function (id) { return document.getElementById(id); };
+  try { zh = localStorage.getItem('atlas-language') === 'zh'; } catch (e) { /* English then */ }
+  var put = function (box, tag, text) { var n = document.createElement(tag); n.textContent = text; box.append(n); return n; };
+  var again = function (box) { var b = put(box, 'button', zh ? '重新打开' : 'Load again'); b.type = 'button'; b.className = 'go'; b.id = 'again'; b.onclick = function () { location.reload(); }; return b; };
+  var danger = function (box) { put(box, 'p', zh ? '如果有冒烟、着火、触电、漏油，或者刹车不管用，先停下来，离开危险，需要时打急救或报警电话。' : 'If there is smoke, fire, a shock, a fuel leak, or brakes that do not work, stop using it, get clear, and call your local emergency number if needed.'); };
+  addEventListener('error', function (e) {
+    var t = e.target, src = t && t !== window && t.getAttribute('src') || '';
+    if (document.readyState === 'complete') return;
+    if (t && t.tagName === 'SCRIPT') { if (/^vendor\//.test(src)) return; if (SPARE.test(src)) part = true; else broken = true; }
+    else if (e.filename && e.filename.indexOf(new URL('.', location.href).href) === 0 && !/\/vendor\//.test(e.filename)) broken = true;
+  }, true);
+  // Nothing on the page works until the last file is here, so a long wait is explained.
+  slow = setTimeout(function () { if (window.atlasState) return; var out = $('out'); if (!out) return; out.textContent = ''; put(out, 'h2', zh ? '网页还在加载' : 'Still loading'); put(out, 'p', zh ? '网络比较慢，加载完才能查问题。等一会儿还没好，就重新打开。' : 'The connection is slow, and you can ask once everything is here. If this stays, load it again.'); again(out); danger(out); }, 12000);
   addEventListener('load', function () {
-    var out = document.getElementById('out'), zh = false; if (!lost && (window.claude || window.atlasState && out.textContent.trim())) return;
-    try { zh = localStorage.getItem('atlas-language') === 'zh'; } catch (e) { /* English then */ }
-    document.querySelectorAll('#ask, #foot, #wrong, #pop, #tools, #lang, #cats').forEach(function (n) { n.hidden = true; n.style.display = 'none'; });
-    var add = function (tag, text) { var n = document.createElement(tag); n.textContent = text; out.append(n); return n; }; out.textContent = ''; document.getElementById('msg').textContent = '';
-    add('h2', zh ? '网页没有完整打开' : 'The page did not load completely'); add('p', zh ? '有文件没有下载下来，现在给不出可靠的答案。检查网络，再重新打开。' : 'Some files did not arrive, so it cannot give reliable answers now. Check your connection and load it again.');
-    var b = add('button', zh ? '重新打开' : 'Load again'); b.type = 'button'; b.className = 'go'; b.id = 'again'; b.onclick = function () { location.reload(); };
-    add('p', zh ? '如果有冒烟、着火、触电、漏油，或者刹车不管用，先停下来，离开危险，需要时打急救或报警电话。' : 'If there is smoke, fire, a shock, a fuel leak, or brakes that do not work, stop using it, get clear, and call your local emergency number if needed.');
+    clearTimeout(slow); var out = $('out'), up = window.claude || window.atlasState && out.textContent.trim();
+    document.querySelectorAll('link[rel=stylesheet]').forEach(function (l) { if (/^https?:/.test(l.getAttribute('href'))) return; try { if (!l.sheet || !l.sheet.cssRules.length) part = true; } catch (e) { if (/^http/.test(location.protocol)) part = true; /* opened from a folder: no telling */ } });
+    if (!broken && up) {
+      if (!part) return; var line = document.createElement('p'); line.id = 'partly'; line.setAttribute('role', 'status'); put(line, 'span', zh ? '有资料没有加载出来，答案可能不完整。' : 'Some information did not load, so answers may be incomplete.'); var b = again(line); b.className = 'text'; b.id = ''; $('scroll').prepend(line); return;
+    }
+    document.querySelectorAll('#ask, #foot, #wrong, #pop, #tools, #lang, #cats, #spec').forEach(function (n) { n.hidden = true; n.style.display = 'none'; });
+    out.textContent = ''; $('msg').textContent = '';
+    put(out, 'h2', zh ? '网页没有完整打开' : 'The page did not load completely'); put(out, 'p', zh ? '有文件没有下载下来，现在给不出可靠的答案。检查网络，再重新打开。' : 'Some files did not arrive, so it cannot give reliable answers now. Check your connection and load it again.');
+    again(out); danger(out);
   });
 })();
 </script>

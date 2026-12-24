@@ -47,7 +47,7 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-save --no-audit --no-fund playwright@1.63.0 && npx playwright install --with-deps chromium
-      - run: node tests/browser/run.js risk web match replay carry steady works layout reach
+      - run: node tests/browser/run.js risk web match replay carry steady works layout reach lost
   answers:
     # Every answer of every check, clicked in the page. Nothing is published while one of them leads to an empty page.
     if: ${{ !inputs.ref }}
