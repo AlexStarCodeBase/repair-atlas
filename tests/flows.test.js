@@ -184,7 +184,7 @@ ok(['camry', 'rav4', 'corolla', 'tacoma', 'rx350', 'crv', 'civic', 'accord', 'na
 for (const m of TPMS) { const f = F.flowOf(m, 'tpms'), s = JSON.stringify(f.nodes); ok(!/制动液|气囊|橙色|油管|undefined|放气到/.test(s), m, 'asks for something owners should not do'); ok(f.nodes.flat.list === 'flat' && f.nodes.flat.to.every(o => o[3] === 'hand'), m, 'a flat tire ends as fixed'); }
 // Cars: check engine light, or for electric cars, which have no such light, "does not charge".
 const MIL = CAR.MODELS.filter(m => F.flowOf(m.id, 'mil')).map(m => m.id), PLUG = CAR.MODELS.filter(m => F.flowOf(m.id, 'charging')).map(m => m.id);
-ok(MIL.length === 50 && PLUG.join() === CAR.MODELS.filter(m => m.ev).map(m => m.id).join() && CAR.MODELS.every(m => MIL.includes(m.id) !== PLUG.includes(m.id)), 'which cars have the third check', MIL.length, PLUG);
+ok(MIL.length === 51 && PLUG.join() === CAR.MODELS.filter(m => m.ev).map(m => m.id).join() && CAR.MODELS.every(m => MIL.includes(m.id) !== PLUG.includes(m.id)), 'which cars have the third check', MIL.length, PLUG);
 for (const m of MIL) {
   const f = F.flowOf(m, 'mil'), s = JSON.stringify(f.nodes), to = (k, a) => f.nodes[k].to.find(x => x[0] === a)[3];
   ok(to('light', 'flash') === 'slow' && f.nodes.slow.to.every(a => a[3] === 'hand') && to('other', 'shake') === 'slow', m, 'a flashing light must end with a technician');
@@ -192,16 +192,16 @@ for (const m of MIL) {
   ok(!/制动液|气囊|橙色|油管|火花塞|喷油|清除故障码|clear the code|spark plug|undefined/.test(s), m, 'asks for something owners should not do');
 }
 const having = k => MIL.filter(m => F.flowOf(m, 'mil').nodes[k]).sort().join(), list = s => s.split(' ').sort().join();
-ok(MIL.every(m => { const f = F.flowOf(m, 'mil'); return !(f.nodes.door || f.nodes.adapter) || !f.nodes.cap; }) && having('door') === list('f150 explorer nautilus') && having('adapter') === list('silverado sierra xt5 encoregx'), 'cap advice on a car without a cap');
+ok(MIL.every(m => { const f = F.flowOf(m, 'mil'); return !(f.nodes.door || f.nodes.adapter) || !f.nodes.cap; }) && having('door') === list('f150 explorer nautilus') && having('adapter') === list('silverado sierra xt5 encoregx equinox'), 'cap advice on a car without a cap');
 ok(['crv', 'civic', 'accord', 'mdx', 'rogue', 'qx60', 'outlander', 'xc60', 'ram1500', 'grandcherokee', 'durango', 'pacifica'].every(m => !F.flowOf(m, 'mil').nodes.cap), 'cap advice on a capless car');
-ok(MIL.filter(m => !F.flowOf(m, 'mil').nodes.code).sort().join() === list('ram1500 grandcherokee wrangler durango pacifica silverado sierra xt5 encoregx f150 explorer maverick nautilus outlander cx5 outback glc countryman x3 x5 x1 bmw3'), 'code reader where the maker does not want one');
+ok(MIL.filter(m => !F.flowOf(m, 'mil').nodes.code).sort().join() === list('ram1500 grandcherokee wrangler durango pacifica silverado sierra xt5 encoregx equinox f150 explorer maverick nautilus outlander cx5 outback glc countryman x3 x5 x1 bmw3'), 'code reader where the maker does not want one');
 // The plain list of steps says the same as the guided check about the fuel cap and the code reader.
 for (const m of MIL) { const s = CAR.kbFor(m).find(e => e.id === 'mil').zh[2].join(), f = F.flowOf(m, 'mil').nodes; ok(/用 OBD2 读码器读出/.test(s) === !!f.code && /不要自己插读码器/.test(s) === !f.code, m, 'the step list and the check disagree about the code reader'); ok(/油箱盖/.test(s) === !!f.cap, m, 'the step list and the check disagree about the fuel cap'); }
 const e = F.flowOf('camry', 'mil'); ok(F.walk(e, [['light', 'steady'], ['other', 'none'], ['cap', 'tight'], ['level', 'no']]).at === 'code' && F.walk(e, [['light', 'steady'], ['other', 'none'], ['cap', 'loose'], ['trips', 'on']]).at === 'code', 'Camry engine light order');
 for (const m of PLUG) { const f = F.flowOf(m, 'charging'), s = JSON.stringify(f.nodes); ok(!/发动机|汽油|机油|engine|gasoline/.test(s), m, 'engine advice on an electric car'); ok(f.start === 'heat' && ['yes', 'unsure'].every(a => F.walk(f, [['heat', a]]).at === 'leave') && f.nodes.leave.to.every(a => a[3] === 'hand') && (f.nodes.port ? F.walk(f, [['heat', 'no'], ['port', 'yes']]).at === 'hand' : !R.LINKS['charge.debris'].at[m]), m, 'heat and dirt stop the check'); }
 // Cars: engine overheating, or for electric cars, range that drops fast.
 const HEAT = CAR.MODELS.filter(m => F.flowOf(m.id, 'overheat')).map(m => m.id), RANGE = CAR.MODELS.filter(m => F.flowOf(m.id, 'range')).map(m => m.id);
-ok(HEAT.length === 50 && RANGE.join() === PLUG.join() && CAR.MODELS.every(m => HEAT.includes(m.id) !== RANGE.includes(m.id)), 'which cars have the fourth check', HEAT.length, RANGE);
+ok(HEAT.length === 51 && RANGE.join() === PLUG.join() && CAR.MODELS.every(m => HEAT.includes(m.id) !== RANGE.includes(m.id)), 'which cars have the fourth check', HEAT.length, RANGE);
 for (const m of HEAT) {
   const f = F.flowOf(m, 'overheat'), s = JSON.stringify(f.nodes), to = (k, a) => f.nodes[k].to.find(x => x[0] === a)[3];
   ok(f.start === 'steam' && to('steam', 'yes') === 'steamoff' && to('steam', 'unsure') === 'steamoff' && to('steamoff', 'leak') === 'hand', m, 'steam means switch off first');

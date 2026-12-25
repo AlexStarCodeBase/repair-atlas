@@ -3,15 +3,15 @@
   "coffee": 19,
   "auto": 6,
   "pod": 9,
-  "car": 56,
-  "guided": 3867,
+  "car": 57,
+  "guided": 3927,
   "combos": {
-   "mixed": 1918,
-   "general": 1770,
-   "common": 8515,
-   "steps": 715,
+   "mixed": 1933,
+   "general": 1815,
+   "common": 8652,
+   "steps": 719,
    "model": 179,
-   "none": 1159
+   "none": 1172
   },
   "records": 378,
   "examples": 45
@@ -6997,6 +6997,220 @@
   "xt5/screen": "none",
   "xt5/range": "none",
   "xt5/hvinfo": "none",
+  "equinox/nostart": "mixed",
+  "equinox/jump": "steps",
+  "equinox/battlight": "general",
+  "equinox/mil": "mixed",
+  "equinox/oillight": "mixed",
+  "equinox/oilcheck": "common",
+  "equinox/overheat": "mixed",
+  "equinox/coolantlow": "steps",
+  "equinox/tpms": "mixed",
+  "equinox/flat": "common",
+  "equinox/tread": "common",
+  "equinox/vibration": "mixed",
+  "equinox/pull": "mixed",
+  "equinox/brakenoise": "mixed",
+  "equinox/brakelight": "mixed",
+  "equinox/srs": "common",
+  "equinox/wipers": "steps",
+  "equinox/washer": "general",
+  "equinox/headlight": "general",
+  "equinox/taillight": "general",
+  "equinox/fuse": "common",
+  "equinox/key": "mixed",
+  "equinox/shift": "general",
+  "equinox/acwarm": "mixed",
+  "equinox/cabinfilter": "steps",
+  "equinox/foggy": "general",
+  "equinox/glare": "general",
+  "equinox/leaks": "mixed",
+  "equinox/enginenoise": "general",
+  "equinox/airfilter": "common",
+  "equinox/thirsty": "mixed",
+  "equinox/gascap": "common",
+  "equinox/hoodopen": "common",
+  "equinox/wrongfuel": "general",
+  "equinox/lockedin": "common",
+  "equinox/window": "general",
+  "equinox/doors": "general",
+  "equinox/heater": "general",
+  "equinox/drain": "general",
+  "equinox/weak": "general",
+  "equinox/gearbox": "general",
+  "equinox/slip": "general",
+  "equinox/chip": "common",
+  "equinox/wetfloor": "general",
+  "equinox/phone": "general",
+  "equinox/camera": "general",
+  "equinox/parkbrake": "mixed",
+  "equinox/nofuel": "common",
+  "equinox/bump": "general",
+  "equinox/alarm": "general",
+  "equinox/belt": "general",
+  "equinox/beltneck": "common",
+  "equinox/service": "common",
+  "equinox/wiperdead": "general",
+  "equinox/beep": "general",
+  "equinox/cruise": "general",
+  "equinox/assist": "general",
+  "equinox/mirror": "general",
+  "equinox/steering": "general",
+  "equinox/smell": "general",
+  "equinox/keyturn": "general",
+  "equinox/domelight": "general",
+  "equinox/alllights": "general",
+  "equinox/battclean": "common",
+  "equinox/brakerust": "common",
+  "equinox/garage": "general",
+  "equinox/mice": "common",
+  "equinox/paint": "common",
+  "equinox/startstop": "mixed",
+  "equinox/smog": "general",
+  "equinox/pumpclick": "general",
+  "equinox/wheellock": "common",
+  "equinox/gauges": "general",
+  "equinox/reardefrost": "general",
+  "equinox/seatheat": "general",
+  "equinox/squeak": "general",
+  "equinox/doorclose": "general",
+  "equinox/towcar": "common",
+  "equinox/windnoise": "general",
+  "equinox/remotestart": "general",
+  "equinox/hazards": "general",
+  "equinox/glovebox": "general",
+  "equinox/codes": "general",
+  "equinox/misfire": "common",
+  "equinox/lean": "common",
+  "equinox/rich": "common",
+  "equinox/catcode": "common",
+  "equinox/evap": "common",
+  "equinox/coldcode": "common",
+  "equinox/o2code": "common",
+  "equinox/camcode": "common",
+  "equinox/transcode": "common",
+  "equinox/quote": "common",
+  "equinox/due": "common",
+  "equinox/patch": "common",
+  "equinox/newtires": "common",
+  "equinox/sat": "common",
+  "equinox/usedcar": "common",
+  "equinox/recall": "common",
+  "equinox/catgone": "common",
+  "equinox/stall": "common",
+  "equinox/exhaustsmoke": "common",
+  "equinox/warmup": "common",
+  "equinox/floaty": "common",
+  "equinox/revgrind": "common",
+  "equinox/lens": "common",
+  "equinox/octane": "common",
+  "equinox/e15": "common",
+  "equinox/oilmuch": "common",
+  "equinox/turnnoise": "common",
+  "equinox/winter": "common",
+  "equinox/batage": "common",
+  "equinox/parkhit": "common",
+  "equinox/blownworth": "common",
+  "equinox/shieldrattle": "common",
+  "equinox/outwarranty": "common",
+  "equinox/snowstuck": "common",
+  "equinox/longpark": "common",
+  "equinox/oilwhich": "common",
+  "equinox/crash": "common",
+  "equinox/deer": "common",
+  "equinox/tiresize": "common",
+  "equinox/dealeronly": "common",
+  "equinox/lostkey": "common",
+  "equinox/childseat": "common",
+  "equinox/additive": "common",
+  "equinox/hail": "common",
+  "equinox/spillseat": "common",
+  "equinox/carbugs": "common",
+  "equinox/towedaway": "common",
+  "equinox/canttow": "common",
+  "equinox/roofmax": "common",
+  "equinox/rust": "common",
+  "equinox/washcar": "common",
+  "equinox/servicecontract": "common",
+  "equinox/wearlife": "common",
+  "equinox/watergas": "common",
+  "equinox/iceglass": "common",
+  "equinox/modes": "common",
+  "equinox/downhill": "common",
+  "equinox/rain": "common",
+  "equinox/sleepcar": "common",
+  "equinox/findshop": "common",
+  "equinox/cameback": "common",
+  "equinox/claim": "common",
+  "equinox/roadtrip": "common",
+  "equinox/wrongcool": "common",
+  "equinox/battswap": "common",
+  "equinox/lightgone": "common",
+  "equinox/drovebrake": "common",
+  "equinox/sap": "common",
+  "equinox/bumperoff": "common",
+  "equinox/oldcar": "common",
+  "equinox/donut": "common",
+  "equinox/seatstuck": "common",
+  "equinox/autohold": "common",
+  "equinox/rattle": "common",
+  "equinox/sellcar": "common",
+  "equinox/acshake": "common",
+  "equinox/startsort": "common",
+  "equinox/gpsmap": "common",
+  "equinox/smashed": "common",
+  "equinox/breakin": "common",
+  "equinox/dashcam": "common",
+  "equinox/savegas": "common",
+  "equinox/tint": "common",
+  "equinox/washbay": "common",
+  "equinox/highidle": "common",
+  "equinox/beamaim": "common",
+  "equinox/lugstuck": "common",
+  "equinox/curbrash": "common",
+  "equinox/pethair": "common",
+  "equinox/chains": "common",
+  "equinox/mirrorfell": "common",
+  "equinox/headliner": "common",
+  "equinox/totaled": "common",
+  "equinox/lampfog": "common",
+  "equinox/wheelbearing": "common",
+  "equinox/cvaxle": "common",
+  "equinox/headgasket": "common",
+  "equinox/drivebelt": "common",
+  "equinox/fuelpumpbad": "common",
+  "equinox/wipedata": "common",
+  "equinox/phonecharge": "common",
+  "equinox/radio": "common",
+  "equinox/recycle": "common",
+  "equinox/hotcabin": "common",
+  "equinox/drowsy": "common",
+  "equinox/plate": "common",
+  "equinox/leaseend": "common",
+  "equinox/dashsound": "common",
+  "equinox/diybrake": "common",
+  "equinox/diyoil": "common",
+  "equinox/nitrogen": "common",
+  "equinox/extinguisher": "common",
+  "equinox/laneoff": "common",
+  "equinox/isgoff": "common",
+  "equinox/shocks": "common",
+  "equinox/enginemount": "common",
+  "equinox/turbo": "common",
+  "equinox/diyplugs": "common",
+  "equinox/evlimit": "none",
+  "equinox/evrain": "none",
+  "equinox/evlife": "none",
+  "equinox/evbreakin": "none",
+  "equinox/evsmog": "none",
+  "equinox/evhome": "none",
+  "equinox/evplug": "none",
+  "equinox/evempty": "none",
+  "equinox/onepedal": "none",
+  "equinox/charging": "none",
+  "equinox/screen": "none",
+  "equinox/range": "none",
+  "equinox/hvinfo": "none",
   "encoregx/nostart": "mixed",
   "encoregx/jump": "steps",
   "encoregx/battlight": "mixed",
@@ -25819,6 +26033,366 @@
    "general": 4,
    "withPage": 1
   },
+  "equinox/nostart": {
+   "questions": 6,
+   "reasons": 10,
+   "general": 3,
+   "withPage": 0
+  },
+  "equinox/tpms": {
+   "questions": 7,
+   "reasons": 10,
+   "general": 1,
+   "withPage": 0
+  },
+  "equinox/mil": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 2,
+   "withPage": 0
+  },
+  "equinox/overheat": {
+   "questions": 8,
+   "reasons": 18,
+   "general": 4,
+   "withPage": 0
+  },
+  "equinox/acwarm": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 0
+  },
+  "equinox/key": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 0
+  },
+  "equinox/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 0
+  },
+  "equinox/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "equinox/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "equinox/glare": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "equinox/thirsty": {
+   "questions": 9,
+   "reasons": 17,
+   "general": 14,
+   "withPage": 0
+  },
+  "equinox/brakelight": {
+   "questions": 4,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 0
+  },
+  "equinox/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 11,
+   "withPage": 0
+  },
+  "equinox/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 0
+  },
+  "equinox/steering": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "equinox/weak": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "equinox/codes": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "equinox/gearbox": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "equinox/drain": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "equinox/heater": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "equinox/enginenoise": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "equinox/smell": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "equinox/alllights": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 3,
+   "withPage": 0
+  },
+  "equinox/headlight": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "equinox/taillight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "equinox/window": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "equinox/doors": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
+   "withPage": 0
+  },
+  "equinox/parkbrake": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 0
+  },
+  "equinox/shift": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "equinox/wiperdead": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "equinox/washer": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "equinox/wetfloor": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "equinox/bump": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "equinox/beep": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "equinox/battlight": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "equinox/slip": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "equinox/foggy": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "equinox/phone": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "equinox/camera": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "equinox/alarm": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "equinox/belt": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "equinox/cruise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "equinox/assist": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "equinox/mirror": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "equinox/keyturn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "equinox/domelight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "equinox/garage": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "equinox/startstop": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 0
+  },
+  "equinox/smog": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "equinox/pumpclick": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "equinox/gauges": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "equinox/reardefrost": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "equinox/seatheat": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "equinox/squeak": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "equinox/doorclose": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "equinox/windnoise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "equinox/remotestart": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "equinox/hazards": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "equinox/glovebox": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "equinox/wrongfuel": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
   "encoregx/nostart": {
    "questions": 6,
    "reasons": 10,
@@ -37714,6 +38288,10 @@
   "xt5": {
    "start": 4,
    "tires": 3
+  },
+  "equinox": {
+   "start": 4,
+   "tires": 4
   },
   "encoregx": {
    "start": 4,

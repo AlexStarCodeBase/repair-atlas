@@ -2379,6 +2379,50 @@
     "how": "online",
     "checked": "2026-12-25"
    }
+  },
+  "equinox": {
+   "oil": {
+    "value": "0W-20 meeting dexos1, with filter: 4.2 qt with front-wheel drive, 5.3 qt with all-wheel drive",
+    "src": "eqcap",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "lug": {
+    "value": "100 lb·ft (140 N·m)",
+    "src": "eqlug",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "wait": {
+    "value": "at least 15 minutes",
+    "src": "eqoil",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "key": {
+    "value": "CR2032",
+    "src": "eqkey",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "cool": {
+    "value": "DEX-COOL coolant",
+    "src": "eqcool",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "brake": {
+    "value": "DOT 3",
+    "src": "eqbf",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   }
   }
  },
  "coffee": {
