@@ -310,7 +310,7 @@
     else if (other) { const m = mod(), full = x => PACKS[x.cat].api.modelOf(x.id).full, zh = models.map(full).join('、'), en = models.map(full).join(', '); if (!inStep()) keepView(0);
       return Object.assign(st, fresh(), { id: null, hurt: false, loose: false, wary: false, untold: false, alt: null, view: 'guess', hits: [], misfit: [models.length > 1 ? '你说的是哪一款？' : '你说的是 ' + zh + ' 吗？', models.length > 1 ? 'Which one do you mean?' : 'Do you mean the ' + en + '?', (m ? '现在选的是 ' + m.full + '。' : '') + '每款的查法不同，选对型号才能看到对的步骤。', (m ? 'The ' + m.full + ' is selected now. ' : '') + 'Each model is checked differently, so pick the right one to see the right steps.', [], true, models, !!m] }); }
     if (!learned(performance.now())) return askFirst(asis, after);
-    let r = search(st.q, st.part, KB()), near = A().misfit && !(!st.model && r.hits.length && /^ev(limit|rain|life)$/.test(r.hits[0].e.id)) ? A().misfit(st.q, st.model) : null; if (asis === 'keep' && near && near[5]) near = null; st.alt = null; st.loose = !!r.loose;
+    let r = search(st.q, st.part, KB()), near = A().misfit && !(!st.model && r.hits.slice(0, r.loose ? 3 : 1).some(h => /^ev(limit|rain|life)$/.test(h.e.id))) ? A().misfit(st.q, st.model) : null; if (asis === 'keep' && near && near[5]) near = null; st.alt = null; st.loose = !!r.loose;
     // The question is about something this model does not have. Say so instead of guessing, and offer only what still fits the other words.
     // A question that names another kind of machine altogether (sixth item set) goes this way even when its words fit an answer here.
     st.misfit = !r.hurt && (!r.hits.length || r.loose || r.told || near && near[5]) ? near : null;
@@ -857,7 +857,11 @@
     } catch (x) { if (me === run) fallback('weberr'); }
   }
 
-  // The search learns its sentences while the page is idle, so that the first question does not wait for it (match.js, likely).
+  // The published site brings along what the search learns from its sentences (tools/learn.js), so that a slow device does not work on it for ten seconds.
+  // Until that file is here, or when it does not come or does not fit, the page learns by itself.
+  if (VERSION !== 'dev' && M.take && window.DecompressionStream && !(navigator.connection && navigator.connection.saveData)) (async () => {
+    const r = await fetch('learned.gz?v=' + VERSION, { priority: 'low' }); if (!r.ok) return; M.take(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  })().catch(() => { /* the page learns by itself */ });
   // The search learns from its sentences while the page is idle, a moment at a time, so that typing and scrolling never wait for it.
   let warming = 0; const idle = f => (window.requestIdleCallback || setTimeout)(f), learn = () => { try { if (!M.learner(KB(), A().PARTS).step(performance.now() + 12)) idle(learn); } catch (e) { /* the search does it then */ } }, warm = () => { clearTimeout(warming); warming = setTimeout(() => idle(learn), 600); };
   function draw() {

@@ -380,17 +380,17 @@
   // uses pull the score down, so a question about something else stays low.
   const DULL = new Set('the a an my it its is are was on in at of to and but or from with when while i you so too really just has have had how do does did why there this that some for be been all any get gets got me im car machine please keeps keep now up broken'.split(' '));
   const stem = w => w.length > 4 ? w.replace(/(ing|ed|es|s|ly)$/, '').replace(/(.)\1$/, '$1') : w.length > 3 ? w.replace(/s$/, '') : w;
-  function bits(text) {
+  function bits(text, set = read(text).set) {
     const out = new Map(), put = (k, n) => out.set(k, Math.max(out.get(k) || 0, n)), en = (text.replace(/'/g, '').match(/[a-z0-9]+/g) || []).filter(w => !DULL.has(w)).map(stem);
     en.forEach((w, i) => { put(w, 1); if (i) put(en[i - 1] + ' ' + w, .6); });
     for (const run of text.replace(/怎么办|怎么回事|是不是|为什么|的|了|吗|呢|啊|就/g, ' ').match(/[\u4e00-\u9fff]+/g) || []) for (let i = 0; i < run.length; i++) { put(run[i], .45); if (i) put(run.slice(i - 1, i + 1), 1); }
-    for (const w of read(text).set) put('#' + w, LOOSE.has(w) ? .3 : .9);
+    for (const w of set) put('#' + w, LOOSE.has(w) ? .3 : .9);
     return out;
   }
   // How many words of its own a question has, two Chinese characters counting as one.
   const wordy = text => [...bits(tidy(text)).keys()].filter(k => k[0] !== '#' && !k.includes(' ') && /[a-z]|../.test(k)).length;
   // A taught sentence is taken apart once, by the learning below or by the first question, whichever comes first.
-  const cutUp = new Map(), bitsOf = (l, clean) => { if (!cutUp.has(l)) cutUp.set(l, bits(clean || tidy(l))); return cutUp.get(l); };
+  const cutUp = new Map(), bitsOf = (l, clean, set) => { if (!cutUp.has(l)) cutUp.set(l, bits(clean || tidy(l), set)); return cutUp.get(l); };
   const sorts = {};
   function sort(name) {
     if (sorts[name]) return sorts[name];
@@ -508,6 +508,7 @@
   // Learning in small steps, so that a page with nothing else to do can take them one by one. step() works for a moment and says whether it is done.
   function learner(list, parts) {
     const name = SECTIONS.of(parts), key = name + list.map(e => e.id).join(); if (taught.has(key)) return taught.get(key);
+    if (given[name] && list.every(e => known(given[name], e))) { const it = learnt(name, list); taught.set(key, it); return it; }
     const all = SAYS[name] || {}, own = id => (all[id] || '').split('|').flatMap(l => l[0] === '=' ? own(l.slice(1)) : l ? [l] : []), seen = new Map(), N = list.length + 1;
     // The last outcome is "none of these", from the line '-' in says.js.
     const texts = [...own('-').map(l => [l, N - 1, 2]), ...list.flatMap((e, y) => [...[...own(e.id), e.zh[0], e.en[0]].map(l => [l, y, 2]), ...e.kw.split('|').map(k => [k.replace(/\+/g, ' '), y, 1])])], rows = []; let set, index, rare, W, at = 0;
@@ -537,7 +538,38 @@
       while (at < ROUNDS * set.length) { const turn = at / set.length | 0, [v, y, w, s] = set[turn & 1 ? set.length - 1 - at % set.length : at % set.length]; learn(v, y, w, (s ^ (turn + 1) * 2654435761) >>> 0); at++; if (!(at & 15) && performance.now() > until) return false; }
       return true;
     };
-    const it = { step, odds: q => { step(); return odds(vec(clues(tidy(unnamed(q))))); } }; taught.set(key, it); return it;
+    const it = { step, odds: q => { step(); return odds(vec(clues(tidy(unnamed(q))))); }, raw: () => ({ index, count: [...seen.values()], W, N, total: rows.length }) }; taught.set(key, it); return it;
+  }
+  // The same learning, done once before publishing (tools/learn.js) for all answers of a section together, so that the first question does not wait for it.
+  // The page learns by itself, as above, whenever the file is missing, was made from other sentences or other rules than the ones here, or lacks an
+  // answer or one of its titles. So a new model or answer never meets an old file.
+  const given = {}, sentences = e => [...e.kw.split('|').map(k => k.replace(/\+/g, ' ')), e.zh[0], e.en[0]], spoken = text => text.split('|').filter(l => l[0] !== '=');
+  const known = (g, e) => { const m = mark(sentences(e).join('|')); return (g.words[e.id] || []).find(k => k[0] === m); };
+  const madeFrom = name => mark(JSON.stringify([SAYS[name], Object.values(WORDS).map(String), Object.values(THEMES).map(String), ROUNDS, ...[learner, clues, bits, read, tidy, stem].map(String), [...LOOSE], [...DULL]]));
+  function take(buffer) {
+    const head = new DataView(buffer).getUint32(0, true), all = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 4, head))); let at = 4 + head;
+    for (const g of all) {
+      const cut = n => new Uint8Array(buffer, (at += n) - n, n), keys = g.keys.split('\n'), low = cut(keys.length), high = cut(keys.length), many = cut(keys.length), more = cut(keys.length), cols = cut(g.cols), vals = new Int8Array(buffer, (at += g.vals) - g.vals, g.vals);
+      if (g.from !== madeFrom(g.name)) continue;
+      const from = new Uint32Array(keys.length + 1), col = new Uint16Array(g.vals); let c = 0, v = 0;
+      for (let i = 0; i < keys.length; i++) { let last = 0; for (let n = many[i] + 256 * more[i]; n; n--) { while (cols[c] === 255) { last += 255; c++; } last += cols[c++]; col[v++] = last; } from[i + 1] = v; }
+      given[g.name] = { ...g, index: new Map(keys.map((k, i) => [k, i])), rare: Float64Array.from(low, (n, i) => Math.log((g.total + 1) / (n + 256 * high[i] + .5))), from, col, vals, at: new Map(g.ids.map((id, i) => [id, i])) };
+    }
+    if (Object.keys(given).length) taught.clear(); return Object.keys(given);
+  }
+  function learnt(name, list) {
+    const g = given[name], place = new Int32Array(g.ids.length + 1).fill(-1), all = SAYS[name] || {}, names = Object.keys(WORDS); list.forEach((e, i) => { place[g.at.get(e.id)] = i; }); place[g.ids.length] = list.length;
+    // The sentences are taken apart here as well, a few at a time, with the slow part of it known from the file.
+    const jobs = [...Object.keys(all).filter(id => id !== '-').map(id => [() => spoken(all[id]), g.says[id]]), ...list.map(e => [() => sentences(e), known(g, e)])]; let done = 0;
+    const step = (until = Infinity) => {
+      while (done < jobs.length) { const [get, k] = jobs[done++], ls = get(), ok = k && k[0] === mark(ls.join('|')), sets = ok && k[1].split(','); ls.forEach((l, i) => ok ? bitsOf(l, k[2][i] || l.toLowerCase(), [...sets[i]].map(c => names[c.charCodeAt(0) - 256])) : bitsOf(l)); if (performance.now() > until) return done === jobs.length; }
+      return true;
+    };
+    return { step, odds: q => {
+      const o = new Float64Array(list.length + 1), hit = []; let n = 0; for (const [k, v] of clues(tidy(unnamed(q)))) { const i = g.index.get(k), w = v * (i == null ? Math.log(2 * g.total + 2) : g.rare[i]); n += w * w; if (i != null) hit.push([i, w]); }
+      n = (Math.sqrt(n) || 1) * 127 / g.top; for (const [i, w] of hit) for (let j = g.from[i]; j < g.from[i + 1]; j++) { const p = place[g.col[j]]; if (p >= 0) o[p] += g.vals[j] * w / n; }
+      const top = Math.max(...o); let sum = 0; for (let i = 0; i < o.length; i++) sum += o[i] = Math.exp(o[i] - top); return o.map(x => x / sum);
+    } };
   }
   const ROUNDS = 8;
   // A number that belongs to a sentence (FNV).
@@ -585,6 +617,6 @@
   }
   // A part name and nothing else.
   const onlyPart = q => { const r = read(q); return !r.rest && r.set.size && [...r.set].every(isPart); };
-  const api = { keysOnly, meant, unnamed, WORDS, read, tidy, meaning, guess, said, likely, speaks, learner, wordy, shared, mentions, onlyPart, hurt, allOut, uneasy, SMOKY, untold, plain, undenied, tailpipe };
+  const api = { keysOnly, meant, unnamed, WORDS, read, tidy, meaning, guess, said, likely, speaks, learner, take, brought: name => !!given[name], making: { madeFrom, mark, sentences, spoken, SAYS }, wordy, shared, mentions, onlyPart, hurt, allOut, uneasy, SMOKY, untold, plain, undenied, tailpipe };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasMatch = api;
 })(typeof self !== 'undefined' ? self : this);
