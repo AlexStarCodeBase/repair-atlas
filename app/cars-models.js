@@ -598,7 +598,7 @@
   const figure = (id, k) => GIVEN[id + '/' + k] || null, say = (m, k) => m[k] || NONE[k];
   const cache = {};
   // Check engine light: cars without a fuel cap to tighten, and cars whose manual leaves the diagnostic port to a shop. Kept the same as the guided checks in cars-flows.js by tests/cars.test.js.
-  const NOCAP = 'crv crvh civic accord accordh mdx f150 explorer nautilus ram1500 grandcherokee durango pacifica silverado sierra xt5 encoregx rogue qx60 outlander xc60'.split(' ');
+  const NOCAP = 'santafe crv crvh civic accord accordh mdx f150 explorer nautilus ram1500 grandcherokee durango pacifica silverado sierra xt5 encoregx rogue qx60 outlander xc60'.split(' ');
   A.NOCAP = NOCAP;
   function milFor(e, m) {
     const steps = L => { const s = e[L ? 'en' : 'zh'][2], out = [s[0]];
