@@ -486,7 +486,7 @@
   const waded = question => { const q = M.undenied(M.plain(question)); return ashore(q) !== q; };
   // null, or {kind}: the emergency named in KINDS, or no kind for the general warning. vague = it counts only where the question is about a car.
   function risk(question) {
-    const q = ashore(M.undenied(calm(heavyish(M.plain(question))))).replace(M.SMOKY, ' '), all = readings(lamp(q).replace(/制动/g, '刹车').replace(/(加速|油门)踏板/g, '油门'));
+    const q = ashore(M.tasted(M.undenied(calm(heavyish(M.plain(question)))))).replace(M.SMOKY, ' '), all = readings(lamp(q).replace(/制动/g, '刹车').replace(/(加速|油门)踏板/g, '油门'));
     if (base.FLAME.test(q)) return { kind: 'fire' };
     const bitten = gnawed(q); if (bitten) return bitten;
     for (const [kind, re] of KINDS) if (all.some(k => re.test(k))) return { kind };
@@ -501,7 +501,9 @@
   const PEDAL = /踏板|油门|刹车|脚|踩|转向(?!灯)|手刹|\b(pedal|gas pedal|accelerator|throttle|foot|feet|brak(e|es|ing))\b/, MOVES = /[车时]?速度|车速|时速|[加提减]速|往前|向前|[冲窜滑溜]|越[来开跑].?快|停|慢下来|\b(speed\w*|fast\w*|accelerat\w*|slow\w*|stop\w*|mov(e|es|ing)|roll\w*|forward|surg\w*|lurch\w*)\b/;
   // A brake that only makes a noise as the car sets off or comes to rest is a noise, unless the words also speak of losing control.
   const NOISY = /刹车[^，。,.]{0,6}(嘎吱|吱|响|咔)|\bbrakes? (click\w*|squeak\w*|squeal\w*|creak\w*|groan\w*|chirp\w*)\b/, LOSING = /不(住|灵|动|了|够|下来)|没(有)?(反应|刹|用)|失|软|到底|沉|冲|窜|滑|远|自己|\b(no|not|n't|won't|can't|cannot|barely|hardly|never|slip\w*|slid\w*|sink\w*|floor|soft|spongy|surg\w*|lurch\w*|itself|longer|weak\w*|fail\w*|roll\w*)\b/;
-  const unsure = question => { const said = M.undenied(M.plain(question)), q = lamp(M.undenied(calm(M.plain(question)))); return ashore(said) !== said && strange(said) || PEDAL.test(q) && MOVES.test(q) && !(NOISY.test(q) && !LOSING.test(q)); };
+  // Standing outside for weeks is no sign of a car that moves by itself.
+  const RESTED = /(?:一直|长期|平时|常年|总是)?停[在放](?:了)?(?:室外|户外|外面|露天|车库|车位|楼下|院子?里?|小区|家)(?!门口坡)|停了[一两三四五六七八九十几半好多\d]*个?(?:多)?(?:天|周|星期|月|晚|夜|年)/g;
+  const unsure = question => { const said = M.undenied(M.plain(question)), q = lamp(M.undenied(calm(M.plain(question)))); return ashore(said) !== said && strange(said) || ashore(said) === said && M.watery(said) || PEDAL.test(q) && MOVES.test(q.replace(RESTED, ' ')) && !(NOISY.test(q) && !LOSING.test(q)); };
   function search(question, part, list) {
     const r = risk(question);
     if (r) return { danger: true, ...r, hits: [] };
