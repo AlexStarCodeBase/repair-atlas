@@ -8,7 +8,10 @@
     { id: 'coffee', at: 'coffee', name: ['咖啡机', 'Coffee machines'], cross: ['这像是咖啡机的问题', 'This sounds like a coffee machine problem'], near: ['“咖啡机”里也有接近的', 'Close matches in Coffee machines'],
       word: /咖啡|意式|蒸汽(棒|管)|奶泡|手柄|冲煮|磨豆|水箱盖?漏|\bespresso\b|\bcoffee\b|\bportafilter\b|\bsteam wand\b|\bgroup ?head\b|\bbrew/i },
     { id: 'car', at: 'cars', mark: 'engine', name: ['汽车', 'Cars'], cross: ['这像是汽车的问题', 'This sounds like a car problem'], near: ['“汽车”里也有接近的', 'Close matches in Cars'],
-      word: /车|发动机|引擎|油门|方向盘|轮胎|变速箱|汽油|排气管|\b(car|truck|suv|van|vehicle|engine|hood|bonnet|t[iy]res?|dashboard|brakes?|steering|gasoline)\b/i }
+      word: /车|发动机|引擎|油门|方向盘|轮胎|变速箱|汽油|排气管|\b(car|truck|suv|van|vehicle|engine|hood|bonnet|t[iy]res?|dashboard|brakes?|steering|gasoline)\b/i },
+    // Only words that mean nothing else: a nozzle, a bed or an error code belong to other things too.
+    { id: 'printer', at: 'printers', mark: 'nozzle', own: true, name: ['3D 打印机', '3D printers'], cross: ['这像是 3D 打印机的问题', 'This sounds like a 3D printer problem'], near: ['“3D 打印机”里也有接近的', 'Close matches in 3D printers'],
+      word: /3d ?打印|打印(?!说明书|手册|记录|发票|小票|出来的?(说明|资料|清单))|热床|热端|挤出机|首层|切片|光固化|耗材(丝|盘|卷|断|受潮|打结|潮了)|\b(3d[- ]?print\w*|printers?|hot ?end|extruder|(?<!bulb )filament|(print|heated) ?bed|build plate|slicer|pla|petg|asa|bambu\w*|elegoo|centauri|resin)\b/i }
   ];
   const get = id => LIST.find(s => s.id === id);
   const api = { LIST, get,

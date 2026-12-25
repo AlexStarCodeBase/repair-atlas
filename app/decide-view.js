@@ -8,16 +8,16 @@
     safe: () => p('M60 8L96 20V48Q96 78 60 94Q24 78 24 48V20z', 'b') + p('M42 50l13 14 24-30', 'go'), danger: () => p('M60 10L108 90H12z', 'lit') + word(60, 78, '!', 48),
     yes: () => paper(yes(80, 80)), no: () => paper(bad(80, 80)), unsure: () => paper(dot(80, 78, 13, 'lit') + word(80, 84, '?', 17)),
     self: () => wrench, send: k => k === 'car' ? car(8, 46, .8) + wrench.replace(/<path /g, '<path transform="translate(62 0) scale(.6)" ') : box + arrow(60, 4, 60, 24),
-    fresh: k => (k === 'car' ? car(12, 40, 1) : r(30, 26, 60, 16, 4) + dot(40, 34, 2.500, 'dark') + dot(49, 34, 2.500, 'dark') + r(66, 42, 24, 42, 2) + r(38, 42, 20, 7, 2, 'mid') + g(48, 72, cup(0, 0), .8) + r(30, 84, 60, 8, 2, 'dark')) + p('M106 10v14M99 17h14M16 14v10M11 19h10', 'go'), cover: () => p('M60 8L96 20V48Q96 78 60 94Q24 78 24 48V20z', 'b') + p('M44 34h32M44 46h32M44 58h20', 'th') + yes(84, 78),
+    fresh: k => (k === 'car' ? car(12, 40, 1) : k === 'printer' ? r(28, 78, 62, 11, 3, 'dark') + r(34, 24, 7, 54, 2) + r(34, 40, 50, 7, 2) + r(56, 34, 17, 20, 3, 'mid') + p('M60 54h9l-3 7h-3z', 'dark') + r(46, 70, 36, 5, 2, 'dark') : r(30, 26, 60, 16, 4) + dot(40, 34, 2.500, 'dark') + dot(49, 34, 2.500, 'dark') + r(66, 42, 24, 42, 2) + r(38, 42, 20, 7, 2, 'mid') + g(48, 72, cup(0, 0), .8) + r(30, 84, 60, 8, 2, 'dark')) + p('M106 10v14M99 17h14M16 14v10M11 19h10', 'go'), cover: () => p('M60 8L96 20V48Q96 78 60 94Q24 78 24 48V20z', 'b') + p('M44 34h32M44 46h32M44 58h20', 'th') + yes(84, 78),
     ask: () => dot(60, 50, 38) + word(60, 68, '?', 50), stop: () => plug(24, 50) + g(88, 50, bad(0, 0), 1.700), steps: () => r(26, 8, 68, 84, 5) + [26, 48, 70].map((y, i) => (i < 2 ? yes(42, y) : dot(42, y, 9)) + p(`M58 ${y}h26`, 'th')).join('')
   };
   const FACE = { start: 'ask', start2: 'ask', stop: 'stop', stopcover: 'stop', cover: 'cover', find: 'unsure', pick: 'steps', steps: 'steps', quote: 'send', price: 'fresh', ship: 'send', repair: 'send', replace: 'fresh' };
   const T = {
     zh: { title: '修，还是换？', tabs: { compare: '该怎么办', record: '维修记录' }, back: '返回', next: '现在该做的',
-      q1: '有这些情况吗？', danger: { coffee: '冒烟、焦味、火花、触电，或电线破损', car: '刹车、转向、气囊、汽油味、冒烟或高压电的问题' }, yes: '有', none: '都没有',
+      q1: '有这些情况吗？', danger: { coffee: '冒烟、焦味、火花、触电，或电线破损', car: '刹车、转向、气囊、汽油味、冒烟或高压电的问题', printer: '冒烟、焦味、火花、摸着发麻、电线破损，或温度停不下来' }, yes: '有', none: '都没有',
       q2: '还在保修期吗？', cover: { yes: '还在保', no: '过期了', unsure: '不确定' }, bought: '什么时候买的？', y: '年', m: '月', until: s => '大约保到 ' + s, was: s => '大约 ' + s + ' 到期', maybe: s => '部分用户可到 ' + s, today: '今天',
       len: n => `美国保修 ${n / 12} 年`, nolen: { maker: '厂家页面没写统一的年限，要按型号问。', seller: '厂家没有公布统一年限，保修找卖家。', none: '没有查到厂家的保修页面，先问卖家。', car: '看车里的保修手册，或带车架号问经销商。' }, from: { 0: '从购买日算', 1: '从送货日算' }, receipt: '要有购买凭证', open: '自己或非授权的人拆修造成的损坏不保', alter: '改动机器造成的损坏不保', dealer: '在别家买的，先找原卖家', gdealer: '有的美国卖家写 2 年，也问一下卖家。', place: '以上是美国的条款。其他国家不同，问卖家。', recall: '查有没有召回', free: '召回的零件，经销商免费修。', ftc: '在美国，不在经销商那里保养或维修，保修不会因此自动失效。', src: '来源', chk: '查阅于',
-      q3: '各要花多少钱？', q3t: '知道多少填多少。空着就是“未知”，不会当成 0。', cur: '货币', opt: { self: '自己修', send: { coffee: '送修', car: '去修车店' }, fresh: { coffee: '买新的', car: '换一辆' } },
+      q3: '各要花多少钱？', q3t: '知道多少填多少。空着就是“未知”，不会当成 0。', cur: '货币', opt: { self: '自己修', send: { coffee: '送修', car: '去修车店', printer: '寄给厂家修' }, fresh: { coffee: '买新的', car: '换一辆' } },
       f: { part: '零件和工具', fix: '维修费', ship: { coffee: '运费和检测费', car: '拖车和检测费' }, price: '价格' }, unknown: '未知', bad: '请只填数字', guess: '估计', quote: '报价', who: '谁报的，哪天', shut: { danger: '有危险，不要自己修', pro: '这一项要专业人员修', done: '能自己做的检查都做完了' }, onlystep: '只买步骤里说到的零件。', plus: '＋未知', anyway: '还是想先比较费用',
       tips: ['以前花的钱不用算进来，只比接下来要花的。', '修之前问清：修好后保多久？修不好还收费吗？'], old: '旧机器：拔掉电源，查当地怎么回收。',
       say: {
@@ -32,10 +32,10 @@
       st: { open: '还没解决', fixed: '修好了', sent: '已送修', replaced: '换新了', paused: '先放着' }, whyq: '卡在哪里？', why: { part: '买不到零件', info: '找不到资料', shut: '打不开', tool: '缺工具', cost: '太贵', time: '没时间', dunno: '不清楚' },
       list: '保存的维修记录', del: '删除', deleted: '已删除', undo: '撤销', openit: '修，还是换？帮我决定' },
     en: { title: 'Repair or replace?', tabs: { compare: 'What should I do?', record: 'Repair record' }, back: 'Back', next: 'Do this next',
-      q1: 'Any of these?', danger: { coffee: 'Smoke, burning smell, sparks, a shock or a damaged cord', car: 'Brakes, steering, airbags, a fuel smell, smoke or high voltage' }, yes: 'Yes', none: 'None of these',
+      q1: 'Any of these?', danger: { coffee: 'Smoke, burning smell, sparks, a shock or a damaged cord', car: 'Brakes, steering, airbags, a fuel smell, smoke or high voltage', printer: 'Smoke, burning smell, sparks, a tingle, a damaged wire, or heating that will not stop' }, yes: 'Yes', none: 'None of these',
       q2: 'Is it still under warranty?', cover: { yes: 'Yes', no: 'No, it ended', unsure: 'Not sure' }, bought: 'When was it bought?', y: 'Year', m: 'Month', until: s => 'Covered until about ' + s, was: s => 'Ended about ' + s, maybe: s => 'Some owners: until ' + s, today: 'Today',
       len: n => `US warranty: ${n / 12} year${n > 12 ? 's' : ''}`, nolen: { maker: 'The maker\'s page gives no single length. Ask about your model.', seller: 'The maker publishes no single length. The seller handles the warranty.', none: 'We found no warranty page from this maker. Ask the seller first.', car: 'See the warranty booklet in the car, or ask a dealer with your VIN.' }, from: { 0: 'from the day it was bought', 1: 'from the day it was delivered' }, receipt: 'You need proof of purchase', open: 'Damage from repairs by you or an unauthorized shop is not covered', alter: 'Damage from altering the machine is not covered', dealer: 'Bought elsewhere? Ask that seller first', gdealer: 'Some US sellers list 2 years, so ask the seller too.', place: 'These are US terms. Other countries differ, so ask the seller.', recall: 'Check for a recall', free: 'Dealers fix recalled parts for free.', ftc: 'In the US, having service or repairs done outside the dealer does not by itself end the warranty.', src: 'Source', chk: 'checked',
-      q3: 'What would each one cost?', q3t: 'Fill in what you know. Empty means unknown, never zero.', cur: 'Currency', opt: { self: 'Fix it yourself', send: { coffee: 'Send it in', car: 'Repair shop' }, fresh: { coffee: 'Buy a new one', car: 'Change the car' } },
+      q3: 'What would each one cost?', q3t: 'Fill in what you know. Empty means unknown, never zero.', cur: 'Currency', opt: { self: 'Fix it yourself', send: { coffee: 'Send it in', car: 'Repair shop', printer: 'Send it to the maker' }, fresh: { coffee: 'Buy a new one', car: 'Change the car' } },
       f: { part: 'Parts and tools', fix: 'Repair', ship: { coffee: 'Shipping and inspection', car: 'Towing and inspection' }, price: 'Price' }, unknown: 'Unknown', bad: 'Numbers only', guess: 'Guess', quote: 'Quote', who: 'Who, when', shut: { danger: 'Not safe to fix yourself', pro: 'This job needs a professional', done: 'You have done every check an owner can do' }, onlystep: 'Only buy a part that a step names.', plus: ' + unknown', anyway: 'Compare costs anyway',
       tips: ['Leave out money already spent. Compare only what comes next.', 'Before a repair, ask: how long is it guaranteed, and what if it fails?'], old: 'The old machine: unplug it and look up local recycling.',
       say: {
@@ -54,7 +54,7 @@
   const now = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }, day = () => now() + '-' + String(new Date().getDate()).padStart(2, '0');
 
   function draw(host, c) {
-    const K = root.AtlasDecide, t = T[c.lang], li = c.lang === 'zh' ? 0 : 1, zh = !li, { el, d } = c, f = c.facts, w = K.warrantyOf(c.cat, c.model), colon = zh ? '：' : ': ', of = v => v[c.cat] || v;
+    const K = root.AtlasDecide, t = T[c.lang], li = c.lang === 'zh' ? 0 : 1, zh = !li, { el, d } = c, f = c.facts, w = K.warrantyOf(c.cat, c.model), colon = zh ? '：' : ': ', of = v => typeof v === 'string' ? v : v[c.cat] || v.coffee;   // a section without wording of its own takes the first one's
     const btn = (text, fn, cls, k) => { const b = el('button', { type: 'button', textContent: text, onclick: fn, className: cls || '' }); if (k) b.dataset.k = k; return b; };
     const pic = (name, cls = 'shot') => { const s = el('span', { className: cls, ariaHidden: 'true' }); s.innerHTML = `<svg viewBox="0 0 120 100" aria-hidden="true">${PIC[name](c.cat)}</svg>`; return s; };
     const link = k => el('a', { href: K.S[k][1], target: '_blank', rel: 'noopener', textContent: K.S[k][0] }), cite = k => el('span', { className: 'soft' }, zh ? '（' : ' (', link(k), zh ? '）' : ')');
@@ -89,7 +89,7 @@
         el('div', { className: 'dc-when' }, el('b', { textContent: t.bought }), ...when),
         v ? el('div', { className: 'dc-line ' + v.cover }, el('div', { className: 'track' }, el('i', { style: `width:${v.part * 100}%` }), el('b', { style: `left:${v.part * 100}%`, title: t.today })), el('p', {}, el('span', { textContent: month(d.bought) }), el('span', { textContent: v.cover === 'no' ? t.was(month(v.late || v.end)) : t.until(month(v.end)) + (v.late ? (zh ? '；' : '. ') + t.maybe(month(v.late)) : '') }))) : '',
         el('ul', { className: 'dc-facts' }, ...facts.map(([s, k]) => el('li', {}, s, k ? cite(k) : ''))),
-        el('p', { className: 'soft' }, c.cat === 'car' ? '' : t.place + ' ', el('a', { href: K.S[c.cat === 'car' ? 'nhtsarecalls' : 'cpsc'][1], target: '_blank', rel: 'noopener', textContent: t.recall }), (zh ? '。' : '. ') + t.chk + ' ' + K.CHECKED)];
+        el('p', { className: 'soft' }, c.cat === 'car' ? '' : t.place + ' ', el('a', { href: K.S[c.cat === 'car' ? 'nhtsarecalls' : 'cpsc'][1], target: '_blank', rel: 'noopener', textContent: t.recall }), (zh ? '。' : '. ') + t.chk + ' ' + (w.checked || K.CHECKED))];
     }
     const bars = el('div', { className: 'dc-bars' }), out = el('div', { className: 'dc-next', role: 'status' });
     const name = o => of(t.opt[o]), text = o => { const x = K.total(d.cost, o); return x.sum === null ? t.unknown : money(x.sum) + (x.missing.length ? t.plus : ''); };

@@ -303,7 +303,8 @@
     { id: 'e8', fam: 'jura', fixed: 1, brand: 'Jura', name: 'E8', code: '', tank: '1.9 L', milk: 'pipe', specs: ['jurae8'], about: ['全自动，奶管吸奶，水箱 1.9 L（64 oz），豆仓 280 g，冲泡组件不能自己取出', 'Fully automatic, milk drawn through a pipe, 1.9 L (64 oz) tank, 280 g hopper, brew group not removable'] },
     { id: 'magentaplus', fam: 'mg', brand: 'Gaggia', name: 'Magenta Plus', code: '', tank: null, milk: 'wand', specs: ['magenta'], about: ['全自动，手动奶泡器，5 档研磨，彩色屏幕', 'Fully automatic, manual milk frother, 5 grind settings, color display'], missing: [['水箱容量', 'tank size'], ['豆仓容量', 'hopper size']] }
   ];
-  // Turns a kind of machine into answers: M = the machines, V = each family's wording, KIND = the flag that marks them. pod-models.js uses it too.
+  // Turns a kind of machine into answers: M = the machines, V = each family's wording, KIND = the flag that marks them. pod-models.js and printer-models.js use it too.
+  // An answer is [[titles and causes], steps, last line]; without a last line it ends by naming the maker's support.
   A.answersOf = ({ M, V, KIND, PART1, ANSWERS, JOBS, KEYS, more }) => {
     const GUIDED = {}, own = k => [].concat(V[k].own);
     for (const m of M) {
@@ -311,8 +312,8 @@
       const add = (id, zh, en, flags) => m.kb.push(Object.assign({ id, parts: PART1[id].filter(p => !m.lacks || !m.lacks.includes(p)), src: own(k), kw: KEYS[id], keys: KEYS[id].split('|'), zh, en, own: 1, elec: 0, hot: 0, pro: 0 }, flags));
       for (const id of Object.keys(PART1)) {
         if (ANSWERS[id]) {
-          const a = ANSWERS[id](v, k, m.id); if (!a) continue; const [[zt, zw, et, ew, flags], steps] = a, say = i => steps.flatMap(s => { const o = s[8] || {}; return o.ask ? (o.say ? [o.say[i]] : []) : [(o.tag ? o.tag[i] : '') + s[4 + 2 * i] + (i && s[7] ? ' ' : '') + s[5 + 2 * i]]; });
-          const last = ['还是不行，联系' + (/^\w/.test(v.shop[0]) ? ' ' : '') + v.shop[0] + '。不要自己打开机器。', 'Still no better: contact ' + v.shop[1] + '. Do not open the machine.'];
+          const a = ANSWERS[id](v, k, m.id); if (!a) continue; const [[zt, zw, et, ew, flags], steps, end] = a, say = i => steps.flatMap(s => { const o = s[8] || {}; return o.ask ? (o.say ? [o.say[i]] : []) : [(o.tag ? o.tag[i] : '') + s[4 + 2 * i] + (i && s[7] ? ' ' : '') + s[5 + 2 * i]]; });
+          const last = end || ['还是不行，联系' + (/^\w/.test(v.shop[0]) ? ' ' : '') + v.shop[0] + '。不要自己打开机器。', 'Still no better: contact ' + v.shop[1] + '. Do not open the machine.'];
           GUIDED[m.id + '/' + id] = { manual: v.own, part: PART1[id][0], steps }; add(id, [zt, zw, [...say(0), last[0]]], [et, ew, [...say(1), last[1]]], flags);
         } else { const j = JOBS[id][k]; if (j) add(id, j[0], j[1], j[2]); }
       }

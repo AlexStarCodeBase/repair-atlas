@@ -6,7 +6,7 @@ if (!process.argv[2] || !fs.existsSync(path.join(dir, 'match.js'))) { console.er
 const M = require(path.join(dir, 'match.js')); if (!M.take) { console.log('this version learns in the browser, nothing to work out'); process.exit(0); }
 const { madeFrom, mark, sentences, spoken, SAYS } = M.making, names = Object.keys(M.WORDS), heads = [], body = [];
 const apart = ls => { const clean = {}; ls.forEach((l, i) => { const c = M.tidy(l); if (c !== l.toLowerCase()) clean[i] = c; }); return [mark(ls.join('|')), ls.map(l => [...M.read(M.tidy(l)).set].map(w => String.fromCharCode(256 + names.indexOf(w))).join('')).join(','), clean]; };
-const SECTIONS = [['car', 'cars-models.js', 'cars-kb.js'], ['coffee', 'models.js', 'kb.js']].map(([name, a, b]) => [name, require(path.join(dir, a)), require(path.join(dir, b)).PARTS]);
+const SECTIONS = [['car', 'cars-models.js', 'cars-kb.js'], ['coffee', 'models.js', 'kb.js'], ['printer', 'printer-models.js', 'printer-kb.js']].map(([name, a, b]) => [name, require(path.join(dir, a)), require(path.join(dir, b)).PARTS]);
 const missed = Object.keys(SAYS).filter(k => !SECTIONS.some(s => s[0] === k)); if (missed.length) { console.error('not published: add the new section to SECTIONS here', missed); process.exit(1); }
 for (const [name, API, PARTS] of SECTIONS) {
   // Every answer that any model has. A model's own list is a part of these.
@@ -22,5 +22,5 @@ const head = Buffer.from(JSON.stringify(heads)), size = Buffer.alloc(4); size.wr
 const rows = fs.readFileSync(path.join(__dirname, '../tests/says-hard.txt'), 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => { const [c, id, ...q] = l.split('|'); return [c, id.split('/'), q.join('|')]; });
 const right = () => rows.reduce((n, [c, ids, q]) => { const [, API] = SECTIONS.find(s => s[0] === c), r = API.search(q, null, API.kbFor('')); return n + ids.includes(((r.hits.length ? r.hits : r.guess || [])[0] || { e: {} }).e.id); }, 0);
 const before = right(), got = M.take(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length)), after = right();
-if (got.length !== 2 || after < before - 8) { console.error('not published: the file does not do what learning in the browser does', got, before, after); process.exit(1); }
+if (got.length !== SECTIONS.length || after < before - 8) { console.error('not published: the file does not do what learning in the browser does', got, before, after); process.exit(1); }
 fs.writeFileSync(path.join(dir, 'learned.gz'), packed); console.log(`learned.gz ${(packed.length / 1e3).toFixed(0)} KB, right first ${after} of ${rows.length} (learning in the browser: ${before})`);

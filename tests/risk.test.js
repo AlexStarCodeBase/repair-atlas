@@ -1,6 +1,7 @@
 // node tests/risk.test.js — danger is recognised before anything is ranked, in every model context.
 const fs = require('fs'), path = require('path');
-const API = { coffee: require('../app/models.js'), car: require('../app/cars-models.js') };
+// The portafilter machines only: the printers bring the other coffee machines along.
+const API = { coffee: (a => ({ ...a, MODELS: a.MODELS.slice() }))(require('../app/models.js')), car: require('../app/cars-models.js'), printer: require('../app/printer-models.js') };
 const file = path.join(__dirname, '../app/risk.js'), risk = fs.existsSync(file) ? require(file) : null;
 const got = (cat, q, model) => { const r = API[cat].search(q, null, API[cat].kbFor(model)); return { r, label: r.danger ? 'stop' : !r.hits.length ? 'guess' : r.ask ? 'choose' : r.hits[0].e.id }; };
 const family = r => r.kind || 'general';

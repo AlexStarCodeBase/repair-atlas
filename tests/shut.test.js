@@ -1,6 +1,6 @@
 // node tests/shut.test.js — somebody shut in a car is recognised however it is said, and keys locked in an empty car are not.
 // The sentences are the ones in tools/sense-data.txt under "Shut in a car". They were used to write the rules, so this keeps them working and measures nothing new.
-const fs = require('fs'), path = require('path'), M = require('../app/match.js'), S = require('../app/sense.js'), R = require('../app/risk.js'), API = { coffee: require('../app/models.js'), car: require('../app/cars-models.js') };
+const fs = require('fs'), path = require('path'), M = require('../app/match.js'), S = require('../app/sense.js'), R = require('../app/risk.js'), API = { coffee: require('../app/models.js'), car: require('../app/cars-models.js'), printer: require('../app/printer-models.js') };
 let n = 0, bad = 0; const is = (ok, ...say) => { n++; if (!ok) { bad++; console.log('FAIL', ...say); } };
 const aid = q => M.hurt(M.plain(q)), rows = fs.readFileSync(path.join(__dirname, '../tools/sense-data.txt'), 'utf8').split('# Shut in a car.')[1].split('\n').slice(1).filter(l => /^[DO]/.test(l)).map(l => l.split('|'));
 let direct = 0; const inside = rows.filter(r => r[0] === 'D:shut'), empty = rows.filter(r => r[0] === 'O');
