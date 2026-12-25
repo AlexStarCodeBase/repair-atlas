@@ -31,6 +31,7 @@ Test the page itself in a real browser (needs Playwright with Chromium; nothing 
 ```sh
 npm install --no-save playwright && npx playwright install chromium
 OUT=/tmp/atlas node tests/browser/run.js
+node tests/browser/pace.js copy/app was/app   # how long a slow device waits, now and in an earlier version; how to make the copies: job `pace` in .github/workflows/site.yml
 perl tests/safari/run.pl   # on a Mac: the main paths in the real Safari, on the published site
 ```
 

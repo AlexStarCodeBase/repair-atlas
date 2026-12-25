@@ -281,4 +281,12 @@ for (const [id, node, re] of [['headlight', 'blown', /夜里/], ['taillight', 's
 // "Not sure" is not something that was seen.
 { const x = F.facts(F.flowOf('camry', 'headlight'), [['turn', 'one'], ['type', 'unsure']], 0); ok(!x.seen.length && x.unsure.length === 1 && x.tried.length === 1, 'not sure is kept apart', x); }
 
+// The record gives findings, not orders: from the independent review of December 24 (version eaf65f2). Every question of every guided check has a name in the record,
+// in both languages, without the steps that led to it.
+{ const N = require('../app/noted.js'), ORDER = /。|^(先|把|装上|拔|再插|停到|请人|踩一下|取出)|^(按|踩住|打开|用|看(?!到))[^，：]*(?<![时后])(，|：)/, order = /[.] |^(?:turn|look|press|switch|stop|unplug|park|hold|open|take|try|wash|dab|let|fit|leave|touch|read|run|start|raise|lock|wipe|measure)\b|^(?:have someone|heat (?!of)|check (?!engine)|plug (?!and))/i; let named = 0;
+  const all = { coffee: COFFEE, car: CAR, printer: require('../app/printer-models.js') };
+  for (const c in all) for (const m of ['', ...all[c].MODELS.map(m => m.id)]) for (const e of all[c].kbFor(m)) { let g; try { g = F.flowOf(m, e.id, c); } catch (x) { g = null; } if (g) for (const n of Object.values(g.nodes)) if (n.kind === 'ask') { named++; const z = N.name(n.zh[0], n.en[0], 0), x = N.name(n.zh[0], n.en[0], 1); ok(z.length > 2 && z.length < 40 && !ORDER.test(z) && !/？/.test(z), 'names a finding', m, e.id, z); ok(x.length < 130 && !order.test(x), 'names a finding', m, e.id, x); } }
+  ok(named > 5000, 'questions of every model', named);
+  const ac = F.facts(F.flowOf('camry', 'acwarm'), [['air', 'strong'], ['set', 'no'], ['gauge', 'no']], 0), said = ac.seen.map(l => N.line(...l)); ok(said.includes('风量最大时，出风口的风：风很大') && said.includes('仪表上水温偏高或过热提示：没有'), 'what was seen', said); ok(N.line('水箱里有水：', '不是') === '水箱里有水：否' && N.line('Fuel left, by the gauge:', 'No') === 'Fuel left, by the gauge: No', 'a line of the record'); }
+
 console.log(paths + ' paths, ' + n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);
