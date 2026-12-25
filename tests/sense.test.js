@@ -1,6 +1,6 @@
 // The small model that brings the danger choices forward. Run: node tests/sense.test.js
 const fs = require('fs'), path = require('path'), assert = require('assert'), at = f => path.join(__dirname, '..', f);
-const S = require(at('app/sense.js')), M = require(at('app/match.js')), risk = require(at('app/risk.js')), API = { coffee: require(at('app/models.js')), car: require(at('app/cars-models.js')), printer: require(at('app/printer-models.js')) };
+const S = require(at('app/sense.js')), M = require(at('app/match.js')), risk = require(at('app/risk.js')), API = { coffee: require(at('app/models.js')), car: require(at('app/cars-models.js')), printer: require(at('app/printer-models.js')), ebike: require(at('app/ebike-models.js')) };
 const rows = fs.readFileSync(at('tests/sense-check.txt'), 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|')), seen = fs.readFileSync(at('tools/sense-data.txt'), 'utf8');
 for (const [, , q] of rows) assert(!seen.includes('|' + q + '\n'), 'a sentence that measures the model must not train it: ' + q);
 const flagged = ([, cat, q]) => !!risk.check(q, cat, API) || !!M.hurt(M.plain(q)) || S.wary(q, cat), D = rows.filter(r => r[0] === 'D'), O = rows.filter(r => r[0] === 'O');

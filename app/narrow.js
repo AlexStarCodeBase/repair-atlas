@@ -28,6 +28,14 @@
       ['stop', '开不了机、报错或停下来', 'It will not start, or stops with an error', 'nopower3d noheat3d homing codes3d blob recall3d'],
       ['net', '连不上网，或收不到文件', 'It will not connect or receive files', 'offline'],
       ['care', '保养、召回和怎么用', 'Care, recalls and how to use it', 'care3d recall3d wash3d dry3d codes3d']
+    ],
+    ebike: [
+      ['power', '开不了机，或骑着突然没电', 'It will not turn on, or cuts out', 'ebdead ebcut ebcode ebcharge'],
+      ['push', '电机没力，或到一定速度就没力', 'The motor does not push, or stops at a certain speed', 'ebnomotor ebspeed ebcode ebrange'],
+      ['charge', '充电、续航和存放', 'Charging, range and storage', 'ebcharge ebrange ebcharger ebstore ebout ebwet'],
+      ['brake', '刹车软，或有响声', 'Soft or noisy brakes', 'ebsoft ebnoise ebrecall'],
+      ['wheel', '轮胎、链条和变速', 'Tires, chain and gears', 'ebflat ebgears ebcare'],
+      ['care', '保养、召回和怎么用', 'Care, recalls and how to use it', 'ebcare ebrecall ebwet ebstore ebout']
     ]
   };
   const sorts = Object.fromEntries(Object.entries(KINDS).map(([c, l]) => [c, l.map(([key, zh, en, ids]) => ({ key, zh, en, ids: ids.split(' ') }))]));

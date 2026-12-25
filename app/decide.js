@@ -18,6 +18,7 @@
     keurig: ['Keurig: K-Elite guide, p. 6', 'https://m.media-amazon.com/images/I/916mxT1UYVL.pdf'], kmini: ['Keurig: K-Mini guide, p. 22', 'https://m.media-amazon.com/images/I/B1BMG5daFnL.pdf'], kminiplus: ['Keurig: K-Mini Plus guide, p. 5', 'https://m.media-amazon.com/images/I/A1+j4AUPIJL.pdf'], kslim: ['Keurig: K-Slim guide, p. 6', 'https://m.media-amazon.com/images/I/B143uHEv3-L.pdf'], kselect: ['Keurig: K-Select guide, p. 6', 'https://m.media-amazon.com/images/I/A1rhDadKd9L.pdf'], ksupreme: ['Keurig: K-Supreme Plus Smart guide, p. 8', 'https://m.media-amazon.com/images/I/A1L3dAS8qCL.pdf'],
     vertuoplus: ['Nespresso: VertuoPlus manual, p. 25', 'https://assets.breville.com/BNV220/BNV220_IB.pdf'], vertuonext: ['Nespresso: Vertuo Next manual, p. 33', 'https://assets.breville.com/BNV520/US_VERTUO_NEXT_USER_MANUAL.pdf'], essenza: ['Nespresso: Essenza Mini manual, p. 17', 'https://cdn.shopify.com/s/files/1/0099/2251/0926/files/en85b-manual_Home_Outlet_Direct.pdf'],
     bambu: ['Bambu Lab: announcement of the longer US warranty', 'https://forum.bambulab.com/t/buy-more-save-more-on-filaments-plus-new-30-day-return-window-now-available/258287'],
+    lectric: ['Lectric: XP4 manual, p. 68', 'https://cdn.shopify.com/s/files/1/0229/0735/5214/files/XP4-Manual-v1.3.pdf?v=1763584969'],
     elegoo: ['Elegoo: Centauri Carbon manual, p. 18', 'https://elegoo-downloads.oss-us-west-1.aliyuncs.com/tutorials/Centauri%20Carbon/Accompanying/Centauri%20Carbon%20User%20Manual-EN-V1.2.pdf'],
     nhtsarecalls: ['NHTSA: recalls', 'https://www.nhtsa.gov/recalls'], cpsc: ['CPSC: recalls', 'https://www.cpsc.gov/Recalls'],
     ftc: ['FTC: auto warranties', 'https://www.ftc.gov/news-events/news/press-releases/2011/01/ftc-offers-tips-making-most-your-auto-warranty'],
@@ -40,7 +41,8 @@
     Jura: { src: 'jura', months: 24, call: MAKER, phone: '1-800-220-5701', open: 1, note: ['做满 6,000 杯，保修也会提前结束。只在美国有效。', 'It ends sooner if the machine reaches 6,000 brews. Valid in the USA only.'] },
     // Announced by the maker. The full terms could not be read, and an owner's copy of them speaks only of printers from the maker's own US and Canada shops.
     'Bambu Lab': { src: 'bambu', months: 24, call: MAKER, checked: '2026-12-25', note: ['这是厂家公告里说的，只算在 Bambu Lab 美国官网买的。在别处买的，先问卖家。', 'This is what the maker announced, for printers from its own US store. Bought elsewhere? Ask that seller first.'] },
-    Elegoo: { src: 'elegoo', months: null, call: MAKER, open: 1, checked: '2026-12-25' }
+    Elegoo: { src: 'elegoo', months: null, call: MAKER, open: 1, checked: '2026-12-25' },
+    Lectric: { src: 'lectric', months: 12, call: MAKER, checked: '2026-12-25', note: ['从送到那天算起，只保第一个登记的买主。二手的不在内。', 'It starts on the day of delivery and covers only the first registered buyer, so a used bike is not included.'] }
   };
   const MODEL = {
     ec260: { src: 'dl260', more: [12, '在厂家网站登记过，会再多 1 年。', 'Registering it with the maker adds 1 year.'] },

@@ -3,7 +3,7 @@
 // else's site; public = a government body; third = anybody else. Repair records and answers from the web carry their own labels where they are shown.
 (function (root) {
   const N = typeof module !== 'undefined' ? require('./named.js') : root.AtlasNamed;
-  const MAKER = /^(Toyota|Lexus|Honda|Acura|Ford|Lincoln|Chevrolet|GMC|Cadillac|Buick|Ram|Jeep|Dodge|Chrysler|Tesla|Nissan|Infiniti|Mazda|Subaru|Mitsubishi|Hyundai|Kia|Genesis|Mercedes-Benz|BMW|MINI|Volkswagen|Audi|Porsche|Volvo|Land Rover|Rivian|Breville|De'Longhi|Gaggia|Rancilio|Lelit|Profitec|Rocket|La Marzocco|KitchenAid|Philips|Jura|JURA|Keurig|Nespresso|Bambu Lab|Elegoo)\b/;
+  const MAKER = /^(Toyota|Lexus|Honda|Acura|Ford|Lincoln|Chevrolet|GMC|Cadillac|Buick|Ram|Jeep|Dodge|Chrysler|Tesla|Nissan|Infiniti|Mazda|Subaru|Mitsubishi|Hyundai|Kia|Genesis|Mercedes-Benz|BMW|MINI|Volkswagen|Audi|Porsche|Volvo|Land Rover|Rivian|Breville|De'Longhi|Gaggia|Rancilio|Lelit|Profitec|Rocket|La Marzocco|KitchenAid|Philips|Jura|JURA|Keurig|Nespresso|Bambu Lab|Elegoo|Lectric|Aventon)\b/;
   // Sites that keep manuals written by someone else, and shops whose own words start with a maker's name.
   const COPY = /(manualslib|carmanualsonline|autouserguide|manualmachine|mycarusermanual|manualsfile|blownfuse|lrdefender|temoy|avxperten|bomba)\.|manual\.dot\.report/, SHOP = /dealer|retailer\)|third party\)|comparison/i;
   const KIND = {

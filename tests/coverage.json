@@ -5,13 +5,14 @@
   "pod": 9,
   "car": 60,
   "printer": 4,
-  "guided": 4155,
+  "ebike": 1,
+  "guided": 4163,
   "combos": {
-   "mixed": 2026,
+   "mixed": 2029,
    "general": 1923,
-   "common": 9066,
-   "steps": 743,
-   "model": 206,
+   "common": 9070,
+   "steps": 748,
+   "model": 211,
    "none": 1216
   },
   "records": 378,
@@ -15145,7 +15146,7 @@
   "a1mini/wash3d": "steps",
   "a1mini/dry3d": "steps",
   "a1mini/codes3d": "steps",
-  "a1mini/recall3d": "steps",
+  "a1mini/recall3d": "common",
   "a1mini/care3d": "none",
   "a1/nostick": "model",
   "a1/squish": "model",
@@ -15193,11 +15194,28 @@
   "centauricarbon/noheat3d": "model",
   "centauricarbon/nopower3d": "mixed",
   "centauricarbon/offline": "mixed",
-  "centauricarbon/wash3d": "steps",
-  "centauricarbon/dry3d": "steps",
+  "centauricarbon/wash3d": "common",
+  "centauricarbon/dry3d": "common",
   "centauricarbon/codes3d": "steps",
   "centauricarbon/recall3d": "none",
-  "centauricarbon/care3d": "none"
+  "centauricarbon/care3d": "none",
+  "xp4/ebdead": "model",
+  "xp4/ebnomotor": "mixed",
+  "xp4/ebcode": "model",
+  "xp4/ebcharge": "model",
+  "xp4/ebrange": "mixed",
+  "xp4/ebnoise": "model",
+  "xp4/ebsoft": "model",
+  "xp4/ebcut": "mixed",
+  "xp4/ebspeed": "steps",
+  "xp4/ebflat": "steps",
+  "xp4/ebwet": "steps",
+  "xp4/ebstore": "steps",
+  "xp4/ebcharger": "steps",
+  "xp4/ebgears": "steps",
+  "xp4/ebrecall": "common",
+  "xp4/ebout": "steps",
+  "xp4/ebcare": "steps"
  },
  "guided": {
   "bes450/nopower": {
@@ -40129,6 +40147,54 @@
    "reasons": 6,
    "general": 2,
    "withPage": 0
+  },
+  "xp4/ebdead": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 5
+  },
+  "xp4/ebnomotor": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 6
+  },
+  "xp4/ebcode": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 7
+  },
+  "xp4/ebcharge": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 6
+  },
+  "xp4/ebrange": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 3,
+   "withPage": 3
+  },
+  "xp4/ebnoise": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 0,
+   "withPage": 4
+  },
+  "xp4/ebsoft": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 3
+  },
+  "xp4/ebcut": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 4
   }
  },
  "demos": {
@@ -40549,6 +40615,10 @@
   "centauricarbon": {
    "print": 11,
    "heat": 3
+  },
+  "xp4": {
+   "ride": 9,
+   "charge": 3
   }
  },
  "noPicture": [],

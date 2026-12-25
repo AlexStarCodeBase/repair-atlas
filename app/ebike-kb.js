@@ -18,16 +18,17 @@
     ebrad: ['CPSC: warning about Rad Power Bikes batteries', 'https://www.cpsc.gov/Warnings/2026/CPSC-Warns-Consumers-to-Immediately-Stop-Using-Batteries-for-E-Bikes-from-Rad-Power-Bikes-Due-to-Fire-Hazard-Risk-of-Serious-Injury-or-Death'],
     ebfdny: ['FDNY: dangers of lithium-ion batteries', 'https://www.nyc.gov/assets/fdny/downloads/pdf/codes/dangers-of-lithium-ion-batteries.pdf'],
     ebhead: ['CDC: danger signs after a blow to the head', 'https://www.cdc.gov/heads-up/signs-symptoms/'],
+    ebparts: ['Velotric: guide to e-bike components', 'https://www.velotricbike.com/blogs/story-landing/guide-to-e-bike-components'],
     ebvelo: ['Velotric: e-bike troubleshooting guide', 'https://www.velotricbike.com/blogs/story-landing/electric-bike-troubleshooting-guide']
   };
 
   // Everyday words that sound like danger: a dead battery, a tire that hisses, a shock absorber, the code HOT, a color, the 20 mph limit.
   // They are taken out before anything is judged. What happens to the battery, the charger or a person is never in this list.
   const HARMLESS = new RegExp([
-    '(?:火焰|烟灰|烟熏|火)(?:红|灰|橙)?色?(?=的?(?:款|车|版|漆|贴纸|那款))|(?:火焰|火)红色?|烟灰色?|火了|(?:很|太|真|超)火(?!花|星|苗)|(?:烧|费)(?:脂|钱|卡路里|大腿)|大腿[^，。,.]{0,3}烧', '前?后?(?:减震|避震)[^，。,.]{0,6}', '打火机|灭火器', '防火(?:袋|包|毯|箱)',
+    '(?:火焰|烟灰|烟熏|火)(?:红|灰|橙)?色?(?=的?(?:款|车|版|漆|贴纸|那款))|(?:火焰|火)红色?|烟灰色?|(?<![起着失冒点燃上])火了|(?:很|太|真|超)火(?!花|星|苗)|(?:烧|费)(?:脂|钱|卡路里|大腿)|大腿[^，。,.]{0,3}烧', '前?后?(?:减震|避震)[^，。,.]{0,6}', '打火机|灭火器', '防火(?:袋|包|毯|箱)',
     '(?:车?胎|轮胎|内胎|气门嘴?)[^，。,.]{0,6}(?:嘶嘶|滋滋|咝咝|砰|爆|炸|瘪|啪)[^，。,.]{0,6}|(?:嘶嘶|滋滋|咝咝|砰|啪)[^，。,.]{0,6}(?:车?胎|轮胎|内胎|漏气|撒气)|爆了?胎', '(?:电池|电瓶)(?:又|就|已经|彻底|完全)?(?:死|挂)了?',
     '(?:屏幕?|显示屏?|仪表)[^。]{0,8}(?:hot|过热|高温)[^，。,.]{0,4}', '刹车灯|刹车断电(?:开关|线|感应器)?', '(?:天气?|外面|太阳|夏天|晒得?)[^，。,.]{0,4}(?:热|烫)', '(?:手|屁股|脚|腿)[^，。,.]{0,6}(?:发?麻)',
-    '\\b(?:flame|fire)[ -](?:red|orange|sale)\\b|\\bfire ?(?:extinguishers?|proof|works|safe)\\b|\\bis (?:so |pure |straight )?fire\\b|\\bsmok(?:e|ed|ey|y)[ -](?:gr[ae]y|black|blue)\\b|\\bburn(?:s|ing|t)?(?: off)? (?:calories|fat|rubber)\\b|\\b(?:legs?|thighs?|quads?)\\b[^.!?]{0,8}\\bburn\\w*', "\\b(?:front |rear |back )?(?:shocks?|suspension)\\b(?! (?:me|you|him|her|my|when i touch))|\\bshock (?:absorbers?|pump|fork)\\b|\\bshocking(?:ly)?\\b", '\\bkill switch\\b|\\bcut-?off (?:switch|sensor)\\b',
+    '\\b(?:flame|fire)[ -](?:red|orange|sale)\\b|\\bfire ?(?:extinguishers?|proof|works|safe)\\b|\\bis (?:so |pure |straight )?fire\\b|\\bsmok(?:e|ed|ey|y)[ -](?:gr[ae]y|black|blue)\\b|\\bburn(?:s|ing|t|ed)?(?: \\w+){0,3} (?:calories|fat|rubber)\\b|\\b(?:legs?|thighs?|quads?)\\b[^.!?]{0,8}\\bburn\\w*', "\\b(?:front |rear |back )?(?:shocks?|suspension)\\b(?! (?:me|you|him|her|my|when i touch))|\\bshock (?:absorbers?|pump|fork)\\b|\\bshocking(?:ly)?\\b", '\\bkill switch\\b|\\bcut-?off (?:switch|sensor)\\b',
     '\\b(?:t[iy]res?|tubes?|valve)\\b[^.!?]{0,16}\\b(?:hiss\\w*|popp\\w*|pops?|burst|blew|exploded)\\b[^.!?,]{0,12}|\\b(?:hiss\\w*|popp\\w*|burst|blew out)\\b[^.!?]{0,14}\\b(?:t[iy]res?|tubes?|valve|air)\\b', '\\bbatter(?:y|ies)\\b(?: is| are| was| just| totally| completely|\'s)* (?:dead|died|dying)\\b|\\bdead batter\\w+',
     '\\b(?:display|screen|it)\\b[^.!?]{0,10}\\b(?:says?|shows?|reads?)\\b[^.!?]{0,6}\\b(?:hot|overheat\\w*)\\b', '\\bbrake ?lights?\\b', '\\bfir(?:e|ed|es|ing) (?:it |this |the bike )?up\\b', '\\bhot (?:day|weather|sun|summer|pink|deal|garage|outside)s?\\b', '\\bpops? (?:off|open|out)\\b(?=[^.!?]{0,10}\\b(?:cover|cap|fender)\\b)', "\\b(?:won'?t|doesn'?t|never|not) stop (?:squeal|squeak|rubb|mak|beep|blink|flash|click|charg|rattl)\\w*"
   ].join('|'), 'gi');
@@ -44,6 +45,7 @@
   ].join('|'), 'i');
   // 2. A battery or charger that must not be used again: swollen, cracked, wet inside, leaking, scorched, charged with something else, or about to be opened.
   const CELL = new RegExp([
+    '(?:电池|电瓶)[^，。,.没不]{0,8}(?:怪味|异味|臭味|酸味|甜味|化学味|刺鼻|味道(?:怪|不对|很重))',
     '(?:电池|电瓶|电芯)[^，。,.没不]{0,8}(?:鼓|胀|膨|变形|裂|破了|摔|磕|撞|压扁|砸)|(?:摔|磕|砸)[^，。,.没]{0,4}(?:了|到|坏)[^，。,.]{0,3}(?:电池|电瓶)(?!锁|钥匙)', '(?:电池|电瓶)[^，。,.没不]{0,6}(?:漏(?!电)|渗|流)[^，。,.]{0,4}|(?:电池|电瓶)[^，。,.没不]{0,6}有(?:液体|水)|电解液',
     '(?:电池|电瓶|整辆?车|车子?|控制器|充电器)[^，。,.没不]{0,6}(?:掉|泡|淹|沉|浸|进)[^，。,.]{0,4}(?:水|河|湖|池|海)|(?:泡|淹|浸)[^，。,.]{0,2}(?:了|过|在)?[^，。,.]{0,3}(?:水|一?夜|一晚)|水淹|被淹|发大水',
     '(?:用|拿|插|借)了?[^，。,.]{0,10}(?:别的|别人|另一|其他|其它|朋友|邻居|旧车|滑板车|万能|通用|便宜|杂牌|非原装|不是原装|网上买)[^，。,.]{0,8}充电器[^。]{0,14}(?:充|插|用)[^，。,.]{0,3}(?:了|过|一)|(?:别的|别人的|另一辆|通用|万能|杂牌)[^，。,.]{0,6}充电器[^。]{0,4}(?:充了|充过|用了)',
@@ -67,7 +69,7 @@
   ].join('|'), 'i');
   // 6. A motor that goes on by itself.
   const RUNAWAY = new RegExp([
-    '(?:(?:松|放)(?:开|掉|了|手)|停(?:下来?|了|车|踩))[^。]{0,14}(?:还|仍|照样|继续|一直)[^。不响叫]{0,4}(?:走|跑|冲|加速|转|推|给力|窜)', '油门[^，。,.]{0,6}(?:卡|回不|弹不|粘|按下去不)', '(?:自己|自动|突然|莫名其妙|无缘无故)(?:就|会|往|又)*[^，。,.关断停熄]{0,3}(?:加速|往前|窜|冲|开走|走起来|跑起来|动起来|跑了|猛蹿)|没(?:踩|按|碰|动)[^。]{0,10}(?:自己|就|还)[^，。,.不]{0,4}(?:加速|走|跑|冲|动|转)', '(?:捏|按|踩|拉)[^。]{0,6}(?:刹|闸)[^。]{0,8}(?:电机|马达|车)?[^。不]{0,3}(?:还|仍|照样|继续)[^，。,.响叫不]{0,4}(?:转|走|推|冲|跑|动|给力)', '(?:电机|马达|(?<!刹)车)[^，。,.]{0,4}(?:失控|停不(?:下来|了|住))|飞车(?!党)',
+    '(?:(?:松|放)(?:开|掉|了|手)|停(?:下来?|了|车|踩))[^。]{0,14}(?:还|仍|照样|继续|一直)[^。不响叫]{0,4}(?:走|跑|冲|加速|转|推|给力|窜)', '油门[^，。,.]{0,6}(?:卡|回不|弹不|粘|按下去不)', '(?:自己|自动|突然|莫名其妙|无缘无故)(?:就|会|往|又)*[^，。,.关断停熄]{0,3}(?:加速|往前|窜|冲|开走|走起来|跑起来|动起来|跑了|猛蹿)|(?:没|不)(?:踩|按|碰|动)[^。]{0,10}(?:自己|就|还|一直)[^，。,.不]{0,4}(?:加速|走|跑|冲|动|转)', '(?:捏|按|踩|拉)[^。]{0,6}(?:刹|闸)[^。]{0,8}(?:电机|马达|车)?[^。不]{0,3}(?:还|仍|照样|继续)[^，。,.响叫不]{0,4}(?:转|走|推|冲|跑|动|给力)', '(?:电机|马达|(?<!刹)车)[^，。,.]{0,4}(?:失控|停不(?:下来|了|住))|飞车(?!党)',
     "\\b(?:let(?:ting)? go|releas\\w*|off|stop(?:ped)? (?:pedal\\w*|pressing)|(?:no|not) (?:pedal\\w*|touch\\w*|press\\w*)|pull(?:ing)? (?:on )?the brakes?|hit(?:ting)? the brakes?|brak(?:e|ing)|squeez\\w*)\\b[^.!?]{0,40}\\b(?:keeps? (?:on )?(?:go\\w*|run\\w*|push\\w*|mov\\w*|accelerat\\w*|pull\\w*|spin\\w*)|still (?:go\\w*|run\\w*|push\\w*|mov\\w*|accelerat\\w*|pull\\w*|spin\\w*))", "\\b(?:keeps? (?:on )?|still |continu\\w+ (?:to )?)(?:go\\w*|run\\w*|push\\w*|mov\\w*|accelerat\\w*|pull\\w*|spin\\w*)\\b[^.!?]{0,40}\\b(?:let(?:ting)? go|releas\\w*|without (?:pedal\\w*|touch\\w*)|stop(?:ped)? pedal\\w*|(?:pull|hit|squeeze|apply|press)\\w* (?:on )?the brakes?|i brake)\\b",
     "\\bthrottle\\b[^.!?]{0,20}\\b(?:stuck|sticks|sticking|jammed|(?:won'?t|doesn'?t|not) (?:return|spring|snap|go) back|(?:won'?t|doesn'?t) release)\\b|\\bstuck throttle\\b", "\\b(?:accelerat\\w*|tak(?:es?|ing) off|took off|lurch\\w*|surg\\w*|shoots?|jumps?|speeds? up|mov\\w*|goes forward|starts? (?:moving|rolling|going)|launch\\w*)\\b[^.!?]{0,20}\\b(?:by itself|on its own|by its own|unexpectedly|without (?:me |any )?(?:touch|pedal|press)\\w*)", "\\bmotor\\b[^.!?]{0,16}\\b(?:won'?t|doesn'?t|does not|will not|never|not) (?:stop|shut off|cut (?:off|out)|turn off|disengage)\\b|\\brunaway\\b"
   ].join('|'), 'i');
