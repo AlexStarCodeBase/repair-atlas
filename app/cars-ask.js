@@ -663,21 +663,23 @@
   // [kind, sentence] for this answer and this question, or null. Cost is a US average range with its survey named, never a price for this car.
   const EVERY = /多久|多少公里|几个月|几公里|什么时候换|\bhow (often|many miles|long between)\b|\bwhen (should|do|to)\b|\bintervals?\b/i;
   // What a common repair costs at a US shop, parts and labor, as the named survey has it. A range to check a quote against, never a price for this car.
-  // kbbpr: KBB's averages from real repair orders (2025). capr: ConsumerAffairs' averages, sourced to RepairPal (2026). The rest are single RepairPal pages
+  // kbbpr: KBB's averages from real repair orders (2025). capr: ConsumerAffairs' averages, sourced to RepairPal (accessed Nov 4, 2026). The rest are single RepairPal pages
   // (updated Sep 3, 2026), ConsumerAffairs on AC repair, and SlashGear for the belt. Notes and dates: repair-atlas-sources cars/notes/prices.md.
+  // These pages are updated in place, so READ says when every figure was last compared with its page. Change it only after reading all of them again.
+  const READ = ['2026 年 12 月 24 日', 'December 24, 2026'];
   const P = (zh, en, lo, hi, s) => ({ zh, en, lo, hi, s });
   const PRICE = {
-    battery: P('换 12 伏电瓶', 'a new 12-volt battery', 412, 448, 'capr'), pads: P('换刹车片（一个轴）', 'brake pads, one axle', 320, 379, 'capr'), rotors: P('刹车片连刹车盘', 'pads and rotors', 549, 629, 'kbbpr'),
+    battery: P('换 12 伏电瓶', 'a new 12-volt battery', 456, 493, 'capr'), pads: P('换刹车片（一个轴）', 'brake pads, one axle', 335, 394, 'capr'), rotors: P('刹车片连刹车盘', 'pads and rotors', 549, 629, 'kbbpr'),
     alternator: P('换发电机', 'an alternator', 754, 850, 'kbbpr'), starter: P('换起动机', 'a starter', 744, 837, 'kbbpr'), acgas: P('空调加制冷剂', 'an AC recharge', 285, 369, 'rpac'),
     acleak: P('空调查漏', 'an AC leak test', 122, 179, 'caac'), compressor: P('换空调压缩机', 'an AC compressor', 1081, 1463, 'caac'), bearing: P('换轮毂轴承', 'a wheel bearing', 346, 504, 'rpbear'),
-    axle: P('换半轴', 'an axle shaft', 974, 1094, 'capr'), headgasket: P('换缸垫', 'a head gasket', 2475, 3246, 'capr'), fuelpump: P('换燃油泵', 'a fuel pump', 1125, 1247, 'kbbpr'),
-    cat: P('换三元催化器', 'a catalytic converter', 2164, 2483, 'capr'), o2: P('换氧传感器', 'an oxygen sensor', 434, 537, 'capr'), coil: P('换一个点火线圈', 'an ignition coil', 231, 333, 'capr'),
-    plugs: P('换火花塞', 'spark plugs', 369, 431, 'kbbpr'), thermostat: P('换节温器', 'a thermostat', 745, 838, 'kbbpr'), radiator: P('换水箱（散热器）', 'a radiator', 1307, 1471, 'capr'),
+    axle: P('换半轴', 'an axle shaft', 1010, 1132, 'capr'), headgasket: P('换缸垫', 'a head gasket', 2572, 3386, 'capr'), fuelpump: P('换燃油泵', 'a fuel pump', 1125, 1247, 'kbbpr'),
+    cat: P('换三元催化器', 'a catalytic converter', 2280, 2480, 'capr'), o2: P('换氧传感器', 'an oxygen sensor', 440, 523, 'capr'), coil: P('换一个点火线圈', 'an ignition coil', 238, 320, 'capr'),
+    plugs: P('换火花塞', 'spark plugs', 369, 431, 'kbbpr'), thermostat: P('换节温器', 'a thermostat', 745, 838, 'kbbpr'), radiator: P('换水箱（散热器）', 'a radiator', 1368, 1550, 'capr'),
     tpmssensor: P('换一个胎压传感器', 'a tire pressure sensor', 321, 377, 'kbbpr'), purge: P('换炭罐电磁阀', 'an EVAP purge valve', 327, 384, 'kbbpr'), belt: P('换发动机皮带', 'a serpentine belt', 150, 212, 'sgpr'),
-    oil: P('换机油', 'an oil change', 142, 170, 'capr'), cabin: P('换空调滤芯', 'a cabin air filter', 85, 114, 'capr'), airf: P('换空气滤芯', 'an engine air filter', 75, 96, 'capr'),
-    align: P('四轮定位', 'an alignment', 169, 198, 'kbbpr'), wipers: P('换雨刮片', 'wiper blades', 97, 120, 'capr'), psp: P('换转向助力泵', 'a power steering pump', 844, 943, 'kbbpr'),
-    trans: P('换变速箱', 'a transmission', 5892, 6402, 'capr'), mount: P('换发动机支架', 'an engine mount', 607, 747, 'capr'), srsmod: P('换气囊控制模块', 'an airbag control module', 845, 914, 'capr'),
-    balance: P('轮胎平衡和换位', 'tire balance and rotation', 108, 159, 'capr'), shocks: P('换减震器（一对）', 'shocks or struts', 1144, 1348, 'rpshock')
+    oil: P('换机油', 'an oil change', 160, 188, 'capr'), cabin: P('换空调滤芯', 'a cabin air filter', 91, 114, 'capr'), airf: P('换空气滤芯', 'an engine air filter', 79, 99, 'capr'),
+    align: P('四轮定位', 'an alignment', 169, 198, 'kbbpr'), wipers: P('换雨刮片', 'wiper blades', 101, 123, 'capr'), psp: P('换转向助力泵', 'a power steering pump', 844, 943, 'kbbpr'),
+    trans: P('换变速箱', 'a transmission', 6238, 6764, 'capr'), mount: P('换发动机支架', 'an engine mount', 643, 798, 'capr'), srsmod: P('换气囊控制模块', 'an airbag control module', 865, 939, 'capr'),
+    balance: P('轮胎平衡和换位', 'tire balance and rotation', 109, 160, 'capr'), shocks: P('换减震器（一对）', 'shocks or struts', 1144, 1348, 'rpshock')
   };
   // Which of them each answer may lead to, cheapest first.
   const COSTS = {
@@ -693,7 +695,7 @@
     [/三元催化|催化器|\bcatalytic\b/i, ['cat']], [/燃油泵|汽油泵|\bfuel pump\b/i, ['fuelpump']], [/缸垫|\bhead gasket\b/i, ['headgasket']], [/节温器|\bthermostat\b/i, ['thermostat']], [/水箱|散热器|\bradiator\b/i, ['radiator']],
     [/定位|\balignment\b/i, ['align']], [/变速箱|\btransmission\b/i, ['trans']], [/皮带|\bbelt\b/i, ['belt']], [/雨刮|\bwipers?\b/i, ['wipers']], [/半轴|\b(cv )?axle\b/i, ['axle']], [/减震|避震|\b(shocks?|struts?)\b/i, ['shocks']], [/发动机支架|机脚|\b(engine|motor) mounts?\b/i, ['mount']], [/氧传感器|\bo2 sensor|oxygen sensor\b/i, ['o2']]];
   const $ = n => '$' + n.toLocaleString('en-US');
-  const priced = (keys, zh, here) => { const xs = keys.map(k => PRICE[k]); return { kind: 'cost', src: [...new Set(xs.map(x => x.s))], text: (zh ? '美国维修店的平均价（含零件和工钱）：' + xs.map(x => x.zh + $(x.lo) + '–' + $(x.hi)).join('，') + '。地区和车型不同，差得很多。' + (here ? '报价高出很多时，照下面问清楚。' : '先照下面查，常常不用换这么多。拿到报价后，看怎么判断。') : 'Average at a US shop, parts and labor: ' + xs.map(x => x.en + ' ' + $(x.lo) + '–' + $(x.hi)).join(', ') + '. Your area and car can change that a lot.' + (here ? ' If your quote is far above it, ask the questions below.' : ' The steps below often save the bigger job. Once you have a quote, see how to judge it.')) }; };
+  const priced = (keys, zh, here) => { const xs = keys.map(k => PRICE[k]); return { kind: 'cost', src: [...new Set(xs.map(x => x.s))], text: (zh ? '美国维修店的平均价（含零件和工钱，' + READ[0] + '核对）：' + xs.map(x => x.zh + $(x.lo) + '–' + $(x.hi)).join('，') + '。地区和车型不同，差得很多。' + (here ? '报价高出很多时，照下面问清楚。' : '先照下面查，常常不用换这么多。拿到报价后，看怎么判断。') : 'Average at a US shop, parts and labor, as read on ' + READ[1] + ': ' + xs.map(x => x.en + ' ' + $(x.lo) + '–' + $(x.hi)).join(', ') + '. Your area and car can change that a lot.' + (here ? ' If your quote is far above it, ask the questions below.' : ' The steps below often save the bigger job. Once you have a quote, see how to judge it.')) }; };
   const asked = (id, q, zh) => {
     if (id === 'service' && EVERY.test(q || '')) return { kind: 'go', text: zh ? '用全合成机油，多数车每 5,000–7,500 英里（约 8,000–12,000 公里）换一次，至少每年一次。以手册为准。' : 'With synthetic oil, most cars every 5,000 to 7,500 miles, and at least once a year. Your manual has the last word.' };
     const a = DRIVE.test(q || '') && ASKED[id]; if (a) return { kind: a[0], text: a[zh ? 1 : 2] };
@@ -704,7 +706,7 @@
   };
   // The whole table, for the answer about quotes: every repair that has a figure, cheapest first. What only a car with an engine has is left out for an electric one.
   const ENGINE = ['alternator', 'starter', 'headgasket', 'fuelpump', 'cat', 'o2', 'coil', 'plugs', 'thermostat', 'purge', 'belt', 'oil', 'airf', 'psp', 'trans', 'mount'];
-  const prices = (ev, zh) => ({ head: zh ? '常见修理大概多少钱' : 'What common repairs cost', note: zh ? '美国维修店的全国平均价，含零件和工钱，2025 到 2026 年的公开数据。不是你这台车的报价。地区和车型不同，差得很多。车上没有的零件就不用看。' : 'US averages at a shop, parts and labor, from public figures of 2025 and 2026. This is not a quote for your car. Prices differ a lot by area and model, and your car may not have every part here.',
+  const prices = (ev, zh) => ({ head: zh ? '常见修理大概多少钱' : 'What common repairs cost', note: zh ? '美国维修店的全国平均价，含零件和工钱，数字在 ' + READ[0] + '和来源核对过，来源以后可能更新，以链接里的为准。不是你这台车的报价。地区和车型不同，差得很多。车上没有的零件就不用看。' : 'US averages at a shop, parts and labor, compared with their sources on ' + READ[1] + '. A source may change later: its own page then counts. This is not a quote for your car. Prices differ a lot by area and model, and your car may not have every part here.',
     rows: Object.keys(PRICE).filter(k => !ev || !ENGINE.includes(k)).sort((a, b) => PRICE[a].lo - PRICE[b].lo).map(k => { const p = PRICE[k]; return { id: k, name: zh ? p.zh : p.en[0].toUpperCase() + p.en.slice(1), range: $(p.lo) + '–' + $(p.hi), src: p.s }; }) });
   Object.assign(A, { tune, asked, prices, ASKED, PRICE, COSTS, DUE, ASK: LIST.map(e => e.id) });
   if (node) module.exports = A;

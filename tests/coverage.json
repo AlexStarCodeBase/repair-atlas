@@ -39176,8 +39176,8 @@
   "accordh/steering": {
    "questions": 4,
    "reasons": 5,
-   "general": 3,
-   "withPage": 2
+   "general": 2,
+   "withPage": 3
   },
   "accordh/weak": {
    "questions": 6,
