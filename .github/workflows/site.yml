@@ -47,7 +47,12 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-save --no-audit --no-fund playwright@1.63.0 && npx playwright install --with-deps chromium
-      - run: node tests/browser/run.js early risk web match replay carry steady works layout reach lost
+      # As it is published, with what the search learns worked out beforehand. Then two groups on the files as they are here, without that.
+      - run: |
+          mkdir copy && cp -r app copy/
+          node tools/stamp.js copy/app test-copy && node tools/learn.js copy/app
+      - run: APP=$PWD/copy/app node tests/browser/run.js brought risk web match replay carry steady works layout reach
+      - run: node tests/browser/run.js early lost
   answers:
     # Every answer of every check, clicked in the page. Nothing is published while one of them leads to an empty page.
     if: ${{ !inputs.ref }}
@@ -103,6 +108,9 @@ jobs:
           path: publish
       - if: steps.newer.outputs.skip != 'yes'
         run: node tools/stamp.js publish/app "$(git -C publish log -1 --format=%cd-%h --date=format:%Y%m%d)"
+      # Worked out anew for every publishing, from the very files that go out. It stops here if that does not come out right.
+      - if: steps.newer.outputs.skip != 'yes'
+        run: node tools/learn.js publish/app
       - uses: actions/upload-pages-artifact@v3
         if: steps.newer.outputs.skip != 'yes'
         with:
