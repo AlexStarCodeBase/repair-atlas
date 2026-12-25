@@ -323,7 +323,8 @@
     'elantra/nostart': ['elantra', car(KOREA, { blade: 1 })],
     'tucson/nostart': ['tucson', car(KOREA)],
     'gv70/nostart': ['gv70', car(KOREA)],
-    'sportage/nostart': ['sportage', car(KOREA, { turn: 1 })],
+    'sportage/nostart': ['sportage', car(KOREA, { turn: 1 })], 
+    'telluride/nostart': ['telluride', car(KOREA, { turn: 1 })],
     'f150/nostart': ['f150om', car({ blade: 1, slot: 1, least: ['5 升', '1.3 gal (5 L)'], parkmore: LOCK, flood: ford, key: slot('备用槽，按键朝车尾', 'the backup slot with its buttons toward the rear', '有中控台：槽在杯架的垫子下面。没有中控台：掀开中间的储物格盖。', 'With a center console, the slot is under the cup holder mat. Without one, lift the lid of the middle storage box.') })],
     'explorer/nostart': ['explorer', car({ slot: 1, least: ['3.8 升', '3.8 L (1 gal)'], parkmore: LOCK, flood: ford, key: slot('中控台储物格里的备用槽，按键朝车尾', 'the backup slot under the center console lid, with its buttons toward the rear') })],
     'nautilus/nostart': ['nautilus', car({ slot: 1, least: ['3.8 升', '1 gal (3.8 L)'], parkmore: LOCK, flood: ford, key: slot('中控台储物格里的备用槽，按键朝车尾', 'the backup slot under the center console lid, with its buttons toward the rear') })],
@@ -403,7 +404,8 @@
     'elantra/tpms': ['elantra', tire(FEW)],
     'tucson/tpms': ['tucson', tire(FEW)],
     'gv70/tpms': ['gv70', tire(FEW)],
-    'sportage/tpms': ['sportage', tire(FEW)],
+    'sportage/tpms': ['sportage', tire(FEW)], 
+    'telluride/tpms': ['telluride', tire(FEW)],
     'f150/tpms': ['f150om', tire(FORD)],
     'explorer/tpms': ['explorer', tire(FORD)],
     'nautilus/tpms': ['nautilus', tire(FORD, stored('打开电源，在屏幕的车辆设置里选胎压，按住重置键。', 'Switch the ignition on, open tire pressure in the vehicle settings on the screen, and hold the reset button.', '有的车没有这一项，就选“灯还亮着”。四个轮胎的胎压都对了才能做。', 'If your car does not have it, choose "The light is still on". Only do this once all four tires are right.'))],
@@ -593,7 +595,7 @@
     return { start: o.ev ? 'hit' : 'smell', seen: ['body', '地上有液体', 'Fluid on the ground'], nodes: n };
   }
 
-  const engine = { camry: ['camry', TY], rav4: ['rav4', TY], corolla: ['corolla', TY], tacoma: ['tacoma', TY], rx350: ['lexrx', TY], crv: ['crv', HM], civic: ['civic', HM], accord: ['accord', HM], mdx: ['mdx', HM], elantra: ['elantra', HY], tucson: ['tucson', HY], gv70: ['gv70', HY], sportage: ['sportage', { cap: 1, oil: 1 }],
+  const engine = { camry: ['camry', TY], rav4: ['rav4', TY], corolla: ['corolla', TY], tacoma: ['tacoma', TY], rx350: ['lexrx', TY], crv: ['crv', HM], civic: ['civic', HM], accord: ['accord', HM], mdx: ['mdx', HM], elantra: ['elantra', HY], tucson: ['tucson', HY], gv70: ['gv70', HY], sportage: ['sportage', { cap: 1, oil: 1 }], telluride: ['telluride', { cap: 1 }],
     f150: ['f150om', FO], explorer: ['explorer', FO], nautilus: ['nautilus', FO], ram1500: ['ramom', MO], grandcherokee: ['jeepl', MO], durango: ['durango', MO], pacifica: ['pacifica', MO], silverado: ['silvom', GC], sierra: ['sierraom', GC], xt5: ['xt5om', GC], encoregx: ['encom', GC],
     rogue: ['rogue', NI], sentra: ['sentra', { ...NI, cap: 1 }], qx60: ['qx60', NI], outlander: ['outlander', { ...NI, code: 0 }], cx5: ['cx5', { cap: 1, low: 1, code: 0 }], outback: ['outback', { slow: sub, cap: 1, code: 0 }], forester: ['forester', { slow: sub, cap: 1 }], glc: ['glc', { cap: 1, code: 0 }], countryman: ['f60om', { slow: easy, cap: 1, code: 0 }], x3: ['x3', { slow: easy, cap: 1, code: 0 }], tiguan: ['tiguan', { slow: easy, cap: 1 }], q5: ['q5', { slow: easy, blink: 'mil.gentle', cap: 1 }], cayenne: ['cayenne', { cap: 'maybe' }], defender: ['defender', { slow: easy, blink: 'mil.gentle', cap: 1 }], xc60: ['xc60', {}],
     camryh: ['camryh', TY], prius: ['prius', TY], accordh: ['accordh', { ...HM, low: 1 }], crvh: ['crvh', { ...HM, low: 1 }] };
@@ -621,7 +623,7 @@
   // Overheating: what each manual has the driver do first, and how much of the rest it leaves to the owner.
   const FEW_MIN = ['几分钟', 'for a few minutes'], SOME = ['一会儿', 'for a while'], TYH = { off: 1, acfan: 1 }, HNH = { fan: 1, idle: SOME }, KRH = { fan: 1, idle: SOME, half: 1 }, NIH = { fan: 1, heater: 1, idle: SOME }, FOH = { idle: ['几分钟', 'for several minutes'], load: 1 }, MOH = { heater: 1, idle: SOME, stay: 1, pro: 'all' };
   const GMH = (zh, en) => ({ fan: 1, heater: 1, idle: [zh, en], slow: 1, load: 1, mark: 1 }), G5 = GMH(' 5 分钟', 'for 5 minutes'), G3 = GMH(' 3 分钟', 'for 3 minutes');
-  const hot = { camry: TYH, rav4: TYH, corolla: TYH, tacoma: TYH, rx350: TYH, crv: HNH, civic: HNH, accord: HNH, mdx: HNH, elantra: KRH, tucson: KRH, gv70: KRH, sportage: KRH, f150: FOH, explorer: FOH, nautilus: FOH, ram1500: MOH, grandcherokee: MOH, durango: MOH, pacifica: MOH, silverado: G5, sierra: G5, xt5: G3, encoregx: G3,
+  const hot = { camry: TYH, rav4: TYH, corolla: TYH, tacoma: TYH, rx350: TYH, crv: HNH, civic: HNH, accord: HNH, mdx: HNH, elantra: KRH, tucson: KRH, gv70: KRH, sportage: KRH, telluride: KRH, f150: FOH, explorer: FOH, nautilus: FOH, ram1500: MOH, grandcherokee: MOH, durango: MOH, pacifica: MOH, silverado: G5, sierra: G5, xt5: G3, encoregx: G3,
     rogue: NIH, sentra: NIH, qx60: NIH, outlander: NIH, cx5: { fan: 1, idle: SOME }, outback: { fan: 1, idle: SOME }, forester: { fan: 1, idle: SOME }, glc: { off: 1, front: 1, pro: 'level' }, countryman: { off: 1, neck: 1 }, x3: { off: 1, neck: 1 }, tiguan: { off: 1 }, xc60: { idle: FEW_MIN }, q5: { idle: FEW_MIN, stay: 1 }, cayenne: { off: 1, front: 1 }, defender: { off: 1, pro: 'drive' },
     camryh: TYH, prius: TYH, accordh: HNH, crvh: HNH };
   for (const [id, o] of Object.entries(hot)) F.add({ [id + '/overheat']: [engine[id][0], fit(id, heat(o))] });
@@ -661,7 +663,7 @@
   for (const id of Object.keys(engine)) F.add({ [id + '/thirsty']: [MAN(id), fit(id, thirst({ hev: HEV.includes(id) }))] });
   // Brake light and fluid under the car: every car. Oil light: every car with an engine.
   // Only these manuals have the owner start the engine again after topping up the oil. The others say to call the dealer first.
-  const AGAIN = { crv: 10, civic: 10, accord: 10, mdx: 10, accordh: 10, crvh: 10, silverado: 10, sierra: 10, xt5: 10, encoregx: 10, elantra: 1, tucson: 1, gv70: 1, sportage: 1, q5: 1 }, NODIP = ['glc', 'x3', 'countryman', 'xc60', 'cayenne'], OILSTEPS = { q5: { screen: 1, level: [1], add: [2] }, defender: { level: [1, 2], add: [3] } };
+  const AGAIN = { crv: 10, civic: 10, accord: 10, mdx: 10, accordh: 10, crvh: 10, silverado: 10, sierra: 10, xt5: 10, encoregx: 10, elantra: 1, tucson: 1, gv70: 1, sportage: 1, telluride: 1, q5: 1 }, NODIP = ['glc', 'x3', 'countryman', 'xc60', 'cayenne'], OILSTEPS = { q5: { screen: 1, level: [1], add: [2] }, defender: { level: [1, 2], add: [3] } };
   for (const id of [...Object.keys(engine), ...EVS]) F.add({ [id + '/brakelight']: [MAN(id), brakelamp(says('stop.amber', id))], [id + '/leaks']: [MAN(id), fit(id, puddle({ ev: !engine[id], screen: id === 'q5' || NODIP.includes(id) }))] });
   for (const id of Object.keys(engine)) { const m = A.modelOf(id); F.add({ [id + '/oillight']: [MAN(id), fit(id, oillamp({ nodip: NODIP.includes(id), again: AGAIN[id], wait: A.say(m, 'wait'), oil: A.say(m, 'oilgrade'), ...OILSTEPS[id] }))] }); }
   if (typeof module !== 'undefined') { module.exports = F; require('./sorts.js'); }   // the browser loads sorts.js by itself

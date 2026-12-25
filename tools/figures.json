@@ -2099,6 +2099,50 @@
     "how": "original",
     "checked": "2026-12-25"
    }
+  },
+  "telluride": {
+   "oil": {
+    "value": "5W-30 full synthetic, 7.08 qt with filter",
+    "src": "tuspec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "lug": {
+    "value": "79–94 lb·ft (107–127 N·m)",
+    "src": "tulug",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "wait": {
+    "value": "about 15 minutes",
+    "src": "tuoil",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "key": {
+    "value": "CR2450",
+    "src": "tukey",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "cool": {
+    "value": "phosphate-based ethylene glycol coolant",
+    "src": "tuspec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "brake": {
+    "value": "DOT 4 LV",
+    "src": "tuspec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   }
   }
  },
  "coffee": {

@@ -143,6 +143,8 @@
       ['The steering wheel, pedal or seat may shake when braking', 'It shakes only while you brake.', 'Replaces both front brake discs together and beds them in.']],
     ['Kia CHA 132', '2026/11040250', { sportage: '2023–2025' }, 'bump leaks', ['在冬天大量撒盐的 28 个州卖出或登记的车', 'sold or registered in one of 28 states that use a lot of road salt'], ['后减震器可能生锈或漏油，开起来有响声', '看后轮里侧的减震器，有没有油迹或很重的锈。', '检查两边的后减震器，坏的换掉。'],
       ['The rear shocks may rust or leak oil and make noise', 'Look at the shocks behind the rear wheels for oil or heavy rust.', 'Inspects both rear shocks and replaces the bad ones.']],
+    ['Kia WTY040', '2024/11006428', { telluride: '2020–2024' }, 'bump rattle', ['2023 年 9 月 14 日前生产、装了自动调平后减震器的车', 'built through September 14, 2023, with self-leveling rear shocks'], ['过坎时，车尾可能有响声，坐着也更硬', '声音从后面来，而且车尾比以前颠，就像这一条。', '先确认是后减震器的问题，再换一个或两个后减震器。'],
+      ['The rear may make noise over bumps and ride more stiffly', 'It fits if the sound comes from the back and the rear feels harsher than before.', 'Confirms that a rear shock is the cause, then replaces one or both.']],
     ['Subaru 12-248-23', '2026/11040478', { outback: '2020–2025', forester: '2019–2024' }, 'bump rattle squeak', 0, ['前后门之间的立柱里可能有咔啦声', '用手拍一下立柱，能拍出同样的声音，就像这一条。', '检查侧气帘的固定螺栓和支架，拧紧或磨平。那里有气囊，不要自己拆。'],
       ['The pillar between the doors may rattle', 'It fits if tapping the pillar with your hand makes the same sound.', 'Checks the bolts and bracket of the curtain airbag, then tightens or smooths them. There is an airbag there, so do not open it yourself.']],
     ['Subaru 06-94-25', '2026/11034251', { outback: '2022–2025', forester: '2022–2024' }, 'brakenoise', 0, ['松开刹车踏板时，仪表台下面可能“咔”一声', '声音在踏板上方，松踏板时才有，不在车轮。', '更新电子刹车助力器和车身稳定模块的软件。'],

@@ -3,15 +3,15 @@
   "coffee": 19,
   "auto": 6,
   "pod": 9,
-  "car": 49,
-  "guided": 3447,
+  "car": 50,
+  "guided": 3507,
   "combos": {
-   "mixed": 1786,
-   "general": 1484,
-   "common": 7553,
-   "steps": 690,
-   "model": 177,
-   "none": 1068
+   "mixed": 1818,
+   "general": 1510,
+   "common": 7691,
+   "steps": 693,
+   "model": 179,
+   "none": 1081
   },
   "records": 378,
   "examples": 45
@@ -7425,6 +7425,220 @@
   "sportage/screen": "none",
   "sportage/range": "none",
   "sportage/hvinfo": "none",
+  "telluride/nostart": "model",
+  "telluride/jump": "steps",
+  "telluride/battlight": "mixed",
+  "telluride/mil": "mixed",
+  "telluride/oillight": "mixed",
+  "telluride/oilcheck": "common",
+  "telluride/overheat": "mixed",
+  "telluride/coolantlow": "common",
+  "telluride/tpms": "model",
+  "telluride/flat": "common",
+  "telluride/tread": "common",
+  "telluride/vibration": "mixed",
+  "telluride/pull": "mixed",
+  "telluride/brakenoise": "mixed",
+  "telluride/brakelight": "mixed",
+  "telluride/srs": "common",
+  "telluride/wipers": "steps",
+  "telluride/washer": "mixed",
+  "telluride/headlight": "mixed",
+  "telluride/taillight": "mixed",
+  "telluride/fuse": "common",
+  "telluride/key": "mixed",
+  "telluride/shift": "mixed",
+  "telluride/acwarm": "mixed",
+  "telluride/cabinfilter": "steps",
+  "telluride/foggy": "general",
+  "telluride/glare": "general",
+  "telluride/leaks": "mixed",
+  "telluride/enginenoise": "general",
+  "telluride/airfilter": "common",
+  "telluride/thirsty": "mixed",
+  "telluride/gascap": "common",
+  "telluride/hoodopen": "common",
+  "telluride/wrongfuel": "mixed",
+  "telluride/lockedin": "common",
+  "telluride/window": "mixed",
+  "telluride/doors": "general",
+  "telluride/heater": "general",
+  "telluride/drain": "general",
+  "telluride/weak": "general",
+  "telluride/gearbox": "mixed",
+  "telluride/slip": "mixed",
+  "telluride/chip": "common",
+  "telluride/wetfloor": "general",
+  "telluride/phone": "general",
+  "telluride/camera": "general",
+  "telluride/parkbrake": "mixed",
+  "telluride/nofuel": "common",
+  "telluride/bump": "general",
+  "telluride/alarm": "mixed",
+  "telluride/belt": "mixed",
+  "telluride/beltneck": "common",
+  "telluride/service": "common",
+  "telluride/wiperdead": "mixed",
+  "telluride/beep": "general",
+  "telluride/cruise": "mixed",
+  "telluride/assist": "general",
+  "telluride/mirror": "mixed",
+  "telluride/steering": "general",
+  "telluride/smell": "general",
+  "telluride/keyturn": "general",
+  "telluride/domelight": "general",
+  "telluride/alllights": "general",
+  "telluride/battclean": "common",
+  "telluride/brakerust": "common",
+  "telluride/garage": "general",
+  "telluride/mice": "common",
+  "telluride/paint": "common",
+  "telluride/startstop": "mixed",
+  "telluride/smog": "general",
+  "telluride/pumpclick": "general",
+  "telluride/wheellock": "common",
+  "telluride/gauges": "mixed",
+  "telluride/reardefrost": "mixed",
+  "telluride/seatheat": "mixed",
+  "telluride/squeak": "general",
+  "telluride/doorclose": "general",
+  "telluride/towcar": "common",
+  "telluride/windnoise": "general",
+  "telluride/remotestart": "mixed",
+  "telluride/hazards": "mixed",
+  "telluride/glovebox": "general",
+  "telluride/codes": "general",
+  "telluride/misfire": "common",
+  "telluride/lean": "common",
+  "telluride/rich": "common",
+  "telluride/catcode": "common",
+  "telluride/evap": "common",
+  "telluride/coldcode": "common",
+  "telluride/o2code": "common",
+  "telluride/camcode": "common",
+  "telluride/transcode": "common",
+  "telluride/quote": "common",
+  "telluride/due": "common",
+  "telluride/patch": "common",
+  "telluride/newtires": "common",
+  "telluride/sat": "common",
+  "telluride/usedcar": "common",
+  "telluride/recall": "common",
+  "telluride/catgone": "common",
+  "telluride/stall": "common",
+  "telluride/exhaustsmoke": "common",
+  "telluride/warmup": "common",
+  "telluride/floaty": "common",
+  "telluride/revgrind": "common",
+  "telluride/lens": "common",
+  "telluride/octane": "common",
+  "telluride/e15": "common",
+  "telluride/oilmuch": "common",
+  "telluride/turnnoise": "common",
+  "telluride/winter": "common",
+  "telluride/batage": "common",
+  "telluride/parkhit": "common",
+  "telluride/blownworth": "common",
+  "telluride/shieldrattle": "common",
+  "telluride/outwarranty": "common",
+  "telluride/snowstuck": "common",
+  "telluride/longpark": "common",
+  "telluride/oilwhich": "common",
+  "telluride/crash": "common",
+  "telluride/deer": "common",
+  "telluride/tiresize": "common",
+  "telluride/dealeronly": "common",
+  "telluride/lostkey": "common",
+  "telluride/childseat": "common",
+  "telluride/additive": "common",
+  "telluride/hail": "common",
+  "telluride/spillseat": "common",
+  "telluride/carbugs": "common",
+  "telluride/towedaway": "common",
+  "telluride/canttow": "common",
+  "telluride/roofmax": "common",
+  "telluride/rust": "common",
+  "telluride/washcar": "common",
+  "telluride/servicecontract": "common",
+  "telluride/wearlife": "common",
+  "telluride/watergas": "common",
+  "telluride/iceglass": "common",
+  "telluride/modes": "common",
+  "telluride/downhill": "common",
+  "telluride/rain": "common",
+  "telluride/sleepcar": "common",
+  "telluride/findshop": "common",
+  "telluride/cameback": "common",
+  "telluride/claim": "common",
+  "telluride/roadtrip": "common",
+  "telluride/wrongcool": "common",
+  "telluride/battswap": "common",
+  "telluride/lightgone": "common",
+  "telluride/drovebrake": "common",
+  "telluride/sap": "common",
+  "telluride/bumperoff": "common",
+  "telluride/oldcar": "common",
+  "telluride/donut": "common",
+  "telluride/seatstuck": "common",
+  "telluride/autohold": "common",
+  "telluride/rattle": "common",
+  "telluride/sellcar": "common",
+  "telluride/acshake": "common",
+  "telluride/startsort": "common",
+  "telluride/gpsmap": "common",
+  "telluride/smashed": "common",
+  "telluride/breakin": "common",
+  "telluride/dashcam": "common",
+  "telluride/savegas": "common",
+  "telluride/tint": "common",
+  "telluride/washbay": "common",
+  "telluride/highidle": "common",
+  "telluride/beamaim": "common",
+  "telluride/lugstuck": "common",
+  "telluride/curbrash": "common",
+  "telluride/pethair": "common",
+  "telluride/chains": "common",
+  "telluride/mirrorfell": "common",
+  "telluride/headliner": "common",
+  "telluride/totaled": "common",
+  "telluride/lampfog": "common",
+  "telluride/wheelbearing": "common",
+  "telluride/cvaxle": "common",
+  "telluride/headgasket": "common",
+  "telluride/drivebelt": "common",
+  "telluride/fuelpumpbad": "common",
+  "telluride/wipedata": "common",
+  "telluride/phonecharge": "common",
+  "telluride/radio": "common",
+  "telluride/recycle": "common",
+  "telluride/hotcabin": "common",
+  "telluride/drowsy": "common",
+  "telluride/plate": "common",
+  "telluride/leaseend": "common",
+  "telluride/dashsound": "common",
+  "telluride/diybrake": "common",
+  "telluride/diyoil": "common",
+  "telluride/nitrogen": "common",
+  "telluride/extinguisher": "common",
+  "telluride/laneoff": "common",
+  "telluride/isgoff": "common",
+  "telluride/shocks": "common",
+  "telluride/enginemount": "common",
+  "telluride/turbo": "common",
+  "telluride/diyplugs": "common",
+  "telluride/evlimit": "none",
+  "telluride/evrain": "none",
+  "telluride/evlife": "none",
+  "telluride/evbreakin": "none",
+  "telluride/evsmog": "none",
+  "telluride/evhome": "none",
+  "telluride/evplug": "none",
+  "telluride/evempty": "none",
+  "telluride/onepedal": "none",
+  "telluride/charging": "none",
+  "telluride/screen": "none",
+  "telluride/range": "none",
+  "telluride/hvinfo": "none",
   "gv70/nostart": "model",
   "gv70/jump": "steps",
   "gv70/battlight": "mixed",
@@ -25041,6 +25255,366 @@
    "general": 4,
    "withPage": 0
   },
+  "telluride/nostart": {
+   "questions": 5,
+   "reasons": 10,
+   "general": 0,
+   "withPage": 0
+  },
+  "telluride/tpms": {
+   "questions": 9,
+   "reasons": 12,
+   "general": 0,
+   "withPage": 0
+  },
+  "telluride/mil": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 0
+  },
+  "telluride/overheat": {
+   "questions": 8,
+   "reasons": 16,
+   "general": 1,
+   "withPage": 0
+  },
+  "telluride/acwarm": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 0
+  },
+  "telluride/key": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 0
+  },
+  "telluride/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 0
+  },
+  "telluride/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 0
+  },
+  "telluride/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "telluride/glare": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "telluride/thirsty": {
+   "questions": 9,
+   "reasons": 16,
+   "general": 11,
+   "withPage": 0
+  },
+  "telluride/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 0
+  },
+  "telluride/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 10,
+   "withPage": 0
+  },
+  "telluride/oillight": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 4,
+   "withPage": 0
+  },
+  "telluride/steering": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "telluride/weak": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "telluride/codes": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "telluride/gearbox": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 0
+  },
+  "telluride/drain": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "telluride/heater": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "telluride/enginenoise": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "telluride/smell": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "telluride/alllights": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 3,
+   "withPage": 0
+  },
+  "telluride/headlight": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 0
+  },
+  "telluride/taillight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 0
+  },
+  "telluride/window": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 0
+  },
+  "telluride/doors": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
+   "withPage": 0
+  },
+  "telluride/parkbrake": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 0
+  },
+  "telluride/shift": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 0
+  },
+  "telluride/wiperdead": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 0
+  },
+  "telluride/washer": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 0
+  },
+  "telluride/wetfloor": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "telluride/bump": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "telluride/beep": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "telluride/battlight": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 0
+  },
+  "telluride/slip": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "telluride/foggy": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "telluride/phone": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "telluride/camera": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "telluride/alarm": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 0
+  },
+  "telluride/belt": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 0
+  },
+  "telluride/cruise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 0
+  },
+  "telluride/assist": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "telluride/mirror": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 0
+  },
+  "telluride/keyturn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "telluride/domelight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "telluride/garage": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "telluride/startstop": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 0
+  },
+  "telluride/smog": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "telluride/pumpclick": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "telluride/gauges": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 0
+  },
+  "telluride/reardefrost": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 0
+  },
+  "telluride/seatheat": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 0
+  },
+  "telluride/squeak": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "telluride/doorclose": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "telluride/windnoise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "telluride/remotestart": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 5,
+   "withPage": 0
+  },
+  "telluride/hazards": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "telluride/glovebox": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "telluride/wrongfuel": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 0
+  },
   "gv70/nostart": {
    "questions": 5,
    "reasons": 9,
@@ -33704,6 +34278,10 @@
   "sportage": {
    "start": 3,
    "hybrid": 2,
+   "tires": 4
+  },
+  "telluride": {
+   "start": 3,
    "tires": 4
   },
   "gv70": {
