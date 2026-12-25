@@ -643,7 +643,7 @@
   };
   // The whole table, for the answer about quotes: every repair that has a figure, cheapest first. What only a car with an engine has is left out for an electric one.
   const ENGINE = ['alternator', 'starter', 'headgasket', 'fuelpump', 'cat', 'o2', 'coil', 'plugs', 'thermostat', 'purge', 'belt', 'oil', 'airf', 'psp', 'trans', 'mount'];
-  const prices = (ev, zh) => ({ head: zh ? '常见修理大概多少钱' : 'What common repairs cost', note: zh ? '美国维修店的全国平均价，含零件和工钱，数字在' + READ[0] + '和来源核对过，来源以后可能更新，以链接里的为准。不是你这台车的报价。地区和车型不同，差得很多。车上没有的零件就不用看。' : 'US averages at a shop, parts and labor, compared with their sources on ' + READ[1] + '. A source may change later: its own page then counts. This is not a quote for your car. Prices differ a lot by area and model, and your car may not have every part here.',
+  const prices = (ev, zh) => ({ head: zh ? '常见修理大概多少钱' : 'What common repairs cost', note: zh ? '美国维修店的全国平均价，含零件和工钱，数字在 ' + READ[0] + '和来源核对过，来源以后可能更新，以链接里的为准。不是你这台车的报价。地区和车型不同，差得很多。车上没有的零件就不用看。' : 'US averages at a shop, parts and labor, compared with their sources on ' + READ[1] + '. A source may change later: its own page then counts. This is not a quote for your car. Prices differ a lot by area and model, and your car may not have every part here.',
     rows: Object.keys(PRICE).filter(k => !ev || !ENGINE.includes(k)).sort((a, b) => PRICE[a].lo - PRICE[b].lo).map(k => { const p = PRICE[k]; return { id: k, name: zh ? p.zh : p.en[0].toUpperCase() + p.en.slice(1), range: $(p.lo) + '–' + $(p.hi), src: p.s }; }) });
   Object.assign(A, { tune, asked, prices, ASKED, PRICE, COSTS, DUE, ASK: LIST.map(e => e.id) });
   if (node) module.exports = A;
