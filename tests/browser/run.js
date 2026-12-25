@@ -23,9 +23,11 @@ async function open(o = {}) {
   if (o.init) await g.addInitScript(o.init, o.arg); await g.goto(url + (o.path || '')); await g.waitForSelector('#out .pick button'); if (!o.flat && !o.wait) await idle(g); return g;
 }
 const idle = async g => { await g.waitForTimeout(120); await g.waitForFunction(() => window.atlas3d && atlas3d.idle()); };
-const state = g => g.evaluate(() => atlasState()), text = (g, s = '#out') => g.innerText(s);
-const model = async (g, m) => { await g.click('#swap'); await g.fill('#menu input', m); await g.keyboard.press('Enter'); };
-const find = async (g, q) => { await g.fill('#q', q); await g.click('#find'); };
+// The first search of a list of answers may still be getting ready (view "wait", see the group `early`): what a check reads is what comes after it.
+const ready = g => g.waitForFunction(() => !window.atlasState || atlasState().view !== 'wait', null, { timeout: 30000 });
+const state = async g => { await ready(g); return g.evaluate(() => atlasState()); }, text = async (g, s = '#out') => { await ready(g); return g.innerText(s); };
+const model = async (g, m) => { await g.click('#swap'); await g.fill('#menu input', m); await g.keyboard.press('Enter'); await ready(g); };
+const find = async (g, q) => { await g.fill('#q', q); await g.click('#find'); await ready(g); };
 const stops = async g => await g.locator('#out .warn[role=alert]').count() === 1 && !await g.locator('.step-card, #out .pick').count();
 // The search button only shows when nothing was found, but it must stay safe however it is reached.
 const webb = g => g.$eval('#web', b => b.click());
@@ -106,6 +108,18 @@ const GROUPS = {
     await k.click('[data-cat=car]'); await find(k, '车窗起雾'); t.ok(await k.locator('.spots li').count() === 1, 'one place when they are the same'); await k.click('.scope'); t.ok(await k.isVisible('#menu'), 'no model: the scope opens the models'); await close(t, k, 'scope');
   },
   // 01 Danger wins at every way in.
+  // Asked before the search is ready, as on a slow phone: danger comes first and at once, the buttons work, and the answer follows by itself.
+  async early(t) {
+    const slow = () => { window.requestIdleCallback = () => 0; }, ask = (g, q) => g.evaluate(q => { const e = document.getElementById('q'); e.value = q; e.dispatchEvent(new Event('input', { bubbles: true })); const a = performance.now(); document.getElementById('find').click(); return { ms: performance.now() - a, view: atlasState().view, wary: atlasState().wary, first: document.querySelectorAll('#out .first button').length, open: !document.querySelector('#out .folded'), stop: !!document.querySelector('#out .warn[role=alert]') }; }, q);
+    for (const [cat, q] of [['cars', '刹车踩到底也停不下来'], ['cars', 'there is fire under my dashboard'], ['coffee', '同事的手粘在咖啡机上，怎么都松不开']]) { const g = await open({ flat: 1, lang: 'zh', path: '/#' + cat, init: slow }), a = await ask(g, q); t.ok(a.stop && a.view !== 'wait', 'a danger the rules know stops at once', [q, a]); await close(t, g, 'early'); }
+    for (const [cat, q] of [['cars', '插着充电枪，底盘冒泡一样响'], ['cars', 'stopping takes twice as long as it used to']]) {
+      const g = await open({ flat: 1, lang: 'zh', path: '/#' + cat, init: slow }), a = await ask(g, q); t.ok(a.view === 'wait' && a.wary === true && a.open && a.first > 5, 'what only sounds like danger is asked about at once', [q, a]);
+      await g.click('#out .first button >> nth=1'); t.ok((await state(g)).view === 'danger', 'and its buttons work before the search does'); await g.waitForTimeout(3500); t.ok((await state(g)).view === 'danger', 'the search does not take the warning away'); await close(t, g, 'early');
+    }
+    const g = await open({ flat: 1, lang: 'zh', path: '/#cars', init: slow }), a = await ask(g, '左后门像没关上似的，路上呼呼漏风'); t.ok(a.view === 'wait' && a.first > 5, 'an ordinary question has the way out for danger too', a);
+    const s = await state(g); t.ok(s.view === 'choose' && s.hits.includes('doorclose'), 'and gets its answers by itself', s.hits);
+    const h = await open({ flat: 1, lang: 'zh', path: '/#cars', init: slow }); await ask(h, '左后门像没关上似的，路上呼呼漏风'); await h.fill('#q', '车'); await h.waitForTimeout(3500); t.ok((await state(h)).view === 'list', 'a question changed meanwhile gets no old answer', (await state(h)).view); await close(t, g, 'early'); await close(t, h, 'early');
+  },
   async risk(t) {
     const g = await open({ flat: true, lang: 'zh' });
     for (const cat of ['car', 'coffee']) for (const q of FOUR) {

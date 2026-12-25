@@ -380,17 +380,19 @@
   }
   // How many words of its own a question has, two Chinese characters counting as one.
   const wordy = text => [...bits(tidy(text)).keys()].filter(k => k[0] !== '#' && !k.includes(' ') && /[a-z]|../.test(k)).length;
+  // A taught sentence is taken apart once, by the learning below or by the first question, whichever comes first.
+  const cutUp = new Map(), bitsOf = (l, clean) => { if (!cutUp.has(l)) cutUp.set(l, bits(clean || tidy(l))); return cutUp.get(l); };
   const sorts = {};
   function sort(name) {
     if (sorts[name]) return sorts[name];
     const all = SAYS[name] || {}, seen = {}, ids = Object.keys(all).filter(id => id !== '-'), lines = {};
     // "=id" in says.js borrows the sentences of another answer. They are counted once.
-    for (const id of ids) { lines[id] = all[id].split('|').filter(l => l[0] !== '=').map(l => bits(tidy(l))); for (const k of new Set(lines[id].flatMap(l => [...l.keys()]))) seen[k] = (seen[k] || 0) + 1; }
+    for (const id of ids) { lines[id] = all[id].split('|').filter(l => l[0] !== '=').map(l => bitsOf(l)); for (const k of new Set(lines[id].flatMap(l => [...l.keys()]))) seen[k] = (seen[k] || 0) + 1; }
     const worth = k => Math.log((ids.length + 1) / ((seen[k] || 0) + .5)), size = m => Math.sqrt([...m].reduce((n, [k, v]) => n + (v * worth(k)) ** 2, 0)) || 1, own = new WeakMap(), full = m => ({ m, n: size(m) });
     for (const id of ids) lines[id] = lines[id].map(full);
     for (const id of ids) for (const l of all[id].split('|')) if (l[0] === '=') lines[id] = lines[id].concat(lines[l.slice(1)]);
     // An answer's keywords and title count as sentences too, so an answer with no line in says.js can still be found.
-    const of = e => { if (!own.has(e)) own.set(e, [...(lines[e.id] || []), ...[...e.kw.split('|').map(k => k.replace(/\+/g, ' ')), e.zh[0], e.en[0]].map(k => full(bits(tidy(k))))]); return own.get(e); };
+    const of = e => { if (!own.has(e)) own.set(e, [...(lines[e.id] || []), ...[...e.kw.split('|').map(k => k.replace(/\+/g, ' ')), e.zh[0], e.en[0]].map(k => full(bitsOf(k)))]); return own.get(e); };
     return sorts[name] = { of, worth, size };
   }
   // A brand or model says which machine it is, not what is wrong with it, and the sentences above never name one: "my CR-V won't start" is "my car won't start".
@@ -519,8 +521,9 @@
       for (let j = 0; j < m; j++) { const a = at2[j], x = x2[j]; for (let i = 0; i < k; i++) W[a + on[i]] += o[on[i]] * x; }
     };
     const step = (until = Infinity) => {
-      while (rows.length < texts.length) { const [l, y, w, s] = texts[rows.length], m = clues(tidy(l)); rows.push([m, y, w, s]); for (const k of m.keys()) seen.set(k, (seen.get(k) || 0) + 1); if (performance.now() > until) return false; }
-      if (!set) { index = new Map([...seen.keys()].map((k, i) => [k, i])); rare = Float64Array.from([...seen.values()], n => Math.log((rows.length + 1) / (n + .5))); W = new Float32Array(index.size * N); set = rows.map(([m, y, w, s]) => [vec(m), y, w, s]); }
+      while (rows.length < texts.length) { const [l, y, w, s] = texts[rows.length], clean = tidy(l), m = clues(clean); bitsOf(l, clean); rows.push([m, y, w, s]); for (const k of m.keys()) seen.set(k, (seen.get(k) || 0) + 1); if (performance.now() > until) return false; }
+      if (!set) { index = new Map([...seen.keys()].map((k, i) => [k, i])); rare = Float64Array.from([...seen.values()], n => Math.log((rows.length + 1) / (n + .5))); W = new Float32Array(index.size * N); set = []; }
+      while (set.length < rows.length) { const [m, y, w, s] = rows[set.length]; set.push([vec(m), y, w, s]); if (!(set.length & 63) && performance.now() > until) return false; }
       // The order and the clues left out hang on each sentence alone, so the same files always give the same answers and one new sentence moves little.
       while (at < ROUNDS * set.length) { const turn = at / set.length | 0, [v, y, w, s] = set[turn & 1 ? set.length - 1 - at % set.length : at % set.length]; learn(v, y, w, (s ^ (turn + 1) * 2654435761) >>> 0); at++; if (!(at & 15) && performance.now() > until) return false; }
       return true;
