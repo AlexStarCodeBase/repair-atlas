@@ -433,7 +433,7 @@
   // One check may lead into another, and what came before counts as well: the earlier ones are in `past`, oldest first.
   // What an earlier check only pointed to is left out, because its last answer led on to this one. Advice to stay safe is kept.
   function gather(now, past = []) {
-    const line = ([q, a]) => (q + ' ' + a).trim(), out = { seen: [], unsure: [], tried: [], skipped: [], maybe: '', by: '', open: true, until: '', src: [], from: null };
+    const line = ([q, a]) => /：$/.test(q) ? q + a : (q + ' ' + a).trim(), out = { seen: [], unsure: [], tried: [], skipped: [], maybe: '', by: '', open: true, until: '', src: [], from: null };
     for (const p of [...past, now]) {
       const e = KB().find(x => x.id === p.id), f = F.flowOf(st.model, p.id, st.cat), x = f ? F.facts(f, p.trail, li()) : null;
       out.seen.push(...(x ? x.seen.map(line) : [])); out.unsure.push(...(x ? x.unsure.map(line) : [])); out.tried.push(...(x ? x.tried.map(line) : went(e, p.passed))); out.skipped.push(...(x ? x.skipped : left(e, p.view, p)));
