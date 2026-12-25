@@ -68,6 +68,8 @@ for (const m of [...P.MODELS, null]) for (const li of [0, 1]) for (const kind of
   if (other) ok(!other.test(a.say) && !a.src.some(s => other.test(s[0])), m.id, kind, 'quotes another maker', a.say); else ok(kind !== 'runaway' || /Bambu/.test(a.say) && /Elegoo/.test(a.say), 'both makers named');
 }
 for (const l of ['zh', 'en']) for (const [, kind] of pack.text[l].first) ok(!kind || pack.text[l].alarm[kind], 'a danger button without its warning', kind); ok(!/蒸汽|水箱|steam|portafilter/i.test(JSON.stringify(pack.text)), 'words of a coffee machine');
+// Naming the printer says nothing about the problem.
+for (const [q, want] of [['my 3d printer makes a grinding noise', 'noflow3d'], ['3D 打印机连不上网', 'offline'], ['3d printer not turning on', 'nopower3d']]) { const h = P.search(q, null, P.kbFor('')).hits; ok(h[0] && h[0].e.id === want && (want === 'offline' || h.every(x => x.e.id !== 'offline')), 'the word printer decides the answer', q, h.map(x => x.e.id)); }
 // The small model was never trained on printers: whatever it hears in a question, the printers answer as if it were not here.
 const MEAN = require(at('match.js')), loud = { ids: { car: ['wipers', '-'], coffee: ['froth', '-'] }, z: { car: [30, 0], coffee: [30, 0] } }, says = q => { const r = P.search(q, null, P.kbFor('a1mini')); return JSON.stringify([r.hits.map(h => h.e.id), (r.guess || []).map(h => h.e.id), !!r.ask, !!r.loose]); };
 for (const q of ASK.flatMap(a => a.slice(1))) if (typeof q === 'string') { const a = says(q); MEAN.hear(loud); const b = says(q); MEAN.hear(null); ok(a === b, 'the small model changes an answer about printers', q, a, b); }

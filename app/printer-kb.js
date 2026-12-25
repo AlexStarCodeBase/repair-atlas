@@ -115,11 +115,13 @@
 
   // A code on the screen says more than any word. codes = the codes an answer covers.
   const CODE = /\b(0[0-9a-f]{3})[-_ ]?([0-9a-f]{4})(?:[-_ ]?[0-9a-f]{4}){0,2}\b|\b(10[1-4]|401|502|70[1-37])\b/i, SPEAKS = /代码|错误|报错|提示|故障码|\b(code|error|err|hms|fault)\b/i;
+  // Everything here is about a 3D printer, so naming it says nothing about the problem.
+  const bare = q => { const r = q.replace(/(?:我的?|我家的?|这台|那台)?3d ?打印机的?|\b(?:my |our |the |this |a )?3d[- ]?printer(?:'s)?\b/gi, ' '); return r.trim().length > 1 ? r : q; };
   function search(question, part, list) {
     const r = risk(question); if (r) return { danger: true, ...r, hits: [] };
     const KB = list || api.KB, said = M.plain(question), c = CODE.exec(said), key = c && (c[1] ? (c[1] + '-' + c[2]).toLowerCase() : SPEAKS.test(said) || said.trim() === c[3] ? c[3] : '');
     const e = key && (KB.find(x => x.codes && x.codes.some(k => key.startsWith(k))) || KB.find(x => x.id === 'codes3d'));
-    return e ? { hits: [{ e, score: 99 }], ask: false } : base.search(calm(said).replace(SMELL, ' '), part, KB, PARTS);
+    return e ? { hits: [{ e, score: 99 }], ask: false } : base.search(bare(calm(said).replace(SMELL, ' ')), part, KB, PARTS);
   }
   // Words that only this section uses.
   const OWN = /3d ?打印|打印(?!说明书|手册|记录|发票|小票|出来的?说明)|热床|热端|喷嘴温度|挤出机|首层|切片软件|\b(3d[- ]?print\w*|printer|extruder|filament|hot ?end|build plate|heat(ed)? ?bed|slicer|stringing|pla|petg|bambu\w*|elegoo)\b/i;
