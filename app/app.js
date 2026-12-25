@@ -133,9 +133,10 @@
   const t = k => { const own = P().text[st.lang][k], all = T[st.lang][k]; return own && all && own.constructor === Object ? { ...all, ...own } : own ?? all; }, li = () => st.lang === 'zh' ? 0 : 1, pn = id => (mod()?.names?.[id] || A().PARTS[id])[li()], KB = () => A().kbFor(st.model), mod = () => A().modelOf(st.model), entry = () => KB().find(e => e.id === st.id);
   // Every way to an answer asks this first: search, parts, lists, back and the web lookup. True = the warning is on screen instead.
   const APIS = Object.fromEntries(Object.entries(PACKS).map(([c, p]) => [c, p.api]));
+  const danger = q => window.AtlasRisk.check(q, st.cat, APIS, !!(mod() && (mod().ev || mod().hev)));
   // note = something added on the way through a check: only the rules may end a check that is under way.
   function stopped(note) {
-    commit(); const r = window.AtlasRisk.check(st.q, st.cat, APIS), hurt = M.hurt(M.plain(st.q)), like = !r && !hurt && !note && st.cleared !== st.q ? likely(st.q) : null; if (!r && !hurt && !like) return false;
+    commit(); const r = danger(st.q), hurt = M.hurt(M.plain(st.q)), like = !r && !hurt && !note && st.cleared !== st.q ? likely(st.q) : null; if (!r && !hurt && !like) return false;
     if (st.auto) { st.part = null; st.auto = false; }
     if (like) { halt(...like); st.like = true; return true; }
     if (r) halt(r.from, r.kind); else { halt(st.cat, null); st.view = 'none'; }
@@ -586,7 +587,7 @@
     const c = st.dec, v = c.from, e = c.id && KB().find(x => x.id === c.id), facts = c.old ? c.old.facts : decideFacts(c.id, v);
     QV.draw(o, { lang: st.lang, cat: st.cat, model: mod(), machine: mod() ? mod().full : t('anyt'), title: e ? e[st.lang][0] : '', d: c.d, facts, el, svg, back: closeDecide,
       steps: () => { if (c.old && c.id) goOn(c.old); else closeDecide(); }, goOn: c.old && c.id ? () => goOn(c.old) : null,
-      risk: s => M.hurt(M.plain(s)) ? { hurt: true, q: s } : window.AtlasRisk.check(s, st.cat, APIS),
+      risk: s => M.hurt(M.plain(s)) ? { hurt: true, q: s } : danger(s),
       box: a => a && a.hurt ? hurtBox(a.q) : warnBox(a && a.from, a && a.kind),
       save: () => { c.key = c.key || Date.now().toString(36); return store([{ key: c.key, date: new Date().toLocaleDateString('en-CA'), cat: st.cat, model: st.model, id: c.id, d: c.d, facts, at: c.old ? c.old.at : c.id ? { view: v.view, outcome: st.outcome, step: v.step, trail: v.trail, skipped: v.skipped, passed: v.passed, past: v.past } : null }, ...saved().filter(r => r.key !== c.key)]); } });
   }
@@ -654,7 +655,7 @@
   let every = false, live = '';
   function matches() {
     const q = $('q').value.trim(), s = q.toLowerCase(), kb = KB(); if (st.view !== 'list' || st.part || !(/[\u4e00-\u9fff]/.test(s) || s.length > 2)) return [];
-    if (window.AtlasRisk.check(q, st.cat, APIS) || M.hurt(M.plain(q)) || M.uneasy(q) || A().unsure && A().unsure(q) || sensed(q)) return [];
+    if (danger(q) || M.hurt(M.plain(q)) || M.uneasy(q) || A().unsure && A().unsure(q) || sensed(q)) return [];
     const starts = x => /[\u4e00-\u9fff]/.test(s) ? x.includes(s) : (' ' + x.replace(/[^a-z0-9']+/g, ' ')).includes(' ' + s), r = search(q, null, kb);
     const ids = [...new Set([...(r.loose ? [] : r.hits.map(h => h.e.id)), ...kb.filter(e => starts(e[st.lang][0].toLowerCase())).map(e => e.id)])];
     // The list of search words is wide, so it only fills in while the names themselves say little.
@@ -908,7 +909,7 @@
   function report() {
     const e = inStep() ? entry() : null, f = e && flow(), n = f && st.view === 'entry' ? f.nodes[F.walk(f, st.trail).at] : null, d = e && e[st.lang];
     window.AtlasReport.open({ lang: st.lang, el, clean: s => Q.clean(s, window.AtlasReport.T[st.lang].gone),
-      risk: s => { if (M.hurt(M.plain(s))) return hurtBox(s); const r = window.AtlasRisk.check(s, st.cat, APIS); return r && warnBox(r.from, r.kind); },
+      risk: s => { if (M.hurt(M.plain(s))) return hurtBox(s); const r = danger(s); return r && warnBox(r.from, r.kind); },
       at: { machine: mod() ? mod().full : t('kinds')[st.cat], title: d ? d[0] : '', id: e ? e.id : '', step: !e ? '' : n ? n[st.lang][0] : st.view === 'entry' && !f ? t('stepn')(st.step + 1, d[2].length) : '', q: st.q.trim(), lang: st.lang } });
   }
   $('wrong').onclick = report;
