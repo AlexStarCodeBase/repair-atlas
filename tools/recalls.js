@@ -6,6 +6,16 @@
 // --weekly is for .github/workflows/recalls.yml: a new recall without a line is listed on the page as "new", under no problem, until someone has read it, and
 // nothing is written while the list is the same and was checked less than four weeks ago. A file that looks cut off is refused either way, so the old list and its date stay.
 const fs = require('fs'), path = require('path'), [, , file, date, mode] = process.argv, weekly = mode === '--weekly';
+// --names 'BMW|VOLVO' only prints what the file calls the models of these makes since 2018, with the number of recalls for each year. One car can have several names.
+if (date === '--names' && mode) {
+  const makes = mode.toUpperCase().split('|'), n = {};
+  for (const l of fs.readFileSync(file, 'latin1').split('\n')) {
+    const f = l.split('\t'), y = +f[4]; if (f[10] !== 'V' || !makes.includes((f[2] || '').toUpperCase()) || !(y >= 2018 && y < 2100)) continue;
+    (((n[f[2].toUpperCase() + '|' + f[3].toUpperCase()] ??= {})[y]) ??= new Set()).add(f[1]);
+  }
+  for (const k of Object.keys(n).sort()) console.log(k, Object.entries(n[k]).map(([y, s]) => y + ':' + s.size).join(' '));
+  process.exit(0);
+}
 if (!file || !/^\d{4}-\d\d-\d\d$/.test(date || '')) { console.error('usage: node tools/recalls.js <FLAT_RCL_POST_2010.txt> <YYYY-MM-DD>'); process.exit(1); }
 const NEAR = 2, CARS = `f150|2024|FORD|F-150
 silverado|2023|CHEVROLET|SILVERADO 1500

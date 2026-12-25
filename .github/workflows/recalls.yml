@@ -7,6 +7,10 @@ on:
   schedule:
     - cron: '41 14 * * 1'
   workflow_dispatch:
+    inputs:
+      names:
+        description: 'Only list the model names the file uses for these makes, for example BMW|VOLVO. Needed when a car is added.'
+        default: ''
 
 permissions:
   contents: write
@@ -25,19 +29,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ inputs.names && github.ref || 'main' }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Fetch the file and build the list
+        env:
+          NAMES: ${{ inputs.names }}
         run: |
           set -euo pipefail
           curl -fsSL --retry 4 --retry-delay 20 -R -o "$RUNNER_TEMP/rcl.zip" https://static.nhtsa.gov/odi/ffdd/rcl/FLAT_RCL_POST_2010.zip
           unzip -q "$RUNNER_TEMP/rcl.zip" -d "$RUNNER_TEMP/rcl"
+          if [ -n "$NAMES" ]; then node tools/recalls.js "$RUNNER_TEMP/rcl/FLAT_RCL_POST_2010.txt" --names "$NAMES"; exit 0; fi
           node tools/recalls.js "$RUNNER_TEMP/rcl/FLAT_RCL_POST_2010.txt" "$(date -u -r "$RUNNER_TEMP/rcl.zip" +%F)" --weekly | tee "$RUNNER_TEMP/body.md"
           cat "$RUNNER_TEMP/body.md" >> "$GITHUB_STEP_SUMMARY"
           node tests/recalls.test.js
       - name: Open or refresh the pull request
+        if: ${{ !inputs.names }}
         run: |
           set -euo pipefail
           if git diff --quiet; then echo "Nothing to update."; exit 0; fi
