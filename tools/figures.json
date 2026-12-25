@@ -2511,6 +2511,50 @@
     "how": "original",
     "checked": "2026-12-25"
    }
+  },
+  "crosstrek": {
+   "oil": {
+    "value": "With filter, 0W-20 synthetic: 2.0L 4.7 qt, 2.5L 4.4 qt",
+    "src": "crosstrek",
+    "page": "12-5",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "lug": {
+    "value": "89 lb·ft (120 N·m)",
+    "src": "crosstrek",
+    "page": "12-8",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "wait": {
+    "value": "at least 5 minutes",
+    "src": "crosstrek",
+    "page": "11-8",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "key": {
+    "value": "CR2032 with push-button start, CR1620 for the ordinary remote key",
+    "src": "crosstrek",
+    "page": "11-46, 11-47",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "cool": {
+    "value": "Subaru Super Coolant",
+    "src": "crosstrek",
+    "page": "11-10",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "brake": {
+    "value": "DOT 3 or DOT 4",
+    "src": "crosstrek",
+    "page": "12-6",
+    "how": "original",
+    "checked": "2026-12-25"
+   }
   }
  },
  "coffee": {

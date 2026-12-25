@@ -3,15 +3,15 @@
   "coffee": 19,
   "auto": 6,
   "pod": 9,
-  "car": 59,
-  "guided": 4047,
+  "car": 60,
+  "guided": 4107,
   "combos": {
-   "mixed": 1977,
-   "general": 1889,
-   "common": 8928,
-   "steps": 725,
-   "model": 181,
-   "none": 1198
+   "mixed": 2007,
+   "general": 1918,
+   "common": 9066,
+   "steps": 728,
+   "model": 182,
+   "none": 1211
   },
   "records": 378,
   "examples": 45
@@ -10635,6 +10635,220 @@
   "forester/screen": "none",
   "forester/range": "none",
   "forester/hvinfo": "none",
+  "crosstrek/nostart": "mixed",
+  "crosstrek/jump": "steps",
+  "crosstrek/battlight": "general",
+  "crosstrek/mil": "mixed",
+  "crosstrek/oillight": "mixed",
+  "crosstrek/oilcheck": "common",
+  "crosstrek/overheat": "mixed",
+  "crosstrek/coolantlow": "common",
+  "crosstrek/tpms": "model",
+  "crosstrek/flat": "common",
+  "crosstrek/tread": "common",
+  "crosstrek/vibration": "mixed",
+  "crosstrek/pull": "mixed",
+  "crosstrek/brakenoise": "mixed",
+  "crosstrek/brakelight": "mixed",
+  "crosstrek/srs": "common",
+  "crosstrek/wipers": "steps",
+  "crosstrek/washer": "mixed",
+  "crosstrek/headlight": "mixed",
+  "crosstrek/taillight": "mixed",
+  "crosstrek/fuse": "common",
+  "crosstrek/key": "mixed",
+  "crosstrek/shift": "mixed",
+  "crosstrek/acwarm": "mixed",
+  "crosstrek/cabinfilter": "steps",
+  "crosstrek/foggy": "general",
+  "crosstrek/glare": "general",
+  "crosstrek/leaks": "mixed",
+  "crosstrek/enginenoise": "general",
+  "crosstrek/airfilter": "common",
+  "crosstrek/thirsty": "mixed",
+  "crosstrek/gascap": "common",
+  "crosstrek/hoodopen": "common",
+  "crosstrek/wrongfuel": "general",
+  "crosstrek/lockedin": "common",
+  "crosstrek/window": "mixed",
+  "crosstrek/doors": "general",
+  "crosstrek/heater": "general",
+  "crosstrek/drain": "general",
+  "crosstrek/weak": "general",
+  "crosstrek/gearbox": "general",
+  "crosstrek/slip": "mixed",
+  "crosstrek/chip": "common",
+  "crosstrek/wetfloor": "general",
+  "crosstrek/phone": "general",
+  "crosstrek/camera": "general",
+  "crosstrek/parkbrake": "mixed",
+  "crosstrek/nofuel": "common",
+  "crosstrek/bump": "general",
+  "crosstrek/alarm": "mixed",
+  "crosstrek/belt": "general",
+  "crosstrek/beltneck": "common",
+  "crosstrek/service": "common",
+  "crosstrek/wiperdead": "mixed",
+  "crosstrek/beep": "general",
+  "crosstrek/cruise": "mixed",
+  "crosstrek/assist": "general",
+  "crosstrek/mirror": "mixed",
+  "crosstrek/steering": "mixed",
+  "crosstrek/smell": "general",
+  "crosstrek/keyturn": "general",
+  "crosstrek/domelight": "general",
+  "crosstrek/alllights": "general",
+  "crosstrek/battclean": "common",
+  "crosstrek/brakerust": "common",
+  "crosstrek/garage": "general",
+  "crosstrek/mice": "common",
+  "crosstrek/paint": "common",
+  "crosstrek/startstop": "mixed",
+  "crosstrek/smog": "general",
+  "crosstrek/pumpclick": "general",
+  "crosstrek/wheellock": "common",
+  "crosstrek/gauges": "mixed",
+  "crosstrek/reardefrost": "mixed",
+  "crosstrek/seatheat": "mixed",
+  "crosstrek/squeak": "general",
+  "crosstrek/doorclose": "general",
+  "crosstrek/towcar": "common",
+  "crosstrek/windnoise": "general",
+  "crosstrek/remotestart": "mixed",
+  "crosstrek/hazards": "mixed",
+  "crosstrek/glovebox": "general",
+  "crosstrek/codes": "general",
+  "crosstrek/misfire": "common",
+  "crosstrek/lean": "common",
+  "crosstrek/rich": "common",
+  "crosstrek/catcode": "common",
+  "crosstrek/evap": "common",
+  "crosstrek/coldcode": "common",
+  "crosstrek/o2code": "common",
+  "crosstrek/camcode": "common",
+  "crosstrek/transcode": "common",
+  "crosstrek/quote": "common",
+  "crosstrek/due": "common",
+  "crosstrek/patch": "common",
+  "crosstrek/newtires": "common",
+  "crosstrek/sat": "common",
+  "crosstrek/usedcar": "common",
+  "crosstrek/recall": "common",
+  "crosstrek/catgone": "common",
+  "crosstrek/stall": "common",
+  "crosstrek/exhaustsmoke": "common",
+  "crosstrek/warmup": "common",
+  "crosstrek/floaty": "common",
+  "crosstrek/revgrind": "common",
+  "crosstrek/lens": "common",
+  "crosstrek/octane": "common",
+  "crosstrek/e15": "common",
+  "crosstrek/oilmuch": "common",
+  "crosstrek/turnnoise": "common",
+  "crosstrek/winter": "common",
+  "crosstrek/batage": "common",
+  "crosstrek/parkhit": "common",
+  "crosstrek/blownworth": "common",
+  "crosstrek/shieldrattle": "common",
+  "crosstrek/outwarranty": "common",
+  "crosstrek/snowstuck": "common",
+  "crosstrek/longpark": "common",
+  "crosstrek/oilwhich": "common",
+  "crosstrek/crash": "common",
+  "crosstrek/deer": "common",
+  "crosstrek/tiresize": "common",
+  "crosstrek/dealeronly": "common",
+  "crosstrek/lostkey": "common",
+  "crosstrek/childseat": "common",
+  "crosstrek/additive": "common",
+  "crosstrek/hail": "common",
+  "crosstrek/spillseat": "common",
+  "crosstrek/carbugs": "common",
+  "crosstrek/towedaway": "common",
+  "crosstrek/canttow": "common",
+  "crosstrek/roofmax": "common",
+  "crosstrek/rust": "common",
+  "crosstrek/washcar": "common",
+  "crosstrek/servicecontract": "common",
+  "crosstrek/wearlife": "common",
+  "crosstrek/watergas": "common",
+  "crosstrek/iceglass": "common",
+  "crosstrek/modes": "common",
+  "crosstrek/downhill": "common",
+  "crosstrek/rain": "common",
+  "crosstrek/sleepcar": "common",
+  "crosstrek/findshop": "common",
+  "crosstrek/cameback": "common",
+  "crosstrek/claim": "common",
+  "crosstrek/roadtrip": "common",
+  "crosstrek/wrongcool": "common",
+  "crosstrek/battswap": "common",
+  "crosstrek/lightgone": "common",
+  "crosstrek/drovebrake": "common",
+  "crosstrek/sap": "common",
+  "crosstrek/bumperoff": "common",
+  "crosstrek/oldcar": "common",
+  "crosstrek/donut": "common",
+  "crosstrek/seatstuck": "common",
+  "crosstrek/autohold": "common",
+  "crosstrek/rattle": "common",
+  "crosstrek/sellcar": "common",
+  "crosstrek/acshake": "common",
+  "crosstrek/startsort": "common",
+  "crosstrek/gpsmap": "common",
+  "crosstrek/smashed": "common",
+  "crosstrek/breakin": "common",
+  "crosstrek/dashcam": "common",
+  "crosstrek/savegas": "common",
+  "crosstrek/tint": "common",
+  "crosstrek/washbay": "common",
+  "crosstrek/highidle": "common",
+  "crosstrek/beamaim": "common",
+  "crosstrek/lugstuck": "common",
+  "crosstrek/curbrash": "common",
+  "crosstrek/pethair": "common",
+  "crosstrek/chains": "common",
+  "crosstrek/mirrorfell": "common",
+  "crosstrek/headliner": "common",
+  "crosstrek/totaled": "common",
+  "crosstrek/lampfog": "common",
+  "crosstrek/wheelbearing": "common",
+  "crosstrek/cvaxle": "common",
+  "crosstrek/headgasket": "common",
+  "crosstrek/drivebelt": "common",
+  "crosstrek/fuelpumpbad": "common",
+  "crosstrek/wipedata": "common",
+  "crosstrek/phonecharge": "common",
+  "crosstrek/radio": "common",
+  "crosstrek/recycle": "common",
+  "crosstrek/hotcabin": "common",
+  "crosstrek/drowsy": "common",
+  "crosstrek/plate": "common",
+  "crosstrek/leaseend": "common",
+  "crosstrek/dashsound": "common",
+  "crosstrek/diybrake": "common",
+  "crosstrek/diyoil": "common",
+  "crosstrek/nitrogen": "common",
+  "crosstrek/extinguisher": "common",
+  "crosstrek/laneoff": "common",
+  "crosstrek/isgoff": "common",
+  "crosstrek/shocks": "common",
+  "crosstrek/enginemount": "common",
+  "crosstrek/turbo": "common",
+  "crosstrek/diyplugs": "common",
+  "crosstrek/evlimit": "none",
+  "crosstrek/evrain": "none",
+  "crosstrek/evlife": "none",
+  "crosstrek/evbreakin": "none",
+  "crosstrek/evsmog": "none",
+  "crosstrek/evhome": "none",
+  "crosstrek/evplug": "none",
+  "crosstrek/evempty": "none",
+  "crosstrek/onepedal": "none",
+  "crosstrek/charging": "none",
+  "crosstrek/screen": "none",
+  "crosstrek/range": "none",
+  "crosstrek/hvinfo": "none",
   "glc/nostart": "mixed",
   "glc/jump": "steps",
   "glc/battlight": "general",
@@ -32581,6 +32795,366 @@
    "general": 4,
    "withPage": 1
   },
+  "crosstrek/nostart": {
+   "questions": 7,
+   "reasons": 11,
+   "general": 3,
+   "withPage": 8
+  },
+  "crosstrek/tpms": {
+   "questions": 9,
+   "reasons": 12,
+   "general": 0,
+   "withPage": 12
+  },
+  "crosstrek/mil": {
+   "questions": 7,
+   "reasons": 10,
+   "general": 3,
+   "withPage": 7
+  },
+  "crosstrek/overheat": {
+   "questions": 8,
+   "reasons": 14,
+   "general": 5,
+   "withPage": 9
+  },
+  "crosstrek/acwarm": {
+   "questions": 5,
+   "reasons": 9,
+   "general": 4,
+   "withPage": 5
+  },
+  "crosstrek/key": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 3,
+   "withPage": 3
+  },
+  "crosstrek/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "crosstrek/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 1
+  },
+  "crosstrek/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 1
+  },
+  "crosstrek/glare": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "crosstrek/thirsty": {
+   "questions": 9,
+   "reasons": 16,
+   "general": 15,
+   "withPage": 1
+  },
+  "crosstrek/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 5
+  },
+  "crosstrek/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 11,
+   "withPage": 2
+  },
+  "crosstrek/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
+  "crosstrek/steering": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
+  },
+  "crosstrek/weak": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "crosstrek/codes": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "crosstrek/gearbox": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "crosstrek/drain": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "crosstrek/heater": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "crosstrek/enginenoise": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "crosstrek/smell": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "crosstrek/alllights": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 3,
+   "withPage": 0
+  },
+  "crosstrek/headlight": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "crosstrek/taillight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
+  },
+  "crosstrek/window": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
+  "crosstrek/doors": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
+   "withPage": 0
+  },
+  "crosstrek/parkbrake": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 1
+  },
+  "crosstrek/shift": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 1
+  },
+  "crosstrek/wiperdead": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "crosstrek/washer": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 1
+  },
+  "crosstrek/wetfloor": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "crosstrek/bump": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "crosstrek/beep": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "crosstrek/battlight": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "crosstrek/slip": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 1
+  },
+  "crosstrek/foggy": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "crosstrek/phone": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "crosstrek/camera": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "crosstrek/alarm": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 1
+  },
+  "crosstrek/belt": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "crosstrek/cruise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 1
+  },
+  "crosstrek/assist": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "crosstrek/mirror": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 1
+  },
+  "crosstrek/keyturn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "crosstrek/domelight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "crosstrek/garage": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "crosstrek/startstop": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
+  "crosstrek/smog": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "crosstrek/pumpclick": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "crosstrek/gauges": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 1
+  },
+  "crosstrek/reardefrost": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "crosstrek/seatheat": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "crosstrek/squeak": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "crosstrek/doorclose": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "crosstrek/windnoise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "crosstrek/remotestart": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 2
+  },
+  "crosstrek/hazards": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 1
+  },
+  "crosstrek/glovebox": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "crosstrek/wrongfuel": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
   "glc/nostart": {
    "questions": 5,
    "reasons": 9,
@@ -39508,6 +40082,10 @@
    "tires": 4
   },
   "forester": {
+   "start": 3,
+   "tires": 4
+  },
+  "crosstrek": {
    "start": 3,
    "tires": 4
   },
