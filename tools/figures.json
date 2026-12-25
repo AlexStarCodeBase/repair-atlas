@@ -2143,6 +2143,50 @@
     "how": "online",
     "checked": "2026-12-25"
    }
+  },
+  "santafe": {
+   "oil": {
+    "value": "0W-30 full synthetic, 6.13 qt with filter",
+    "src": "sfspec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "lug": {
+    "value": "79–94 lb·ft (107–127 N·m)",
+    "src": "sfflat",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "wait": {
+    "value": "about 15 minutes",
+    "src": "sfoil",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "key": {
+    "value": "CR2450",
+    "src": "sfkey",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "cool": {
+    "value": "phosphate-based ethylene glycol coolant",
+    "src": "sfcool",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "brake": {
+    "value": "DOT 4",
+    "src": "sfspec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   }
   }
  },
  "coffee": {

@@ -3,15 +3,15 @@
   "coffee": 19,
   "auto": 6,
   "pod": 9,
-  "car": 50,
-  "guided": 3507,
+  "car": 51,
+  "guided": 3567,
   "combos": {
-   "mixed": 1818,
-   "general": 1510,
-   "common": 7691,
-   "steps": 693,
+   "mixed": 1852,
+   "general": 1536,
+   "common": 7829,
+   "steps": 696,
    "model": 179,
-   "none": 1081
+   "none": 1094
   },
   "records": 378,
   "examples": 45
@@ -7639,6 +7639,220 @@
   "telluride/screen": "none",
   "telluride/range": "none",
   "telluride/hvinfo": "none",
+  "santafe/nostart": "mixed",
+  "santafe/jump": "steps",
+  "santafe/battlight": "mixed",
+  "santafe/mil": "mixed",
+  "santafe/oillight": "mixed",
+  "santafe/oilcheck": "common",
+  "santafe/overheat": "mixed",
+  "santafe/coolantlow": "common",
+  "santafe/tpms": "mixed",
+  "santafe/flat": "common",
+  "santafe/tread": "common",
+  "santafe/vibration": "mixed",
+  "santafe/pull": "general",
+  "santafe/brakenoise": "mixed",
+  "santafe/brakelight": "mixed",
+  "santafe/srs": "common",
+  "santafe/wipers": "steps",
+  "santafe/washer": "mixed",
+  "santafe/headlight": "mixed",
+  "santafe/taillight": "mixed",
+  "santafe/fuse": "common",
+  "santafe/key": "mixed",
+  "santafe/shift": "general",
+  "santafe/acwarm": "mixed",
+  "santafe/cabinfilter": "steps",
+  "santafe/foggy": "general",
+  "santafe/glare": "general",
+  "santafe/leaks": "mixed",
+  "santafe/enginenoise": "general",
+  "santafe/airfilter": "common",
+  "santafe/thirsty": "mixed",
+  "santafe/gascap": "common",
+  "santafe/hoodopen": "common",
+  "santafe/wrongfuel": "mixed",
+  "santafe/lockedin": "common",
+  "santafe/window": "mixed",
+  "santafe/doors": "general",
+  "santafe/heater": "general",
+  "santafe/drain": "general",
+  "santafe/weak": "general",
+  "santafe/gearbox": "mixed",
+  "santafe/slip": "mixed",
+  "santafe/chip": "common",
+  "santafe/wetfloor": "general",
+  "santafe/phone": "mixed",
+  "santafe/camera": "general",
+  "santafe/parkbrake": "mixed",
+  "santafe/nofuel": "common",
+  "santafe/bump": "general",
+  "santafe/alarm": "mixed",
+  "santafe/belt": "mixed",
+  "santafe/beltneck": "common",
+  "santafe/service": "common",
+  "santafe/wiperdead": "mixed",
+  "santafe/beep": "general",
+  "santafe/cruise": "mixed",
+  "santafe/assist": "general",
+  "santafe/mirror": "mixed",
+  "santafe/steering": "mixed",
+  "santafe/smell": "general",
+  "santafe/keyturn": "general",
+  "santafe/domelight": "general",
+  "santafe/alllights": "general",
+  "santafe/battclean": "common",
+  "santafe/brakerust": "common",
+  "santafe/garage": "general",
+  "santafe/mice": "common",
+  "santafe/paint": "common",
+  "santafe/startstop": "mixed",
+  "santafe/smog": "general",
+  "santafe/pumpclick": "general",
+  "santafe/wheellock": "common",
+  "santafe/gauges": "mixed",
+  "santafe/reardefrost": "mixed",
+  "santafe/seatheat": "mixed",
+  "santafe/squeak": "general",
+  "santafe/doorclose": "general",
+  "santafe/towcar": "common",
+  "santafe/windnoise": "general",
+  "santafe/remotestart": "mixed",
+  "santafe/hazards": "mixed",
+  "santafe/glovebox": "general",
+  "santafe/codes": "general",
+  "santafe/misfire": "common",
+  "santafe/lean": "common",
+  "santafe/rich": "common",
+  "santafe/catcode": "common",
+  "santafe/evap": "common",
+  "santafe/coldcode": "common",
+  "santafe/o2code": "common",
+  "santafe/camcode": "common",
+  "santafe/transcode": "common",
+  "santafe/quote": "common",
+  "santafe/due": "common",
+  "santafe/patch": "common",
+  "santafe/newtires": "common",
+  "santafe/sat": "common",
+  "santafe/usedcar": "common",
+  "santafe/recall": "common",
+  "santafe/catgone": "common",
+  "santafe/stall": "common",
+  "santafe/exhaustsmoke": "common",
+  "santafe/warmup": "common",
+  "santafe/floaty": "common",
+  "santafe/revgrind": "common",
+  "santafe/lens": "common",
+  "santafe/octane": "common",
+  "santafe/e15": "common",
+  "santafe/oilmuch": "common",
+  "santafe/turnnoise": "common",
+  "santafe/winter": "common",
+  "santafe/batage": "common",
+  "santafe/parkhit": "common",
+  "santafe/blownworth": "common",
+  "santafe/shieldrattle": "common",
+  "santafe/outwarranty": "common",
+  "santafe/snowstuck": "common",
+  "santafe/longpark": "common",
+  "santafe/oilwhich": "common",
+  "santafe/crash": "common",
+  "santafe/deer": "common",
+  "santafe/tiresize": "common",
+  "santafe/dealeronly": "common",
+  "santafe/lostkey": "common",
+  "santafe/childseat": "common",
+  "santafe/additive": "common",
+  "santafe/hail": "common",
+  "santafe/spillseat": "common",
+  "santafe/carbugs": "common",
+  "santafe/towedaway": "common",
+  "santafe/canttow": "common",
+  "santafe/roofmax": "common",
+  "santafe/rust": "common",
+  "santafe/washcar": "common",
+  "santafe/servicecontract": "common",
+  "santafe/wearlife": "common",
+  "santafe/watergas": "common",
+  "santafe/iceglass": "common",
+  "santafe/modes": "common",
+  "santafe/downhill": "common",
+  "santafe/rain": "common",
+  "santafe/sleepcar": "common",
+  "santafe/findshop": "common",
+  "santafe/cameback": "common",
+  "santafe/claim": "common",
+  "santafe/roadtrip": "common",
+  "santafe/wrongcool": "common",
+  "santafe/battswap": "common",
+  "santafe/lightgone": "common",
+  "santafe/drovebrake": "common",
+  "santafe/sap": "common",
+  "santafe/bumperoff": "common",
+  "santafe/oldcar": "common",
+  "santafe/donut": "common",
+  "santafe/seatstuck": "common",
+  "santafe/autohold": "common",
+  "santafe/rattle": "common",
+  "santafe/sellcar": "common",
+  "santafe/acshake": "common",
+  "santafe/startsort": "common",
+  "santafe/gpsmap": "common",
+  "santafe/smashed": "common",
+  "santafe/breakin": "common",
+  "santafe/dashcam": "common",
+  "santafe/savegas": "common",
+  "santafe/tint": "common",
+  "santafe/washbay": "common",
+  "santafe/highidle": "common",
+  "santafe/beamaim": "common",
+  "santafe/lugstuck": "common",
+  "santafe/curbrash": "common",
+  "santafe/pethair": "common",
+  "santafe/chains": "common",
+  "santafe/mirrorfell": "common",
+  "santafe/headliner": "common",
+  "santafe/totaled": "common",
+  "santafe/lampfog": "common",
+  "santafe/wheelbearing": "common",
+  "santafe/cvaxle": "common",
+  "santafe/headgasket": "common",
+  "santafe/drivebelt": "common",
+  "santafe/fuelpumpbad": "common",
+  "santafe/wipedata": "common",
+  "santafe/phonecharge": "common",
+  "santafe/radio": "common",
+  "santafe/recycle": "common",
+  "santafe/hotcabin": "common",
+  "santafe/drowsy": "common",
+  "santafe/plate": "common",
+  "santafe/leaseend": "common",
+  "santafe/dashsound": "common",
+  "santafe/diybrake": "common",
+  "santafe/diyoil": "common",
+  "santafe/nitrogen": "common",
+  "santafe/extinguisher": "common",
+  "santafe/laneoff": "common",
+  "santafe/isgoff": "common",
+  "santafe/shocks": "common",
+  "santafe/enginemount": "common",
+  "santafe/turbo": "common",
+  "santafe/diyplugs": "common",
+  "santafe/evlimit": "none",
+  "santafe/evrain": "none",
+  "santafe/evlife": "none",
+  "santafe/evbreakin": "none",
+  "santafe/evsmog": "none",
+  "santafe/evhome": "none",
+  "santafe/evplug": "none",
+  "santafe/evempty": "none",
+  "santafe/onepedal": "none",
+  "santafe/charging": "none",
+  "santafe/screen": "none",
+  "santafe/range": "none",
+  "santafe/hvinfo": "none",
   "gv70/nostart": "model",
   "gv70/jump": "steps",
   "gv70/battlight": "mixed",
@@ -25615,6 +25829,366 @@
    "general": 4,
    "withPage": 0
   },
+  "santafe/nostart": {
+   "questions": 5,
+   "reasons": 9,
+   "general": 2,
+   "withPage": 0
+  },
+  "santafe/tpms": {
+   "questions": 9,
+   "reasons": 12,
+   "general": 2,
+   "withPage": 0
+  },
+  "santafe/mil": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 5,
+   "withPage": 0
+  },
+  "santafe/overheat": {
+   "questions": 8,
+   "reasons": 16,
+   "general": 1,
+   "withPage": 0
+  },
+  "santafe/acwarm": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 0
+  },
+  "santafe/key": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 0
+  },
+  "santafe/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 0
+  },
+  "santafe/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "santafe/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "santafe/glare": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "santafe/thirsty": {
+   "questions": 9,
+   "reasons": 16,
+   "general": 15,
+   "withPage": 0
+  },
+  "santafe/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 0
+  },
+  "santafe/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 11,
+   "withPage": 0
+  },
+  "santafe/oillight": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 4,
+   "withPage": 0
+  },
+  "santafe/steering": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 0
+  },
+  "santafe/weak": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "santafe/codes": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "santafe/gearbox": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 0
+  },
+  "santafe/drain": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "santafe/heater": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "santafe/enginenoise": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "santafe/smell": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "santafe/alllights": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 3,
+   "withPage": 0
+  },
+  "santafe/headlight": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 0
+  },
+  "santafe/taillight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 0
+  },
+  "santafe/window": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 0
+  },
+  "santafe/doors": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
+   "withPage": 0
+  },
+  "santafe/parkbrake": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 0
+  },
+  "santafe/shift": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "santafe/wiperdead": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 0
+  },
+  "santafe/washer": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 0
+  },
+  "santafe/wetfloor": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "santafe/bump": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "santafe/beep": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "santafe/battlight": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 0
+  },
+  "santafe/slip": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "santafe/foggy": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "santafe/phone": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "santafe/camera": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "santafe/alarm": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 0
+  },
+  "santafe/belt": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 0
+  },
+  "santafe/cruise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 0
+  },
+  "santafe/assist": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "santafe/mirror": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 0
+  },
+  "santafe/keyturn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "santafe/domelight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "santafe/garage": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "santafe/startstop": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 0
+  },
+  "santafe/smog": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "santafe/pumpclick": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "santafe/gauges": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 0
+  },
+  "santafe/reardefrost": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 0
+  },
+  "santafe/seatheat": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 0
+  },
+  "santafe/squeak": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "santafe/doorclose": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "santafe/windnoise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "santafe/remotestart": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 5,
+   "withPage": 0
+  },
+  "santafe/hazards": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "santafe/glovebox": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "santafe/wrongfuel": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 0
+  },
   "gv70/nostart": {
    "questions": 5,
    "reasons": 9,
@@ -34282,6 +34856,11 @@
   },
   "telluride": {
    "start": 3,
+   "tires": 4
+  },
+  "santafe": {
+   "start": 3,
+   "hybrid": 2,
    "tires": 4
   },
   "gv70": {
