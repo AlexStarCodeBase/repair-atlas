@@ -575,6 +575,14 @@
   // A number that belongs to a sentence (FNV).
   const mark = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822519); return (h ^ h >>> 13) >>> 0; };
   const likely = (question, list, parts) => { const o = learner(list, parts).odds(question); const m = new Map(list.map((e, i) => [e, o[i]])); m.none = o[list.length]; return m; };
+  // What the small model (hear.js) made of the question the page is looking up right now: how well each answer fits, or null when the model is not here.
+  // An answer written after the model was trained is not known to it and gets what the page learned by itself.
+  let ear = null; const hear = v => { ear = v || null; };
+  function fitting(list, parts, odds) {
+    const c = ear && (parts.engine ? 'car' : 'coffee'), z = c && ear.z[c]; if (!z) return null;
+    const at = new Map(ear.ids[c].map((id, i) => [id, i])), top = Math.max(...list.map(e => at.has(e.id) ? z[at.get(e.id)] : -Infinity), z[at.get('-')]), p = e => at.has(e.id) ? Math.exp(z[at.get(e.id)] - top) : 0;
+    const none = Math.exp(z[at.get('-')] - top), sum = list.reduce((n, e) => n + p(e), none), m = new Map(list.map(e => [e, at.has(e.id) ? p(e) / sum : odds.get(e)])); m.none = none / sum; return m;
+  }
   // Does an answer speak about what was asked? Two signs, both read from the answer itself, so a new answer needs no extra work.
   // cover = how much of the question, rare words counting more, the answer uses anywhere in its words.
   // stray = the question wants something done, or names a thing or state, that the answer's title, keywords and everyday sentences never mention:
@@ -617,6 +625,6 @@
   }
   // A part name and nothing else.
   const onlyPart = q => { const r = read(q); return !r.rest && r.set.size && [...r.set].every(isPart); };
-  const api = { keysOnly, meant, unnamed, WORDS, read, tidy, meaning, guess, said, likely, speaks, learner, take, brought: name => !!given[name], making: { madeFrom, mark, sentences, spoken, SAYS }, wordy, shared, mentions, onlyPart, hurt, allOut, uneasy, SMOKY, untold, plain, undenied, tailpipe };
+  const api = { hear, fitting, keysOnly, meant, unnamed, WORDS, read, tidy, meaning, guess, said, likely, speaks, learner, take, brought: name => !!given[name], making: { madeFrom, mark, sentences, spoken, SAYS }, wordy, shared, mentions, onlyPart, hurt, allOut, uneasy, SMOKY, untold, plain, undenied, tailpipe };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasMatch = api;
 })(typeof self !== 'undefined' ? self : this);

@@ -51,7 +51,7 @@ jobs:
       - run: |
           mkdir copy && cp -r app copy/
           node tools/stamp.js copy/app test-copy && node tools/learn.js copy/app
-      - run: APP=$PWD/copy/app node tests/browser/run.js brought risk web match replay carry steady works layout reach
+      - run: APP=$PWD/copy/app node tests/browser/run.js brought risk web match replay carry steady works layout reach hear
       - run: node tests/browser/run.js early lost
   answers:
     # Every answer of every check, clicked in the page. Nothing is published while one of them leads to an empty page.
