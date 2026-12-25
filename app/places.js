@@ -11,7 +11,9 @@
     // Honda, Kia: the drawing is seen from the front of the car, so its left is the passenger side. The fuse box is the one next to the battery.
     civic: { battery: ['L', 0, 'cvhood'], fuse: ['L', 0, 'cvfuse', ...DASH], washer: ['R', 0, 'cvhood'], fuel: ['L', 0, 'cvgas'] }, accord: { battery: ['L', 0, 'achood'], fuse: ['L', 0, 'acfuse', ...DASH], washer: ['R', 0, 'achood'], fuel: ['L', 0, 'acgas'] },
     crv: { battery: ['L', 0, 'hhood'], fuse: ['L', 0, 'hfuse', ...DASH], washer: ['R', 0, 'hhood'], fuel: ['L', 0, 'hgas'] }, crvh: { battery: ['L', 0, 'chhood'], fuse: ['L', 0, 'chfuse', ...DASH], washer: ['R', 0, 'chhood'], fuel: ['L', 0, 'chgas'] },
-    sportage: { battery: ['L', 0, 'khood'], fuse: ['L', 0, 'khood', ...KIA], washer: ['R', 0, 'khood'], fuel: ['L', 0, 'kout'] },
+    sportage: { battery: ['L', 0, 'khood'], fuse: ['L', 0, 'khood', ...KIA], washer: ['R', 0, 'khood'], fuel: ['L', 0, 'kout'] }, 
+    telluride: { battery: ['L', 0, 'tubay'], fuse: ['L', 0, 'tubay', ...KIA], washer: ['R', 0, 'tubay'], fuel: ['L', 0, 'tuout'] }, trax: {}, equinox: {}, wrangler: { battery: ['R', 0, 'wrbatt'], fuel: ['L', 0, 'wrfuel'] }, maverick: {}, 
+    santafe: { battery: ['L', 0, 'sfbay'], fuse: ['L', 0, 'sfbay', ...KIA], washer: ['R', 0, 'sfbay'], fuel: ['L', 0, 'sfout'] },
     xc60: { battery: ['cargo', 0, 'vocell', '引擎盖下还有一个小的辅助电瓶，不是启动用的。', 'The small one under the hood is a support battery, not the one that starts the engine.'], fuse: ['hood', 0, 'vobox', '另外还有两个：手套箱下面，后备箱右侧。', 'There are two more: below the glove box and on the right side of the cargo area.'] },
     f150: { battery: ['R', 506], fuse: ['R', 506], washer: ['R', 506] }, silverado: { battery: ['R', 344], fuse: ['R', 344], washer: ['L', 344] }, sierra: { battery: ['R', 347], fuse: ['R', 347], washer: ['L', 347] },
     ram1500: { battery: ['L', 60, 'ram'], fuse: ['L', 60, 'ram'], washer: ['L', 60, 'ram'], fuel: ['L', 175] }, tacoma: { battery: ['R', 530], fuse: ['LR', 530], washer: ['L', 530], fuel: ['L', 18] },
@@ -23,8 +25,8 @@
     grandcherokee: { battery: ['spare', 411], fuse: ['R', 328], washer: ['R', 328], fuel: ['L', 190] }, durango: { battery: ['seat', 268], fuse: ['R', 283], washer: ['L', 283] }, pacifica: { battery: ['L', 268], fuse: ['L', 268], washer: ['R', 268], fuel: ['L', 36] },
     xt5: { battery: ['L', 261], fuse: ['L', 261], washer: ['L', 261], fuel: ['L', 245] }, encoregx: { battery: ['L', 254], fuse: ['L', 254], washer: ['R', 254], fuel: ['L', 239] },
     tucson: { battery: ['L', 23], fuse: ['L', 23], washer: ['R', 23], fuel: ['L', 15] }, elantra: { battery: ['L', 24], fuse: ['L', 24], washer: ['R', 24], fuel: ['L', 17] }, gv70: { battery: ['cargo', 608], fuse: ['R', 631], washer: ['R', 631], fuel: ['L', 24] },
-    mdx: { battery: ['L', 613, 0, '3.0L（Type S）的在后备箱（第 648 页）。', 'On the 3.0L (Type S) it is in the cargo area (page 648).'], fuse: ['brake', 716, 0, '车里还有两个：仪表台下方，副驾那边的下侧板里。', 'There are two more inside: under the dashboard and in the lower side panel on the passenger side.'], washer: ['R', 613], fuel: ['L', 25] },
-    outlander: { battery: ['L', 412], fuse: ['L', 412], washer: ['R', 412], fuel: ['R', 4] }, cx5: { battery: ['L', 504], fuse: ['L', 504], washer: ['R', 504], fuel: ['L', 181] }, outback: { battery: ['L', 479], fuse: ['L', 479], washer: ['L', 479], fuel: ['R', 164] },
+    mdx: { battery: ['L', 613, 0, '3.0L（Type S）的在后备箱（第 648 页）。', 'On the 3.0L (Type S) it is in the cargo area (page 648).'], fuse: ['brake', 716, 0, '车里还有两个：仪表台下方，副驾那边的下侧板里。', 'There are two more inside: under the dashboard and in the lower side panel on the passenger side.'], washer: ['R', 613], fuel: ['L', 25] }, hrv: { battery: ['L', 563], fuse: ['L', 628, 0, ...DASH], washer: ['R', 563], fuel: ['L', 25] },
+    outlander: { battery: ['L', 412], fuse: ['L', 412], washer: ['R', 412], fuel: ['R', 4] }, cx5: { battery: ['L', 504], fuse: ['L', 504], washer: ['R', 504], fuel: ['L', 181] }, outback: { battery: ['L', 479], fuse: ['L', 479], washer: ['L', 479], fuel: ['R', 164] }, forester: { battery: ['L', 461], fuse: ['L', 461], washer: ['L', 461], fuel: ['R', 304] }, crosstrek: { battery: ['L', 419], fuse: ['L', 419], washer: ['L', 419], fuel: ['R', 277] },
     glc: { fuse: ['L', 411, 0, '车里还有三个：仪表台驾驶员一侧、副驾驶脚下、后备箱。', 'There are three more: at the driver\'s side of the dash, in the front passenger footwell and in the cargo area.'], washer: ['L', 379], fuel: ['R', 20] }, countryman: { fuse: ['glove', 294], washer: ['R', 280], fuel: ['R', 29] }, accordh: { battery: ['L', 320], fuse: ['L', 374, 0, ...DASH], washer: ['R', 320], fuel: ['L', 10] },
     modely: { battery: ['frunk', 0, 'tjump'], washer: ['L', 0, 'twash', '盖子在前备箱后面。约 2025 年 2 月以后造的，在前备箱前面的边上。', 'The cap is behind the front trunk. On cars built from about February 2025 it is on the front edge of the trunk.'], charge: ['LR', 0, 'tport', '它藏在尾灯旁的小门里。', 'It is behind a small door that is part of the tail light.'] }, r1s: { battery: ['frunk', 442], washer: ['hood', 404], charge: ['NL', 16] }, ioniq5: { battery: ['L', 561], washer: ['R', 561], charge: ['RR', 83] }, bz4x: { battery: ['L', 468], washer: ['R', 468], charge: ['LF', 20] },
     prologue: { battery: ['L', 234], washer: ['R', 234], charge: ['LF', 214] }
@@ -37,18 +39,18 @@
     rav4: ['R', 396], corolla: ['R', 275], camryh: ['R', 386, 0, ...PCU], prius: ['R', 415, 0, ...PCU], rx350: ['R', 439, 0, ...COOLER], rogue: ['R', 24, 0, ...COOLER],
     sentra: ['R', 18], qx60: ['R', 31], explorer: ['L', 354], nautilus: ['R', 376], grandcherokee: ['R', 328, 0, '2.0T 发动机的还有一个中冷器冷却液壶，别看错。', 'The 2.0 L turbo also has a separate intercooler coolant tank. Do not mix them up.'], durango: ['R', 283],
     pacifica: ['R', 268], xt5: ['L', 261], encoregx: ['R', 254], tucson: ['R', 23], elantra: ['C', 24, 0, '1.6T 的在副驾驶一侧。', 'On the 1.6 L turbo it is on the passenger side.'], gv70: ['L', 631, 0, ...COOLER],
-    mdx: ['L', 613], outlander: ['R', 412], cx5: ['C', 504], outback: ['C', 479], accordh: ['R', 320, 0, '驾驶员一侧的那个是高压系统的冷却液壶。', 'The one on the driver\'s side is for the high-voltage system.'], countryman: ['L', 280],
+    mdx: ['L', 613], hrv: ['R', 563], outlander: ['R', 412], cx5: ['C', 504], outback: ['C', 479], forester: ['C', 461], crosstrek: ['C', 419], accordh: ['R', 320, 0, '驾驶员一侧的那个是高压系统的冷却液壶。', 'The one on the driver\'s side is for the high-voltage system.'], countryman: ['L', 280],
     civic: ['R', 0, 'cvhood'], accord: ['R', 0, 'achood'], crv: ['R', 0, 'hhood'], crvh: ['R', 0, 'chhood'], sportage: ['R', 0, 'khood']
-  };
+  , telluride: ['R', 0, 'tubay'], trax: ['R', 214], equinox: ['L', 0, 'eqcool'], santafe: ['R', 0, 'sfbay']};
   const AIR = {
     f150: ['L', 506], silverado: ['L', 344], sierra: ['L', 347], ram1500: ['R', 342], rogue: ['L', 24], sentra: ['L', 18], qx60: ['L', 31], explorer: ['C', 354], nautilus: ['C', 376],
     grandcherokee: ['L', 328], durango: ['L', 283], pacifica: ['L', 268], xt5: ['R', 261], encoregx: ['L', 254], tucson: ['L', 23], elantra: ['L', 24], gv70: ['C', 631, 0, '3.5T 有两个，在后面。', 'The 3.5 L turbo has two, further back.'], outlander: ['L', 412],
-    outback: ['R', 479], countryman: ['C', 280], sportage: ['L', 0, 'khood']
-  };
+    outback: ['R', 479], forester: ['R', 461], crosstrek: ['R', 425], countryman: ['C', 280], sportage: ['L', 0, 'khood']
+  , telluride: ['L', 0, 'tubay'], santafe: ['L', 0, 'sfbay']};
   const CABIN = {
-    f150: ['glove', 198], ram1500: ['glove', 353], explorer: ['glove', 140], nautilus: ['glove', 147], mache: ['glove', 129], prologue: ['glove', 149], qx60: ['glove', 544], grandcherokee: ['glove', 335], durango: ['glove', 291],
+    f150: ['glove', 198], ram1500: ['glove', 353], explorer: ['glove', 140], equinox: ['glove', 0, 'eqcabin'], wrangler: ['glove', 0, 'wrac'], maverick: ['glove', 0, 'mvcabin'], nautilus: ['glove', 147], mache: ['glove', 129], prologue: ['glove', 149], qx60: ['glove', 544], grandcherokee: ['glove', 335], durango: ['glove', 291],
     pacifica: ['glove', 273], tucson: ['glove', 540], elantra: ['glove', 626], gv70: ['glove', 658], rx350: ['glove', 461], camry: ['glove', 494], camryh: ['glove', 411], corolla: ['glove', 303], prius: ['glove', 441],
-    rav4: ['glove', 418], tacoma: ['glove', 555], outback: ['glove', 269], sportage: ['glove', 0, 'kcab'], sentra: ['dash', 469], modely: ['foot', 0, 'tcab'], bz4x: ['foot', 499], r1s: ['frunk', 409], ioniq5: ['frunk', 576]
+    rav4: ['glove', 418], tacoma: ['glove', 555], outback: ['glove', 269], forester: ['glove', 273], crosstrek: ['glove', 247], sportage: ['glove', 0, 'kcab'], telluride: ['glove', 0, 'tucab'], santafe: ['glove', 0, 'sfcab'], sentra: ['dash', 469], modely: ['foot', 0, 'tcab'], bz4x: ['foot', 499], r1s: ['frunk', 409], ioniq5: ['frunk', 576]
   };
   for (const [part, list] of [['coolant', COOLANT], ['airfilter', AIR], ['cabin', CABIN]]) for (const id of Object.keys(list)) if (P[id]) P[id][part] = list[id];
   // The key in S when the manual with the drawing is not the one the model's figures come from.
@@ -83,13 +85,13 @@
   const HOOD = ['post', ['搭电接引擎盖下专用的跨接点，不是接电瓶。', 'To jump-start, use the jump points under the hood, not the battery.']];
   const JUMP = { prius: BOX, camryh: BOX, gv70: BOX, durango: BESIDE, grandcherokee: BESIDE, r1s: ['body', ['搭电接车尾拖车钩旁边的接线，不是接电瓶。', 'To jump-start, use the leads beside the tow hitch at the back, not the battery.']],
     xc60: ['post', ['搭电接引擎盖下专用的正极接线柱和搭铁点，不是接电瓶。', 'To jump-start, use the positive terminal and ground point under the hood, not the battery.']],
-    x3: HOOD, q5: HOOD, cayenne: HOOD, defender: ['body', ['搭电接车上专用的跨接点，不是接电瓶。它在哪里还没查到，看手册“车辆电瓶”那一节的图。', 'To jump-start, use the car\'s own jump points, not the battery. We have not confirmed where they are: see the picture under "Vehicle battery" in the manual.']],
+    x3: HOOD, equinox: HOOD, x1: HOOD, x5: HOOD, bmw3: HOOD, q5: HOOD, cayenne: HOOD, defender: ['body', ['搭电接车上专用的跨接点，不是接电瓶。它在哪里还没查到，看手册“车辆电瓶”那一节的图。', 'To jump-start, use the car\'s own jump points, not the battery. We have not confirmed where they are: see the picture under "Vehicle battery" in the manual.']],
     ioniq5: ['post', ['搭电接前舱驾驶员一侧的红色跨接端子，不要直接夹在电瓶上。先取下电瓶盖板和前舱保险丝盒的盖子才看得到。', 'To jump-start, use the red jumper terminal in the front compartment, on the driver\'s side, not the battery itself. It shows once the battery cover and the fuse box cover there are off.']],
     mache: ['post', ['搭电接前备箱后面和左边盖板下的专用接点，不要直接夹在电瓶上。', 'To jump-start, use the jump points under the rear and left covers of the front trunk, not the battery itself.']],
     countryman: ['post', ['搭电接引擎盖下驾驶员一侧的专用接线柱，不是接电瓶。', 'To jump-start, use the posts under the hood on the driver\'s side, not the battery.']],
     glc: ['post', ['搭电接引擎盖下专用的接线点，不是接电瓶。', 'To jump-start, use the connection point under the hood, not the battery.']] };
   // Those jump points are a part of their own on the drawing, so that the line does not end at the battery. hood = the side is not confirmed: called a rough position.
-  const POST = { ioniq5: ['L', 543], mache: ['L', 311], countryman: ['L', 280], glc: ['hood', 403], x3: ['hood', 0, 'x3jump'], q5: ['hood', 0, 'q5jump'], cayenne: ['hood', 0, 'cyjump'], xc60: ['hood', 0, 'vojump'] }, posts = m => !!(m && JUMP[m.id] && JUMP[m.id][0] === 'post');
+  const POST = { ioniq5: ['L', 543], mache: ['L', 311], countryman: ['L', 280], glc: ['hood', 403], x3: ['hood', 0, 'x3jump'], equinox: ['L', 0, 'eqjump'], maverick: ['hood', 0, 'mvjump'], x1: ['hood', 0, 'x1jump'], x5: ['hood', 0, 'x5jump'], bmw3: ['hood', 0, 'b3jump'], q5: ['hood', 0, 'q5jump'], cayenne: ['hood', 0, 'cyjump'], xc60: ['hood', 0, 'vojump'] }, posts = m => !!(m && JUMP[m.id] && JUMP[m.id][0] === 'post');
   for (const id of Object.keys(JUMP)) if (JUMP[id][0] === 'post') (P[id] ??= {}).post = POST[id];
   const jump = (m, part) => m && part === 'battery' && JUMP[m.id] || null;
   const REAR = ['cargo', 'cargoR', 'spare'];
