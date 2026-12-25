@@ -639,6 +639,10 @@
     if (keys) return Object.assign(priced(keys, zh, id === 'quote'), id === 'quote' ? {} : { to: 'quote' });
     return id === 'quote' ? null : { kind: 'cost', text: zh ? '价钱看地区和车型，网上的平均数帮不了你。先照下面查，很多时候不用换大件。拿到报价后，看怎么判断。' : 'Prices depend on your area and car, so an average from the web is little help. Check the steps first, because it is often not the big part. Once you have a quote, see how to judge it.', to: 'quote' };
   };
-  Object.assign(A, { tune, asked, ASKED, PRICE, COSTS, DUE, ASK: LIST.map(e => e.id) });
+  // The whole table, for the answer about quotes: every repair that has a figure, cheapest first. What only a car with an engine has is left out for an electric one.
+  const ENGINE = ['alternator', 'starter', 'headgasket', 'fuelpump', 'cat', 'o2', 'coil', 'plugs', 'thermostat', 'purge', 'belt', 'oil', 'airf', 'psp', 'trans', 'mount'];
+  const prices = (ev, zh) => ({ head: zh ? '常见修理大概多少钱' : 'What common repairs cost', note: zh ? '美国维修店的全国平均价，含零件和工钱，2025 到 2026 年的公开数据。不是你这台车的报价。地区和车型不同，差得很多。车上没有的零件就不用看。' : 'US averages at a shop, parts and labor, from public figures of 2025 and 2026. This is not a quote for your car. Prices differ a lot by area and model, and your car may not have every part here.',
+    rows: Object.keys(PRICE).filter(k => !ev || !ENGINE.includes(k)).sort((a, b) => PRICE[a].lo - PRICE[b].lo).map(k => { const p = PRICE[k]; return { id: k, name: zh ? p.zh : p.en[0].toUpperCase() + p.en.slice(1), range: $(p.lo) + '–' + $(p.hi), src: p.s }; }) });
+  Object.assign(A, { tune, asked, prices, ASKED, PRICE, COSTS, DUE, ASK: LIST.map(e => e.id) });
   if (node) module.exports = A;
 })(typeof self !== 'undefined' ? self : this);

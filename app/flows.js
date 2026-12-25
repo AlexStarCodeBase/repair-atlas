@@ -468,7 +468,10 @@
   // 'skip' = the reader did not or could not do it. It is recorded as not done and leads where "no" leads, never where a result that nobody saw would lead.
   // left = where it leads on a step without a plain "no", when going on as if it had been done would be wrong or unsafe.
   const SKIP = ['skip', '没做，或做不了', 'Not done, or cannot do it'];
-  const answer = (n, a) => a === 'skip' && n.kind === 'do' ? [...SKIP, n.left || (n.to.find(o => o[0] === 'no' && o[3] !== 'solved') || n.to.find(o => o[3] !== 'solved'))[3]] : n.to.find(o => o[0] === a);
+  // until = what to be careful with until it has been done. A saved "cannot" from before a step had the general button counts as "skip".
+  const answer = (n, a) => n.kind === 'do' && (a === 'skip' || a === 'cannot' && canSkip(n)) ? [...SKIP, n.left || (n.to.find(o => o[0] === 'no' && o[3] !== 'solved') || n.to.find(o => o[3] !== 'solved'))[3], ...(n.until ? [[...n.until, 'until']] : [])] : n.to.find(o => o[0] === a);
+  // Answers to a step to do that only say what was found: there was nothing to clear, fill or replace, so nothing was done.
+  const LOOKED = ['asis', 'fine', 'tight'];
   // On a step to do, "cannot" always means that it was not done. Such a step has its own words for that, so it does not get the general button as well.
   const undone = (n, a) => n.kind === 'do' && (a === 'skip' || a === 'cannot'), canSkip = n => n.kind === 'do' && !n.to.some(o => o[0] === 'cannot');
   function walk(f, trail) {
@@ -500,7 +503,7 @@
     return out;
   }
   // "It is still not fixed", said after the end: the one answer that means just that, or none when the step has to be asked again.
-  const unsolved = (f, n) => { const rest = n.to.filter(o => o[3] !== 'solved' && o[0] !== 'cannot'), [o] = rest; return rest.length === 1 && ['no', 'on', 'done'].includes(o[0]) && (f.nodes[o[3]] || o[3] === 'hand') ? o : null; };
+  const unsolved = (f, n) => { const rest = n.to.filter(o => o[3] !== 'solved' && o[0] !== 'cannot' && !(n.kind === 'do' && LOOKED.includes(o[0]))), [o] = rest; return rest.length === 1 && ['no', 'on', 'done'].includes(o[0]) && (f.nodes[o[3]] || o[3] === 'hand') ? o : null; };
   // What the person saw, what they tried, and what it may point to. L: 0 = 中文, 1 = English.
   // A conclusion marked 'all' holds only because everything before it was tried, so a skipped step takes it back. The page then says that it is not clear yet.
   function facts(f, trail, L) {
@@ -513,7 +516,7 @@
       // Not done: it is listed as such, and what the earlier answers point to stays exactly as it was.
       if (undone(n, a)) { out.skipped.push((L ? n.en : n.zh)[0]); missed = true; if (o[4] && o[4][2] === 'until') out.until = o[4][L]; continue; }
       // Looked, but could not tell: that is not something that was seen, so it has a list of its own.
-      (n.kind !== 'ask' ? out.tried : a === 'unsure' && /不确定|不清|看不/.test(o[1]) ? out.unsure : out.seen).push([(L ? n.en : n.zh)[0], o[1 + L]]);
+      (n.kind !== 'ask' ? LOOKED.includes(a) ? out.seen : out.tried : a === 'unsure' && /不确定|不清|看不/.test(o[1]) ? out.unsure : out.seen).push([(L ? n.en : n.zh)[0], o[1 + L]]);
       // by = the answer that the conclusion rests on, so that the reader and the technician can both check it.
       // One more try that did not help says nothing about a cause whose own step was left out, so that cause stands.
       if (o.length > 4 && !(o[4] === null && n.kind === 'do' && out.maybe && missed)) { const open = o[4] && o[4][2] === 'all' && out.skipped.length; out.maybe = o[4] && !open ? o[4][L] : null; out.by = out.maybe ? [(L ? n.en : n.zh)[0], o[1 + L]] : null; missed = false; }
@@ -522,6 +525,6 @@
     const zh = out.maybe && walk(f, trail).trail.map(([id, a]) => answer(f.nodes[id], a)[4]).filter(m => m && m[L] === out.maybe).pop(); out.open = !zh || /^(还(不|没|分)|没(排除|有存下|发现))/.test(zh[0]); return out;
   }
   Object.values(COMMON).forEach(f => Object.values(f.nodes).forEach(n => own(n, f.manual)));
-  const api = { FLOWS, COMMON, SORTS, own, SKIP, answer, canSkip, undone, regain, add, flowOf, whyOf, sourcesOf, walk, fill, unsolved, facts };
+  const api = { FLOWS, COMMON, SORTS, own, SKIP, answer, canSkip, undone, regain, add, flowOf, whyOf, sourcesOf, walk, fill, unsolved, facts, LOOKED };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasFlows = api;
 })(typeof self !== 'undefined' ? self : this);

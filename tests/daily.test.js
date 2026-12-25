@@ -13,10 +13,10 @@ for (const m of [null, ...C.MODELS.map(m => m.id)]) { const e = car(m, 'patch');
 // The Bambino manual names the 1 CUP light only for the first rinse.
 for (const e of K.kbFor('bes450')) ok(!/(等|直到)“1 杯”键的灯(亮|亮着)|1 CUP button (lights up|is lit)/.test(e.id === 'first' ? '' : JSON.stringify([e.zh, e.en])), 'bes450', e.id, 'waits for a light the manual does not name');
 ok(/第一次插电冲洗/.test(pot('bes450', 'warm').zh[2][0]), 'bes450 warm');
-// Putting it away: the machine's own manual first, and the rinse marked as ours.
+// Putting it away: in the order in which it is done. The rinse needs a machine that is on, so it comes before the plug is pulled, and is marked as ours.
 for (const [m, src, beans] of [['bes450', 'BES450'], ['bes500', 'BES500'], ['bes870', 'BES870', 1], ['bes878', 'BES878', 1], ['bes880', 'BES880', 1]]) {
-  const e = pot(m, 'store'), z = e.zh[2], x = e.en[2]; ok(e.src[0] === src, m, 'store source', e.src); ok(/^关机，拔掉插头/.test(z[0]) && /水箱和接水盘/.test(z[1]) && /直立/.test(z[2]) && /不要压/.test(z[2]), m, 'store order', z);
-  for (const i of [3, 4]) ok(/通用做法/.test(z[i]) && /general practice/.test(x[i]), m, 'store: a step of ours not marked', z[i]); ok(/豆仓/.test(z[1]) === !!beans && /hopper/.test(x[1]) === !!beans, m, 'store: beans', z[1]);
+  const e = pot(m, 'store'), z = e.zh[2], x = e.en[2]; ok(e.src[0] === src, m, 'store source', e.src); ok(/还开着/.test(z[0]) && /跳过/.test(z[0]) && /still on/.test(x[0]) && /^关机，拔掉插头/.test(z[1]) && /水箱和接水盘/.test(z[2]) && /直立/.test(z[3]) && /不要压/.test(z[3]) && !z.slice(2).some(s => /关机前/.test(s)), m, 'store order', z);
+  for (const i of [0, 4]) ok(/通用做法/.test(z[i]) && /general practice/.test(x[i]), m, 'store: a step of ours not marked', z[i]); ok(/豆仓/.test(z[2]) === !!beans && /hopper/.test(x[2]) === !!beans, m, 'store: beans', z[2]);
 }
 ok(pot('e24', 'store').src.every(s => !/BES/.test(s)), 'e24 store');
 { // With the manual withdrawn the page falls back to the general version, on a fresh load as after an edit of held.js.

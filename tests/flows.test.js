@@ -7,10 +7,10 @@ for (const [key, f] of [...Object.entries(F.FLOWS), ...Object.entries(F.COMMON).
   ok((m || !model) && kb.find(e => e.id === id), key, 'no such model or entry');
   ok(parts.includes(f.seen[0]) && f.seen[1] && f.seen[2], key, 'place where the symptom shows');
   for (const [k, x] of Object.entries(f.nodes)) {
-    ok(!['solved', 'hand', 'stop', 'trip', 'tow', 'gas', 'danger'].includes(k), key, k, 'a check has the name of an ending, so the page would stop there');
+    ok(!['solved', 'hand', 'stop', 'trip', 'tow', 'gas', 'fire', 'danger'].includes(k), key, k, 'a check has the name of an ending, so the page would stop there');
     ok(parts.includes(x.part), k, 'part not on machine'); ok(X.D[x.pic], k, 'no drawing'); ok(!x.from && x.why.length && F.whyOf(f, k).every(w => w && A.S[w.src] && parts.includes(w.from) && parts.includes(w.to)), key, k, 'no checked link for this manual'); ok(!x.list || kb.find(e => e.id === x.list), k, 'list');
     ok(x.zh.length === 2 && x.en.length === 2, k, 'text'); ok(new Set(x.to.map(o => o[0])).size === x.to.length && x.to.length <= (x.shots ? 5 : !model ? 4 : 3) && (!x.shots || x.to.every(o => X.D[x.shots[o[0]]])), k, 'answers');
-    ok(x.to.every(o => o[1] && o[2] && (f.nodes[o[3]] || ['solved', 'hand', 'stop', 'trip', 'tow', 'gas', 'danger'].includes(o[3]) || o[3].startsWith('goto:') && kb.some(e => 'goto:' + e.id === o[3]))), k, 'answer leads nowhere');
+    ok(x.to.every(o => o[1] && o[2] && (f.nodes[o[3]] || ['solved', 'hand', 'stop', 'trip', 'tow', 'gas', 'fire', 'danger'].includes(o[3]) || o[3].startsWith('goto:') && kb.some(e => 'goto:' + e.id === o[3]))), k, 'answer leads nowhere');
     ok(x.to.every(o => !o[4] || o[4].length === 2 || o[4].length === 3 && ['all', 'until'].includes(o[4][2])), k, 'note text');
     // Every question can be answered "not sure", and only something that was tried can be the fix.
     if (x.kind === 'ask') ok(x.to.some(o => o[0] === 'unsure') && x.to.every(o => o[3] !== 'solved'), k, 'question needs "not sure" and cannot end as fixed');
@@ -261,7 +261,18 @@ for (const { id } of COFFEE.SEMI.filter(m => F.flowOf(m.id, 'noheat'))) { const 
   ok(JSON.stringify(F.fill(g, 'nopower', [], past)) === '[["safe","fine",true]]' && !F.fill(g, 'nopower', [], []).length, 'the plug is looked at once', F.fill(g, 'nopower', [], past));
   const c = of('camry'), key = a => F.fill(c, 'nostart', [['start', 'no']], [{ id: 'key', trail: [['near', 'no'], ['spare', 'no'], ['door', 'unsure'], ['battery', 'no'], ['start', a]] }]); ok(key('no').some(x => x[0] === 'key' && x[2]) && !key('skip').some(x => x[0] === 'key'), 'left out before: asked again'); }
 // "Still not fixed" after the end is only ever the answer that says just that. Where there are several, or none that goes on, the step is asked again.
-for (const [k, f] of Object.entries(F.FLOWS)) for (const x of Object.values(f.nodes)) if (x.to.some(o => o[3] === 'solved')) { const o = F.unsolved(f, x), rest = x.to.filter(o => o[3] !== 'solved' && o[0] !== 'cannot'); ok(!o || rest.length === 1 && (f.nodes[o[3]] || o[3] === 'hand'), k, 'an answer nobody gave', o); }
+for (const [k, f] of Object.entries(F.FLOWS)) for (const x of Object.values(f.nodes)) if (x.to.some(o => o[3] === 'solved')) { const o = F.unsolved(f, x), rest = x.to.filter(o => o[3] !== 'solved' && o[0] !== 'cannot' && !(x.kind === 'do' && F.LOOKED.includes(o[0]))); ok(!o || rest.length === 1 && (f.nodes[o[3]] || o[3] === 'hand'), k, 'an answer nobody gave', o); }
+// What was only looked at is not written down as done: "not blocked" is one answer and "cleared it, still not cold" another, and only the second stands under what was tried.
+for (const [k, f] of Object.entries(F.FLOWS)) for (const [id, x] of Object.entries(f.nodes)) if (x.kind === 'do') for (const o of x.to) {
+  ok(!/^(没有?断|没有?堵|滤芯干净|油够|气(都)?够|四个都够|没找到|没有冰)[^，]*，或|或(没有(外接设备|冰|别的)|找不到|想接着查|接着查|不想)/.test(o[1]) && !/^(Not blown|Not blocked|It was clean|Tires fine|Oil is fine), or/.test(o[2]), k, id, 'one answer for looking and for doing', o);
+  if (F.LOOKED.includes(o[0])) ok(o[3] !== 'solved', k, id, 'fixed by looking', o);
+}
+for (const [m, id, node, seen, did] of [['camry', 'acwarm', 'front', 'asis', 'no'], ['modely', 'acwarm', 'front', 'asis', 'no'], ['f150', 'headlight', 'blown', 'asis', 'no'], ['crv', 'mirror', 'ice', 'asis', 'no'], ['camry', 'weak', 'air', 'asis', 'no'], ['camry', 'mil', 'cap', 'tight', 'loose']]) {
+  const g = F.flowOf(m, id), one = { ...g, start: node }, a = F.facts(one, [[node, seen]], 0), b = F.facts(one, [[node, did]], 0), c = F.facts(one, [[node, 'cannot']], 0);
+  ok(a.seen.length === 1 && !a.tried.length && !b.seen.length && b.tried.length === 1 && c.skipped.length === 1 && !c.tried.length && !c.seen.length, m, id, 'looked, done or left out', JSON.stringify([a, b, c]));
+}
+// Left out, but still not safe to use: the page and the record keep saying so.
+for (const [id, node, re] of [['headlight', 'blown', /夜里/], ['taillight', 'stops', /不要上路/], ['leaks', 'amount', /不要开/]]) { const g = F.flowOf('camry', id), x = F.facts({ ...g, start: node }, [[node, 'skip']], 0); ok(re.test(x.until), id, 'what to be careful with after leaving it out', x.until); }
 // "Not sure" is not something that was seen.
 { const x = F.facts(F.flowOf('camry', 'headlight'), [['turn', 'one'], ['type', 'unsure']], 0); ok(!x.seen.length && x.unsure.length === 1 && x.tried.length === 1, 'not sure is kept apart', x); }
 
