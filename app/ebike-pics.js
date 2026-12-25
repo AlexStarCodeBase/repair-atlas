@@ -152,7 +152,7 @@
   const RULES = [
     [/^(在美国，多数|出厂时最高)/, 'eblimit'], [/设置里改/, 'ebclass'], [/^能不能改/, 'ebaskaventon'], [/^油门最多/, 'ebthrlimit'], [/^不要装解除/, 'ebnomod'], [/^速度很低/, 'ebassist'],
     [/^停下来，下车推/, 'ebwalk'], [/^先打气/, 'ebpump'], [/^一会儿又瘪/, 'ebtube'], [/^前轮：/, 'ebfront'], [/^后轮：/, 'ebrear'],
-    [/^关机，把电池取下来，用干布/, 'ebdry'], [/^看电池的触点和充电口/, 'ebairdry'], [/^全干了/, 'ebnowet'], [/^洗车/, 'ebhose'], [/水里泡过/, 'ebdrown'],
+    [/把电池取下来，.*用干布/, 'ebdry'], [/^看电池的触点和充电口/, 'ebairdry'], [/^全干了/, 'ebnowet'], [/^洗车/, 'ebhose'], [/水里泡过/, 'ebdrown'],
     [/^把电池充到大约/, 'ebsixty'], [/^放在干燥/, 'ebshelf'], [/^每 [\d–]+ 个月/, 'ebmonths'], [/^再骑以前/, 'ebpump'], [/^放空了/, 'ebdeadpack'],
     [/^只用这辆车原配/, 'ebright'], [/^直接插墙上/, 'eboutlet'], [/地方充，/, 'ebawake'], [/^灯变绿就拔/, 'ebunplug1'], [/^充电器外壳/, 'ebhotbrick'],
     [/^关机，抬起后轮/, 'ebshift'], [/U 形/, 'ebguard'], [/^(看后轮旁边的变速器|从后面看)/, 'ebhanger'], [/^链条/, 'ebchain'], [/^都没问题还是跳/, 'ebshop'],
