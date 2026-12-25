@@ -1,0 +1,23 @@
+// The sections of the site, one entry each. A new kind of thing is added here first; every file that has to know which sections there are asks this one.
+// id = its name inside the code, at = its address (#cars), name = what its button says, cross and near = the heading above answers found there while another
+// section is open, word = a question that names this kind of thing, mark = a part that only this section has, by which match.js knows whose list it was given.
+// own = the section is offered from another one only when the question names it, and offers the others only when they are named. Coffee machines and cars, whose
+// everyday words hardly overlap, go without; every section added later has it, so that a new one never changes what the older ones answer.
+(function (root) {
+  const LIST = [
+    { id: 'coffee', at: 'coffee', name: ['咖啡机', 'Coffee machines'], cross: ['这像是咖啡机的问题', 'This sounds like a coffee machine problem'], near: ['“咖啡机”里也有接近的', 'Close matches in Coffee machines'],
+      word: /咖啡|意式|蒸汽(棒|管)|奶泡|手柄|冲煮|磨豆|水箱盖?漏|\bespresso\b|\bcoffee\b|\bportafilter\b|\bsteam wand\b|\bgroup ?head\b|\bbrew/i },
+    { id: 'car', at: 'cars', mark: 'engine', name: ['汽车', 'Cars'], cross: ['这像是汽车的问题', 'This sounds like a car problem'], near: ['“汽车”里也有接近的', 'Close matches in Cars'],
+      word: /车|发动机|引擎|油门|方向盘|轮胎|变速箱|汽油|排气管|\b(car|truck|suv|van|vehicle|engine|hood|bonnet|t[iy]res?|dashboard|brakes?|steering|gasoline)\b/i }
+  ];
+  const get = id => LIST.find(s => s.id === id);
+  const api = { LIST, get,
+    // Whose list of parts this is. The first section is the one without a mark.
+    of: parts => (LIST.find(s => s.mark && parts[s.mark]) || LIST[0]).id,
+    // One wording of every section, such as { coffee: 'Coffee machines', car: 'Cars' }.
+    say: (what, li) => Object.fromEntries(LIST.map(s => [s.id, s[what][li]])),
+    names: (id, q) => get(id).word.test(q),
+    // May a question asked in section a be answered from section b?
+    meet: (a, b, q) => !(get(a).own || get(b).own) || get(b).word.test(q) };
+  if (typeof module !== 'undefined') module.exports = api; else root.AtlasSections = api;
+})(typeof self !== 'undefined' ? self : this);

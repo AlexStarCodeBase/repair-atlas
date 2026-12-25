@@ -110,7 +110,7 @@
     for (let i = 1; i <= a.length; i++) { const n = [i]; for (let j = 1; j <= b.length; j++) { n[j] = Math.min(c[j] + 1, n[j - 1] + 1, c[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) n[j] = Math.min(n[j], p[j - 2] + 1); } p = c; c = n; }
     return Math.min(3, c[b.length]);
   }
-  const SAYS = typeof module !== 'undefined' ? require('./says.js') : root.AtlasSays || {};
+  const SAYS = typeof module !== 'undefined' ? require('./says.js') : root.AtlasSays || {}, SECTIONS = typeof module !== 'undefined' ? require('./sections.js') : root.AtlasSections;
   const KNOWN = new Set(Object.values(SAYS).flatMap(c => Object.values(c)).join(' ').match(/[a-z]{4,}/g));
   const SPELL = 'portafilter espresso machine leaking leaks pressure steam descale limescale breaker button buttons flashing blinking pump grinder gasket coffee watery bitter dripping puddle clogged brakes brake squeaky squeal grinding battery engine overheating coolant antifreeze headlight blinker windshield wiper wipers washer picture vibration shaking alignment steering temperature warning puncture airbag filter noise knocking mileage'.split(' ');
   // Everyday spelling: missing apostrophes, then one wrong letter (two in long words).
@@ -420,7 +420,7 @@
   }
   function said(question, list, parts) {
     question = unnamed(question);
-    const { of, worth, size } = sort(parts.engine ? 'car' : 'coffee'), q = bits(tidy(question)), n = size(q);
+    const { of, worth, size } = sort(SECTIONS.of(parts)), q = bits(tidy(question)), n = size(q);
     const words = [...q.keys()].filter(k => k[0] !== '#' && (k.length > 1 || /[a-z]/.test(k)) && !k.includes(' ')), all = words.reduce((n, k) => n + worth(k), 0) || 1;
     // told = the share of the question's own words that the closest sentence also uses.
     return list.map(e => of(e).reduce((best, l) => {
@@ -507,7 +507,7 @@
   }
   // Learning in small steps, so that a page with nothing else to do can take them one by one. step() works for a moment and says whether it is done.
   function learner(list, parts) {
-    const name = parts.engine ? 'car' : 'coffee', key = name + list.map(e => e.id).join(); if (taught.has(key)) return taught.get(key);
+    const name = SECTIONS.of(parts), key = name + list.map(e => e.id).join(); if (taught.has(key)) return taught.get(key);
     const all = SAYS[name] || {}, own = id => (all[id] || '').split('|').flatMap(l => l[0] === '=' ? own(l.slice(1)) : l ? [l] : []), seen = new Map(), N = list.length + 1;
     // The last outcome is "none of these", from the line '-' in says.js.
     const texts = [...own('-').map(l => [l, N - 1, 2]), ...list.flatMap((e, y) => [...[...own(e.id), e.zh[0], e.en[0]].map(l => [l, y, 2]), ...e.kw.split('|').map(k => [k.replace(/\+/g, ' '), y, 1])])], rows = []; let set, index, rare, W, at = 0;
@@ -553,7 +553,7 @@
   const tokens = text => { const out = new Set(); for (const w of (text || '').toLowerCase().replace(/['’]/g, '').match(/[a-z]+|[\u4e00-\u9fff]+/g) || []) if (/[a-z]/.test(w)) { if (w.length > 1 && !COMMON.has(w)) out.add(stem(w)); } else for (let i = 0; i + 1 < w.length; i++) out.add(w.slice(i, i + 2)); return out; };
   const flatten = x => typeof x === 'string' ? x : Array.isArray(x) ? x.map(flatten).join(' ') : '', shelves = new Map();
   function speaks(question, e, list, parts) {
-    const name = parts.engine ? 'car' : 'coffee', key = name + list.map(x => x.id).join(), all = SAYS[name] || {}, own = id => (all[id] || '').split('|').map(l => l[0] === '=' ? own(l.slice(1)) : l).join(' , ');
+    const name = SECTIONS.of(parts), key = name + list.map(x => x.id).join(), all = SAYS[name] || {}, own = id => (all[id] || '').split('|').map(l => l[0] === '=' ? own(l.slice(1)) : l).join(' , ');
     if (!shelves.has(key)) { const rows = new Map(list.map(x => { const front = [x.kw.replace(/[|+]/g, ' , '), x.zh[0], x.en[0], own(x.id)].join(' , ').toLowerCase(); return [x.id, { front, words: tokens(front + ' ' + flatten(x.zh) + ' ' + flatten(x.en)) }]; })), seen = new Map(); for (const r of rows.values()) for (const w of r.words) seen.set(w, (seen.get(w) || 0) + 1); shelves.set(key, { rows, seen }); }
     const { rows, seen } = shelves.get(key), row = rows.get(e.id), q = plain(unnamed(question)); let got = 0, sum = 0; if (!row) return { cover: 1, stray: false };
     for (const w of tokens(q)) { const n = Math.log((rows.size + 1) / ((seen.get(w) || 0) + .5)); sum += n; if (row.words.has(w)) got += n; }
