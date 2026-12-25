@@ -61,6 +61,8 @@ const GROUPS = {
     const g = await open({ flat: 1, hear: 1, lang: 'zh', path: '/#cars' }); await up(g, 'ready'); await g.fill('#q', Q); await g.click('#find'); const a = await ids(g); t.ok(a.slice(0, 3).includes('doorclose'), 'a roundabout question finds its answer', a);
     t.ok(await g.evaluate(q => !!AtlasHear.of(q), Q), 'the model has read it'); t.ok(g.out.every(u => /^https:\/\/fonts\./.test(u)), 'the question goes nowhere', g.out);
     await g.evaluate(() => { document.getElementById('q').value = '刹车踩到底也停不下来'; document.getElementById('find').click(); }); t.ok((await state(g)).view === 'danger', 'a danger does not wait for the model');
+    // What is asked about danger first without the model is asked first with it (found by replaying every danger sentence).
+    await g.fill('#q', '插着充电枪，底盘冒泡一样响'); await g.click('#find'); await g.waitForFunction(() => atlasState().q.startsWith('插着') && AtlasHear.of(atlasState().q)); t.ok(await g.evaluate(() => atlasState().wary === true), 'the model takes no caution away');
     let gets = 0; await g.context().route(/\.gz/, r => { gets++; r.continue(); }); await g.reload(); await up(g, 'ready'); t.ok(!gets, 'fetched once and kept', gets); await close(t, g, 'hear');
     for (const [what, rule] of [['the model does not come', r => r.abort()], ['the model takes forever', () => {}]]) {
       const c = await open({ flat: 1, hear: 1, lang: 'zh', path: '/#cars', before: c => c.route(/model-\w+\.gz/, rule) }); await c.waitForFunction(() => AtlasHear.state !== 'off'); await c.waitForTimeout(500);

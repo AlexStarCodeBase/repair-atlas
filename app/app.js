@@ -273,7 +273,11 @@
   let waiting = false; // a web lookup has been sent or is about to be
   function stopWeb() { run++; waiting = false; V.stop(); if (ctl) { ctl.abort(); ctl = null; } }
   // asis = the reader has just chosen the model by hand, so a different model named in the question is not asked about again. 'keep' = the reader was asked and stays with this one.
-  function lookup(asis) { M.hear(window.AtlasHear && window.AtlasHear.of(st.q)); try { return look(asis); } finally { M.hear(null); } }
+  // First without the small model. When that asks about danger first, it stands: whatever the model makes of the words, it can add to the caution and never take it away.
+  function lookup(asis) {
+    look(asis); const ear = st.view !== 'danger' && st.wary !== true && window.AtlasHear && window.AtlasHear.of(st.q); if (!ear) return;
+    M.hear(ear); try { look(asis); } finally { M.hear(null); }
+  }
   function look(asis) {
     // A part the app picked while showing an earlier answer says nothing about this question.
     if (st.auto) { st.part = null; st.auto = false; }
