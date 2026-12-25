@@ -7,6 +7,7 @@ const M = require(path.join(dir, 'match.js')); if (!M.take) { console.log('this 
 const { madeFrom, mark, sentences, spoken, SAYS } = M.making, names = Object.keys(M.WORDS), heads = [], body = [];
 const apart = ls => { const clean = {}; ls.forEach((l, i) => { const c = M.tidy(l); if (c !== l.toLowerCase()) clean[i] = c; }); return [mark(ls.join('|')), ls.map(l => [...M.read(M.tidy(l)).set].map(w => String.fromCharCode(256 + names.indexOf(w))).join('')).join(','), clean]; };
 const SECTIONS = [['car', 'cars-models.js', 'cars-kb.js'], ['coffee', 'models.js', 'kb.js']].map(([name, a, b]) => [name, require(path.join(dir, a)), require(path.join(dir, b)).PARTS]);
+const missed = Object.keys(SAYS).filter(k => !SECTIONS.some(s => s[0] === k)); if (missed.length) { console.error('not published: add the new section to SECTIONS here', missed); process.exit(1); }
 for (const [name, API, PARTS] of SECTIONS) {
   // Every answer that any model has. A model's own list is a part of these.
   const all = new Map(), titles = {}; for (const m of ['', ...API.MODELS.map(m => m.id)]) for (const e of API.kbFor(m)) { if (!all.has(e.id)) all.set(e.id, e); (titles[e.id] ||= new Map()).set(sentences(e).join('|'), sentences(e)); }
