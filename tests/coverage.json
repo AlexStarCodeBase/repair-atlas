@@ -9,8 +9,8 @@
   "combos": {
    "mixed": 2026,
    "general": 1923,
-   "common": 9066,
-   "steps": 743,
+   "common": 9068,
+   "steps": 741,
    "model": 206,
    "none": 1216
   },
@@ -15193,8 +15193,8 @@
   "centauricarbon/noheat3d": "model",
   "centauricarbon/nopower3d": "mixed",
   "centauricarbon/offline": "mixed",
-  "centauricarbon/wash3d": "steps",
-  "centauricarbon/dry3d": "steps",
+  "centauricarbon/wash3d": "common",
+  "centauricarbon/dry3d": "common",
   "centauricarbon/codes3d": "steps",
   "centauricarbon/recall3d": "none",
   "centauricarbon/care3d": "none"

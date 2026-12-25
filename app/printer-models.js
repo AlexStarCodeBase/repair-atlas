@@ -9,12 +9,12 @@
     { id: 'plat', zh: '打印平台', en: 'Print bed', parts: ['plate', 'bed'] }, { id: 'move', zh: '移动', en: 'Motion', parts: ['belts', 'zaxis'] },
     { id: 'ctrl', zh: '控制与供电', en: 'Controls and power', parts: ['screen', 'power'] }, { id: 'case', zh: '机身', en: 'Housing', parts: ['frame', 'door', 'lid'] }
   ];
-  const DUNNO = ['unsure', '不确定', 'Not sure'], bed = k => k === 'mini' || k === 'a1', bambu = k => bed(k) || k === 'p1', box = k => k === 'p1' || k === 'cc';
+  const DUNNO = ['unsure', '不确定', 'Not sure'], bed = k => k === 'a1m' || k === 'a1', bambu = k => bed(k) || k === 'p1', box = k => k === 'p1' || k === 'cc';
 
   // own = the pages of this maker that are about this printer. Anything else a step rests on is marked as general.
   const BB = ['bbstick', 'bbwash', 'bbquality', 'bbdry', 'bbshift', 'bbhms'], ASERIES = [...BB, 'bbclogged', 'bblow', 'bbunclog', 'bbgear', 'bbblob', 'bbblobcold', 'bbhome', 'bbnohotend'];
   const V = {
-    mini: { own: [...ASERIES, 'bbbed', 'bbminifaq', 'bbminisafe'], shop: ['Bambu Lab 客服', 'Bambu Lab support'], room: ['15–30°C', '15–30°C'], slicer: 'Bambu Studio' },
+    a1m: { own: [...ASERIES, 'bbbed', 'bbminifaq', 'bbminisafe', 'a1cpsc'], shop: ['Bambu Lab 客服', 'Bambu Lab support'], room: ['15–30°C', '15–30°C'], slicer: 'Bambu Studio' },
     a1: { own: [...ASERIES, 'bbpower', 'bbcare', 'bba1safe', 'bbfaq', 'a1cpsc', 'a1maker'], shop: ['Bambu Lab 客服', 'Bambu Lab support'], room: ['15–30°C', '15–30°C'], slicer: 'Bambu Studio' },
     p1: { own: [...BB, 'bbblobbox', 'bbwifi', 'bbp1safe', 'bbp1quick'], shop: ['Bambu Lab 客服', 'Bambu Lab support'], room: ['10–30°C', '10–30°C'], slicer: 'Bambu Studio' },
     cc: { own: ['ccmanual', 'ccextrude', 'ccshift', 'cc103', 'ccself', 'ccnet', 'ccscreen', 'ccblob', 'cclimit', 'ccindex'], shop: ['Elegoo 客服', 'Elegoo support'], room: ['5–40°C', '5–40°C'], slicer: 'ELEGOO Slicer' },
@@ -149,7 +149,7 @@
   const KEYS = {
     nostick: '不粘|粘不住|粘不牢|不沾|沾不住|第一层+掉|首层+掉|脱落|掉下来|打一半掉|跟着喷嘴跑|移位|not sticking|won\'t stick|doesn\'t stick|not adher|adhesion|comes off|came off|pops off|detach|loose from the bed|lets go|come loose|离开板|first layer+fail',
     squish: '太扁|压扁|太薄|透明|刮板|刮到|刮打印板|喷嘴太低|太低|起皱|划伤|划痕|大象脚|squish|too low|scrap|scratch|too close|see-through|elephant foot|gouge|digging into|first layer+rough',
-    noflow3d: '不出料|不出丝|挤不出|没有料|堵头|堵了|堵住|喷嘴堵|咔咔|咔哒|嗒嗒|打滑|空打|断料|断在|not extruding|no filament|won\'t extrude|nothing comes out|clog|jam|click|skipping|under pressure|air printing|filament stuck|filament broke|snapped',
+    noflow3d: '不出料|不出丝|挤不出|没有料|堵头|堵了|堵住|喷嘴堵|咔咔|咔哒|嗒嗒|打滑|空打|断料|断在|not extruding|no filament|won\'t extrude|nothing comes out|clog|jam|click|grind|skipping|under pressure|air printing|filament stuck|filament broke|snapped',
     stringing: '拉丝|挂毛|细丝|毛刺|蜘蛛丝|挂丝|string|stringing|strings|stringy|hair|wisps|ooz|cobweb|whisker',
     blob: '一坨|一团|面条|乱麻|裹住|包住|包头|炒面|糊住喷头|spaghetti|blob|bird+nest|wrapped|encased|glob|ball of plastic|clump',
     layershift: '错层|错位|歪了|偏移|歪一格|移位+一半|斜了|layer shift|shifted|shift|offset|misaligned|staircase|leaning',
@@ -171,7 +171,7 @@
 
   // The printers. shape = the drawing: open (the bed moves, no housing) or box. about = the line under the name; missing = what the sources we read do not say.
   const M = [
-    { id: 'a1mini', fam: 'mini', brand: 'Bambu Lab', name: 'A1 mini', code: '', shape: 'open', arm: 1, size: 180, lacks: ['door', 'lid'], specs: ['bbminifaq', 'bbminisafe'], about: ['开放式，热床前后移动，喷头在一根横臂上，喷嘴最高 300°C，热床最高 80°C，要插 microSD 卡才能打', 'Open printer, the bed moves front to back, the tool head rides on one arm, nozzle up to 300°C, bed up to 80°C, needs a microSD card to print'] },
+    { id: 'a1mini', fam: 'a1m', brand: 'Bambu Lab', name: 'A1 mini', code: '', shape: 'open', arm: 1, size: 180, lacks: ['door', 'lid'], specs: ['bbminifaq', 'bbminisafe'], about: ['开放式，热床前后移动，喷头在一根横臂上，喷嘴最高 300°C，热床最高 80°C，要插 microSD 卡才能打', 'Open printer, the bed moves front to back, the tool head rides on one arm, nozzle up to 300°C, bed up to 80°C, needs a microSD card to print'] },
     { id: 'a1', fam: 'a1', brand: 'Bambu Lab', name: 'A1', code: '', shape: 'open', size: 256, lacks: ['door', 'lid'], specs: ['bbfaq', 'bba1safe'], about: ['开放式，热床前后移动，喷嘴最高 300°C，热床最高 100°C，要插 microSD 卡才能打。2024 年有一次美国召回', 'Open printer, the bed moves front to back, nozzle up to 300°C, bed up to 100°C, needs a microSD card to print. Recalled in the US in 2024'] },
     { id: 'p1s', fam: 'p1', brand: 'Bambu Lab', name: 'P1S', code: '', shape: 'box', size: 256, lacks: [], specs: ['bbp1quick', 'bbp1safe'], about: ['封闭式，热床上下移动，喷嘴最高 300°C，热床最高 100°C，厂家不允许儿童使用', 'Enclosed printer, the bed moves up and down, nozzle up to 300°C, bed up to 100°C, not to be used by children'] },
     { id: 'centauricarbon', fam: 'cc', brand: 'Elegoo', name: 'Centauri Carbon', code: '', shape: 'box', dark: 1, size: 256, lacks: [], specs: ['ccmanual'], about: ['封闭式，热床上下移动，喷嘴最高 320°C，热床最高 110°C，适合 5–40°C 的房间。这里说的是第一代', 'Enclosed printer, the bed moves up and down, nozzle up to 320°C, bed up to 110°C, for rooms at 5–40°C. This is the first generation'] }

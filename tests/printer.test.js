@@ -57,10 +57,18 @@ for (const m of P.MODELS) { ok(W.modesOf(m.id).length === 2, m.id, 'how it works
 
 // --- the pack: the page's own files in their order, whole, and with each file of this section left out
 const files = [...fs.readFileSync(at('index.html'), 'utf8').matchAll(/<script src="([\w./-]+\.js)"><\/script>/g)].map(m => m[1]).filter(f => !/^vendor|^(app|plain3d|sense|report|route)\.js/.test(f)), mine = files.filter(f => /^printer-/.test(f)); ok(mine.length === 7, 'the files of the section', mine.join());
-const load = miss => { const w = { setTimeout, clearTimeout, console }; w.window = w.self = w; w.addEventListener = () => {}; w.document = { addEventListener() {}, createElement: () => ({}) }; const c = vm.createContext(w), errs = []; for (const f of files) if (f !== miss) try { vm.runInContext(fs.readFileSync(at(f), 'utf8'), c, { filename: f }); } catch (e) { errs.push(f + ': ' + e.message); } return { w, errs }; };
+const load = miss => { const w = { setTimeout, clearTimeout, console }; w.window = w.self = w; w.navigator = {}; w.location = { protocol: 'file:' }; w.addEventListener = () => {}; w.document = { addEventListener() {}, createElement: () => ({}) }; const c = vm.createContext(w), errs = []; for (const f of files) if (f !== miss) try { vm.runInContext(fs.readFileSync(at(f), 'utf8'), c, { filename: f }); } catch (e) { errs.push(f + ': ' + e.message); } return { w, errs }; };
 const whole = load(), pack = (whole.w.AtlasPacks || {}).printer; ok(!whole.errs.length && pack, 'the section is there', whole.errs.join());
 for (const f of mine) { const { w, errs } = load(f); ok(!errs.length && !(w.AtlasPacks || {}).printer && w.Atlas && w.CarAtlas, f, 'missing: the others go on without it', errs.join()); }
 const shape = v => Array.isArray(v) ? v.length : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, shape(v[k])])) : typeof v; ok(JSON.stringify(shape(pack.text.zh)) === JSON.stringify(shape(pack.text.en)), 'the same wording in both languages'); ok(!/[一-鿿]/.test(JSON.stringify(pack.text.en)), 'no Chinese in English');
 for (const kind of ['fire', 'runaway', 'recall', 'live', 'pinch', 'fumes', 'resin', 'wet', 'trip']) for (const l of ['zh', 'en']) { const a = pack.text[l].alarm[kind]; ok(a && a[2] && /^https:\/\//.test(a[2][1]), kind, l, 'a warning with its source'); }
+// A maker is quoted on its own printers only.
+for (const m of [...P.MODELS, null]) for (const li of [0, 1]) for (const kind of ['runaway', 'pinch']) {
+  const a = pack.stop(kind, m, li), other = !m ? null : m.brand === 'Elegoo' ? /bambu/i : /elegoo/i; ok(a && a.src.length && a.src.every(s => /^https:/.test(s[1])), 'a maker for the warning', kind, m && m.id);
+  if (other) ok(!other.test(a.say) && !a.src.some(s => other.test(s[0])), m.id, kind, 'quotes another maker', a.say); else ok(kind !== 'runaway' || /Bambu/.test(a.say) && /Elegoo/.test(a.say), 'both makers named');
+}
 for (const l of ['zh', 'en']) for (const [, kind] of pack.text[l].first) ok(!kind || pack.text[l].alarm[kind], 'a danger button without its warning', kind); ok(!/蒸汽|水箱|steam|portafilter/i.test(JSON.stringify(pack.text)), 'words of a coffee machine');
+// The small model was never trained on printers: whatever it hears in a question, the printers answer as if it were not here.
+const MEAN = require(at('match.js')), loud = { ids: { car: ['wipers', '-'], coffee: ['froth', '-'] }, z: { car: [30, 0], coffee: [30, 0] } }, says = q => { const r = P.search(q, null, P.kbFor('a1mini')); return JSON.stringify([r.hits.map(h => h.e.id), (r.guess || []).map(h => h.e.id), !!r.ask, !!r.loose]); };
+for (const q of ASK.flatMap(a => a.slice(1))) if (typeof q === 'string') { const a = says(q); MEAN.hear(loud); const b = says(q); MEAN.hear(null); ok(a === b, 'the small model changes an answer about printers', q, a, b); }
 console.log(n + ' checks, ' + bad + ' failed, right first ' + first + ' of ' + ASK.length * 3); process.exit(bad ? 1 : 0);

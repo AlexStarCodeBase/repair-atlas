@@ -297,13 +297,18 @@
     const q = st.q, me = ++asked1, more = () => { if (me !== asked1 || st.view !== 'wait' || st.q !== q) return; let done = true; try { done = learned(performance.now() + 80); } catch (e) { /* the search says what is wrong */ } if (!done) return setTimeout(more); lookup(asis); after(); };
     Object.assign(st, fresh(), { id: null, hits: [], hurt: false, loose: false, untold: false, alt: null, misfit: null, view: 'wait', wary: wary(q) }); setTimeout(more, 30);
   }
+  // First without the small model. When that asks about danger first, it stands: whatever the model makes of the words, it can add to the caution and never take it away.
   function lookup(asis, after = draw) {
+    look(asis, after); const ear = !['wait', 'danger'].includes(st.view) && st.wary !== true && window.AtlasHear && window.AtlasHear.of(st.q); if (!ear) return;
+    M.hear(ear); try { look(asis, after); } finally { M.hear(null); }
+  }
+  function look(asis, after) {
     // A part the app picked while showing an earlier answer says nothing about this question.
     if (st.auto) { st.part = null; st.auto = false; }
     if (stopped()) return;
     const models = asis ? [] : N.find(st.q).filter(x => PACKS[x.cat]);
     // Every model named belongs to the other section: go there first, so its dangers, drawing and answers are the ones shown.
-    if (models.length && models.every(x => x.cat !== st.cat)) { const q = st.q; setCat(models[0].cat); $('q').value = st.q = q; return lookup(asis, after); }
+    if (models.length && models.every(x => x.cat !== st.cat)) { const q = st.q; setCat(models[0].cat); $('q').value = st.q = q; return look(asis, after); }
     const other = models.length && !models.some(x => x.cat === st.cat && x.id === st.model);
     // Nothing chosen and one model models: that is the choice. Otherwise ask before answering for the wrong machine.
     if (other && !st.model && models.length === 1 && models[0].cat === st.cat) { alone = null; st.model = models[0].id; st.brand = mod().brand; if (st.part && !partsOf(mod()).includes(st.part)) st.part = null; scene3 && scene3.build(); }
@@ -323,6 +328,9 @@
     for (const c in PACKS) if (c !== st.cat && SEC.meet(st.cat, c, M.plain(st.q))) {
       const o = PACKS[c].api.search(st.q, null, PACKS[c].api.kbFor(''));
       const solid = o.hits.length && !o.loose, ours = mineOnly || r.like >= .45 && r.like >= (o.like || 0);   // said in almost these words about this section
+      // The question names a kind of thing with a section of its own and nothing of this one: whatever fits here by its words is not what was asked.
+      const theirs = SEC.get(c).own && !SEC.names(st.cat, M.plain(st.q)) && (solid ? o.hits : o.guess || []);
+      if (theirs && theirs.length && r.hits.length) { st.alt = { cat: c, solid: !!solid, ids: theirs.slice(0, 3).map(h => h.e.id) }; r = { hits: [], hurt: r.hurt }; break; }
       // Both sections answer, but the other one fits far better (a headlight asked about in the coffee section).
       if (!open && solid && !ours && o.hits[0].score >= 2 * r.hits[0].score) { st.alt = { cat: c, solid: true, ids: o.hits.slice(0, 3).map(h => h.e.id) }; r = { hits: [] }; break; }
       const near = solid ? o.hits : o.guess && o.guess.length ? o.guess : o.hits, mine = (r.hits[0] || (r.guess || [])[0] || { score: 0 }).score;
@@ -563,9 +571,10 @@
   }
   // A check that ends in a tow says what it found, with the sources of that very question. Brakes, wheels and steering are named only where nothing more is known.
   const TOWWHY = { zh: '刹车磨光、车轮松动或转向有问题，都可能让车突然停不下来或转不了方向。', en: 'Worn-out brakes, a loose wheel or a steering fault can leave you unable to stop or steer. ' };
+  // maker = what the maker of the chosen model says about this danger, where the section has it (stop in its pack); otherwise the warning is the same for all.
   const warnBox = (cat, kind, found) => {
-    const own = PACKS[cat || st.cat].text[st.lang], w = k => own[k] ?? T[st.lang][k], al = w('alarm'), [head, text, from] = al && al[kind] || [w('danger'), w('dangert')], zh = st.lang === 'zh', first = found && found[st.lang].split(zh ? '。' : '. ')[0], links = found && found.src.length ? found.src : from && [from];
-    const body = text.replace(/\{[^}]*\}/, found ? zh ? '你这次查到的：' + first + '。' : 'What this check points to: ' + first + '. ' : TOWWHY[st.lang]);
+    const p = PACKS[cat || st.cat], maker = p.stop && p.stop(kind, p === PACKS[st.cat] ? mod() : null, li()), own = PACKS[cat || st.cat].text[st.lang], w = k => own[k] ?? T[st.lang][k], al = w('alarm'), [head, text, from] = al && al[kind] || [w('danger'), w('dangert')], zh = st.lang === 'zh', first = found && found[st.lang].split(zh ? '。' : '. ')[0], links = found && found.src.length ? found.src : maker ? maker.src : from && [from];
+    const body = text.replace(/\{[^}]*\}/, found ? zh ? '你这次查到的：' + first + '。' : 'What this check points to: ' + first + '. ' : TOWWHY[st.lang]) + (maker ? maker.say : '');
     return el('div', { className: 'warn', role: 'alert' }, el('h2', { textContent: head }), rows(G.cut(body).map(r => ({ ...r, kind: r.kind || 'care' }))), links ? el('p', {}, t('src') + (zh ? '：' : ': '), ...links.flatMap(([n, href], i) => [i ? ' · ' : null, el('a', { href, target: '_blank', rel: 'noopener', textContent: n })])) : null);
   };
 
@@ -931,9 +940,12 @@
       at: { machine: mod() ? mod().full : t('kinds')[st.cat], title: d ? d[0] : '', id: e ? e.id : '', step: !e ? '' : n ? n[st.lang][0] : st.view === 'entry' && !f ? t('stepn')(st.step + 1, d[2].length) : '', q: st.q.trim(), lang: st.lang } });
   }
   $('wrong').onclick = report;
-  $('ask').onsubmit = e => { e.preventDefault(); every = false; stopWeb(); st.q = $('q').value; const show = () => { if (worth()) return openDecide(); draw(); if (!inStep()) reveal(); }; if (!st.q.trim() && !st.part) st.view = 'need'; else lookup(false, show); show(); };
+  // The small model reads the question first, when it is here: a moment's wait at most. A danger never waits for it.
+  let turn = 0; const find = () => { every = false; stopWeb(); st.q = $('q').value; const show = () => { if (worth()) return openDecide(); draw(); if (!inStep()) reveal(); }; if (!st.q.trim() && !st.part) st.view = 'need'; else lookup(false, show); show(); };
+  $('ask').onsubmit = e => { e.preventDefault(); const q = $('q').value, me = ++turn, late = window.AtlasHear && q.trim() && !M.hurt(M.plain(q)) && !window.AtlasRisk.check(q, st.cat, APIS) ? window.AtlasHear.wait(q, 700) : null; if (late) late.then(() => { if (me === turn && $('q').value === q && !$('ask').hidden) find(); }); else find(); };
+  let early = 0;
   // A changed question ends the lookup that was running for the old one, so an old answer cannot appear under new words.
-  $('q').oninput = e => { if (!waiting) { if (st.view === 'wait') { st.view = 'list'; draw(); } if (e.isComposing) return; if (every) { every = false; draw(); } else narrowDown(); return; } stopWeb(); Object.assign(st, { view: 'list', hits: [], id: null, step: 0 }); draw(); };
+  $('q').oninput = e => { clearTimeout(early); early = setTimeout(() => window.AtlasHear && window.AtlasHear.wait($('q').value, 0), 300); if (!waiting) { if (st.view === 'wait') { st.view = 'list'; draw(); } if (e.isComposing) return; if (every) { every = false; draw(); } else narrowDown(); return; } stopWeb(); Object.assign(st, { view: 'list', hits: [], id: null, step: 0 }); draw(); };
   $('q').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('ask').requestSubmit(); } };
   $('web').onclick = web; $('q').addEventListener('compositionend', () => narrowDown()); $('every').onclick = () => { if (!every) { commit(); if (stopped()) return showStop(); } every = !every; draw(); if (every) $('scroll').scrollTop = 0; };
   $('more3').onclick = () => { const on = $('tools').classList.toggle('open'); $('more3').setAttribute('aria-expanded', on); };
