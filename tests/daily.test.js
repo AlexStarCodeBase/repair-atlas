@@ -8,6 +8,19 @@ for (const [m, zh, en] of [['crv', '每 25,000 英里', 'every 25,000 miles'], [
   ok(z && /通常/.test(z) && z.includes(zh) && /山区/.test(z), m, 'due zh', z); ok(x && x.includes(en) && /mountains/.test(x), m, 'due en', x); ok(!/才需要换|only when a 3/.test(JSON.stringify([e.zh, e.en])), m, 'says only when');
 }
 ok(!/变速箱油[^。]*[。]例外/.test(car('mdx', 'due').zh[2].join('')), 'mdx: the exception is for its rear differential');
+// The other cars go by a table with footnotes: what changes with the version of the car or the way it is driven. Figures and pages are from each maker's own book.
+for (const [m, zh, en] of [['ioniq5', '每 80,000 英里', 'every 80,000 miles'], ['bz4x', '每 60,000 英里', 'every 60,000 miles'], ['rx350', '刹车油：每 30,000 英里（约 4.8 万公里）或 3 年', 'Brake fluid: every 30,000 miles or 3 years'],
+  ['nautilus', '刹车油：每 3 年', 'Brake fluid: every 3 years'], ['rogue', '刹车油：每 15,000 英里（约 2.4 万公里）或 2 年', 'Brake fluid: every 15,000 miles or 2 years'], ['rav4', '四驱的分动箱油平常也要换', 'the transfer case oil is due in normal use too'],
+  ['gv70', '火花塞：每 48,000 英里', 'Spark plugs: every 48,000 miles'], ['silverado', '冷却液：每 150,000 英里（约 24.1 万公里）或 6 年', 'Coolant: every 150,000 miles or 6 years'], ['prius', '第一次 150,000 英里（约 24.1 万公里）或 15 年', 'first at 150,000 miles or 15 years'],
+  ['tiguan', '四驱离合器油每 3 年', 'all-wheel-drive clutch, every 3 years'], ['mache', '每 150,000 英里（约 24.1 万公里）或 10 年', 'every 150,000 miles or 10 years'], ['sentra', '以后每 75,000 英里', 'then every 75,000 miles'], ['durango', '没写多久换一次', 'gives no interval'],
+  ...['elantra', 'tucson', 'gv70', 'sportage'].map(m => [m, '车满 10 年或 100,000 英里', 'After 10 years or 100,000 miles'])]) {
+  const e = car(m, 'due'); ok(e.zh[2].join('').includes(zh), m, 'due footnote zh', zh); ok(e.en[2].join(' ').includes(en), m, 'due footnote en', en);
+}
+// Every note is filled in, says the same figures and pages in both languages, and stays on its own line.
+const NONE = ['outlander', 'cayenne', 'defender'], figures = s => (s.replace(/（约[^）]*）/g, '').match(/\d[\d,]*(?:-\d+)?/g) || []).map(x => x.replace(/,$/, '')).sort().join(' ');
+for (const m of C.MODELS) { const e = car(m.id, 'due'); ok(e.zh[2].length === e.en[2].length, m.id, 'due lines'); e.zh[2].forEach((z, i) => { const x = e.en[2][i]; ok(!/undefined|NaN|[[\]{}]/.test(z + x), m.id, 'due gap', z); ok(NONE.includes(m.id) || figures(z) === figures(x), m.id, 'due figures', figures(z), '|', figures(x)); }); }
+// The makers whose table we could not find get no figure of ours.
+for (const m of NONE) ok(/各车差很多/.test(car(m, 'due').zh[2].join('')), m, 'due without a source');
 // Nobody can promise a repair before the tire is off.
 for (const m of [null, ...C.MODELS.map(m => m.id)]) { const e = car(m, 'patch'); if (e) { ok(/拆下来看过里面/.test(e.zh[1]) && !/就能补/.test(e.zh[1]), m, 'patch zh', e.zh[1]); ok(/look inside/.test(e.en[1]) && !/^It can be repaired/.test(e.en[1]), m, 'patch en', e.en[1]); } }
 // The Bambino manual names the 1 CUP light only for the first rinse.
