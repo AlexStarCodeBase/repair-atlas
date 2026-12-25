@@ -577,9 +577,10 @@
   const likely = (question, list, parts) => { const o = learner(list, parts).odds(question); const m = new Map(list.map((e, i) => [e, o[i]])); m.none = o[list.length]; return m; };
   // What the small model (hear.js) made of the question the page is looking up right now: how well each answer fits, or null when the model is not here.
   // An answer written after the model was trained is not known to it and gets what the page learned by itself.
+  // A section it was never trained on is null too: there the search goes on as if the model were not here.
   let ear = null; const hear = v => { ear = v || null; };
   function fitting(list, parts, odds) {
-    const c = ear && (parts.engine ? 'car' : 'coffee'), z = c && ear.z[c]; if (!z) return null;
+    const c = ear && SECTIONS.of(parts), z = c && ear.z[c]; if (!z) return null;
     const at = new Map(ear.ids[c].map((id, i) => [id, i])), top = Math.max(...list.map(e => at.has(e.id) ? z[at.get(e.id)] : -Infinity), z[at.get('-')]), p = e => at.has(e.id) ? Math.exp(z[at.get(e.id)] - top) : 0;
     const none = Math.exp(z[at.get('-')] - top), sum = list.reduce((n, e) => n + p(e), none), m = new Map(list.map(e => [e, at.has(e.id) ? p(e) / sum : odds.get(e)])); m.none = none / sum; return m;
   }

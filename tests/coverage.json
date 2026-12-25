@@ -10,8 +10,8 @@
   "combos": {
    "mixed": 2029,
    "general": 1923,
-   "common": 9070,
-   "steps": 748,
+   "common": 9069,
+   "steps": 749,
    "model": 211,
    "none": 1216
   },
@@ -15146,7 +15146,7 @@
   "a1mini/wash3d": "steps",
   "a1mini/dry3d": "steps",
   "a1mini/codes3d": "steps",
-  "a1mini/recall3d": "common",
+  "a1mini/recall3d": "steps",
   "a1mini/care3d": "none",
   "a1/nostick": "model",
   "a1/squish": "model",

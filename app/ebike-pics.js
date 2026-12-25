@@ -113,7 +113,7 @@
   Object.assign(P.ONE, {
     'ebdead/ebcheck': HURT, 'ebcharge/ebcheck': HURT, 'ebrange/ebcheck': HURT, 'ebcut/ebcheck': HURT,
     'ebnomotor/ebscreen': { code: 'ebCode', off: 'ebOff', fine: 'ebNormal' }, 'ebnomotor/ebtest': { pedal: 'ebNoPedal', thr: 'ebNoThr', both: 'ebNeither' },
-    'ebcode/ebcodes': { e3: 'ebE3', e6: 'ebE6', e7: 'ebCode', e8: 'ebE8', e10: 'ebE10', hot: 'ebHot', e9: 'ebE9' }, 'ebcharge/eblight': { none: 'ebDarkLamp', green: 'ebGreen', red: 'ebRed' },
+    'ebcode/ebcodes': { c3: 'ebE3', c6: 'ebE6', c7: 'ebCode', c8: 'ebE8', c10: 'ebE10', hot: 'ebHot', c9: 'ebE9' }, 'ebcharge/eblight': { none: 'ebDarkLamp', green: 'ebGreen', red: 'ebRed' },
     'ebrange/ebdrop': { cold: 'ebColder', slow: 'ebSlowly', sudden: 'ebSudden' }, 'ebnoise/ebsqueeze': { yes: 'ebRoom', no: 'ebTouch' }, 'ebnoise/ebwhen': { new: 'ebNew', brake: 'ebOnBrake', always: 'ebRub' },
     'ebsoft/ebsqueeze': { touch: 'ebTouch', gap: 'ebRoom' }, 'ebcut/ebcuthow': { dark: 'ebBlack', on: 'ebNormal', speed: 'ebAtSpeed', code: 'ebCode' }
   });
@@ -129,7 +129,7 @@
     [/^只用这辆车原配/, 'ebright'], [/^直接插墙上/, 'eboutlet'], [/地方充，/, 'ebawake'], [/^灯变绿就拔/, 'ebunplug1'], [/^充电器外壳/, 'ebhotbrick'],
     [/^关机，抬起后轮/, 'ebshift'], [/U 形/, 'ebguard'], [/^(看后轮旁边的变速器|从后面看)/, 'ebhanger'], [/^链条/, 'ebchain'], [/^都没问题还是跳/, 'ebshop'],
     [/^Lectric XP 3\.0，/, 'ebtouchxp'], [/^Rad Power/, 'ebrecalls'], [/CPSC|没有召回/, 'ebsearch'], [/^买二手/, 'ebserial'],
-    [/^关掉屏幕，/, 'ebrockoff'], [/钥匙开锁/, 'ebkeyout'], [/^(拉开车架|托住电池)/, 'ebslideout'], [/^看两边的触点/, 'ebcontact'], [/^装回去/, 'eblockin'], [/^最后把开关/, 'ebrocker'],
+    [/^关掉屏幕，/, 'ebrockoff'], [/钥匙开锁/, 'ebkeyout'], [/^(按住折叠扣|托住电池)/, 'ebslideout'], [/^看两边的触点/, 'ebcontact'], [/^装回去/, 'eblockin'], [/^最后把开关/, 'ebrocker'],
     [/^轮胎：/, 'ebpump'], [/^刹车：/, 'ebsqueeze'], [/^车把、坐垫/, 'ebshake'], [/^电池：/, 'ebcheck'], [/^折叠扣/, 'eblatch'], [/去车店检查一次/, 'ebservice'],
     [/^(剩下|调好)/, 'ebshop'], [/^(还是|代码还在|又断了|联系)/, 'call']
   ];

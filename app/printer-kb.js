@@ -87,7 +87,7 @@
   const CLOTH = '(?:手指?|指头|头发|辫子|袖[子口]|衣服|胳膊|围巾|项链)', PINCH = new RegExp(`${CLOTH}(?!动|柄|机)[^，。,.怕不]{0,10}(?:夹|压|卷|绞|缠|撞|砸)(?:住|到|进|了|伤|中)`), PINCH_EN = /\b(?:my|his|her) (?:\w+ )?(?:fingers?|hands?|hair|sleeves?|arms?|thumbs?)\b[^.!?]{0,8}\bstuck (?:in|between|under|inside)\b|(?<!\bby )\b(?:fingers?|hands?|hair|sleeves?|arms?|thumbs?|necklace|scarf)\b[^.!?]{0,24}\b(?:caught|pinched|pulled (?:in|into)|trapped|crushed|sucked in|wrapped)\b|\b(?:stuck|put|reached) (?:my|his|her|a) (?:\w+ )?(?:fingers?|hands?|arm) (?:in|into|inside)\b[^.!?]{0,20}\b(?:mov\w*|running|printing)|\b(?:slammed|smashed|crushed|pinched|caught|trapped|grabbed|ran)\b[^.!?]{0,16}\b(?:my|his|her|a|our)\b[^.!?]{0,14}\b(?:fingers?|hands?|hair|sleeves?|arms?|thumbs?)\b/i;
   const RESIN = /树脂|光敏|光固化|\bresins?\b|\buncured\b/i, SKIN = /手(?!办|柄|动|机|册)|皮肤|胳膊|手臂|脸|眼|身上|腿|脚|痒|疹|起泡|红了|一片红|手套|衣服|\b(?:skin|hands?|fingers?|arms?|face|eyes?|legs?|gloves?|rash|itch\w*|blister\w*|clothes|shirt)\b/i;
   const LIFE = '(?:宝宝|婴儿|孩子|小孩|娃|儿子|女儿|[一二两三四五六七八九]岁|猫|狗|兔子|鹦鹉|我|老[公婆])', ATE = new RegExp(`${LIFE}[^。]{0,14}(?:吞|吃(?!料|灰|不)|咽|舔|喝|嚼)[^。]{0,10}(?:耗材|料|塑料|树脂|酒精|支撑|件|pla|petg|abs|了|下)`, 'i'), ATE_EN = /\b(?:baby|toddler|kid|child|son|daughter|dog|cat|puppy|kitten|bird|i|he|she)\b[^.!?]{0,24}\b(?:ate|eat(?:en|ing)?|swallow\w*|drank|drink\w*|lick\w*|chew(?:ed|ing) (?:on|up))\b[^.!?]{0,20}\b(?:resin|filament|plastic|pla|petg|abs|print|support|alcohol|ipa|some|piece)\b/i;
-  const TRIPPED = /跳闸|(?:空开|闸|漏电保护器?|断路器)[^，。,.]{0,6}跳|\b(?:breaker|gfci|fuse box)\b[^.!?]{0,12}\btrip\w*|\btrip\w*\b[^.!?]{0,12}\b(?:breaker|gfci)\b/i, SWOLLEN = /(?:电源|适配器)[^，。,.]{0,8}(?:鼓|胀|漏液|变形|发黄)|(?<!下划|直|曲)(?:线(?!条|材)|插[头座]|接头|端子|主板|电路板)[^，。,.不没]{0,4}(?:烧|黑了|发黑|变黑)|\b(?:insulation|cable|wires?|cord)\b[^.!?]{0,14}\bworn (?:through|out|down)\b|\b(?:power supply|psu|board)\b[^.!?]{0,10}\b(?:popped|blew|exploded)\b|\b(?:power (?:brick|supply|adapter)|psu)\b[^.!?]{0,14}\b(?:bulg\w*|swell\w*|swollen|leak\w*|hiss\w*)\b|\b(?:plug|outlet|socket|connector|cord|cable|wires?)\b[^.!?]{0,24}\b(?:turned (?:brown|black)|browned|charred|melted|glow\w*)\b/i;
+  const TRIPPED = /跳闸|(?:空开|闸|漏电保护器?|断路器)[^，。,.]{0,6}跳|\b(?:breaker|gfci|fuse box)\b[^.!?]{0,12}\btrip\w*|\btrip\w*\b[^.!?]{0,12}\b(?:breaker|gfci)\b/i, SWOLLEN = /(?:电源|适配器)[^，。,.]{0,8}(?:鼓|胀|漏液|变形|发黄)|(?<!下划|直|曲)(?:线(?!条|材)|插[头座]|接头|端子|主板|电路板)[^，。,.不没]{0,4}(?:烧|黑了|发黑|变黑)|\b(?:insulation|cable|wires?|cord)\b[^.!?]{0,14}\bworn (?:through|out|down)\b|\b(?:power supply|psu|board)\b[^.!?]{0,10}\b(?:popped|blew|exploded)\b|\b(?:power (?:brick|supply|adapter)|psu)\b[^.!?]{0,14}\b(?:bulg\w*|swell\w*|swollen|leak\w*|hiss\w*)\b|\b(?:plug|outlet|socket|connector|cord|cable|wires?)\b[^.!?]{0,24}\b(?:turned (?:brown|black)|browned|charred|melted|glow\w*)\b|\b(?:wires?|wiring|cables?|cord|connector|plug|socket|outlet)\b[^.!?]{0,40}\b(?:is|are|was|were|started|starts?|began) (?:\w+ )?(?:glow\w*|melting|sparking|arcing|red[ -]hot)\b|(?:电?线|插[头座]|接头|端子)(?!条|材)[^，。,.不没]{0,8}(?:烧红|发红|通红|发光|冒火)/i;
 
   // A burning smell that grows is more than a smell.
   const GROWS = /(?:焦|糊|胶皮)[^，。,.]{0,3}味[^。]{0,8}(?:越来越|很浓|很重|特别[浓重大])|(?:浓|重|强)烈?的(?:焦|糊)[^，。,.]{0,2}味|\bburn(?:t|ing)\b[^.!?]{0,12}\bsmells?\b[^.!?]{0,24}\b(?:stronger|worse)\b|\bstrong (?:burn(?:t|ing)|electrical)\b[^.!?]{0,10}\bsmell/i;
@@ -115,11 +115,13 @@
 
   // A code on the screen says more than any word. codes = the codes an answer covers.
   const CODE = /\b(0[0-9a-f]{3})[-_ ]?([0-9a-f]{4})(?:[-_ ]?[0-9a-f]{4}){0,2}\b|\b(10[1-4]|401|502|70[1-37])\b/i, SPEAKS = /代码|错误|报错|提示|故障码|\b(code|error|err|hms|fault)\b/i;
+  // Everything here is about a 3D printer, so naming it says nothing about the problem.
+  const bare = q => { const r = q.replace(/(?:我的?|我家的?|这台|那台)?3d ?打印机的?|\b(?:my |our |the |this |a )?3d[- ]?printer(?:'s)?\b/gi, ' '); return r.trim().length > 1 ? r : q; };
   function search(question, part, list) {
     const r = risk(question); if (r) return { danger: true, ...r, hits: [] };
     const KB = list || api.KB, said = M.plain(question), c = CODE.exec(said), key = c && (c[1] ? (c[1] + '-' + c[2]).toLowerCase() : SPEAKS.test(said) || said.trim() === c[3] ? c[3] : '');
     const e = key && (KB.find(x => x.codes && x.codes.some(k => key.startsWith(k))) || KB.find(x => x.id === 'codes3d'));
-    return e ? { hits: [{ e, score: 99 }], ask: false } : base.search(calm(said).replace(SMELL, ' '), part, KB, PARTS);
+    return e ? { hits: [{ e, score: 99 }], ask: false } : base.search(bare(calm(said).replace(SMELL, ' ')), part, KB, PARTS);
   }
   // Words that only this section uses.
   const OWN = /3d ?打印|打印(?!说明书|手册|记录|发票|小票|出来的?说明)|热床|热端|喷嘴温度|挤出机|首层|切片软件|\b(3d[- ]?print\w*|printer|extruder|filament|hot ?end|build plate|heat(ed)? ?bed|slicer|stringing|pla|petg|bambu\w*|elegoo)\b/i;

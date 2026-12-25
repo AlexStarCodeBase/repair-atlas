@@ -1,51 +1,51 @@
 # What each US safety recall in app/recalls.js is about. Words are ours; the facts are from NHTSA's recall file (see tools/recalls.js).
 # key | problems it can explain | zh | en | campaigns
 new | | 新召回，可能影响安全，内容点编号看 | A new recall that may affect safety. Open the number to read it | 
-cam | camera screen | 倒车影像可能不显示、变形、被挡住或延迟 | The backup camera picture may be missing, distorted, covered or late | 19V684 20V443 20V598 20V716 21V096 22V296 22V407 23V654 24V436 22V470 22V514 22V709 22V742 23V022 23V342 25V159 23V059 23V345 25V369 23V686 24V035 24V437 24V678 24V748 25V442 24V801 24V944 25V002 25V016 25V032 25V082 26V321 25V083 25V282 25V896 25V908 25V315 25V388 25V471 25V744 26V123 26V165 26V283 26V306 26V539 26V327 26V489 26V531 26V549 26V560 26V597 19V111
-stall | stall weak nostart misfire | 发动机或动力可能突然中断 | The engine or drive power may cut out | 21V424 22V651 23V010 25V239 25V398 24V308 26V122 21V734 22V793 25V785 26V081 26V371
-engfail | enginenoise stall weak misfire | 发动机内部零件可能损坏，失去动力 | Parts inside the engine may fail and drive power may be lost | 22V753 25V274 25V344 25V437 26V080 26V532 26V781 24V635 25V549 26V205 26V343 26V548 26V760
-fuelpump | stall nostart weak misfire | 燃油泵可能失灵，发动机熄火或失去动力 | The fuel pump may fail, so the engine stalls or loses power | 21V414 22V027 22V767 23V263 23V858 24V282 25V455 23V445 23V880
-fuelleak | smell leaks evap pumpclick | 可能漏油（燃油），有起火危险 | Fuel may leak, which is a fire risk | 23V878 25V378 22V513 23V500 24V634 24V763 26V229 26V578 21V199 21V422
+cam | camera screen | 倒车影像可能不显示、变形、被挡住或延迟 | The backup camera picture may be missing, distorted, covered or late | 19V684 20V443 20V598 20V716 21V096 22V296 22V407 23V654 24V436 22V470 22V514 22V709 22V742 23V022 23V342 25V159 23V059 23V345 25V369 23V686 24V035 24V437 24V678 24V748 25V442 24V801 24V944 25V002 25V016 25V032 25V082 26V321 25V083 25V282 25V896 25V908 25V315 25V388 25V471 25V744 26V123 26V165 26V283 26V306 26V539 26V327 26V489 26V531 26V549 26V560 26V597 19V111 23V046 24V384 23V641 24V676 24V684 24V246 24V879 25V808
+stall | stall weak nostart misfire | 发动机或动力可能突然中断 | The engine or drive power may cut out | 21V424 22V651 23V010 25V239 25V398 24V308 26V122 21V734 22V793 25V785 26V081 26V371 22V865 20V465
+engfail | enginenoise stall weak misfire | 发动机内部零件可能损坏，失去动力 | Parts inside the engine may fail and drive power may be lost | 22V753 25V274 25V344 25V437 26V080 26V532 26V781 24V635 25V549 26V205 26V343 26V548 26V760 24V077 19V732
+fuelpump | stall nostart weak misfire | 燃油泵可能失灵，发动机熄火或失去动力 | The fuel pump may fail, so the engine stalls or loses power | 21V414 22V027 22V767 23V263 23V858 24V282 25V455 23V445 23V880 23V013
+fuelleak | smell leaks evap pumpclick | 可能漏油（燃油），有起火危险 | Fuel may leak, which is a fire risk | 23V878 25V378 22V513 23V500 24V634 24V763 26V229 26V578 21V199 21V422 19V667 21V976 24V185 19V513 21V524
 rollfuel | | 翻车时燃油可能从油箱阀门漏出 | Fuel may leak from a tank valve if the car rolls over | 22V446
-oilleak | oillight leaks smell | 发动机可能漏机油，有起火危险 | The engine may leak oil, which is a fire risk | 23V044 23V597 24V450 24V851 25V198 25V294 25V828
-starter | nostart smell | 启动机或它的继电器可能过热起火 | The starter or its relay may overheat and catch fire | 25V636 26V056 26V438
-short | smell nostart | 12 伏电瓶的线路可能短路起火 | The 12-volt battery wiring may short and cause a fire | 23V753 24V685
-towfire | smell | 拖车线束可能进水短路，停着也可能起火 | Water in the trailer wiring may cause a short and a fire, even when parked | 22V703 25V893
+oilleak | oillight leaks smell | 发动机可能漏机油，有起火危险 | The engine may leak oil, which is a fire risk | 23V044 23V597 24V450 24V851 25V198 25V294 25V828 22V197
+starter | nostart smell | 启动机或它的继电器可能过热起火 | The starter or its relay may overheat and catch fire | 25V636 26V056 26V438 24V576 25V644
+short | smell nostart | 12 伏电瓶的线路可能短路起火 | The 12-volt battery wiring may short and cause a fire | 23V753 24V685 25V659
+towfire | smell | 拖车线束可能进水短路，停着也可能起火 | Water in the trailer wiring may cause a short and a fire, even when parked | 22V703 25V893 23V181 22V626
 isg | smell | 自动启停用的油泵控制器可能过热起火 | The controller of the stop-start oil pump may overheat and cause a fire | 23V526 23V531
 hvloss | hvinfo weak range charging nostart | 高压电路可能出故障，车突然没有动力 | A high-voltage fault may suddenly take away drive power | 22V412 25V130 23V687 25V441 25V537 25V690 25V869
-hvfire | smell charging hvinfo range | 高压电池可能短路或过热起火 | The high-voltage battery may short or overheat and cause a fire | 24V745 24V898 25V080 25V179 25V482 26V068 26V362 26V432 20V490 20V601
+hvfire | smell charging hvinfo range | 高压电池可能短路或过热起火 | The high-voltage battery may short or overheat and cause a fire | 24V745 24V898 25V080 25V179 25V482 26V068 26V362 26V432 20V490 20V601 22V768 23V303 23V787 25V741
 iccu | battlight nostart weak | 12 伏电瓶可能充不上电，车会失去动力 | The 12-volt battery may stop charging and the car may lose power | 24V204 24V868 26V599 26V248
 soc | range charging hvinfo | 电量显示可能不准，反复快充有起火危险 | The charge shown may be wrong, and repeated fast charging is a fire risk | 26V582
 plug | charging | 充电线的插头在部分家用插座上可能过热 | The charging cable's plug may overheat at some home outlets | 23V842
 hvcut | | 高压电池的紧急断开装置可能失灵 | The emergency disconnect of the high-voltage battery may not work | 23V434
-trans | gearbox shift leaks | 变速箱或换挡机构可能有制造缺陷 | The transmission or shifter may have a manufacturing fault | 20V271 22V070 23V588 23V821 24V413 25V020 25V164 22V866 23V640
+trans | gearbox shift leaks | 变速箱或换挡机构可能有制造缺陷 | The transmission or shifter may have a manufacturing fault | 20V271 22V070 23V588 23V821 24V413 25V020 25V164 22V866 23V640 20V668 22V746
 lockup | gearbox | 变速箱里的阀门可能失灵，后轮会突然锁死 | A valve in the transmission may fail and lock the rear wheels | 24V797 26V083
-shaft | gearbox vibration bump | 传动轴、差速器等传动零件可能断开或损坏 | A driveshaft, differential or other driveline part may break or come apart | 23V043 23V172 24V065 24V304 26V410 23V128 23V647 25V656 26V417 26V576 21V986 22V623
+shaft | gearbox vibration bump | 传动轴、差速器等传动零件可能断开或损坏 | A driveshaft, differential or other driveline part may break or come apart | 23V043 23V172 24V065 24V304 26V410 23V128 23V647 25V656 26V417 26V576 21V986 22V623 23V754
 axle | vibration bump | 后桥的零件可能松动或断裂 | Rear axle parts may loosen or break | 22V646 23V896 25V512 24V152 24V862
-park | shift parkbrake | 挂了 P 挡车也可能溜走 | The car may roll away even after Park is chosen | 23V070 25V394 25V863 24V877 24V205 23V883
+park | shift parkbrake | 挂了 P 挡车也可能溜走 | The car may roll away even after Park is chosen | 23V070 25V394 25V863 24V877 24V205 23V883 24V529 24V214
 inhib | nostart shift taillight | 挡位开关可能进水失灵 | The gear position switch may let in water and fail | 23V755
 pbrake | parkbrake brakelight | 电子手刹可能自己拉紧 | The electric parking brake may come on by itself | 23V509
 assist | steering | 电动助力转向可能失去助力，方向盘变重 | Power steering may fail and the wheel turn heavy | 24V412 24V422 25V092 26V721
-steer | steering pull bump | 转向零件可能装配不当、卡滞或损坏 | Steering parts may be badly fitted, stick or break | 19V738 20V355 21V493 22V154 22V253 23V001 23V704 24V329 24V744 24V878 25V022 25V309 25V533 26V590 23V581 23V385
-bassist | brakelight | 刹车可能失去助力，要踩得更用力 | Brake assist may be lost, so the pedal needs more force | 23V410 24V104 24V697 25V488 25V823 26V422 20V588 21V598 21V716 25V065 25V235 26V756 26V807
+steer | steering pull bump | 转向零件可能装配不当、卡滞或损坏 | Steering parts may be badly fitted, stick or break | 19V738 20V355 21V493 22V154 22V253 23V001 23V704 24V329 24V744 24V878 25V022 25V309 25V533 26V590 23V581 23V385 19V631 20V434 21V031
+bassist | brakelight | 刹车可能失去助力，要踩得更用力 | Brake assist may be lost, so the pedal needs more force | 23V410 24V104 24V697 25V488 25V823 26V422 20V588 21V598 21V716 25V065 25V235 26V756 26V807 24V739 21V062
 bleak | brakelight leaks | 制动液可能漏掉，或漏了不报警 | Brake fluid may leak, or a leak may give no warning | 21V853 23V430 25V058 24V674
 caliper | brakenoise brakelight | 刹车卡钳可能松动或断裂 | A brake caliper may loosen or break | 23V789 24V911 25V371 25V173
 pedal | brakelight | 刹车踏板可能移位 | The brake pedal may shift out of place | 25V391
 esc | brakelight slip | 防抱死或车身稳定系统可能失灵 | Antilock brakes or stability control may stop working | 22V140 23V012 24V653 24V415 26V561 24V794 24V240
 padwarn | brakelight brakenoise | 刹车片磨完时可能没有提示 | There may be no warning when the brake pads are worn out | 19V735 19V115
-brakepart | brakelight brakenoise | 刹车零件可能有制造缺陷 | A brake part may have a manufacturing fault | 18V453 19V277
+brakepart | brakelight brakenoise | 刹车零件可能有制造缺陷 | A brake part may have a manufacturing fault | 18V453 19V277 18V576 19V704 21V089
 chargecord | charging | 部分厂牌的充电设备可能漏电或起火 | Some charging units may give a shock or catch fire | 18V589
 skibag | | 滑雪袋的固定带可能断开 | The strap of the ski bag may tear | 18V844
-wheel | vibration bump | 车轮螺母或螺栓可能松动，车轮会脱落 | Wheel nuts or bolts may loosen and a wheel may come off | 22V444 22V675 23V432 26V693
-susp | pull bump vibration steering | 悬挂或底盘的零件可能松动或断裂 | Suspension or chassis parts may loosen or break | 21V271 21V295 21V912 22V034 22V040 22V176 22V427 22V895 24V540 24V658 25V605 26V314 26V558 26V577 22V744 24V091 26V051 26V562 26V692 26V003 25V316 23V439 26V514 19V678 19V112
-belt | belt srs | 安全带可能固定不牢、锁不住或撞车时不起作用 | A seat belt may not hold, lock or work in a crash | 20V579 20V792 20V811 21V596 21V606 21V668 21V682 21V900 21V979 22V335 22V523 22V641 22V766 23V094 23V374 23V782 24V156 24V176 25V059 25V616 25V717 25V797 26V009 26V159 26V172 26V615 25V370 26V495 18V751
-chime | belt beep | 没系安全带时可能不提醒 | There may be no reminder when a belt is not fastened | 22V045 24V376
-airbag | srs | 气囊或它的传感器可能不按设计起作用 | An airbag or its sensor may not work as designed | 20V152 20V164 21V001 21V318 21V495 22V519 22V632 22V684 22V873 22V878 23V072 23V109 23V159 23V264 23V480 23V741 23V847 23V865 24V064 24V154 24V199 24V251 24V311 24V340 24V408 24V520 24V793 24V897 24V926 25V040 25V064 25V298 25V302 25V573 25V765 25V809 26V189 26V254 26V328 26V332 26V358 26V389 26V581 26V622 26V823 19V291 19V473 21V521
-seat | | 座椅可能固定不牢，或会自己移动 | A seat may not be held firmly, or may move by itself | 20V505 21V038 21V499 22V111 22V181 23V092 23V108 23V130 23V211 23V268 24V128 24V808 24V859 24V886 24V888 25V153 25V393 25V410 25V472 26V054 26V145 26V256 26V451 26V470 26V655 19V563 19V220
-childseat | | 儿童座椅的固定点或说明可能有问题 | A child seat anchor, or the text about it, may be faulty | 21V584 22V520 23V137 23V198
-head | headlight | 大灯可能不亮 | A headlight may not come on | 24V942 25V085 25V519 25V885 26V774
+wheel | vibration bump | 车轮螺母或螺栓可能松动，车轮会脱落 | Wheel nuts or bolts may loosen and a wheel may come off | 22V444 22V675 23V432 26V693 25V033 19V541
+susp | pull bump vibration steering | 悬挂或底盘的零件可能松动或断裂 | Suspension or chassis parts may loosen or break | 21V271 21V295 21V912 22V034 22V040 22V176 22V427 22V895 24V540 24V658 25V605 26V314 26V558 26V577 22V744 24V091 26V051 26V562 26V692 26V003 25V316 23V439 26V514 19V678 19V112 26V685 26V340 20V678
+belt | belt srs | 安全带可能固定不牢、锁不住或撞车时不起作用 | A seat belt may not hold, lock or work in a crash | 20V579 20V792 20V811 21V596 21V606 21V668 21V682 21V900 21V979 22V335 22V523 22V641 22V766 23V094 23V374 23V782 24V156 24V176 25V059 25V616 25V717 25V797 26V009 26V159 26V172 26V615 25V370 26V495 18V751 23V260 26V218 19V912 21V298 21V554
+chime | belt beep | 没系安全带时可能不提醒 | There may be no reminder when a belt is not fastened | 22V045 24V376 23V584
+airbag | srs | 气囊或它的传感器可能不按设计起作用 | An airbag or its sensor may not work as designed | 20V152 20V164 21V001 21V318 21V495 22V519 22V632 22V684 22V873 22V878 23V072 23V109 23V159 23V264 23V480 23V741 23V847 23V865 24V064 24V154 24V199 24V251 24V311 24V340 24V408 24V520 24V793 24V897 24V926 25V040 25V064 25V298 25V302 25V573 25V765 25V809 26V189 26V254 26V328 26V332 26V358 26V389 26V581 26V622 26V823 19V291 19V473 21V521 22V929 22V594 23V079 21V520 24V561 23V035 19V352
+seat | | 座椅可能固定不牢，或会自己移动 | A seat may not be held firmly, or may move by itself | 20V505 21V038 21V499 22V111 22V181 23V092 23V108 23V130 23V211 23V268 24V128 24V808 24V859 24V886 24V888 25V153 25V393 25V410 25V472 26V054 26V145 26V256 26V451 26V470 26V655 19V563 19V220 22V724 22V359 19V096 22V942 26V105
+childseat | | 儿童座椅的固定点或说明可能有问题 | A child seat anchor, or the text about it, may be faulty | 21V584 22V520 23V137 23V198 25V419 23V339 26V224 24V778
+head | headlight | 大灯可能不亮 | A headlight may not come on | 24V942 25V085 25V519 25V885 26V774 19V850
 beams | headlight | 灯光拨杆可能误开远光灯或转向灯 | The light stalk may switch on the high beams or a turn signal by mistake | 23V799
-tail | taillight brakelight | 尾灯可能不亮 | A tail light may not come on | 22V844 26V701
+tail | taillight brakelight | 尾灯可能不亮 | A tail light may not come on | 22V844 26V701 24V293 25V095
 rearlamps | taillight | 强光照到车尾时，尾灯、刹车灯和转向灯可能失灵 | Bright light on the rear may make the tail, brake and turn lights fail | 21V435
 sportbar | taillight | 加装的运动防滚架上的高位刹车灯可能不亮 | The high brake light on the accessory sport bar may not work | 22V463
 reverse | taillight | 倒车灯可能不亮，或从某些角度看不到 | A reverse light may not come on or may not be seen from some angles | 23V233 25V658
@@ -53,34 +53,34 @@ turn | taillight hazards headlight | 转向灯可能不闪，或转弯后不会�
 drl | headlight | 日行灯或示宽灯可能闪烁，或该关时不关 | Daytime or parking lights may flicker or stay on when they should not | 22V686 22V903 23V802 24V682 25V515 25V517 26V421
 aim | headlight | 大灯可能照得太高、太亮或照偏 | A headlight may point wrong or be too bright | 23V814 24V070 24V367 25V365 25V373 26V121 26V507
 costume | headlight taillight | 开启车灯装饰模式时，部分车灯可能不亮 | Some outside lights may not come on in the light show mode | 24V827
-dash | gauges alllights screen | 仪表屏可能黑屏或漏掉警告 | The instrument screen may go blank or miss a warning | 23V744 25V105 26V019 26V046 26V047 26V112 26V400 25V540 25V874 26V281 26V821 25V337 25V595 25V826 26V225 26V511 23V298 24V459
+dash | gauges alllights screen | 仪表屏可能黑屏或漏掉警告 | The instrument screen may go blank or miss a warning | 23V744 25V105 26V019 26V046 26V047 26V112 26V400 25V540 25V874 26V281 26V821 25V337 25V595 25V826 26V225 26V511 23V298 24V459 24V652 24V140 25V123 21V577 22V344
 speedo | gauges | 车速表可能不准 | The speedometer may be wrong | 24V872 26V653
 gearind | gauges shift | 仪表上可能不显示挡位 | The gear may not show on the dash | 26V413 26V419
 lampsize | gauges alllights | 部分警告灯的字可能太小 | The letters on some warning lights may be too small | 24V051
-tpms | tpms | 胎压灯可能该亮不亮，或显示的胎压不对 | The tire pressure light may stay off when it should be on, or the pressure shown may be wrong | 24V935 25V231 26V559 26V623
-tires | tread vibration flat | 轮胎或气门嘴可能有制造、标注缺陷 | A tire or its valve may have a manufacturing or marking fault | 20V684 23V485 24V508
-spare | flat | 备胎的规格可能不对 | The spare tire may be the wrong size | 21V985 25V912
+tpms | tpms | 胎压灯可能该亮不亮，或显示的胎压不对 | The tire pressure light may stay off when it should be on, or the pressure shown may be wrong | 24V935 25V231 26V559 26V623 25V527
+tires | tread vibration flat | 轮胎或气门嘴可能有制造、标注缺陷 | A tire or its valve may have a manufacturing or marking fault | 20V684 23V485 24V508 21V612 24V223 20V483
+spare | flat | 备胎的规格可能不对 | The spare tire may be the wrong size | 21V985 25V912 22V509 25V745
 jack | flat | 随车千斤顶放错位置时可能断裂 | The car's jack may break if it is placed wrong | 21V440
 tirekit | flat tpms | 补胎罐的瓶盖用的时候可能崩开 | The cap of the tire repair bottle may fly off in use | 26V366 26V663
 towloop | towcar | 前拖车环可能脱落 | The front tow eye may come out | 23V629
 wiper | wiperdead wipers | 前雨刮可能不动 | The front wipers may stop | 20V503 22V619 22V842 24V594 26V529
 washer | washer | 玻璃水可能喷不出来 | Washer fluid may not reach the windshield | 25V359
-defrost | foggy heater acwarm reardefrost | 除雾、除霜可能不起作用 | The defroster or defogger may not work | 21V871 22V050 23V783 25V430 25V577 26V202
+defrost | foggy heater acwarm reardefrost | 除雾、除霜可能不起作用 | The defroster or defogger may not work | 21V871 22V050 23V783 25V430 25V577 26V202 24V111
 blockheat | smell | 发动机预热器插上电时可能过热或短路 | The engine block heater may overheat or short when plugged in | 25V343 25V685 26V012
 door | doors doorclose | 行驶中车门可能自己打开 | A door may open while driving | 24V274 26V049 26V023 26V790 26V481
 stuck | doors lockedin | 电量低时，车门可能打不开 | The doors may stay locked when the battery is low | 25V404
 childlock | doors lockedin | 后门的儿童锁可能不起作用 | The rear child locks may not work | 25V106
-gate | doorclose | 尾门可能没锁牢，或它的撑杆、拉索会松脱 | The tailgate may not latch, or its strut or cable may come off | 22V904 26V689 19V046
+gate | doorclose | 尾门可能没锁牢，或它的撑杆、拉索会松脱 | The tailgate may not latch, or its strut or cable may come off | 22V904 26V689 19V046 25V889
 hood | hoodopen | 引擎盖没关好时可能不提醒 | There may be no warning when the hood is not latched | 24V554
 window | window | 车窗夹到东西时可能不会退回 | A window may not back off when it meets something | 22V702 24V953 25V518 24V597 25V237
 wet | wetfloor alllights | 车内可能进水，腐蚀电线 | Water may get inside and corrode the wiring | 23V421
-glass | | 挡风玻璃可能粘得不牢或有气泡 | The windshield may be poorly bonded or have bubbles | 23V681 24V238 24V486 24V498 25V730 25V807 26V024
-trim | windnoise | 车外的饰件可能松脱 | A trim part outside may come loose | 19V737 22V226 23V115 24V025 25V060 25V729 26V487 26V528 19V416
-body | | 车身或车内的部分零件可能不符合碰撞要求 | Some body or cabin parts may not meet crash rules | 21V821 24V534 24V711 24V764 25V379 26V445 26V550
+glass | | 挡风玻璃可能粘得不牢或有气泡 | The windshield may be poorly bonded or have bubbles | 23V681 24V238 24V486 24V498 25V730 25V807 26V024 22V820
+trim | windnoise | 车外的饰件可能松脱 | A trim part outside may come loose | 19V737 22V226 23V115 24V025 25V060 25V729 26V487 26V528 19V416 25V494
+body | | 车身或车内的部分零件可能不符合碰撞要求 | Some body or cabin parts may not meet crash rules | 21V821 24V534 24V711 24V764 25V379 26V445 26V550 24V829
 aeb | assist | 前方防撞或跟车功能可能失灵或误动作 | Forward collision or car-following functions may fail or act by mistake | 20V144 23V489 26V316 25V585
 drive | assist | 辅助驾驶软件可能需要更严格的限制 | The driver-assist software may need tighter limits | 22V037 23V085 23V838 18V374
 cruisebtn | cruise | 方向盘上可能缺少定速巡航的标记 | The cruise control markings on the wheel may be missing | 24V686
-trailer | | 拖车时，拖车的灯或刹车可能不起作用 | The lights or brakes of a trailer may not work | 22V193 25V132 25V543 26V059 26V104
+trailer | | 拖车时，拖车的灯或刹车可能不起作用 | The lights or brakes of a trailer may not work | 22V193 25V132 25V543 26V059 26V104 24V414 24V871 23V160
 hitch | | 拖车钩或后保险杠支架可能不够牢 | The trailer hitch or rear bumper bracket may not be strong enough | 24V626 25V687
 horn | hazards | 喇叭可能不响 | The horn may not sound | 25V490
 pws | | 低速时提醒行人的声音可能听不到 | The low-speed sound that warns people on foot may not be heard | 22V063 22V235 24V153
@@ -88,13 +88,35 @@ ecall | alllights | 紧急呼叫系统可能出错或误报 | The emergency call
 fusebox | fuse | 保险丝或保险丝盒可能装错或失效 | A fuse or fuse box may be wrong or fail | 24V115 25V255
 spill | gearbox weak | 车里洒水或进水可能弄坏后座下的控制器 | Spilled or leaking water may damage a control unit under the rear seat | 21V947
 hook | | 运输用的挂钩可能没有拆掉 | A hook used for shipping may still be fitted | 21V043
-label | | 车上的标签可能缺失或印错 | A label on the car may be missing or wrong | 22V310 22V708 23V524 23V556 24V319 24V458 24V548 24V691 24V852 25V271 26V179 26V315 26V761 26V778
+label | | 车上的标签可能缺失或印错 | A label on the car may be missing or wrong | 22V310 22V708 23V524 23V556 24V319 24V458 24V548 24V691 24V852 25V271 26V179 26V315 26V761 26V778 26V436 24V266 18V918
 wheelchair | | 改装的轮椅固定装置可能锁不住 | The added wheelchair tie-downs may not lock | 25V876 25V877 26V296
 mirrorg | mirror | 外后视镜的镜片可能脱落 | The glass of an outside mirror may come off | 24V754
 maplight | domelight | 车内阅读灯可能关不掉 | The map lights may not switch off | 26V726
+coolant | overheat leaks | 冷却液可能从发动机的水管漏出 | Coolant may leak from a pipe on the engine | 23V723
+sunroof | | 天窗玻璃可能粘得不牢，会脱落 | The moonroof glass may be poorly bonded and come off | 26V346
+roofclose | window | 天窗或遮阳帘可能在不该关的时候关上 | The sunroof or its shade may close when it should not | 22V267 24V843
+harness | smell alllights | 仪表台里的电线可能磨破短路 | Wiring inside the dash may rub through and short | 23V551
+module | smell alllights | 车内的控制器可能短路过热 | A control unit in the cabin may short and overheat | 18V732
+headrest | | 头枕可能固定不牢或型号不对 | A head restraint may not hold or may be the wrong type | 19V184 21V156 23V253 19V600
+marker | taillight | 车侧的示廓灯可能不亮 | The side marker lights may not come on | 22V326
+blocked | taillight | 备胎可能挡住尾灯或高位刹车灯 | The spare tire may hide the tail lights or the high brake light | 23V565 24V585
+clutch | gearbox smell | 离合器压盘可能过热断裂 | The clutch pressure plate may overheat and break | 23V116
+crashfuel | | 撞车时车架上的螺柱可能刺破油箱 | In a crash, a stud on the frame may pierce the fuel tank | 23V191
+pumpfire | smell steering | 转向助力泵的线路可能过热起火，停着熄了火也可能 | The wiring of the power steering pump may overheat and cause a fire, even when parked and switched off | 26V363
+rim | vibration | 钢轮圈可能太薄，会开裂或脱落 | The steel wheels may be too thin and may crack or come off | 26V456
+brakeon | taillight | 没踩刹车时，刹车灯也可能亮 | The brake lights may come on without the pedal being pressed | 22V730 25V124
+bulbout | hazards taillight | 后转向灯坏了时，可能没有快闪提醒 | There may be no fast flashing to warn that a rear turn signal has failed | 23V848 25V094
+enginefire | smell enginenoise | 发动机损坏时，机油和燃油蒸气可能漏进发动机舱并起火 | If the engine fails, oil and fuel vapor may get into the engine bay and catch fire | 22V484 23V380 25V345
+batt12 | nostart battlight stall | 12 伏电瓶可能突然失效，或电量变低时车检测不到 | The 12-volt battery may fail suddenly, or the car may not notice that it is running low | 24V267 24V590 25V019 25V127 25V158
+neutral | weak shift | 车可能突然自己跳到空挡，失去动力 | The car may shift to neutral by itself and lose drive power | 24V330 25V133
+blue | headlight | 大灯可能透出不合规定的蓝光 | The headlights may show a blue light that the rules do not allow | 20V528
+v48 | | 48 伏电瓶和启动发电机之间的接头可能没装好 | The joint between the 48-volt battery and the starter-generator may be badly fitted | 20V761
+seatfire | smell | 前排电动座椅的电机可能过热起火，停着也可能 | The motor of a power front seat may overheat and catch fire, even when parked | 24V407 26V430
+trunk | | 后备箱里面的应急拉环可能打不开后备箱 | The release handle inside the trunk may not open it | 19V755
+autolock | doors | 车门可能不会自动上锁 | The doors may not lock by themselves as they should | 23V118
 
 # Only some versions of the model: zh | en | campaigns
-= 插电混动版 | plug-in hybrid only | 20V490 20V601 23V010 23V500 23V753 26V362 24V898 25V080 25V179 18V589
+= 插电混动版 | plug-in hybrid only | 20V490 20V601 23V010 23V500 23V753 26V362 24V898 25V080 25V179 18V589 22V865 22V768 23V303 23V787 25V741 24V111
 = 3.0 升柴油版 | 3.0-liter diesel only | 22V767 23V263
 = 柴油版 | diesel only | 24V797 26V083
 = 6.2 升 V8 | 6.2-liter V8 only | 25V274
@@ -116,10 +138,16 @@ maplight | domelight | 车内阅读灯可能关不掉 | The map lights may not s
 = Ram 1500 Classic | Ram 1500 Classic only | 24V754 23V799 26V756
 = 装了拖车线束 | with trailer wiring fitted only | 22V703 25V893 25V874
 = 加装轮椅设备的车 | cars converted for a wheelchair only | 25V876 25V877 26V296
-= 上次召回没修对的车 | cars repaired wrongly in an earlier recall only | 25V132 25V255 25V040
+= 上次召回没修对的车 | cars repaired wrongly in an earlier recall only | 25V132 25V255 25V040 24V590 25V127 25V158 25V095 25V124 25V094
 = 换过转向机的车 | cars with a replaced steering rack only | 23V704
 = Defender 90 | Defender 90 only | 21V499
 = Defender 130 | Defender 130 only | 23V137
 = 带熏黑尾灯 | with smoked rear lights only | 21V435
 = 17 英寸黑色加装轮圈 | with 17-inch black accessory wheels only | 23V485
 = 带滑雪袋 | with the ski bag only | 18V844
+= 手动挡 | manual transmission only | 23V116 23V641
+= 2.5 升混动版 | 2.5-liter hybrid only | 22V484 23V380 24V330 24V140
+= 上次召回没修对的混动版 | hybrids repaired wrongly in an earlier recall only | 25V345 25V133 25V123
+= 2.5 升涡轮发动机 | 2.5-liter turbo only | 21V524
+= 用钥匙启动的车 | cars started with a key only | 23V046 24V384
+= 旅行版 | station wagon only | 19V352

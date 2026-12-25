@@ -110,10 +110,12 @@
 
   // A code on the screen says more than any word. codes = the codes an answer covers.
   const CODE = /(?<![a-z0-9])e ?-?0?0?(3|6|7|8|9|10|11)(?![0-9])|(?<![a-z0-9])0?(1[0-4][0-9]|2[0-9]|3[0-4]|4[1-9]|17[89])(?![0-9])/i, SPEAKS = /代码|错误|报错|提示|故障码|显示|警告|\b(code|error|err|fault|warning|display|shows?)\b/i;
+  // Everything here is about an e-bike, so naming it says nothing about the problem.
+  const bare = q => { const r = q.replace(/(?:我的?|我家的?|这辆|那辆|这台)?(?:电动?(?:自行|单|助力)车|电单车)的?|\b(?:my |our |the |this |a |an )?(?:e-?bike|electric (?:bike|bicycle))(?:'s)?\b/gi, ' '); return r.trim().length > 1 ? r : q; };
   function search(question, part, list) {
     const r = risk(question); if (r) return { danger: true, ...r, hits: [] };
     const KB = list || api.KB, said = M.plain(question), c = CODE.exec(said), sure = c && (c[1] || SPEAKS.test(said) || said.trim() === c[2]) || /(?:显示|屏幕|says?|shows?|code)[^。.!?]{0,8}\bhot\b/i.test(said);
-    const e = sure && KB.find(x => x.id === 'ebcode'); return e ? { hits: [{ e, score: 99 }], ask: false } : base.search(calm(said), part, KB, PARTS);
+    const e = sure && KB.find(x => x.id === 'ebcode'); return e ? { hits: [{ e, score: 99 }], ask: false } : base.search(bare(calm(said)), part, KB, PARTS);
   }
   // Words that only this section uses.
   const OWN = /电动(?:自行|单|助力)车|助力|脚踏|踏板感应|快插头|\b(?:e-?bikes?|bikes?|bicycles?|pedal assist|pas|lectric|aventon|derailleur|hub motor)\b/i;

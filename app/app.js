@@ -328,6 +328,9 @@
     for (const c in PACKS) if (c !== st.cat && SEC.meet(st.cat, c, M.plain(st.q))) {
       const o = PACKS[c].api.search(st.q, null, PACKS[c].api.kbFor(''));
       const solid = o.hits.length && !o.loose, ours = mineOnly || r.like >= .45 && r.like >= (o.like || 0);   // said in almost these words about this section
+      // The question names a kind of thing with a section of its own and nothing of this one: whatever fits here by its words is not what was asked.
+      const theirs = SEC.get(c).own && !SEC.names(st.cat, M.plain(st.q)) && (o.hits.length ? o.hits : o.guess || []);
+      if (theirs && theirs.length) { st.alt = { cat: c, solid: !!solid, ids: theirs.slice(0, 3).map(h => h.e.id) }; r = { hits: [], hurt: r.hurt }; break; }
       // Both sections answer, but the other one fits far better (a headlight asked about in the coffee section).
       if (!open && solid && !ours && o.hits[0].score >= 2 * r.hits[0].score) { st.alt = { cat: c, solid: true, ids: o.hits.slice(0, 3).map(h => h.e.id) }; r = { hits: [] }; break; }
       const near = solid ? o.hits : o.guess && o.guess.length ? o.guess : o.hits, mine = (r.hits[0] || (r.guess || [])[0] || { score: 0 }).score;
@@ -568,9 +571,10 @@
   }
   // A check that ends in a tow says what it found, with the sources of that very question. Brakes, wheels and steering are named only where nothing more is known.
   const TOWWHY = { zh: '刹车磨光、车轮松动或转向有问题，都可能让车突然停不下来或转不了方向。', en: 'Worn-out brakes, a loose wheel or a steering fault can leave you unable to stop or steer. ' };
+  // maker = what the maker of the chosen model says about this danger, where the section has it (stop in its pack); otherwise the warning is the same for all.
   const warnBox = (cat, kind, found) => {
-    const own = PACKS[cat || st.cat].text[st.lang], w = k => own[k] ?? T[st.lang][k], al = w('alarm'), [head, text, from] = al && al[kind] || [w('danger'), w('dangert')], zh = st.lang === 'zh', first = found && found[st.lang].split(zh ? '。' : '. ')[0], links = found && found.src.length ? found.src : from && [from];
-    const body = text.replace(/\{[^}]*\}/, found ? zh ? '你这次查到的：' + first + '。' : 'What this check points to: ' + first + '. ' : TOWWHY[st.lang]);
+    const p = PACKS[cat || st.cat], maker = p.stop && p.stop(kind, p === PACKS[st.cat] ? mod() : null, li()), own = PACKS[cat || st.cat].text[st.lang], w = k => own[k] ?? T[st.lang][k], al = w('alarm'), [head, text, from] = al && al[kind] || [w('danger'), w('dangert')], zh = st.lang === 'zh', first = found && found[st.lang].split(zh ? '。' : '. ')[0], links = found && found.src.length ? found.src : maker ? maker.src : from && [from];
+    const body = text.replace(/\{[^}]*\}/, found ? zh ? '你这次查到的：' + first + '。' : 'What this check points to: ' + first + '. ' : TOWWHY[st.lang]) + (maker ? maker.say : '');
     return el('div', { className: 'warn', role: 'alert' }, el('h2', { textContent: head }), rows(G.cut(body).map(r => ({ ...r, kind: r.kind || 'care' }))), links ? el('p', {}, t('src') + (zh ? '：' : ': '), ...links.flatMap(([n, href], i) => [i ? ' · ' : null, el('a', { href, target: '_blank', rel: 'noopener', textContent: n })])) : null);
   };
 
