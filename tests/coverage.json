@@ -3,15 +3,15 @@
   "coffee": 19,
   "auto": 6,
   "pod": 9,
-  "car": 54,
-  "guided": 3747,
+  "car": 55,
+  "guided": 3807,
   "combos": {
-   "mixed": 1883,
-   "general": 1685,
-   "common": 8240,
-   "steps": 708,
+   "mixed": 1902,
+   "general": 1726,
+   "common": 8378,
+   "steps": 711,
    "model": 179,
-   "none": 1133
+   "none": 1146
   },
   "records": 378,
   "examples": 45
@@ -5499,6 +5499,220 @@
   "explorer/screen": "none",
   "explorer/range": "none",
   "explorer/hvinfo": "none",
+  "maverick/nostart": "mixed",
+  "maverick/jump": "steps",
+  "maverick/battlight": "general",
+  "maverick/mil": "mixed",
+  "maverick/oillight": "mixed",
+  "maverick/oilcheck": "common",
+  "maverick/overheat": "mixed",
+  "maverick/coolantlow": "common",
+  "maverick/tpms": "mixed",
+  "maverick/flat": "common",
+  "maverick/tread": "common",
+  "maverick/vibration": "mixed",
+  "maverick/pull": "mixed",
+  "maverick/brakenoise": "mixed",
+  "maverick/brakelight": "mixed",
+  "maverick/srs": "common",
+  "maverick/wipers": "steps",
+  "maverick/washer": "general",
+  "maverick/headlight": "general",
+  "maverick/taillight": "general",
+  "maverick/fuse": "common",
+  "maverick/key": "mixed",
+  "maverick/shift": "mixed",
+  "maverick/acwarm": "mixed",
+  "maverick/cabinfilter": "steps",
+  "maverick/foggy": "general",
+  "maverick/glare": "general",
+  "maverick/leaks": "mixed",
+  "maverick/enginenoise": "general",
+  "maverick/airfilter": "common",
+  "maverick/thirsty": "mixed",
+  "maverick/gascap": "common",
+  "maverick/hoodopen": "common",
+  "maverick/wrongfuel": "general",
+  "maverick/lockedin": "common",
+  "maverick/window": "mixed",
+  "maverick/doors": "general",
+  "maverick/heater": "general",
+  "maverick/drain": "general",
+  "maverick/weak": "general",
+  "maverick/gearbox": "general",
+  "maverick/slip": "mixed",
+  "maverick/chip": "common",
+  "maverick/wetfloor": "general",
+  "maverick/phone": "general",
+  "maverick/camera": "general",
+  "maverick/parkbrake": "mixed",
+  "maverick/nofuel": "common",
+  "maverick/bump": "general",
+  "maverick/alarm": "general",
+  "maverick/belt": "general",
+  "maverick/beltneck": "common",
+  "maverick/service": "common",
+  "maverick/wiperdead": "general",
+  "maverick/beep": "general",
+  "maverick/cruise": "general",
+  "maverick/assist": "general",
+  "maverick/mirror": "general",
+  "maverick/steering": "mixed",
+  "maverick/smell": "general",
+  "maverick/keyturn": "general",
+  "maverick/domelight": "general",
+  "maverick/alllights": "general",
+  "maverick/battclean": "common",
+  "maverick/brakerust": "common",
+  "maverick/garage": "general",
+  "maverick/mice": "common",
+  "maverick/paint": "common",
+  "maverick/startstop": "mixed",
+  "maverick/smog": "general",
+  "maverick/pumpclick": "general",
+  "maverick/wheellock": "common",
+  "maverick/gauges": "general",
+  "maverick/reardefrost": "general",
+  "maverick/seatheat": "general",
+  "maverick/squeak": "general",
+  "maverick/doorclose": "general",
+  "maverick/towcar": "common",
+  "maverick/windnoise": "general",
+  "maverick/remotestart": "general",
+  "maverick/hazards": "general",
+  "maverick/glovebox": "general",
+  "maverick/codes": "general",
+  "maverick/misfire": "common",
+  "maverick/lean": "common",
+  "maverick/rich": "common",
+  "maverick/catcode": "common",
+  "maverick/evap": "common",
+  "maverick/coldcode": "common",
+  "maverick/o2code": "common",
+  "maverick/camcode": "common",
+  "maverick/transcode": "common",
+  "maverick/quote": "common",
+  "maverick/due": "common",
+  "maverick/patch": "common",
+  "maverick/newtires": "common",
+  "maverick/sat": "common",
+  "maverick/usedcar": "common",
+  "maverick/recall": "common",
+  "maverick/catgone": "common",
+  "maverick/stall": "common",
+  "maverick/exhaustsmoke": "common",
+  "maverick/warmup": "common",
+  "maverick/floaty": "common",
+  "maverick/revgrind": "common",
+  "maverick/lens": "common",
+  "maverick/octane": "common",
+  "maverick/e15": "common",
+  "maverick/oilmuch": "common",
+  "maverick/turnnoise": "common",
+  "maverick/winter": "common",
+  "maverick/batage": "common",
+  "maverick/parkhit": "common",
+  "maverick/blownworth": "common",
+  "maverick/shieldrattle": "common",
+  "maverick/outwarranty": "common",
+  "maverick/snowstuck": "common",
+  "maverick/longpark": "common",
+  "maverick/oilwhich": "common",
+  "maverick/crash": "common",
+  "maverick/deer": "common",
+  "maverick/tiresize": "common",
+  "maverick/dealeronly": "common",
+  "maverick/lostkey": "common",
+  "maverick/childseat": "common",
+  "maverick/additive": "common",
+  "maverick/hail": "common",
+  "maverick/spillseat": "common",
+  "maverick/carbugs": "common",
+  "maverick/towedaway": "common",
+  "maverick/canttow": "common",
+  "maverick/roofmax": "common",
+  "maverick/rust": "common",
+  "maverick/washcar": "common",
+  "maverick/servicecontract": "common",
+  "maverick/wearlife": "common",
+  "maverick/watergas": "common",
+  "maverick/iceglass": "common",
+  "maverick/modes": "common",
+  "maverick/downhill": "common",
+  "maverick/rain": "common",
+  "maverick/sleepcar": "common",
+  "maverick/findshop": "common",
+  "maverick/cameback": "common",
+  "maverick/claim": "common",
+  "maverick/roadtrip": "common",
+  "maverick/wrongcool": "common",
+  "maverick/battswap": "common",
+  "maverick/lightgone": "common",
+  "maverick/drovebrake": "common",
+  "maverick/sap": "common",
+  "maverick/bumperoff": "common",
+  "maverick/oldcar": "common",
+  "maverick/donut": "common",
+  "maverick/seatstuck": "common",
+  "maverick/autohold": "common",
+  "maverick/rattle": "common",
+  "maverick/sellcar": "common",
+  "maverick/acshake": "common",
+  "maverick/startsort": "common",
+  "maverick/gpsmap": "common",
+  "maverick/smashed": "common",
+  "maverick/breakin": "common",
+  "maverick/dashcam": "common",
+  "maverick/savegas": "common",
+  "maverick/tint": "common",
+  "maverick/washbay": "common",
+  "maverick/highidle": "common",
+  "maverick/beamaim": "common",
+  "maverick/lugstuck": "common",
+  "maverick/curbrash": "common",
+  "maverick/pethair": "common",
+  "maverick/chains": "common",
+  "maverick/mirrorfell": "common",
+  "maverick/headliner": "common",
+  "maverick/totaled": "common",
+  "maverick/lampfog": "common",
+  "maverick/wheelbearing": "common",
+  "maverick/cvaxle": "common",
+  "maverick/headgasket": "common",
+  "maverick/drivebelt": "common",
+  "maverick/fuelpumpbad": "common",
+  "maverick/wipedata": "common",
+  "maverick/phonecharge": "common",
+  "maverick/radio": "common",
+  "maverick/recycle": "common",
+  "maverick/hotcabin": "common",
+  "maverick/drowsy": "common",
+  "maverick/plate": "common",
+  "maverick/leaseend": "common",
+  "maverick/dashsound": "common",
+  "maverick/diybrake": "common",
+  "maverick/diyoil": "common",
+  "maverick/nitrogen": "common",
+  "maverick/extinguisher": "common",
+  "maverick/laneoff": "common",
+  "maverick/isgoff": "common",
+  "maverick/shocks": "common",
+  "maverick/enginemount": "common",
+  "maverick/turbo": "common",
+  "maverick/diyplugs": "common",
+  "maverick/evlimit": "none",
+  "maverick/evrain": "none",
+  "maverick/evlife": "none",
+  "maverick/evbreakin": "none",
+  "maverick/evsmog": "none",
+  "maverick/evhome": "none",
+  "maverick/evplug": "none",
+  "maverick/evempty": "none",
+  "maverick/onepedal": "none",
+  "maverick/charging": "none",
+  "maverick/screen": "none",
+  "maverick/range": "none",
+  "maverick/hvinfo": "none",
   "nautilus/nostart": "mixed",
   "nautilus/jump": "steps",
   "nautilus/battlight": "mixed",
@@ -22871,6 +23085,366 @@
    "general": 4,
    "withPage": 1
   },
+  "maverick/nostart": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 0
+  },
+  "maverick/tpms": {
+   "questions": 9,
+   "reasons": 12,
+   "general": 1,
+   "withPage": 0
+  },
+  "maverick/mil": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 0
+  },
+  "maverick/overheat": {
+   "questions": 8,
+   "reasons": 17,
+   "general": 7,
+   "withPage": 0
+  },
+  "maverick/acwarm": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "maverick/key": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 0
+  },
+  "maverick/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 0
+  },
+  "maverick/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 0
+  },
+  "maverick/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 5,
+   "withPage": 0
+  },
+  "maverick/glare": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "maverick/thirsty": {
+   "questions": 9,
+   "reasons": 17,
+   "general": 10,
+   "withPage": 0
+  },
+  "maverick/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 0
+  },
+  "maverick/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 11,
+   "withPage": 0
+  },
+  "maverick/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 0
+  },
+  "maverick/steering": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 0
+  },
+  "maverick/weak": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "maverick/codes": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "maverick/gearbox": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "maverick/drain": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "maverick/heater": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "maverick/enginenoise": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "maverick/smell": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "maverick/alllights": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 3,
+   "withPage": 0
+  },
+  "maverick/headlight": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "maverick/taillight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "maverick/window": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 5,
+   "withPage": 0
+  },
+  "maverick/doors": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
+   "withPage": 0
+  },
+  "maverick/parkbrake": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 0
+  },
+  "maverick/shift": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 0
+  },
+  "maverick/wiperdead": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "maverick/washer": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "maverick/wetfloor": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "maverick/bump": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "maverick/beep": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "maverick/battlight": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "maverick/slip": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "maverick/foggy": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "maverick/phone": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "maverick/camera": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "maverick/alarm": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "maverick/belt": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "maverick/cruise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "maverick/assist": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "maverick/mirror": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "maverick/keyturn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "maverick/domelight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "maverick/garage": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "maverick/startstop": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 0
+  },
+  "maverick/smog": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "maverick/pumpclick": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "maverick/gauges": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "maverick/reardefrost": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "maverick/seatheat": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "maverick/squeak": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "maverick/doorclose": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "maverick/windnoise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "maverick/remotestart": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "maverick/hazards": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "maverick/glovebox": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "maverick/wrongfuel": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
   "nautilus/nostart": {
    "questions": 6,
    "reasons": 9,
@@ -36530,6 +37104,11 @@
    "tires": 4
   },
   "explorer": {
+   "start": 3,
+   "hybrid": 2,
+   "tires": 4
+  },
+  "maverick": {
    "start": 3,
    "hybrid": 2,
    "tires": 4

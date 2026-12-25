@@ -2277,6 +2277,57 @@
     "how": "online",
     "checked": "2026-12-25"
    }
+  },
+  "maverick": {
+   "oil": {
+    "value": "5W-30, 5.5 qt with filter",
+    "src": "mvspec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "lug": {
+    "value": "148 lb·ft (200 N·m)",
+    "src": "mvnuts",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "lugnote": {
+    "value": "Check them again within 100 miles.",
+    "src": "mvnuts",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "wait": {
+    "value": "about 10 minutes",
+    "src": "mvoil",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "key": {
+    "value": "CR2450 with push-button start, CR2032 with a key you turn",
+    "src": "mvkeyb",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "cool": {
+    "value": "Ford yellow prediluted coolant (WSS-M97B57-A2)",
+    "src": "mvcspec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "brake": {
+    "value": "DOT 4 LV",
+    "src": "mvbrake",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   }
   }
  },
  "coffee": {
