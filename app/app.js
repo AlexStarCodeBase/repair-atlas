@@ -330,7 +330,7 @@
       const solid = o.hits.length && !o.loose, ours = mineOnly || r.like >= .45 && r.like >= (o.like || 0);   // said in almost these words about this section
       // The question names a kind of thing with a section of its own and nothing of this one: whatever fits here by its words is not what was asked.
       const theirs = SEC.get(c).own && !SEC.names(st.cat, M.plain(st.q)) && (solid ? o.hits : o.guess || []);
-      if (theirs && theirs.length && r.hits.length) { st.alt = { cat: c, solid: !!solid, ids: theirs.slice(0, 3).map(h => h.e.id) }; r = { hits: [], hurt: r.hurt }; break; }
+      if (theirs && theirs.length) { st.alt = { cat: c, solid: !!solid, ids: theirs.slice(0, 3).map(h => h.e.id) }; r = { hits: [], hurt: r.hurt }; break; }
       // Both sections answer, but the other one fits far better (a headlight asked about in the coffee section).
       if (!open && solid && !ours && o.hits[0].score >= 2 * r.hits[0].score) { st.alt = { cat: c, solid: true, ids: o.hits.slice(0, 3).map(h => h.e.id) }; r = { hits: [] }; break; }
       const near = solid ? o.hits : o.guess && o.guess.length ? o.guess : o.hits, mine = (r.hits[0] || (r.guess || [])[0] || { score: 0 }).score;
