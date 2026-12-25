@@ -2423,6 +2423,50 @@
     "how": "online",
     "checked": "2026-12-25"
    }
+  },
+  "trax": {
+   "oil": {
+    "value": "5W-30 full synthetic meeting dexos1, 4.2 qt with filter",
+    "src": "trax",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "lug": {
+    "value": "100 lb·ft (140 N·m)",
+    "src": "trax",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "wait": {
+    "value": "at least 15 minutes",
+    "src": "trax",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "key": {
+    "value": "CR2032",
+    "src": "trax",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "cool": {
+    "value": "DEX-COOL coolant",
+    "src": "trax",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "brake": {
+    "value": "DOT 4",
+    "src": "trax",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   }
   }
  },
  "coffee": {
