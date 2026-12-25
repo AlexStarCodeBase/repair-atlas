@@ -512,14 +512,16 @@
     for (const [id, a, again] of walk(f, trail).trail) {
       const n = f.nodes[id], o = answer(n, a);
       // Answered in an earlier check already, which is where it is listed.
-      if (again) { if (o.length > 4 && o[4]) { out.maybe = o[4][L]; out.by = [(L ? n.en : n.zh)[0], o[1 + L]]; } continue; }
+      // Only looked at: the step tells the reader to clear or to fill something, and that did not happen. So the answer stands alone, without the step.
+      const line = [n.kind !== 'ask' && LOOKED.includes(a) ? '' : (L ? n.en : n.zh)[0], o[1 + L]];
+      if (again) { if (o.length > 4 && o[4]) { out.maybe = o[4][L]; out.by = line; } continue; }
       // Not done: it is listed as such, and what the earlier answers point to stays exactly as it was.
       if (undone(n, a)) { out.skipped.push((L ? n.en : n.zh)[0]); missed = true; if (o[4] && o[4][2] === 'until') out.until = o[4][L]; continue; }
       // Looked, but could not tell: that is not something that was seen, so it has a list of its own.
-      (n.kind !== 'ask' ? LOOKED.includes(a) ? out.seen : out.tried : a === 'unsure' && /不确定|不清|看不/.test(o[1]) ? out.unsure : out.seen).push([(L ? n.en : n.zh)[0], o[1 + L]]);
+      (n.kind !== 'ask' ? LOOKED.includes(a) ? out.seen : out.tried : a === 'unsure' && /不确定|不清|看不/.test(o[1]) ? out.unsure : out.seen).push(line);
       // by = the answer that the conclusion rests on, so that the reader and the technician can both check it.
       // One more try that did not help says nothing about a cause whose own step was left out, so that cause stands.
-      if (o.length > 4 && !(o[4] === null && n.kind === 'do' && out.maybe && missed)) { const open = o[4] && o[4][2] === 'all' && out.skipped.length; out.maybe = o[4] && !open ? o[4][L] : null; out.by = out.maybe ? [(L ? n.en : n.zh)[0], o[1 + L]] : null; missed = false; }
+      if (o.length > 4 && !(o[4] === null && n.kind === 'do' && out.maybe && missed)) { const open = o[4] && o[4][2] === 'all' && out.skipped.length; out.maybe = o[4] && !open ? o[4][L] : null; out.by = out.maybe ? line : null; missed = false; }
     }
     // open = the conclusion itself says that the cause was not found or not ruled out.
     const zh = out.maybe && walk(f, trail).trail.map(([id, a]) => answer(f.nodes[id], a)[4]).filter(m => m && m[L] === out.maybe).pop(); out.open = !zh || /^(还(不|没|分)|没(排除|有存下|发现))/.test(zh[0]); return out;

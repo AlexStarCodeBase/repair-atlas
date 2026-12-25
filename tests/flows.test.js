@@ -264,13 +264,18 @@ for (const { id } of COFFEE.SEMI.filter(m => F.flowOf(m.id, 'noheat'))) { const 
 for (const [k, f] of Object.entries(F.FLOWS)) for (const x of Object.values(f.nodes)) if (x.to.some(o => o[3] === 'solved')) { const o = F.unsolved(f, x), rest = x.to.filter(o => o[3] !== 'solved' && o[0] !== 'cannot' && !(x.kind === 'do' && F.LOOKED.includes(o[0]))); ok(!o || rest.length === 1 && (f.nodes[o[3]] || o[3] === 'hand'), k, 'an answer nobody gave', o); }
 // What was only looked at is not written down as done: "not blocked" is one answer and "cleared it, still not cold" another, and only the second stands under what was tried.
 for (const [k, f] of Object.entries(F.FLOWS)) for (const [id, x] of Object.entries(f.nodes)) if (x.kind === 'do') for (const o of x.to) {
-  ok(!/^(没有?断|没有?堵|滤芯干净|油够|气(都)?够|四个都够|没找到|没有冰)[^，]*，或|或(没有(外接设备|冰|别的)|找不到|想接着查|接着查|不想)/.test(o[1]) && !/^(Not blown|Not blocked|It was clean|Tires fine|Oil is fine), or/.test(o[2]), k, id, 'one answer for looking and for doing', o);
+  ok(!/^(保险丝|进气口|机油|镜子|轮胎)?(没有?断|没有?堵|没堵|没有结冰|滤芯干净|油够|气(都)?够|四个都够|没找到|没有冰)[^，]*，或|或(没有(外接设备|冰|别的)|找不到|想接着查|接着查|不想)/.test(o[1]) && !/^(Not blown|Not blocked|It was clean|The (fuse|openings|engine oil|filter|tires)[^,]*|Tires fine|Oil is fine), or/.test(o[2]), k, id, 'one answer for looking and for doing', o);
   if (F.LOOKED.includes(o[0])) ok(o[3] !== 'solved', k, id, 'fixed by looking', o);
 }
 for (const [m, id, node, seen, did] of [['camry', 'acwarm', 'front', 'asis', 'no'], ['modely', 'acwarm', 'front', 'asis', 'no'], ['f150', 'headlight', 'blown', 'asis', 'no'], ['crv', 'mirror', 'ice', 'asis', 'no'], ['camry', 'weak', 'air', 'asis', 'no'], ['camry', 'mil', 'cap', 'tight', 'loose']]) {
   const g = F.flowOf(m, id), one = { ...g, start: node }, a = F.facts(one, [[node, seen]], 0), b = F.facts(one, [[node, did]], 0), c = F.facts(one, [[node, 'cannot']], 0);
+  ok(a.seen[0][0] === '' && b.tried[0][0] === g.nodes[node].zh[0] && !/树叶|换同样|拧到/.test(JSON.stringify([a.seen, a.by])), m, id, 'the step nobody did is not in the record', JSON.stringify(a));
   ok(a.seen.length === 1 && !a.tried.length && !b.seen.length && b.tried.length === 1 && c.skipped.length === 1 && !c.tried.length && !c.seen.length, m, id, 'looked, done or left out', JSON.stringify([a, b, c]));
 }
+// A steering warning lets nobody drive on before red, a message to stop and "cannot tell" are ruled out (review of December 24), and each car names its own manual.
+for (const m of ['f150', 'explorer', 'nautilus', 'mache', 'civic', 'accord', 'accordh', 'crv', 'crvh', 'mdx', 'elantra', 'tucson', 'gv70', 'outback']) { const n = F.flowOf(m, 'steering').nodes.restart, o = k => n.to.find(x => x[0] === k);
+  ok(/红色/.test(o('stop')[1]) && /\bred\b/i.test(o('stop')[2]) && o('stop')[3] === 'tow' && /不是红色/.test(o('lit')[1]) && /not red/.test(o('lit')[2]) && o('unsure') && o('unsure')[3] === 'tow', m, 'steering: red or unclear means tow');
+  ok(n.why.length && n.why.every(w => w !== 'steer.lamp' && (w.id || w) !== 'steer.lamp'), m, 'steering: the restart step has its own page', JSON.stringify(n.why)); }
 // Left out, but still not safe to use: the page and the record keep saying so.
 for (const [id, node, re] of [['headlight', 'blown', /夜里/], ['taillight', 'stops', /不要上路/], ['leaks', 'amount', /不要开/]]) { const g = F.flowOf('camry', id), x = F.facts({ ...g, start: node }, [[node, 'skip']], 0); ok(re.test(x.until), id, 'what to be careful with after leaving it out', x.until); }
 // "Not sure" is not something that was seen.

@@ -6,7 +6,7 @@
     const NOTSURE = (zh, en) => ['unsure', zh, en];
     // The last step for something electric: its fuse, where the car has the steps for one, and otherwise the shop.
     const blown = (part, why, what, end) => act('fuse', 'fusesame', why, [`关掉车，查${what[0]}的保险丝。断了就换同样安培数的。`, '下面有步骤。换了又断，就不要再换。', `Switch the car off and check the ${what[1]} fuse. If it has blown, fit one with the same amp rating.`, 'The steps are below. If the new one blows too, stop there.'],
-      [to(yes('换了，好了', 'Replaced, and it works'), 'solved', '保险丝断了', 'a blown fuse'), to(asis('没断，没有换', 'Not blown, so nothing was changed'), end[0], end[1], end[2]), to(no('换了，还是不行', 'Replaced, still not working'), end[0], end[1], end[2])], { list: 'fuse' });
+      [to(yes('换了，好了', 'Replaced, and it works'), 'solved', '保险丝断了', 'a blown fuse'), to(asis('保险丝没断，没有换', 'The fuse was not blown, so nothing was changed'), end[0], end[1], end[2]), to(no('换了，还是不行', 'Replaced, still not working'), end[0], end[1], end[2])], { list: 'fuse' });
 
     const CARS = {
       slip: () => flow(['dash', '灯在这里亮', 'The light is here'], 'lamp', {
@@ -124,7 +124,7 @@
         glass: act('body', 'mirrorglass', 'mirr.glass', ['买同年份、同车型、带底座的镜片，取下旧的，把新的压到咔一声。', '戴手套和护目镜。原来能加热的，要买能加热的。', 'Buy the glass with its backing for your year and model, take the old one out and press the new one in until it clicks.', 'Wear gloves and eye protection. If yours was heated, buy a heated one.'],
           [to(yes('换好了', 'Replaced'), 'solved', '镜片裂了', 'cracked glass'), to(no('买了，装不上', 'It does not fit'), 'hand', '镜片要换。请维修店做', 'cracked glass. Have a shop replace it'), to(CANNOT(), 'hand')]),
         ice: act('body', 'mirrorice', 'mirr.ice', ['有冰就打开后窗除雾，等冰化开再调。', '很多车会同时加热后视镜。不要硬掰。', 'If there is ice, switch on the rear defroster and wait for it to melt before you adjust.', 'It also heats the mirrors on many cars. Do not force them.'],
-          [to(yes('能动了', 'It moves'), 'solved', '冻住了', 'ice'), to(asis('没有结冰', 'There was no ice'), 'select'), to(no('冰化了，还是不动', 'Thawed, still stuck'), 'select')]),
+          [to(yes('能动了', 'It moves'), 'solved', '冻住了', 'ice'), to(asis('镜子没有结冰', 'There was no ice on the mirror'), 'select'), to(no('冰化了，还是不动', 'Thawed, still stuck'), 'select')]),
         select: act('dash', 'mirrorswitch', 'mirr.select', ['先把选择钮拨到 L 或 R，再按方向。', '选择钮停在中间时，两面都不动。', 'Turn the selector to L or R first, then press a direction.', 'With the selector in the middle, neither one moves.'],
           [to(yes('能调了', 'It adjusts'), 'solved', '选择钮在中间', 'the selector sitting in the middle'), to(['one', '只有一面不动', 'Only one is dead'], 'hear'), to(['both', '两面都不动', 'Neither moves'], o.blown ? 'blown' : 'hand', o.blown ? undefined : '后视镜的保险丝或开关。请维修店检查', 'the mirror fuse or the switch. Have a shop check them')]),
         ...(o.blown ? { blown: blown('body', 'mirr.select', ['后视镜', 'mirror'], ['hand', '后视镜的开关或接线', 'the mirror switch or its wiring']) } : {}),
@@ -224,7 +224,7 @@
         on: act('dash', 'rearbtn', 'wires.on', ['启动车，按带方框和三条波浪线的按键，等 5 到 10 分钟，看后窗。', '按键的灯要亮。约 20 分钟后自动关，是正常的。', 'Start the car, press the button with a box and three wavy lines, wait 5 to 10 minutes and look at the rear glass.', 'The button should light up. Switching off after about 20 minutes is normal.'],
           [to(yes('变清楚了', 'It clears'), 'solved', '只是要等一会儿', 'nothing but time. It takes a few minutes'), to(['line', '只有一两条不化雾', 'Only a line or two stay misty'], 'line'), to(['none', '整面都不热', 'None of it warms up'], 'tabs')]),
         line: act('body', 'rearpaint', 'wires.line', ['找到断开的那一小段，关掉除雾，用后窗除雾线修复剂补上。', '擦净，两边贴胶带，等干透再开。以后不要用刮刀刮里面。', 'Find the small break, switch the defroster off and mend it with a rear defroster repair kit.', 'Clean it, mask both sides and let it dry fully. Never scrape the inside.'],
-          [to(yes('那条线好了', 'That line works'), 'solved', '那条线断了一小段', 'a small break in that line'), to(asis('没找到断的地方', 'I found no break'), 'hand', '那条除雾线可能断了，请人检查', 'a possible break in that line, which someone should check'), to(no('补好了，还是不热', 'Repaired, still cold'), 'hand', '那条除雾线断了', 'a break in that line')]),
+          [to(yes('那条线好了', 'That line works'), 'solved', '那条线断了一小段', 'a small break in that line'), to(asis('没找到断的地方', 'I found no break in the line'), 'hand', '那条除雾线可能断了，请人检查', 'a possible break in that line, which someone should check'), to(no('补好了，还是不热', 'Repaired, still cold'), 'hand', '那条除雾线断了', 'a break in that line')]),
         tabs: ask('body', 'rearbreak', 'wires.tab', ['后窗两侧的接头，有没有掉下来？', '只看，不要拉线。', 'Has a connector come off at either side of the rear glass?', 'Only look. Do not pull on the wires.'],
           [to(yes('掉了', 'Yes'), 'hand', '接头掉了，整面都没有电。请维修店重新接上', 'a connector that came off, so none of the glass gets power. Have a shop refit it'), to(no('都在', 'No, both are on'), o.blown ? 'blown' : 'hand', o.blown ? undefined : '后窗除雾的保险丝、开关或继电器', 'the defroster fuse, switch or relay'), to(DUNNO, o.blown ? 'blown' : 'hand')]),
         ...(o.blown ? { blown: blown('body', 'wires.fuse', ['后窗除雾', 'rear defroster'], ['hand', '开关或继电器。告诉维修店按键的灯亮不亮', 'the switch or the relay. Tell the shop whether the button lights up']) } : {})
