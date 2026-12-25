@@ -14,6 +14,9 @@
     ['coffee', 'ecam35075', 'dinamica(?! plus)|ecam ?350 ?75( ?[a-z]{1,3})?'], ['coffee', 'e8', 'jura e8|优瑞 ?e8'], ['coffee', 'magentaplus', 'magenta plus'],
     ['coffee', 'kminiplus', 'k ?mini plus'], ['coffee', 'kmini', 'k ?mini'], ['coffee', 'kslim', 'k ?slim'], ['coffee', 'kselect', 'k ?select'], ['coffee', 'kelite', 'k ?elite'],
     ['coffee', 'ksupremeplus', 'k ?supreme plus'], ['coffee', 'vertuoplus', 'vertuo ?plus|bnv ?220[a-z]{0,3}'], ['coffee', 'vertuonext', 'vertuo ?next|bnv ?520[a-z]{0,3}'], ['coffee', 'essenzamini', 'essenza mini|en ?85[a-z]{0,2}'],
+    ['ebike', 'xp3', '(?:lectric ?)?xp ?3(?: ?0)?(?! ?(?:amp|v|gen))(?: ?(?:step ?thr(?:u|ough)|long range))?'], ['ebike', 'level2', 'aventon level ?2|level ?2 (?:step ?through|step ?thru|commuter|e ?bike)'], ['ebike', 'level3', 'aventon level ?3|level ?3 (?:step ?through|step ?thru|commuter|e ?bike)'],
+    ['ebike', 'aventure2', '(?:aventon ?)?aventure ?2(?: step ?thr(?:u|ough))?'], ['ebike', 'aventure3', '(?:aventon ?)?aventure ?3(?: step ?thr(?:u|ough))?'],
+    ['ebike', 'xp4', '(?:lectric ?)?xp ?4(?: ?0)?(?: ?(?:750|500|standard|long range))?'],
     ['printer', 'a1mini', 'a1 ?mini'], ['printer', 'p1s', '(?:bambu ?(?:lab )?|拓竹 ?)?p1s'], ['printer', 'centauricarbon', 'centauri carbon(?! 2)'], ['printer', 'a1', '(?:bambu ?(?:lab )?|拓竹 ?)a1'],
     ['car', 'camryh', 'camry (hybrid|hev)|凯美瑞 ?(混动|双擎)|(混动|双擎)版? ?(凯美瑞|camry)'], ['car', 'accordh', 'accord (hybrid|hev)|雅阁 ?(混动|锐 ?混动)|混动版? ?(雅阁|accord)'], ['car', 'crvh', 'cr ?v (e:? ?hev|hybrid)|cr ?v ?(混动|双擎|锐 ?混动)|混动版?的? ?cr ?v'],
     ['car', 'camry camryh', 'camry|凯美瑞'], ['car', 'accord accordh', '(?<!own )accord|雅阁'], ['car', 'crv crvh', 'cr ?v'], ['car', 'prius', 'prius(?! (prime|c|v)\\b)|普锐斯'],
@@ -42,12 +45,15 @@
   // Printers that are not covered. Their layout, error codes and temperatures differ from the four that are.
   const PRINTERS = [['centauri carbon 2(?: combo)?', 'Elegoo Centauri Carbon 2'], ['elegoo centauri(?! carbon)', 'Elegoo Centauri'], ['p1p', 'Bambu Lab P1P'], ['p2s', 'Bambu Lab P2S'], ['bambu ?(?:lab )?x1(?: carbon|c|e)?|x1 carbon|x1c', 'Bambu Lab X1'], ['h2d|h2s', 'Bambu Lab H2'], ['ender ?[35][a-z0-9]{0,3}', 'Creality Ender'], ['creality k[12][a-z]?', 'Creality K series'],
     ['prusa(?: mk ?\\d\\w*| mini| core one)?', 'Prusa'], ['anycubic(?: \\w+)?', 'Anycubic'], ['neptune ?[34]', 'Elegoo Neptune']].map(([re, full]) => [new RegExp('(?<![a-z0-9])(?:' + re + ')(?![a-z0-9])', 'g'), full]);
+  // E-bikes that are not covered. Their codes, charging ports and brakes differ, and a few have recalls of their own.
+  const BIKES = [['(?:lectric ?)?xp ?2(?: ?0)?(?! ?(?:amp|v|gen))|lectric xp lite(?: ?2)?|xp lite', 'Lectric XP 2.0 or Lite'], ['lectric (?:one|xpress|xpeak|xpedition)|xpedition|xpeak', 'Lectric'], ['(?:aventon ?)?(?:aventure(?! ?[23](?![0-9]))(?: ?[1m])?|level ?[14] (?:step ?through|commuter)|pace ?(?:350|500|3|4)|soltera(?: ?2)?|sinch(?: ?2)?|abound|ramblas)|aventon(?! (?:level|aventure) ?[23](?![0-9]))(?: (?:level|pace|current)(?: ?\\d+)?)?', 'Aventon'],
+    ['rad ?(?:runner|rover|wagon|expand|city|mission|kick)[a-z]*(?: ?(?:plus|\\d))?|rad power', 'Rad Power Bikes'], ['velotric(?: \\w+)?', 'Velotric'], ['super ?73', 'Super73'], ['ride1up(?: \\w+)?', 'Ride1Up'], ['himiway', 'Himiway'], ['heybike', 'Heybike'], ['engwe', 'Engwe'], ['juiced', 'Juiced'], ['(?:specialized )?turbo (?:vado|como|levo)', 'Specialized Turbo']].map(([re, full]) => [new RegExp('(?<![a-z0-9])(?:' + re + ')(?![a-z0-9])', 'g'), full]);
   // Other models people ask about under a Chinese name, or by a name that match.js does not know.
   const ELSE = [['汉兰达', 'Toyota Highlander'], ['塞纳', 'Toyota Sienna'], ['坦途', 'Toyota Tundra'], ['红杉', 'Toyota Sequoia'], ['奥德赛', 'Honda Odyssey'], ['飞度', 'Honda Fit'], ['天籁', 'Nissan Altima'], ['索纳塔', 'Hyundai Sonata'], ['角斗士', 'Jeep Gladiator'], ['帕萨特', 'Volkswagen Passat'], ['捷达', 'Volkswagen Jetta'], ['野马(?! ?mach)', 'Ford Mustang'],
     ['macan', 'Porsche Macan'], ['id ?4', 'Volkswagen ID.4'], ['nissan leaf', 'Nissan Leaf'], ['bolt (?:ev|euv)', 'Chevrolet Bolt'], ['breville oracle|oracle (?:touch|jet)', 'Breville Oracle'], ['infuser|bes ?840[a-z]{0,6}', 'Breville Infuser']].map(([re, full]) => [new RegExp('(?<![a-z0-9])(?:' + re + ')(?![a-z0-9])', 'g'), full]);
   const flat = q => ' ' + String(q || '').toLowerCase().replace(/[-‐-―_.]+/g, ' ').replace(/ +/g, ' ') + ' ';
   // The model a question names that is not covered, or null.
-  const missing = q => { const s = flat(q), hit = [...KIN, ...ELSE, ...PRINTERS].find(([re]) => s.search(re) >= 0); return hit ? hit[1] : null; };
+  const missing = q => { const s = flat(q), hit = [...KIN, ...ELSE, ...PRINTERS, ...BIKES].find(([re]) => s.search(re) >= 0); return hit ? hit[1] : null; };
   function find(q) {
     let s = flat(q); const out = [];
     for (const [re] of KIN) s = s.replace(re, ' | ');

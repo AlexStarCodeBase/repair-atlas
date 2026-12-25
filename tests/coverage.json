@@ -5,14 +5,15 @@
   "pod": 9,
   "car": 60,
   "printer": 4,
-  "guided": 4155,
+  "ebike": 6,
+  "guided": 4203,
   "combos": {
-   "mixed": 2026,
-   "general": 1923,
-   "common": 9068,
-   "steps": 741,
-   "model": 206,
-   "none": 1216
+   "mixed": 2056,
+   "general": 1925,
+   "common": 9074,
+   "steps": 791,
+   "model": 222,
+   "none": 1220
   },
   "records": 378,
   "examples": 45
@@ -15197,7 +15198,115 @@
   "centauricarbon/dry3d": "common",
   "centauricarbon/codes3d": "steps",
   "centauricarbon/recall3d": "none",
-  "centauricarbon/care3d": "none"
+  "centauricarbon/care3d": "none",
+  "xp3/ebdead": "model",
+  "xp3/ebnomotor": "mixed",
+  "xp3/ebcode": "model",
+  "xp3/ebcharge": "model",
+  "xp3/ebrange": "mixed",
+  "xp3/ebnoise": "mixed",
+  "xp3/ebsoft": "mixed",
+  "xp3/ebcut": "mixed",
+  "xp3/ebspeed": "steps",
+  "xp3/ebflat": "steps",
+  "xp3/ebwet": "steps",
+  "xp3/ebstore": "steps",
+  "xp3/ebcharger": "steps",
+  "xp3/ebgears": "steps",
+  "xp3/ebrecall": "common",
+  "xp3/ebout": "steps",
+  "xp3/ebcare": "steps",
+  "xp3/ebunlock": "none",
+  "xp4/ebdead": "model",
+  "xp4/ebnomotor": "mixed",
+  "xp4/ebcode": "model",
+  "xp4/ebcharge": "model",
+  "xp4/ebrange": "mixed",
+  "xp4/ebnoise": "model",
+  "xp4/ebsoft": "model",
+  "xp4/ebcut": "mixed",
+  "xp4/ebspeed": "steps",
+  "xp4/ebflat": "steps",
+  "xp4/ebwet": "steps",
+  "xp4/ebstore": "steps",
+  "xp4/ebcharger": "steps",
+  "xp4/ebgears": "steps",
+  "xp4/ebrecall": "common",
+  "xp4/ebout": "steps",
+  "xp4/ebcare": "steps",
+  "xp4/ebunlock": "none",
+  "level2/ebdead": "mixed",
+  "level2/ebnomotor": "mixed",
+  "level2/ebcode": "model",
+  "level2/ebcharge": "mixed",
+  "level2/ebrange": "mixed",
+  "level2/ebnoise": "mixed",
+  "level2/ebsoft": "mixed",
+  "level2/ebcut": "mixed",
+  "level2/ebspeed": "steps",
+  "level2/ebflat": "steps",
+  "level2/ebwet": "steps",
+  "level2/ebstore": "steps",
+  "level2/ebcharger": "steps",
+  "level2/ebgears": "steps",
+  "level2/ebrecall": "common",
+  "level2/ebout": "steps",
+  "level2/ebcare": "steps",
+  "level2/ebunlock": "none",
+  "level3/ebdead": "mixed",
+  "level3/ebnomotor": "mixed",
+  "level3/ebcode": "model",
+  "level3/ebcharge": "mixed",
+  "level3/ebrange": "mixed",
+  "level3/ebnoise": "mixed",
+  "level3/ebsoft": "mixed",
+  "level3/ebcut": "model",
+  "level3/ebspeed": "steps",
+  "level3/ebflat": "steps",
+  "level3/ebwet": "steps",
+  "level3/ebstore": "steps",
+  "level3/ebcharger": "steps",
+  "level3/ebgears": "steps",
+  "level3/ebrecall": "common",
+  "level3/ebout": "steps",
+  "level3/ebcare": "steps",
+  "level3/ebunlock": "steps",
+  "aventure2/ebdead": "model",
+  "aventure2/ebnomotor": "mixed",
+  "aventure2/ebcode": "model",
+  "aventure2/ebcharge": "model",
+  "aventure2/ebrange": "mixed",
+  "aventure2/ebnoise": "mixed",
+  "aventure2/ebsoft": "general",
+  "aventure2/ebcut": "mixed",
+  "aventure2/ebspeed": "steps",
+  "aventure2/ebflat": "steps",
+  "aventure2/ebwet": "steps",
+  "aventure2/ebstore": "steps",
+  "aventure2/ebcharger": "steps",
+  "aventure2/ebgears": "steps",
+  "aventure2/ebrecall": "common",
+  "aventure2/ebout": "steps",
+  "aventure2/ebcare": "steps",
+  "aventure2/ebunlock": "none",
+  "aventure3/ebdead": "mixed",
+  "aventure3/ebnomotor": "mixed",
+  "aventure3/ebcode": "model",
+  "aventure3/ebcharge": "mixed",
+  "aventure3/ebrange": "mixed",
+  "aventure3/ebnoise": "mixed",
+  "aventure3/ebsoft": "general",
+  "aventure3/ebcut": "model",
+  "aventure3/ebspeed": "steps",
+  "aventure3/ebflat": "steps",
+  "aventure3/ebwet": "steps",
+  "aventure3/ebstore": "steps",
+  "aventure3/ebcharger": "steps",
+  "aventure3/ebgears": "steps",
+  "aventure3/ebrecall": "common",
+  "aventure3/ebout": "steps",
+  "aventure3/ebcare": "steps",
+  "aventure3/ebunlock": "steps"
  },
  "guided": {
   "bes450/nopower": {
@@ -40129,6 +40238,294 @@
    "reasons": 6,
    "general": 2,
    "withPage": 0
+  },
+  "xp3/ebdead": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 5
+  },
+  "xp3/ebnomotor": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 6
+  },
+  "xp3/ebcode": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 7
+  },
+  "xp3/ebcharge": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 6
+  },
+  "xp3/ebrange": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 4,
+   "withPage": 2
+  },
+  "xp3/ebnoise": {
+   "questions": 9,
+   "reasons": 10,
+   "general": 1,
+   "withPage": 5
+  },
+  "xp3/ebsoft": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 5
+  },
+  "xp3/ebcut": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 4
+  },
+  "xp4/ebdead": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 5
+  },
+  "xp4/ebnomotor": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 6
+  },
+  "xp4/ebcode": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 7
+  },
+  "xp4/ebcharge": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 6
+  },
+  "xp4/ebrange": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 3,
+   "withPage": 3
+  },
+  "xp4/ebnoise": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 0,
+   "withPage": 4
+  },
+  "xp4/ebsoft": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 3
+  },
+  "xp4/ebcut": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 4
+  },
+  "level2/ebdead": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 3
+  },
+  "level2/ebnomotor": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 3,
+   "withPage": 2
+  },
+  "level2/ebcode": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 0,
+   "withPage": 1
+  },
+  "level2/ebcharge": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 3
+  },
+  "level2/ebrange": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
+  "level2/ebnoise": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 1
+  },
+  "level2/ebsoft": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 1
+  },
+  "level2/ebcut": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 1
+  },
+  "level3/ebdead": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 4
+  },
+  "level3/ebnomotor": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 3
+  },
+  "level3/ebcode": {
+   "questions": 14,
+   "reasons": 14,
+   "general": 0,
+   "withPage": 7
+  },
+  "level3/ebcharge": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 3
+  },
+  "level3/ebrange": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
+  "level3/ebnoise": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 1
+  },
+  "level3/ebsoft": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 1
+  },
+  "level3/ebcut": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 4
+  },
+  "aventure2/ebdead": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 4
+  },
+  "aventure2/ebnomotor": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 3,
+   "withPage": 3
+  },
+  "aventure2/ebcode": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 0,
+   "withPage": 2
+  },
+  "aventure2/ebcharge": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 4
+  },
+  "aventure2/ebrange": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 6
+  },
+  "aventure2/ebnoise": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 1
+  },
+  "aventure2/ebsoft": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 3,
+   "withPage": 0
+  },
+  "aventure2/ebcut": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 3
+  },
+  "aventure3/ebdead": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 3
+  },
+  "aventure3/ebnomotor": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 3
+  },
+  "aventure3/ebcode": {
+   "questions": 14,
+   "reasons": 14,
+   "general": 0,
+   "withPage": 6
+  },
+  "aventure3/ebcharge": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 3
+  },
+  "aventure3/ebrange": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
+  "aventure3/ebnoise": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
+  "aventure3/ebsoft": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 3,
+   "withPage": 0
+  },
+  "aventure3/ebcut": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 3
   }
  },
  "demos": {
@@ -40549,6 +40946,30 @@
   "centauricarbon": {
    "print": 11,
    "heat": 3
+  },
+  "xp3": {
+   "ride": 9,
+   "charge": 3
+  },
+  "xp4": {
+   "ride": 9,
+   "charge": 3
+  },
+  "level2": {
+   "ride": 9,
+   "charge": 3
+  },
+  "level3": {
+   "ride": 9,
+   "charge": 3
+  },
+  "aventure2": {
+   "ride": 9,
+   "charge": 3
+  },
+  "aventure3": {
+   "ride": 9,
+   "charge": 3
   }
  },
  "noPicture": [],

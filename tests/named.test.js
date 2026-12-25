@@ -1,10 +1,10 @@
 // Which model a question names: every model is found by its own name, everyday questions name none, and a close relative that is not covered is not
 // taken for the one that is. Also the wording that must not cross between kinds of machine.
-const N = require('../app/named.js'), A = require('../app/pod-models.js'), C = require('../app/cars-models.js'), L = require('../app/looks.js'), PR = require('../app/printer-models.js');
+const N = require('../app/named.js'), A = require('../app/pod-models.js'), C = require('../app/cars-models.js'), L = require('../app/looks.js'), PR = require('../app/printer-models.js'), EB = require('../app/ebike-models.js');
 require('../app/auto-pics.js'); require('../app/pod-pics.js');
 let n = 0, bad = 0; const ok = (v, ...m) => { n++; if (!v) { bad++; console.log('FAIL', ...m); } }, ids = q => N.find(q).map(x => x.id).join(' ');
-for (const [cat, api] of [['coffee', A], ['car', C], ['printer', PR]]) for (const m of api.MODELS) { const r = N.find('my ' + m.full + ' has a problem'); ok(r.some(x => x.id === m.id && x.cat === cat) && r.length <= 2, m.id, 'is not found by its own name', JSON.stringify(r)); }
-for (const [, list] of N.NAMES) for (const id of list) ok(A.modelOf(id) || C.modelOf(id) || PR.modelOf(id), id, 'is not a model');
+for (const [cat, api] of [['coffee', A], ['car', C], ['printer', PR], ['ebike', EB]]) for (const m of api.MODELS) { const r = N.find('my ' + m.full + ' has a problem'); ok(r.some(x => x.id === m.id && x.cat === cat) && r.length <= 2, m.id, 'is not found by its own name', JSON.stringify(r)); }
+for (const [, list] of N.NAMES) for (const id of list) ok(A.modelOf(id) || C.modelOf(id) || PR.modelOf(id) || EB.modelOf(id), id, 'is not a model');
 for (const [q, want] of [['my Prius won\'t start', 'prius'], ['普锐斯打不着火', 'prius'], ['Camry AC not cold', 'camry camryh'], ['Camry Hybrid AC not cold', 'camryh'], ['f150 no crank', 'f150'], ['K-Mini Plus leaks', 'kminiplus'], ['kmini leaks', 'kmini'], ['bambino plus steam', 'bes500'], ['Jura E8 no foam', 'e8'], ['Ioniq 5 won\'t charge', 'ioniq5'], ['mach-e range', 'mache'], ['飞利浦3200不出咖啡', 'ep3241'],
   // not covered, or an ordinary word
   ['Prius Prime won\'t charge', ''], ['Ioniq 5 N brakes', ''], ['Dinamica Plus no coffee', ''], ['F-150 Lightning won\'t charge', ''], ['Corolla Cross noise', ''], ['error E8 on the screen', ''], ['ready to go but no water', ''], ['it stops of its own accord', ''], ['make a mini cup', ''], ['ram the tamper down', ''], ['tried it x3', '']]) ok(ids(q) === want, JSON.stringify(q), 'names', JSON.stringify(ids(q)), 'not', JSON.stringify(want));
@@ -18,5 +18,5 @@ for (const kind of ['pod', 'bean']) ok(!L.words('coffee', 'Read the message on t
 // A close relative that is not covered is never taken for the one that is, least of all a hybrid for a gasoline car.
 for (const [q, want] of [['tucson hybrid no heat', 'Tucson Hybrid'], ['混动途胜打不着', 'Tucson Hybrid'], ['2024 Grand Cherokee 4xe', '4xe'], ['my F-150 Lightning will not charge', 'Lightning'], ['RAV4 混动', 'RAV4 Hybrid'], ['silverado 2500hd', 'HD'], ['ioniq 5 n', 'Ioniq 5 N'], ['prius prime', 'Prime'], ['xc60 recharge', 'XC60'], ['barista express impress', 'Impress'], ['汉兰达打不着', 'Highlander'], ['rx 350h', 'Hybrid']]) ok((N.missing(q) || '').includes(want) && !N.find(q).length, 'taken for a covered model', q, [N.missing(q), N.find(q)]);
 for (const [q, id] of [['混动版的 CR-V', 'crvh'], ['camry hybrid', 'camryh'], ['prius hybrid battery', 'prius'], ['BES870XL leaks', 'bes870'], ['ECAM350.75.SI', 'ecam35075'], ['ec685m', 'ec685'], ['ioniq 5 not charging', 'ioniq5'], ['elantra no start', 'elantra'], ['audi q5 engine', 'q5'], ['silverado 1500', 'silverado']]) ok(!N.missing(q) && N.find(q).map(x => x.id).join() === id, 'its own model', q, [N.missing(q), N.find(q)]);
-for (const m of [...C.MODELS, ...A.MODELS, ...PR.MODELS]) ok(!N.missing(m.full), 'a covered model is called missing', m.full);
+for (const m of [...C.MODELS, ...A.MODELS, ...PR.MODELS, ...EB.MODELS]) ok(!N.missing(m.full), 'a covered model is called missing', m.full);
 console.log(n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);

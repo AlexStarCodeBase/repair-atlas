@@ -6,7 +6,7 @@ Three things are fixed: how a page is laid out, what an answer contains, and wha
 
 | Place | What it answers | Address |
 |---|---|---|
-| Section | What kind of thing is broken? | `#coffee`, `#cars`, `#printers` |
+| Section | What kind of thing is broken? | `#coffee`, `#cars`, `#printers`, `#ebikes` |
 | Model | Which one is it, and what does it look like inside? | `#cars/camry` |
 | Problem | What do I check, in which order? | `#cars/camry/nostart` |
 
@@ -92,6 +92,8 @@ A section is a new kind of thing, such as the 3D printers. It brings files of it
 7. **Search**: names and names we do not cover in `named.js`, everyday sentences in `says.js`, and `tools/learn.js`. The search has to work without the small model (`hear.js`), which is trained later: until then `fitting` in `match.js` returns null for the new section. The sentences that measure it are never taught.
 8. **Page**: the scripts and the button in `index.html`, and the files in `SPARE`. On a phone the sections have a row of their own that slides sideways.
 9. **Tests**: `tests/printer.test.js`, its groups in `tests/browser/run.js` and `answers.js`, and `tools/coverage.js`. `tests/printer.test.js` also loads the section and asks the older ones the same questions again: nothing may change there.
+
+The e-bikes (`ebike-*.js`) show the one thing the printers did not need: a section that shares its words with an older one. A bike has brakes, tires and a throttle too, so `sections.js` lists under `over` the words that still mean a car while a bike is named or open. A model may also carry `site`, a pattern for the maker's pages about it, so that the label under an answer tells its own pages from those of its sister models.
 
 Warranty terms go in `decide.js`. `tools/replay.js` only knows coffee machines and cars. What the maker recalls goes into an answer of its own with its government page, as for the A1.
 
