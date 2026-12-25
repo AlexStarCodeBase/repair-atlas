@@ -112,7 +112,7 @@ const years = {}, flag = {};
   if (weekly) {
     const all = CARS.flatMap(([id]) => out[id].map(x => [id, x])), was = new Set(CARS.flatMap(([id]) => had.all(id).map(r => id + r.no + r.years))), fresh = all.filter(([id, x]) => !was.has(id + x.split(':')[0] + x.split(':')[1]));
     console.log(`NHTSA recall file of ${date}, compared with ${had.DATE}.\n\n${fresh.length ? '**New or changed:**\n' + fresh.map(([id, x]) => `- ${id} ${x.replace(':', ', model years ')}`).join('\n') : 'The list is the same. Only the date is newer.'}\n`);
-    if (lost.size) console.log(`**To read and give a topic in tools/recall-topics.txt.** Until then the page lists them as "new", under no problem:\n${[...lost].map(c => `- ${c}: ${String(said[c]).replace(/[<>@\`]/g, ' ').slice(0, 1200)}`).join('\n')}\n`);
+    if (lost.size) console.log(`**To read and give a topic in tools/recall-topics.txt.** Until then the page lists them as "new", under no problem:\n${[...lost].map(c => `- ${c}: ${String(said[c]).replace(/[<>@\`]/g, ' ').slice(0, 2500)}`).join('\n')}\n`);
   }
   console.log(`${camps.length} recalls, ${Object.values(out).reduce((n, v) => n + v.length, 0)} lines for ${CARS.length} models`);
   for (const c of Object.keys(topic)) if (!used.has(c)) console.log('not used any more:', c);
