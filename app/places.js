@@ -12,7 +12,7 @@
     civic: { battery: ['L', 0, 'cvhood'], fuse: ['L', 0, 'cvfuse', ...DASH], washer: ['R', 0, 'cvhood'], fuel: ['L', 0, 'cvgas'] }, accord: { battery: ['L', 0, 'achood'], fuse: ['L', 0, 'acfuse', ...DASH], washer: ['R', 0, 'achood'], fuel: ['L', 0, 'acgas'] },
     crv: { battery: ['L', 0, 'hhood'], fuse: ['L', 0, 'hfuse', ...DASH], washer: ['R', 0, 'hhood'], fuel: ['L', 0, 'hgas'] }, crvh: { battery: ['L', 0, 'chhood'], fuse: ['L', 0, 'chfuse', ...DASH], washer: ['R', 0, 'chhood'], fuel: ['L', 0, 'chgas'] },
     sportage: { battery: ['L', 0, 'khood'], fuse: ['L', 0, 'khood', ...KIA], washer: ['R', 0, 'khood'], fuel: ['L', 0, 'kout'] }, 
-    telluride: { battery: ['L', 0, 'tubay'], fuse: ['L', 0, 'tubay', ...KIA], washer: ['R', 0, 'tubay'], fuel: ['L', 0, 'tuout'] }, maverick: {}, 
+    telluride: { battery: ['L', 0, 'tubay'], fuse: ['L', 0, 'tubay', ...KIA], washer: ['R', 0, 'tubay'], fuel: ['L', 0, 'tuout'] }, wrangler: { battery: ['R', 0, 'wrbatt'], fuel: ['L', 0, 'wrfuel'] }, maverick: {}, 
     santafe: { battery: ['L', 0, 'sfbay'], fuse: ['L', 0, 'sfbay', ...KIA], washer: ['R', 0, 'sfbay'], fuel: ['L', 0, 'sfout'] },
     xc60: { battery: ['cargo', 0, 'vocell', '引擎盖下还有一个小的辅助电瓶，不是启动用的。', 'The small one under the hood is a support battery, not the one that starts the engine.'], fuse: ['hood', 0, 'vobox', '另外还有两个：手套箱下面，后备箱右侧。', 'There are two more: below the glove box and on the right side of the cargo area.'] },
     f150: { battery: ['R', 506], fuse: ['R', 506], washer: ['R', 506] }, silverado: { battery: ['R', 344], fuse: ['R', 344], washer: ['L', 344] }, sierra: { battery: ['R', 347], fuse: ['R', 347], washer: ['L', 347] },
@@ -48,7 +48,7 @@
     outback: ['R', 479], forester: ['R', 461], countryman: ['C', 280], sportage: ['L', 0, 'khood']
   , telluride: ['L', 0, 'tubay'], santafe: ['L', 0, 'sfbay']};
   const CABIN = {
-    f150: ['glove', 198], ram1500: ['glove', 353], explorer: ['glove', 140], maverick: ['glove', 0, 'mvcabin'], nautilus: ['glove', 147], mache: ['glove', 129], prologue: ['glove', 149], qx60: ['glove', 544], grandcherokee: ['glove', 335], durango: ['glove', 291],
+    f150: ['glove', 198], ram1500: ['glove', 353], explorer: ['glove', 140], wrangler: ['glove', 0, 'wrac'], maverick: ['glove', 0, 'mvcabin'], nautilus: ['glove', 147], mache: ['glove', 129], prologue: ['glove', 149], qx60: ['glove', 544], grandcherokee: ['glove', 335], durango: ['glove', 291],
     pacifica: ['glove', 273], tucson: ['glove', 540], elantra: ['glove', 626], gv70: ['glove', 658], rx350: ['glove', 461], camry: ['glove', 494], camryh: ['glove', 411], corolla: ['glove', 303], prius: ['glove', 441],
     rav4: ['glove', 418], tacoma: ['glove', 555], outback: ['glove', 269], forester: ['glove', 273], sportage: ['glove', 0, 'kcab'], telluride: ['glove', 0, 'tucab'], santafe: ['glove', 0, 'sfcab'], sentra: ['dash', 469], modely: ['foot', 0, 'tcab'], bz4x: ['foot', 499], r1s: ['frunk', 409], ioniq5: ['frunk', 576]
   };

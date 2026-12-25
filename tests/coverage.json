@@ -3,15 +3,15 @@
   "coffee": 19,
   "auto": 6,
   "pod": 9,
-  "car": 55,
-  "guided": 3807,
+  "car": 56,
+  "guided": 3867,
   "combos": {
-   "mixed": 1902,
-   "general": 1726,
-   "common": 8378,
-   "steps": 711,
+   "mixed": 1918,
+   "general": 1770,
+   "common": 8515,
+   "steps": 715,
    "model": 179,
-   "none": 1146
+   "none": 1159
   },
   "records": 378,
   "examples": 45
@@ -6141,6 +6141,220 @@
   "grandcherokee/screen": "none",
   "grandcherokee/range": "none",
   "grandcherokee/hvinfo": "none",
+  "wrangler/nostart": "mixed",
+  "wrangler/jump": "steps",
+  "wrangler/battlight": "general",
+  "wrangler/mil": "mixed",
+  "wrangler/oillight": "mixed",
+  "wrangler/oilcheck": "common",
+  "wrangler/overheat": "mixed",
+  "wrangler/coolantlow": "steps",
+  "wrangler/tpms": "mixed",
+  "wrangler/flat": "common",
+  "wrangler/tread": "common",
+  "wrangler/vibration": "general",
+  "wrangler/pull": "general",
+  "wrangler/brakenoise": "mixed",
+  "wrangler/brakelight": "mixed",
+  "wrangler/srs": "common",
+  "wrangler/wipers": "steps",
+  "wrangler/washer": "general",
+  "wrangler/headlight": "general",
+  "wrangler/taillight": "general",
+  "wrangler/fuse": "common",
+  "wrangler/key": "mixed",
+  "wrangler/shift": "mixed",
+  "wrangler/acwarm": "mixed",
+  "wrangler/cabinfilter": "steps",
+  "wrangler/foggy": "general",
+  "wrangler/glare": "general",
+  "wrangler/leaks": "mixed",
+  "wrangler/enginenoise": "general",
+  "wrangler/airfilter": "common",
+  "wrangler/thirsty": "mixed",
+  "wrangler/gascap": "common",
+  "wrangler/hoodopen": "common",
+  "wrangler/wrongfuel": "general",
+  "wrangler/lockedin": "common",
+  "wrangler/window": "general",
+  "wrangler/doors": "general",
+  "wrangler/heater": "general",
+  "wrangler/drain": "general",
+  "wrangler/weak": "general",
+  "wrangler/gearbox": "mixed",
+  "wrangler/slip": "mixed",
+  "wrangler/chip": "common",
+  "wrangler/wetfloor": "general",
+  "wrangler/phone": "general",
+  "wrangler/camera": "general",
+  "wrangler/parkbrake": "mixed",
+  "wrangler/nofuel": "common",
+  "wrangler/bump": "general",
+  "wrangler/alarm": "general",
+  "wrangler/belt": "general",
+  "wrangler/beltneck": "common",
+  "wrangler/service": "common",
+  "wrangler/wiperdead": "general",
+  "wrangler/beep": "general",
+  "wrangler/cruise": "general",
+  "wrangler/assist": "general",
+  "wrangler/mirror": "general",
+  "wrangler/steering": "general",
+  "wrangler/smell": "general",
+  "wrangler/keyturn": "general",
+  "wrangler/domelight": "general",
+  "wrangler/alllights": "general",
+  "wrangler/battclean": "common",
+  "wrangler/brakerust": "common",
+  "wrangler/garage": "general",
+  "wrangler/mice": "common",
+  "wrangler/paint": "common",
+  "wrangler/startstop": "mixed",
+  "wrangler/smog": "general",
+  "wrangler/pumpclick": "general",
+  "wrangler/wheellock": "common",
+  "wrangler/gauges": "general",
+  "wrangler/reardefrost": "general",
+  "wrangler/seatheat": "general",
+  "wrangler/squeak": "general",
+  "wrangler/doorclose": "general",
+  "wrangler/towcar": "common",
+  "wrangler/windnoise": "general",
+  "wrangler/remotestart": "general",
+  "wrangler/hazards": "general",
+  "wrangler/glovebox": "general",
+  "wrangler/codes": "general",
+  "wrangler/misfire": "common",
+  "wrangler/lean": "common",
+  "wrangler/rich": "common",
+  "wrangler/catcode": "common",
+  "wrangler/evap": "common",
+  "wrangler/coldcode": "common",
+  "wrangler/o2code": "common",
+  "wrangler/camcode": "common",
+  "wrangler/transcode": "common",
+  "wrangler/quote": "common",
+  "wrangler/due": "common",
+  "wrangler/patch": "common",
+  "wrangler/newtires": "common",
+  "wrangler/sat": "common",
+  "wrangler/usedcar": "common",
+  "wrangler/recall": "common",
+  "wrangler/catgone": "common",
+  "wrangler/stall": "common",
+  "wrangler/exhaustsmoke": "common",
+  "wrangler/warmup": "common",
+  "wrangler/floaty": "common",
+  "wrangler/revgrind": "common",
+  "wrangler/lens": "common",
+  "wrangler/octane": "common",
+  "wrangler/e15": "common",
+  "wrangler/oilmuch": "common",
+  "wrangler/turnnoise": "common",
+  "wrangler/winter": "common",
+  "wrangler/batage": "common",
+  "wrangler/parkhit": "common",
+  "wrangler/blownworth": "common",
+  "wrangler/shieldrattle": "common",
+  "wrangler/outwarranty": "common",
+  "wrangler/snowstuck": "common",
+  "wrangler/longpark": "common",
+  "wrangler/oilwhich": "common",
+  "wrangler/crash": "common",
+  "wrangler/deer": "common",
+  "wrangler/tiresize": "common",
+  "wrangler/dealeronly": "common",
+  "wrangler/lostkey": "common",
+  "wrangler/childseat": "common",
+  "wrangler/additive": "common",
+  "wrangler/hail": "common",
+  "wrangler/spillseat": "common",
+  "wrangler/carbugs": "common",
+  "wrangler/towedaway": "common",
+  "wrangler/canttow": "common",
+  "wrangler/roofmax": "common",
+  "wrangler/rust": "common",
+  "wrangler/washcar": "common",
+  "wrangler/servicecontract": "common",
+  "wrangler/wearlife": "common",
+  "wrangler/watergas": "common",
+  "wrangler/iceglass": "common",
+  "wrangler/modes": "common",
+  "wrangler/downhill": "common",
+  "wrangler/rain": "common",
+  "wrangler/sleepcar": "common",
+  "wrangler/findshop": "common",
+  "wrangler/cameback": "common",
+  "wrangler/claim": "common",
+  "wrangler/roadtrip": "common",
+  "wrangler/wrongcool": "common",
+  "wrangler/battswap": "common",
+  "wrangler/lightgone": "common",
+  "wrangler/drovebrake": "common",
+  "wrangler/sap": "common",
+  "wrangler/bumperoff": "common",
+  "wrangler/oldcar": "common",
+  "wrangler/donut": "common",
+  "wrangler/seatstuck": "common",
+  "wrangler/autohold": "common",
+  "wrangler/rattle": "common",
+  "wrangler/sellcar": "common",
+  "wrangler/acshake": "common",
+  "wrangler/startsort": "common",
+  "wrangler/gpsmap": "common",
+  "wrangler/smashed": "common",
+  "wrangler/breakin": "common",
+  "wrangler/dashcam": "common",
+  "wrangler/savegas": "common",
+  "wrangler/tint": "common",
+  "wrangler/washbay": "common",
+  "wrangler/highidle": "common",
+  "wrangler/beamaim": "common",
+  "wrangler/lugstuck": "common",
+  "wrangler/curbrash": "common",
+  "wrangler/pethair": "common",
+  "wrangler/chains": "common",
+  "wrangler/mirrorfell": "common",
+  "wrangler/headliner": "common",
+  "wrangler/totaled": "common",
+  "wrangler/lampfog": "common",
+  "wrangler/wheelbearing": "common",
+  "wrangler/cvaxle": "common",
+  "wrangler/headgasket": "common",
+  "wrangler/drivebelt": "common",
+  "wrangler/fuelpumpbad": "common",
+  "wrangler/wipedata": "common",
+  "wrangler/phonecharge": "common",
+  "wrangler/radio": "common",
+  "wrangler/recycle": "common",
+  "wrangler/hotcabin": "common",
+  "wrangler/drowsy": "common",
+  "wrangler/plate": "common",
+  "wrangler/leaseend": "common",
+  "wrangler/dashsound": "common",
+  "wrangler/diybrake": "common",
+  "wrangler/diyoil": "common",
+  "wrangler/nitrogen": "common",
+  "wrangler/extinguisher": "common",
+  "wrangler/laneoff": "common",
+  "wrangler/isgoff": "common",
+  "wrangler/shocks": "common",
+  "wrangler/enginemount": "common",
+  "wrangler/turbo": "common",
+  "wrangler/diyplugs": "common",
+  "wrangler/evlimit": "none",
+  "wrangler/evrain": "none",
+  "wrangler/evlife": "none",
+  "wrangler/evbreakin": "none",
+  "wrangler/evsmog": "none",
+  "wrangler/evhome": "none",
+  "wrangler/evplug": "none",
+  "wrangler/evempty": "none",
+  "wrangler/onepedal": "none",
+  "wrangler/charging": "none",
+  "wrangler/screen": "none",
+  "wrangler/range": "none",
+  "wrangler/hvinfo": "none",
   "durango/nostart": "mixed",
   "durango/jump": "steps",
   "durango/battlight": "general",
@@ -24165,6 +24379,366 @@
    "general": 4,
    "withPage": 1
   },
+  "wrangler/nostart": {
+   "questions": 6,
+   "reasons": 10,
+   "general": 3,
+   "withPage": 0
+  },
+  "wrangler/tpms": {
+   "questions": 9,
+   "reasons": 12,
+   "general": 3,
+   "withPage": 0
+  },
+  "wrangler/mil": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 2,
+   "withPage": 0
+  },
+  "wrangler/overheat": {
+   "questions": 5,
+   "reasons": 10,
+   "general": 3,
+   "withPage": 0
+  },
+  "wrangler/acwarm": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 0
+  },
+  "wrangler/key": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 0
+  },
+  "wrangler/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 0
+  },
+  "wrangler/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "wrangler/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "wrangler/glare": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "wrangler/thirsty": {
+   "questions": 9,
+   "reasons": 16,
+   "general": 14,
+   "withPage": 0
+  },
+  "wrangler/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 0
+  },
+  "wrangler/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 11,
+   "withPage": 0
+  },
+  "wrangler/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 0
+  },
+  "wrangler/steering": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "wrangler/weak": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "wrangler/codes": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "wrangler/gearbox": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 0
+  },
+  "wrangler/drain": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "wrangler/heater": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "wrangler/enginenoise": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "wrangler/smell": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "wrangler/alllights": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 3,
+   "withPage": 0
+  },
+  "wrangler/headlight": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "wrangler/taillight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "wrangler/window": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "wrangler/doors": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
+   "withPage": 0
+  },
+  "wrangler/parkbrake": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 0
+  },
+  "wrangler/shift": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 0
+  },
+  "wrangler/wiperdead": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "wrangler/washer": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "wrangler/wetfloor": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "wrangler/bump": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "wrangler/beep": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "wrangler/battlight": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "wrangler/slip": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "wrangler/foggy": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "wrangler/phone": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "wrangler/camera": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "wrangler/alarm": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "wrangler/belt": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "wrangler/cruise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "wrangler/assist": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "wrangler/mirror": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "wrangler/keyturn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "wrangler/domelight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "wrangler/garage": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "wrangler/startstop": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 0
+  },
+  "wrangler/smog": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "wrangler/pumpclick": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "wrangler/gauges": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "wrangler/reardefrost": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "wrangler/seatheat": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "wrangler/squeak": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "wrangler/doorclose": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "wrangler/windnoise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "wrangler/remotestart": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "wrangler/hazards": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "wrangler/glovebox": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "wrangler/wrongfuel": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
   "durango/nostart": {
    "questions": 6,
    "reasons": 10,
@@ -37119,6 +37693,11 @@
    "tires": 4
   },
   "grandcherokee": {
+   "start": 4,
+   "hybrid": 2,
+   "tires": 4
+  },
+  "wrangler": {
    "start": 4,
    "hybrid": 2,
    "tires": 4

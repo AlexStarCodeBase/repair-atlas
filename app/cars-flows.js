@@ -331,7 +331,8 @@
     'maverick/nostart': ['maverick', car({ least: ['5 升', '5 L (1.3 gal)'], blade: 1, key: ['按一下遥控器的开锁键，把钥匙放在身边，离手机和金属远一点。再挂 P，踩住刹车，按启动键。', '锁车时留在车里的钥匙会被停用，按开锁键才恢复。', 'Press unlock on the remote and keep the key on you, away from phones and metal. Then shift to P, hold the brake and press the start button.', 'A key left inside while the car is locked gets switched off. Pressing unlock wakes it up.'] })],
     'nautilus/nostart': ['nautilus', car({ slot: 1, least: ['3.8 升', '1 gal (3.8 L)'], parkmore: LOCK, flood: ford, key: slot('中控台储物格里的备用槽，按键朝车尾', 'the backup slot under the center console lid, with its buttons toward the rear') })],
     'ram1500/nostart': ['ramom', car(MOPAR)],
-    'grandcherokee/nostart': ['jeepl', car(MOPAR)],
+    'grandcherokee/nostart': ['jeepl', car(MOPAR)], 
+    'wrangler/nostart': ['wrangler', car(MOPAR, { key: ['挂 P，踩住刹车，用钥匙顶住启动键，按下去。', SOON[0], 'Shift to P, hold the brake and push the start button with the key fob.', SOON[1]] })],
     'durango/nostart': ['durango', car(MOPAR)],
     'pacifica/nostart': ['pacifica', car(MOPAR)],
     'silverado/nostart': ['silvom', car({ slot: 1, flood: gm(1), key: slot('中控台上的钥匙槽', 'the key pocket in the center console', '前排是整排座椅的车，槽在中间储物格的下层。', 'With a front bench seat, the pocket is in the lower part of the middle storage box.') })],
@@ -417,7 +418,8 @@
     'maverick/tpms': ['maverick', tire(FORD)],
     'nautilus/tpms': ['nautilus', tire(FORD, stored('打开电源，在屏幕的车辆设置里选胎压，按住重置键。', 'Switch the ignition on, open tire pressure in the vehicle settings on the screen, and hold the reset button.', '有的车没有这一项，就选“灯还亮着”。四个轮胎的胎压都对了才能做。', 'If your car does not have it, choose "The light is still on". Only do this once all four tires are right.'))],
     'ram1500/tpms': ['ramom', tire(MOP)],
-    'grandcherokee/tpms': ['jeepl', tire(MOP)],
+    'grandcherokee/tpms': ['jeepl', tire(MOP)], 
+    'wrangler/tpms': ['wrangler', tire(MOP)],
     'durango/tpms': ['durango', tire(MOP)],
     'pacifica/tpms': ['pacifica', tire(MOP)],
     'silverado/tpms': ['silvom', tire(ONCE, { beep: 1, again: 0 })],
@@ -606,7 +608,7 @@
   }
 
   const engine = { camry: ['camry', TY], rav4: ['rav4', TY], corolla: ['corolla', TY], tacoma: ['tacoma', TY], rx350: ['lexrx', TY], crv: ['crv', HM], civic: ['civic', HM], accord: ['accord', HM], mdx: ['mdx', HM], elantra: ['elantra', HY], tucson: ['tucson', HY], gv70: ['gv70', HY], sportage: ['sportage', { cap: 1, oil: 1 }], telluride: ['telluride', { cap: 1 }], santafe: ['santafe', { oil: 1 }],
-    f150: ['f150om', FO], explorer: ['explorer', FO], maverick: ['maverick', { slow: frd, code: 0 }], nautilus: ['nautilus', FO], ram1500: ['ramom', MO], grandcherokee: ['jeepl', MO], durango: ['durango', MO], pacifica: ['pacifica', MO], silverado: ['silvom', GC], sierra: ['sierraom', GC], xt5: ['xt5om', GC], encoregx: ['encom', GC],
+    f150: ['f150om', FO], explorer: ['explorer', FO], maverick: ['maverick', { slow: frd, code: 0 }], nautilus: ['nautilus', FO], ram1500: ['ramom', MO], grandcherokee: ['jeepl', MO], wrangler: ['wrangler', { ...MO, cap: 1 }], durango: ['durango', MO], pacifica: ['pacifica', MO], silverado: ['silvom', GC], sierra: ['sierraom', GC], xt5: ['xt5om', GC], encoregx: ['encom', GC],
     rogue: ['rogue', NI], sentra: ['sentra', { ...NI, cap: 1 }], qx60: ['qx60', NI], outlander: ['outlander', { ...NI, code: 0 }], cx5: ['cx5', { cap: 1, low: 1, code: 0 }], outback: ['outback', { slow: sub, cap: 1, code: 0 }], forester: ['forester', { slow: sub, cap: 1 }], glc: ['glc', { cap: 1, code: 0 }], countryman: ['f60om', { slow: easy, cap: 1, code: 0 }], x3: ['x3', { slow: easy, cap: 1, code: 0 }], x1: ['x1', { slow: easy, cap: 1, code: 0 }], x5: ['x5', { slow: easy, cap: 1, code: 0 }], bmw3: ['bmw3', { slow: easy, cap: 1, code: 0 }], tiguan: ['tiguan', { slow: easy, cap: 1 }], q5: ['q5', { slow: easy, blink: 'mil.gentle', cap: 1 }], cayenne: ['cayenne', { cap: 'maybe' }], defender: ['defender', { slow: easy, blink: 'mil.gentle', cap: 1 }], xc60: ['xc60', {}],
     camryh: ['camryh', TY], prius: ['prius', TY], accordh: ['accordh', { ...HM, low: 1 }], crvh: ['crvh', { ...HM, low: 1 }] };
   // On a hybrid the engine may start or stop by itself at any time, so "engine off" has to be "power off, READY out". Applied to the checks written for gasoline cars.
@@ -633,7 +635,7 @@
   // Overheating: what each manual has the driver do first, and how much of the rest it leaves to the owner.
   const FEW_MIN = ['几分钟', 'for a few minutes'], SOME = ['一会儿', 'for a while'], TYH = { off: 1, acfan: 1 }, HNH = { fan: 1, idle: SOME }, KRH = { fan: 1, idle: SOME, half: 1 }, NIH = { fan: 1, heater: 1, idle: SOME }, FOH = { idle: ['几分钟', 'for several minutes'], load: 1 }, MOH = { heater: 1, idle: SOME, stay: 1, pro: 'all' };
   const GMH = (zh, en) => ({ fan: 1, heater: 1, idle: [zh, en], slow: 1, load: 1, mark: 1 }), G5 = GMH(' 5 分钟', 'for 5 minutes'), G3 = GMH(' 3 分钟', 'for 3 minutes');
-  const hot = { camry: TYH, rav4: TYH, corolla: TYH, tacoma: TYH, rx350: TYH, crv: HNH, civic: HNH, accord: HNH, mdx: HNH, elantra: KRH, tucson: KRH, gv70: KRH, sportage: KRH, telluride: KRH, santafe: KRH, f150: FOH, explorer: FOH, maverick: FOH, nautilus: FOH, ram1500: MOH, grandcherokee: MOH, durango: MOH, pacifica: MOH, silverado: G5, sierra: G5, xt5: G3, encoregx: G3,
+  const hot = { camry: TYH, rav4: TYH, corolla: TYH, tacoma: TYH, rx350: TYH, crv: HNH, civic: HNH, accord: HNH, mdx: HNH, elantra: KRH, tucson: KRH, gv70: KRH, sportage: KRH, telluride: KRH, santafe: KRH, f150: FOH, explorer: FOH, maverick: FOH, nautilus: FOH, ram1500: MOH, grandcherokee: MOH, wrangler: { idle: SOME, stay: 1, pro: 'all' }, durango: MOH, pacifica: MOH, silverado: G5, sierra: G5, xt5: G3, encoregx: G3,
     rogue: NIH, sentra: NIH, qx60: NIH, outlander: NIH, cx5: { fan: 1, idle: SOME }, outback: { fan: 1, idle: SOME }, forester: { fan: 1, idle: SOME }, glc: { off: 1, front: 1, pro: 'level' }, countryman: { off: 1, neck: 1 }, x3: { off: 1, neck: 1 }, x1: { off: 1, neck: 1 }, x5: { off: 1, neck: 1 }, bmw3: { off: 1, neck: 1 }, tiguan: { off: 1 }, xc60: { idle: FEW_MIN }, q5: { idle: FEW_MIN, stay: 1 }, cayenne: { off: 1, front: 1 }, defender: { off: 1, pro: 'drive' },
     camryh: TYH, prius: TYH, accordh: HNH, crvh: HNH };
   for (const [id, o] of Object.entries(hot)) F.add({ [id + '/overheat']: [engine[id][0], fit(id, heat(o))] });
