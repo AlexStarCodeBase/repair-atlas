@@ -1,7 +1,7 @@
 // The address of what is on screen: #section, #section/model or #section/model/problem, such as #cars/camry/nostart ("any" = no model chosen).
 // It never holds what the reader typed. Unknown names are dropped, so an old or mistyped link still opens the closest page there is.
 (function (root) {
-  const NAME = { coffee: 'coffee', car: 'cars' };
+  const NAME = Object.fromEntries((typeof module !== 'undefined' ? require('./sections.js') : root.AtlasSections).LIST.map(s => [s.id, s.at]));
   const make = (cat, model, id) => '#' + [NAME[cat], ...(id ? [model || 'any', id] : model ? [model] : [])].join('/');
   // packs = { section: api }. null = the address names no section.
   function read(hash, packs) {

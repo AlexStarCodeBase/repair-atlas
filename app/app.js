@@ -1,13 +1,25 @@
 (function () {
   const $ = id => document.getElementById(id);
   // One pack per category. api = data + search, build = 3D drawing, text = wording that differs from the shared T below.
+  // taught = the small model (sense.js) learned from this section's sentences; without it the rules work alone here. places = where a part sits (places.js),
+  // kinds and kind = the groups in the model menu, works = its "how it works", seen = another picture of a problem for some models, usual = the problems shown
+  // first for a chosen model, lamps = answers that are a warning light, table = key figures under the name, marks = each general reason is marked by itself,
+  // worth = "is it worth repairing?" opens the page that weighs that, alias = Chinese names of its brands.
   const PACKS = {
     coffee: { api: window.Atlas, build: (THREE, m) => window.buildMachine(THREE, m), first: ['noflow', 'gasketleak', 'steam', 'fast', 'nopower'], ghost: ['shell'], hidden: ['pump', 'boiler', 'valve', 'board', 'tank', 'brewer', 'chute', 'needle', 'used'], far: ['shell', 'tank', 'power', 'tray'], rear: ['power'],
+      taught: true, worth: true, places: window.CoffeePlaces, kinds: [['semi', '带手柄', 'With a handle'], ['bean', '全自动', 'Fully automatic'], ['pod', '胶囊', 'Pods']], kind: m => m.pod ? 'pod' : m.bean ? 'bean' : 'semi',
+      works: m => m && m.bean ? window.AutoWorks : m && m.pod ? window.PodWorks : window.AtlasWorks,
+      // A machine with no pressure gauge is shown thin, fast coffee instead of a needle.
+      seen: (id, m, e, parts) => id === 'lowp' && !parts.includes('gauge') ? 'fast' : id,
+      usual: (m, guided) => [...['noflow', 'gasketleak', 'under', 'steam', 'nopower', 'noheat', 'anocoffee', 'aweak', 'amilk', 'aleak', 'apower', 'alights', 'pnocoffee', 'ppartial', 'pwater', 'pgrounds', 'pleak', 'ppower', 'pcold'].filter(guided), ...m.kb.map(e => e.id)],
       query: ['咖啡机 ', 'espresso machine '],
       ask: { who: 'You help people troubleshoot a home espresso machine, with a portafilter, fully automatic (bean-to-cup), or a pod or capsule machine such as Keurig or Nespresso.', thing: 'Machine', stop: 'Say when to stop and call a technician. Never tell the user to open a plugged-in machine or bypass a safety device.', off: 'If the problem is not about a coffee machine, say this tool cannot help with it.' }, text: {
-        zh: { alarm: { fire: ['着火了：先离远，拨打 911', '人离开，叫上屋里的其他人。火大了，或拿不准：不要自己灭，马上出去，在外面拨打 911 或当地消防电话。绝对不要往上泼水，会触电，火也会蔓延。火很小，插头或配电箱又够得着、很安全：才断开电源。灭火器要能灭电器火，在美国标着 C。火已经灭了：也不要再通电，这台机器和插座都要请专业人员检查。', ['Manitoba Hydro: electrical fires', 'https://www.hydro.mb.ca/safety/indoor/electrical/']], wet: ['水碰到电了：先不要碰', '不要碰湿的插头、插座、电线和机器，也不要站在水里。人站在干的地方，先在配电箱断开这一路电源，再拔插头。配电箱旁边有水或你没把握，就请电工来断电。机器和插座没有干透、没查清哪里漏之前，不要再通电。有人触电，先断电，再拨打急救电话。', ['CDC: electrical hazards', 'https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html']], trip: ['跳闸了：先停用这台机器', '插头发烫或沾了水，就不要碰。没有这些情况，就关掉机器，拔掉插头。不要反复合闸再试。不要换到没有漏电保护的插座上用。一开机就跳，或每次都跳，机器里面可能漏电，请维修人员检查。机器拔掉以后还是跳，就请电工来看。', ['Seattle Coffee Gear: Tripping the breaker', window.Atlas.S.trip[1]]] } },
-        en: { alarm: { fire: ['It is on fire: move away and call 911', 'Get back and warn everyone else in the building. If the fire is large, or you are not sure: do not fight it. Get everyone out, then call 911 or your local fire service. Never put water on it. It can shock you and spread the fire. Only if the fire is small and the plug or breaker panel is safe to reach: cut the power. An extinguisher must be one for electrical fires, marked C in the US. If it is already out: do not power it again. Have a professional check the machine and the outlet.', ['Manitoba Hydro: electrical fires', 'https://www.hydro.mb.ca/safety/indoor/electrical/']], wet: ['Water has reached the electricity: do not touch it', 'Do not touch the wet plug, outlet, cord or machine, and do not stand in the water. From a dry spot, switch that circuit off at the breaker panel first, then unplug. If there is water by the panel or you are unsure, have an electrician switch it off. Do not power it on again until the machine and outlet are fully dry and the leak is found. If someone gets a shock, cut the power, then call your local emergency number.', ['CDC: electrical hazards', 'https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html']], trip: ['The breaker tripped: stop using the machine', 'If the plug is hot or wet, do not touch it. Otherwise switch the machine off and unplug it. Do not keep resetting the breaker to try again. Do not move the machine to an outlet without GFCI protection. If it trips as soon as you switch on, or every time, current may be leaking inside: have a technician check the machine. If the breaker trips with the machine unplugged, call an electrician.', ['Seattle Coffee Gear: Tripping the breaker', window.Atlas.S.trip[1]]] } } } },
+        zh: { ph2: '例如：咖啡一滴一滴地出', alarm: { fire: ['着火了：先离远，拨打 911', '人离开，叫上屋里的其他人。火大了，或拿不准：不要自己灭，马上出去，在外面拨打 911 或当地消防电话。绝对不要往上泼水，会触电，火也会蔓延。火很小，插头或配电箱又够得着、很安全：才断开电源。灭火器要能灭电器火，在美国标着 C。火已经灭了：也不要再通电，这台机器和插座都要请专业人员检查。', ['Manitoba Hydro: electrical fires', 'https://www.hydro.mb.ca/safety/indoor/electrical/']], wet: ['水碰到电了：先不要碰', '不要碰湿的插头、插座、电线和机器，也不要站在水里。人站在干的地方，先在配电箱断开这一路电源，再拔插头。配电箱旁边有水或你没把握，就请电工来断电。机器和插座没有干透、没查清哪里漏之前，不要再通电。有人触电，先断电，再拨打急救电话。', ['CDC: electrical hazards', 'https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html']], trip: ['跳闸了：先停用这台机器', '插头发烫或沾了水，就不要碰。没有这些情况，就关掉机器，拔掉插头。不要反复合闸再试。不要换到没有漏电保护的插座上用。一开机就跳，或每次都跳，机器里面可能漏电，请维修人员检查。机器拔掉以后还是跳，就请电工来看。', ['Seattle Coffee Gear: Tripping the breaker', window.Atlas.S.trip[1]]] } },
+        en: { ph2: 'For example: only a few drops come out', alarm: { fire: ['It is on fire: move away and call 911', 'Get back and warn everyone else in the building. If the fire is large, or you are not sure: do not fight it. Get everyone out, then call 911 or your local fire service. Never put water on it. It can shock you and spread the fire. Only if the fire is small and the plug or breaker panel is safe to reach: cut the power. An extinguisher must be one for electrical fires, marked C in the US. If it is already out: do not power it again. Have a professional check the machine and the outlet.', ['Manitoba Hydro: electrical fires', 'https://www.hydro.mb.ca/safety/indoor/electrical/']], wet: ['Water has reached the electricity: do not touch it', 'Do not touch the wet plug, outlet, cord or machine, and do not stand in the water. From a dry spot, switch that circuit off at the breaker panel first, then unplug. If there is water by the panel or you are unsure, have an electrician switch it off. Do not power it on again until the machine and outlet are fully dry and the leak is found. If someone gets a shock, cut the power, then call your local emergency number.', ['CDC: electrical hazards', 'https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html']], trip: ['The breaker tripped: stop using the machine', 'If the plug is hot or wet, do not touch it. Otherwise switch the machine off and unplug it. Do not keep resetting the breaker to try again. Do not move the machine to an outlet without GFCI protection. If it trips as soon as you switch on, or every time, current may be leaking inside: have a technician check the machine. If the breaker trips with the machine unplugged, call an electrician.', ['Seattle Coffee Gear: Tripping the breaker', window.Atlas.S.trip[1]]] } } } },
     car: { api: window.CarAtlas, build: (THREE, m) => window.buildCar(THREE, m || { body: 'suv' }), first: ['nostart', 'mil', 'overheat', 'tpms', 'flat', 'brakenoise', 'acwarm', 'key'], ghost: ['body', 'hood'], hidden: ['battery', 'fuse', 'coolant', 'engine', 'oil', 'airfilter', 'washer', 'dash', 'cabin', 'brake', 'exhaust', 'motor', 'hv', 'post'], far: ['body', 'hood', 'hv', 'exhaust', 'tire'], rear: ['taillight', 'fuel'], outside: ['headlight', 'taillight', 'tire', 'wiper', 'fuel', 'charge', 'body'],
+      taught: true, table: true, marks: true, lamps: window.AtlasLooks.LAMPS, places: window.CarPlaces, kinds: [['gas', '燃油', 'Gas'], ['hev', '混动', 'Hybrid'], ['ev', '纯电', 'Electric']], kind: m => m.ev ? 'ev' : m.hev ? 'hev' : 'gas',
+      works: () => window.CarWorks,
+      seen: (id, m, e) => id === 'flat' && e.kit ? 'flatkit' : id === 'nostart' && m.ev ? 'evstart' : id === 'nostart' && m.hev ? 'hevstart' : id === 'oilcheck' && ['run', 'off'].includes(m.gauge) ? 'oilscreen' : id,
       query: ['汽车 ', 'car '],
       ask: { who: 'You help car owners with simple checks and basic maintenance.', thing: 'Vehicle (US market)', stop: 'Say when to stop driving and get professional help. Never give do-it-yourself steps for brakes, steering, airbags, fuel lines, AC refrigerant or high-voltage parts, never suggest getting under a car held by a jack, and never suggest opening a hot radiator cap.', off: 'If the problem is not about a car, say this tool cannot help with it.' },
       text: {
@@ -57,14 +69,16 @@
           legal: 'A knowledge base we put together from the sources shown. It may contain mistakes. For information only, not professional repair advice. You act on it at your own risk and, as far as the law allows, we accept no liability. Your own manual comes first. If unsure, use a professional, and always for brakes, steering, airbags, fuel and high voltage.', recall: 'Check this vehicle for recalls (NHTSA)' }
       } }
   };
-  const T = {
+  // A section that was added later brings its own pack (see printer-pack.js). If one of its files did not arrive, the site goes on without that section.
+  Object.assign(PACKS, window.AtlasPacks);
+  const SEC = window.AtlasSections, T = {
     zh: { sub: '点击出问题的零件，说说怎么了。', ex: '拆开', xr: '透视', rs: '复位', solo: '单独看', soloall: '显示全部', whole: s => s + '（整个系统）', sysn: '系统按零件的用途分组，不代表内部水路或接线。', pick: '选择零件', ql: '遇到了什么问题？', ph: '例如：手柄边上漏水', find: '查找解决方案', web: '联网查找', lang: 'English',
       common: '这个零件的常见问题', all: '常见问题', lampq: '有警告灯亮？点长得像的那个', every: '全部问题', done: '好了的样子', rightw: '全部做完的样子', upnext: '没解决的话，下一步：', wordsh: '这里用到的词', goto: '打开：', also: '也可能是', step: '第', stepx: '步', ok: '解决了', next: '没解决，下一步', back: '上一步', last: '都试过了，还没解决',
       hot: '机器和蒸汽可能很烫。拆零件前先关机、拔电，等它完全放凉并释放压力。', elec: '不要打开通电的机器。', pro: '如果需要打开机身，请交给维修人员。',
       solved: '已解决', hand: '转给维修人员', handt: '已有的检查没有解决问题。把下面的记录发给厂家或维修人员。', copy: '复制记录', copied: '已复制', every: '全部问题', close: '收起', hits: '是这个问题吗？', found: n => `${n} 个匹配的问题`, lampg: '警告灯亮了', scope: { tips: '通用建议', any: '通用检查 · 选型号更准', gen: '通用检查', own: '按型号整理', mixed: '按型号整理，部分通用', copy: '动手前先对照自己的手册' }, extra: '更多：工作原理、修还是换、维修记录', whysrc: '补充情况与依据', view3: '显示选项', choose: '选型号', legals: '关于这张 3D 图和资料', link: '复制这一页的链接', copyno: '无法自动复制，请选中文字复制。', again: '重新查找',
       swap: '换型号', anyt: '通用机型', specst: '常用规格', other2: '换一个问题', nextdo: '做好了，下一步', tagl: '标注', tagv: ['引线', '编号', '隐藏'], likely: '最可能的原因', allst: '看全部步骤', stepn: (i, n) => `第 ${i} 步，共 ${n} 步`,
-      which: '你说的是哪一种？', maybe: '你是不是想问这个？', whicht: '这个说法对应好几种情况，选最像的一个。', whichl: '没有找到完全一样的说法，下面的意思最接近。都不像的话，换个说法或联网查找。', crosst: { coffee: '这像是咖啡机的问题', car: '这像是汽车的问题' },
-      guess: '猜你想问的是这些', guesst: '没有找到完全对得上的答案，下面是最接近的猜测。先看看哪个像，再动手。', nothing: '没有找到相关的内容', nothingt: '可以加上零件和现象，例如“水泵不响”。也可以先看看这些常见问题，或联网查找。', crossg: { coffee: '“咖啡机”里也有接近的', car: '“汽车”里也有接近的' },
+      which: '你说的是哪一种？', maybe: '你是不是想问这个？', whicht: '这个说法对应好几种情况，选最像的一个。', whichl: '没有找到完全一样的说法，下面的意思最接近。都不像的话，换个说法或联网查找。', crosst: SEC.say('cross', 0),
+      guess: '猜你想问的是这些', guesst: '没有找到完全对得上的答案，下面是最接近的猜测。先看看哪个像，再动手。', nothing: '没有找到相关的内容', nothingt: '可以加上零件和现象，例如“水泵不响”。也可以先看看这些常见问题，或联网查找。', crossg: SEC.say('near', 0),
       sortq: '都不像？是哪一类问题？', foldq: '有危险或有人受伤？点这里', injury: '有人受伤或叫不醒', injuryq: '是哪一种？', injuries: [['触电，手松不开', 'shock'], ['叫不醒、没有呼吸、触电倒下', 'out'], ['在流血', 'bleed'], ['烫伤', 'burn'], ['蒸汽或热水进了眼睛', 'eye'], ['误吞，或清洁剂溅到眼睛', 'poison']], unlike: '都不是，看看可能的故障', like: '这是按你说的话猜的。不对的话，点这里继续：', notlike: '不是这种情况',
       aid: {
         eye: ['眼睛被蒸汽或热水烫到：马上用凉水冲', '取下隐形眼镜。用凉的清水冲眼睛，一直冲 30 分钟。看不清或看不见、很疼，或伤得重：立即拨打 911 或当地急救电话。冲完用干净的布松松盖住，不要按压眼睛。不要挑破水泡，不要用化学冰袋。不管轻重，都要尽快让医生看眼睛。溅进去的是清洁剂或别的化学品：照样先冲水，再打中毒控制中心，在美国是 1-800-222-1222。', [['HealthLink BC: heat burns to the eye', 'https://www.healthlinkbc.ca/healthwise/eye-injury-first-aid-heat-burns'], ['HealthLink BC: burns to the eye', 'https://www.healthlinkbc.ca/healthwise/burns-eye']]],
@@ -82,7 +96,7 @@
       src: '来源', chk: '查阅于', srcn: '步骤由我们根据上面列出的来源，用自己的话整理。不同机型可能不一样，以你的机型手册为准。', bad: '这条不对',
       searching: '正在联网查找…', webt: '联网结果', webn: '由 Claude 联网整理，未经核实。涉及拆机、用电或高压时，请先问维修人员。', nosrc: '这次没有返回来源，请不要只凭这段内容动手。', webno: '这里不能直接联网查找，可以打开搜索结果：', weberr: '联网查找没有成功，可以稍后再试，或打开搜索结果：', open: '网页搜索', openb: '用 Google 搜索', need: '请先写下问题，或选一个零件。',
       note: '3D 图由我们自行绘制，只按机型的内部结构示意，不代表真实外观、尺寸或零件位置。品牌和型号名称归各自权利人所有，这里只用来说明适用的机器。我们与这些品牌没有合作或授权关系。',
-      kinds: { coffee: '咖啡机', car: '汽车' }, kindl: '种类', jack: '千斤顶只能在平整坚硬的地面上用。不要钻到车下，车里不要留人。', jump: '接错线会产生火花、损坏车辆或伤人。不要在电瓶旁抽烟。', burn: '发动机热的时候，绝对不要打开水箱盖或副水箱盖。', coin: '纽扣电池被误吞会致命，请远离儿童。', oilw: '机油', lugw: '车轮螺母扭矩', coolw: '冷却液', brakew: '制动液', keyw: '钥匙电池', pressw: ['胎压', '看驾驶座门框标签'], basis: '数据来自哪一年的手册', other: '其他年份请以自己的手册为准',
+      kinds: SEC.say('name', 0), kindl: '种类', jack: '千斤顶只能在平整坚硬的地面上用。不要钻到车下，车里不要留人。', jump: '接错线会产生火花、损坏车辆或伤人。不要在电瓶旁抽烟。', burn: '发动机热的时候，绝对不要打开水箱盖或副水箱盖。', coin: '纽扣电池被误吞会致命，请远离儿童。', oilw: '机油', lugw: '车轮螺母扭矩', coolw: '冷却液', brakew: '制动液', keyw: '钥匙电池', pressw: ['胎压', '看驾驶座门框标签'], basis: '数据来自哪一年的手册', other: '其他年份请以自己的手册为准',
       brand: '品牌', model: '型号', any: '通用（不限型号）', findm: '找品牌或型号', findno: '没有收录这个型号。可以选“通用”。', own: '按这个型号的资料整理', mixed: '按这个型号的资料整理；通用做法会注明', gen: '通用步骤，已按这台机器的结构调整', gen0: '通用步骤。选择品牌和型号，可以看到更准确的答案。', specs: '规格来源', unk: '资料未写明',
       legal: '这是一个维修知识库，由我们根据注明的来源整理，可能有错漏。仅供参考，不是专业维修建议。风险由你自行承担，在法律允许的范围内我们不承担责任。以你自己的手册为准，没有把握就找专业人员。', legal2: '仅供参考，我们不承担法律责任。',
       x: { finding: '正在找答案…', findingt: '第一次搜索要准备几秒。', by: '依据', open: '还不能确定是哪里', tried: '做过的检查都没有解决，记录里都写了。', missed: n => `有 ${n} 项检查没做，补上可能就分得清。`, redo: '补做：', help: '接下来', tech: { head: '想请师傅确认', check: s => '是不是这个方向：' + s, find: '原因还不清楚，请帮忙找出来。', look: '请看一下：', rest: '请补做上面“没做的检查”' }, then: '；接着查：', unsure: '没看清，或不确定的', vague: '有的情况没有看清，问题也没有解决。', absent: a => `没有收录 ${a}。它和相近型号的查法、数值都可能不同，可以先选“通用”查。`, said: '你说的', edit: '修改', verify: '原来的问题还在吗？', verifyt: '按你现在看到的回答。', opts: { fixed: '已经好了', still: '还在', unknown: '还没确认' }, result: { fixed: '用户报告：已恢复正常', still: '用户报告：问题仍在', unknown: '未确认是否恢复' }, wait: '先记为“未确认”。这几天多看一眼原来的地方。', notyet: '还没好，继续查', later: '过几天再确认', sure: '已经好了', went: '走过的步骤（没有逐条确认结果）', skipped: '没做的检查', gap: '有检查没有做，问题也没有解决。', until: '没查完之前', answers: n => `你的回答（${n}）`, change: '改', changeof: q => '改这一项：' + q, effect: '这个回答会决定什么', to: { solved: '看原来的问题还在不在', hand: '停下来，转给维修人员', stop: '马上停下，先处理触电危险', trip: '马上停下，这台机器先别用', tow: '不要再开，叫拖车', fire: '马上熄火，人都走远', danger: '马上停下，先保证安全' }, go: '接着看', same: '“不确定”会照样记成“不确定”，不会当成“不是”。', how: '正常时怎么工作？', facts: '资料里怎么说这个零件', nofacts: '资料里没有单独说明这个零件和问题的关系。', used: '排查这些问题时会看它', word: '对上的词：', own: '按这个型号整理', general: '通用步骤', other: (a, b) => `你写的是 ${a}，现在选的是 ${b}。`, none: '通用', swap: a => '换成 ' + a, missing: (a, b) => `没有收录 ${a}。下面是“${b}”的内容，里面的数值不要用在 ${a} 上。`, asked: '查找的问题：', halted: '出现危险情况，排查已停止。', note: '给维修人员的记录', checked: '资料查阅于', version: '版本', first: '先确认没有危险', firstt: '你说的可能有危险。先看有没有下面的情况。' },
@@ -92,8 +106,8 @@
       hot: 'The machine and steam can be very hot. Before removing parts, switch off, unplug, let it cool fully and release any pressure.', elec: 'Never open the machine while it is plugged in.', pro: 'If the housing has to come off, leave it to a technician.',
       solved: 'Fixed', hand: 'Hand over to a technician', handt: 'The checks here did not solve it. Send this record to the manufacturer or a technician.', copy: 'Copy record', copied: 'Copied', every: 'All problems', close: 'Close', hits: 'Is it one of these?', found: n => `${n} matching problems`, lampg: 'A warning light is on', scope: { tips: 'General advice', any: 'General check · choose a model for a closer one', gen: 'General check', own: 'For this model', mixed: 'For this model, partly general', copy: 'check your own manual first' }, extra: 'More: how it works, repair or replace, records', whysrc: 'Add details, reasons and sources', view3: 'View options', choose: 'Choose model', legals: 'About the drawing and the sources', link: 'Copy link to this page', copyno: 'Could not copy automatically. Select the text and copy it.', again: 'Start over',
       swap: 'Change model', anyt: 'Any model', specst: 'Common specs', other2: 'Different problem', nextdo: 'Done, next step', tagl: 'Labels', tagv: ['Lines', 'Numbers', 'Off'], likely: 'Most likely cause', allst: 'See all steps', stepn: (i, n) => `Step ${i} of ${n}`,
-      which: 'Which one sounds right?', maybe: 'Is this what you mean?', whicht: 'That can mean several things. Pick the closest one.', whichl: 'We found no exact match. These are the closest in meaning. If none fits, try other words or search the web.', crosst: { coffee: 'This sounds like a coffee machine problem', car: 'This sounds like a car problem' },
-      guess: 'Our best guesses', guesst: 'Nothing matches exactly. These are the closest guesses, so check that one fits before you act on it.', nothing: 'Nothing related found', nothingt: 'Try naming the part and what it does, such as "pump makes no sound". You can also look at these common problems, or search the web.', crossg: { coffee: 'Close matches in Coffee machines', car: 'Close matches in Cars' },
+      which: 'Which one sounds right?', maybe: 'Is this what you mean?', whicht: 'That can mean several things. Pick the closest one.', whichl: 'We found no exact match. These are the closest in meaning. If none fits, try other words or search the web.', crosst: SEC.say('cross', 1),
+      guess: 'Our best guesses', guesst: 'Nothing matches exactly. These are the closest guesses, so check that one fits before you act on it.', nothing: 'Nothing related found', nothingt: 'Try naming the part and what it does, such as "pump makes no sound". You can also look at these common problems, or search the web.', crossg: SEC.say('near', 1),
       sortq: 'None of these? What kind of problem is it?', foldq: 'Danger, or someone hurt? Click here', injury: 'Someone is hurt or will not wake up', injuryq: 'Which one is it?', injuries: [['Being shocked and cannot let go', 'shock'], ['Will not wake up, not breathing, or collapsed after a shock', 'out'], ['Bleeding', 'bleed'], ['Burned', 'burn'], ['Steam or hot water in the eye', 'eye'], ['Swallowed something, or a cleaner in the eyes', 'poison']], unlike: 'None of these. Show possible faults', like: 'This is a guess from your words. If it is wrong, go on here:', notlike: 'That is not it',
       aid: {
         eye: ['Steam or hot water in the eye: rinse with cool water now', 'Take out contact lenses. Rinse the eye with cool, clean water and keep going for 30 minutes. Blurred or lost sight, strong pain, or a bad burn: call 911 or your local emergency number now. Afterwards cover it loosely with a clean cloth and do not press on the eye. Do not pop blisters or use a chemical ice pack. Have a doctor look at the eye as soon as possible, even if it seems mild. If it was a cleaner or another chemical: rinse in the same way, then call Poison Control, 1-800-222-1222 in the US.', [['HealthLink BC: heat burns to the eye', 'https://www.healthlinkbc.ca/healthwise/eye-injury-first-aid-heat-burns'], ['HealthLink BC: burns to the eye', 'https://www.healthlinkbc.ca/healthwise/burns-eye']]],
@@ -111,7 +125,7 @@
       src: 'Sources', chk: 'checked', srcn: 'We put these steps together in our own words from the sources listed above. Models differ, so your own manual comes first.', bad: 'This is wrong',
       searching: 'Searching the web…', webt: 'From the web', webn: 'Put together by Claude from the web and not verified. Ask a technician before opening the machine or working near power or pressure.', nosrc: 'No sources came back this time, so do not act on this text alone.', webno: 'Web answers are not available here. You can open a search instead:', weberr: 'The web search did not work. Try again later, or open a search:', open: 'web search', openb: 'Search Google', need: 'Describe the problem or choose a part first.',
       note: 'The 3D drawing is our own. It shows the internal structure only, not the real look, size or part positions. Brand and model names belong to their owners and are used only to say which machine the steps are for. We are not affiliated with or endorsed by these brands.',
-      kinds: { coffee: 'Coffee machines', car: 'Cars' }, kindl: 'Category', jack: 'Use a jack only on firm, level ground. Never get under the car, and leave nobody inside.', jump: 'A wrong connection can cause sparks, damage or injury. No smoking near the battery.', burn: 'Never open a radiator or reservoir cap while the engine is hot.', coin: 'Swallowed coin batteries can kill. Keep them away from children.', oilw: 'Oil', lugw: 'Wheel nut torque', coolw: 'Coolant', brakew: 'Brake fluid', keyw: 'Key battery', pressw: ['Tire pressure', 'see the driver\'s door label'], basis: 'Which manual and year this comes from', other: 'For other years, follow your own manual',
+      kinds: SEC.say('name', 1), kindl: 'Category', jack: 'Use a jack only on firm, level ground. Never get under the car, and leave nobody inside.', jump: 'A wrong connection can cause sparks, damage or injury. No smoking near the battery.', burn: 'Never open a radiator or reservoir cap while the engine is hot.', coin: 'Swallowed coin batteries can kill. Keep them away from children.', oilw: 'Oil', lugw: 'Wheel nut torque', coolw: 'Coolant', brakew: 'Brake fluid', keyw: 'Key battery', pressw: ['Tire pressure', 'see the driver\'s door label'], basis: 'Which manual and year this comes from', other: 'For other years, follow your own manual',
       brand: 'Brand', model: 'Model', any: 'Generic (any model)', findm: 'Find a brand or model', findno: 'This model is not covered yet. You can use Generic.', own: 'Based on material for this model', mixed: 'Based on material for this model. General steps are marked', gen: 'General steps, adjusted to this machine\'s structure', gen0: 'General steps. Choose a brand and model for a closer answer.', specs: 'Spec sources', unk: 'Not stated in our sources',
       legal: 'A knowledge base we put together from the sources shown. It may contain mistakes. For information only, not professional repair advice. You act on it at your own risk and, as far as the law allows, we accept no liability. Your own manual comes first. If unsure, use a professional.', legal2: 'For information only. We accept no legal liability.',
       x: { finding: 'Looking for the answer…', findingt: 'The first search takes a few seconds to get ready.', by: 'Because you answered', open: 'Not clear yet', tried: 'Nothing tried so far has fixed it. It is all in the record.', missed: n => n === 1 ? 'One check was not done, and it may tell the causes apart.' : `${n} checks were not done, and they may tell the causes apart.`, redo: 'Do this check: ', help: 'What to do next', tech: { head: 'Please check', check: s => 'Whether this is it: ' + s, find: 'The cause is not clear yet. Please find it.', look: 'Please look at this: ', rest: 'Please do the checks listed above as not done' }, then: '; then: ', unsure: 'Looked at, but not sure', vague: 'Some things could not be made out, and the problem is not solved.', absent: a => `${a} is not covered. Its steps and numbers may differ from similar models, so use Generic for now.`, said: 'You said', edit: 'Edit', verify: 'Is the original problem still there?', verifyt: 'Go by what you see now.', opts: { fixed: 'It is gone', still: 'Still there', unknown: 'Not checked yet' }, result: { fixed: 'Reported by the user: back to normal', still: 'Reported by the user: still there', unknown: 'Not confirmed' }, wait: 'Noted as not confirmed. Keep an eye on the same spot for a few days.', notyet: 'Not fixed, keep checking', later: 'Check again in a few days', sure: 'It is fixed', went: 'Steps gone through (results not confirmed one by one)', skipped: 'Checks not done', gap: 'Some checks were not done, and the problem is not solved.', until: 'Until it is checked', answers: n => `Your answers (${n})`, change: 'Change', changeof: q => 'Change this answer: ' + q, effect: 'What your answer decides', to: { solved: 'see whether the original problem is gone', hand: 'stop and hand over to a technician', stop: 'stop at once because of the shock risk', trip: 'stop at once and leave the machine off', tow: 'do not drive it, have it towed', fire: 'switch off and get everyone well away', danger: 'stop at once and stay safe' }, go: 'next, look at', same: '"Not sure" is recorded as "not sure", never as "no".', how: 'How does it work normally?', facts: 'What the sources say about this part', nofacts: 'The sources do not link this part to a problem.', used: 'Checked when looking into', word: 'Matches: ', own: 'For this model', general: 'General steps', other: (a, b) => `You wrote ${a}, but ${b} is selected.`, none: 'Generic', swap: a => 'Switch to ' + a, missing: (a, b) => `${a} is not covered. This page is for "${b}", so do not use its numbers on your ${a}.`, asked: 'Searched for: ', halted: 'A danger came up, so the checks were stopped.', note: 'Record for a technician', checked: 'Sources checked', version: 'Version', first: 'First, rule out danger', firstt: 'What you describe could be dangerous. Check for these first.' },
@@ -145,10 +159,10 @@
   // The small model (sense.js) only brings the danger choices forward. Without it, or if it fails, the page works by the rules alone.
   // settle() = a section's own harmless reading, such as a nose that dips while the car still stops well. Nothing but keys locked in: the child in the sentence is no sign of danger.
   const bare = q => { const p = M.plain(q), t = M.tailpipe(A().settle ? A().settle(p) : p); return t === p ? q : t; };
-  const sensed = q => { try { return !!window.AtlasSense && !M.keysOnly(q) && window.AtlasSense.wary(bare(q), st.cat); } catch (e) { return false; } };
-  const dangerous = q => { try { return window.AtlasSense && q.trim() && !M.keysOnly(q) ? window.AtlasSense.score(bare(q), st.cat) : 0; } catch (e) { return NaN; } };
+  const sensed = q => { try { return !!window.AtlasSense && !!P().taught && !M.keysOnly(q) && window.AtlasSense.wary(bare(q), st.cat); } catch (e) { return false; } };
+  const dangerous = q => { try { return window.AtlasSense && P().taught && q.trim() && !M.keysOnly(q) ? window.AtlasSense.score(bare(q), st.cat) : 0; } catch (e) { return NaN; } };
   // When it is sure which danger is meant, that warning opens as a guess, and one press sets it aside. Returns what halt() needs, or null.
-  const AID = ['burn', 'poison', 'out', 'bleed', 'shut', 'shock', 'eye', 'sink'], likely = q => { try { const k = window.AtlasSense ? window.AtlasSense.kind(bare(q), st.cat) : null; return !k ? null : k === 'gen' || k === 'wet' && st.cat === 'car' ? [st.cat, null] : k === 'wet' ? ['coffee', k] : AID.includes(k) ? [st.cat, 'aid-' + k] : ['car', k]; } catch (e) { return null; } };
+  const AID = ['burn', 'poison', 'out', 'bleed', 'shut', 'shock', 'eye', 'sink'], likely = q => { try { const k = window.AtlasSense && P().taught ? window.AtlasSense.kind(bare(q), st.cat) : null; return !k ? null : k === 'gen' || k === 'wet' && st.cat === 'car' ? [st.cat, null] : k === 'wet' ? ['coffee', k] : AID.includes(k) ? [st.cat, 'aid-' + k] : ['car', k]; } catch (e) { return null; } };
   // Danger ends everything else. What was seen so far is kept only as text for a technician, never to carry on from.
   function halt(from, kind) { st.because = null; const log = st.id && inStep() ? { text: record(true), lang: st.lang } : null; stopWeb(); Object.assign(st, { view: 'danger', from, kind, log, like: false, hits: [], alt: null, id: null, wary: false, misfit: null }, fresh()); }
   const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props || {}); n.append(...kids.filter(k => k != null)); return n; };
@@ -161,9 +175,9 @@
   const tagOf = id => { const now = st.view === 'entry' && id === showing(); return guided() && (now || id === shownAt()) ? (now && !away() ? nowIs() : seenAs()) + (unproven(id) ? t('guide').roughly : '') + ' · ' + (now ? placeName(id) : pn(id)) : (now && careOf() ? nowIs() + ' · ' : '') + (now ? placeName(id) : pn(id)) + (id === showing() && unproven(id) ? t('guide').roughly : ''); };
   // What a step is about when it is not on the drawing (aim.js), and where a part sits on this car (places.js, coffee-places.js).
   const away = () => { const f = st.view === 'entry' && flow(); if (!f) return null; const at = F.walk(f, st.trail).at; return window.AtlasAim.off(st.id, at, f.nodes[at]); };
-  const jumpAt = (id, on) => on && st.cat === 'car' ? window.CarPlaces.jump(mod(), id) : null, aimOf = (id, on) => (jumpAt(id, on) || [id])[0];
+  const jumpAt = (id, on) => on && placed().jump ? placed().jump(mod(), id) : null, aimOf = (id, on) => (jumpAt(id, on) || [id])[0];
   // The part one step of a plain list is about: what its drawing shows comes first, then what its words name. null = nothing on the machine.
-  const picOf = (e, i) => X.pick(e.zh[2][i], e.id, st.cat) || 'look', stepAt = (e, i) => window.AtlasAim.step(st.cat, e, i, picOf(e, i), mod(), partsOf(mod()), G.part, st.cat === 'car' ? window.CarPlaces.jump : null);
+  const picOf = (e, i) => X.pick(e.zh[2][i], e.id, st.cat) || 'look', stepAt = (e, i) => window.AtlasAim.step(st.cat, e, i, picOf(e, i), mod(), partsOf(mod()), G.part, placed().jump || null);
   // What must be left alone for now is marked as that, not as "check now".
   const careOf = () => { if (st.view !== 'entry' || away()) return null; const f = flow(), n = f && f.nodes[F.walk(f, st.trail).at], e = entry(); return n ? window.AtlasAim.care(n.pic, n.zh.join('')) : e.info ? null : window.AtlasAim.care(picOf(e, st.step), e.zh[2][st.step]); };
   // The exact place inside the marked part (SPOT in aim.js), and its name where there is one: the brake pedal, not the dashboard.
@@ -174,7 +188,7 @@
   const pressed = id => { if (id !== 'panel' || st.view !== 'entry' || st.cat !== 'coffee' || id !== showing() || away()) return []; const f = flow(), n = f ? f.nodes[F.walk(f, st.trail).at] : null, s = n ? n.zh[0] : f ? '' : entry().zh[2][st.step] || ''; return window.CoffeePlaces.named(mod(), s); };
   const placeName = id => { const k = pressed(id); if (k.length) return k.map(x => window.CoffeePlaces.KEYS[x][1 + li()]).join(st.lang === 'zh' ? '、' : ', '); const s = id && id === st.show && spotOf(); return s ? window.AtlasAim.SPOT[s][li()] : pn(id); };
   const nowIs = () => t('guide')[careOf() || 'now'];
-  const placed = () => st.cat === 'car' ? window.CarPlaces : window.CoffeePlaces, unproven = id => { const w = id && placed().say(mod(), id, 0); return !!w && !w.sure; };
+  const NOWHERE = { say: () => null, view: () => null }, placed = () => P().places || NOWHERE, unproven = id => { const w = id && placed().say(mod(), id, 0); return !!w && !w.sure; };
   const whereIs = (id, on) => { const j = jumpAt(id, on); if (j) return el('p', { className: 'soft where' }, el('b', { textContent: t('guide').at }), j[1][li()]); const w = id && placed().say(mod(), id, li()), g = t('guide'); if (!w) return null; const src = w.page || w.src ? A().S[w.src] : null;
     return el('p', { className: 'soft where' }, el('b', { textContent: src ? g.at : g.rough }), w.text, src ? el('span', {}, st.lang === 'zh' ? '（' : ' (', el('a', { href: src[1] + (w.page ? '#page=' + w.page : ''), target: '_blank', rel: 'noopener', textContent: src[0] + (w.page ? g.page(w.page) : '') }), st.lang === 'zh' ? '）' : ')') : null); };
   // views[0] = the drawing as it was before the steps opened, views[n] = as it was at guided check n. Going back puts it back.
@@ -192,7 +206,7 @@
   let views = []; const keepView = n => { endSolo(); if (scene3) views[n] = scene3.view(); }, backView = n => { if (scene3 && views[n]) scene3.restore(views[n]); };
   const btn = (text, fn, cls) => el('button', { type: 'button', textContent: text, onclick: fn, className: cls || '' });
 
-  const kindOf = m => m.pod ? 'pod' : m.bean ? 'bean' : m.ev ? 'ev' : m.hev ? 'hev' : m.brand && st.cat === 'car' ? 'gas' : 'semi';
+  const kindOf = m => P().kind(m);
   function setCat(c) {
     if (c === st.cat || !PACKS[c]) return;
     alone = null; stopWeb(); kept[st.cat] = [st.brand, st.model]; st.cat = c; [st.brand, st.model] = kept[c] || ['', ''];
@@ -216,12 +230,12 @@
   }
   function specLine() {
     const m = mod(), o = $('spec'), zh = st.lang === 'zh', f = t('spec'), unk = [], S = A().S, cl = zh ? '：' : ': ', and = zh ? '、' : ', ';
-    $('name').textContent = m ? m.full : t('anyt'); o.textContent = ''; o.hidden = !m; o.className = st.cat === 'car' ? '' : 'line';
+    $('name').textContent = m ? m.full : t('anyt'); o.textContent = ''; o.hidden = !m; o.className = P().table ? '' : 'line';
     if (!m) { $('sub').textContent = t('sub'); $('sub').hidden = false; return; }
-    $('sub').hidden = true; if (st.cat === 'car') { const y = yearOf(m); $('sub').textContent = y; $('sub').hidden = !y; }
-    const from = el('details', {}, el('summary', { textContent: t(st.cat === 'car' ? 'specst' : 'specs') })); from.open = specOpen; from.ontoggle = () => { specOpen = from.open; };
+    $('sub').hidden = true; if (P().table) { const y = yearOf(m); $('sub').textContent = y; $('sub').hidden = !y; }
+    const from = el('details', {}, el('summary', { textContent: t(P().table ? 'specst' : 'specs') })); from.open = specOpen; from.ontoggle = () => { specOpen = from.open; };
     const links = () => !m.specs.length ? from.append(zh ? '目前没有可用的来源' : 'no source in use right now') : m.specs.forEach((k, i) => from.append(i ? ' · ' : '', el('a', { href: S[k][1], target: '_blank', rel: 'noopener', textContent: S[k][0] })));
-    if (st.cat === 'car') {
+    if (P().table) {
       const dl = el('dl'), row = (k, v) => dl.append(el('div', {}, el('dt', { textContent: k }), el('dd', { textContent: v })));
       if (m.oil) row(t('oilw'), m.oil[li()]); else if (!m.ev) unk.push(t('oilw'));
       for (const [k, w] of [['lug', 'lugw'], ['cool', 'coolw'], ['brake', 'brakew'], ['key', 'keyw']]) if (m[k]) row(t(w), m[k][li()]); else if (!(m.ev && k === 'cool')) unk.push(t(w));
@@ -235,16 +249,16 @@
     $('sub').textContent = have.join(zh ? '，' : ', '); from.append($('sub').textContent, el('br')); if (unk.length) from.append(t('unk') + cl + unk.join(and), el('br')); links(); o.append(from);
   }
   // Brands down the left, their models on the right, and a box to narrow a long list. Chinese brand names work too.
-  const ALIAS = { Ford: '福特', Chevrolet: '雪佛兰', Honda: '本田', Ram: '公羊 道奇', Tesla: '特斯拉', Toyota: '丰田', GMC: '吉姆西', Nissan: '日产 尼桑', Lincoln: '林肯', Jeep: '吉普', Dodge: '道奇', Chrysler: '克莱斯勒', Cadillac: '凯迪拉克', Buick: '别克', Hyundai: '现代', Kia: '起亚', Genesis: '捷尼赛思', Lexus: '雷克萨斯 凌志', Acura: '讴歌', Infiniti: '英菲尼迪', Mitsubishi: '三菱', Mazda: '马自达', Subaru: '斯巴鲁', 'Mercedes-Benz': '奔驰 梅赛德斯', BMW: '宝马', MINI: '迷你', Volkswagen: '大众', Audi: '奥迪', Porsche: '保时捷 波尔舍', Volvo: '沃尔沃', 'Land Rover': '路虎', Rivian: '里维安', Breville: '铂富', "De'Longhi": '德龙', Gaggia: '佳吉亚', Philips: '飞利浦', Jura: '优瑞', Rancilio: '兰奇里奥', 'La Marzocco': '辣妈', KitchenAid: '凯膳怡', Keurig: '克里格 库瑞格', Nespresso: '奈斯派索 浓遇' };
+  const ALIAS = { Ford: '福特', Chevrolet: '雪佛兰', Honda: '本田', Ram: '公羊 道奇', Tesla: '特斯拉', Toyota: '丰田', GMC: '吉姆西', Nissan: '日产 尼桑', Lincoln: '林肯', Jeep: '吉普', Dodge: '道奇', Chrysler: '克莱斯勒', Cadillac: '凯迪拉克', Buick: '别克', Hyundai: '现代', Kia: '起亚', Genesis: '捷尼赛思', Lexus: '雷克萨斯 凌志', Acura: '讴歌', Infiniti: '英菲尼迪', Mitsubishi: '三菱', Mazda: '马自达', Subaru: '斯巴鲁', 'Mercedes-Benz': '奔驰 梅赛德斯', BMW: '宝马', MINI: '迷你', Volkswagen: '大众', Audi: '奥迪', Porsche: '保时捷 波尔舍', Volvo: '沃尔沃', 'Land Rover': '路虎', Rivian: '里维安', Breville: '铂富', "De'Longhi": '德龙', Gaggia: '佳吉亚', Philips: '飞利浦', Jura: '优瑞', Rancilio: '兰奇里奥', 'La Marzocco': '辣妈', KitchenAid: '凯膳怡', Keurig: '克里格 库瑞格', Nespresso: '奈斯派索 浓遇' }; for (const p of Object.values(PACKS)) Object.assign(ALIAS, p.alias);
   function menu() {
     const row = (id, name, full) => { const b = btn(name, () => { shut(true); setModel(id); }); b.setAttribute('aria-pressed', id === st.model); if (full) b.setAttribute('aria-label', full); return b; };
     const by = new Map(); for (const m of A().MODELS.slice().sort((a, b) => a.full.localeCompare(b.full))) by.set(m.brand, [...by.get(m.brand) || [], m]);
     const none = el('p', { className: 'soft', textContent: t('findno'), hidden: true }), any = row('', t('any'));
     const groups = [...by].map(([brand, list]) => { const g = el('div', { className: 'brand', role: 'group', ariaLabel: brand }, el('b', { textContent: brand }), el('div', {}, ...list.map(m => row(m.id, m.full.slice(brand.length).trim(), m.full)))); g.find = [...g.querySelectorAll('button')].map((b, i) => [b, kindOf(list[i]), list[i]]); return g; });
-    // A name from the other section is offered as well, so nobody has to know which section to be in.
-    const far = el('div', { className: 'brand', role: 'group', hidden: true });
+    // A name from another section is offered as well, so nobody has to know which section to be in.
+    const far = Object.keys(PACKS).filter(c => c !== st.cat).map(c => [c, el('div', { className: 'brand', role: 'group', hidden: true })]);
     // Different kinds of machine under one brand: the kinds can be picked first.
-    const KINDS = st.cat === 'car' ? [['gas', '燃油', 'Gas'], ['hev', '混动', 'Hybrid'], ['ev', '纯电', 'Electric']] : [['semi', '带手柄', 'With a handle'], ['bean', '全自动', 'Fully automatic'], ['pod', '胶囊', 'Pods']]; let kind = '';
+    const KINDS = P().kinds; let kind = '';
     const kinds = el('div', { className: 'kinds', role: 'group', ariaLabel: st.lang === 'zh' ? '类型' : 'Type' }, ...[['', '全部', 'All'], ...KINDS].map(k => { const b = btn(k[1 + li()], () => { kind = k[0]; kinds.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); narrowTo(); }); b.setAttribute('aria-pressed', !k[0]); return b; }));
     const box = el('input', { type: 'search', placeholder: t('findm'), autocomplete: 'off', oninput: () => narrowTo(), onkeydown: e => { if (e.key === 'Enter' && !e.isComposing && box.value.trim()) { e.preventDefault(); enter(); } } });
     const called = m => (m.full + ' ' + (ALIAS[m.brand] || '')).toLowerCase();
@@ -253,7 +267,7 @@
     // Enter takes the only match, or the one with exactly this name. When several fit it moves to the list, and the reader picks.
     function enter() {
       const left = [...$('menu').querySelectorAll('.brand button')].filter(b => !b.hidden && !b.closest('[hidden]')), flat = s => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''), said = flat(box.value.replace(/\b(19|20)\d\d(?=\s)|(?<=\s)(19|20)\d\d\b/g, ''));
-      const b = left.length === 1 ? left[0] : left.find(b => { const full = b.ariaLabel || b.textContent, m = PACKS.car.api.MODELS.concat(PACKS.coffee.api.MODELS).find(m => m.full === full); return said === flat(full) || m && said === flat(full.slice(m.brand.length)); });
+      const b = left.length === 1 ? left[0] : left.find(b => { const full = b.ariaLabel || b.textContent, m = Object.values(PACKS).flatMap(p => p.api.MODELS).find(m => m.full === full); return said === flat(full) || m && said === flat(full.slice(m.brand.length)); });
       if (b) b.click(); else if (left[0]) left[0].focus();
     }
     function narrowTo() {
@@ -262,11 +276,11 @@
       const near = m => { const own = called(m).split(/[^\p{L}\p{N}]+/u); return q.every(x => own.some(o => o.startsWith(x) || slip(x, o))); }, has = m => q.every(x => starts(m, x));
       const some = f => groups.some(g => g.find.some(([, , m]) => f(m))), byName = m => named.some(x => x.cat === st.cat && x.id === m.id), fits = !q.length || some(has) ? has : some(byName) ? byName : gone ? () => false : near; let n = 0;
       for (const g of groups) { let k = 0; for (const [b, own, m] of g.find) { b.hidden = !fits(m) || !!kind && own !== kind; k += !b.hidden; } g.hidden = !k; n += k; }
-      const c = Object.keys(PACKS).find(c => c !== st.cat), other = q.length && !some(fits) && !gone ? PACKS[c].api.MODELS.filter(m => named.some(x => x.cat === c && x.id === m.id) || has(m)).slice(0, 8) : [];
-      far.replaceChildren(el('b', { textContent: t('kinds')[c] }), el('div', {}, ...other.map(m => btn(m.full, () => { shut(true); switchTo(c, m.id, inStep()); })))); far.hidden = !other.length;
+      const others = q.length && !some(fits) && !gone, other = [];
+      for (const [c, box] of far) { const list = others ? PACKS[c].api.MODELS.filter(m => named.some(x => x.cat === c && x.id === m.id) || has(m)).slice(0, 8) : []; other.push(...list); box.replaceChildren(el('b', { textContent: t('kinds')[c] }), el('div', {}, ...list.map(m => btn(m.full, () => { shut(true); switchTo(c, m.id, inStep()); })))); box.hidden = !list.length; }
       any.hidden = !!(n || other.length) && (!!q.length || !!kind); none.hidden = !!(n || other.length); none.textContent = gone ? t('x').absent(gone) : t('findno');
     }
-    box.setAttribute('aria-label', t('findm')); $('menu').replaceChildren(box, kinds, none, any, ...groups, far);
+    box.setAttribute('aria-label', t('findm')); $('menu').replaceChildren(box, ...(KINDS.length > 1 ? [kinds] : []), none, any, ...groups, ...far.map(x => x[1]));
   }
   // One letter wrong, missing, extra or swapped, in a word long enough for that to be a slip and not another name.
   const slip = (a, b) => { if (Math.min(a.length, b.length) < 5 || Math.abs(a.length - b.length) > 1 || /\d/.test(a + b)) return false; let i = 0; while (i < a.length && a[i] === b[i]) i++; const x = a.slice(i), y = b.slice(i); return x.slice(1) === y.slice(1) || x.slice(1) === y || x === y.slice(1) || x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2); };
@@ -292,7 +306,7 @@
     // A part the app picked while showing an earlier answer says nothing about this question.
     if (st.auto) { st.part = null; st.auto = false; }
     if (stopped()) return;
-    const models = asis ? [] : N.find(st.q);
+    const models = asis ? [] : N.find(st.q).filter(x => PACKS[x.cat]);
     // Every model named belongs to the other section: go there first, so its dangers, drawing and answers are the ones shown.
     if (models.length && models.every(x => x.cat !== st.cat)) { const q = st.q; setCat(models[0].cat); $('q').value = st.q = q; return look(asis, after); }
     const other = models.length && !models.some(x => x.cat === st.cat && x.id === st.model);
@@ -311,9 +325,12 @@
     // The question names a part that only this section has, such as the engine: stay here.
     const named = M.read(st.q).set, has = p => Object.values(p.api.PARTS).some(n => [...M.read(n.join(' ')).set].some(x => /[A-Z]/.test(x) && named.has(x)));
     const mineOnly = PACKS[st.cat].api.OWN && PACKS[st.cat].api.OWN.test(M.plain(st.q)) || has(PACKS[st.cat]) && !Object.keys(PACKS).some(c => c !== st.cat && has(PACKS[c]));
-    for (const c in PACKS) if (c !== st.cat) {
+    for (const c in PACKS) if (c !== st.cat && SEC.meet(st.cat, c, M.plain(st.q))) {
       const o = PACKS[c].api.search(st.q, null, PACKS[c].api.kbFor(''));
       const solid = o.hits.length && !o.loose, ours = mineOnly || r.like >= .45 && r.like >= (o.like || 0);   // said in almost these words about this section
+      // The question names a kind of thing with a section of its own and nothing of this one: whatever fits here by its words is not what was asked.
+      const theirs = SEC.get(c).own && !SEC.names(st.cat, M.plain(st.q)) && (o.hits.length ? o.hits : o.guess || []);
+      if (theirs && theirs.length) { st.alt = { cat: c, solid: !!solid, ids: theirs.slice(0, 3).map(h => h.e.id) }; r = { hits: [], hurt: r.hurt }; break; }
       // Both sections answer, but the other one fits far better (a headlight asked about in the coffee section).
       if (!open && solid && !ours && o.hits[0].score >= 2 * r.hits[0].score) { st.alt = { cat: c, solid: true, ids: o.hits.slice(0, 3).map(h => h.e.id) }; r = { hits: [] }; break; }
       const near = solid ? o.hits : o.guess && o.guess.length ? o.guess : o.hits, mine = (r.hits[0] || (r.guess || [])[0] || { score: 0 }).score;
@@ -352,7 +369,7 @@
   const WORTH = /修[^，。]{0,6}(多少钱|划算|值不值)|值得修|修还是(换|买)|要不要换(一台)?新|\b(cost|price|expensive|worth)\b.{0,16}\b(fix\w*|repair\w*)\b|\b(fix|repair)\b.{0,16}\b(cost|worth|or (buy|replace))\b/i;
   // A bare question of that kind, or how long such a machine lasts, has no danger in it for the page to rule out first.
   const BARE = /^\s*(is (it|this|my [\w' ]{2,20}) (even |still )?worth (repairing|fixing|repair)( it)?|how long (do|does|will|should) (it|this|these|they|([\w' ]{0,30} )?(machines?|makers?|keurigs?|brewers?|one|ones))( usually| typically)? last|(这|咖啡)?[^，。]{0,8}(能用几年|能用多久|用多少年|寿命[^，。]{0,5}))\s*[?？!.]*\s*$/i;
-  const worth = () => st.cat === 'coffee' && ['guess', 'choose'].includes(st.view) && (!st.misfit || st.misfit.length < 5) && (BARE.test(st.q) || st.view === 'guess' && !st.wary && WORTH.test(st.q));
+  const worth = () => P().worth && ['guess', 'choose'].includes(st.view) && (!st.misfit || st.misfit.length < 5) && (BARE.test(st.q) || st.view === 'guess' && !st.wary && WORTH.test(st.q));
   // left = a check was open in the other section. Its question belongs to that car or machine, so it does not come along.
   function switchTo(c, id, left) { commit(); const q = left ? '' : st.q; if (c !== st.cat) { setCat(c); $('q').value = st.q = q; } setModel(id); $('scroll').scrollTop = 0; }
   function openAlt(c, id) { commit(); const q = st.q; setCat(c); $('q').value = st.q = q; lookup(true); st.alt = null; if (st.view === 'danger') draw(); else openEntry(id); }
@@ -381,7 +398,7 @@
   }
 
   // How a machine works, and what would change if something failed (works.js). What is simulated stays in st.work and never reaches a check or its record.
-  const KS = () => st.cat === 'car' ? window.CarWorks : mod() && mod().bean ? window.AutoWorks : mod() && mod().pod ? window.PodWorks : window.AtlasWorks, V = window.AtlasWorksView, modes = () => KS().modesOf(st.model), modeName = m => ((KS().T || V.T)[st.lang]).modes[m];
+  const KS = () => P().works(mod()), V = window.AtlasWorksView, modes = () => KS().modesOf(st.model), modeName = m => ((KS().T || V.T)[st.lang]).modes[m];
   // Opened from inside a check, the check is put aside untouched and comes back exactly as it was: nothing tried here can change an answer.
   const HELD = ['view', 'id', 'step', 'trail', 'notes', 'draft', 'skipped', 'passed', 'outcome', 'past', 'rest', 'spot', 'part', 'auto', 'q', 'hits', 'loose', 'wary', 'untold', 'misfit', 'alt'];
   const hold = () => structuredClone(Object.fromEntries(HELD.map(k => [k, st[k] ?? null])));
@@ -399,8 +416,8 @@
 
   // A drawing of the problem as the reader sees it, so it can be found without knowing any names.
   const drawn = (html, cls) => { const s = html && el('template', { innerHTML: html }).content.firstChild; return s ? el('span', { className: cls, ariaHidden: 'true' }, s) : null; }, shot = (c, id, right) => drawn(L.look(c, seen(c, id), right), 'shot');
-  // A machine with no pressure gauge is shown thin, fast coffee instead of a needle.
-  const seen = (c, id) => c === st.cat && mod() && (KB().find(e => e.id === id) || {}).good || (c === 'car' && id === 'flat' && c === st.cat && mod() && (KB().find(e => e.id === id) || {}).kit ? 'flatkit' : c === 'coffee' && id === 'lowp' && c === st.cat && mod() && !partsOf(mod()).includes('gauge') ? 'fast' : c === 'car' && id === 'nostart' && c === st.cat && mod() && mod().ev ? 'evstart' : c === 'car' && id === 'nostart' && c === st.cat && mod() && mod().hev ? 'hevstart' : c === 'car' && id === 'oilcheck' && c === st.cat && mod() && ['run', 'off'].includes(mod().gauge) ? 'oilscreen' : id);
+  // Some models have another picture of a problem (seen, in their pack).
+  const seen = (c, id) => c === st.cat && mod() && (KB().find(e => e.id === id) || {}).good || (c === st.cat && mod() && P().seen ? P().seen(id, mod(), KB().find(e => e.id === id) || {}, partsOf(mod())) : id);
   // Where a problem shows, never the part that is suspected: a car that will not start is not yet a battery problem.
   const whereOf = (e, model = st.model, parts = partsOf(mod())) => { const f = F.flowOf(model, e.id, st.cat), p = f && f.seen && f.seen[0]; return parts.includes(p) ? p : e.parts[0]; };
   const listOf = (ids, open = openEntry, cls = '', why = false) => el('div', { className: 'pick ' + cls }, ...ids.map(id => { const e = KB().find(x => x.id === id); return el('button', { type: 'button', onclick: () => open(id) }, ...[shot(st.cat, id), el('span', { className: 'name', textContent: e[st.lang][0] }), why && el('span', { className: 'match' }, ...[(w => w.length ? t('x').word + w.join(st.lang === 'zh' ? '、' : ', ') : '')(M.shared(st.q, e, A().PARTS).filter(w => w.length > 1)), t('x')[st.model && (e.own || F.flowOf(st.model, id, st.cat)) ? 'own' : 'general']].filter(Boolean).map(s => el('span', { textContent: s }))), el('span', { className: 'where' }, circle(no(whereOf(e))), pn(whereOf(e)))].filter(Boolean)); }));
@@ -443,7 +460,7 @@
     return [r[0], t('model') + c + (mod() ? mod().full : t('any')), r[2] + c + (safe(st.q.trim()) || problem('', x.e, x.from)), ...(st.spot || !x.f ? [g[5] + c + pn(st.spot || st.part || x.e.parts[0])] : []), '', ...block(g[0], x.seen), ...block(w.unsure, x.unsure), ...block(x.f ? g[1] : w.went, x.tried), ...block(w.skipped, x.skipped), ...(x.maybe ? [g[2] + c + x.maybe] : []), ...(x.by ? [w.by + c + x.by] : []), ...(x.until ? [w.until + c + x.until] : []), ...block(g[6], st.notes.map(safe)),
       QV.T[st.lang].k.result + c + result, ...(danger ? [g[3] + c + w.halted] : st.view === 'hand' ? [g[3] + c + (x.skipped.length ? w.gap : x.unsure.length ? w.vague : g[4]), '', ...block(w.tech.head, last.ask), ...(last.goal ? [t('done') + c + last.goal] : [])] : []), ...(danger || st.view === 'solved' ? [] : ['', ...block(BULL[st.lang].rec, bulletinsFor(x.e).slice(0, 4).map(b => b.no + c + b[st.lang][0]))]), '', t('src') + c + x.src.map(k => S[k][0]).join(st.lang === 'zh' ? '；' : '; '), w.checked + ' ' + A().CHECKED + ' · Repair Atlas ' + w.version + ' ' + VERSION].join('\n');
   }
-  const common = () => mod() && st.cat === 'coffee' ? [...new Set([...['noflow', 'gasketleak', 'under', 'steam', 'nopower', 'noheat', 'anocoffee', 'aweak', 'amilk', 'aleak', 'apower', 'alights', 'pnocoffee', 'ppartial', 'pwater', 'pgrounds', 'pleak', 'ppower', 'pcold'].filter(id => F.flowOf(st.model, id, st.cat)), ...mod().kb.map(e => e.id)])] : P().first.filter(id => KB().some(e => e.id === id)).concat(['charging', 'range', 'screen'].filter(id => mod() && mod().ev && KB().some(e => e.id === id)));
+  const common = () => mod() && P().usual ? [...new Set(P().usual(mod(), id => F.flowOf(st.model, id, st.cat)))] : P().first.filter(id => KB().some(e => e.id === id)).concat(['charging', 'range', 'screen'].filter(id => mod() && mod().ev && KB().some(e => e.id === id)));
   const pic = (k, n) => { const s = svg(G.ICON[k], 24); s.setAttribute('width', n); s.setAttribute('height', n); s.setAttribute('stroke-width', n > 30 ? 1.6 : 1.9); return s; };
   // Amounts stand out so they can be found at a glance.
   function marked(tag, cls, s) {
@@ -502,9 +519,9 @@
       el('div', { className: 'chips act pickone' + (shots ? ' shots' : '') }, ...n.to.map(a => { const b = btn(a[1 + li()], pick(a)); if (shots) a[0] === 'unsure' ? b.className = 'wide' : b.prepend(drawn(X.draw(shots[a[0]], ''), 'shot') || ''); return b; }), el('p', { className: 'short', textContent: t('legal2') })),
       F.canSkip(n) ? btn(F.SKIP[1 + li()], pick(F.answer(n, 'skip')), 'text skip') : null,
       // Why this part, though the problem shows somewhere else.
-      el('p', { className: 'soft why-here' }, el('b', { textContent: g.why }), ...why.flatMap(x => [x.text[li()] + (st.lang === 'zh' ? '（' : ' ('), el('a', { href: S[x.src][1], target: '_blank', rel: 'noopener', textContent: S[x.src][0] + (x.page ? g.page(x.page) : '') }), x.general && st.cat === 'car' ? V.T[st.lang].general : (st.lang === 'zh' ? '；' : '; ') + from(x.src), st.lang === 'zh' ? '）' : ') '])),
+      el('p', { className: 'soft why-here' }, el('b', { textContent: g.why }), ...why.flatMap(x => [x.text[li()] + (st.lang === 'zh' ? '（' : ' ('), el('a', { href: S[x.src][1], target: '_blank', rel: 'noopener', textContent: S[x.src][0] + (x.page ? g.page(x.page) : '') }), x.general && P().marks ? V.T[st.lang].general : (st.lang === 'zh' ? '；' : '; ') + from(x.src), st.lang === 'zh' ? '）' : ') '])),
       // Say so when the reason does not come from this model's own maker.
-      st.model && st.cat === 'coffee' && why.some(x => x.general) ? el('p', { className: 'soft general', textContent: g[why.every(x => x.general) ? 'all' : 'some'] }) : null,
+      st.model && !P().marks && why.some(x => x.general) ? el('p', { className: 'soft general', textContent: g[why.every(x => x.general) ? 'all' : 'some'] }) : null,
       n.kind === 'ask' ? el('details', { className: 'all rest effect' }, el('summary', { textContent: t('x').effect }), el('ul', { className: 'rows' }, ...n.to.map(a => el('li', {}, el('span', {}, el('strong', { textContent: a[1 + li()] + (st.lang === 'zh' ? '：' : ': ') }), leads(f, a[3]))))), n.to.some(a => a[0] === 'unsure') ? el('p', { className: 'soft', textContent: t('x').same }) : null) : null,
       st.trail.length || st.past.length ? answers(f, go) : null,
       el('div', { className: 'chips' }, st.trail.length || st.past.length ? btn(g.back, back, 'text') : null, st.trail.length || st.past.length ? btn(g.over, go(() => { if (st.past.length) resume(0, 0); else st.trail = []; }), 'text') : null, howBtn()),
@@ -554,9 +571,10 @@
   }
   // A check that ends in a tow says what it found, with the sources of that very question. Brakes, wheels and steering are named only where nothing more is known.
   const TOWWHY = { zh: '刹车磨光、车轮松动或转向有问题，都可能让车突然停不下来或转不了方向。', en: 'Worn-out brakes, a loose wheel or a steering fault can leave you unable to stop or steer. ' };
+  // maker = what the maker of the chosen model says about this danger, where the section has it (stop in its pack); otherwise the warning is the same for all.
   const warnBox = (cat, kind, found) => {
-    const own = PACKS[cat || st.cat].text[st.lang], w = k => own[k] ?? T[st.lang][k], al = w('alarm'), [head, text, from] = al && al[kind] || [w('danger'), w('dangert')], zh = st.lang === 'zh', first = found && found[st.lang].split(zh ? '。' : '. ')[0], links = found && found.src.length ? found.src : from && [from];
-    const body = text.replace(/\{[^}]*\}/, found ? zh ? '你这次查到的：' + first + '。' : 'What this check points to: ' + first + '. ' : TOWWHY[st.lang]);
+    const p = PACKS[cat || st.cat], maker = p.stop && p.stop(kind, p === PACKS[st.cat] ? mod() : null, li()), own = PACKS[cat || st.cat].text[st.lang], w = k => own[k] ?? T[st.lang][k], al = w('alarm'), [head, text, from] = al && al[kind] || [w('danger'), w('dangert')], zh = st.lang === 'zh', first = found && found[st.lang].split(zh ? '。' : '. ')[0], links = found && found.src.length ? found.src : maker ? maker.src : from && [from];
+    const body = text.replace(/\{[^}]*\}/, found ? zh ? '你这次查到的：' + first + '。' : 'What this check points to: ' + first + '. ' : TOWWHY[st.lang]) + (maker ? maker.say : '');
     return el('div', { className: 'warn', role: 'alert' }, el('h2', { textContent: head }), rows(G.cut(body).map(r => ({ ...r, kind: r.kind || 'care' }))), links ? el('p', {}, t('src') + (zh ? '：' : ': '), ...links.flatMap(([n, href], i) => [i ? ' · ' : null, el('a', { href, target: '_blank', rel: 'noopener', textContent: n })])) : null);
   };
 
@@ -618,7 +636,7 @@
   const firstBox = (small, cls = '') => el('div', { className: small ? 'first small' + (sensed(st.q) ? '' : ' line') : 'first' + cls }, el('p', { textContent: t('firstq') }), el('div', { className: 'chips' }, ...[...(small ? [] : [[t('injury'), 'injury']]), ...t('first').filter(([, kind]) => !small || !/^aid-/.test(kind || ''))].map(([name, kind]) => btn(name, () => { halt(st.cat, kind); showStop(); }))));
   // On an ordinary question the same choices fold into one line. CALM is well below the score at which the model calls a question a danger;
   // without the model they stay open.
-  const CALM = .03, calm = q => !!window.AtlasSense && !!q.trim() && dangerous(q) < CALM;
+  const CALM = .03, calm = q => !!window.AtlasSense && !!P().taught && !!q.trim() && dangerous(q) < CALM;
   const foldBox = () => calm(st.q) ? el('details', { className: 'every folded' }, el('summary', { textContent: t('foldq') }), firstBox()) : firstBox();
   // Things worth having but not needed to act go behind one line. What was opened stays open while the page is used.
   const opened = {};
@@ -651,7 +669,7 @@
   // Every problem this model can have, by area. Car warning lights come first, since they are what people see. Answers that belong under another one (sub), such as
   // each kind of fault code, are reached from there or by typing.
   function problems() {
-    const zh = st.lang === 'zh', kb = KB(), lamps = st.cat === 'car' ? L.LAMPS.filter(id => kb.some(e => e.id === id)) : [], used = new Set([...lamps, ...kb.filter(e => e.sub).map(e => e.id)]);
+    const zh = st.lang === 'zh', kb = KB(), lamps = (P().lamps || []).filter(id => kb.some(e => e.id === id)), used = new Set([...lamps, ...kb.filter(e => e.sub).map(e => e.id)]);
     const group = (label, list) => { list.forEach(e => used.add(e.id)); return list.length ? [el('h3', { textContent: label }), el('div', { className: 'names' }, ...list.map(e => btn(e[st.lang][0], () => openEntry(e.id))))] : []; };
     return el('div', { id: 'all' }, ...group(t('lampg'), lamps.map(id => kb.find(e => e.id === id))), ...(systems() || []).flatMap(s => group(s[st.lang], kb.filter(e => !used.has(e.id) && s.parts.includes(whereOf(e))))), ...group(zh ? '其他' : 'Other', kb.filter(e => !used.has(e.id))));
   }
@@ -746,7 +764,7 @@
       const ids = st.part ? search('', st.part, KB()).hits.map(h => h.e.id) : common();
       if (st.part) return o.append(...[el('h2', { textContent: pn(st.part) }), L.about(st.cat, st.part, li()) && el('p', { textContent: L.about(st.cat, st.part, li()) }), whereIs(st.part), ids.length && el('h2', { textContent: t('common') }), ids.length && listOf(ids), fold('part', t('extra'), [factsBox(), worksBox()])].filter(Boolean));
       // Warning lights are picked by their symbol. After them, four pictures at most: every other problem is behind "All problems", sorted by area.
-      const lamps = st.cat === 'car' ? L.LAMPS.filter(id => KB().some(e => e.id === id)) : [], extra = [worksBox(), helpBox(), st.cat === 'coffee' && !(mod() && mod().pod) && Real.entry(st.lang, openReal), savedBox()];
+      const lamps = (P().lamps || []).filter(id => KB().some(e => e.id === id)), extra = [worksBox(), helpBox(), st.cat === 'coffee' && !(mod() && mod().pod) && Real.entry(st.lang, openReal), savedBox()];
       const now = matches(); live = now.join(); $('found').textContent = now.length ? t('found')(now.length) : ''; if (now.length) return o.append(el('h2', { textContent: t('hits') }), listOf(now));
       return o.append(...[lamps.length && el('h2', { textContent: t('lampq') }), lamps.length && listOf(lamps, openEntry, 'lamps'), el('h2', { textContent: t('all') }), listOf(ids.filter(id => !lamps.includes(id)).slice(0, 4)), fold('home', t('extra'), extra)].filter(Boolean));
     }
@@ -814,7 +832,7 @@
   }
   const svg = (d, n) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS(s.namespaceURI, 'path'); for (const [k, v] of Object.entries({ viewBox: `0 0 ${n} ${n}`, width: n === 24 ? 22 : n, height: n === 24 ? 22 : n, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'aria-hidden': 'true' })) s.setAttribute(k, v); p.setAttribute('d', d); s.append(p); return s; };
   // Looking at the outside means looking at the car as it stands, so it is drawn whole. The slider still takes it apart.
-  const closed = () => st.cat === 'car' && !st.apart && P().outside.includes(showing());
+  const closed = () => !!P().outside && !st.apart && P().outside.includes(showing());
   function restart() { every = false; stopWeb(); endSolo(); Object.assign(st, { q: '', view: 'list', hits: [], id: null, step: 0, part: null, auto: false, spot: null, untold: false, misfit: null, wary: false }); scene3 && scene3.focus(null, true); $('q').value = ''; draw(); $('q').focus(); }
 
   const reveal = () => $('out').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -861,9 +879,9 @@
     if (alone && (inStep() || (alone.key === 'part' ? !st.part : st.part && !alone.ids.includes(st.part)))) endSolo();
     document.documentElement.lang = st.lang === 'zh' ? 'zh-CN' : 'en';
     for (const [id, k] of [['swapt', 'swap'], ['exl', 'ex'], ['xray', 'xr'], ['reset', 'rs'], ['ql', 'ql'], ['find', 'find'], ['web', 'web'], ['lang', 'lang'], ['note', 'note'], ['legal', 'legal']]) $(id).textContent = t(k); $('wrong').textContent = window.AtlasReport.T[st.lang].open;
-    $('web').textContent = t(canAsk() ? 'web' : 'openb'); $('web').hidden = !WEB || !(['guess', 'web', 'need'].includes(st.view) || st.view === 'choose' && st.loose); $('q').placeholder = mod() && mod().about ? (st.lang === 'zh' ? '例如：咖啡一滴一滴地出' : 'For example: only a few drops come out') : t('ph');
+    $('web').textContent = t(canAsk() ? 'web' : 'openb'); $('web').hidden = !WEB || !(['guess', 'web', 'need'].includes(st.view) || st.view === 'choose' && st.loose); $('q').placeholder = mod() && mod().about && P().text[st.lang].ph2 || t('ph');
     $('xray').setAttribute('aria-pressed', st.xray); $('explode').value = closed() ? 0 : st.ex;
-    document.querySelectorAll('#cats button').forEach(b => { b.textContent = t('kinds')[b.dataset.cat]; b.setAttribute('aria-pressed', b.dataset.cat === st.cat); }); $('cats').setAttribute('aria-label', t('kindl'));
+    document.querySelectorAll('#cats button').forEach(b => { b.hidden = !PACKS[b.dataset.cat]; b.textContent = t('kinds')[b.dataset.cat]; b.setAttribute('aria-pressed', b.dataset.cat === st.cat); }); $('cats').setAttribute('aria-label', t('kindl'));
     menu(); $('every').textContent = t(every ? 'close' : 'every'); $('every').setAttribute('aria-expanded', every); $('more3').textContent = t('view3'); $('swapt').textContent = t(st.model ? 'swap' : 'choose'); $('swap').classList.toggle('go', !st.model); $('legals').textContent = t('legals');
     tagUI();
     specLine();

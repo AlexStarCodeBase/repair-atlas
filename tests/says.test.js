@@ -1,7 +1,7 @@
 // Everyday wording finds the right answer. Run: node tests/says.test.js
 const fs = require('fs'), path = require('path'), assert = require('assert'), at = f => path.join(__dirname, '..', f);
-const API = { coffee: require(at('app/models.js')), car: require(at('app/cars-models.js')) }, SAYS = require(at('app/says.js')), M = require(at('app/match.js')), POD = require(at('app/pod-models.js'));
-const ids = new Set([...API.car.KB, ...API.coffee.KB, ...API.car.MODELS.flatMap(m => API.car.kbFor(m.id)), ...POD.MODELS.flatMap(m => POD.kbFor(m.id))].map(e => e.id));
+const API = { coffee: require(at('app/models.js')), car: require(at('app/cars-models.js')), printer: require(at('app/printer-models.js')) }, SAYS = require(at('app/says.js')), M = require(at('app/match.js')), POD = require(at('app/pod-models.js'));
+const ids = new Set([...API.car.KB, ...API.coffee.KB, ...API.car.MODELS.flatMap(m => API.car.kbFor(m.id)), ...POD.MODELS.flatMap(m => POD.kbFor(m.id)), ...API.printer.MODELS.flatMap(m => API.printer.kbFor(m.id))].map(e => e.id));
 // Every line belongs to an answer that exists, and "=id" borrows from one that has lines.
 for (const c in SAYS) for (const id in SAYS[c]) { assert(id === '-' || ids.has(id), 'no such answer: ' + id); for (const l of SAYS[c][id].split('|')) { assert(l.trim(), 'an empty sentence in ' + id); if (l[0] === '=') assert(SAYS[c][l.slice(1)], id + ' borrows from ' + l); } }
 const rows = fs.readFileSync(at('tests/says-check.txt'), 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|')), lines = new Set(Object.values(SAYS).flatMap(c => Object.values(c)).flatMap(s => s.split('|')));

@@ -1,5 +1,5 @@
 // Drawings of each problem, plain words for each part, and links between answers. Run: node tests/looks.test.js
-const L = require('../app/looks.js'), K = { coffee: require('../app/kb.js'), car: require('../app/cars-kb.js') }; require('../app/pod-pics.js'); require('../app/cars-models.js');
+const L = require('../app/looks.js'), K = { coffee: require('../app/kb.js'), car: require('../app/cars-kb.js'), printer: require('../app/printer-models.js') }; require('../app/pod-pics.js'); require('../app/printer-pics.js'); require('../app/cars-models.js');
 let n = 0, bad = 0; const ok = (x, ...m) => { n++; if (!x) { bad++; console.log('FAIL', ...m); } };
 for (const c in K) {
   for (const id in L.LOOKS[c]) {

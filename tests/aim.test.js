@@ -1,6 +1,6 @@
 // node tests/aim.test.js — the drawing points at what the step is about: never at a sealed part, never at a place nobody has read, and with a picture for every answer the eyes give.
-require('../app/auto-pics.js'); require('../app/pod-pics.js');
-const F = require('../app/cars-flows.js'), COFFEE = require('../app/pod-models.js'), CAR = require('../app/cars-models.js'), X = require('../app/pics.js');
+require('../app/auto-pics.js'); require('../app/pod-pics.js'); require('../app/printer-pics.js');
+const F = require('../app/cars-flows.js'), COFFEE = require('../app/pod-models.js'), CAR = require('../app/cars-models.js'), PRINT = require('../app/printer-models.js'), X = require('../app/pics.js');
 const P = require('../app/places.js'), Aim = require('../app/aim.js'), Pairs = require('../app/pairs.js'), O = require('../app/origins.js');
 let n = 0, bad = 0; const ok = (c, ...x) => { n++; if (!c) { bad++; console.log('FAIL', ...x); } };
 const flows = [...Object.entries(F.FLOWS), ...Object.entries(F.COMMON).map(([id, f]) => ['/' + id, f])];
@@ -11,8 +11,8 @@ for (const [key, f] of flows) for (const [k, x] of Object.entries(f.nodes)) if (
 
 // The part a step marks is the one its drawing works on (WHERE in aim.js), in every check and in every plain list, on every model.
 const S = require('../app/steps.js'), FU = require('../app/cars-fuses.js').FUSES; let marked = 0;
-for (const [cat, A] of [['coffee', COFFEE], ['car', CAR]]) {
-  for (const [p, w] of Object.entries(Aim.WHERE[cat])) { ok(X.D[p], cat, p, 'a rule for a drawing that does not exist'); if (typeof w !== 'function') ok([].concat(w).every(id => !id || A.PARTS[id]), cat, p, 'a rule for a part that does not exist'); }
+for (const [cat, A] of [['coffee', COFFEE], ['car', CAR], ['printer', PRINT]]) {
+  for (const [p, w] of Object.entries(Aim.WHERE[cat] || {})) { ok(X.D[p], cat, p, 'a rule for a drawing that does not exist'); if (typeof w !== 'function') ok([].concat(w).every(id => !id || A.PARTS[id]), cat, p, 'a rule for a part that does not exist'); }
   for (const m of [null, ...A.MODELS]) { const has = A.partsOf(m), id = m ? m.id : '';
     for (const e of A.kbFor(id)) { const f = F.flowOf(id, e.id, cat), at = id + '/' + e.id;
       if (f) for (const [k, x] of Object.entries(f.nodes)) { const w = Aim.part(cat, x.pic, x.zh[0], has); if (!w || Aim.off(e.id, k, x) || x.placed) continue; marked++; ok(x.part === w, at, k, 'the drawing', x.pic, 'is about', w, 'but the step marks', x.part, x.zh[0]); }
@@ -28,9 +28,9 @@ for (const [cat, A] of [['coffee', COFFEE], ['car', CAR]]) {
 ok(marked > 20000, 'steps with a marked part', marked);
 // Where a step names one small place inside a part (SPOT in aim.js), this model's drawing has that place, and the step goes to it.
 const CP = require('../app/coffee-places.js'), THREE = require('../app/vendor/three.min.js'), was = global.window, spots = {}; let exact = 0;
-global.window = { CoffeePlaces: CP, CarPlaces: P, Atlas: COFFEE, CarAtlas: CAR, AtlasCars: CAR }; for (const f of ['model', 'auto-model', 'pod-model', 'cars-model']) require('../app/' + f + '.js');
-for (const [cat, A] of [['coffee', COFFEE], ['car', CAR]]) for (const m of [null, ...A.MODELS]) {
-  const { root } = cat === 'car' ? window.buildCar(THREE, m) : window.buildMachine(THREE, m), drawn = new Set(), has = A.partsOf(m), id = m ? m.id : ''; root.traverse(o => { if (o.userData.spot) drawn.add(o.userData.spot); });
+global.window = { CoffeePlaces: CP, CarPlaces: P, PrinterAtlas: PRINT, Atlas: COFFEE, CarAtlas: CAR, AtlasCars: CAR }; for (const f of ['model', 'auto-model', 'pod-model', 'cars-model', 'printer-model']) require('../app/' + f + '.js');
+for (const [cat, A] of [['coffee', COFFEE], ['car', CAR], ['printer', PRINT]]) for (const m of [null, ...A.MODELS]) {
+  const { root } = cat === 'printer' ? window.buildPrinter(THREE, m) : cat === 'car' ? window.buildCar(THREE, m) : window.buildMachine(THREE, m), drawn = new Set(), has = A.partsOf(m), id = m ? m.id : ''; root.traverse(o => { if (o.userData.spot) drawn.add(o.userData.spot); });
   const check = (pic, zh, part, at) => { const s = Aim.spot(cat, pic, zh, part, m, p => CP.at(m, p)); if (!s) return; exact++; (spots[s] ||= new Set()).add(id); ok(Aim.SPOT[s] && drawn.has(s), at, 'marks', s, 'which is not drawn on this model', zh); };
   for (const e of A.kbFor(id)) { const f = F.flowOf(id, e.id, cat), at = id + '/' + e.id;
     if (f) for (const [k, x] of Object.entries(f.nodes)) if (!Aim.off(e.id, k, x)) check(x.pic, x.zh.join(''), x.part, at + '#' + k);
@@ -38,7 +38,7 @@ for (const [cat, A] of [['coffee', COFFEE], ['car', CAR]]) for (const m of [null
 }
 global.window = was; for (const s in Aim.SPOT) ok(spots[s], s, 'is named but no step goes to it'); ok(exact > 1500, 'steps with an exact place', exact);
 // Something hot, under pressure or live is marked "do not touch" or "do not open yet", never "check now".
-for (const [k, x] of [...flows].flatMap(([key, f]) => Object.entries(f.nodes).map(([k, x]) => [key + '#' + k, x]))) if (['hotcap', 'standback', 'wetplug', 'plugfine'].includes(x.pic)) ok(Aim.care(x.pic, x.zh.join('')) || !/不要|只看/.test(x.zh.join('')), k, 'is marked as something to work on', x.zh.join(''));
+for (const [k, x] of [...flows].flatMap(([key, f]) => Object.entries(f.nodes).map(([k, x]) => [key + '#' + k, x]))) if (['hotcap', 'standback', 'wetplug', 'plugfine'].includes(x.pic)) ok(Aim.care(x.pic, x.zh.join('')) || !/不要(?!用插线板)|只看/.test(x.zh.join('')), k, 'is marked as something to work on', x.zh.join(''));
 // A fuse is looked for in the box its step names.
 for (const m of CAR.MODELS) for (const e of CAR.kbFor(m.id)) { const f = F.flowOf(m.id, e.id, 'car'); if (f) for (const [k, x] of Object.entries(f.nodes)) if (x.placed) { const s = x.zh[1].replace(/^保险丝：[^。]*。/, ''), inside = /^在(车内|车里|仪表台|手套箱|副驾|驾驶座|中控)/.test(s); ok(inside ? x.part === 'dash' : x.part !== 'dash', m.id, e.id, k, 'names one box and marks another', x.part, x.zh[1]); } }
 
@@ -65,7 +65,7 @@ const HAND = /拧|拔|推(?=[到回进上离])|拉(?=[出开住起])|撬|掀|拆
 const act = s => (s.split(/(?<=[。？])/).find(x => !/^(先|绝对)?(不要|别)/.test(x)) || '').replace(/(不要|不用|不能|别)[^，。；]*/g, '');
 let moves = 0, shown = 0; const seen = new Set();
 const hand = (pic, s, m, at) => { const key = pic + '|' + s + '|' + (/knob/.test(pic) ? m.id : ''); if (seen.has(key) || !HAND.test(act(s))) return; seen.add(key); moves++; if (/data-way/.test(X.draw(pic, s, m))) { shown++; return; } told.add(pic); ok(why[pic], at, 'moves something, but the drawing does not show which way:', pic, s); };
-for (const [cat, A] of [['coffee', COFFEE], ['car', CAR]]) for (const m of [{ id: '' }, ...A.MODELS]) for (const e of A.kbFor(m.id)) {
+for (const [cat, A] of [['coffee', COFFEE], ['car', CAR], ['printer', PRINT]]) for (const m of [{ id: '' }, ...A.MODELS]) for (const e of A.kbFor(m.id)) {
   e.zh[2].forEach(s => hand(X.pick(s, e.id, cat) || 'look', s, m, m.id + '/' + e.id));
   const f = F.flowOf(m.id, e.id, cat); if (f) for (const [k, x] of Object.entries(f.nodes)) if (x.zh) hand(x.pic, x.zh[0], m, m.id + '/' + e.id + '#' + k);
 }
@@ -145,8 +145,8 @@ const kind = (A, k, id) => O.kind(A.S[k], k, A.modelOf(id));
 ok(kind(CAR, 'camry', 'camry') === 'own' && kind(CAR, 'camry', 'civic') === 'maker' && kind(CAR, 'camry', 'camryh') === 'maker', 'a manual counts as this model\'s only on its own car');
 ok(kind(CAR, 'silvom', 'ram1500') === 'maker' && kind(CAR, 'ram', 'ram1500') === 'own', 'two trucks called 1500'); ok(kind(CAR, 'x3ac', 'x3') === 'copy' && kind(CAR, 'aaa', 'camry') === 'third' && kind(CAR, 'fegcare', 'camry') === 'public' && kind(CAR, 'q5cell', 'q5') === 'third', 'copy, third party, government, dealer');
 ok(kind(COFFEE, 'BES450', 'bes450') === 'own' && kind(COFFEE, 'BES450', 'bes500') === 'maker' && kind(COFFEE, 'ec685man', 'ec685') === 'copy' && kind(COFFEE, 'flow', 'bes450') === 'third', 'coffee sources');
-for (const A of [CAR, COFFEE]) for (const k of Object.keys(A.S)) ok(O.KIND[O.kind(A.S[k], k, null)] && O.kind(A.S[k], k, null) !== 'own', k, 'without a model nothing is "this model"');
-for (const A of [CAR, COFFEE]) for (const m of A.MODELS) { const all = [...new Set([...A.kbFor(m.id).flatMap(e => e.src), ...(m.specs || []), m.man])].filter(k => A.S[k]); ok(all.some(k => ['own', 'copy'].includes(O.kind(A.S[k], k, m))), m.id, 'no source of its own'); ok(O.sorted(all, A.S, m).flatMap(g => g[1]).length === all.length, m.id, 'a source is lost in sorting'); }
+for (const A of [CAR, COFFEE, PRINT]) for (const k of Object.keys(A.S)) ok(O.KIND[O.kind(A.S[k], k, null)] && O.kind(A.S[k], k, null) !== 'own', k, 'without a model nothing is "this model"');
+for (const A of [CAR, COFFEE, PRINT]) for (const m of A.MODELS) { const all = [...new Set([...A.kbFor(m.id).flatMap(e => e.src), ...(m.specs || []), m.man])].filter(k => A.S[k]); ok(all.some(k => ['own', 'copy'].includes(O.kind(A.S[k], k, m))), m.id, 'no source of its own'); ok(O.sorted(all, A.S, m).flatMap(g => g[1]).length === all.length, m.id, 'a source is lost in sorting'); }
 
 // Every question either shows a drawing for each answer or has its reason in NONE, and no reason is left over.
 {

@@ -153,7 +153,7 @@
       steps.forEach(([name, part, pic, why, zh, zd, en, ed, more = {}], i) => {
         const found = why.map(w => FOUND[w.replace('?', '')]).find(Boolean) || null, next = more.still || (steps[i + 1] ? steps[i + 1][0] : 'hand');
         nodes[name] = { kind: more.ask ? 'ask' : 'do', part, pic, why, zh: [zh, zd], en: [en, ed], ...(more.list && { list: more.list }),
-          to: more.ask || (more.end ? [['quiet', '已经停用', 'I have stopped using it', 'hand']] : [more.good ? [...more.good, 'solved', found] : ['yes', ...GOOD[id], 'solved', found], [...(more.bad || ['no', ...BAD[id]]), next, next === 'hand' && LEFT[id] ? [...LEFT[id], 'all'] : null]]) };
+          to: more.ask || (more.end ? [['quiet', '已经停用', 'I have stopped using it', 'hand']] : [more.goodto ? [...more.good, more.goodto] : more.good ? [...more.good, 'solved', found] : ['yes', ...GOOD[id], 'solved', found], [...(more.bad || ['no', ...BAD[id]]), next, next === 'hand' && LEFT[id] ? [...LEFT[id], 'all'] : null]]) };
       });
       // A tested part that did not help is not blamed any more, except when a question first pointed to it.
       flows[key] = [manual, { start: steps[0][0], seen: SEEN[id], nodes }];

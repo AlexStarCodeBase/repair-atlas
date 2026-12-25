@@ -20,6 +20,14 @@
       ['power', '没电、亮灯、提示或响声', 'Power, lights, messages or noise', 'nopower trip buttons sensor noise noheat beeps grindnoise airlock apower alights apucks awater anoise abeans aidle arinse ppower plights pnoise pwater pclock pnoclock volts spill avolts aspill pvolts pspill reset areset preset watt awatt dryrun adryrun pdryrun blackout ablackout pblackout gauge dropped'],
       ['stuck', '手柄或零件卡住、装不上', 'A handle or part is stuck', 'lock slip seal screen basket astuck abrewer pstuck part apart ppart pull dropped'],
       ['care', '清洁、怎么用或买卖', 'Cleaning, how to use it, or buying', 'descale clean store water warm basket beans dial froth usedbuy seal aclean adescale astore aidle aused ahopper abrewer pclean pdescale pstore pidle pused pfit phot pclock pneedle first drinks wash spill volts bugs afirst adrinks awash akind aspill avolts abugs pfirst piced pwash pkind pspill pvolts pbugs reset move support sink areset amove asupport asink preset pmove psupport caff acaff pcaff shine ashine pshine part apart ppart tall atall ptall hard ahard phard milkpick amilkpick feed afeed pair apair watt awatt odor aodor podor volume avolume pvolume gauge tankmix atankmix ptankmix kids akids pkids grinder place aplace pplace precycle pull']
+    ],
+    printer: [
+      ['stick', '粘不住，或翘起来', 'It does not stick, or it lifts', 'nostick squish warp wash3d'],
+      ['flow', '不出料、堵了，或裹成一团', 'No filament, a clog or a blob', 'noflow3d gaps blob dry3d'],
+      ['look', '打出来不好看', 'The print looks wrong', 'stringing gaps layershift warp squish dry3d'],
+      ['stop', '开不了机、报错或停下来', 'It will not start, or stops with an error', 'nopower3d noheat3d homing codes3d blob recall3d'],
+      ['net', '连不上网，或收不到文件', 'It will not connect or receive files', 'offline'],
+      ['care', '保养、召回和怎么用', 'Care, recalls and how to use it', 'care3d recall3d wash3d dry3d codes3d']
     ]
   };
   const sorts = Object.fromEntries(Object.entries(KINDS).map(([c, l]) => [c, l.map(([key, zh, en, ids]) => ({ key, zh, en, ids: ids.split(' ') }))]));

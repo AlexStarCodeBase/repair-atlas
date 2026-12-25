@@ -1,7 +1,7 @@
 // node tests/danger.test.js — the page that opens has to be about this danger, not only about some danger, and by the rules alone: a car in the water, a hand held by
 // the current, something hot in the eye, a burn. And what only sounds like one of them stays an ordinary question.
 // The first of each group is word for word from the independent review of December 24 (version 7acd5dd). All of them shaped the rules, so they measure nothing new.
-const M = require('../app/match.js'), R = require('../app/risk.js'), S = require('../app/sense.js'), API = { coffee: require('../app/models.js'), car: require('../app/cars-models.js') };
+const M = require('../app/match.js'), R = require('../app/risk.js'), S = require('../app/sense.js'), API = { coffee: require('../app/models.js'), car: require('../app/cars-models.js'), printer: require('../app/printer-models.js') };
 let n = 0, bad = 0; const is = (ok, ...say) => { n++; if (!ok) { bad++; console.log('FAIL', ...say); } }, aid = q => M.hurt(M.plain(q)), read = q => API.car.settle(M.plain(q));
 const PAGES = {
   sink: ["we're sinking in a canal and my door won't budge", '车滑进湖里了，水已经灌到脚边', 'trapped in a car in the river', 'nose of the car is underwater, how do I get out', "car's in the lake, electric windows are dead", 'water is rising inside the car, we\'re in a pond', 'the back windows are already below the waterline and the kids are in the back', '车在河里往下沉，门怎么都推不开', '一家人困在车里，车在鱼塘里往下沉', '车头已经没到水下面了，怎么出去', '桥下积水太深车熄火了，水漫过座椅，门推不开', '车漂在河上，水不停往里灌'],

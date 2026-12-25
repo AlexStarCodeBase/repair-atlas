@@ -1,6 +1,6 @@
 // Every model on the site is finished, as tools/model.js counts it, and every model and problem has an address that leads back to it.
 const { ALL, MEANT, check, open } = require('../tools/model.js'), R = require('../app/route.js'), assert = require('assert');
-const APIS = { coffee: require('../app/pod-models.js'), car: require('../app/cars-models.js') };
+const APIS = { coffee: require('../app/pod-models.js'), car: require('../app/cars-models.js'), printer: require('../app/printer-models.js') };
 for (const m of ALL) assert.deepStrictEqual(open(m).map(x => x.what + ': ' + x.missing.join(', ')), [], m.id + ' is not finished (node tools/model.js ' + m.id + ')');
 for (const k in MEANT) assert(ALL.some(m => m.id === k.split('/')[0]), k);
 assert(check({ ...ALL[0], id: 'new', full: 'Nobody Machine', specs: [] }).filter(x => x.missing.length && !x.soft).length >= 4, 'an empty model passes');

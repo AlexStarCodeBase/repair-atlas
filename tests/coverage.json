@@ -4,14 +4,15 @@
   "auto": 6,
   "pod": 9,
   "car": 60,
-  "guided": 4107,
+  "printer": 4,
+  "guided": 4155,
   "combos": {
-   "mixed": 2007,
-   "general": 1918,
-   "common": 9066,
-   "steps": 728,
-   "model": 182,
-   "none": 1211
+   "mixed": 2026,
+   "general": 1923,
+   "common": 9068,
+   "steps": 741,
+   "model": 206,
+   "none": 1216
   },
   "records": 378,
   "examples": 45
@@ -15128,7 +15129,75 @@
   "crvh/charging": "none",
   "crvh/screen": "none",
   "crvh/range": "none",
-  "crvh/hvinfo": "steps"
+  "crvh/hvinfo": "steps",
+  "a1mini/nostick": "model",
+  "a1mini/squish": "model",
+  "a1mini/noflow3d": "model",
+  "a1mini/stringing": "model",
+  "a1mini/blob": "model",
+  "a1mini/layershift": "mixed",
+  "a1mini/warp": "model",
+  "a1mini/gaps": "model",
+  "a1mini/homing": "model",
+  "a1mini/noheat3d": "model",
+  "a1mini/nopower3d": "general",
+  "a1mini/offline": "mixed",
+  "a1mini/wash3d": "steps",
+  "a1mini/dry3d": "steps",
+  "a1mini/codes3d": "steps",
+  "a1mini/recall3d": "steps",
+  "a1mini/care3d": "none",
+  "a1/nostick": "model",
+  "a1/squish": "model",
+  "a1/noflow3d": "model",
+  "a1/stringing": "model",
+  "a1/blob": "model",
+  "a1/layershift": "model",
+  "a1/warp": "model",
+  "a1/gaps": "model",
+  "a1/homing": "model",
+  "a1/noheat3d": "mixed",
+  "a1/nopower3d": "model",
+  "a1/offline": "mixed",
+  "a1/wash3d": "steps",
+  "a1/dry3d": "steps",
+  "a1/codes3d": "steps",
+  "a1/recall3d": "steps",
+  "a1/care3d": "steps",
+  "p1s/nostick": "mixed",
+  "p1s/squish": "mixed",
+  "p1s/noflow3d": "general",
+  "p1s/stringing": "model",
+  "p1s/blob": "mixed",
+  "p1s/layershift": "mixed",
+  "p1s/warp": "model",
+  "p1s/gaps": "mixed",
+  "p1s/homing": "general",
+  "p1s/noheat3d": "mixed",
+  "p1s/nopower3d": "general",
+  "p1s/offline": "mixed",
+  "p1s/wash3d": "steps",
+  "p1s/dry3d": "steps",
+  "p1s/codes3d": "steps",
+  "p1s/recall3d": "none",
+  "p1s/care3d": "none",
+  "centauricarbon/nostick": "model",
+  "centauricarbon/squish": "mixed",
+  "centauricarbon/noflow3d": "mixed",
+  "centauricarbon/stringing": "general",
+  "centauricarbon/blob": "model",
+  "centauricarbon/layershift": "mixed",
+  "centauricarbon/warp": "mixed",
+  "centauricarbon/gaps": "mixed",
+  "centauricarbon/homing": "mixed",
+  "centauricarbon/noheat3d": "model",
+  "centauricarbon/nopower3d": "mixed",
+  "centauricarbon/offline": "mixed",
+  "centauricarbon/wash3d": "common",
+  "centauricarbon/dry3d": "common",
+  "centauricarbon/codes3d": "steps",
+  "centauricarbon/recall3d": "none",
+  "centauricarbon/care3d": "none"
  },
  "guided": {
   "bes450/nopower": {
@@ -39772,6 +39841,294 @@
    "reasons": 5,
    "general": 4,
    "withPage": 0
+  },
+  "a1mini/nostick": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1mini/squish": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1mini/noflow3d": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1mini/stringing": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1mini/blob": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1mini/layershift": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 0
+  },
+  "a1mini/warp": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1mini/gaps": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1mini/homing": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1mini/noheat3d": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 1
+  },
+  "a1mini/nopower3d": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "a1mini/offline": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 5,
+   "withPage": 0
+  },
+  "a1/nostick": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1/squish": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1/noflow3d": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1/stringing": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1/blob": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1/layershift": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1/warp": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1/gaps": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1/homing": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1/noheat3d": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 1
+  },
+  "a1/nopower3d": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1/offline": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 5,
+   "withPage": 0
+  },
+  "p1s/nostick": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 0
+  },
+  "p1s/squish": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 0
+  },
+  "p1s/noflow3d": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "p1s/stringing": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "p1s/blob": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 0
+  },
+  "p1s/layershift": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 0
+  },
+  "p1s/warp": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 0
+  },
+  "p1s/gaps": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "p1s/homing": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 3,
+   "withPage": 0
+  },
+  "p1s/noheat3d": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "p1s/nopower3d": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "p1s/offline": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 0
+  },
+  "centauricarbon/nostick": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 0
+  },
+  "centauricarbon/squish": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 0
+  },
+  "centauricarbon/noflow3d": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 0
+  },
+  "centauricarbon/stringing": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "centauricarbon/blob": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "centauricarbon/layershift": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 0
+  },
+  "centauricarbon/warp": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 0
+  },
+  "centauricarbon/gaps": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 0
+  },
+  "centauricarbon/homing": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 0
+  },
+  "centauricarbon/noheat3d": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 1
+  },
+  "centauricarbon/nopower3d": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 0
+  },
+  "centauricarbon/offline": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 0
   }
  },
  "demos": {
@@ -40176,6 +40533,22 @@
   "crvh": {
    "own": 3,
    "tires": 3
+  },
+  "a1mini": {
+   "print": 11,
+   "heat": 3
+  },
+  "a1": {
+   "print": 11,
+   "heat": 3
+  },
+  "p1s": {
+   "print": 11,
+   "heat": 3
+  },
+  "centauricarbon": {
+   "print": 11,
+   "heat": 3
   }
  },
  "noPicture": [],

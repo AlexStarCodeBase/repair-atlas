@@ -48,7 +48,7 @@
   const LEAVE = /(不要|不能|别|勿)[^，。；]*(碰|摸|伸手|伸进|打开|开盖|开引擎盖|拆|拧开|捅|拔|拉线)|只看|先不要开|离[^，。；]*远/;
   // undefined = no opinion. has = the parts this model has.
   function part(cat, pic, zh, has) {
-    let w = WHERE[cat][pic]; if (typeof w === 'function') w = w(zh); if (w === undefined || w === '') return w;
+    let w = (WHERE[cat] || {})[pic]; if (typeof w === 'function') w = w(zh); if (w === undefined || w === '') return w;
     return [].concat(w).find(p => has.includes(p));
   }
   // One step of a plain list. words = part() of steps.js, jump = jump() of places.js: where the clamps go on a car whose battery is out of reach.
@@ -80,6 +80,7 @@
       if (id === 'porta') return ['basket', 'holes', 'rimwipe'].includes(pic) && /粉碗/.test(zh) ? 'basket' : null;
       return id === 'wand' && pic === 'nozzle' && /喷嘴/.test(zh) ? 'tip' : null;
     }
+    if (cat !== 'car') return null;
     if (id === 'brake') return pic === 'fluid' ? 'fluid' : null;
     if (id === 'oil') return pic === 'oiladd' ? 'oilcap' : ['dip', 'level'].includes(pic) && !(m && ['run', 'off'].includes(m.gauge)) ? 'dipstick' : null;
     if (id !== 'dash') return null;
