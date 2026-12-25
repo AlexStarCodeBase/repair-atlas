@@ -3,15 +3,15 @@
   "coffee": 19,
   "auto": 6,
   "pod": 9,
-  "car": 48,
-  "guided": 3387,
+  "car": 49,
+  "guided": 3447,
   "combos": {
-   "mixed": 1748,
-   "general": 1463,
-   "common": 7414,
-   "steps": 688,
-   "model": 176,
-   "none": 1055
+   "mixed": 1786,
+   "general": 1484,
+   "common": 7553,
+   "steps": 690,
+   "model": 177,
+   "none": 1068
   },
   "records": 378,
   "examples": 45
@@ -8923,6 +8923,220 @@
   "outback/screen": "none",
   "outback/range": "none",
   "outback/hvinfo": "none",
+  "forester/nostart": "mixed",
+  "forester/jump": "steps",
+  "forester/battlight": "mixed",
+  "forester/mil": "mixed",
+  "forester/oillight": "mixed",
+  "forester/oilcheck": "common",
+  "forester/overheat": "mixed",
+  "forester/coolantlow": "common",
+  "forester/tpms": "model",
+  "forester/flat": "common",
+  "forester/tread": "common",
+  "forester/vibration": "mixed",
+  "forester/pull": "mixed",
+  "forester/brakenoise": "mixed",
+  "forester/brakelight": "mixed",
+  "forester/srs": "common",
+  "forester/wipers": "common",
+  "forester/washer": "mixed",
+  "forester/headlight": "mixed",
+  "forester/taillight": "mixed",
+  "forester/fuse": "common",
+  "forester/key": "mixed",
+  "forester/shift": "mixed",
+  "forester/acwarm": "mixed",
+  "forester/cabinfilter": "steps",
+  "forester/foggy": "general",
+  "forester/glare": "mixed",
+  "forester/leaks": "mixed",
+  "forester/enginenoise": "general",
+  "forester/airfilter": "common",
+  "forester/thirsty": "mixed",
+  "forester/gascap": "common",
+  "forester/hoodopen": "common",
+  "forester/wrongfuel": "mixed",
+  "forester/lockedin": "common",
+  "forester/window": "mixed",
+  "forester/doors": "general",
+  "forester/heater": "general",
+  "forester/drain": "mixed",
+  "forester/weak": "general",
+  "forester/gearbox": "mixed",
+  "forester/slip": "mixed",
+  "forester/chip": "common",
+  "forester/wetfloor": "general",
+  "forester/phone": "general",
+  "forester/camera": "general",
+  "forester/parkbrake": "mixed",
+  "forester/nofuel": "common",
+  "forester/bump": "general",
+  "forester/alarm": "mixed",
+  "forester/belt": "mixed",
+  "forester/beltneck": "common",
+  "forester/service": "common",
+  "forester/wiperdead": "mixed",
+  "forester/beep": "general",
+  "forester/cruise": "mixed",
+  "forester/assist": "general",
+  "forester/mirror": "mixed",
+  "forester/steering": "mixed",
+  "forester/smell": "general",
+  "forester/keyturn": "general",
+  "forester/domelight": "general",
+  "forester/alllights": "general",
+  "forester/battclean": "common",
+  "forester/brakerust": "common",
+  "forester/garage": "mixed",
+  "forester/mice": "common",
+  "forester/paint": "common",
+  "forester/startstop": "mixed",
+  "forester/smog": "mixed",
+  "forester/pumpclick": "general",
+  "forester/wheellock": "common",
+  "forester/gauges": "mixed",
+  "forester/reardefrost": "mixed",
+  "forester/seatheat": "mixed",
+  "forester/squeak": "general",
+  "forester/doorclose": "general",
+  "forester/towcar": "common",
+  "forester/windnoise": "general",
+  "forester/remotestart": "mixed",
+  "forester/hazards": "mixed",
+  "forester/glovebox": "general",
+  "forester/codes": "general",
+  "forester/misfire": "common",
+  "forester/lean": "common",
+  "forester/rich": "common",
+  "forester/catcode": "common",
+  "forester/evap": "common",
+  "forester/coldcode": "common",
+  "forester/o2code": "common",
+  "forester/camcode": "common",
+  "forester/transcode": "common",
+  "forester/quote": "common",
+  "forester/due": "common",
+  "forester/patch": "common",
+  "forester/newtires": "common",
+  "forester/sat": "common",
+  "forester/usedcar": "common",
+  "forester/recall": "common",
+  "forester/catgone": "common",
+  "forester/stall": "common",
+  "forester/exhaustsmoke": "common",
+  "forester/warmup": "common",
+  "forester/floaty": "common",
+  "forester/revgrind": "common",
+  "forester/lens": "common",
+  "forester/octane": "common",
+  "forester/e15": "common",
+  "forester/oilmuch": "common",
+  "forester/turnnoise": "common",
+  "forester/winter": "common",
+  "forester/batage": "common",
+  "forester/parkhit": "common",
+  "forester/blownworth": "common",
+  "forester/shieldrattle": "common",
+  "forester/outwarranty": "common",
+  "forester/snowstuck": "common",
+  "forester/longpark": "common",
+  "forester/oilwhich": "common",
+  "forester/crash": "common",
+  "forester/deer": "common",
+  "forester/tiresize": "common",
+  "forester/dealeronly": "common",
+  "forester/lostkey": "common",
+  "forester/childseat": "common",
+  "forester/additive": "common",
+  "forester/hail": "common",
+  "forester/spillseat": "common",
+  "forester/carbugs": "common",
+  "forester/towedaway": "common",
+  "forester/canttow": "common",
+  "forester/roofmax": "common",
+  "forester/rust": "common",
+  "forester/washcar": "common",
+  "forester/servicecontract": "common",
+  "forester/wearlife": "common",
+  "forester/watergas": "common",
+  "forester/iceglass": "common",
+  "forester/modes": "common",
+  "forester/downhill": "common",
+  "forester/rain": "common",
+  "forester/sleepcar": "common",
+  "forester/findshop": "common",
+  "forester/cameback": "common",
+  "forester/claim": "common",
+  "forester/roadtrip": "common",
+  "forester/wrongcool": "common",
+  "forester/battswap": "common",
+  "forester/lightgone": "common",
+  "forester/drovebrake": "common",
+  "forester/sap": "common",
+  "forester/bumperoff": "common",
+  "forester/oldcar": "common",
+  "forester/donut": "common",
+  "forester/seatstuck": "common",
+  "forester/autohold": "common",
+  "forester/rattle": "common",
+  "forester/sellcar": "common",
+  "forester/acshake": "common",
+  "forester/startsort": "common",
+  "forester/gpsmap": "common",
+  "forester/smashed": "common",
+  "forester/breakin": "common",
+  "forester/dashcam": "common",
+  "forester/savegas": "common",
+  "forester/tint": "common",
+  "forester/washbay": "common",
+  "forester/highidle": "common",
+  "forester/beamaim": "common",
+  "forester/lugstuck": "common",
+  "forester/curbrash": "common",
+  "forester/pethair": "common",
+  "forester/chains": "common",
+  "forester/mirrorfell": "common",
+  "forester/headliner": "common",
+  "forester/totaled": "common",
+  "forester/lampfog": "common",
+  "forester/wheelbearing": "common",
+  "forester/cvaxle": "common",
+  "forester/headgasket": "common",
+  "forester/drivebelt": "common",
+  "forester/fuelpumpbad": "common",
+  "forester/wipedata": "common",
+  "forester/phonecharge": "common",
+  "forester/radio": "common",
+  "forester/recycle": "common",
+  "forester/hotcabin": "common",
+  "forester/drowsy": "common",
+  "forester/plate": "common",
+  "forester/leaseend": "common",
+  "forester/dashsound": "common",
+  "forester/diybrake": "common",
+  "forester/diyoil": "common",
+  "forester/nitrogen": "common",
+  "forester/extinguisher": "common",
+  "forester/laneoff": "common",
+  "forester/isgoff": "common",
+  "forester/shocks": "common",
+  "forester/enginemount": "common",
+  "forester/turbo": "common",
+  "forester/diyplugs": "common",
+  "forester/evlimit": "none",
+  "forester/evrain": "none",
+  "forester/evlife": "none",
+  "forester/evbreakin": "none",
+  "forester/evsmog": "none",
+  "forester/evhome": "none",
+  "forester/evplug": "none",
+  "forester/evempty": "none",
+  "forester/onepedal": "none",
+  "forester/charging": "none",
+  "forester/screen": "none",
+  "forester/range": "none",
+  "forester/hvinfo": "none",
   "glc/nostart": "mixed",
   "glc/jump": "steps",
   "glc/battlight": "general",
@@ -27347,6 +27561,366 @@
    "general": 4,
    "withPage": 1
   },
+  "forester/nostart": {
+   "questions": 7,
+   "reasons": 11,
+   "general": 3,
+   "withPage": 8
+  },
+  "forester/tpms": {
+   "questions": 9,
+   "reasons": 12,
+   "general": 0,
+   "withPage": 12
+  },
+  "forester/mil": {
+   "questions": 7,
+   "reasons": 10,
+   "general": 3,
+   "withPage": 7
+  },
+  "forester/overheat": {
+   "questions": 8,
+   "reasons": 14,
+   "general": 5,
+   "withPage": 9
+  },
+  "forester/acwarm": {
+   "questions": 5,
+   "reasons": 9,
+   "general": 4,
+   "withPage": 5
+  },
+  "forester/key": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 4
+  },
+  "forester/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "forester/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 5,
+   "withPage": 3
+  },
+  "forester/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
+  "forester/glare": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
+  "forester/thirsty": {
+   "questions": 9,
+   "reasons": 16,
+   "general": 11,
+   "withPage": 5
+  },
+  "forester/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 5
+  },
+  "forester/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 10,
+   "withPage": 3
+  },
+  "forester/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
+  "forester/steering": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
+  },
+  "forester/weak": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "forester/codes": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "forester/gearbox": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 1
+  },
+  "forester/drain": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 5,
+   "withPage": 1
+  },
+  "forester/heater": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "forester/enginenoise": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "forester/smell": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "forester/alllights": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 3,
+   "withPage": 0
+  },
+  "forester/headlight": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "forester/taillight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
+  },
+  "forester/window": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
+  "forester/doors": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
+   "withPage": 0
+  },
+  "forester/parkbrake": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 1
+  },
+  "forester/shift": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 1
+  },
+  "forester/wiperdead": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "forester/washer": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 1
+  },
+  "forester/wetfloor": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "forester/bump": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "forester/beep": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "forester/battlight": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 1
+  },
+  "forester/slip": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 1
+  },
+  "forester/foggy": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "forester/phone": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "forester/camera": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "forester/alarm": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 1
+  },
+  "forester/belt": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 1
+  },
+  "forester/cruise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 1
+  },
+  "forester/assist": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "forester/mirror": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 1
+  },
+  "forester/keyturn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "forester/domelight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "forester/garage": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "forester/startstop": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 4,
+   "withPage": 3
+  },
+  "forester/smog": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 1
+  },
+  "forester/pumpclick": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "forester/gauges": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 1
+  },
+  "forester/reardefrost": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "forester/seatheat": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "forester/squeak": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "forester/doorclose": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "forester/windnoise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "forester/remotestart": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 2
+  },
+  "forester/hazards": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 1
+  },
+  "forester/glovebox": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "forester/wrongfuel": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 1
+  },
   "glc/nostart": {
    "questions": 5,
    "reasons": 9,
@@ -33159,6 +33733,10 @@
    "tires": 4
   },
   "outback": {
+   "start": 3,
+   "tires": 4
+  },
+  "forester": {
    "start": 3,
    "tires": 4
   },

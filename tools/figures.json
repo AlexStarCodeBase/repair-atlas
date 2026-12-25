@@ -2055,6 +2055,50 @@
     "how": "original",
     "checked": "2026-12-23"
    }
+  },
+  "forester": {
+   "oil": {
+    "value": "With filter: 0W-20 synthetic, 4.4 qt",
+    "src": "forester",
+    "page": "502",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "lug": {
+    "value": "89 lb·ft (120 N·m)",
+    "src": "forester",
+    "page": "504",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "wait": {
+    "value": "at least 5 minutes",
+    "src": "forester",
+    "page": "462",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "key": {
+    "value": "CR2032",
+    "src": "forester",
+    "page": "496",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "cool": {
+    "value": "Subaru Super Coolant",
+    "src": "forester",
+    "page": "504",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "brake": {
+    "value": "DOT 3 or DOT 4",
+    "src": "forester",
+    "page": "503",
+    "how": "original",
+    "checked": "2026-12-25"
+   }
   }
  },
  "coffee": {
