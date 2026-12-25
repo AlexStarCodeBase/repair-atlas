@@ -287,6 +287,6 @@ for (const [id, node, re] of [['headlight', 'blown', /夜里/], ['taillight', 's
   const all = { coffee: COFFEE, car: CAR, printer: require('../app/printer-models.js') };
   for (const c in all) for (const m of ['', ...all[c].MODELS.map(m => m.id)]) for (const e of all[c].kbFor(m)) { let g; try { g = F.flowOf(m, e.id, c); } catch (x) { g = null; } if (g) for (const n of Object.values(g.nodes)) if (n.kind === 'ask') { named++; const z = N.name(n.zh[0], n.en[0], 0), x = N.name(n.zh[0], n.en[0], 1); ok(z.length > 2 && z.length < 40 && !ORDER.test(z) && !/？/.test(z), 'names a finding', m, e.id, z); ok(x.length < 130 && !order.test(x), 'names a finding', m, e.id, x); } }
   ok(named > 5000, 'questions of every model', named);
-  const ac = F.facts(F.flowOf('camry', 'acwarm'), [['air', 'strong'], ['set', 'no'], ['gauge', 'no']], 0), said = ac.seen.map(l => l.join('')); ok(said.includes('风量最大时，出风口的风：风很大') && said.includes('仪表上水温偏高或过热提示：没有'), 'what was seen', said); }
+  const ac = F.facts(F.flowOf('camry', 'acwarm'), [['air', 'strong'], ['set', 'no'], ['gauge', 'no']], 0), said = ac.seen.map(l => N.line(...l)); ok(said.includes('风量最大时，出风口的风：风很大') && said.includes('仪表上水温偏高或过热提示：没有'), 'what was seen', said); ok(N.line('水箱里有水：', '不是') === '水箱里有水：否' && N.line('Fuel left, by the gauge:', 'No') === 'Fuel left, by the gauge: No', 'a line of the record'); }
 
 console.log(paths + ' paths, ' + n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);

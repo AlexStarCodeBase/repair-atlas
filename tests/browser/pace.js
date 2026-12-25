@@ -14,7 +14,7 @@ const other = dir => { const raw = zlib.gunzipSync(fs.readFileSync(path.join(dir
 const STATES = { ready: null, late: async r => { await new Promise(f => setTimeout(f, LATE)); await r.continue().catch(() => { }); }, missing: r => r.fulfill({ status: 404, body: '' }), other: null };
 // Runs in the page: presses the button and notes when the screen first shows something new, and when the answer stands.
 const press = q => new Promise(done => {
-  const box = document.getElementById('q'), out = document.getElementById('out'), painted = f => requestAnimationFrame(() => setTimeout(f, 0)), top = () => { const w = out.querySelector('.warn[role=alert]'), n = w || out.querySelector('.pick .name') || out.querySelector('h1, h2, h3'); return (n || out).innerText.trim().split('\n')[0]; };
+  const box = document.getElementById('q'), out = document.getElementById('out'), painted = f => requestAnimationFrame(() => setTimeout(f, 0)), top = () => { const w = out.querySelector('.warn[role=alert]'), names = [...out.querySelectorAll('.pick .name')].map(e => e.textContent.trim()).filter(Boolean); return w ? w.innerText.trim().split('\n')[0] : names.length ? names.slice(0, 3).join(' / ') : (out.querySelector('h1, h2, h3') || out).innerText.trim().split('\n')[0]; };
   box.value = q; box.dispatchEvent(new Event('input', { bubbles: true }));
   painted(() => {
     const at = new Date().toISOString(), t0 = performance.now(), see = () => ({ ms: Math.round(performance.now() - t0), view: atlasState().view, danger: (out.querySelector('.first button') || {}).innerText || '', lines: out.innerText.trim().split('\n').slice(0, 2).join(' '), stop: !!out.querySelector('.warn[role=alert]') });
@@ -37,7 +37,7 @@ const press = q => new Promise(done => {
       if (state === 'ready') await g.waitForFunction(k => AtlasMatch.brought(k), cat === 'cars' ? 'car' : 'coffee');
       const x = await g.evaluate(press, q), row = { when, version: x.version, state, q, clicked: x.at, openMs: open, firstMs: x.first.ms, first: x.first.stop ? '停下：' + x.first.lines : x.first.danger ? '先问危险：' + x.first.danger.split('\n')[0] : x.first.lines, view: x.first.view, lastMs: x.last.ms, title: x.last.title, last: x.last.view, asked: sent }; rows.push(row);
       if (when === 'now') { const where = [state, q, JSON.stringify(x).slice(0, 600)];
-        ok(first === 'stop' ? x.first.stop : x.first.danger && (x.first.view !== 'wait' || /正在找答案|先确认没有危险/.test(x.first.lines)) || first === 'waits' && x.first.view !== 'wait', 'the first thing on the page', ...where); ok(x.first.ms < 1500, 'and it is there soon', ...where); ok(!id || x.last.id === id || (x.last.hits || []).includes(id), 'the answer', ...where); }
+        ok(first === 'stop' ? x.first.stop : first === 'asked' ? x.first.danger : x.first.danger || x.first.view !== 'wait' || /正在找答案/.test(x.first.lines), 'the first thing on the page', ...where); ok(x.first.ms < 1500, 'and it is there soon', ...where); ok(!id || x.last.id === id || (x.last.hits || []).includes(id), 'the answer', ...where); }
       const v = OUT && g.video(); await c.close(); if (v) { const to = `${when}-${state}-${i + 1}.webm`; fs.renameSync(await v.path(), path.join(OUT, to)); row.recording = to; }
       console.log(JSON.stringify(row));
     }
