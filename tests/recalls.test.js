@@ -21,6 +21,7 @@ for (const id of Object.keys(R.NEAR)) {
 const has = (id, no) => R.all(id).find(r => r.no === no);
 ok(has('crv', '23V858') && has('crv', '23V858').years === '2013–2023' && R.about('crv', 'stall').some(r => r.no === '23V858'), 'CR-V fuel pump');
 ok(has('ioniq5', '26V432').flag === 1 && has('camry', '23V432').flag === 2, 'park outside, do not drive');
+ok(has('bmw3', '25V636').flag === 1 && has('bmw3', '19V912') && has('maverick', '26V340').flag === 2 && has('wrangler', '25V741').only, 'a 3 Series is filed under its engine names; the plug-in Wrangler is named');
 ok(has('camryh', '25V869') && !has('camry', '25V869'), 'the hybrid Camry is a model of its own'); ok(!R.all('cx5').length && !R.all('').length, 'no model, no recalls');
 // The weekly update: a file that is cut off changes nothing, and a list that is the same and recent is left alone.
 { const cp = require('child_process'), tmp = path.join(require('os').tmpdir(), 'rcl-' + process.pid + '.txt'), at = path.join(__dirname, '../app/recalls.js'), old = fs.readFileSync(at, 'utf8'); fs.writeFileSync(tmp, 'cut off\n');

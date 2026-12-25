@@ -117,4 +117,9 @@ for (const m of A.MODELS) { n++; const f = A.kbFor(m.id).find(e => e.id === 'fla
   for (const id of copies) { n++; const f = A.kbFor(id).find(e => e.id === 'flat'), m = A.modelOf(id); if (!f.own && !(m.turn || m.lift)) no(id, 'flat has nothing of its own'); } }
 // Systems for the zoomed-out drawing: every part of the car in exactly one group, both names there, nothing the car does not have.
 for (const m of [null, ...A.MODELS]) { n++; const a = SEEN(m), b = A.partsOf(m); if (a.length !== b.length || new Set(a).size !== a.length || b.some(p => !a.includes(p)) || A.systemsOf(m).some(s => !s.zh || !s.en)) no(m && m.id, 'systems', a); }
+// The line under the car's name is cut out of its basis by yearOf in app.js: it must begin with the years the manual is for, and say what "不适用" is about.
+{ const app = require('fs').readFileSync(require('path').join(__dirname, '../app/app.js'), 'utf8'), code = /const yearOf = (m => \{.*\});\n/.exec(app)[1], YEARLESS = ['modely', 'r1s'];
+  const line = { zh: new Function('st', 'li', 'return ' + code)({ lang: 'zh' }, () => 0), en: new Function('st', 'li', 'return ' + code)({ lang: 'en' }, () => 1) };
+  for (const m of A.MODELS.filter(m => !YEARLESS.includes(m.id))) { n++; const zh = line.zh(m), en = line.en(m), y = s => (s.match(/\b20\d\d|第.代|\w+-generation/) || [])[0];
+    if (!/^(\d{4} 款|第.代)/.test(zh) || !/^(\d{4}|\w+-generation)/.test(en) || /。不适用|^不适用/.test(zh) || !/不适用/.test(m.basis[0]) !== !/Not for/.test(m.basis[1]) || /^20/.test(y(zh)) && y(zh) !== y(en)) no(m.id, 'the line under the name', [zh, en]); } }
 console.log(A.MODELS.length + ' models, ' + n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);

@@ -6,6 +6,16 @@
 // --weekly is for .github/workflows/recalls.yml: a new recall without a line is listed on the page as "new", under no problem, until someone has read it, and
 // nothing is written while the list is the same and was checked less than four weeks ago. A file that looks cut off is refused either way, so the old list and its date stay.
 const fs = require('fs'), path = require('path'), [, , file, date, mode] = process.argv, weekly = mode === '--weekly';
+// --names 'BMW|VOLVO' only prints what the file calls the models of these makes since 2018, with the number of recalls for each year. One car can have several names.
+if (date === '--names' && mode) {
+  const makes = mode.toUpperCase().split('|'), n = {};
+  for (const l of fs.readFileSync(file, 'latin1').split('\n')) {
+    const f = l.split('\t'), y = +f[4]; if (f[10] !== 'V' || !makes.includes((f[2] || '').toUpperCase()) || !(y >= 2018 && y < 2100)) continue;
+    (((n[f[2].toUpperCase() + '|' + f[3].toUpperCase()] ??= {})[y]) ??= new Set()).add(f[1]);
+  }
+  for (const k of Object.keys(n).sort()) console.log(k, Object.entries(n[k]).map(([y, s]) => y + ':' + s.size).join(' '));
+  process.exit(0);
+}
 if (!file || !/^\d{4}-\d\d-\d\d$/.test(date || '')) { console.error('usage: node tools/recalls.js <FLAT_RCL_POST_2010.txt> <YYYY-MM-DD>'); process.exit(1); }
 const NEAR = 2, CARS = `f150|2024|FORD|F-150
 silverado|2023|CHEVROLET|SILVERADO 1500
@@ -46,7 +56,7 @@ wrangler|2024|JEEP|WRANGLER
 maverick|2022|FORD|MAVERICK
 x1|2023|BMW|X1
 x5|2021|BMW|X5
-bmw3|2021|BMW|3 SERIES
+bmw3|2021|BMW|3 SERIES|330I|330I XDRIVE|340I|340XI|M340I|M340XI
 santafe|2024|HYUNDAI|SANTA FE
 telluride|2024|KIA|TELLURIDE
 glc|2024|MERCEDES-BENZ|GLC 300|GLC 300 4MATIC
@@ -102,7 +112,7 @@ const years = {}, flag = {};
   if (weekly) {
     const all = CARS.flatMap(([id]) => out[id].map(x => [id, x])), was = new Set(CARS.flatMap(([id]) => had.all(id).map(r => id + r.no + r.years))), fresh = all.filter(([id, x]) => !was.has(id + x.split(':')[0] + x.split(':')[1]));
     console.log(`NHTSA recall file of ${date}, compared with ${had.DATE}.\n\n${fresh.length ? '**New or changed:**\n' + fresh.map(([id, x]) => `- ${id} ${x.replace(':', ', model years ')}`).join('\n') : 'The list is the same. Only the date is newer.'}\n`);
-    if (lost.size) console.log(`**To read and give a topic in tools/recall-topics.txt.** Until then the page lists them as "new", under no problem:\n${[...lost].map(c => `- ${c}: ${String(said[c]).replace(/[<>@\`]/g, ' ').slice(0, 600)}`).join('\n')}\n`);
+    if (lost.size) console.log(`**To read and give a topic in tools/recall-topics.txt.** Until then the page lists them as "new", under no problem:\n${[...lost].map(c => `- ${c}: ${String(said[c]).replace(/[<>@\`]/g, ' ').slice(0, 2500)}`).join('\n')}\n`);
   }
   console.log(`${camps.length} recalls, ${Object.values(out).reduce((n, v) => n + v.length, 0)} lines for ${CARS.length} models`);
   for (const c of Object.keys(topic)) if (!used.has(c)) console.log('not used any more:', c);
