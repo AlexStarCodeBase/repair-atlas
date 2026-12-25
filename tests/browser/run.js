@@ -20,7 +20,7 @@ async function open(o = {}) {
   await g.addInitScript(l => { window.opened = []; window.open = u => { window.opened.push(u); return null; }; if (!sessionStorage.getItem('t')) { sessionStorage.setItem('t', '1'); try { localStorage.setItem('atlas-language', l); } catch (x) { } } }, o.lang || 'en');
   // What waits behind one line is opened, so that every button can be reached. o.shut = as the reader first sees it.
   if (!o.shut) await g.addInitScript(() => { const all = () => { document.querySelectorAll('details.fold:not([open])').forEach(d => { d.open = true; }); const t = document.getElementById('tools'); if (t && !t.classList.contains('open')) t.classList.add('open'); }; new MutationObserver(all).observe(document, { childList: true, subtree: true }); });
-  if (o.init) await g.addInitScript(o.init, o.arg); await g.goto(url + (o.path || '')); await g.waitForSelector('#out .pick button'); if (!o.flat && !o.wait) await idle(g); return g;
+  if (o.route) await c.route(...o.route); if (o.init) await g.addInitScript(o.init, o.arg); await g.goto(url + (o.path || '')); await g.waitForSelector('#out .pick button'); if (!o.flat && !o.wait) await idle(g); return g;
 }
 const idle = async g => { await g.waitForTimeout(120); await g.waitForFunction(() => window.atlas3d && atlas3d.idle()); };
 // The first search of a list of answers may still be getting ready (view "wait", see the group `early`): what a check reads is what comes after it.
@@ -120,6 +120,19 @@ const GROUPS = {
     const s = await state(g); t.ok(s.view === 'choose' && s.hits.includes('doorclose'), 'and gets its answers by itself', s.hits);
     { const c = await open({ flat: 1, lang: 'zh', path: '/#cars', init: slow }), b = await ask(c, '雨刮刮不干净，留一道一道的水印'); t.ok(b.view === 'wait' && !b.wary && b.says.startsWith('正在找答案…') && b.says.includes('第一次搜索要准备几秒。'), 'a calm question reads what it is waiting for', b); await close(t, c, 'early'); }
     const h = await open({ flat: 1, lang: 'zh', path: '/#cars', init: slow }); await ask(h, '左后门像没关上似的，路上呼呼漏风'); await h.fill('#q', '车'); await h.waitForTimeout(3500); t.ok((await state(h)).view === 'list', 'a question changed meanwhile gets no old answer', (await state(h)).view); await close(t, g, 'early'); await close(t, h, 'early');
+  },
+  // The published copy (APP=folder, after tools/stamp.js and tools/learn.js): the search is ready as soon as its file is here. Without the file, with a
+  // broken one or with one made from other sentences the page learns by itself and still answers.
+  async brought(t) {
+    if (!fs.existsSync(path.join(APP, 'learned.gz'))) return only.includes('brought') ? t.ok(false, 'the copy has no learned.gz: run tools/stamp.js and tools/learn.js on it first') : t.note('brought', 'left out, only for a published copy');
+    const slow = () => { window.requestIdleCallback = () => 0; }, has = g => g.evaluate(() => [AtlasMatch.brought('car'), AtlasMatch.brought('coffee')]), Q = [['cars', '左后门像没关上似的，路上呼呼漏风', 'doorclose'], ['cars', '雨刮刮不干净，留一道一道的水印', 'wipers']];
+    { const g = await open({ flat: 1, lang: 'zh', path: '/#cars', init: slow }); await g.waitForFunction(() => AtlasMatch.brought('car') && AtlasMatch.brought('coffee')); const [ms, own] = await g.evaluate(() => { const a = performance.now(), l = AtlasMatch.learner(CarAtlas.kbFor(''), CarAtlas.PARTS); l.step(); return [performance.now() - a, !!l.raw]; }); t.note('brought', Math.round(ms) + ' ms'); t.ok(!own, 'nothing is left to learn in the page', ms);
+      for (const [, q, id] of [...Q, ['cars', '插着充电枪，底盘冒泡一样响', 'evrain']]) { const c = await open({ flat: 1, lang: 'zh', path: '/#cars' }); await c.waitForFunction(() => AtlasMatch.brought('car')); await find(c, q); const s = await state(c); t.ok(s.id === id || s.hits.includes(id), 'the right answer is found', [q, s.view, s.id, s.hits]); if (id === 'evrain') t.ok(s.wary === true, 'what sounds like danger is still asked about first', [s.view, s.wary]); await close(t, c, 'brought'); }
+      await close(t, g, 'brought'); }
+    const zlib = require('zlib'), raw = zlib.gunzipSync(fs.readFileSync(path.join(APP, 'learned.gz'))), n = raw.readUInt32LE(0), old = Buffer.concat([raw.subarray(0, 4), Buffer.from(raw.subarray(4, 4 + n).toString().replace(/"from":"?(\d)/g, (m, d) => m.slice(0, -1) + (d === '1' ? 2 : 1))), raw.subarray(4 + n)]);
+    for (const [what, reply] of [['no file', r => r.fulfill({ status: 404 })], ['a file cut off', r => r.fulfill({ body: fs.readFileSync(path.join(APP, 'learned.gz')).subarray(0, 90000) })], ['a file from other sentences', r => r.fulfill({ body: zlib.gzipSync(old) })]]) {
+      const c = await open({ flat: 1, lang: 'zh', path: '/#cars', init: slow, route: ['**/learned.gz*', reply] }); await c.waitForTimeout(700); t.ok((await has(c)).every(x => !x), what + ': not used', await has(c)); await find(c, Q[0][1]); const s = await state(c); t.ok(s.view === 'choose' && s.hits.includes('doorclose'), what + ': the page learns by itself and answers', [s.view, s.hits]); await close(t, c, what);
+    }
   },
   async risk(t) {
     const g = await open({ flat: true, lang: 'zh' });
