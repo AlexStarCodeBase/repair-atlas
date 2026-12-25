@@ -297,13 +297,18 @@
     const q = st.q, me = ++asked1, more = () => { if (me !== asked1 || st.view !== 'wait' || st.q !== q) return; let done = true; try { done = learned(performance.now() + 80); } catch (e) { /* the search says what is wrong */ } if (!done) return setTimeout(more); lookup(asis); after(); };
     Object.assign(st, fresh(), { id: null, hits: [], hurt: false, loose: false, untold: false, alt: null, misfit: null, view: 'wait', wary: wary(q) }); setTimeout(more, 30);
   }
+  // First without the small model. When that asks about danger first, it stands: whatever the model makes of the words, it can add to the caution and never take it away.
   function lookup(asis, after = draw) {
+    look(asis, after); const ear = !['wait', 'danger'].includes(st.view) && st.wary !== true && window.AtlasHear && window.AtlasHear.of(st.q); if (!ear) return;
+    M.hear(ear); try { look(asis, after); } finally { M.hear(null); }
+  }
+  function look(asis, after) {
     // A part the app picked while showing an earlier answer says nothing about this question.
     if (st.auto) { st.part = null; st.auto = false; }
     if (stopped()) return;
     const models = asis ? [] : N.find(st.q).filter(x => PACKS[x.cat]);
     // Every model named belongs to the other section: go there first, so its dangers, drawing and answers are the ones shown.
-    if (models.length && models.every(x => x.cat !== st.cat)) { const q = st.q; setCat(models[0].cat); $('q').value = st.q = q; return lookup(asis, after); }
+    if (models.length && models.every(x => x.cat !== st.cat)) { const q = st.q; setCat(models[0].cat); $('q').value = st.q = q; return look(asis, after); }
     const other = models.length && !models.some(x => x.cat === st.cat && x.id === st.model);
     // Nothing chosen and one model models: that is the choice. Otherwise ask before answering for the wrong machine.
     if (other && !st.model && models.length === 1 && models[0].cat === st.cat) { alone = null; st.model = models[0].id; st.brand = mod().brand; if (st.part && !partsOf(mod()).includes(st.part)) st.part = null; scene3 && scene3.build(); }
@@ -931,9 +936,12 @@
       at: { machine: mod() ? mod().full : t('kinds')[st.cat], title: d ? d[0] : '', id: e ? e.id : '', step: !e ? '' : n ? n[st.lang][0] : st.view === 'entry' && !f ? t('stepn')(st.step + 1, d[2].length) : '', q: st.q.trim(), lang: st.lang } });
   }
   $('wrong').onclick = report;
-  $('ask').onsubmit = e => { e.preventDefault(); every = false; stopWeb(); st.q = $('q').value; const show = () => { if (worth()) return openDecide(); draw(); if (!inStep()) reveal(); }; if (!st.q.trim() && !st.part) st.view = 'need'; else lookup(false, show); show(); };
+  // The small model reads the question first, when it is here: a moment's wait at most. A danger never waits for it.
+  let turn = 0; const find = () => { every = false; stopWeb(); st.q = $('q').value; const show = () => { if (worth()) return openDecide(); draw(); if (!inStep()) reveal(); }; if (!st.q.trim() && !st.part) st.view = 'need'; else lookup(false, show); show(); };
+  $('ask').onsubmit = e => { e.preventDefault(); const q = $('q').value, me = ++turn, late = window.AtlasHear && q.trim() && !M.hurt(M.plain(q)) && !window.AtlasRisk.check(q, st.cat, APIS) ? window.AtlasHear.wait(q, 700) : null; if (late) late.then(() => { if (me === turn && $('q').value === q && !$('ask').hidden) find(); }); else find(); };
+  let early = 0;
   // A changed question ends the lookup that was running for the old one, so an old answer cannot appear under new words.
-  $('q').oninput = e => { if (!waiting) { if (st.view === 'wait') { st.view = 'list'; draw(); } if (e.isComposing) return; if (every) { every = false; draw(); } else narrowDown(); return; } stopWeb(); Object.assign(st, { view: 'list', hits: [], id: null, step: 0 }); draw(); };
+  $('q').oninput = e => { clearTimeout(early); early = setTimeout(() => window.AtlasHear && window.AtlasHear.wait($('q').value, 0), 300); if (!waiting) { if (st.view === 'wait') { st.view = 'list'; draw(); } if (e.isComposing) return; if (every) { every = false; draw(); } else narrowDown(); return; } stopWeb(); Object.assign(st, { view: 'list', hits: [], id: null, step: 0 }); draw(); };
   $('q').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('ask').requestSubmit(); } };
   $('web').onclick = web; $('q').addEventListener('compositionend', () => narrowDown()); $('every').onclick = () => { if (!every) { commit(); if (stopped()) return showStop(); } every = !every; draw(); if (every) $('scroll').scrollTop = 0; };
   $('more3').onclick = () => { const on = $('tools').classList.toggle('open'); $('more3').setAttribute('aria-expanded', on); };
