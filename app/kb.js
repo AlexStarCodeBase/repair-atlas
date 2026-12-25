@@ -540,6 +540,9 @@
   const CLEAR = .55, APART = .15, NEAR = .36, DOUBT = .3;
   // A price, a size or a count is a fact about the product, not a fault. Sharing a few words with a fault is not enough for these.
   const FACT = /多少(钱|升|$)|多[大重长高宽]|价格|价钱|平均油耗|\bhow (much|many|fast|big|heavy|tall|wide)\b|\b(price|capacity|worth|cost)\b|\bwhich \w+ should i (get|buy)\b/i;
+  // The small model (hear.js), when it is here: how much its reading counts beside the other two; below FAR it does not believe in the first answer, so
+  // the reader picks; at SURE it settles it, if what the page learned by itself does not speak against it. Measured with tests/hear.test.js.
+  const EAR = .5, FAR = .2, SURE = .9, BACKED = .1;
   // like = how close the best answer is to a whole sentence, so that the page can tell which section a question belongs to.
   function search(question, part, list, names) {
     const r = sort(question, part, list, names), first = r.hits[0] && r.hits[0].e;
@@ -549,15 +552,16 @@
     const parts = names || PARTS, all = list || api.KB, odds = M.likely(question, all, parts), { cover, stray } = M.speaks(question, first, all, parts);
     // A long question thins out every chance. Keywords that name the whole complaint ("tire pressure light") then settle it, if nothing else comes near.
     const second = Math.max(0, ...[...odds].filter(x => x[0].id && x[0] !== first).map(x => x[1])), outright = !r.told && !r.loose && r.hits[0].score >= 10 && odds.get(first) >= .4 && odds.get(first) >= 3 * second;
-    if (!stray && odds.none < odds.get(first) && (outright || odds.get(first) >= .85 || (cover >= .5 || first.sure && first.sure.test(norm(question))) && odds.get(first) >= .4)) return r;
+    const ear = M.fitting(all, parts, odds), far = ear && ear.get(first) < FAR, near = ear && ear.get(first) >= SURE && odds.get(first) >= BACKED;
+    if (!far && !stray && odds.none < odds.get(first) && (near || (outright || odds.get(first) >= .85 || (cover >= .5 || first.sure && first.sure.test(norm(question))) && odds.get(first) >= .4))) return r;
     const rest = [...odds].filter(x => x[0].id && x[0] !== first).sort((a, b) => b[1] - a[1]).map(x => ({ e: x[0], score: r.hits[0].score * .9 })), named = r.hits.slice(1);
     return { ...r, hits: [r.hits[0], ...named, ...rest.filter(h => !named.some(n => n.e === h.e))].slice(0, 3), ask: true, loose: true, told: false };
   }
   function sort(question, part, list, names) {
     let r = find(question, part, list, names); if (r.danger || r.hurt || !norm(question)) return r;
     const now = M.meant(question); if (now !== question && Math.max(...[...M.likely(now, list || api.KB, names || PARTS)].filter(x => x[0].id).map(x => x[1])) >= .2) { question = now; r = find(question, part, list, names); }
-    const parts = names || PARTS, said = M.said(question, list || api.KB, parts), odds = M.likely(question, list || api.KB, parts), sum = new Map(said.map(h => [h.e, .5 * Math.log(odds.get(h.e) + 1e-4) + h.score + (part && h.e.parts.includes(part) ? .4 : 0)]));
-    if (!said.length || odds.none > .5 && said[0].score < .75 || FACT.test(question) && (said[0].score < .75 || M.wordy(question) < 3)) return { ...r, like: said.length ? said[0].score * .3 : 0 };
+    const parts = names || PARTS, said = M.said(question, list || api.KB, parts), odds = M.likely(question, list || api.KB, parts), ear = M.fitting(list || api.KB, parts, odds), sum = new Map(said.map(h => [h.e, .5 * Math.log(odds.get(h.e) + 1e-4) + h.score + (ear ? EAR * Math.log(ear.get(h.e) + 1e-3) : 0) + (part && h.e.parts.includes(part) ? .4 : 0)]));
+    if (!said.length || odds.none > .5 && said[0].score < .75 && !(ear && ear.none < .5) || FACT.test(question) && (said[0].score < .75 || M.wordy(question) < 3)) return { ...r, like: said.length ? said[0].score * .3 : 0 };
     // What was learned from all the sentences and the closest single sentence decide the order. Single keywords do not: "the battery light" is about
     // the light. Measured on sentences taken out of the learning first, adding the keywords' order made it worse.
     const rank = [...sum].map(([e, score]) => ({ e, score })).sort((a, b) => b.score - a.score), top = rank[0], like = e => said.find(h => h.e === e).score;
@@ -567,7 +571,7 @@
     // What was learned leaves one answer far ahead of all others: open it, with the next ones named below it. The bars here and in search() belong to
     // the learning in match.js: if its rounds change, measure again how many wrong answers open (tests/says.test.js, says-hard.txt).
     const next = Math.max(0, ...rank.slice(1).map(h => odds.get(h.e))), others = r.hits.filter(h => h.e !== top.e).slice(0, 2);
-    if (!part && sure >= .85 && sure >= 5 * next && M.wordy(question) > 2 && (r.ask || r.loose || !r.hits.length || r.hits[0].e !== top.e)) return { hits: [{ e: top.e, score: 10 * sure + 5 * near }, ...others], ask: false, like: near, told: true };
+    if (!part && (sure >= .85 && sure >= 5 * next || ear && ear.get(top.e) >= SURE && sure >= BACKED) && M.wordy(question) > 2 && (r.ask || r.loose || !r.hits.length || r.hits[0].e !== top.e)) return { hits: [{ e: top.e, score: 10 * sure + 5 * near }, ...others], ask: false, like: near, told: true };
     if (r.hits.length && !r.loose) {
       const first = r.hits[0].e;
       // The keywords found one answer, but nothing learned from whole sentences supports it: show it among the closest three instead of opening it.

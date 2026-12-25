@@ -219,7 +219,7 @@ details.all li.at{color:var(--ink);font-weight:700}
 // broken = a script stopped, or a file that every answer and danger check needs is missing: no answers at all. part = the rest still works, but some answers,
 // pictures or records may be missing: one line on top. The drawing files in vendor/ have a message and a button of their own (app.js).
 (function () {
-  var broken = false, part = false, zh = false, slow, SPARE = /(sense|says|recalls|bulletins|plain3d|cars-ask|cars-road|cars-keep|sorts|decide|(cars|auto|pod)-model|(auto|pod)-pics|(cars|brew|pod)-flows|pod-works)\.js/, $ = function (id) { return document.getElementById(id); };
+  var broken = false, part = false, zh = false, slow, SPARE = /(sense|hear|says|recalls|bulletins|plain3d|cars-ask|cars-road|cars-keep|sorts|decide|(cars|auto|pod)-model|(auto|pod)-pics|(cars|brew|pod)-flows|pod-works)\.js/, $ = function (id) { return document.getElementById(id); };
   try { zh = localStorage.getItem('atlas-language') === 'zh'; } catch (e) { /* English then */ }
   var put = function (box, tag, text) { var n = document.createElement(tag); n.textContent = text; box.append(n); return n; };
   var again = function (box) { var b = put(box, 'button', zh ? '重新打开' : 'Load again'); b.type = 'button'; b.className = 'go'; b.id = 'again'; b.onclick = function () { location.reload(); }; return b; };
@@ -250,4 +250,4 @@ details.all li.at{color:var(--ink);font-weight:700}
 <script src="vendor/three.min.js"></script>
 <script src="vendor/OrbitControls.js"></script>
 <script src="plain3d.js"></script>
-<script src="cases.js"></script><script src="real.js"></script><script src="report.js"></script><script src="route.js"></script><script src="app.js"></script></body></html>
+<script src="cases.js"></script><script src="real.js"></script><script src="report.js"></script><script src="route.js"></script><script src="hear.js"></script><script src="app.js"></script></body></html>
