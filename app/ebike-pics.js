@@ -157,6 +157,7 @@
     [/^只用这辆车原配/, 'ebright'], [/^直接插墙上/, 'eboutlet'], [/地方充，/, 'ebawake'], [/^灯变绿就拔/, 'ebunplug1'], [/^充电器外壳/, 'ebhotbrick'],
     [/^关机，抬起后轮/, 'ebshift'], [/U 形/, 'ebguard'], [/^(看后轮旁边的变速器|从后面看)/, 'ebhanger'], [/^链条/, 'ebchain'], [/^都没问题还是跳/, 'ebshop'],
     [/^Aventon Sinch/, 'ebsinch'], [/按住电池上的按钮/, 'ebpackoff'], [/^用两只手/, 'ebpull'], [/选 (?:Battery|Bike) Lock/, 'ebmenu'], [/^听到提示音/, 'ebpop'], [/^(弹不出来|忘了密码)/, 'call'],
+    [/拍下代码/, 'ebcodes'], [/^选上你的品牌/, 'ebsearch'], [/^写着 HOT/, 'ebcool'], [/^代码又出现/, 'call'],
     [/^不要硬推/, 'ebwheellock'], [/^写着失败/, 'ebroll'], [/^设过开机密码/, 'ebpass'],
     [/^Lectric XP 3\.0，/, 'ebtouchxp'], [/^Rad Power/, 'ebrecalls'], [/CPSC|没有召回/, 'ebsearch'], [/^买二手/, 'ebserial'],
     [/钥匙(?:从车架底下)?开锁|^用钥匙转到/, 'ebkeyout'], [/^关掉屏幕，/, 'ebrockoff'], [/^要骑就转到 ON/, 'ebkey'], [/^(按住折叠扣|托住电池)/, 'ebslideout'], [/^看两边的触点/, 'ebcontact'], [/^装回去/, 'eblockin'], [/^最后把开关/, 'ebrocker'],

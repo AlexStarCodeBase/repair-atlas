@@ -243,7 +243,7 @@
   const LIST = Object.keys(PARTS), partsFor = m => LIST.filter(p => !m || !m.lacks.includes(p));
   const GUIDED = ALL.answersOf({ M, V, KIND: 'ebike', PART1, ANSWERS, JOBS, KEYS });
   // No model chosen: the same steps in general words.
-  const ANY = [{ id: '', fam: 'any', brand: '', name: '', lacks: ['hinge'] }], COMMON = ALL.answersOf({ M: ANY, V, KIND: 'ebike', PART1, ANSWERS, JOBS, KEYS });
+  const ANY = [{ id: '', fam: 'any', brand: '', name: '', lacks: ['hinge'] }], COMMON = ALL.answersOf({ M: ANY, V, KIND: 'ebike', PART1, ANSWERS: { ...ANSWERS, ebcode: null }, JOBS, KEYS });   // without a model the codes are a plain list
   for (const m of [...M, ...ANY]) for (const e of m.kb) if (FROM[e.id]) e.src = FROM[e.id](V[m.fam]);
   for (const e of ANY[0].kb) e.own = 0;
   A.KB.push(...ANY[0].kb);
