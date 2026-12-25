@@ -1,0 +1,12 @@
+The small language model that helps the search (model-*.gz, words-*.gz)
+
+Built on paraphrase-multilingual-MiniLM-L12-v2 by the Sentence Transformers project
+(https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2),
+used under the Apache License 2.0 (model-LICENSE.txt).
+
+Changed for Repair Atlas: the word list was cut to Chinese and English, the model was trained further on this
+project's own questions so that it points at one of this project's answers, and its numbers were stored in 8 bits.
+It holds no text from forums or manuals and it writes nothing: it only ranks answers that are already in the app.
+
+The engine that runs it (engine-*.gz, onnxruntime.js) is ONNX Runtime Web 1.31.1 by Microsoft,
+unchanged apart from being packed, used under the MIT License (onnxruntime-LICENSE.txt; the notices of the parts it is made of: onnxruntime-ThirdPartyNotices.txt).

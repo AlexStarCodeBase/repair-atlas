@@ -17,10 +17,12 @@ async function open(o = {}) {
   const c = await browser.newContext({ ...(o.view || DESK), reducedMotion: 'reduce', locale: 'en-US', timezoneId: 'UTC', permissions: ['clipboard-read', 'clipboard-write'] }), g = await c.newPage(); g.setDefaultTimeout(o.flat ? 8000 : 40000);
   g.errs = []; g.out = []; g.on('pageerror', e => { if (!(o.flat && /THREE/.test(e.message))) g.errs.push(e.message); });
   await c.route(u => !u.href.startsWith(url), r => { g.out.push(r.request().url()); r.abort(); }); if (o.flat) await c.route(/three\.min\.js|OrbitControls/, r => r.abort());
+  // The small model reads a question a moment before the answer is there. Every group but `hear` runs as on a browser that never gets it.
+  if (!o.hear) await c.route(/\/small\//, r => r.abort());
   await g.addInitScript(l => { window.opened = []; window.open = u => { window.opened.push(u); return null; }; if (!sessionStorage.getItem('t')) { sessionStorage.setItem('t', '1'); try { localStorage.setItem('atlas-language', l); } catch (x) { } } }, o.lang || 'en');
   // What waits behind one line is opened, so that every button can be reached. o.shut = as the reader first sees it.
   if (!o.shut) await g.addInitScript(() => { const all = () => { document.querySelectorAll('details.fold:not([open])').forEach(d => { d.open = true; }); const t = document.getElementById('tools'); if (t && !t.classList.contains('open')) t.classList.add('open'); }; new MutationObserver(all).observe(document, { childList: true, subtree: true }); });
-  if (o.init) await g.addInitScript(o.init, o.arg); await g.goto(url + (o.path || '')); await g.waitForSelector('#out .pick button'); if (!o.flat && !o.wait) await idle(g); return g;
+  if (o.before) await o.before(c); if (o.init) await g.addInitScript(o.init, o.arg); await g.goto(url + (o.path || '')); await g.waitForSelector('#out .pick button'); if (!o.flat && !o.wait) await idle(g); return g;
 }
 const idle = async g => { await g.waitForTimeout(120); await g.waitForFunction(() => window.atlas3d && atlas3d.idle()); };
 const state = g => g.evaluate(() => atlasState()), text = (g, s = '#out') => g.innerText(s);
@@ -53,6 +55,18 @@ const mapPiece = async (t, piece, table) => {
     await close(t, g, 'map ' + piece);
 };
 const GROUPS = {
+  // The small model: fetched once, never in the way of a danger, never missed when it does not come, and nothing leaves the page.
+  async hear(t) {
+    const Q = '左后门像没关上似的，路上呼呼漏风还亮灯', up = (g, s) => g.waitForFunction(s => AtlasHear.state === s, s, { timeout: 60000 }), ids = async g => { await g.waitForFunction(() => atlasState().hits.length); return (await state(g)).hits; };
+    const g = await open({ flat: 1, hear: 1, lang: 'zh', path: '/#cars' }); await up(g, 'ready'); await g.fill('#q', Q); await g.click('#find'); const a = await ids(g); t.ok(a.slice(0, 3).includes('doorclose'), 'a roundabout question finds its answer', a);
+    t.ok(await g.evaluate(q => !!AtlasHear.of(q), Q), 'the model has read it'); t.ok(g.out.every(u => /^https:\/\/fonts\./.test(u)), 'the question goes nowhere', g.out);
+    await g.evaluate(() => { document.getElementById('q').value = '刹车踩到底也停不下来'; document.getElementById('find').click(); }); t.ok((await state(g)).view === 'danger', 'a danger does not wait for the model');
+    let gets = 0; await g.context().route(/\.gz/, r => { gets++; r.continue(); }); await g.reload(); await up(g, 'ready'); t.ok(!gets, 'fetched once and kept', gets); await close(t, g, 'hear');
+    for (const [what, rule] of [['the model does not come', r => r.abort()], ['the model takes forever', () => {}]]) {
+      const c = await open({ flat: 1, hear: 1, lang: 'zh', path: '/#cars', before: c => c.route(/model-\w+\.gz/, rule) }); await c.waitForFunction(() => AtlasHear.state !== 'off'); await c.waitForTimeout(500);
+      await find(c, Q); t.ok((await state(c)).hits.length, what + ': the search answers at once', await state(c)); await c.context().unrouteAll({ behavior: 'ignoreErrors' }); await close(t, c, what); }
+    { const c = await open({ flat: 1, hear: 1, lang: 'zh', path: '/#cars', init: () => Object.defineProperty(navigator, 'connection', { value: { saveData: true } }) }); await up(c, 'dear'); t.ok(true, 'a reader who saves data is not sent 32 MB'); await close(t, c, 'saving data'); }
+  },
   // Each file of the site is taken away in turn. Either the page says that it did not load, or it says that something is missing and what is left works,
   // danger first. It is never empty, never silent, and one click loads it again.
   async lost(t) {

@@ -273,7 +273,8 @@
   let waiting = false; // a web lookup has been sent or is about to be
   function stopWeb() { run++; waiting = false; V.stop(); if (ctl) { ctl.abort(); ctl = null; } }
   // asis = the reader has just chosen the model by hand, so a different model named in the question is not asked about again. 'keep' = the reader was asked and stays with this one.
-  function lookup(asis) {
+  function lookup(asis) { M.hear(window.AtlasHear && window.AtlasHear.of(st.q)); try { return look(asis); } finally { M.hear(null); } }
+  function look(asis) {
     // A part the app picked while showing an earlier answer says nothing about this question.
     if (st.auto) { st.part = null; st.auto = false; }
     if (stopped()) return;
@@ -901,9 +902,12 @@
       at: { machine: mod() ? mod().full : t('kinds')[st.cat], title: d ? d[0] : '', id: e ? e.id : '', step: !e ? '' : n ? n[st.lang][0] : st.view === 'entry' && !f ? t('stepn')(st.step + 1, d[2].length) : '', q: st.q.trim(), lang: st.lang } });
   }
   $('wrong').onclick = report;
-  $('ask').onsubmit = e => { e.preventDefault(); every = false; stopWeb(); st.q = $('q').value; if (!st.q.trim() && !st.part) st.view = 'need'; else { lookup(); if (worth()) return openDecide(); } draw(); if (!inStep()) reveal(); };
+  // The small model reads the question first, when it is here: a moment's wait at most. A danger never waits for it.
+  let turn = 0; const find = () => { every = false; stopWeb(); st.q = $('q').value; if (!st.q.trim() && !st.part) st.view = 'need'; else { lookup(); if (worth()) return openDecide(); } draw(); if (!inStep()) reveal(); };
+  $('ask').onsubmit = e => { e.preventDefault(); const q = $('q').value, me = ++turn, late = window.AtlasHear && q.trim() && !M.hurt(M.plain(q)) && !window.AtlasRisk.check(q, st.cat, APIS) ? window.AtlasHear.wait(q, 700) : null; if (late) late.then(() => { if (me === turn && $('q').value === q && !$('ask').hidden) find(); }); else find(); };
+  let early = 0;
   // A changed question ends the lookup that was running for the old one, so an old answer cannot appear under new words.
-  $('q').oninput = e => { if (!waiting) { if (e.isComposing) return; if (every) { every = false; draw(); } else narrowDown(); return; } stopWeb(); Object.assign(st, { view: 'list', hits: [], id: null, step: 0 }); draw(); };
+  $('q').oninput = e => { clearTimeout(early); early = setTimeout(() => window.AtlasHear && window.AtlasHear.wait($('q').value, 0), 300); if (!waiting) { if (e.isComposing) return; if (every) { every = false; draw(); } else narrowDown(); return; } stopWeb(); Object.assign(st, { view: 'list', hits: [], id: null, step: 0 }); draw(); };
   $('q').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('ask').requestSubmit(); } };
   $('web').onclick = web; $('q').addEventListener('compositionend', () => narrowDown()); $('every').onclick = () => { if (!every) { commit(); if (stopped()) return showStop(); } every = !every; draw(); if (every) $('scroll').scrollTop = 0; };
   $('more3').onclick = () => { const on = $('tools').classList.toggle('open'); $('more3').setAttribute('aria-expanded', on); };
