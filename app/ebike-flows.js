@@ -28,7 +28,7 @@
     'eb.key': link('operates', 'lock', 'battery', '有的车要先打开电池的开关或钥匙，车才有电。', 'On some bikes the battery needs its switch or key turned on before anything works.', 'eblank'),
     'eb.terminal': link('causes', 'battery', 'display', '电池触点没对上，电就过不去。', 'If the battery contacts do not meet, no power gets through.', 'ebxp4:26 ebxp3h:52 eblv2:23 eblv3:21 ebav2:28 ebav3:21 ebvelo'),
     'eb.empty': link('causes', 'battery', 'display', '电池空了，屏幕就不亮。', 'With an empty battery the display stays dark.', 'ebxp4:63 ebxp3h:57 ebav2:28 eblank'),
-    'eb.displug': link('causes', 'cables', 'display', '屏幕或按键的插头松了，按了也没反应。', 'If the plug of the display or the button pad is loose, pressing does nothing.', 'ebxp4:63 ebxp3h:57 eba30 eblank'),
+    'eb.displug': link('causes', 'cables', 'display', '屏幕或按键的插头松了，按了也没反应。', 'If the plug of the display or the button pad is loose, pressing does nothing.', 'ebxp4:63 ebxp3h:57 eblv3:13 eba30 eblank'),
     'eb.codefirst': link('signals', 'display', 'motor', '车自己查出毛病时，屏幕会显示代码。', 'When the bike finds a fault by itself, the display shows a code.', 'ebxp4:64 ebxp3h:58 eblv2:30 eblv3:35 ebav2:28 ebav3:35 ebvelo'),
     'eb.pasoff': link('operates', 'buttons', 'motor', '助力关着，踩踏板和按油门都没有力。', 'With assist off, neither pedaling nor the throttle gives any push.', 'ebxp3h:43 eblv3:22 ebav3:23 ebxp4:31'),
     'eb.cutoff': link('causes', 'levers', 'motor', '刹把没弹回来，会一直把电机断开。', 'A brake lever that has not sprung back can keep the motor switched off.', 'eblv2:5 eblv3:5 ebav2:26 ebav3:23 ebvelo'),
@@ -42,10 +42,10 @@
     'eb.light': link('signals', 'charger', 'battery', '红灯是在充，绿灯是充满了；不亮是没有通电。', 'Red means charging and green means full. No light means no power.', 'ebxp4:55 ebxp3h:50 eblv2:22 eblv3:20 ebav2:20 ebav3:20 ebtips'),
     'eb.outlet': link('causes', 'charger', 'battery', '插座没电，或线没插紧，充电器的灯就不亮。', 'With a dead outlet or a loose cord, the light on the charger stays off.', 'ebxp3h:55 ebav2:28 ebxp4:61'),
     'eb.cold': link('causes', 'battery', 'charger', '电池太冷或太热，会自己拒绝充电。', 'A battery that is too cold or too hot refuses to charge.', 'ebxp4:58 ebxp3h:51 eblv2:22 eblv3:20 ebav2:20 ebav3:20 ebvelo'),
-    'eb.port': link('causes', 'port', 'battery', '充电口脏了、湿了或接触不好，电就进不去。', 'A dirty, wet or loose charging port keeps the power out.', 'ebxp4:59 ebxp3h:51 ebtips'),
-    'eb.badpack': link('signals', 'charger', 'battery', '一直是红灯，电池可能坏了，要找厂家。', 'If the light stays red, the battery may have failed and the maker has to look at it.', 'ebxp3h:55 ebxp4:61'),
+    'eb.port': link('causes', 'port', 'battery', '充电口脏了、湿了或接触不好，电就进不去。', 'A dirty, wet or loose charging port keeps the power out.', 'ebxp4:59 ebxp3h:51 ebach ebtips'),
+    'eb.badpack': link('signals', 'charger', 'battery', '一直是红灯，电池可能坏了，要找厂家。', 'If the light stays red, the battery may have failed and the maker has to look at it.', 'ebxp3h:55 ebach ebxp4:61'),
     'eb.fade': link('causes', 'battery', 'motor', '同样的路突然少跑一大截，可能是电池坏了一部分。', 'A sudden big drop on the same route can mean that part of the battery has failed.', 'ebav2:28 ebvelo'),
-    'eb.load': link('causes', 'motor', 'battery', '高档助力、上坡、载重和一直按油门，都费电。', 'High assist, hills, weight and holding the throttle all use more power.', 'ebxp3h:31 ebav2:24 ebxp4:41'),
+    'eb.load': link('causes', 'motor', 'battery', '高档助力、上坡、载重和一直按油门，都费电。', 'High assist, hills, weight and holding the throttle all use more power.', 'ebxp3h:31 eblv2:9 eblv3:9 ebav2:24 ebav3:9 ebxp4:41'),
     'eb.winter': link('causes', 'battery', 'motor', '天冷时电池放不出那么多电。', 'In the cold a battery gives less power.', 'ebvelo'),
     'eb.tire': link('causes', 'rear', 'battery', '气不足，轮胎贴地太多，电就用得快。', 'A soft tire rolls badly and uses up the battery faster.', 'ebxp4:70 ebav2:28 ebvelo'),
     'eb.rub': link('causes', 'brakes', 'rear', '刹车一直蹭着，轮子一两圈就停。', 'With a rubbing brake, the wheel stops within a turn or two.', 'ebav2:28 ebrub'),
@@ -54,7 +54,7 @@
     'eb.dirt': link('causes', 'brakes', 'brakes', '碟片上有油或灰，一刹车就叫。', 'Grease or dust on the disc makes the brake squeal.', 'ebav3:14 ebsqueal ebvelo'),
     'eb.pad': link('causes', 'brakes', 'levers', '刹车片太薄，会没力、会响，还会刮坏碟片。', 'Pads that are too thin brake badly, make noise and damage the disc.', 'ebxp4:33 ebxp3h:27 ebvelo'),
     'eb.adjust': link('operates', 'brakes', 'brakes', '蹭得太紧要重新对准，厂家建议交给车店。', 'A brake that rubs hard has to be lined up again. The maker recommends a bike shop.', 'ebrub'),
-    'eb.shake': link('causes', 'battery', 'motor', '电池没装紧，颠一下就会断电。', 'If the battery is not held tightly, a bump can cut the power.', 'ebav2:28 ebvelo')
+    'eb.shake': link('causes', 'battery', 'motor', '电池没装紧，颠一下就会断电。', 'If the battery is not held tightly, a bump can cut the power.', 'ebav2:28 ebach ebvelo')
   });
 
   const GOOD = { ebdead: ['能开机了', 'It turns on now'], ebnomotor: ['有力了', 'It pushes now'], ebcode: ['代码没了', 'The code is gone'], ebcharge: ['能充了', 'It charges now'], ebrange: ['又能跑远了', 'The range is back'], ebnoise: ['不响了', 'It is quiet now'], ebsoft: ['刹车有力了', 'The brakes feel firm now'], ebcut: ['不再断电了', 'It no longer cuts out'] };

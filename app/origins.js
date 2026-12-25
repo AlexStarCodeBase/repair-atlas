@@ -17,6 +17,8 @@
     if (COPY.test(host) || /\bcopy\b|hosted by/i.test(title)) return 'copy';
     if (/\.gov$/.test(host) && !MAKER.test(title)) return 'public';
     if (!MAKER.test(title) || SHOP.test(title)) return 'third';
+    // Printers and bikes carry a pattern for the pages about them, because one help page often covers a whole series. A page by another maker is a stranger's page here.
+    if (m && m.site && m.site.test) return (m.specs || []).includes(key) || m.site.test(title + ' ' + url) ? 'own' : title.startsWith(m.brand) ? 'maker' : 'third';
     return m && (m.man === key || (m.specs || []).includes(key) || (N.find(title)[0] || {}).id === m.id || names(title, m) || m.site && url.includes(m.site)) ? 'own' : 'maker';
   }
   // The keys sorted into kinds, nearest to this model first.

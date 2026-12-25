@@ -15,7 +15,7 @@
     eblv2: ['Aventon: Aventon Level.2 manual', 'https://aventon-manuals.s3.us-west-1.amazonaws.com/LEVEL.2+Manual+.pdf'], eblv3: ['Aventon: Aventon Level 3 manual', AF + 'V2_LEVEL.3-_English_comp_manual.pdf?v=1756859215'],
     ebav2: ['Aventon: Aventure.2 manual', AF + 'Aventure.2-013123_Manual-compressed.pdf?v=1675181893'], ebav3: ['Aventon: Aventure 3 manual', AF + 'Aventure_3-_English_comp_manual.pdf?v=1756859212'],
     eba21: ['Aventon: error 21', AH + '28563882446107-E21-Current-Error'], eba22: ['Aventon: error 22', AH + '28563900704283-E22-Throttle-Error'], eba23: ['Aventon: errors 23 and 24', AH + '28563901284123-E23-Motor-Phase-Error-E24-Motor-Hall-Error'],
-    eba25: ['Aventon: error 25', AH + '28563879756443-E25-Brake-Sensor-Error'], eba26: ['Aventon: error 26', AH + '29506207079835-E26-Overheat-Protection'], eba27: ['Aventon: error 27', AH + '28563902194843-E27-Motor-Lock-Protection'],
+    ebach: ['Aventon: battery and charger checks', AH + '22772965826843-Battery-and-Charger-Troubleshooting'], eba25: ['Aventon: error 25', AH + '28563879756443-E25-Brake-Sensor-Error'], eba26: ['Aventon: error 26', AH + '29506207079835-E26-Overheat-Protection'], eba27: ['Aventon: error 27', AH + '28563902194843-E27-Motor-Lock-Protection'],
     eba28: ['Aventon: error 28', AH + '28563902515227-E28-Low-Voltage-Protection'], eba30: ['Aventon: error 30', AH + '28563897623067-E30-Controller-Communication-Error'],
     ebsinch: ['CPSC: recall 24-075, Aventon Sinch.2', 'https://www.cpsc.gov/Recalls/2024/Ride-Aventon-Recalls-Sinch2-Folding-E-Bicycles-Due-to-Crash-and-Injury-Hazards'],
     ebtips: ['Lectric: battery safety tips', LF + 'Essential_eBike_Battery_Safety_Tips.pdf'],
