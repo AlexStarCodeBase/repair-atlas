@@ -180,11 +180,11 @@ for (const m of ['modely', 'r1s']) { const f = F.flowOf(m, 'nostart'), s = JSON.
 ok(F.flowOf('r1s', 'nostart').nodes.charge && !F.flowOf('modely', 'nostart').nodes.charge && !F.flowOf('defender', 'nostart').nodes.flood && !F.flowOf('x3', 'nostart').nodes.flood, 'a step another model gives');
 const w = F.flowOf('camry', 'tpms'); ok(F.walk(w, [['light', 'flash'], ['wheels', 'no']]).at === 'hand' && F.walk(w, [['light', 'steady'], ['look', 'yes']]).at === 'flat' && F.walk(w, [['light', 'steady'], ['look', 'no'], ['gauge', 'no'], ['drive', 'no']]).at === 'reset', 'Camry tire order');
 ok(F.walk(F.flowOf('crv', 'tpms'), [['light', 'steady'], ['look', 'no'], ['gauge', 'yes'], ['fill', 'done']]).at === 'reset' && !F.flowOf('crv', 'tpms').nodes.drive, 'CR-V stores the pressures first');
-ok(['camry', 'rav4', 'corolla', 'tacoma', 'rx350', 'crv', 'civic', 'accord', 'nautilus', 'glc', 'countryman', 'x3', 'x5', 'x1', 'bmw3', 'tiguan', 'xc60', 'q5', 'camryh', 'prius', 'bz4x', 'accordh', 'crvh'].sort().join() === TPMS.filter(m => F.flowOf(m, 'tpms').nodes.reset).sort().join(), 'reset only where the manual gives one');
+ok(['camry', 'rav4', 'corolla', 'tacoma', 'rx350', 'crv', 'hrv', 'civic', 'accord', 'nautilus', 'glc', 'countryman', 'x3', 'x5', 'x1', 'bmw3', 'tiguan', 'xc60', 'q5', 'camryh', 'prius', 'bz4x', 'accordh', 'crvh'].sort().join() === TPMS.filter(m => F.flowOf(m, 'tpms').nodes.reset).sort().join(), 'reset only where the manual gives one');
 for (const m of TPMS) { const f = F.flowOf(m, 'tpms'), s = JSON.stringify(f.nodes); ok(!/制动液|气囊|橙色|油管|undefined|放气到/.test(s), m, 'asks for something owners should not do'); ok(f.nodes.flat.list === 'flat' && f.nodes.flat.to.every(o => o[3] === 'hand'), m, 'a flat tire ends as fixed'); }
 // Cars: check engine light, or for electric cars, which have no such light, "does not charge".
 const MIL = CAR.MODELS.filter(m => F.flowOf(m.id, 'mil')).map(m => m.id), PLUG = CAR.MODELS.filter(m => F.flowOf(m.id, 'charging')).map(m => m.id);
-ok(MIL.length === 52 && PLUG.join() === CAR.MODELS.filter(m => m.ev).map(m => m.id).join() && CAR.MODELS.every(m => MIL.includes(m.id) !== PLUG.includes(m.id)), 'which cars have the third check', MIL.length, PLUG);
+ok(MIL.length === 53 && PLUG.join() === CAR.MODELS.filter(m => m.ev).map(m => m.id).join() && CAR.MODELS.every(m => MIL.includes(m.id) !== PLUG.includes(m.id)), 'which cars have the third check', MIL.length, PLUG);
 for (const m of MIL) {
   const f = F.flowOf(m, 'mil'), s = JSON.stringify(f.nodes), to = (k, a) => f.nodes[k].to.find(x => x[0] === a)[3];
   ok(to('light', 'flash') === 'slow' && f.nodes.slow.to.every(a => a[3] === 'hand') && to('other', 'shake') === 'slow', m, 'a flashing light must end with a technician');
@@ -201,7 +201,7 @@ const e = F.flowOf('camry', 'mil'); ok(F.walk(e, [['light', 'steady'], ['other',
 for (const m of PLUG) { const f = F.flowOf(m, 'charging'), s = JSON.stringify(f.nodes); ok(!/发动机|汽油|机油|engine|gasoline/.test(s), m, 'engine advice on an electric car'); ok(f.start === 'heat' && ['yes', 'unsure'].every(a => F.walk(f, [['heat', a]]).at === 'leave') && f.nodes.leave.to.every(a => a[3] === 'hand') && (f.nodes.port ? F.walk(f, [['heat', 'no'], ['port', 'yes']]).at === 'hand' : !R.LINKS['charge.debris'].at[m]), m, 'heat and dirt stop the check'); }
 // Cars: engine overheating, or for electric cars, range that drops fast.
 const HEAT = CAR.MODELS.filter(m => F.flowOf(m.id, 'overheat')).map(m => m.id), RANGE = CAR.MODELS.filter(m => F.flowOf(m.id, 'range')).map(m => m.id);
-ok(HEAT.length === 52 && RANGE.join() === PLUG.join() && CAR.MODELS.every(m => HEAT.includes(m.id) !== RANGE.includes(m.id)), 'which cars have the fourth check', HEAT.length, RANGE);
+ok(HEAT.length === 53 && RANGE.join() === PLUG.join() && CAR.MODELS.every(m => HEAT.includes(m.id) !== RANGE.includes(m.id)), 'which cars have the fourth check', HEAT.length, RANGE);
 for (const m of HEAT) {
   const f = F.flowOf(m, 'overheat'), s = JSON.stringify(f.nodes), to = (k, a) => f.nodes[k].to.find(x => x[0] === a)[3];
   ok(f.start === 'steam' && to('steam', 'yes') === 'steamoff' && to('steam', 'unsure') === 'steamoff' && to('steamoff', 'leak') === 'hand', m, 'steam means switch off first');
@@ -243,7 +243,7 @@ ok(ids.every(m => !/补制动液|加制动液|add brake fluid|top up the brake/i
 // Oil light: engine off first, never warmed up to read the level, and started again only where the manual has the owner do that.
 const gasCars = CAR.MODELS.filter(m => !m.ev), again = gasCars.filter(m => F.flowOf(m.id, 'oillight').nodes.try).map(m => m.id);
 ok(ids.every(m => !!F.flowOf(m, 'oillight') === gasCars.some(g => g.id === m)) && gasCars.every(m => { const x = F.flowOf(m.id, 'oillight'), l = x.nodes.level, kb = CAR.kbFor(m.id).find(e => e.id === 'oilcheck').zh[2]; return x.start === 'off' && (!l || [...l.steps, ...x.nodes.add.steps].every(i => kb[i] && !/热车|发动机热了以后停在平地/.test(kb[i])) && l.to.find(o => o[0] === 'ok')[3] === 'hand'); }), 'oil light: the engine must stay off');
-ok(again.length === 18 && again.every(m => F.whyOf(F.flowOf(m, 'oillight'), 'try').some(w => !w.general)) && ['camry', 'f150', 'rogue', 'glc', 'x3', 'tiguan'].every(m => !again.includes(m)), 'restart after an oil warning without the maker saying so', again.join());
+ok(again.length === 19 && again.every(m => F.whyOf(F.flowOf(m, 'oillight'), 'try').some(w => !w.general)) && ['camry', 'f150', 'rogue', 'glc', 'x3', 'tiguan'].every(m => !again.includes(m)), 'restart after an oil warning without the maker saying so', again.join());
 // Fluid under the car: gasoline, a hit to the battery and brake fluid come before anything else, and electric cars are never asked about gasoline or engine oil.
 for (const m of CAR.MODELS) { const x = F.flowOf(m.id, 'leaks'), [first, end] = m.ev ? ['hit', 'danger'] : ['smell', 'gas']; ok(x.start === first && ['yes', 'unsure'].every(a => ends(m.id, 'leaks', [[first, a]]) === end && ends(m.id, 'leaks', [[first, 'no'], ['wheel', a]]) === 'tow') && (!m.ev || !/汽油|机油|发动机|gasoline|engine/i.test(JSON.stringify(x.nodes))), m.id, 'leaks: danger first'); }
 // Coffee not hot, and a loud machine: all 19, a cold machine goes to "not heating", a knock is never looked into, and only machines their owner may descale are sent there.

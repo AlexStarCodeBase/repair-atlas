@@ -24,6 +24,7 @@
     ['Honda 25-069', '2025/11022034', { accord: '2023–2025' }, 'camera', ['LX、EX、SE', 'LX, EX and SE'], ...GRAY],
     ['Honda 24-052', '2024/11005730', { crv: '2023–2024', crvh: '2023–2024' }, 'steering floaty', 0, ...CENTER],
     ['Honda 24-095', '2024/11006250', { civic: '2022–2024' }, 'steering floaty', 0, ...CENTER],
+    ['Honda 24-094', '2024/11005731', { hrv: '2023–2024' }, 'steering floaty', 0, ...CENTER],
     ['Honda 26-109', '2026/11041047', { accord: '2023–2026', accordh: '2023–2026' }, 'steering floaty', 0, ['直行时小幅转方向，可能有卡一下再动的感觉，或有咔哒声', '在中间位置左右轻转就能感觉到，是电动转向内部有阻力。', '原来的办法是更新转向软件，但本田 2026 年 12 月叫停了这个更新。去之前先问店里新办法出来没有。'],
       ['When driving straight, small steering movements may feel sticky or notchy, or click', 'You feel it when moving the wheel slightly left and right of center. It comes from inside the electric steering.', 'The fix was a steering software update, but Honda put it on hold in December 2026. Ask whether the new fix is out before you go.'], 2],
     ['Honda 23-094', '2026/11031760', { accord: '2021–2026', accordh: '2021–2026', civic: '2022–2026' }, 'turnnoise bump', ['Civic 不含 Type R', 'Civic: not the Type R'], ['低速转弯时车头可能有吱嘎、摩擦或咔哒声', '停在平整的地面上，把方向盘左右打到底几次，车头发出闷闷的声音，就像这一条。', '在前减震器的缓冲块上涂一点硅脂，不用换减震器。'],

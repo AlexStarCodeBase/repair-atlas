@@ -2467,6 +2467,50 @@
     "how": "online",
     "checked": "2026-12-25"
    }
+  },
+  "hrv": {
+   "oil": {
+    "value": "0W-20, 4.4 qt with filter",
+    "src": "hrv",
+    "page": "641",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "lug": {
+    "value": "80 lb·ft (108 N·m)",
+    "src": "hrv",
+    "page": "609",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "wait": {
+    "value": "about 3 minutes",
+    "src": "hrv",
+    "page": "566",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "key": {
+    "value": "CR2032",
+    "src": "hrv",
+    "page": "594",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "cool": {
+    "value": "Honda Type 2 coolant",
+    "src": "hrv",
+    "page": "641",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "brake": {
+    "value": "Honda DOT 3",
+    "src": "hrv",
+    "page": "641",
+    "how": "original",
+    "checked": "2026-12-25"
+   }
   }
  },
  "coffee": {
