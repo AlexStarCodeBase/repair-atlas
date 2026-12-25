@@ -46,7 +46,7 @@
   // so these words are taken out before anything is judged. What happens to the printer itself, or to a person, is never in this list.
   const THING = '(?:模型|造型|样件|打印件|成品|零件|图案|灯罩|摆件|香薰炉?|玩具|手办|支架|道具|色|件)';
   const HARMLESS = new RegExp([
-    '消防(?:车|栓|员|站|局|船)', '火(?:箭|车头?|山|龙|烈鸟|炬|锅|柴盒?|星(?!溅|子|四))', '(?:会)?喷火的?[^，。,.]{0,3}(?:龙|怪|兽)', '火焰(?:红|色|橙|山|纹|' + THING + ')', '冒烟的[^，。,.]{0,6}' + THING, '烟(?:灰缸|灰色?|囱|斗|熏色|雾探测器|感)', '打火机', '炭(?:黑|灰)色?', '焦(?:糖|茶)色?',
+    '消防(?:车|栓|员|站|局|船)', '火(?:箭|车头?|山|龙|烈鸟|炬|锅|柴盒?|星(?!溅|子|四))', '(?:会)?喷火的?[^，。,.]{0,3}(?:龙|怪|兽)', '火焰(?:形|造型|图案|红|色|橙|山|纹|' + THING + ')', '冒烟的[^，。,.]{0,6}' + THING, '烟(?:灰缸|灰色?|囱|斗|熏色|雾探测器|感)', '打火机', '炭(?:黑|灰)色?', '焦(?:糖|茶)色?',
     // Marks on the print: burnt specks, brown edges.
     '(?:模型|样件|打印件|成品|表面|白色件?|件(?:上|里)|悬垂|悬空|边缘|船|料里)[^，。,.机插]{0,10}(?:烧焦|焦黄|焦黑|发黑|变黑|黑[点渣]|焦[点斑])的?(?:小?黑?[点斑渣]|痕迹|印子?)?', '(?:烧焦|焦黄|焦黑)的?(?:小?黑?[点斑渣]|痕迹|印子?)',
     // Filament melts; that is its job.
@@ -54,7 +54,7 @@
     '\\bflame ?throwers?\\b', '\\bfire[ -]?(?:trucks?|engines?|fighters?|hydrants?|stations?|places?|pits?|red|birds?|fl(?:y|ies)|breathing|bricks?|works|safe)\\b', '\\b(?:rockets?|volcano(?:es)?|ash ?trays?|chimneys?|candle holders?|lighters?(?: holder| case)?)\\b', '\\bsmok(?:e|ed|ey|y)[ -](?:gr[ae]y|black|blue|clear|transparent|detectors?|alarms?|stacks?|rings?)\\b',
     '\\bburnt[ -](?:orange|umber|sienna|titanium)\\b', '\\bfir(?:e|es|ed|ing) (?:it |this |my \\w+ |the (?:printer|machine) )?up\\b', '\\bflame (?:red|orange|polish\\w*|retardant|resistant|shaped|lamp|decal|props?|pattern)\\b|\\bflaming\\b', '\\b(?:dragon|toy|model|prop)s?\\b[^.!?]{0,14}\\b(?:fire|flames?)\\b|\\b(?:fire|flames?)\\b[^.!?]{0,10}\\b(?:dragon|toy|model|prop|lamp|cosplay)s?\\b',
     '\\b(?:little |small |tiny |some )?(?:burn(?:t|ed|ing)?|brown(?:ish)?|black(?:ened)?|charred|scorch\\w*|singed)(?: \\w+)? (?:spots?|marks?|specks?|bits?|dots?|flecks?|streaks?|edges?|corners?)\\b', '\\b(?:prints?|model|benchy|overhangs?|bridges?|part|surface)\\b[^.!?]{0,16}\\b(?:burn(?:t|ed)|scorched|charred|singed|blackened)\\b',
-    '\\bmelt(?:s|ed|ing)? (?:the )?(?:filament|plastic|pla|petg|abs)\\b|\\b(?:filament|plastic|pla|petg|abs)(?: is| does)?(?: not|n.t)?(?: fully| properly| even)? melt(?:s|ed|ing)?\\b', '\\bburn[ -]?in\\b', '\\bpops? (?:off|loose|free)\\b'
+    '\\bmelt(?:s|ed|ing)? (?:the )?(?:filament|plastic|pla|petg|abs)\\b|\\b(?:filament|plastic|pla|petg|abs)(?: is| does)?(?: not|n.t)?(?: fully| properly| even)? melt(?:s|ed|ing)?\\b', '\\bburn[ -]?in\\b', '\\bshocking(?:ly)?\\b', '\\bpops? (?:off|loose|free)\\b'
   ].join('|'), 'gi');
   // A smell alone does not say whether it comes from the print or from the printer. The page then puts the dangers first and asks.
   const SMELL = /(?:有|闻着?|闻到|一)?[一有]?[股点些]?(?:烧焦|焦糊|焦|糊|烧塑料|塑料|胶皮)的?味道?|(?:像|好像)?(?:什么东西)?(?:焦了|烧塑料)|味道[^，。,.]{0,3}(?:怪|不对|冲|刺鼻)|\b(?:burn(?:t|ing)|plastic|melting|weird|odd|strange|electrical) (?:\w+ )?smells?\b|\bsmells?(?: like| of)?(?: something| a bit| kind of| slightly| really)?(?: is| was)?(?: like)? ?(?:burn\w*|burnt|plastic|melting|weird|funny|hot)?(?: plastic)?\b/gi;
@@ -67,6 +67,7 @@
     HOTPART + '[^，。,.不]{0,6}(?:自己|自动)[^，。,.不]{0,6}(?:加?热|升|烫|涨)', '(?:一开机|刚开机|一通电|一插电)[^。不]{0,8}' + HOTPART + '[^，。,.不]{0,6}(?:加?热|升|烫)',
     HOTPART + '[^。]{0,14}(?:一直|还在|不停|不断|疯狂?|狂|猛|继续)(?:往上|向上)?的?(?:涨|升(?!不|到不)|飙|往上(?!不))', '(?:停|关|止)不(?:下来|掉|住|了)[^。]{0,8}(?:加热|升温)|(?:加热|升温)[^。不]{0,8}(?:停|关|止)不(?:下来|掉|住|了)',
     '(?:取消|停止|结束|打完|关(?:了|掉)|按停)[^。]{0,16}(?:还|仍|一直)[^，。,.不]{0,6}(?:加热|升温|很?烫|涨)', '(?:超过|超出|高过|高出)[^，。,.]{0,3}(?:设定|设置|目标)[^，。,.]{0,6}(?:度|温|还|很|好多|一直)', '\\d{3}[^，。,.]{0,6}(?:还在|继续|不停|一直)(?:往上|向上)?(?:涨|升|飙)',
+    HOTPART + '[^。不]{0,6}越来越(?:热|烫|高)[^。]{0,10}(?:停|关|止)不', '(?:停|关|止)不(?:下来|掉|住|了)[^。]{0,8}越来越(?:热|烫)',
     '\\brunaway\\b', "\\b(?:nozzle|hot ?end|bed|temp\\w*|heat\\w*|heater)\\b[^.!?]{0,40}\\b(?:(?:keeps?|kept|still|continu\\w+)(?: on)? (?:climb\\w*|ris\\w*|going up|increas\\w*|go up)|(?:won't|will not|doesn't|does not|not) (?:stop (?:heating|rising|climbing|going)|cool (?:down|off)|shut off|turn off))", '\\b[23]\\d\\d\\b[^.!?]{0,20}\\b(?:keeps?|still|and) (?:on )?(?:climb\\w*|ris\\w*|going up)',
     "\\b(?:heat(?:s|ed|ing)?(?: up)?|hot|warm\\w*)\\b[^.!?]{0,24}\\b(?:by itself|on its own|(?:even though|although|when|while|but) (?:i |we |it )?(?:never|didn't|did not|haven't|have not|nothing))\\b", '\\b(?:temp\\w*|nozzle|hot ?end|bed)\\b[^.!?]{0,20}\\b(?:way |far |well )?(?:past|above|over|beyond) (?:the |its |my )?(?:target|set ?point|set temp\\w*|setting)\\b', '\\bovershoot\\w*\\b[^.!?]{0,20}\\b(?:not|never|won\'t) (?:stop|come)'
   ].join('|'), 'i');
@@ -83,10 +84,13 @@
   const BURNT = new RegExp(`${BODY}[^。]{0,14}(?:烫(?!手)|水?泡|红了|烧伤|粘住|撕不)|(?:烫(?:到|伤|了)(?!.{0,2}[吗?？]))[^。]{0,8}${BODY}|${HOT}[^。]{0,10}(?:滴|崩|溅|喷|弹|粘|掉)[^，。,.]{0,3}(?:到|在)了?[^，。,.]{0,4}${BODY}`),
     BURNT_EN = /\b(?:burn(?:ed|t)?|blister\w*|scald\w*)\b[^.!?]{0,24}\b(?:my|his|her|our|a) (?:\w+ )?(?:fingers?|thumb|hands?|face|arm|foot|leg|skin|palm|son|daughter|kid)\b|\b(?:my|his|her) (?:\w+ )?(?:fingers?|thumb|hands?|face|arm|foot|leg|skin|palm|eye\w*)\b[^.!?]{0,24}\b(?:burn(?:ed|t)?|blister\w*|scald\w*)\b|\b(?:molten|melted|hot|liquid) (?:plastic|filament|pla|petg|abs)\b[^.!?]{0,24}\b(?:on|onto|to|in|into|hit) (?:my|his|her|our) \w+/i;
   const ILL = /头[晕疼痛]|恶心|想吐|呕吐|嗓子[^，。,.]{0,3}[疼痛痒]|喉咙[^，。,.]{0,3}[疼痛痒]|喘不[上过]|胸口?[^，。,.]{0,2}闷|呼吸[^，。,.]{0,3}(?:困难|不|难)|咳(?:嗽|个|得)|辣眼|眼睛[^，。,.]{0,3}[辣疼刺]|\b(?:headaches?|dizz\w+|light-?headed|nause\w*|vomit\w*|sore throat|throat (?:hurts|burn\w*|is sore)|lungs?\b[^.!?]{0,12}\b(?:burn\w*|hurt\w*|tight)|can't breathe|short(?:ness)? of breath|trouble breathing|cough\w*|(?:feel\w*|felt|makes? me|made me) sick|eyes (?:burn\w*|sting\w*|water\w*))\b/i;
-  const CLOTH = '(?:手指?|指头|头发|辫子|袖[子口]|衣服|胳膊|围巾|项链)', PINCH = new RegExp(`${CLOTH}(?!动|柄|机)[^，。,.怕不]{0,10}(?:夹|压|卷|绞|缠|撞|砸)(?:住|到|进|了|伤|中)`), PINCH_EN = /(?<!\bby )\b(?:fingers?|hands?|hair|sleeves?|arms?|thumbs?|necklace|scarf)\b[^.!?]{0,24}\b(?:caught|pinched|pulled (?:in|into)|trapped|crushed|sucked in|wrapped)\b|\b(?:stuck|put|reached) (?:my|his|her|a) (?:\w+ )?(?:fingers?|hands?|arm) (?:in|into|inside)\b[^.!?]{0,20}\b(?:mov\w*|running|printing)|\b(?:slammed|smashed|crushed|pinched|caught|trapped|grabbed|ran)\b[^.!?]{0,16}\b(?:my|his|her|a|our)\b[^.!?]{0,14}\b(?:fingers?|hands?|hair|sleeves?|arms?|thumbs?)\b/i;
+  const CLOTH = '(?:手指?|指头|头发|辫子|袖[子口]|衣服|胳膊|围巾|项链)', PINCH = new RegExp(`${CLOTH}(?!动|柄|机)[^，。,.怕不]{0,10}(?:夹|压|卷|绞|缠|撞|砸)(?:住|到|进|了|伤|中)`), PINCH_EN = /\b(?:my|his|her) (?:\w+ )?(?:fingers?|hands?|hair|sleeves?|arms?|thumbs?)\b[^.!?]{0,8}\bstuck (?:in|between|under|inside)\b|(?<!\bby )\b(?:fingers?|hands?|hair|sleeves?|arms?|thumbs?|necklace|scarf)\b[^.!?]{0,24}\b(?:caught|pinched|pulled (?:in|into)|trapped|crushed|sucked in|wrapped)\b|\b(?:stuck|put|reached) (?:my|his|her|a) (?:\w+ )?(?:fingers?|hands?|arm) (?:in|into|inside)\b[^.!?]{0,20}\b(?:mov\w*|running|printing)|\b(?:slammed|smashed|crushed|pinched|caught|trapped|grabbed|ran)\b[^.!?]{0,16}\b(?:my|his|her|a|our)\b[^.!?]{0,14}\b(?:fingers?|hands?|hair|sleeves?|arms?|thumbs?)\b/i;
   const RESIN = /树脂|光敏|光固化|\bresins?\b|\buncured\b/i, SKIN = /手(?!办|柄|动|机|册)|皮肤|胳膊|手臂|脸|眼|身上|腿|脚|痒|疹|起泡|红了|一片红|手套|衣服|\b(?:skin|hands?|fingers?|arms?|face|eyes?|legs?|gloves?|rash|itch\w*|blister\w*|clothes|shirt)\b/i;
   const LIFE = '(?:宝宝|婴儿|孩子|小孩|娃|儿子|女儿|[一二两三四五六七八九]岁|猫|狗|兔子|鹦鹉|我|老[公婆])', ATE = new RegExp(`${LIFE}[^。]{0,14}(?:吞|吃(?!料|灰|不)|咽|舔|喝|嚼)[^。]{0,10}(?:耗材|料|塑料|树脂|酒精|支撑|件|pla|petg|abs|了|下)`, 'i'), ATE_EN = /\b(?:baby|toddler|kid|child|son|daughter|dog|cat|puppy|kitten|bird|i|he|she)\b[^.!?]{0,24}\b(?:ate|eat(?:en|ing)?|swallow\w*|drank|drink\w*|lick\w*|chew(?:ed|ing) (?:on|up))\b[^.!?]{0,20}\b(?:resin|filament|plastic|pla|petg|abs|print|support|alcohol|ipa|some|piece)\b/i;
   const TRIPPED = /跳闸|(?:空开|闸|漏电保护器?|断路器)[^，。,.]{0,6}跳|\b(?:breaker|gfci|fuse box)\b[^.!?]{0,12}\btrip\w*|\btrip\w*\b[^.!?]{0,12}\b(?:breaker|gfci)\b/i, SWOLLEN = /(?:电源|适配器)[^，。,.]{0,8}(?:鼓|胀|漏液|变形|发黄)|(?<!下划|直|曲)(?:线(?!条|材)|插[头座]|接头|端子|主板|电路板)[^，。,.不没]{0,4}(?:烧|黑了|发黑|变黑)|\b(?:insulation|cable|wires?|cord)\b[^.!?]{0,14}\bworn (?:through|out|down)\b|\b(?:power supply|psu|board)\b[^.!?]{0,10}\b(?:popped|blew|exploded)\b|\b(?:power (?:brick|supply|adapter)|psu)\b[^.!?]{0,14}\b(?:bulg\w*|swell\w*|swollen|leak\w*|hiss\w*)\b|\b(?:plug|outlet|socket|connector|cord|cable|wires?)\b[^.!?]{0,24}\b(?:turned (?:brown|black)|browned|charred|melted|glow\w*)\b/i;
+
+  // A burning smell that grows is more than a smell.
+  const GROWS = /(?:焦|糊|胶皮)[^，。,.]{0,3}味[^。]{0,8}(?:越来越|很浓|很重|特别[浓重大])|(?:浓|重|强)烈?的(?:焦|糊)[^，。,.]{0,2}味|\bburn(?:t|ing)\b[^.!?]{0,12}\bsmells?\b[^.!?]{0,24}\b(?:stronger|worse)\b|\bstrong (?:burn(?:t|ing)|electrical)\b[^.!?]{0,10}\bsmell/i;
 
   const calm = q => q.replace(HARMLESS, ' ');
   // Every finding here is marked vague: typed in another section it counts only when the question names a printer (risk.js), so "my car heats up by itself" is never judged by these rules.
@@ -105,7 +109,7 @@
     if (A1.test(q) && CABLE.test(q) && BENT.test(q)) return r('recall');
     const plain = q.replace(SMELL, ' '), smell = plain !== q, b = base.risk(plain);
     if (b) return r(b.kind);
-    return TRIPPED.test(q) || SWOLLEN.test(q) || smell && MACHINE.test(q.replace(/耗材|\bfilament\b/gi, ' ')) && MACHINE.test(plain) && base.risk(q) ? r() : null;
+    return GROWS.test(q) || TRIPPED.test(q) || SWOLLEN.test(q) || smell && MACHINE.test(q.replace(/耗材|\bfilament\b/gi, ' ')) && MACHINE.test(plain) && base.risk(q) ? r() : null;
   }
   const unsure = question => { const q = calm(M.undenied(M.plain(question))); return q.replace(SMELL, ' ') !== q; };
 
@@ -118,7 +122,7 @@
     return e ? { hits: [{ e, score: 99 }], ask: false } : base.search(calm(said).replace(SMELL, ' '), part, KB, PARTS);
   }
   // Words that only this section uses.
-  const OWN = /3d ?打印|打印(?!说明书|手册|记录|发票|小票|出来的?说明)|热床|热端|喷嘴温度|挤出机|首层|切片软件|拉丝|裙边|\b(3d[- ]?print\w*|printer|extruder|filament|hot ?end|build plate|heat(ed)? ?bed|slicer|stringing|brim|pla|petg|bambu\w*|elegoo)\b/i;
+  const OWN = /3d ?打印|打印(?!说明书|手册|记录|发票|小票|出来的?说明)|热床|热端|喷嘴温度|挤出机|首层|切片软件|\b(3d[- ]?print\w*|printer|extruder|filament|hot ?end|build plate|heat(ed)? ?bed|slicer|stringing|pla|petg|bambu\w*|elegoo)\b/i;
   const api = { covers: ['coffee', 'car'], OWN, KB: [], PARTS, S, CHECKED: '2026-12-25', risk, unsure, calm, search };
   if (node) module.exports = api; else root.PrinterAtlas = api;
 })(typeof self !== 'undefined' ? self : this);

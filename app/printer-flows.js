@@ -85,5 +85,7 @@
   const pages = f => F.sourcesOf(f);
   for (const m of A.MODELS) for (const e of m.kb) { const f = F.FLOWS[m.id + '/' + e.id]; if (f) e.src = pages(f); }
   for (const e of A.KB) if (F.COMMON[e.id]) e.src = pages(F.COMMON[e.id]);
+  // An answer counts as this printer's own only when one of those pages is about it.
+  for (const m of A.MODELS) for (const e of m.kb) if (!e.src.some(k => A.PRINT.V[m.fam].own.includes(k))) e.own = 0;
   if (node) module.exports = F;
 })(typeof self !== 'undefined' ? self : this);

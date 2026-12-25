@@ -14,7 +14,4 @@ jobs:
       - run: npm install --no-save --no-audit --no-fund playwright@1.63.0 && npx playwright install --with-deps chromium
       - run: OUT=$PWD/shots node tests/browser/run.js pictures
       - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: pictures
-          path: shots
+        run: for f in shots/*.jpg; do echo "PIC $(basename $f)"; base64 -w 4000 $f | sed 's/^/B64 /'; done; echo "PIC end"

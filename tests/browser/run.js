@@ -399,9 +399,9 @@ const GROUPS = {
   },
   // Pictures of the new section with its drawing, to look at. Only with OUT=folder.
   async pictures(t) {
-    if (!OUT) return; for (const [name, view] of [['desk', DESK], ['phone', PHONE]]) for (const m of ['a1mini', 'a1', 'p1s', 'centauricarbon']) { const lang = m === 'a1' ? 'en' : 'zh', g = await open({ view, lang, shut: true, path: '#printers/' + m }), shot = async n => { await idle(g); await g.screenshot({ path: path.join(OUT, `${m}-${name}-${n}.jpg`), type: 'jpeg', quality: 80 }); };
+    if (!OUT) return; for (const [name, view] of [['desk', DESK], ['phone', PHONE]]) for (const m of ['a1mini', 'a1', 'p1s', 'centauricarbon']) { const lang = m === 'a1' ? 'en' : 'zh', g = await open({ view, lang, shut: true, path: '#printers/' + m }), shot = async n => { await idle(g); await g.screenshot({ path: path.join(OUT, `${m}-${name}-${n}.jpg`), type: 'jpeg', quality: 60 }); };
       await shot('1-start'); if (m === 'a1mini' || m === 'p1s') { await g.evaluate(() => { const e = document.getElementById('explode'); e.value = 70; e.dispatchEvent(new Event('input')); }); await shot('2-apart'); await g.goto(url + '?x#printers/' + m + '/noflow3d'); await g.waitForSelector('.step-card'); await shot('3-question'); await g.locator('.pickone button').first().click(); await shot('4-step'); }
-      if (m === 'a1mini') { await find(g, '喷嘴温度一直往上升停不下来'); await shot('5-danger'); } await close(t, g, m + ' ' + name); }
+      if (m === 'a1mini') { await g.goto(url + '?y#printers/a1mini'); await g.waitForSelector('#out .pick button'); await find(g, '喷嘴温度一直往上升停不下来'); await shot('5-danger'); } await close(t, g, m + ' ' + name); }
   },
   // 12 Time and growth.
   async speed(t) {
