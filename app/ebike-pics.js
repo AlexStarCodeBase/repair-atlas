@@ -23,6 +23,10 @@
   const finger = (x, y) => p(`M${x} ${y + 36}V${y}q0-6 5-6t5 6v14l14 4q6 2 4 9l-3 9z`), hot = (x, y) => p(`M${x} ${y}q5 5 0 10t0 10M${x + 9} ${y}q5 5 0 10t0 10M${x + 18} ${y}q5 5 0 10t0 10`, 'redl'), snow = (x, y, q = 11) => p([0, 60, 120].map(a => { const u = Math.cos(a * Math.PI / 180) * q, v = Math.sin(a * Math.PI / 180) * q; return `M${(x - u).toFixed(1)} ${(y - v).toFixed(1)}L${(x + u).toFixed(1)} ${(y + v).toFixed(1)}`; }).join(''), 'flow');
   const cone = (x, y) => p(`M${x} ${y}l9-26h6l9 26z`, 'red') + p(`M${x + 5} ${y - 13}h14`, 'w3') + r(x - 4, y, 32, 5, 2, 'dark'), rocker = (x, y, on) => r(x, y, 40, 58, 6, 'dark') + r(x + 9, y + 9, 22, 40, 3) + r(x + 9, y + (on ? 9 : 29), 22, 20, 3, on ? 'lit' : 'mid') + t(x + 20, y + 24, 'I', 13) + t(x + 20, y + 45, 'O', 13), keyed = (x, y, a = 0) => g(x, y, c(0, 0, 9, 'lit') + c(-2, 0, 2.500, 'dark') + p('M9 0h22v6M24 0v5', 'thick'), 1, a);
   const port = (x, y, wet) => c(x, y, 22, 'dark') + c(x, y, 13, 'mid') + c(x, y, 4, 'dark') + (wet ? drop(x - 9, y + 5, .7) + drop(x + 10, y - 2, .7) : ''), degrees = s => (s.match(/\d+(?:[–-]\d+)?°C/) || [''])[0], folds = m => !!(m && m.shape === 'fold');
+  // Each maker writes its codes in its own way: E007, a bare 21, or E21.
+  const coded = m => !m || m.brand !== 'Aventon' ? 'E007' : /3$/.test(m.id) ? 'E21' : '21', stars = (x, y) => [0, 1, 2, 3].map(i => c(x + i * 11, y, 3.2, 'dark')).join('');
+  // A padlock. shut = locked.
+  const padlock = (x, y, shut) => p(shut ? `M${x + 6} ${y}v-9a9 9 0 0 1 18 0v9` : `M${x + 6} ${y}v-9a9 9 0 0 1 18 0v2`, 'l') + r(x, y, 30, 24, 4, shut ? 'red' : 'ok') + c(x + 15, y + 11, 3, 'dark');
 
   Object.assign(D, {
     ebcheck: () => packs(14, 40) + yes(100, 26) + p('M136 44q34-16 78 0v30q-40 14-78 0z', 'red') + p('M150 52l14 8-6 10M190 48l-10 12 12 8', 'w') + drop(226, 60, .9) + bad(218, 26),
@@ -35,12 +39,12 @@
     ebpasplug: () => plugged(c(48, 48, 26, 'mid') + c(48, 48, 15) + c(48, 48, 6, 'dark') + p('M48 48l26 30', 'thick') + r(26, 14, 16, 10, 2, 'lit') + p('M34 24q-26 60 60 54', 'cable')),
     ebthrplug: () => plugged(r(16, 26, 70, 16, 7, 'dark') + r(62, 22, 12, 24, 3, 'mid') + p('M64 46l-14 14', 'thick') + p('M70 46q2 32 24 32', 'cable') + finger(40, 56)),
     ebmotorplug: () => plugged(tire(48, 50, 38, 'act') + p('M48 50q24 6 28 26l18 2', 'cable'), 'dark'),
-    ebscreen: () => screen(14, 28, 'E007', 'red', 64, 15) + screen(88, 28, 'OFF', 'glass', 64, 16) + screen(162, 28, '20', 'glass', 64, 20) + t(46, 100, '1', 14, 'v') + t(120, 100, '2', 14, 'v') + t(194, 100, '3', 14, 'v'),
-    ebassist: s => pad3(28, 22, 0) + finger(50, 36) + arrow(92, 54, 118, 54) + screen(132, 28, /ECO/.test(s) ? 'ECO' : '1', 'glass', 84, 22) + yes(224, 24),
+    ebscreen: (s, m) => screen(14, 28, coded(m), 'red', 64, 15) + screen(88, 28, 'OFF', 'glass', 64, 16) + screen(162, 28, '20', 'glass', 64, 20) + t(46, 100, '1', 14, 'v') + t(120, 100, '2', 14, 'v') + t(194, 100, '3', 14, 'v'),
+    ebassist: (s, m) => pad3(28, 22, 0) + finger(50, 36) + arrow(92, 54, 118, 54) + screen(132, 28, /ECO/.test(s) || (m && !/^(xp3|level2)$/.test(m.id)) ? 'ECO' : '1', 'glass', 84, 22) + yes(224, 24),
     eblever: () => g(38, 24, grip(0, 0, 4), .8) + arrow(74, 82, 74, 54) + p('M120 16v80', 'th') + g(160, 24, grip(0, 0, 24), .8) + arrow(196, 64, 196, 92),
     ebtest: () => c(50, 46, 14, 'dark') + p('M50 46l22 26M66 74h18M50 46L30 20M22 18h16', 'thick') + turn(50, 46, 30) + p('M116 18v74', 'th') + r(138, 38, 70, 16, 7, 'dark') + r(184, 34, 12, 24, 3, 'mid') + p('M186 58l-14 14', 'thick') + arrow(196, 84, 176, 80) + t(50, 104, '1', 14, 'v') + t(172, 104, '2', 14, 'v'),
-    ebcodes: () => screen(18, 22, 'E007', 'red', 84, 20) + arrow(108, 47, 132, 47) + r(142, 16, 82, 66, 4) + p('M150 30h40M150 44h60M150 58h52M150 70h30', 'th') + p('M196 74l22-22 6 6-22 22-8 2z', 'lit'),
-    ebcool: () => screen(14, 28, 'HOT', 'red', 70, 18) + hot(30, 2) + arrow(92, 52, 112, 52) + tire(146, 56, 28, 'act') + p('M182 40q10-8 20 0M182 54q10-8 20 0M182 68q10-8 20 0', 'flow') + clock(220, 28, '', 14),
+    ebcodes: (s, m) => screen(18, 22, /W/.test(s) ? 'W01' : coded(m), 'red', 84, 20) + arrow(108, 47, 132, 47) + r(142, 16, 82, 66, 4) + p('M150 30h40M150 44h60M150 58h52M150 70h30', 'th') + p('M196 74l22-22 6 6-22 22-8 2z', 'lit'),
+    ebcool: (s, m) => screen(14, 28, m && m.brand === 'Aventon' ? '!' : 'HOT', 'red', 70, 18) + hot(30, 2) + arrow(92, 52, 112, 52) + tire(146, 56, 28, 'act') + p('M182 40q10-8 20 0M182 54q10-8 20 0M182 68q10-8 20 0', 'flow') + clock(220, 28, '', 14),
     eblight: () => brick(24, 6, '') + brick(24, 40, 'ok') + brick(24, 74, 'red') + t(144, 26, '1', 14, 'v') + t(144, 60, '2', 14, 'v') + t(144, 94, '3', 14, 'v') + wall(180, 34),
     eboutlet: () => brick(26, 20, 'ok') + arrow(108, 60, 132, 60) + wall(138, 32) + yes(186, 30) + r(20, 74, 92, 20, 4) + p('M36 80v8M58 80v8M80 80v8', 'thick') + p('M30 100L104 66', 'banl') + p('M196 92q-14-22 8-22t10 20', 'cable') + p('M184 98L228 64', 'banl'),
     ebroom: s => snow(24, 30) + snow(44, 56, 8) + arrow(56, 74, 84, 74) + p('M88 54L132 14l44 40M98 50v48h68V50', 'l') + g(110, 66, pack(0, 0), .6) + t(208, 62, degrees(s).split('–').pop() ? degrees(s) : '20°C', 15, 'v'),
@@ -56,10 +60,19 @@
     ebwipe: () => disc(60, 54, 38) + g(74, 34, cloth(0, 0)) + turn(60, 54, 48) + bottle(144, 26) + t(156, 104, 'IPA', 13, 'v') + clock(204, 40, '', 18) + finger(196, 66) + p('M184 106L226 66', 'banl'),
     ebpads: s => { const n = (/(\d\.\d) ?毫米/.exec(s) || ['', ''])[1]; return pads(56, 26, 13) + yes(98, 24) + pads(156, 26, 3, 'red') + bad(192, 24) + (n ? t(200, 80, '< ' + n + ' mm', 12, 'v') : ''); },
     ebshop: () => disc(50, 50, 32) + caliper(76, 30, 42) + arrow(94, 54, 120, 54) + p('M130 46l10-24h76l10 24z', 'red') + r(136, 46, 84, 46, 2) + r(146, 58, 24, 34, 1, 'dark') + g(178, 58, bike(0, 0, .36)),
+    ebpress: () => g(16, 40, pack(0, 0), 1) + c(76, 60, 8, 'ok') + finger(76, 62) + arrow(112, 60, 132, 60) + pad3(142, 20, 1) + finger(164, 56) + screen(186, 28, '', 'lit', 48),
+    ebpower: () => pad3(40, 20, 1) + finger(62, 56) + arrow(104, 54, 130, 54) + screen(142, 28, '', 'lit', 78),
+    ebport1: () => g(14, 34, pack(0, 0), 1) + arrow(104, 52, 124, 52) + port(152, 50, 1) + bad(178, 24) + port(206, 50).replace('r="22"', 'r="20"') + yes(226, 24),
+    ebthrback: () => g(12, 30, r(0, 6, 72, 16, 7, 'dark') + r(48, 2, 12, 24, 3, 'mid') + p('M50 26l-16 6', 'thick')) + arrow(94, 46, 114, 46) + g(124, 30, r(0, 6, 72, 16, 7, 'dark') + r(48, 2, 12, 24, 3, 'mid') + p('M50 26l-4 22', 'thick')) + turn(172, 60, 18) + yes(216, 26) + finger(38, 64),
+    ebjam: () => tire(66, 56, 40) + p('M22 18q24 14 40 34q16 10 34 0', 'redl') + p('M88 22l14-10M96 28l16-6', 'redl') + bad(120, 24) + arrow(126, 60, 146, 60) + tire(196, 56, 28) + turn(196, 56, 38),
+    ebletter: () => screen(20, 28, 'E21', 'red', 84, 22) + screen(136, 28, 'W02', 'lit', 84, 22) + c(47, 53, 13, 'ringo') + c(162, 53, 14, 'ringo'),
+    ebapp: () => r(22, 12, 46, 84, 7, 'dark') + r(27, 20, 36, 66, 2, 'glass') + p('M45 34v22M36 48l9 9 9-9M34 66h22') + arrow(82, 54, 110, 54) + screen(120, 28, '', 'glass', 90) + p('M146 40h10v10h-10zM174 40h10v10h-10zM146 58h10v8h-10zM166 54h8M174 62h10', 'l') + yes(222, 26),
+    ebkinds: () => g(18, 22, grip(20, 0, 20), .8) + r(6, 25, 14, 11, 3, 'lit') + p('M10 25v11M15 25v11M6 30H-4', 'th') + p('M120 12v88', 'th') + g(150, 22, grip(20, 0, 20), .8) + r(140, 8, 32, 13, 3, 'act') + p('M142 24q-14 4-14 30', 'thick') + t(60, 104, '1', 14, 'v') + t(186, 104, '2', 14, 'v'),
+    ebbarrel: () => g(56, 24, grip(20, 0, 20), 1) + r(26, 30, 18, 14, 3, 'lit') + p('M30 30v14M35 30v14M40 30v14M26 37H4', 'th') + turn(35, 37, 20) + arrow(188, 86, 188, 62) + yes(216, 26),
     ebcuthow: () => screen(8, 20, '', 'dark', 52) + screen(66, 20, '20', 'glass', 52, 15) + screen(124, 20, '', 'glass', 52) + p('M134 56a16 16 0 0 1 32 0') + p('M150 56l12-10', 'needle') + screen(182, 20, 'HOT', 'red', 52, 13) + [34, 92, 150, 208].map((x, i) => t(x, 92, i + 1, 14, 'v')).join(''),
 
     // Lines of the plain lists
-    eblimit: () => p('M20 80a44 44 0 0 1 88 0z') + p('M64 78l30-26', 'needle') + c(64, 78, 5, 'dark') + c(160, 48, 30, 'ban') + t(160, 56, '20', 24) + t(210, 54, 'mph', 14, 'v'),
+    eblimit: s => p('M20 80a44 44 0 0 1 88 0z') + p('M64 78l30-26', 'needle') + c(64, 78, 5, 'dark') + c(160, 48, 30, 'ban') + t(160, 56, /最高 28/.test(s) ? '28' : '20', 24) + t(210, 54, 'mph', 14, 'v'),
     ebclass: () => screen(16, 26, '20 → 28', 'glass', 104, 17) + arrow(128, 50, 150, 50) + r(160, 16, 60, 70, 4) + p('M170 30h40M170 42h40M170 54h26', 'th') + t(190, 78, '§', 18, 'v'),
     ebthrlimit: () => r(16, 36, 74, 16, 7, 'dark') + r(64, 32, 12, 24, 3, 'mid') + p('M66 56l-14 14', 'thick') + t(120, 52, '≤ 20', 20, 'v') + c(180, 46, 13, 'dark') + p('M180 46l20 24M194 72h16', 'thick') + turn(180, 46, 26),
     ebnomod: () => screen(20, 30, '35+', 'red', 80, 20) + p('M14 92L108 18', 'banl') + disc(170, 52, 30) + p('M206 26l10-8M212 40l12-3M206 78l10 8', 'redl'),
@@ -72,9 +85,18 @@
     ebnowet: () => port(34, 40, 1) + brick(80, 26, 'red') + p('M12 88L150 8', 'banl') + p('M160 12v84', 'th') + g(172, 62, pack(0, 0), .72) + arrow(200, 18, 200, 48),
     ebhose: () => bike(14, 24, 1) + p('M150 26l28 10-4 10-28-8z', 'dark') + p('M142 34q-18 4-34 18M142 38q-14 10-28 24', 'flow') + p('M120 92L198 14', 'banl') + r(206, 44, 24, 30, 4, 'water') + p('M206 44q12-16 24 0', 'l'),
     ebdrown: () => bike(66, 12, 1.05, { pack: 'red' }) + X.H.wave(20, 58, 200, 40) + bad(210, 26),
-    ebsixty: () => r(14, 32, 72, 44, 6) + r(86, 46, 7, 16, 2, 'dark') + r(18, 36, 38, 36, 3, 'ok') + t(52, 102, '60%', 20, 'v') + p('M112 100L226 62', 'thick') + g(140, 34, pack(0, 0), .8, -18) + arrow(118, 56, 112, 22),
+    ebsixty: s => r(14, 32, 72, 44, 6) + r(86, 46, 7, 16, 2, 'dark') + r(18, 36, /75%/.test(s) ? 48 : 38, 36, 3, 'ok') + t(52, 102, /75%/.test(s) ? '75%' : '60%', 20, 'v') + p('M112 100L226 62', 'thick') + g(140, 34, pack(0, 0), .8, -18) + arrow(118, 56, 112, 22),
+    ebpackoff: () => g(20, 34, pack(0, 0), 1.200) + c(96, 58, 9, 'mid') + finger(96, 60) + clock(172, 48, '3 s', 22),
+    ebpull: () => g(38, 40, pack(0, 0), 1.200) + arrow(46, 30, 46, 10) + arrow(118, 30, 118, 10) + p('M20 86L160 86', 'thick') + yes(196, 50),
+    ebmenu: s => pad3(24, 22, 0) + r(29, 68, 18, 16, 4, 'lit') + t(38, 81, '−', 14) + arrow(66, 54, 92, 54) + screen(104, 26, '', 'glass', 100) + padlock(138, 48, 0),
+    ebpop: () => p('M14 92L128 34', 'thick') + g(38, 50, pack(0, 0), .8, -27) + arrow(66, 38, 60, 14) + p('M136 80q0-10 12-10h48q14 0 14 12v14h-60q-14 0-14-16z') + g(140, 36, pack(0, 0), .8) + yes(222, 26),
+    ebwheellock: () => tire(56, 56, 40) + padlock(41, 48, 1) + arrow(108, 54, 128, 54) + screen(138, 28, '', 'red', 84) + padlock(165, 46, 1),
+    ebroll: () => bike(66, 26, 1.05) + arrow(56, 60, 24, 60) + arrow(184, 60, 216, 60),
+    ebpass: () => screen(24, 26, '', 'glass', 96) + stars(55, 51) + arrow(132, 52, 156, 52) + padlock(178, 46, 0) + yes(222, 26),
+    ebaskaventon: (s, m) => screen(20, 28, m && m.id === 'aventure2' ? '28' : '20', 'glass', 80, 24) + t(130, 66, '?', 34, 'v') + p('M168 26h48q6 0 6 6v30q0 6-6 6h-26l-12 14v-14h-10q-6 0-6-6V32q0-6 6-6z') + p('M172 40h40M172 52h28', 'th'),
+    ebsinch: () => bike(10, 26, 1, { fold: 1 }) + p('M112 46h18M116 60h20M112 74h18', 'redl') + p('M12 98L128 16', 'banl') + disc(184, 50, 26) + caliper(206, 24, 42),
     ebshelf: () => p('M20 50L70 12l50 38M30 46v52h80V46', 'l') + g(42, 66, pack(0, 0), .72) + c(70, 34, 8, 'lit') + c(174, 50, 32, 'ban') + r(160, 32, 28, 40, 2, 'mid') + p('M164 66q-4-16 10-24q14 10 10 24z', 'red') + p('M152 28L196 72', 'banl'),
-    ebmonths: s => r(24, 20, 70, 66, 5) + r(24, 20, 70, 16, 4, 'red') + t(59, 70, (/(\d+–\d+) 个月/.exec(s) || ['', '2–3'])[1], 24) + arrow(104, 54, 128, 54) + g(138, 36, r(0, 0, 70, 38, 6) + r(70, 12, 7, 14, 2, 'dark') + r(4, 4, 38, 30, 3, 'ok')),
+    ebmonths: s => r(24, 20, 70, 66, 5) + r(24, 20, 70, 16, 4, 'red') + t(59, 70, (/([\d–]+) 个月/.exec(s) || ['', '2–3'])[1], 24) + arrow(104, 54, 128, 54) + g(138, 36, r(0, 0, 70, 38, 6) + r(70, 12, 7, 14, 2, 'dark') + r(4, 4, 38, 30, 3, 'ok')),
     ebdeadpack: () => g(20, 38, r(0, 0, 80, 42, 6) + r(80, 13, 8, 16, 2, 'dark') + r(4, 4, 8, 34, 2, 'red')) + brick(140, 42, 'red') + p('M126 96L222 16', 'banl'),
     ebright: () => brick(28, 26, 'ok') + g(40, 72, pack(0, 0), .7) + yes(110, 70) + brick(150, 26, '') + t(178, 84, '?', 22, 'v') + p('M136 72L216 14', 'banl'),
     ebawake: s => p('M16 52L62 14l46 38M26 48v48h72V48', 'l') + g(38, 62, brick(14, 0, 'red'), .62) + c(150, 34, 10) + p('M132 78q0-32 18-32t18 32z') + c(146, 33, 1.500, 'dark') + c(154, 33, 1.500, 'dark') + t(206, 60, degrees(s) || '20°C', 13, 'v'),
@@ -88,12 +110,12 @@
     ebsearch: () => c(70, 48, 28, 'glass') + p('M90 68l24 24', 'thick') + bike(47, 32, .46) + r(140, 20, 80, 62, 5) + p('M150 36h48M150 50h58M150 64h36', 'th'),
     ebserial: () => g(18, 34, pack(0, 0), 1.150) + r(30, 46, 52, 18, 2) + t(56, 59, '…1304', 12) + c(56, 55, 30, 'ringo') + t(168, 64, '?', 34, 'v') + bike(182, 40, .5),
     ebkeyout: () => c(60, 54, 26, 'mid') + r(57, 40, 6, 28, 2, 'dark') + keyed(110, 54, 180) + turn(60, 54, 38) + arrow(150, 54, 190, 54) + yes(214, 54),
-    ebslideout: () => p('M20 88L64 54', 'thick') + p('M150 88L104 54', 'thick') + g(74, 42, pack(0, 0), .8, -36) + arrow(96, 60, 160, 16) + finger(188, 44) + p('M176 82L222 34', 'banl'),
+    ebslideout: (s, m) => !folds(m) ? D.ebpop() : p('M20 88L64 54', 'thick') + p('M150 88L104 54', 'thick') + g(74, 42, pack(0, 0), .8, -36) + arrow(96, 60, 160, 16) + finger(188, 44) + p('M176 82L222 34', 'banl'),
     ebcontact: () => g(20, 36, pack(0, 0), 1) + r(98, 42, 10, 8, 1, 'lit') + r(98, 56, 10, 8, 1, 'lit') + yes(120, 26) + g(140, 36, pack(0, 0), .8) + r(203, 42, 10, 7, 1, 'dark') + r(203, 54, 10, 7, 1, 'dark') + drop(222, 58, .8) + bad(224, 24),
     eblockin: (s, m) => folds(m) ? bike(8, 24, 1, { fold: 1 }) + keyed(128, 34) + rocker(182, 26, 1) + arrow(58, 84, 58, 106) : bike(8, 24, 1) + arrow(66, 14, 62, 36) + keyed(140, 54) + yes(206, 54),
     eblatch: () => p('M18 80L58 48', 'thick') + p('M136 80L96 48', 'thick') + r(52, 40, 50, 12, 3, 'dark') + r(70, 30, 14, 32, 3, 'red') + yes(76, 88) + p('M196 96V54M196 48V14M178 14h36', 'thick') + r(188, 44, 16, 14, 3, 'red') + yes(226, 50),
     ebshake: () => p('M20 26h64M52 26v50', 'thick') + arrow(30, 46, 14, 46) + arrow(74, 46, 90, 46) + r(116, 32, 40, 12, 5, 'dark') + p('M136 44v44', 'thick') + arrow(120, 60, 104, 60) + arrow(152, 60, 168, 60) + tire(204, 56, 26),
-    ebservice: s => t(60, 62, /100 英里/.test(s) ? '100 mi' : '100+ km', 17, 'v') + arrow(110, 54, 130, 54) + g(0, 0, p('M140 46l10-24h68l10 24z', 'red') + r(146, 46, 76, 46, 2) + r(156, 58, 24, 34, 1, 'dark') + p('M202 54v22M194 80h16', 'thick'))
+    ebservice: s => t(60, 62, (/([\d–]+) 英里/.exec(s) || [])[1] ? /([\d–]+) 英里/.exec(s)[1] + ' mi' : '100+ km', 17, 'v') + arrow(110, 54, 130, 54) + g(0, 0, p('M140 46l10-24h68l10 24z', 'red') + r(146, 46, 76, 46, 2) + r(156, 58, 24, 34, 1, 'dark') + p('M202 54v22M194 80h16', 'thick'))
   });
 
   // --- a drawing for every answer of a question (pairs.js) --- one clear picture each, so that they can be compared.
@@ -101,7 +123,10 @@
   const chart = (d, k, more = '') => p('M66 94V16M66 94h108', 'l') + p(d, k) + more;
   const N = {
     ebFine: () => g(68, 32, pack(0, 0), 1.35) + yes(196, 28), ebHurt: () => p('M62 40q56-24 116 0v42q-60 22-116 0z', 'red') + p('M84 50l18 12-8 16M150 46l-14 18 16 10', 'w') + drop(204, 66, 1.1) + bad(204, 24),
-    ebCode: () => face('E007', 'red'), ebOff: () => face('OFF'), ebNormal: () => face('20', 'glass', 28), ebBlack: () => face('', 'dark'), ebHot: () => face('HOT', 'red'), ebE3: () => face('E003', 'red'), ebE6: () => face('E006', 'red'), ebE8: () => face('E008', 'red'), ebE10: () => face('E010', 'red'), ebE9: () => face('E009', 'red'),
+    ebCode: () => face('!', 'red', 30), ebE7: () => face('E007', 'red'), ebOff: () => face('OFF'), ebNormal: () => face('20', 'glass', 28), ebBlack: () => face('', 'dark'), ebHot: () => face('HOT', 'red'), ebE3: () => face('E003', 'red'), ebE6: () => face('E006', 'red'), ebE8: () => face('E008', 'red'), ebE10: () => face('E010', 'red'), ebE9: () => face('E009', 'red'),
+    eb21: () => face('21', 'red'), eb22: () => face('22', 'red'), eb23: () => face('23', 'red'), eb25: () => face('25', 'red'), eb26: () => face('26', 'red'), eb27: () => face('27', 'red'), eb30: () => face('30', 'red'), eb29: () => face('29', 'red'), ebE21: () => face('E21', 'red'), ebE23: () => face('E23', 'red'), ebE25: () => face('E25', 'red'), ebE28: () => face('E28', 'red'), ebE30: () => face('E30', 'red'), ebE140: () => face('E140', 'red'), ebE145: () => face('E145', 'red'), ebE29: () => face('E29', 'red'), 
+    ebW01: () => face('W01', 'lit'), ebW02: () => face('W02', 'lit'), ebW04: () => face('W04', 'lit'), ebW08: () => face('W08', 'lit'), ebW09: () => face('W09', 'lit'), ebW108: () => face('W108', 'lit'), ebW101: () => face('W101', 'lit'), ebLetE: () => face('E…', 'red', 30), ebLetW: () => face('W…', 'lit', 30), ebLocked: () => face('', 'glass') + padlock(105, 46, 1),
+    ebCable: () => g(66, 26, grip(20, 0, 22), 1.150) + r(38, 32, 20, 14, 3, 'lit') + p('M42 32v14M48 32v14M54 32v14M38 39H10', 'th'), ebHose: () => g(66, 26, grip(20, 0, 22), 1.150) + r(60, 10, 44, 15, 3, 'act') + p('M54 38q-22 4-22 50', 'thick'),
     ebNoPedal: () => split(0, 1), ebNoThr: () => split(1, 0), ebNeither: () => split(0, 0),
     ebDarkLamp: () => lampRow(''), ebGreen: () => lampRow('ok') + g(150, 74, r(0, 0, 44, 20, 3) + r(3, 3, 12, 14, 1, 'red')), ebRed: () => lampRow('red') + clock(206, 84, '', 14),
     ebColder: () => snow(104, 30, 16) + snow(144, 58, 11) + g(66, 66, pack(0, 0), .8), ebSlowly: () => chart('M70 28q50 14 100 50', 'go'), ebSudden: () => chart('M70 28h44v46h56', 'redl'),
@@ -109,11 +134,14 @@
     ebAtSpeed: () => p('M60 90a60 60 0 0 1 120 0z') + p('M120 88l38-36', 'needle') + c(120, 88, 6, 'dark') + t(120, 58, '20', 20, 'v')
   };
   Object.assign(P.N, N); for (const k in N) D['pair-' + k] = N[k];
+  // One table for every maker's codes. Older and newer Aventon bikes write the same number differently, so their options have ids of their own.
+  const CODES = { c3: 'ebE3', c6: 'ebE6', c7: 'ebE7', c8: 'ebE8', c10: 'ebE10', hot: 'ebHot', c9: 'ebE9', a21: 'eb21', a22: 'eb22', a23: 'eb23', a25: 'eb25', a26: 'eb26', a27: 'eb27', a30: 'eb30', a29: 'eb29', e21: 'ebE21', e23: 'ebE23', e25: 'ebE25', e28: 'ebE28', e30: 'ebE30', e140: 'ebE140', e145: 'ebE145', e29: 'ebE29', w1: 'ebW01', w2: 'ebW02', w4: 'ebW04', w8: 'ebW08', w9: 'ebW09', w108: 'ebW108', w0: 'ebW101' }, KINDS = { cable: 'ebCable', oil: 'ebHose' };
   const HURT = { fine: 'ebFine', bad: 'ebHurt' };
+  P.NONE.memory[1] += ' ebnoise/ebtouchxp ebsoft/ebtouchxp';
   Object.assign(P.ONE, {
     'ebdead/ebcheck': HURT, 'ebcharge/ebcheck': HURT, 'ebrange/ebcheck': HURT, 'ebcut/ebcheck': HURT,
     'ebnomotor/ebscreen': { code: 'ebCode', off: 'ebOff', fine: 'ebNormal' }, 'ebnomotor/ebtest': { pedal: 'ebNoPedal', thr: 'ebNoThr', both: 'ebNeither' },
-    'ebcode/ebcodes': { c3: 'ebE3', c6: 'ebE6', c7: 'ebCode', c8: 'ebE8', c10: 'ebE10', hot: 'ebHot', c9: 'ebE9' }, 'ebcharge/eblight': { none: 'ebDarkLamp', green: 'ebGreen', red: 'ebRed' },
+    'ebcode/ebcodes': CODES, 'ebcode/ebletter': { err: 'ebLetE', warn: 'ebLetW', lock: 'ebLocked' }, 'ebnoise/ebkinds': KINDS, 'ebsoft/ebkinds': KINDS, 'ebcharge/eblight': { none: 'ebDarkLamp', green: 'ebGreen', red: 'ebRed' },
     'ebrange/ebdrop': { cold: 'ebColder', slow: 'ebSlowly', sudden: 'ebSudden' }, 'ebnoise/ebsqueeze': { yes: 'ebRoom', no: 'ebTouch' }, 'ebnoise/ebwhen': { new: 'ebNew', brake: 'ebOnBrake', always: 'ebRub' },
     'ebsoft/ebsqueeze': { touch: 'ebTouch', gap: 'ebRoom' }, 'ebcut/ebcuthow': { dark: 'ebBlack', on: 'ebNormal', speed: 'ebAtSpeed', code: 'ebCode' }
   });
@@ -122,14 +150,16 @@
   const LINE = {};
   for (const q of [...Object.values(A.BIKE.GUIDED), ...Object.values(A.BIKE.COMMON)]) for (const [, , pic, , head, more, , , o] of (q.steps || q[1].steps)) { LINE[(o && o.tag ? o.tag[0] : '') + head + (more || '')] = pic; if (o && o.say) LINE[o.say[0]] = pic; }
   const RULES = [
-    [/^(在美国，多数|出厂时最高)/, 'eblimit'], [/设置里改/, 'ebclass'], [/^油门最多/, 'ebthrlimit'], [/^不要装解除/, 'ebnomod'], [/^速度很低/, 'ebassist'],
+    [/^(在美国，多数|出厂时最高)/, 'eblimit'], [/设置里改/, 'ebclass'], [/^能不能改/, 'ebaskaventon'], [/^油门最多/, 'ebthrlimit'], [/^不要装解除/, 'ebnomod'], [/^速度很低/, 'ebassist'],
     [/^停下来，下车推/, 'ebwalk'], [/^先打气/, 'ebpump'], [/^一会儿又瘪/, 'ebtube'], [/^前轮：/, 'ebfront'], [/^后轮：/, 'ebrear'],
     [/^关机，把电池取下来，用干布/, 'ebdry'], [/^看电池的触点和充电口/, 'ebairdry'], [/^全干了/, 'ebnowet'], [/^洗车/, 'ebhose'], [/水里泡过/, 'ebdrown'],
-    [/^把电池充到大约/, 'ebsixty'], [/^放在干燥/, 'ebshelf'], [/^每 2–3 个月/, 'ebmonths'], [/^再骑以前/, 'ebpump'], [/^放空了/, 'ebdeadpack'],
+    [/^把电池充到大约/, 'ebsixty'], [/^放在干燥/, 'ebshelf'], [/^每 [\d–]+ 个月/, 'ebmonths'], [/^再骑以前/, 'ebpump'], [/^放空了/, 'ebdeadpack'],
     [/^只用这辆车原配/, 'ebright'], [/^直接插墙上/, 'eboutlet'], [/地方充，/, 'ebawake'], [/^灯变绿就拔/, 'ebunplug1'], [/^充电器外壳/, 'ebhotbrick'],
     [/^关机，抬起后轮/, 'ebshift'], [/U 形/, 'ebguard'], [/^(看后轮旁边的变速器|从后面看)/, 'ebhanger'], [/^链条/, 'ebchain'], [/^都没问题还是跳/, 'ebshop'],
+    [/^Aventon Sinch/, 'ebsinch'], [/按住电池上的按钮/, 'ebpackoff'], [/^用两只手/, 'ebpull'], [/选 (?:Battery|Bike) Lock/, 'ebmenu'], [/^听到提示音/, 'ebpop'], [/^(弹不出来|忘了密码)/, 'call'],
+    [/^不要硬推/, 'ebwheellock'], [/^写着失败/, 'ebroll'], [/^设过开机密码/, 'ebpass'],
     [/^Lectric XP 3\.0，/, 'ebtouchxp'], [/^Rad Power/, 'ebrecalls'], [/CPSC|没有召回/, 'ebsearch'], [/^买二手/, 'ebserial'],
-    [/^关掉屏幕，/, 'ebrockoff'], [/钥匙开锁/, 'ebkeyout'], [/^(按住折叠扣|托住电池)/, 'ebslideout'], [/^看两边的触点/, 'ebcontact'], [/^装回去/, 'eblockin'], [/^最后把开关/, 'ebrocker'],
+    [/钥匙(?:从车架底下)?开锁|^用钥匙转到/, 'ebkeyout'], [/^关掉屏幕，/, 'ebrockoff'], [/^要骑就转到 ON/, 'ebkey'], [/^(按住折叠扣|托住电池)/, 'ebslideout'], [/^看两边的触点/, 'ebcontact'], [/^装回去/, 'eblockin'], [/^最后把开关/, 'ebrocker'],
     [/^轮胎：/, 'ebpump'], [/^刹车：/, 'ebsqueeze'], [/^车把、坐垫/, 'ebshake'], [/^电池：/, 'ebcheck'], [/^折叠扣/, 'eblatch'], [/去车店检查一次/, 'ebservice'],
     [/^(剩下|调好)/, 'ebshop'], [/^(还是|代码还在|又断了|联系)/, 'call']
   ];
@@ -143,7 +173,7 @@
   L.LOOKS.ebike = {
     ebdead: [face2('', 'dark') + bad(104, 18), face2('52V', 'glass') + yes(104, 18), '一按电源键，屏幕就亮', 'The display lights up when you press power'],
     ebnomotor: [mini({ hub: 'red' }) + bad(104, 16), mini({ hub: 'ok' }) + yes(104, 16), '踩一两圈，就觉得有人在后面推', 'After a turn or two of the pedals you feel a push'],
-    ebcode: [face2('E007', 'red') + bad(104, 18), face2('20', 'glass', 24) + yes(104, 18), '屏幕只显示速度和电量', 'The display shows only speed and battery'],
+    ebcode: [face2('!', 'red', 26) + bad(104, 18), face2('20', 'glass', 24) + yes(104, 18), '屏幕只显示速度和电量', 'The display shows only speed and battery'],
     ebcharge: [brick(26, 34, 'red') + clock(60, 80, '', 14) + bad(104, 18), brick(26, 34, 'ok') + yes(104, 18), '先红灯，充满后变绿灯', 'Red at first, then green when full'],
     ebrange: [batt(16, 'red') + bad(104, 18), batt(56, 'ok') + yes(104, 18), '同一条路，跑完还剩和以前差不多的电', 'The same route leaves about as much charge as it used to'],
     ebnoise: [disc(54, 54, 34) + caliper(82, 32, 42) + p('M90 8l8-4M100 18l10-2M100 60l10 4', 'redl') + bad(104, 88), disc(54, 54, 34) + caliper(82, 32, 42) + yes(104, 88), '轮子转起来没有蹭的声音，刹车不尖叫', 'The wheel spins without rubbing and the brakes do not squeal'],
@@ -157,6 +187,7 @@
     ebgears: [p('M56 6v34', 'thick') + g(56, 38, r(-6, 0, 12, 46, 3, 'red'), 1, 24) + bad(104, 18), p('M56 6v34', 'thick') + r(50, 38, 12, 46, 3, 'dark') + yes(104, 18), '从后面看，变速器是直的', 'Seen from behind, the derailleur hangs straight'],
     ebrecall: [g(16, 34, pack(0, 0), 1.1, 0) + p('M44 84q-8-14 6-22 0 8 6 8 6-8 2-18 18 12 8 32z', 'red') + bad(104, 18), g(16, 34, pack(0, 0), 1.1) + yes(104, 18), '编号不在召回里，或已经换过', 'The number is not in a recall, or the part was replaced'],
     ebout: [g(14, 34, pack(0, 0), 1.050, 8) + p('M8 86h104', 'thick') + bad(104, 18), g(14, 46, pack(0, 0), 1.050) + p('M8 86h104', 'thick') + yes(104, 18), '推到底、锁上，一点都不晃', 'Pushed in fully, locked and not moving at all'],
+    ebunlock: [tire(54, 54, 40) + padlock(39, 46, 1) + bad(104, 16), tire(54, 54, 40) + turn(54, 54, 48) + yes(104, 16), '屏幕不再写 Bike Locked，后轮推得动', 'The display no longer says Bike Locked and the rear wheel rolls'],
     ebcare: [mini() + p('M4 60l-3 8M52 14l8-4M54 22h9', 'redl') + bad(104, 16), mini() + yes(104, 16), '胎有气，刹车硬，没有松的地方', 'Firm tires, firm brakes, nothing loose']
   };
 

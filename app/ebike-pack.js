@@ -9,7 +9,9 @@
     api: A, build: window.buildEbike, first: FIRST, ghost: ['frame'], hidden: ['battery', 'controller', 'sensor'], far: ['frame', 'rear', 'front', 'chain', 'charger'], rear: [],
     marks: true, worth: true, alias: {}, kinds: [['fold', '折叠', 'Folding'], ['city', '通勤', 'Commuter'], ['fat', '宽胎', 'Fat tire']].filter(k => A.MODELS.some(m => m.shape === k[0])), kind: m => m.shape, works: () => window.EbikeWorks, usual: (m, guided) => FIRST.filter(guided).concat(m.kb.map(e => e.id)),
     // The recall of the XP 3.0 brakes is told to its owners and to those who have not said which bike they have.
-    stop: (kind, m, li) => kind === 'brake' && (!m || /^xp3/.test(m.id)) ? { say: li ? ' On a Lectric XP 3.0 with mechanical disc brakes: they were recalled, and Lectric replaces them for free.' : '如果是机械碟刹的 Lectric XP 3.0：这种刹车召回过，Lectric 免费换。', src: [S.ebrec, S.ebxp4] } : null,
+    stop: (kind, m, li) => kind === 'brake' && (!m || /^xp3/.test(m.id)) ? { say: li ? ' On a Lectric XP 3.0 with mechanical disc brakes: they were recalled, and Lectric replaces them for free.' : '如果是机械碟刹的 Lectric XP 3.0：这种刹车召回过，Lectric 免费换。', src: [S.ebrec, S.ebxp4] }
+      : kind === 'runaway' && m && m.id === 'aventure3' ? { say: li ? ' This model has cruise control, which keeps it going at the same speed. Pulling a brake switches it off.' : '这款有定速巡航，会自己保持速度。捏一下刹车，它就退出。', src: [S.ebvelo, S.ebav3] } : null,
+    // The Sinch.2 is not covered here, but its recall belongs to this very danger.
     query: ['电动自行车 ', 'e-bike '],
     ask: { who: 'You help people troubleshoot a pedal-assist electric bicycle, such as a Lectric XP4 or an Aventon Level.', thing: 'E-bike', stop: 'Say when to stop riding or charging and contact the maker or a bike shop. Never tell the user to open a battery, change its cells, bypass its protection, use a charger that did not come from the maker, remove a speed limit, take off a wheel with a motor in it, or go on using a battery that is swollen, cracked, soaked or has been dropped.', off: 'If the problem is not about an e-bike, say this tool cannot help with it.' },
     text: {

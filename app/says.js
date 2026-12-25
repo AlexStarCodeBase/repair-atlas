@@ -331,6 +331,7 @@
       ebgears: '换挡换不动|链条老是掉|变速跳齿|踩的时候链子咔咔响|七档变不到一档|变速器好像歪了|the chain keeps falling off|gears skip when i pedal hard|it wont shift into the lowest gear|clicking noise from the chain|derailleur looks bent after it fell over|shifting is rough|链条生锈了要不要上油|挂不上高速档|how do i adjust the gears|the chain jumps',
       ebrecall: '我的车有没有被召回|XP 3.0 刹车召回怎么办|Rad 的电池有问题吗|怎么查电动自行车召回|买的二手车要不要查召回|电池编号在哪里看|is my bike part of a recall|lectric brake recall|which rad batteries are dangerous|how do i check for recalls|bought it used, was it recalled|where is the battery model number|召回的卡钳怎么免费换|did they recall this battery',
       ebout: '电池怎么取下来|电池拔不出来|钥匙转不动|装回去锁不上|怎么把电池拿上楼充|电池装上去有点晃|how do i take the battery out|the battery is stuck in the frame|key wont turn in the battery lock|battery does not click back in|how do i remove the battery to charge upstairs|it rattles after i put the battery back|折叠以后怎么抽电池|电池卡在车架里',
+      ebunlock: '后轮锁死了推不动|车锁打不开|开机要我输密码|密码忘了怎么办|屏幕上写着 Bike Locked|App 里解锁没反应|显示 E145|it says bike locked and i cant move it|the back wheel is locked and wont turn|forgot the pin for my bike|it asks for a password when i turn it on|how do i unlock the rear wheel|bike lock failed message|W109 on the screen',
       ebcare: '新车多久要保养一次|骑之前要检查什么|螺丝要不要定期拧|多久去一次车店|链条多久上一次油|胎压打多少|what should i check before a ride|how often does it need a service|first tune up when|do i need to tighten the bolts|maintenance schedule for an ebike|what tire pressure should i use|平时怎么保养|刚买回来要做什么检查|how do i keep it in good shape'
     }
   };

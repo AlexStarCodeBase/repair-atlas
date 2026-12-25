@@ -1,12 +1,12 @@
 // Our own drawing of an e-bike: which parts there are and roughly where, not how any brand looks. No logos, colours or shapes of a maker.
-// Two layouts: 'fold' (small wheels, a frame that folds in the middle, the battery inside its front half) and 'city' (big wheels, the battery on the lower tube).
+// Three layouts: 'fold' (small wheels, a frame that folds in the middle, the battery inside its front half), 'city' (big wheels, the battery on the lower tube) and 'fat' (the same with very wide tires).
 // The bike points to +X and shows its chain side (+Z). One unit is roughly four centimetres. The charger stands beside it.
 (function () {
   window.buildEbike = function (THREE, m) {
     m = m || { shape: 'city' };
-    const parts = {}, root = new THREE.Group(), keep = window.EbikeAtlas.partsOf(m.id ? m : null), H = Math.PI / 2, fold = m.shape === 'fold', V3 = p => new THREE.Vector3(...p);
+    const parts = {}, root = new THREE.Group(), keep = window.EbikeAtlas.partsOf(m.id ? m : null), H = Math.PI / 2, fold = m.shape === 'fold', fat = m.shape === 'fat', V3 = p => new THREE.Vector3(...p);
     const M = (color, metalness = .1, roughness = .55, extra) => new THREE.MeshStandardMaterial(Object.assign({ color, metalness, roughness }, extra));
-    const paint = () => M(fold ? 0xa9b39a : 0x8a9aa3, .2, .42), steel = () => M(0xc9ced2, .85, .28), dark = () => M(0x2b3238, .2, .6), grey = () => M(0x7d8b94, .35, .45), rubber = () => M(0x2b2a2a, 0, .92), brass = () => M(0xc58a3a, .8, .35), cell = () => M(0x3c7d46, .1, .5);
+    const paint = () => M(fold ? 0xa9b39a : fat ? 0xb59a7a : 0x8a9aa3, .2, .42), steel = () => M(0xc9ced2, .85, .28), dark = () => M(0x2b3238, .2, .6), grey = () => M(0x7d8b94, .35, .45), rubber = () => M(0x2b2a2a, 0, .92), brass = () => M(0xc58a3a, .8, .35), cell = () => M(0x3c7d46, .1, .5);
     const part = (id, ex, ey, ez) => { const g = new THREE.Group(); g.userData = { id, off: new THREE.Vector3(ex, ey, ez) }; parts[id] = g; root.add(g); return g; };
     const add = (g, geo, mat, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => { const o = new THREE.Mesh(geo, mat); o.position.set(x, y, z); o.rotation.set(rx, ry, rz); o.castShadow = o.receiveShadow = true; g.add(o); return o; };
     const box = (w, h, d, r = .4) => {
@@ -22,7 +22,7 @@
     const at = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
     let g;
 
-    const R = fold ? 6.9 : 8.8, T = fold ? 1.15 : .85, back = [-15, R, 0], front = [15, R, 0], crank = [-2.6, 7.4, 0], head = fold ? [11.4, 19.4, 0] : [10.6, 21.4, 0], neck = fold ? [12.2, 16.2, 0] : [11.6, 17.6, 0], bars = [9.6, 30.4, 0], saddle = [-8.2, 27.4, 0], post = [-6, fold ? 17.6 : 19.4, 0], joint = [2.2, 11.4, 0];
+    const R = fold ? 6.9 : 8.8, T = fold ? 1.15 : fat ? 1.5 : .85, back = [-15, R, 0], front = [15, R, 0], crank = [-2.6, 7.4, 0], head = fold ? [11.4, 19.4, 0] : [10.6, 21.4, 0], neck = fold ? [12.2, 16.2, 0] : [11.6, 17.6, 0], bars = [9.6, 30.4, 0], saddle = [-8.2, 27.4, 0], post = [-6, fold ? 17.6 : 19.4, 0], joint = [2.2, 11.4, 0];
 
     // Wheels: tire, rim, spokes and hub. The motor is the thick hub of the rear one.
     const wheel = (x, hub) => { add(g, ring(R - T, T), rubber(), x, R, 0); add(g, ring(R - T * 2 - .1, .32), steel(), x, R, 0); const n = 18, r1 = hub, r2 = R - T * 2 - .2; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, s = i % 2 ? .75 : -.75; bar(g, [x + Math.cos(a) * r1, R + Math.sin(a) * r1, s], [x + Math.cos(a + .16) * r2, R + Math.sin(a + .16) * r2, 0], steel(), .06); } };

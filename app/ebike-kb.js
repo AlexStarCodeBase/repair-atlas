@@ -2,6 +2,7 @@
 // Everything is in our own words. The makers' manuals and help pages keep all rights, so nothing is copied from them, and no picture is taken from them.
 (function (root) {
   const node = typeof module !== 'undefined', base = node ? require('./kb.js') : root.Atlas, M = node ? require('./match.js') : root.AtlasMatch;
+  const AF = 'https://cdn.shopify.com/s/files/1/1520/2468/files/', AH = 'https://rideaventon.zendesk.com/hc/en-us/articles/';   // Aventon's manuals are numbered one page behind the file. Pages here are pages of the file.
   const LH = 'https://help.lectricebikes.com/l/en/article/', LF = 'https://cdn.shopify.com/s/files/1/0229/0735/5214/files/';
   const PARTS = {
     battery: ['电池', 'Battery'], lock: ['电池锁和开关', 'Battery lock and switch'], port: ['充电口', 'Charging port'], charger: ['充电器', 'Charger'], motor: ['后轮电机', 'Hub motor'], sensor: ['踏板感应器', 'Pedal sensor'], cables: ['快插头和电线', 'Quick plugs and cables'], controller: ['控制器', 'Controller'],
@@ -10,6 +11,13 @@
   };
   const S = {
     ebxp4: ['Lectric: XP4 manual V1.3', LF + 'XP4-Manual-v1.3.pdf?v=1763584969'],
+    ebxp3h: ['Lectric: XP 3.0 manual V1.5, hydraulic brakes', LF + '3.0-Manual-Hydraulic-v1.5.pdf?v=1762459148'], ebxp3m: ['Lectric: XP 3.0 manual V1.4, mechanical brakes', LF + '3.0-Manual-Mechnical-V1.4.pdf?v=1762459182'],
+    eblv2: ['Aventon: Aventon Level.2 manual', 'https://aventon-manuals.s3.us-west-1.amazonaws.com/LEVEL.2+Manual+.pdf'], eblv3: ['Aventon: Aventon Level 3 manual', AF + 'V2_LEVEL.3-_English_comp_manual.pdf?v=1756859215'],
+    ebav2: ['Aventon: Aventure.2 manual', AF + 'Aventure.2-013123_Manual-compressed.pdf?v=1675181893'], ebav3: ['Aventon: Aventure 3 manual', AF + 'Aventure_3-_English_comp_manual.pdf?v=1756859212'],
+    eba21: ['Aventon: error 21', AH + '28563882446107-E21-Current-Error'], eba22: ['Aventon: error 22', AH + '28563900704283-E22-Throttle-Error'], eba23: ['Aventon: errors 23 and 24', AH + '28563901284123-E23-Motor-Phase-Error-E24-Motor-Hall-Error'],
+    eba25: ['Aventon: error 25', AH + '28563879756443-E25-Brake-Sensor-Error'], eba26: ['Aventon: error 26', AH + '29506207079835-E26-Overheat-Protection'], eba27: ['Aventon: error 27', AH + '28563902194843-E27-Motor-Lock-Protection'],
+    eba28: ['Aventon: error 28', AH + '28563902515227-E28-Low-Voltage-Protection'], eba30: ['Aventon: error 30', AH + '28563897623067-E30-Controller-Communication-Error'],
+    ebsinch: ['CPSC: recall 24-075, Aventon Sinch.2', 'https://www.cpsc.gov/Recalls/2024/Ride-Aventon-Recalls-Sinch2-Folding-E-Bicycles-Due-to-Crash-and-Injury-Hazards'],
     ebtips: ['Lectric: battery safety tips', LF + 'Essential_eBike_Battery_Safety_Tips.pdf'],
     ebplugs: ['Lectric: checking the quick plugs', LH + 'j8zl0qjlvs-connector-quick-plug-check'], eblank: ['Lectric: the bike will not turn on', LH + 'p4m3dwx0ax-bike-won-t-turn-on-display-is-blank'],
     ebe7: ['Lectric: error E007', LH + 'biybr119bt-error-code-e-007'], ebe8: ['Lectric: error E008', LH + 'wrrkrc0cp8-error-code-e-008'],
@@ -109,7 +117,7 @@
   const unsure = question => { const q = calm(M.undenied(M.plain(question))); return SMELL.test(q) || NOISY.test(q) || WARMISH.test(q) && !NORMAL.test(q) || SOFTBRAKE.test(q) && !/新车|刚买|\bnew (?:bike|brakes)\b|break(?:ing)? in/i.test(q); };
 
   // A code on the screen says more than any word. codes = the codes an answer covers.
-  const CODE = /(?<![a-z0-9])e ?-?0?0?(3|6|7|8|9|10|11)(?![0-9])|(?<![a-z0-9])0?(1[0-4][0-9]|2[0-9]|3[0-4]|4[1-9]|17[89])(?![0-9])/i, SPEAKS = /代码|错误|报错|提示|故障码|显示|警告|\b(code|error|err|fault|warning|display|shows?)\b/i;
+  const CODE = /(?<![a-z0-9])(?:e ?-?0{0,2}|w ?-?0?)([1-9]|1[01]|[2-4][0-9]|1[0-4][0-9]|17[0-9])(?![0-9])|(?<![a-z0-9])0?(1[0-4][0-9]|2[0-9]|3[0-4]|4[1-9]|17[89])(?![0-9])/i, SPEAKS = /代码|错误|报错|提示|故障码|显示|警告|\b(code|error|err|fault|warning|display|shows?)\b/i;
   // Everything here is about an e-bike, so naming it says nothing about the problem.
   const bare = q => { const r = q.replace(/(?:我的?|我家的?|这辆|那辆|这台)?(?:电动?(?:自行|单|助力)车|电单车)的?|\b(?:my |our |the |this |a |an )?(?:e-?bike|electric (?:bike|bicycle))(?:'s)?\b/gi, ' '); return r.trim().length > 1 ? r : q; };
   function search(question, part, list) {

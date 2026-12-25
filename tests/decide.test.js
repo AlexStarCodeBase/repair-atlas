@@ -24,7 +24,7 @@ const w = { months: 12 }, x = (b, now, y = w) => (D.covered(y, b, now) || {}).co
 is([x('2026-01', '2026-12'), x('2026-01', '2027-01'), x('2026-01', '2027-02'), x('2026-12', '2026-12')], ['yes', 'unsure', 'no', 'yes'], 'month edges'); is(D.covered({ months: null }, '2026-01', '2026-02'), null, 'no length, no claim'); is(D.covered(w, '', '2026-02'), null, 'no date');
 is([x('2025-01', '2026-06', { months: 12, more: [12] }), x('2025-01', '2027-02', { months: 12, more: [12] })], ['unsure', 'no'], 'extra year for some');
 for (const [cat, api] of [['coffee', A], ['car', C], ['printer', P], ['ebike', E]]) for (const m of [null, ...api.MODELS]) { const v = D.warrantyOf(cat, m), who = cat + ' ' + (m ? m.id : 'any'); is(v.call.length, 2, who + ' says who to ask'); is(!v.src || !!D.S[v.src], true, who + ' source exists'); is(!v.months || !!v.src, true, who + ' a length needs a source'); }
-for (const b in D.BRAND) is([...A.MODELS, ...P.MODELS, ...E.MODELS].some(m => m.brand === b), true, b + ' is a brand we have'); for (const id in D.MODEL) is(A.MODELS.some(m => m.id === id), true, id + ' is a model we have');
+for (const b in D.BRAND) is([...A.MODELS, ...P.MODELS, ...E.MODELS].some(m => m.brand === b), true, b + ' is a brand we have'); for (const id in D.MODEL) is([...A.MODELS, ...E.MODELS].some(m => m.id === id), true, id + ' is a model we have');
 for (const k in D.S) is(/^https:\/\//.test(D.S[k][1]), true, k);
 
 // Private details are pointed out; ordinary text is not.
