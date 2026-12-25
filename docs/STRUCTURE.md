@@ -6,7 +6,7 @@ Three things are fixed: how a page is laid out, what an answer contains, and wha
 
 | Place | What it answers | Address |
 |---|---|---|
-| Section | What kind of thing is broken? | `#coffee`, `#cars` |
+| Section | What kind of thing is broken? | `#coffee`, `#cars`, `#printers` |
 | Model | Which one is it, and what does it look like inside? | `#cars/camry` |
 | Problem | What do I check, in which order? | `#cars/camry/nostart` |
 
@@ -78,6 +78,22 @@ A reload goes on where the reader was. `app.js` keeps that in the browser tab on
 - A drawing that depends on the model reads its record, never its id: `steam` (button, dial, knob, lever, screen), `ctl`, `brand` and `e61` on coffee machines, `body` and `lugs` (wheel nuts or bolts) on cars. Look `lugs` up, never guess it: leave it out and the drawings show no number and the words say to go by the nuts on the car. `LUGS` in `app/cars-models.js` names the source when it is not the main manual. Numbers and orders are read from the step itself; `tests/pics.test.js` compares them.
 - `app/recalls.js` lists the US recalls of each car, from NHTSA's public file. `tools/recalls.js` builds it: make and model must match exactly, and each recall is given a topic and our own words in `tools/recall-topics.txt`. A problem shows the recalls that may explain it. Only the VIN tells whether one car is included, so the page never claims it. The page names the day the file was checked. `.github/workflows/recalls.yml` fetches it every Monday and opens a pull request when something changed; if that fails, the old list and its date stay. A new recall nobody has read yet is listed as "new", under no problem.
 - `app/bulletins.js` lists what makers told their repair shops about known faults (service bulletins filed with NHTSA). Written by hand in our own words after reading the PDF: the years and build dates it covers, how to tell, what the shop does and the number to say there. It is no recall and says nothing about who pays, and `tests/bulletins.test.js` refuses words that promise either. A gas-only bulletin is not listed for the hybrid. Leave out bulletins that were withdrawn, that are still looking for the cause, or that need a trim the page does not name.
+
+## A new section
+
+A section is a new kind of thing, such as the 3D printers. It brings files of its own and changes none of the answers of the older ones. The printers are the example to copy: every file named `printer-…` is theirs alone.
+
+1. **Entry**: one line in `app/sections.js` with its id, address, names and `own: true`. `word` lists only words that mean nothing else: "nozzle" and "bed" are left out, since coffee machines and cars have them too. `mark` is a part no other section has.
+2. **Dangers first** (`printer-kb.js`): the parts, the sources and `risk(question)`. Every finding is `vague`, so it counts in another section only when the question names this kind of thing. `HARMLESS` lists what sounds dangerous here and is not ("print a fire truck", "the filament melts"). `covers` in the same file names the sections whose harmless phrases this one judges itself. Write the danger sentences and the ordinary ones before the rules, and keep some of them unread until the end.
+3. **Answers** (`printer-models.js`, `printer-flows.js`): the models, their systems of the drawing and one function per problem, worded for each model from its maker's pages. `own` of a family lists the maker's pages that are about this model. An answer that rests on none of them is shown as general, also when another maker's page supports it.
+4. **Drawings** (`printer-model.js`, `printer-pics.js`): the 3D drawing, a picture for every step and for every answer to a question for the eyes. `app/aim.js`, `app/steps.js` and `app/looks.js` need no change unless a drawing is always about one part.
+5. **How it works** (`printer-works.js`): at least one demonstration.
+6. **Words** (`printer-pack.js`): everything the page says in this section, in both languages, and its stop warnings with their sources. It adds itself to `AtlasPacks`. When one of its files did not arrive it adds nothing, and the button of the section goes away.
+7. **Search**: names and names we do not cover in `named.js`, everyday sentences in `says.js`, and `tools/learn.js`. The search has to work without the small model, which is trained later. The sentences that measure it are never taught.
+8. **Page**: the scripts and the button in `index.html`, and the files in `SPARE`. On a phone the sections have a row of their own that slides sideways.
+9. **Tests**: `tests/printer.test.js`, its groups in `tests/browser/run.js` and `answers.js`, and `tools/coverage.js`. `tests/printer.test.js` also loads the section and asks the older ones the same questions again: nothing may change there.
+
+Warranty terms go in `decide.js`. `tools/replay.js` only knows coffee machines and cars. What the maker recalls goes into an answer of its own with its government page, as for the A1.
 
 ## A source
 

@@ -123,7 +123,7 @@
   L.LOOKS.printer = {
     nostick: [base + g(60, 66, print(-26, -8, 52, 14), 1, -18) + noz(60, 48) + bad(102, 24), base + print(26, 79, 68, 7) + head(60, 78) + yes(104, 24), '第一层平平地贴在板上', 'The first layer lies flat on the plate'],
     squish: [base + noz(60, 86) + p('M20 84q8-6 14 0t14 0 14 0 14 0 14 0 10 0', 'plas') + p('M28 92l8 6M48 92l8 6M68 92l8 6', 'redl') + bad(102, 24), base + p('M22 81h76', 'plas') + noz(60, 77) + yes(104, 24), '第一层的线条略扁，表面平整', 'The first layer lines are slightly flat and smooth'],
-    noflow3d: [base + print(36, 66, 48, 20) + head(60, 56) + p('M60 58v6', 'th') + bad(102, 24), base + print(36, 66, 48, 20) + head(60, 65) + yes(104, 24), '料连续流出来，线条不断', 'Filament flows steadily and the lines are unbroken'],
+    noflow3d: [base + print(36, 72, 48, 14) + head(60, 60) + p('M60 62v8', 'th') + bad(102, 24), base + print(36, 66, 48, 20) + head(60, 65) + yes(104, 24), '料连续流出来，线条不断', 'Filament flows steadily and the lines are unbroken'],
     stringing: [base + print(20, 34, 20, 52) + print(80, 34, 20, 52) + p('M40 42q18 8 40 0M40 54q20 10 40-2M40 66q16 6 40 0M40 76q22-8 40 2', 'th') + bad(60, 18), base + print(20, 34, 20, 52) + print(80, 34, 20, 52) + yes(60, 18), '两根柱子之间干干净净', 'The space between the parts is clean'],
     blob: [r(38, 4, 44, 26, 6) + p('M30 30q-14 20 4 34t30 4 32-2-2-34q-10-8-30-8t-34 6z', 'act') + p('M40 46q12-8 22 0t18 0M38 58q14 8 28 0', 'w') + base + bad(106, 24), base + head(60, 62) + print(36, 63, 48, 23) + yes(104, 24), '喷头干净，零件牢牢站在板上', 'The tool head is clean and the part stands firm'],
     layershift: [base + print(26, 60, 42, 26) + print(44, 32, 42, 28) + p('M26 60h60', 'redl') + bad(104, 22), base + print(38, 32, 44, 54) + yes(104, 22), '侧面上下对齐', 'The sides line up from bottom to top'],
