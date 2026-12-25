@@ -2187,6 +2187,96 @@
     "how": "online",
     "checked": "2026-12-25"
    }
+  },
+  "bmw3": {
+   "oil": {
+    "value": "0W-20 or 0W-30 meeting BMW Longlife-01 FE, 14 FE+ or 17 FE+",
+    "src": "b3oil",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "lug": {
+    "value": "101 lb·ft (140 N·m)",
+    "src": "b3torque",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "key": {
+    "value": "CR2032",
+    "src": "b3key",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "cool": {
+    "value": "the maker's coolant of the same colour, half and half with water",
+    "src": "b3fill",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   }
+  },
+  "x5": {
+   "oil": {
+    "value": "0W-20 or 0W-30 meeting BMW Longlife-01 FE, 14 FE+ or 17 FE+. A label under the hood gives the grade. The 50i takes only Longlife-01 FE and no 0W-20",
+    "src": "x5oil",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "lug": {
+    "value": "101 lb·ft (140 N·m)",
+    "src": "x5torque",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "key": {
+    "value": "CR2032",
+    "src": "x5key",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "cool": {
+    "value": "the maker's coolant of the same colour, half and half with water",
+    "src": "x5fill",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   }
+  },
+  "x1": {
+   "oil": {
+    "value": "BMW Longlife-17 FE+ oil. A label under the hood gives the grade",
+    "src": "x1oil",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "lug": {
+    "value": "101 lb·ft (140 N·m)",
+    "src": "x1torque",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "key": {
+    "value": "CR2032",
+    "src": "x1key",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "cool": {
+    "value": "BMW LC-18 coolant, half and half with water. Never mix colors",
+    "src": "x1fill",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   }
   }
  },
  "coffee": {

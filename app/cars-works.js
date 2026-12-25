@@ -10,7 +10,7 @@
   const ev = id => A.modelOf(id).ev, hev = id => A.modelOf(id).hev;
 
   // Gasoline cars in the list that are also sold with a hybrid engine: hev = charges itself, phev = has a charging port, both = either kind. Mild hybrids do not count.
-  const HYBRID = { f150: 'hev', explorer: 'hev', nautilus: 'hev', crv: 'hev', accord: 'hev', camry: 'hev', tacoma: 'hev', elantra: 'hev', rav4: 'both', tucson: 'both', santafe: 'hev', sportage: 'both', rx350: 'both', grandcherokee: 'phev', pacifica: 'phev', outlander: 'phev', glc: 'phev', countryman: 'phev', q5: 'phev', cayenne: 'phev', xc60: 'phev', x3: 'phev' };
+  const HYBRID = { f150: 'hev', explorer: 'hev', nautilus: 'hev', crv: 'hev', accord: 'hev', camry: 'hev', tacoma: 'hev', elantra: 'hev', rav4: 'both', tucson: 'both', santafe: 'hev', sportage: 'both', rx350: 'both', grandcherokee: 'phev', pacifica: 'phev', outlander: 'phev', glc: 'phev', countryman: 'phev', q5: 'phev', cayenne: 'phev', xc60: 'phev', x3: 'phev' , bmw3: 'phev', x5: 'phev'};
 
   const FACTS = {
     // Starting a gasoline car

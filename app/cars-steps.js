@@ -75,7 +75,7 @@
   const gmBrake = (p, how = down) => how(p, '如果黄色的驻车制动灯也亮着，就一直按住开关，直到红灯灭。', ' If the amber parking brake light is on too, keep holding the switch until the red light goes out.');
   const PARK = {
     rav4: down(214), corolla: down(143), lexrx: down(205), tacoma: down(223), bz4x: down(245), camryh: down(187), prius: down(193),
-    elantra: shutAll(322), gv70: shutAll(329), ioniq5: shutAll('6-26'), sportage: down(['kepb']), telluride: down(['tuepb']), santafe: shutAll(['sfepb']),
+    elantra: shutAll(322), gv70: shutAll(329), ioniq5: shutAll('6-26'), sportage: down(['kepb']), telluride: down(['tuepb']), bmw3: down(['b3park']), santafe: shutAll(['sfepb']),
     crv: down(['hepb']), civic: down(['cvepb']), accord: down(['acepb']), accordh: down(105),
     mdx: [568, '通电，用力踩住刹车，把驻车制动开关往上拉。红灯灭了吗？', '这款车的方向和多数车相反：往上拉是松开，按下是拉紧。', 'With the power on, press the brake pedal hard and pull the parking brake switch up. Did the red light go out?', 'This car works the other way round from most: pull up to release, press to set.', 'pbutton'],
     glc: [222, '通电，用力踩住刹车，拉一下驻车制动的拉柄。红灯灭了吗？', '这款车拉是松开，推是拉紧。', 'With the power on, press the brake pedal hard and pull the parking brake handle. Did the red light go out?', 'On this car, pull to release and push to set.', 'pbpull'],

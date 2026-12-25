@@ -85,13 +85,13 @@
   const HOOD = ['post', ['搭电接引擎盖下专用的跨接点，不是接电瓶。', 'To jump-start, use the jump points under the hood, not the battery.']];
   const JUMP = { prius: BOX, camryh: BOX, gv70: BOX, durango: BESIDE, grandcherokee: BESIDE, r1s: ['body', ['搭电接车尾拖车钩旁边的接线，不是接电瓶。', 'To jump-start, use the leads beside the tow hitch at the back, not the battery.']],
     xc60: ['post', ['搭电接引擎盖下专用的正极接线柱和搭铁点，不是接电瓶。', 'To jump-start, use the positive terminal and ground point under the hood, not the battery.']],
-    x3: HOOD, q5: HOOD, cayenne: HOOD, defender: ['body', ['搭电接车上专用的跨接点，不是接电瓶。它在哪里还没查到，看手册“车辆电瓶”那一节的图。', 'To jump-start, use the car\'s own jump points, not the battery. We have not confirmed where they are: see the picture under "Vehicle battery" in the manual.']],
+    x3: HOOD, x1: HOOD, x5: HOOD, bmw3: HOOD, q5: HOOD, cayenne: HOOD, defender: ['body', ['搭电接车上专用的跨接点，不是接电瓶。它在哪里还没查到，看手册“车辆电瓶”那一节的图。', 'To jump-start, use the car\'s own jump points, not the battery. We have not confirmed where they are: see the picture under "Vehicle battery" in the manual.']],
     ioniq5: ['post', ['搭电接前舱驾驶员一侧的红色跨接端子，不要直接夹在电瓶上。先取下电瓶盖板和前舱保险丝盒的盖子才看得到。', 'To jump-start, use the red jumper terminal in the front compartment, on the driver\'s side, not the battery itself. It shows once the battery cover and the fuse box cover there are off.']],
     mache: ['post', ['搭电接前备箱后面和左边盖板下的专用接点，不要直接夹在电瓶上。', 'To jump-start, use the jump points under the rear and left covers of the front trunk, not the battery itself.']],
     countryman: ['post', ['搭电接引擎盖下驾驶员一侧的专用接线柱，不是接电瓶。', 'To jump-start, use the posts under the hood on the driver\'s side, not the battery.']],
     glc: ['post', ['搭电接引擎盖下专用的接线点，不是接电瓶。', 'To jump-start, use the connection point under the hood, not the battery.']] };
   // Those jump points are a part of their own on the drawing, so that the line does not end at the battery. hood = the side is not confirmed: called a rough position.
-  const POST = { ioniq5: ['L', 543], mache: ['L', 311], countryman: ['L', 280], glc: ['hood', 403], x3: ['hood', 0, 'x3jump'], q5: ['hood', 0, 'q5jump'], cayenne: ['hood', 0, 'cyjump'], xc60: ['hood', 0, 'vojump'] }, posts = m => !!(m && JUMP[m.id] && JUMP[m.id][0] === 'post');
+  const POST = { ioniq5: ['L', 543], mache: ['L', 311], countryman: ['L', 280], glc: ['hood', 403], x3: ['hood', 0, 'x3jump'], x1: ['hood', 0, 'x1jump'], x5: ['hood', 0, 'x5jump'], bmw3: ['hood', 0, 'b3jump'], q5: ['hood', 0, 'q5jump'], cayenne: ['hood', 0, 'cyjump'], xc60: ['hood', 0, 'vojump'] }, posts = m => !!(m && JUMP[m.id] && JUMP[m.id][0] === 'post');
   for (const id of Object.keys(JUMP)) if (JUMP[id][0] === 'post') (P[id] ??= {}).post = POST[id];
   const jump = (m, part) => m && part === 'battery' && JUMP[m.id] || null;
   const REAR = ['cargo', 'cargoR', 'spare'];
