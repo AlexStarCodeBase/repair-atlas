@@ -168,6 +168,7 @@
     ...set(['rx350'], '停好车，在中控屏打开“Vehicle customize”，选“Utility”，再选“Oil maintenance”，点“Reset”。', 'park, open Vehicle customize on the centre screen, choose Utility, then Oil maintenance, then Reset.'),
     ...set(['accordh'], '通电，转方向盘右边的滚轮到“Maintenance Minder”，按住约 10 秒，再选要归零的项目。', 'power on, roll the right steering wheel selector to Maintenance Minder, hold it about 10 seconds, then pick the item to reset.'),
     ...set(['crvh'], '通电，转方向盘左边的滚轮到“Maintenance Minder”，按住约 10 秒，再选要归零的项目。', 'power on, roll the left steering wheel selector to Maintenance Minder, hold it about 10 seconds, then pick the item to reset.'),
+    ...set(['trax'], '通电，在仪表上翻到机油寿命，按住方向盘上的滚轮或确认键，直到变成 100%。', 'power on, show Oil Life on the dash, and hold the thumbwheel or the check button until it reads 100%.'),
     ...set(['encoregx'], '通电，在仪表上翻到“Remaining Oil Life”，按住方向盘上的滚轮，直到变成 100%。', 'power on, show Remaining Oil Life on the dash, and hold the steering wheel thumbwheel until it reads 100%.'),
     ...set(['silverado', 'sierra'], '通电，在仪表上翻到机油寿命，按住滚轮或里程按键，出现提示后选“YES”，直到变成 100%。', 'power on, show Oil Life on the dash, hold the thumbwheel or trip stem, choose YES when asked, and check that it reads 100%.'),
     ...set(['f150'], '通电，按“Menu”，选“Settings”，再选“Vehicle Maintenance”和“Oil Life”，按住“OK”到归零。', 'power on, press Menu, choose Settings, Vehicle Maintenance, Oil Life, then hold OK until it resets.'),

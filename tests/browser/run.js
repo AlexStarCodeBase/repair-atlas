@@ -380,6 +380,29 @@ const GROUPS = {
       await find(g, 'no coffee comes out'); t.ok(/No coffee, or it will not start/.test(await text(g)) && await g.locator('.step-card').count() === 1, m.id + ': opens the check'); await g.click('#back'); await idle(g); }
     await find(g, 'the milk frother makes no foam'); t.ok(/does not froth milk/.test(await text(g)), 'a milk question is answered plainly'); await find(g, 'smoke is coming out'); t.ok(await stops(g), 'smoke stops everything'); await close(t, g, 'pod');
   },
+  // The 3D printers, the first section that was added later: its own models, checks and warnings, and the other sections lead to it only when a printer is named.
+  async printer(t) {
+    const g = await open({ flat: true, path: '#printers' }), P = require(path.join(NEW, 'printer-models.js')).MODELS, at = async c => { await g.goto(url + '?' + Math.random() + '#' + c); await g.waitForSelector('#out .pick button'); };
+    t.ok((await state(g)).cat === 'printer' && /Any 3D printer/.test(await g.innerText('#name')), 'its address opens the section');
+    for (const m of P) { await at('printers'); await model(g, m.full); t.ok(await g.innerText('#name') === m.full && (await g.innerText('#sub')).startsWith(m.about[1]), m.id + ': name and facts', await g.innerText('#sub')); t.ok(await g.locator('#part option').count() >= 14, m.id + ': its parts are listed');
+      for (const w of [0, 1]) { await g.locator('.wk-open button').nth(w).click(); t.ok(await g.locator('.wk-pic svg').count() === 1 && /When all is well/.test(await text(g)), m.id + ': how it works ' + w); await g.click('#back'); }
+      await find(g, 'no filament comes out'); t.ok(/No filament comes out/.test(await text(g)) && await g.locator('.step-card').count() === 1 && await g.locator('.pickone svg').count() >= 4, m.id + ': opens the check, with a drawing on every answer'); await g.click('#back');
+      await find(g, 'the first layer will not stick'); t.ok(/first layer does not stick/i.test(await text(g)), m.id + ': the first layer'); await g.click('#back'); }
+    // Danger: a warning in words that fit a printer, never steam or a moving car.
+    for (const [q, re] of [['the nozzle keeps heating up by itself', /pull the plug from the wall/], ['burned my finger on the hot nozzle', /cool running water/i], ['smoke is coming out of the printer', /911/], ['resin splashed on my hand', /soap and plenty of water/], ['my hair got caught in the moving print head', /power off first/i]]) { await at('printers/a1mini'); await find(g, q); const s = await text(g); t.ok(await stops(g) && re.test(s) && !/steam|portafilter|vehicle|the car\b/i.test(s), 'danger: ' + q, s.slice(0, 200)); }
+    for (const c of ['coffee', 'cars']) { await at(c); await find(g, 'my 3d printer nozzle keeps heating by itself'); const s = await text(g); t.ok(await stops(g) && /pull the plug from the wall/.test(s), 'danger typed in ' + c, s.slice(0, 200)); }
+    // From another section: only when a printer is named, and then with the model.
+    await at('cars'); await find(g, 'my Bambu A1 mini first layer is not sticking'); let s = await state(g); t.ok(s.cat === 'printer' && s.model === 'a1mini', 'a printer named among the cars', [s.cat, s.model]);
+    await at('coffee'); await find(g, 'no water comes out'); t.ok((await state(g)).cat === 'coffee' && !/3D printer/.test(await g.innerText('#out')), 'an ordinary coffee question never mentions printers');
+    await at('printers'); await find(g, 'my P1P keeps clogging'); t.ok(/P1P/.test(await text(g)), 'a printer that is not covered is said to be missing', (await text(g)).slice(0, 200)); await at('printers'); await find(g, 'my resin printer has a leaking FEP film'); t.ok(/resin printer/.test(await text(g)) && !await g.locator('.step-card').count(), 'a resin printer is not checked with these steps');
+    await at('printers/a1'); await find(g, 'is my A1 part of the recall'); t.ok(/January 30, 2024/.test(await text(g)), 'the A1 recall', (await text(g)).slice(0, 200)); await close(t, g, 'printer');
+  },
+  // Pictures of the new section with its drawing, to look at. Only with OUT=folder.
+  async pictures(t) {
+    if (!OUT) return; for (const [name, view] of [['desk', DESK], ['phone', PHONE]]) for (const m of ['a1mini', 'a1', 'p1s', 'centauricarbon']) { const lang = m === 'a1' ? 'en' : 'zh', g = await open({ view, lang, shut: true, path: '#printers/' + m }), shot = async n => { await idle(g); await g.screenshot({ path: path.join(OUT, `${m}-${name}-${n}.jpg`), type: 'jpeg', quality: 80 }); };
+      await shot('1-start'); if (m === 'a1mini' || m === 'p1s') { await g.evaluate(() => { const e = document.getElementById('explode'); e.value = 70; e.dispatchEvent(new Event('input')); }); await shot('2-apart'); await g.goto(url + '?x#printers/' + m + '/noflow3d'); await g.waitForSelector('.step-card'); await shot('3-question'); await g.locator('.pickone button').first().click(); await shot('4-step'); }
+      if (m === 'a1mini') { await find(g, '喷嘴温度一直往上升停不下来'); await shot('5-danger'); } await close(t, g, m + ' ' + name); }
+  },
   // 12 Time and growth.
   async speed(t) {
     const med = a => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)], p95 = a => [...a].sort((x, y) => x - y)[Math.ceil(a.length * .95) - 1], start = []; for (let i = 0; i < 10; i++) { const g = await open({ wait: true }); start.push(await g.evaluate(() => performance.now())); await g.context().close(); }

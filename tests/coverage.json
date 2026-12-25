@@ -3,15 +3,16 @@
   "coffee": 19,
   "auto": 6,
   "pod": 9,
-  "car": 48,
-  "guided": 3387,
+  "car": 60,
+  "printer": 4,
+  "guided": 4155,
   "combos": {
-   "mixed": 1748,
-   "general": 1463,
-   "common": 7414,
-   "steps": 688,
-   "model": 176,
-   "none": 1055
+   "mixed": 2026,
+   "general": 1923,
+   "common": 9066,
+   "steps": 743,
+   "model": 206,
+   "none": 1216
   },
   "records": 378,
   "examples": 45
@@ -5071,6 +5072,220 @@
   "accord/screen": "none",
   "accord/range": "none",
   "accord/hvinfo": "none",
+  "hrv/nostart": "mixed",
+  "hrv/jump": "steps",
+  "hrv/battlight": "general",
+  "hrv/mil": "mixed",
+  "hrv/oillight": "mixed",
+  "hrv/oilcheck": "common",
+  "hrv/overheat": "mixed",
+  "hrv/coolantlow": "common",
+  "hrv/tpms": "model",
+  "hrv/flat": "common",
+  "hrv/tread": "common",
+  "hrv/vibration": "mixed",
+  "hrv/pull": "mixed",
+  "hrv/brakenoise": "mixed",
+  "hrv/brakelight": "mixed",
+  "hrv/srs": "common",
+  "hrv/wipers": "common",
+  "hrv/washer": "mixed",
+  "hrv/headlight": "mixed",
+  "hrv/taillight": "mixed",
+  "hrv/fuse": "common",
+  "hrv/key": "mixed",
+  "hrv/shift": "mixed",
+  "hrv/acwarm": "mixed",
+  "hrv/cabinfilter": "steps",
+  "hrv/foggy": "general",
+  "hrv/glare": "general",
+  "hrv/leaks": "mixed",
+  "hrv/enginenoise": "general",
+  "hrv/airfilter": "common",
+  "hrv/thirsty": "mixed",
+  "hrv/gascap": "common",
+  "hrv/hoodopen": "common",
+  "hrv/wrongfuel": "general",
+  "hrv/lockedin": "common",
+  "hrv/window": "mixed",
+  "hrv/doors": "general",
+  "hrv/heater": "general",
+  "hrv/drain": "general",
+  "hrv/weak": "general",
+  "hrv/gearbox": "general",
+  "hrv/slip": "mixed",
+  "hrv/chip": "common",
+  "hrv/wetfloor": "general",
+  "hrv/phone": "general",
+  "hrv/camera": "general",
+  "hrv/parkbrake": "mixed",
+  "hrv/nofuel": "common",
+  "hrv/bump": "general",
+  "hrv/alarm": "general",
+  "hrv/belt": "general",
+  "hrv/beltneck": "common",
+  "hrv/service": "common",
+  "hrv/wiperdead": "mixed",
+  "hrv/beep": "general",
+  "hrv/cruise": "mixed",
+  "hrv/assist": "general",
+  "hrv/mirror": "mixed",
+  "hrv/steering": "mixed",
+  "hrv/smell": "general",
+  "hrv/keyturn": "general",
+  "hrv/domelight": "general",
+  "hrv/alllights": "general",
+  "hrv/battclean": "common",
+  "hrv/brakerust": "common",
+  "hrv/garage": "general",
+  "hrv/mice": "common",
+  "hrv/paint": "common",
+  "hrv/startstop": "general",
+  "hrv/smog": "mixed",
+  "hrv/pumpclick": "general",
+  "hrv/wheellock": "common",
+  "hrv/gauges": "mixed",
+  "hrv/reardefrost": "mixed",
+  "hrv/seatheat": "mixed",
+  "hrv/squeak": "general",
+  "hrv/doorclose": "general",
+  "hrv/towcar": "common",
+  "hrv/windnoise": "general",
+  "hrv/remotestart": "mixed",
+  "hrv/hazards": "mixed",
+  "hrv/glovebox": "general",
+  "hrv/codes": "general",
+  "hrv/misfire": "common",
+  "hrv/lean": "common",
+  "hrv/rich": "common",
+  "hrv/catcode": "common",
+  "hrv/evap": "common",
+  "hrv/coldcode": "common",
+  "hrv/o2code": "common",
+  "hrv/camcode": "common",
+  "hrv/transcode": "common",
+  "hrv/quote": "common",
+  "hrv/due": "common",
+  "hrv/patch": "common",
+  "hrv/newtires": "common",
+  "hrv/sat": "common",
+  "hrv/usedcar": "common",
+  "hrv/recall": "common",
+  "hrv/catgone": "common",
+  "hrv/stall": "common",
+  "hrv/exhaustsmoke": "common",
+  "hrv/warmup": "common",
+  "hrv/floaty": "common",
+  "hrv/revgrind": "common",
+  "hrv/lens": "common",
+  "hrv/octane": "common",
+  "hrv/e15": "common",
+  "hrv/oilmuch": "common",
+  "hrv/turnnoise": "common",
+  "hrv/winter": "common",
+  "hrv/batage": "common",
+  "hrv/parkhit": "common",
+  "hrv/blownworth": "common",
+  "hrv/shieldrattle": "common",
+  "hrv/outwarranty": "common",
+  "hrv/snowstuck": "common",
+  "hrv/longpark": "common",
+  "hrv/oilwhich": "common",
+  "hrv/crash": "common",
+  "hrv/deer": "common",
+  "hrv/tiresize": "common",
+  "hrv/dealeronly": "common",
+  "hrv/lostkey": "common",
+  "hrv/childseat": "common",
+  "hrv/additive": "common",
+  "hrv/hail": "common",
+  "hrv/spillseat": "common",
+  "hrv/carbugs": "common",
+  "hrv/towedaway": "common",
+  "hrv/canttow": "common",
+  "hrv/roofmax": "common",
+  "hrv/rust": "common",
+  "hrv/washcar": "common",
+  "hrv/servicecontract": "common",
+  "hrv/wearlife": "common",
+  "hrv/watergas": "common",
+  "hrv/iceglass": "common",
+  "hrv/modes": "common",
+  "hrv/downhill": "common",
+  "hrv/rain": "common",
+  "hrv/sleepcar": "common",
+  "hrv/findshop": "common",
+  "hrv/cameback": "common",
+  "hrv/claim": "common",
+  "hrv/roadtrip": "common",
+  "hrv/wrongcool": "common",
+  "hrv/battswap": "common",
+  "hrv/lightgone": "common",
+  "hrv/drovebrake": "common",
+  "hrv/sap": "common",
+  "hrv/bumperoff": "common",
+  "hrv/oldcar": "common",
+  "hrv/donut": "common",
+  "hrv/seatstuck": "common",
+  "hrv/autohold": "common",
+  "hrv/rattle": "common",
+  "hrv/sellcar": "common",
+  "hrv/acshake": "common",
+  "hrv/startsort": "common",
+  "hrv/gpsmap": "common",
+  "hrv/smashed": "common",
+  "hrv/breakin": "common",
+  "hrv/dashcam": "common",
+  "hrv/savegas": "common",
+  "hrv/tint": "common",
+  "hrv/washbay": "common",
+  "hrv/highidle": "common",
+  "hrv/beamaim": "common",
+  "hrv/lugstuck": "common",
+  "hrv/curbrash": "common",
+  "hrv/pethair": "common",
+  "hrv/chains": "common",
+  "hrv/mirrorfell": "common",
+  "hrv/headliner": "common",
+  "hrv/totaled": "common",
+  "hrv/lampfog": "common",
+  "hrv/wheelbearing": "common",
+  "hrv/cvaxle": "common",
+  "hrv/headgasket": "common",
+  "hrv/drivebelt": "common",
+  "hrv/fuelpumpbad": "common",
+  "hrv/wipedata": "common",
+  "hrv/phonecharge": "common",
+  "hrv/radio": "common",
+  "hrv/recycle": "common",
+  "hrv/hotcabin": "common",
+  "hrv/drowsy": "common",
+  "hrv/plate": "common",
+  "hrv/leaseend": "common",
+  "hrv/dashsound": "common",
+  "hrv/diybrake": "common",
+  "hrv/diyoil": "common",
+  "hrv/nitrogen": "common",
+  "hrv/extinguisher": "common",
+  "hrv/laneoff": "common",
+  "hrv/isgoff": "common",
+  "hrv/shocks": "common",
+  "hrv/enginemount": "common",
+  "hrv/turbo": "common",
+  "hrv/diyplugs": "common",
+  "hrv/evlimit": "none",
+  "hrv/evrain": "none",
+  "hrv/evlife": "none",
+  "hrv/evbreakin": "none",
+  "hrv/evsmog": "none",
+  "hrv/evhome": "none",
+  "hrv/evplug": "none",
+  "hrv/evempty": "none",
+  "hrv/onepedal": "none",
+  "hrv/charging": "none",
+  "hrv/screen": "none",
+  "hrv/range": "none",
+  "hrv/hvinfo": "none",
   "sentra/nostart": "mixed",
   "sentra/jump": "steps",
   "sentra/battlight": "mixed",
@@ -5499,6 +5714,220 @@
   "explorer/screen": "none",
   "explorer/range": "none",
   "explorer/hvinfo": "none",
+  "maverick/nostart": "mixed",
+  "maverick/jump": "steps",
+  "maverick/battlight": "general",
+  "maverick/mil": "mixed",
+  "maverick/oillight": "mixed",
+  "maverick/oilcheck": "common",
+  "maverick/overheat": "mixed",
+  "maverick/coolantlow": "common",
+  "maverick/tpms": "mixed",
+  "maverick/flat": "common",
+  "maverick/tread": "common",
+  "maverick/vibration": "mixed",
+  "maverick/pull": "mixed",
+  "maverick/brakenoise": "mixed",
+  "maverick/brakelight": "mixed",
+  "maverick/srs": "common",
+  "maverick/wipers": "steps",
+  "maverick/washer": "general",
+  "maverick/headlight": "general",
+  "maverick/taillight": "general",
+  "maverick/fuse": "common",
+  "maverick/key": "mixed",
+  "maverick/shift": "mixed",
+  "maverick/acwarm": "mixed",
+  "maverick/cabinfilter": "steps",
+  "maverick/foggy": "general",
+  "maverick/glare": "general",
+  "maverick/leaks": "mixed",
+  "maverick/enginenoise": "general",
+  "maverick/airfilter": "common",
+  "maverick/thirsty": "mixed",
+  "maverick/gascap": "common",
+  "maverick/hoodopen": "common",
+  "maverick/wrongfuel": "general",
+  "maverick/lockedin": "common",
+  "maverick/window": "mixed",
+  "maverick/doors": "general",
+  "maverick/heater": "general",
+  "maverick/drain": "general",
+  "maverick/weak": "general",
+  "maverick/gearbox": "general",
+  "maverick/slip": "mixed",
+  "maverick/chip": "common",
+  "maverick/wetfloor": "general",
+  "maverick/phone": "general",
+  "maverick/camera": "general",
+  "maverick/parkbrake": "mixed",
+  "maverick/nofuel": "common",
+  "maverick/bump": "general",
+  "maverick/alarm": "general",
+  "maverick/belt": "general",
+  "maverick/beltneck": "common",
+  "maverick/service": "common",
+  "maverick/wiperdead": "general",
+  "maverick/beep": "general",
+  "maverick/cruise": "general",
+  "maverick/assist": "general",
+  "maverick/mirror": "general",
+  "maverick/steering": "mixed",
+  "maverick/smell": "general",
+  "maverick/keyturn": "general",
+  "maverick/domelight": "general",
+  "maverick/alllights": "general",
+  "maverick/battclean": "common",
+  "maverick/brakerust": "common",
+  "maverick/garage": "general",
+  "maverick/mice": "common",
+  "maverick/paint": "common",
+  "maverick/startstop": "mixed",
+  "maverick/smog": "general",
+  "maverick/pumpclick": "general",
+  "maverick/wheellock": "common",
+  "maverick/gauges": "general",
+  "maverick/reardefrost": "general",
+  "maverick/seatheat": "general",
+  "maverick/squeak": "general",
+  "maverick/doorclose": "general",
+  "maverick/towcar": "common",
+  "maverick/windnoise": "general",
+  "maverick/remotestart": "general",
+  "maverick/hazards": "general",
+  "maverick/glovebox": "general",
+  "maverick/codes": "general",
+  "maverick/misfire": "common",
+  "maverick/lean": "common",
+  "maverick/rich": "common",
+  "maverick/catcode": "common",
+  "maverick/evap": "common",
+  "maverick/coldcode": "common",
+  "maverick/o2code": "common",
+  "maverick/camcode": "common",
+  "maverick/transcode": "common",
+  "maverick/quote": "common",
+  "maverick/due": "common",
+  "maverick/patch": "common",
+  "maverick/newtires": "common",
+  "maverick/sat": "common",
+  "maverick/usedcar": "common",
+  "maverick/recall": "common",
+  "maverick/catgone": "common",
+  "maverick/stall": "common",
+  "maverick/exhaustsmoke": "common",
+  "maverick/warmup": "common",
+  "maverick/floaty": "common",
+  "maverick/revgrind": "common",
+  "maverick/lens": "common",
+  "maverick/octane": "common",
+  "maverick/e15": "common",
+  "maverick/oilmuch": "common",
+  "maverick/turnnoise": "common",
+  "maverick/winter": "common",
+  "maverick/batage": "common",
+  "maverick/parkhit": "common",
+  "maverick/blownworth": "common",
+  "maverick/shieldrattle": "common",
+  "maverick/outwarranty": "common",
+  "maverick/snowstuck": "common",
+  "maverick/longpark": "common",
+  "maverick/oilwhich": "common",
+  "maverick/crash": "common",
+  "maverick/deer": "common",
+  "maverick/tiresize": "common",
+  "maverick/dealeronly": "common",
+  "maverick/lostkey": "common",
+  "maverick/childseat": "common",
+  "maverick/additive": "common",
+  "maverick/hail": "common",
+  "maverick/spillseat": "common",
+  "maverick/carbugs": "common",
+  "maverick/towedaway": "common",
+  "maverick/canttow": "common",
+  "maverick/roofmax": "common",
+  "maverick/rust": "common",
+  "maverick/washcar": "common",
+  "maverick/servicecontract": "common",
+  "maverick/wearlife": "common",
+  "maverick/watergas": "common",
+  "maverick/iceglass": "common",
+  "maverick/modes": "common",
+  "maverick/downhill": "common",
+  "maverick/rain": "common",
+  "maverick/sleepcar": "common",
+  "maverick/findshop": "common",
+  "maverick/cameback": "common",
+  "maverick/claim": "common",
+  "maverick/roadtrip": "common",
+  "maverick/wrongcool": "common",
+  "maverick/battswap": "common",
+  "maverick/lightgone": "common",
+  "maverick/drovebrake": "common",
+  "maverick/sap": "common",
+  "maverick/bumperoff": "common",
+  "maverick/oldcar": "common",
+  "maverick/donut": "common",
+  "maverick/seatstuck": "common",
+  "maverick/autohold": "common",
+  "maverick/rattle": "common",
+  "maverick/sellcar": "common",
+  "maverick/acshake": "common",
+  "maverick/startsort": "common",
+  "maverick/gpsmap": "common",
+  "maverick/smashed": "common",
+  "maverick/breakin": "common",
+  "maverick/dashcam": "common",
+  "maverick/savegas": "common",
+  "maverick/tint": "common",
+  "maverick/washbay": "common",
+  "maverick/highidle": "common",
+  "maverick/beamaim": "common",
+  "maverick/lugstuck": "common",
+  "maverick/curbrash": "common",
+  "maverick/pethair": "common",
+  "maverick/chains": "common",
+  "maverick/mirrorfell": "common",
+  "maverick/headliner": "common",
+  "maverick/totaled": "common",
+  "maverick/lampfog": "common",
+  "maverick/wheelbearing": "common",
+  "maverick/cvaxle": "common",
+  "maverick/headgasket": "common",
+  "maverick/drivebelt": "common",
+  "maverick/fuelpumpbad": "common",
+  "maverick/wipedata": "common",
+  "maverick/phonecharge": "common",
+  "maverick/radio": "common",
+  "maverick/recycle": "common",
+  "maverick/hotcabin": "common",
+  "maverick/drowsy": "common",
+  "maverick/plate": "common",
+  "maverick/leaseend": "common",
+  "maverick/dashsound": "common",
+  "maverick/diybrake": "common",
+  "maverick/diyoil": "common",
+  "maverick/nitrogen": "common",
+  "maverick/extinguisher": "common",
+  "maverick/laneoff": "common",
+  "maverick/isgoff": "common",
+  "maverick/shocks": "common",
+  "maverick/enginemount": "common",
+  "maverick/turbo": "common",
+  "maverick/diyplugs": "common",
+  "maverick/evlimit": "none",
+  "maverick/evrain": "none",
+  "maverick/evlife": "none",
+  "maverick/evbreakin": "none",
+  "maverick/evsmog": "none",
+  "maverick/evhome": "none",
+  "maverick/evplug": "none",
+  "maverick/evempty": "none",
+  "maverick/onepedal": "none",
+  "maverick/charging": "none",
+  "maverick/screen": "none",
+  "maverick/range": "none",
+  "maverick/hvinfo": "none",
   "nautilus/nostart": "mixed",
   "nautilus/jump": "steps",
   "nautilus/battlight": "mixed",
@@ -5927,6 +6356,220 @@
   "grandcherokee/screen": "none",
   "grandcherokee/range": "none",
   "grandcherokee/hvinfo": "none",
+  "wrangler/nostart": "mixed",
+  "wrangler/jump": "steps",
+  "wrangler/battlight": "general",
+  "wrangler/mil": "mixed",
+  "wrangler/oillight": "mixed",
+  "wrangler/oilcheck": "common",
+  "wrangler/overheat": "mixed",
+  "wrangler/coolantlow": "steps",
+  "wrangler/tpms": "mixed",
+  "wrangler/flat": "common",
+  "wrangler/tread": "common",
+  "wrangler/vibration": "general",
+  "wrangler/pull": "general",
+  "wrangler/brakenoise": "mixed",
+  "wrangler/brakelight": "mixed",
+  "wrangler/srs": "common",
+  "wrangler/wipers": "steps",
+  "wrangler/washer": "general",
+  "wrangler/headlight": "general",
+  "wrangler/taillight": "general",
+  "wrangler/fuse": "common",
+  "wrangler/key": "mixed",
+  "wrangler/shift": "mixed",
+  "wrangler/acwarm": "mixed",
+  "wrangler/cabinfilter": "steps",
+  "wrangler/foggy": "general",
+  "wrangler/glare": "general",
+  "wrangler/leaks": "mixed",
+  "wrangler/enginenoise": "general",
+  "wrangler/airfilter": "common",
+  "wrangler/thirsty": "mixed",
+  "wrangler/gascap": "common",
+  "wrangler/hoodopen": "common",
+  "wrangler/wrongfuel": "general",
+  "wrangler/lockedin": "common",
+  "wrangler/window": "general",
+  "wrangler/doors": "general",
+  "wrangler/heater": "general",
+  "wrangler/drain": "general",
+  "wrangler/weak": "general",
+  "wrangler/gearbox": "mixed",
+  "wrangler/slip": "mixed",
+  "wrangler/chip": "common",
+  "wrangler/wetfloor": "general",
+  "wrangler/phone": "general",
+  "wrangler/camera": "general",
+  "wrangler/parkbrake": "mixed",
+  "wrangler/nofuel": "common",
+  "wrangler/bump": "general",
+  "wrangler/alarm": "general",
+  "wrangler/belt": "general",
+  "wrangler/beltneck": "common",
+  "wrangler/service": "common",
+  "wrangler/wiperdead": "general",
+  "wrangler/beep": "general",
+  "wrangler/cruise": "general",
+  "wrangler/assist": "general",
+  "wrangler/mirror": "general",
+  "wrangler/steering": "general",
+  "wrangler/smell": "general",
+  "wrangler/keyturn": "general",
+  "wrangler/domelight": "general",
+  "wrangler/alllights": "general",
+  "wrangler/battclean": "common",
+  "wrangler/brakerust": "common",
+  "wrangler/garage": "general",
+  "wrangler/mice": "common",
+  "wrangler/paint": "common",
+  "wrangler/startstop": "mixed",
+  "wrangler/smog": "general",
+  "wrangler/pumpclick": "general",
+  "wrangler/wheellock": "common",
+  "wrangler/gauges": "general",
+  "wrangler/reardefrost": "general",
+  "wrangler/seatheat": "general",
+  "wrangler/squeak": "general",
+  "wrangler/doorclose": "general",
+  "wrangler/towcar": "common",
+  "wrangler/windnoise": "general",
+  "wrangler/remotestart": "general",
+  "wrangler/hazards": "general",
+  "wrangler/glovebox": "general",
+  "wrangler/codes": "general",
+  "wrangler/misfire": "common",
+  "wrangler/lean": "common",
+  "wrangler/rich": "common",
+  "wrangler/catcode": "common",
+  "wrangler/evap": "common",
+  "wrangler/coldcode": "common",
+  "wrangler/o2code": "common",
+  "wrangler/camcode": "common",
+  "wrangler/transcode": "common",
+  "wrangler/quote": "common",
+  "wrangler/due": "common",
+  "wrangler/patch": "common",
+  "wrangler/newtires": "common",
+  "wrangler/sat": "common",
+  "wrangler/usedcar": "common",
+  "wrangler/recall": "common",
+  "wrangler/catgone": "common",
+  "wrangler/stall": "common",
+  "wrangler/exhaustsmoke": "common",
+  "wrangler/warmup": "common",
+  "wrangler/floaty": "common",
+  "wrangler/revgrind": "common",
+  "wrangler/lens": "common",
+  "wrangler/octane": "common",
+  "wrangler/e15": "common",
+  "wrangler/oilmuch": "common",
+  "wrangler/turnnoise": "common",
+  "wrangler/winter": "common",
+  "wrangler/batage": "common",
+  "wrangler/parkhit": "common",
+  "wrangler/blownworth": "common",
+  "wrangler/shieldrattle": "common",
+  "wrangler/outwarranty": "common",
+  "wrangler/snowstuck": "common",
+  "wrangler/longpark": "common",
+  "wrangler/oilwhich": "common",
+  "wrangler/crash": "common",
+  "wrangler/deer": "common",
+  "wrangler/tiresize": "common",
+  "wrangler/dealeronly": "common",
+  "wrangler/lostkey": "common",
+  "wrangler/childseat": "common",
+  "wrangler/additive": "common",
+  "wrangler/hail": "common",
+  "wrangler/spillseat": "common",
+  "wrangler/carbugs": "common",
+  "wrangler/towedaway": "common",
+  "wrangler/canttow": "common",
+  "wrangler/roofmax": "common",
+  "wrangler/rust": "common",
+  "wrangler/washcar": "common",
+  "wrangler/servicecontract": "common",
+  "wrangler/wearlife": "common",
+  "wrangler/watergas": "common",
+  "wrangler/iceglass": "common",
+  "wrangler/modes": "common",
+  "wrangler/downhill": "common",
+  "wrangler/rain": "common",
+  "wrangler/sleepcar": "common",
+  "wrangler/findshop": "common",
+  "wrangler/cameback": "common",
+  "wrangler/claim": "common",
+  "wrangler/roadtrip": "common",
+  "wrangler/wrongcool": "common",
+  "wrangler/battswap": "common",
+  "wrangler/lightgone": "common",
+  "wrangler/drovebrake": "common",
+  "wrangler/sap": "common",
+  "wrangler/bumperoff": "common",
+  "wrangler/oldcar": "common",
+  "wrangler/donut": "common",
+  "wrangler/seatstuck": "common",
+  "wrangler/autohold": "common",
+  "wrangler/rattle": "common",
+  "wrangler/sellcar": "common",
+  "wrangler/acshake": "common",
+  "wrangler/startsort": "common",
+  "wrangler/gpsmap": "common",
+  "wrangler/smashed": "common",
+  "wrangler/breakin": "common",
+  "wrangler/dashcam": "common",
+  "wrangler/savegas": "common",
+  "wrangler/tint": "common",
+  "wrangler/washbay": "common",
+  "wrangler/highidle": "common",
+  "wrangler/beamaim": "common",
+  "wrangler/lugstuck": "common",
+  "wrangler/curbrash": "common",
+  "wrangler/pethair": "common",
+  "wrangler/chains": "common",
+  "wrangler/mirrorfell": "common",
+  "wrangler/headliner": "common",
+  "wrangler/totaled": "common",
+  "wrangler/lampfog": "common",
+  "wrangler/wheelbearing": "common",
+  "wrangler/cvaxle": "common",
+  "wrangler/headgasket": "common",
+  "wrangler/drivebelt": "common",
+  "wrangler/fuelpumpbad": "common",
+  "wrangler/wipedata": "common",
+  "wrangler/phonecharge": "common",
+  "wrangler/radio": "common",
+  "wrangler/recycle": "common",
+  "wrangler/hotcabin": "common",
+  "wrangler/drowsy": "common",
+  "wrangler/plate": "common",
+  "wrangler/leaseend": "common",
+  "wrangler/dashsound": "common",
+  "wrangler/diybrake": "common",
+  "wrangler/diyoil": "common",
+  "wrangler/nitrogen": "common",
+  "wrangler/extinguisher": "common",
+  "wrangler/laneoff": "common",
+  "wrangler/isgoff": "common",
+  "wrangler/shocks": "common",
+  "wrangler/enginemount": "common",
+  "wrangler/turbo": "common",
+  "wrangler/diyplugs": "common",
+  "wrangler/evlimit": "none",
+  "wrangler/evrain": "none",
+  "wrangler/evlife": "none",
+  "wrangler/evbreakin": "none",
+  "wrangler/evsmog": "none",
+  "wrangler/evhome": "none",
+  "wrangler/evplug": "none",
+  "wrangler/evempty": "none",
+  "wrangler/onepedal": "none",
+  "wrangler/charging": "none",
+  "wrangler/screen": "none",
+  "wrangler/range": "none",
+  "wrangler/hvinfo": "none",
   "durango/nostart": "mixed",
   "durango/jump": "steps",
   "durango/battlight": "general",
@@ -6569,6 +7212,434 @@
   "xt5/screen": "none",
   "xt5/range": "none",
   "xt5/hvinfo": "none",
+  "equinox/nostart": "mixed",
+  "equinox/jump": "steps",
+  "equinox/battlight": "general",
+  "equinox/mil": "mixed",
+  "equinox/oillight": "mixed",
+  "equinox/oilcheck": "common",
+  "equinox/overheat": "mixed",
+  "equinox/coolantlow": "steps",
+  "equinox/tpms": "mixed",
+  "equinox/flat": "common",
+  "equinox/tread": "common",
+  "equinox/vibration": "mixed",
+  "equinox/pull": "mixed",
+  "equinox/brakenoise": "mixed",
+  "equinox/brakelight": "mixed",
+  "equinox/srs": "common",
+  "equinox/wipers": "steps",
+  "equinox/washer": "general",
+  "equinox/headlight": "general",
+  "equinox/taillight": "general",
+  "equinox/fuse": "common",
+  "equinox/key": "mixed",
+  "equinox/shift": "general",
+  "equinox/acwarm": "mixed",
+  "equinox/cabinfilter": "steps",
+  "equinox/foggy": "general",
+  "equinox/glare": "general",
+  "equinox/leaks": "mixed",
+  "equinox/enginenoise": "general",
+  "equinox/airfilter": "common",
+  "equinox/thirsty": "mixed",
+  "equinox/gascap": "common",
+  "equinox/hoodopen": "common",
+  "equinox/wrongfuel": "general",
+  "equinox/lockedin": "common",
+  "equinox/window": "general",
+  "equinox/doors": "general",
+  "equinox/heater": "general",
+  "equinox/drain": "general",
+  "equinox/weak": "general",
+  "equinox/gearbox": "general",
+  "equinox/slip": "general",
+  "equinox/chip": "common",
+  "equinox/wetfloor": "general",
+  "equinox/phone": "general",
+  "equinox/camera": "general",
+  "equinox/parkbrake": "mixed",
+  "equinox/nofuel": "common",
+  "equinox/bump": "general",
+  "equinox/alarm": "general",
+  "equinox/belt": "general",
+  "equinox/beltneck": "common",
+  "equinox/service": "common",
+  "equinox/wiperdead": "general",
+  "equinox/beep": "general",
+  "equinox/cruise": "general",
+  "equinox/assist": "general",
+  "equinox/mirror": "general",
+  "equinox/steering": "general",
+  "equinox/smell": "general",
+  "equinox/keyturn": "general",
+  "equinox/domelight": "general",
+  "equinox/alllights": "general",
+  "equinox/battclean": "common",
+  "equinox/brakerust": "common",
+  "equinox/garage": "general",
+  "equinox/mice": "common",
+  "equinox/paint": "common",
+  "equinox/startstop": "mixed",
+  "equinox/smog": "general",
+  "equinox/pumpclick": "general",
+  "equinox/wheellock": "common",
+  "equinox/gauges": "general",
+  "equinox/reardefrost": "general",
+  "equinox/seatheat": "general",
+  "equinox/squeak": "general",
+  "equinox/doorclose": "general",
+  "equinox/towcar": "common",
+  "equinox/windnoise": "general",
+  "equinox/remotestart": "general",
+  "equinox/hazards": "general",
+  "equinox/glovebox": "general",
+  "equinox/codes": "general",
+  "equinox/misfire": "common",
+  "equinox/lean": "common",
+  "equinox/rich": "common",
+  "equinox/catcode": "common",
+  "equinox/evap": "common",
+  "equinox/coldcode": "common",
+  "equinox/o2code": "common",
+  "equinox/camcode": "common",
+  "equinox/transcode": "common",
+  "equinox/quote": "common",
+  "equinox/due": "common",
+  "equinox/patch": "common",
+  "equinox/newtires": "common",
+  "equinox/sat": "common",
+  "equinox/usedcar": "common",
+  "equinox/recall": "common",
+  "equinox/catgone": "common",
+  "equinox/stall": "common",
+  "equinox/exhaustsmoke": "common",
+  "equinox/warmup": "common",
+  "equinox/floaty": "common",
+  "equinox/revgrind": "common",
+  "equinox/lens": "common",
+  "equinox/octane": "common",
+  "equinox/e15": "common",
+  "equinox/oilmuch": "common",
+  "equinox/turnnoise": "common",
+  "equinox/winter": "common",
+  "equinox/batage": "common",
+  "equinox/parkhit": "common",
+  "equinox/blownworth": "common",
+  "equinox/shieldrattle": "common",
+  "equinox/outwarranty": "common",
+  "equinox/snowstuck": "common",
+  "equinox/longpark": "common",
+  "equinox/oilwhich": "common",
+  "equinox/crash": "common",
+  "equinox/deer": "common",
+  "equinox/tiresize": "common",
+  "equinox/dealeronly": "common",
+  "equinox/lostkey": "common",
+  "equinox/childseat": "common",
+  "equinox/additive": "common",
+  "equinox/hail": "common",
+  "equinox/spillseat": "common",
+  "equinox/carbugs": "common",
+  "equinox/towedaway": "common",
+  "equinox/canttow": "common",
+  "equinox/roofmax": "common",
+  "equinox/rust": "common",
+  "equinox/washcar": "common",
+  "equinox/servicecontract": "common",
+  "equinox/wearlife": "common",
+  "equinox/watergas": "common",
+  "equinox/iceglass": "common",
+  "equinox/modes": "common",
+  "equinox/downhill": "common",
+  "equinox/rain": "common",
+  "equinox/sleepcar": "common",
+  "equinox/findshop": "common",
+  "equinox/cameback": "common",
+  "equinox/claim": "common",
+  "equinox/roadtrip": "common",
+  "equinox/wrongcool": "common",
+  "equinox/battswap": "common",
+  "equinox/lightgone": "common",
+  "equinox/drovebrake": "common",
+  "equinox/sap": "common",
+  "equinox/bumperoff": "common",
+  "equinox/oldcar": "common",
+  "equinox/donut": "common",
+  "equinox/seatstuck": "common",
+  "equinox/autohold": "common",
+  "equinox/rattle": "common",
+  "equinox/sellcar": "common",
+  "equinox/acshake": "common",
+  "equinox/startsort": "common",
+  "equinox/gpsmap": "common",
+  "equinox/smashed": "common",
+  "equinox/breakin": "common",
+  "equinox/dashcam": "common",
+  "equinox/savegas": "common",
+  "equinox/tint": "common",
+  "equinox/washbay": "common",
+  "equinox/highidle": "common",
+  "equinox/beamaim": "common",
+  "equinox/lugstuck": "common",
+  "equinox/curbrash": "common",
+  "equinox/pethair": "common",
+  "equinox/chains": "common",
+  "equinox/mirrorfell": "common",
+  "equinox/headliner": "common",
+  "equinox/totaled": "common",
+  "equinox/lampfog": "common",
+  "equinox/wheelbearing": "common",
+  "equinox/cvaxle": "common",
+  "equinox/headgasket": "common",
+  "equinox/drivebelt": "common",
+  "equinox/fuelpumpbad": "common",
+  "equinox/wipedata": "common",
+  "equinox/phonecharge": "common",
+  "equinox/radio": "common",
+  "equinox/recycle": "common",
+  "equinox/hotcabin": "common",
+  "equinox/drowsy": "common",
+  "equinox/plate": "common",
+  "equinox/leaseend": "common",
+  "equinox/dashsound": "common",
+  "equinox/diybrake": "common",
+  "equinox/diyoil": "common",
+  "equinox/nitrogen": "common",
+  "equinox/extinguisher": "common",
+  "equinox/laneoff": "common",
+  "equinox/isgoff": "common",
+  "equinox/shocks": "common",
+  "equinox/enginemount": "common",
+  "equinox/turbo": "common",
+  "equinox/diyplugs": "common",
+  "equinox/evlimit": "none",
+  "equinox/evrain": "none",
+  "equinox/evlife": "none",
+  "equinox/evbreakin": "none",
+  "equinox/evsmog": "none",
+  "equinox/evhome": "none",
+  "equinox/evplug": "none",
+  "equinox/evempty": "none",
+  "equinox/onepedal": "none",
+  "equinox/charging": "none",
+  "equinox/screen": "none",
+  "equinox/range": "none",
+  "equinox/hvinfo": "none",
+  "trax/nostart": "mixed",
+  "trax/jump": "steps",
+  "trax/battlight": "general",
+  "trax/mil": "mixed",
+  "trax/oillight": "mixed",
+  "trax/oilcheck": "common",
+  "trax/overheat": "mixed",
+  "trax/coolantlow": "steps",
+  "trax/tpms": "model",
+  "trax/flat": "common",
+  "trax/tread": "common",
+  "trax/vibration": "mixed",
+  "trax/pull": "mixed",
+  "trax/brakenoise": "mixed",
+  "trax/brakelight": "mixed",
+  "trax/srs": "common",
+  "trax/wipers": "steps",
+  "trax/washer": "general",
+  "trax/headlight": "general",
+  "trax/taillight": "general",
+  "trax/fuse": "common",
+  "trax/key": "mixed",
+  "trax/shift": "general",
+  "trax/acwarm": "mixed",
+  "trax/cabinfilter": "steps",
+  "trax/foggy": "general",
+  "trax/glare": "mixed",
+  "trax/leaks": "mixed",
+  "trax/enginenoise": "general",
+  "trax/airfilter": "common",
+  "trax/thirsty": "mixed",
+  "trax/gascap": "common",
+  "trax/hoodopen": "common",
+  "trax/wrongfuel": "general",
+  "trax/lockedin": "common",
+  "trax/window": "general",
+  "trax/doors": "general",
+  "trax/heater": "general",
+  "trax/drain": "general",
+  "trax/weak": "general",
+  "trax/gearbox": "general",
+  "trax/slip": "general",
+  "trax/chip": "common",
+  "trax/wetfloor": "general",
+  "trax/phone": "general",
+  "trax/camera": "general",
+  "trax/parkbrake": "mixed",
+  "trax/nofuel": "common",
+  "trax/bump": "general",
+  "trax/alarm": "general",
+  "trax/belt": "general",
+  "trax/beltneck": "common",
+  "trax/service": "common",
+  "trax/wiperdead": "general",
+  "trax/beep": "general",
+  "trax/cruise": "general",
+  "trax/assist": "general",
+  "trax/mirror": "general",
+  "trax/steering": "general",
+  "trax/smell": "general",
+  "trax/keyturn": "general",
+  "trax/domelight": "general",
+  "trax/alllights": "general",
+  "trax/battclean": "common",
+  "trax/brakerust": "common",
+  "trax/garage": "general",
+  "trax/mice": "common",
+  "trax/paint": "common",
+  "trax/startstop": "mixed",
+  "trax/smog": "general",
+  "trax/pumpclick": "general",
+  "trax/wheellock": "common",
+  "trax/gauges": "general",
+  "trax/reardefrost": "general",
+  "trax/seatheat": "general",
+  "trax/squeak": "general",
+  "trax/doorclose": "general",
+  "trax/towcar": "common",
+  "trax/windnoise": "general",
+  "trax/remotestart": "general",
+  "trax/hazards": "general",
+  "trax/glovebox": "general",
+  "trax/codes": "general",
+  "trax/misfire": "common",
+  "trax/lean": "common",
+  "trax/rich": "common",
+  "trax/catcode": "common",
+  "trax/evap": "common",
+  "trax/coldcode": "common",
+  "trax/o2code": "common",
+  "trax/camcode": "common",
+  "trax/transcode": "common",
+  "trax/quote": "common",
+  "trax/due": "common",
+  "trax/patch": "common",
+  "trax/newtires": "common",
+  "trax/sat": "common",
+  "trax/usedcar": "common",
+  "trax/recall": "common",
+  "trax/catgone": "common",
+  "trax/stall": "common",
+  "trax/exhaustsmoke": "common",
+  "trax/warmup": "common",
+  "trax/floaty": "common",
+  "trax/revgrind": "common",
+  "trax/lens": "common",
+  "trax/octane": "common",
+  "trax/e15": "common",
+  "trax/oilmuch": "common",
+  "trax/turnnoise": "common",
+  "trax/winter": "common",
+  "trax/batage": "common",
+  "trax/parkhit": "common",
+  "trax/blownworth": "common",
+  "trax/shieldrattle": "common",
+  "trax/outwarranty": "common",
+  "trax/snowstuck": "common",
+  "trax/longpark": "common",
+  "trax/oilwhich": "common",
+  "trax/crash": "common",
+  "trax/deer": "common",
+  "trax/tiresize": "common",
+  "trax/dealeronly": "common",
+  "trax/lostkey": "common",
+  "trax/childseat": "common",
+  "trax/additive": "common",
+  "trax/hail": "common",
+  "trax/spillseat": "common",
+  "trax/carbugs": "common",
+  "trax/towedaway": "common",
+  "trax/canttow": "common",
+  "trax/roofmax": "common",
+  "trax/rust": "common",
+  "trax/washcar": "common",
+  "trax/servicecontract": "common",
+  "trax/wearlife": "common",
+  "trax/watergas": "common",
+  "trax/iceglass": "common",
+  "trax/modes": "common",
+  "trax/downhill": "common",
+  "trax/rain": "common",
+  "trax/sleepcar": "common",
+  "trax/findshop": "common",
+  "trax/cameback": "common",
+  "trax/claim": "common",
+  "trax/roadtrip": "common",
+  "trax/wrongcool": "common",
+  "trax/battswap": "common",
+  "trax/lightgone": "common",
+  "trax/drovebrake": "common",
+  "trax/sap": "common",
+  "trax/bumperoff": "common",
+  "trax/oldcar": "common",
+  "trax/donut": "common",
+  "trax/seatstuck": "common",
+  "trax/autohold": "common",
+  "trax/rattle": "common",
+  "trax/sellcar": "common",
+  "trax/acshake": "common",
+  "trax/startsort": "common",
+  "trax/gpsmap": "common",
+  "trax/smashed": "common",
+  "trax/breakin": "common",
+  "trax/dashcam": "common",
+  "trax/savegas": "common",
+  "trax/tint": "common",
+  "trax/washbay": "common",
+  "trax/highidle": "common",
+  "trax/beamaim": "common",
+  "trax/lugstuck": "common",
+  "trax/curbrash": "common",
+  "trax/pethair": "common",
+  "trax/chains": "common",
+  "trax/mirrorfell": "common",
+  "trax/headliner": "common",
+  "trax/totaled": "common",
+  "trax/lampfog": "common",
+  "trax/wheelbearing": "common",
+  "trax/cvaxle": "common",
+  "trax/headgasket": "common",
+  "trax/drivebelt": "common",
+  "trax/fuelpumpbad": "common",
+  "trax/wipedata": "common",
+  "trax/phonecharge": "common",
+  "trax/radio": "common",
+  "trax/recycle": "common",
+  "trax/hotcabin": "common",
+  "trax/drowsy": "common",
+  "trax/plate": "common",
+  "trax/leaseend": "common",
+  "trax/dashsound": "common",
+  "trax/diybrake": "common",
+  "trax/diyoil": "common",
+  "trax/nitrogen": "common",
+  "trax/extinguisher": "common",
+  "trax/laneoff": "common",
+  "trax/isgoff": "common",
+  "trax/shocks": "common",
+  "trax/enginemount": "common",
+  "trax/turbo": "common",
+  "trax/diyplugs": "common",
+  "trax/evlimit": "none",
+  "trax/evrain": "none",
+  "trax/evlife": "none",
+  "trax/evbreakin": "none",
+  "trax/evsmog": "none",
+  "trax/evhome": "none",
+  "trax/evplug": "none",
+  "trax/evempty": "none",
+  "trax/onepedal": "none",
+  "trax/charging": "none",
+  "trax/screen": "none",
+  "trax/range": "none",
+  "trax/hvinfo": "none",
   "encoregx/nostart": "mixed",
   "encoregx/jump": "steps",
   "encoregx/battlight": "mixed",
@@ -7425,6 +8496,434 @@
   "sportage/screen": "none",
   "sportage/range": "none",
   "sportage/hvinfo": "none",
+  "telluride/nostart": "model",
+  "telluride/jump": "steps",
+  "telluride/battlight": "mixed",
+  "telluride/mil": "mixed",
+  "telluride/oillight": "mixed",
+  "telluride/oilcheck": "common",
+  "telluride/overheat": "mixed",
+  "telluride/coolantlow": "common",
+  "telluride/tpms": "model",
+  "telluride/flat": "common",
+  "telluride/tread": "common",
+  "telluride/vibration": "mixed",
+  "telluride/pull": "mixed",
+  "telluride/brakenoise": "mixed",
+  "telluride/brakelight": "mixed",
+  "telluride/srs": "common",
+  "telluride/wipers": "steps",
+  "telluride/washer": "mixed",
+  "telluride/headlight": "mixed",
+  "telluride/taillight": "mixed",
+  "telluride/fuse": "common",
+  "telluride/key": "mixed",
+  "telluride/shift": "mixed",
+  "telluride/acwarm": "mixed",
+  "telluride/cabinfilter": "steps",
+  "telluride/foggy": "general",
+  "telluride/glare": "general",
+  "telluride/leaks": "mixed",
+  "telluride/enginenoise": "general",
+  "telluride/airfilter": "common",
+  "telluride/thirsty": "mixed",
+  "telluride/gascap": "common",
+  "telluride/hoodopen": "common",
+  "telluride/wrongfuel": "mixed",
+  "telluride/lockedin": "common",
+  "telluride/window": "mixed",
+  "telluride/doors": "general",
+  "telluride/heater": "general",
+  "telluride/drain": "general",
+  "telluride/weak": "general",
+  "telluride/gearbox": "mixed",
+  "telluride/slip": "mixed",
+  "telluride/chip": "common",
+  "telluride/wetfloor": "general",
+  "telluride/phone": "general",
+  "telluride/camera": "general",
+  "telluride/parkbrake": "mixed",
+  "telluride/nofuel": "common",
+  "telluride/bump": "general",
+  "telluride/alarm": "mixed",
+  "telluride/belt": "mixed",
+  "telluride/beltneck": "common",
+  "telluride/service": "common",
+  "telluride/wiperdead": "mixed",
+  "telluride/beep": "general",
+  "telluride/cruise": "mixed",
+  "telluride/assist": "general",
+  "telluride/mirror": "mixed",
+  "telluride/steering": "general",
+  "telluride/smell": "general",
+  "telluride/keyturn": "general",
+  "telluride/domelight": "general",
+  "telluride/alllights": "general",
+  "telluride/battclean": "common",
+  "telluride/brakerust": "common",
+  "telluride/garage": "general",
+  "telluride/mice": "common",
+  "telluride/paint": "common",
+  "telluride/startstop": "mixed",
+  "telluride/smog": "general",
+  "telluride/pumpclick": "general",
+  "telluride/wheellock": "common",
+  "telluride/gauges": "mixed",
+  "telluride/reardefrost": "mixed",
+  "telluride/seatheat": "mixed",
+  "telluride/squeak": "general",
+  "telluride/doorclose": "general",
+  "telluride/towcar": "common",
+  "telluride/windnoise": "general",
+  "telluride/remotestart": "mixed",
+  "telluride/hazards": "mixed",
+  "telluride/glovebox": "general",
+  "telluride/codes": "general",
+  "telluride/misfire": "common",
+  "telluride/lean": "common",
+  "telluride/rich": "common",
+  "telluride/catcode": "common",
+  "telluride/evap": "common",
+  "telluride/coldcode": "common",
+  "telluride/o2code": "common",
+  "telluride/camcode": "common",
+  "telluride/transcode": "common",
+  "telluride/quote": "common",
+  "telluride/due": "common",
+  "telluride/patch": "common",
+  "telluride/newtires": "common",
+  "telluride/sat": "common",
+  "telluride/usedcar": "common",
+  "telluride/recall": "common",
+  "telluride/catgone": "common",
+  "telluride/stall": "common",
+  "telluride/exhaustsmoke": "common",
+  "telluride/warmup": "common",
+  "telluride/floaty": "common",
+  "telluride/revgrind": "common",
+  "telluride/lens": "common",
+  "telluride/octane": "common",
+  "telluride/e15": "common",
+  "telluride/oilmuch": "common",
+  "telluride/turnnoise": "common",
+  "telluride/winter": "common",
+  "telluride/batage": "common",
+  "telluride/parkhit": "common",
+  "telluride/blownworth": "common",
+  "telluride/shieldrattle": "common",
+  "telluride/outwarranty": "common",
+  "telluride/snowstuck": "common",
+  "telluride/longpark": "common",
+  "telluride/oilwhich": "common",
+  "telluride/crash": "common",
+  "telluride/deer": "common",
+  "telluride/tiresize": "common",
+  "telluride/dealeronly": "common",
+  "telluride/lostkey": "common",
+  "telluride/childseat": "common",
+  "telluride/additive": "common",
+  "telluride/hail": "common",
+  "telluride/spillseat": "common",
+  "telluride/carbugs": "common",
+  "telluride/towedaway": "common",
+  "telluride/canttow": "common",
+  "telluride/roofmax": "common",
+  "telluride/rust": "common",
+  "telluride/washcar": "common",
+  "telluride/servicecontract": "common",
+  "telluride/wearlife": "common",
+  "telluride/watergas": "common",
+  "telluride/iceglass": "common",
+  "telluride/modes": "common",
+  "telluride/downhill": "common",
+  "telluride/rain": "common",
+  "telluride/sleepcar": "common",
+  "telluride/findshop": "common",
+  "telluride/cameback": "common",
+  "telluride/claim": "common",
+  "telluride/roadtrip": "common",
+  "telluride/wrongcool": "common",
+  "telluride/battswap": "common",
+  "telluride/lightgone": "common",
+  "telluride/drovebrake": "common",
+  "telluride/sap": "common",
+  "telluride/bumperoff": "common",
+  "telluride/oldcar": "common",
+  "telluride/donut": "common",
+  "telluride/seatstuck": "common",
+  "telluride/autohold": "common",
+  "telluride/rattle": "common",
+  "telluride/sellcar": "common",
+  "telluride/acshake": "common",
+  "telluride/startsort": "common",
+  "telluride/gpsmap": "common",
+  "telluride/smashed": "common",
+  "telluride/breakin": "common",
+  "telluride/dashcam": "common",
+  "telluride/savegas": "common",
+  "telluride/tint": "common",
+  "telluride/washbay": "common",
+  "telluride/highidle": "common",
+  "telluride/beamaim": "common",
+  "telluride/lugstuck": "common",
+  "telluride/curbrash": "common",
+  "telluride/pethair": "common",
+  "telluride/chains": "common",
+  "telluride/mirrorfell": "common",
+  "telluride/headliner": "common",
+  "telluride/totaled": "common",
+  "telluride/lampfog": "common",
+  "telluride/wheelbearing": "common",
+  "telluride/cvaxle": "common",
+  "telluride/headgasket": "common",
+  "telluride/drivebelt": "common",
+  "telluride/fuelpumpbad": "common",
+  "telluride/wipedata": "common",
+  "telluride/phonecharge": "common",
+  "telluride/radio": "common",
+  "telluride/recycle": "common",
+  "telluride/hotcabin": "common",
+  "telluride/drowsy": "common",
+  "telluride/plate": "common",
+  "telluride/leaseend": "common",
+  "telluride/dashsound": "common",
+  "telluride/diybrake": "common",
+  "telluride/diyoil": "common",
+  "telluride/nitrogen": "common",
+  "telluride/extinguisher": "common",
+  "telluride/laneoff": "common",
+  "telluride/isgoff": "common",
+  "telluride/shocks": "common",
+  "telluride/enginemount": "common",
+  "telluride/turbo": "common",
+  "telluride/diyplugs": "common",
+  "telluride/evlimit": "none",
+  "telluride/evrain": "none",
+  "telluride/evlife": "none",
+  "telluride/evbreakin": "none",
+  "telluride/evsmog": "none",
+  "telluride/evhome": "none",
+  "telluride/evplug": "none",
+  "telluride/evempty": "none",
+  "telluride/onepedal": "none",
+  "telluride/charging": "none",
+  "telluride/screen": "none",
+  "telluride/range": "none",
+  "telluride/hvinfo": "none",
+  "santafe/nostart": "mixed",
+  "santafe/jump": "steps",
+  "santafe/battlight": "mixed",
+  "santafe/mil": "mixed",
+  "santafe/oillight": "mixed",
+  "santafe/oilcheck": "common",
+  "santafe/overheat": "mixed",
+  "santafe/coolantlow": "common",
+  "santafe/tpms": "mixed",
+  "santafe/flat": "common",
+  "santafe/tread": "common",
+  "santafe/vibration": "mixed",
+  "santafe/pull": "general",
+  "santafe/brakenoise": "mixed",
+  "santafe/brakelight": "mixed",
+  "santafe/srs": "common",
+  "santafe/wipers": "steps",
+  "santafe/washer": "mixed",
+  "santafe/headlight": "mixed",
+  "santafe/taillight": "mixed",
+  "santafe/fuse": "common",
+  "santafe/key": "mixed",
+  "santafe/shift": "general",
+  "santafe/acwarm": "mixed",
+  "santafe/cabinfilter": "steps",
+  "santafe/foggy": "general",
+  "santafe/glare": "general",
+  "santafe/leaks": "mixed",
+  "santafe/enginenoise": "general",
+  "santafe/airfilter": "common",
+  "santafe/thirsty": "mixed",
+  "santafe/gascap": "common",
+  "santafe/hoodopen": "common",
+  "santafe/wrongfuel": "mixed",
+  "santafe/lockedin": "common",
+  "santafe/window": "mixed",
+  "santafe/doors": "general",
+  "santafe/heater": "general",
+  "santafe/drain": "general",
+  "santafe/weak": "general",
+  "santafe/gearbox": "mixed",
+  "santafe/slip": "mixed",
+  "santafe/chip": "common",
+  "santafe/wetfloor": "general",
+  "santafe/phone": "mixed",
+  "santafe/camera": "general",
+  "santafe/parkbrake": "mixed",
+  "santafe/nofuel": "common",
+  "santafe/bump": "general",
+  "santafe/alarm": "mixed",
+  "santafe/belt": "mixed",
+  "santafe/beltneck": "common",
+  "santafe/service": "common",
+  "santafe/wiperdead": "mixed",
+  "santafe/beep": "general",
+  "santafe/cruise": "mixed",
+  "santafe/assist": "general",
+  "santafe/mirror": "mixed",
+  "santafe/steering": "mixed",
+  "santafe/smell": "general",
+  "santafe/keyturn": "general",
+  "santafe/domelight": "general",
+  "santafe/alllights": "general",
+  "santafe/battclean": "common",
+  "santafe/brakerust": "common",
+  "santafe/garage": "general",
+  "santafe/mice": "common",
+  "santafe/paint": "common",
+  "santafe/startstop": "mixed",
+  "santafe/smog": "general",
+  "santafe/pumpclick": "general",
+  "santafe/wheellock": "common",
+  "santafe/gauges": "mixed",
+  "santafe/reardefrost": "mixed",
+  "santafe/seatheat": "mixed",
+  "santafe/squeak": "general",
+  "santafe/doorclose": "general",
+  "santafe/towcar": "common",
+  "santafe/windnoise": "general",
+  "santafe/remotestart": "mixed",
+  "santafe/hazards": "mixed",
+  "santafe/glovebox": "general",
+  "santafe/codes": "general",
+  "santafe/misfire": "common",
+  "santafe/lean": "common",
+  "santafe/rich": "common",
+  "santafe/catcode": "common",
+  "santafe/evap": "common",
+  "santafe/coldcode": "common",
+  "santafe/o2code": "common",
+  "santafe/camcode": "common",
+  "santafe/transcode": "common",
+  "santafe/quote": "common",
+  "santafe/due": "common",
+  "santafe/patch": "common",
+  "santafe/newtires": "common",
+  "santafe/sat": "common",
+  "santafe/usedcar": "common",
+  "santafe/recall": "common",
+  "santafe/catgone": "common",
+  "santafe/stall": "common",
+  "santafe/exhaustsmoke": "common",
+  "santafe/warmup": "common",
+  "santafe/floaty": "common",
+  "santafe/revgrind": "common",
+  "santafe/lens": "common",
+  "santafe/octane": "common",
+  "santafe/e15": "common",
+  "santafe/oilmuch": "common",
+  "santafe/turnnoise": "common",
+  "santafe/winter": "common",
+  "santafe/batage": "common",
+  "santafe/parkhit": "common",
+  "santafe/blownworth": "common",
+  "santafe/shieldrattle": "common",
+  "santafe/outwarranty": "common",
+  "santafe/snowstuck": "common",
+  "santafe/longpark": "common",
+  "santafe/oilwhich": "common",
+  "santafe/crash": "common",
+  "santafe/deer": "common",
+  "santafe/tiresize": "common",
+  "santafe/dealeronly": "common",
+  "santafe/lostkey": "common",
+  "santafe/childseat": "common",
+  "santafe/additive": "common",
+  "santafe/hail": "common",
+  "santafe/spillseat": "common",
+  "santafe/carbugs": "common",
+  "santafe/towedaway": "common",
+  "santafe/canttow": "common",
+  "santafe/roofmax": "common",
+  "santafe/rust": "common",
+  "santafe/washcar": "common",
+  "santafe/servicecontract": "common",
+  "santafe/wearlife": "common",
+  "santafe/watergas": "common",
+  "santafe/iceglass": "common",
+  "santafe/modes": "common",
+  "santafe/downhill": "common",
+  "santafe/rain": "common",
+  "santafe/sleepcar": "common",
+  "santafe/findshop": "common",
+  "santafe/cameback": "common",
+  "santafe/claim": "common",
+  "santafe/roadtrip": "common",
+  "santafe/wrongcool": "common",
+  "santafe/battswap": "common",
+  "santafe/lightgone": "common",
+  "santafe/drovebrake": "common",
+  "santafe/sap": "common",
+  "santafe/bumperoff": "common",
+  "santafe/oldcar": "common",
+  "santafe/donut": "common",
+  "santafe/seatstuck": "common",
+  "santafe/autohold": "common",
+  "santafe/rattle": "common",
+  "santafe/sellcar": "common",
+  "santafe/acshake": "common",
+  "santafe/startsort": "common",
+  "santafe/gpsmap": "common",
+  "santafe/smashed": "common",
+  "santafe/breakin": "common",
+  "santafe/dashcam": "common",
+  "santafe/savegas": "common",
+  "santafe/tint": "common",
+  "santafe/washbay": "common",
+  "santafe/highidle": "common",
+  "santafe/beamaim": "common",
+  "santafe/lugstuck": "common",
+  "santafe/curbrash": "common",
+  "santafe/pethair": "common",
+  "santafe/chains": "common",
+  "santafe/mirrorfell": "common",
+  "santafe/headliner": "common",
+  "santafe/totaled": "common",
+  "santafe/lampfog": "common",
+  "santafe/wheelbearing": "common",
+  "santafe/cvaxle": "common",
+  "santafe/headgasket": "common",
+  "santafe/drivebelt": "common",
+  "santafe/fuelpumpbad": "common",
+  "santafe/wipedata": "common",
+  "santafe/phonecharge": "common",
+  "santafe/radio": "common",
+  "santafe/recycle": "common",
+  "santafe/hotcabin": "common",
+  "santafe/drowsy": "common",
+  "santafe/plate": "common",
+  "santafe/leaseend": "common",
+  "santafe/dashsound": "common",
+  "santafe/diybrake": "common",
+  "santafe/diyoil": "common",
+  "santafe/nitrogen": "common",
+  "santafe/extinguisher": "common",
+  "santafe/laneoff": "common",
+  "santafe/isgoff": "common",
+  "santafe/shocks": "common",
+  "santafe/enginemount": "common",
+  "santafe/turbo": "common",
+  "santafe/diyplugs": "common",
+  "santafe/evlimit": "none",
+  "santafe/evrain": "none",
+  "santafe/evlife": "none",
+  "santafe/evbreakin": "none",
+  "santafe/evsmog": "none",
+  "santafe/evhome": "none",
+  "santafe/evplug": "none",
+  "santafe/evempty": "none",
+  "santafe/onepedal": "none",
+  "santafe/charging": "none",
+  "santafe/screen": "none",
+  "santafe/range": "none",
+  "santafe/hvinfo": "none",
   "gv70/nostart": "model",
   "gv70/jump": "steps",
   "gv70/battlight": "mixed",
@@ -8923,6 +10422,434 @@
   "outback/screen": "none",
   "outback/range": "none",
   "outback/hvinfo": "none",
+  "forester/nostart": "mixed",
+  "forester/jump": "steps",
+  "forester/battlight": "mixed",
+  "forester/mil": "mixed",
+  "forester/oillight": "mixed",
+  "forester/oilcheck": "common",
+  "forester/overheat": "mixed",
+  "forester/coolantlow": "common",
+  "forester/tpms": "model",
+  "forester/flat": "common",
+  "forester/tread": "common",
+  "forester/vibration": "mixed",
+  "forester/pull": "mixed",
+  "forester/brakenoise": "mixed",
+  "forester/brakelight": "mixed",
+  "forester/srs": "common",
+  "forester/wipers": "common",
+  "forester/washer": "mixed",
+  "forester/headlight": "mixed",
+  "forester/taillight": "mixed",
+  "forester/fuse": "common",
+  "forester/key": "mixed",
+  "forester/shift": "mixed",
+  "forester/acwarm": "mixed",
+  "forester/cabinfilter": "steps",
+  "forester/foggy": "general",
+  "forester/glare": "mixed",
+  "forester/leaks": "mixed",
+  "forester/enginenoise": "general",
+  "forester/airfilter": "common",
+  "forester/thirsty": "mixed",
+  "forester/gascap": "common",
+  "forester/hoodopen": "common",
+  "forester/wrongfuel": "mixed",
+  "forester/lockedin": "common",
+  "forester/window": "mixed",
+  "forester/doors": "general",
+  "forester/heater": "general",
+  "forester/drain": "mixed",
+  "forester/weak": "general",
+  "forester/gearbox": "mixed",
+  "forester/slip": "mixed",
+  "forester/chip": "common",
+  "forester/wetfloor": "general",
+  "forester/phone": "general",
+  "forester/camera": "general",
+  "forester/parkbrake": "mixed",
+  "forester/nofuel": "common",
+  "forester/bump": "general",
+  "forester/alarm": "mixed",
+  "forester/belt": "mixed",
+  "forester/beltneck": "common",
+  "forester/service": "common",
+  "forester/wiperdead": "mixed",
+  "forester/beep": "general",
+  "forester/cruise": "mixed",
+  "forester/assist": "general",
+  "forester/mirror": "mixed",
+  "forester/steering": "mixed",
+  "forester/smell": "general",
+  "forester/keyturn": "general",
+  "forester/domelight": "general",
+  "forester/alllights": "general",
+  "forester/battclean": "common",
+  "forester/brakerust": "common",
+  "forester/garage": "mixed",
+  "forester/mice": "common",
+  "forester/paint": "common",
+  "forester/startstop": "mixed",
+  "forester/smog": "mixed",
+  "forester/pumpclick": "general",
+  "forester/wheellock": "common",
+  "forester/gauges": "mixed",
+  "forester/reardefrost": "mixed",
+  "forester/seatheat": "mixed",
+  "forester/squeak": "general",
+  "forester/doorclose": "general",
+  "forester/towcar": "common",
+  "forester/windnoise": "general",
+  "forester/remotestart": "mixed",
+  "forester/hazards": "mixed",
+  "forester/glovebox": "general",
+  "forester/codes": "general",
+  "forester/misfire": "common",
+  "forester/lean": "common",
+  "forester/rich": "common",
+  "forester/catcode": "common",
+  "forester/evap": "common",
+  "forester/coldcode": "common",
+  "forester/o2code": "common",
+  "forester/camcode": "common",
+  "forester/transcode": "common",
+  "forester/quote": "common",
+  "forester/due": "common",
+  "forester/patch": "common",
+  "forester/newtires": "common",
+  "forester/sat": "common",
+  "forester/usedcar": "common",
+  "forester/recall": "common",
+  "forester/catgone": "common",
+  "forester/stall": "common",
+  "forester/exhaustsmoke": "common",
+  "forester/warmup": "common",
+  "forester/floaty": "common",
+  "forester/revgrind": "common",
+  "forester/lens": "common",
+  "forester/octane": "common",
+  "forester/e15": "common",
+  "forester/oilmuch": "common",
+  "forester/turnnoise": "common",
+  "forester/winter": "common",
+  "forester/batage": "common",
+  "forester/parkhit": "common",
+  "forester/blownworth": "common",
+  "forester/shieldrattle": "common",
+  "forester/outwarranty": "common",
+  "forester/snowstuck": "common",
+  "forester/longpark": "common",
+  "forester/oilwhich": "common",
+  "forester/crash": "common",
+  "forester/deer": "common",
+  "forester/tiresize": "common",
+  "forester/dealeronly": "common",
+  "forester/lostkey": "common",
+  "forester/childseat": "common",
+  "forester/additive": "common",
+  "forester/hail": "common",
+  "forester/spillseat": "common",
+  "forester/carbugs": "common",
+  "forester/towedaway": "common",
+  "forester/canttow": "common",
+  "forester/roofmax": "common",
+  "forester/rust": "common",
+  "forester/washcar": "common",
+  "forester/servicecontract": "common",
+  "forester/wearlife": "common",
+  "forester/watergas": "common",
+  "forester/iceglass": "common",
+  "forester/modes": "common",
+  "forester/downhill": "common",
+  "forester/rain": "common",
+  "forester/sleepcar": "common",
+  "forester/findshop": "common",
+  "forester/cameback": "common",
+  "forester/claim": "common",
+  "forester/roadtrip": "common",
+  "forester/wrongcool": "common",
+  "forester/battswap": "common",
+  "forester/lightgone": "common",
+  "forester/drovebrake": "common",
+  "forester/sap": "common",
+  "forester/bumperoff": "common",
+  "forester/oldcar": "common",
+  "forester/donut": "common",
+  "forester/seatstuck": "common",
+  "forester/autohold": "common",
+  "forester/rattle": "common",
+  "forester/sellcar": "common",
+  "forester/acshake": "common",
+  "forester/startsort": "common",
+  "forester/gpsmap": "common",
+  "forester/smashed": "common",
+  "forester/breakin": "common",
+  "forester/dashcam": "common",
+  "forester/savegas": "common",
+  "forester/tint": "common",
+  "forester/washbay": "common",
+  "forester/highidle": "common",
+  "forester/beamaim": "common",
+  "forester/lugstuck": "common",
+  "forester/curbrash": "common",
+  "forester/pethair": "common",
+  "forester/chains": "common",
+  "forester/mirrorfell": "common",
+  "forester/headliner": "common",
+  "forester/totaled": "common",
+  "forester/lampfog": "common",
+  "forester/wheelbearing": "common",
+  "forester/cvaxle": "common",
+  "forester/headgasket": "common",
+  "forester/drivebelt": "common",
+  "forester/fuelpumpbad": "common",
+  "forester/wipedata": "common",
+  "forester/phonecharge": "common",
+  "forester/radio": "common",
+  "forester/recycle": "common",
+  "forester/hotcabin": "common",
+  "forester/drowsy": "common",
+  "forester/plate": "common",
+  "forester/leaseend": "common",
+  "forester/dashsound": "common",
+  "forester/diybrake": "common",
+  "forester/diyoil": "common",
+  "forester/nitrogen": "common",
+  "forester/extinguisher": "common",
+  "forester/laneoff": "common",
+  "forester/isgoff": "common",
+  "forester/shocks": "common",
+  "forester/enginemount": "common",
+  "forester/turbo": "common",
+  "forester/diyplugs": "common",
+  "forester/evlimit": "none",
+  "forester/evrain": "none",
+  "forester/evlife": "none",
+  "forester/evbreakin": "none",
+  "forester/evsmog": "none",
+  "forester/evhome": "none",
+  "forester/evplug": "none",
+  "forester/evempty": "none",
+  "forester/onepedal": "none",
+  "forester/charging": "none",
+  "forester/screen": "none",
+  "forester/range": "none",
+  "forester/hvinfo": "none",
+  "crosstrek/nostart": "mixed",
+  "crosstrek/jump": "steps",
+  "crosstrek/battlight": "general",
+  "crosstrek/mil": "mixed",
+  "crosstrek/oillight": "mixed",
+  "crosstrek/oilcheck": "common",
+  "crosstrek/overheat": "mixed",
+  "crosstrek/coolantlow": "common",
+  "crosstrek/tpms": "model",
+  "crosstrek/flat": "common",
+  "crosstrek/tread": "common",
+  "crosstrek/vibration": "mixed",
+  "crosstrek/pull": "mixed",
+  "crosstrek/brakenoise": "mixed",
+  "crosstrek/brakelight": "mixed",
+  "crosstrek/srs": "common",
+  "crosstrek/wipers": "steps",
+  "crosstrek/washer": "mixed",
+  "crosstrek/headlight": "mixed",
+  "crosstrek/taillight": "mixed",
+  "crosstrek/fuse": "common",
+  "crosstrek/key": "mixed",
+  "crosstrek/shift": "mixed",
+  "crosstrek/acwarm": "mixed",
+  "crosstrek/cabinfilter": "steps",
+  "crosstrek/foggy": "general",
+  "crosstrek/glare": "general",
+  "crosstrek/leaks": "mixed",
+  "crosstrek/enginenoise": "general",
+  "crosstrek/airfilter": "common",
+  "crosstrek/thirsty": "mixed",
+  "crosstrek/gascap": "common",
+  "crosstrek/hoodopen": "common",
+  "crosstrek/wrongfuel": "general",
+  "crosstrek/lockedin": "common",
+  "crosstrek/window": "mixed",
+  "crosstrek/doors": "general",
+  "crosstrek/heater": "general",
+  "crosstrek/drain": "general",
+  "crosstrek/weak": "general",
+  "crosstrek/gearbox": "general",
+  "crosstrek/slip": "mixed",
+  "crosstrek/chip": "common",
+  "crosstrek/wetfloor": "general",
+  "crosstrek/phone": "general",
+  "crosstrek/camera": "general",
+  "crosstrek/parkbrake": "mixed",
+  "crosstrek/nofuel": "common",
+  "crosstrek/bump": "general",
+  "crosstrek/alarm": "mixed",
+  "crosstrek/belt": "general",
+  "crosstrek/beltneck": "common",
+  "crosstrek/service": "common",
+  "crosstrek/wiperdead": "mixed",
+  "crosstrek/beep": "general",
+  "crosstrek/cruise": "mixed",
+  "crosstrek/assist": "general",
+  "crosstrek/mirror": "mixed",
+  "crosstrek/steering": "mixed",
+  "crosstrek/smell": "general",
+  "crosstrek/keyturn": "general",
+  "crosstrek/domelight": "general",
+  "crosstrek/alllights": "general",
+  "crosstrek/battclean": "common",
+  "crosstrek/brakerust": "common",
+  "crosstrek/garage": "general",
+  "crosstrek/mice": "common",
+  "crosstrek/paint": "common",
+  "crosstrek/startstop": "mixed",
+  "crosstrek/smog": "general",
+  "crosstrek/pumpclick": "general",
+  "crosstrek/wheellock": "common",
+  "crosstrek/gauges": "mixed",
+  "crosstrek/reardefrost": "mixed",
+  "crosstrek/seatheat": "mixed",
+  "crosstrek/squeak": "general",
+  "crosstrek/doorclose": "general",
+  "crosstrek/towcar": "common",
+  "crosstrek/windnoise": "general",
+  "crosstrek/remotestart": "mixed",
+  "crosstrek/hazards": "mixed",
+  "crosstrek/glovebox": "general",
+  "crosstrek/codes": "general",
+  "crosstrek/misfire": "common",
+  "crosstrek/lean": "common",
+  "crosstrek/rich": "common",
+  "crosstrek/catcode": "common",
+  "crosstrek/evap": "common",
+  "crosstrek/coldcode": "common",
+  "crosstrek/o2code": "common",
+  "crosstrek/camcode": "common",
+  "crosstrek/transcode": "common",
+  "crosstrek/quote": "common",
+  "crosstrek/due": "common",
+  "crosstrek/patch": "common",
+  "crosstrek/newtires": "common",
+  "crosstrek/sat": "common",
+  "crosstrek/usedcar": "common",
+  "crosstrek/recall": "common",
+  "crosstrek/catgone": "common",
+  "crosstrek/stall": "common",
+  "crosstrek/exhaustsmoke": "common",
+  "crosstrek/warmup": "common",
+  "crosstrek/floaty": "common",
+  "crosstrek/revgrind": "common",
+  "crosstrek/lens": "common",
+  "crosstrek/octane": "common",
+  "crosstrek/e15": "common",
+  "crosstrek/oilmuch": "common",
+  "crosstrek/turnnoise": "common",
+  "crosstrek/winter": "common",
+  "crosstrek/batage": "common",
+  "crosstrek/parkhit": "common",
+  "crosstrek/blownworth": "common",
+  "crosstrek/shieldrattle": "common",
+  "crosstrek/outwarranty": "common",
+  "crosstrek/snowstuck": "common",
+  "crosstrek/longpark": "common",
+  "crosstrek/oilwhich": "common",
+  "crosstrek/crash": "common",
+  "crosstrek/deer": "common",
+  "crosstrek/tiresize": "common",
+  "crosstrek/dealeronly": "common",
+  "crosstrek/lostkey": "common",
+  "crosstrek/childseat": "common",
+  "crosstrek/additive": "common",
+  "crosstrek/hail": "common",
+  "crosstrek/spillseat": "common",
+  "crosstrek/carbugs": "common",
+  "crosstrek/towedaway": "common",
+  "crosstrek/canttow": "common",
+  "crosstrek/roofmax": "common",
+  "crosstrek/rust": "common",
+  "crosstrek/washcar": "common",
+  "crosstrek/servicecontract": "common",
+  "crosstrek/wearlife": "common",
+  "crosstrek/watergas": "common",
+  "crosstrek/iceglass": "common",
+  "crosstrek/modes": "common",
+  "crosstrek/downhill": "common",
+  "crosstrek/rain": "common",
+  "crosstrek/sleepcar": "common",
+  "crosstrek/findshop": "common",
+  "crosstrek/cameback": "common",
+  "crosstrek/claim": "common",
+  "crosstrek/roadtrip": "common",
+  "crosstrek/wrongcool": "common",
+  "crosstrek/battswap": "common",
+  "crosstrek/lightgone": "common",
+  "crosstrek/drovebrake": "common",
+  "crosstrek/sap": "common",
+  "crosstrek/bumperoff": "common",
+  "crosstrek/oldcar": "common",
+  "crosstrek/donut": "common",
+  "crosstrek/seatstuck": "common",
+  "crosstrek/autohold": "common",
+  "crosstrek/rattle": "common",
+  "crosstrek/sellcar": "common",
+  "crosstrek/acshake": "common",
+  "crosstrek/startsort": "common",
+  "crosstrek/gpsmap": "common",
+  "crosstrek/smashed": "common",
+  "crosstrek/breakin": "common",
+  "crosstrek/dashcam": "common",
+  "crosstrek/savegas": "common",
+  "crosstrek/tint": "common",
+  "crosstrek/washbay": "common",
+  "crosstrek/highidle": "common",
+  "crosstrek/beamaim": "common",
+  "crosstrek/lugstuck": "common",
+  "crosstrek/curbrash": "common",
+  "crosstrek/pethair": "common",
+  "crosstrek/chains": "common",
+  "crosstrek/mirrorfell": "common",
+  "crosstrek/headliner": "common",
+  "crosstrek/totaled": "common",
+  "crosstrek/lampfog": "common",
+  "crosstrek/wheelbearing": "common",
+  "crosstrek/cvaxle": "common",
+  "crosstrek/headgasket": "common",
+  "crosstrek/drivebelt": "common",
+  "crosstrek/fuelpumpbad": "common",
+  "crosstrek/wipedata": "common",
+  "crosstrek/phonecharge": "common",
+  "crosstrek/radio": "common",
+  "crosstrek/recycle": "common",
+  "crosstrek/hotcabin": "common",
+  "crosstrek/drowsy": "common",
+  "crosstrek/plate": "common",
+  "crosstrek/leaseend": "common",
+  "crosstrek/dashsound": "common",
+  "crosstrek/diybrake": "common",
+  "crosstrek/diyoil": "common",
+  "crosstrek/nitrogen": "common",
+  "crosstrek/extinguisher": "common",
+  "crosstrek/laneoff": "common",
+  "crosstrek/isgoff": "common",
+  "crosstrek/shocks": "common",
+  "crosstrek/enginemount": "common",
+  "crosstrek/turbo": "common",
+  "crosstrek/diyplugs": "common",
+  "crosstrek/evlimit": "none",
+  "crosstrek/evrain": "none",
+  "crosstrek/evlife": "none",
+  "crosstrek/evbreakin": "none",
+  "crosstrek/evsmog": "none",
+  "crosstrek/evhome": "none",
+  "crosstrek/evplug": "none",
+  "crosstrek/evempty": "none",
+  "crosstrek/onepedal": "none",
+  "crosstrek/charging": "none",
+  "crosstrek/screen": "none",
+  "crosstrek/range": "none",
+  "crosstrek/hvinfo": "none",
   "glc/nostart": "mixed",
   "glc/jump": "steps",
   "glc/battlight": "general",
@@ -9351,6 +11278,648 @@
   "x3/screen": "none",
   "x3/range": "none",
   "x3/hvinfo": "none",
+  "bmw3/nostart": "mixed",
+  "bmw3/jump": "steps",
+  "bmw3/battlight": "general",
+  "bmw3/mil": "mixed",
+  "bmw3/oillight": "general",
+  "bmw3/oilcheck": "steps",
+  "bmw3/overheat": "mixed",
+  "bmw3/coolantlow": "steps",
+  "bmw3/tpms": "mixed",
+  "bmw3/flat": "steps",
+  "bmw3/tread": "common",
+  "bmw3/vibration": "mixed",
+  "bmw3/pull": "mixed",
+  "bmw3/brakenoise": "general",
+  "bmw3/brakelight": "mixed",
+  "bmw3/srs": "common",
+  "bmw3/wipers": "common",
+  "bmw3/washer": "general",
+  "bmw3/headlight": "general",
+  "bmw3/taillight": "general",
+  "bmw3/fuse": "common",
+  "bmw3/key": "mixed",
+  "bmw3/shift": "general",
+  "bmw3/acwarm": "mixed",
+  "bmw3/cabinfilter": "common",
+  "bmw3/foggy": "general",
+  "bmw3/glare": "general",
+  "bmw3/leaks": "mixed",
+  "bmw3/enginenoise": "general",
+  "bmw3/airfilter": "common",
+  "bmw3/thirsty": "mixed",
+  "bmw3/gascap": "common",
+  "bmw3/hoodopen": "common",
+  "bmw3/wrongfuel": "general",
+  "bmw3/lockedin": "common",
+  "bmw3/window": "general",
+  "bmw3/doors": "general",
+  "bmw3/heater": "general",
+  "bmw3/drain": "general",
+  "bmw3/weak": "general",
+  "bmw3/gearbox": "general",
+  "bmw3/slip": "general",
+  "bmw3/chip": "common",
+  "bmw3/wetfloor": "general",
+  "bmw3/phone": "general",
+  "bmw3/camera": "general",
+  "bmw3/parkbrake": "mixed",
+  "bmw3/nofuel": "common",
+  "bmw3/bump": "general",
+  "bmw3/alarm": "general",
+  "bmw3/belt": "general",
+  "bmw3/beltneck": "common",
+  "bmw3/service": "common",
+  "bmw3/wiperdead": "general",
+  "bmw3/beep": "general",
+  "bmw3/cruise": "general",
+  "bmw3/assist": "general",
+  "bmw3/mirror": "general",
+  "bmw3/steering": "general",
+  "bmw3/smell": "general",
+  "bmw3/keyturn": "general",
+  "bmw3/domelight": "general",
+  "bmw3/alllights": "general",
+  "bmw3/battclean": "common",
+  "bmw3/brakerust": "common",
+  "bmw3/garage": "general",
+  "bmw3/mice": "common",
+  "bmw3/paint": "common",
+  "bmw3/startstop": "general",
+  "bmw3/smog": "general",
+  "bmw3/pumpclick": "general",
+  "bmw3/wheellock": "common",
+  "bmw3/gauges": "general",
+  "bmw3/reardefrost": "general",
+  "bmw3/seatheat": "general",
+  "bmw3/squeak": "general",
+  "bmw3/doorclose": "general",
+  "bmw3/towcar": "common",
+  "bmw3/windnoise": "general",
+  "bmw3/remotestart": "general",
+  "bmw3/hazards": "general",
+  "bmw3/glovebox": "general",
+  "bmw3/codes": "general",
+  "bmw3/misfire": "common",
+  "bmw3/lean": "common",
+  "bmw3/rich": "common",
+  "bmw3/catcode": "common",
+  "bmw3/evap": "common",
+  "bmw3/coldcode": "common",
+  "bmw3/o2code": "common",
+  "bmw3/camcode": "common",
+  "bmw3/transcode": "common",
+  "bmw3/quote": "common",
+  "bmw3/due": "common",
+  "bmw3/patch": "common",
+  "bmw3/newtires": "common",
+  "bmw3/sat": "common",
+  "bmw3/usedcar": "common",
+  "bmw3/recall": "common",
+  "bmw3/catgone": "common",
+  "bmw3/stall": "common",
+  "bmw3/exhaustsmoke": "common",
+  "bmw3/warmup": "common",
+  "bmw3/floaty": "common",
+  "bmw3/revgrind": "common",
+  "bmw3/lens": "common",
+  "bmw3/octane": "common",
+  "bmw3/e15": "common",
+  "bmw3/oilmuch": "common",
+  "bmw3/turnnoise": "common",
+  "bmw3/winter": "common",
+  "bmw3/batage": "common",
+  "bmw3/parkhit": "common",
+  "bmw3/blownworth": "common",
+  "bmw3/shieldrattle": "common",
+  "bmw3/outwarranty": "common",
+  "bmw3/snowstuck": "common",
+  "bmw3/longpark": "common",
+  "bmw3/oilwhich": "common",
+  "bmw3/crash": "common",
+  "bmw3/deer": "common",
+  "bmw3/tiresize": "common",
+  "bmw3/dealeronly": "common",
+  "bmw3/lostkey": "common",
+  "bmw3/childseat": "common",
+  "bmw3/additive": "common",
+  "bmw3/hail": "common",
+  "bmw3/spillseat": "common",
+  "bmw3/carbugs": "common",
+  "bmw3/towedaway": "common",
+  "bmw3/canttow": "common",
+  "bmw3/roofmax": "common",
+  "bmw3/rust": "common",
+  "bmw3/washcar": "common",
+  "bmw3/servicecontract": "common",
+  "bmw3/wearlife": "common",
+  "bmw3/watergas": "common",
+  "bmw3/iceglass": "common",
+  "bmw3/modes": "common",
+  "bmw3/downhill": "common",
+  "bmw3/rain": "common",
+  "bmw3/sleepcar": "common",
+  "bmw3/findshop": "common",
+  "bmw3/cameback": "common",
+  "bmw3/claim": "common",
+  "bmw3/roadtrip": "common",
+  "bmw3/wrongcool": "common",
+  "bmw3/battswap": "common",
+  "bmw3/lightgone": "common",
+  "bmw3/drovebrake": "common",
+  "bmw3/sap": "common",
+  "bmw3/bumperoff": "common",
+  "bmw3/oldcar": "common",
+  "bmw3/donut": "common",
+  "bmw3/seatstuck": "common",
+  "bmw3/autohold": "common",
+  "bmw3/rattle": "common",
+  "bmw3/sellcar": "common",
+  "bmw3/acshake": "common",
+  "bmw3/startsort": "common",
+  "bmw3/gpsmap": "common",
+  "bmw3/smashed": "common",
+  "bmw3/breakin": "common",
+  "bmw3/dashcam": "common",
+  "bmw3/savegas": "common",
+  "bmw3/tint": "common",
+  "bmw3/washbay": "common",
+  "bmw3/highidle": "common",
+  "bmw3/beamaim": "common",
+  "bmw3/lugstuck": "common",
+  "bmw3/curbrash": "common",
+  "bmw3/pethair": "common",
+  "bmw3/chains": "common",
+  "bmw3/mirrorfell": "common",
+  "bmw3/headliner": "common",
+  "bmw3/totaled": "common",
+  "bmw3/lampfog": "common",
+  "bmw3/wheelbearing": "common",
+  "bmw3/cvaxle": "common",
+  "bmw3/headgasket": "common",
+  "bmw3/drivebelt": "common",
+  "bmw3/fuelpumpbad": "common",
+  "bmw3/wipedata": "common",
+  "bmw3/phonecharge": "common",
+  "bmw3/radio": "common",
+  "bmw3/recycle": "common",
+  "bmw3/hotcabin": "common",
+  "bmw3/drowsy": "common",
+  "bmw3/plate": "common",
+  "bmw3/leaseend": "common",
+  "bmw3/dashsound": "common",
+  "bmw3/diybrake": "common",
+  "bmw3/diyoil": "common",
+  "bmw3/nitrogen": "common",
+  "bmw3/extinguisher": "common",
+  "bmw3/laneoff": "common",
+  "bmw3/isgoff": "common",
+  "bmw3/shocks": "common",
+  "bmw3/enginemount": "common",
+  "bmw3/turbo": "common",
+  "bmw3/diyplugs": "common",
+  "bmw3/evlimit": "none",
+  "bmw3/evrain": "none",
+  "bmw3/evlife": "none",
+  "bmw3/evbreakin": "none",
+  "bmw3/evsmog": "none",
+  "bmw3/evhome": "none",
+  "bmw3/evplug": "none",
+  "bmw3/evempty": "none",
+  "bmw3/onepedal": "none",
+  "bmw3/charging": "none",
+  "bmw3/screen": "none",
+  "bmw3/range": "none",
+  "bmw3/hvinfo": "none",
+  "x5/nostart": "mixed",
+  "x5/jump": "steps",
+  "x5/battlight": "general",
+  "x5/mil": "mixed",
+  "x5/oillight": "general",
+  "x5/oilcheck": "steps",
+  "x5/overheat": "mixed",
+  "x5/coolantlow": "steps",
+  "x5/tpms": "mixed",
+  "x5/flat": "steps",
+  "x5/tread": "common",
+  "x5/vibration": "general",
+  "x5/pull": "general",
+  "x5/brakenoise": "general",
+  "x5/brakelight": "mixed",
+  "x5/srs": "common",
+  "x5/wipers": "common",
+  "x5/washer": "general",
+  "x5/headlight": "general",
+  "x5/taillight": "general",
+  "x5/fuse": "common",
+  "x5/key": "mixed",
+  "x5/shift": "general",
+  "x5/acwarm": "mixed",
+  "x5/cabinfilter": "common",
+  "x5/foggy": "general",
+  "x5/glare": "general",
+  "x5/leaks": "mixed",
+  "x5/enginenoise": "general",
+  "x5/airfilter": "common",
+  "x5/thirsty": "mixed",
+  "x5/gascap": "common",
+  "x5/hoodopen": "common",
+  "x5/wrongfuel": "general",
+  "x5/lockedin": "common",
+  "x5/window": "general",
+  "x5/doors": "general",
+  "x5/heater": "general",
+  "x5/drain": "general",
+  "x5/weak": "general",
+  "x5/gearbox": "general",
+  "x5/slip": "general",
+  "x5/chip": "common",
+  "x5/wetfloor": "general",
+  "x5/phone": "general",
+  "x5/camera": "general",
+  "x5/parkbrake": "general",
+  "x5/nofuel": "common",
+  "x5/bump": "general",
+  "x5/alarm": "general",
+  "x5/belt": "general",
+  "x5/beltneck": "common",
+  "x5/service": "common",
+  "x5/wiperdead": "general",
+  "x5/beep": "general",
+  "x5/cruise": "general",
+  "x5/assist": "general",
+  "x5/mirror": "general",
+  "x5/steering": "general",
+  "x5/smell": "general",
+  "x5/keyturn": "general",
+  "x5/domelight": "general",
+  "x5/alllights": "general",
+  "x5/battclean": "common",
+  "x5/brakerust": "common",
+  "x5/garage": "general",
+  "x5/mice": "common",
+  "x5/paint": "common",
+  "x5/startstop": "general",
+  "x5/smog": "general",
+  "x5/pumpclick": "general",
+  "x5/wheellock": "common",
+  "x5/gauges": "general",
+  "x5/reardefrost": "general",
+  "x5/seatheat": "general",
+  "x5/squeak": "general",
+  "x5/doorclose": "general",
+  "x5/towcar": "common",
+  "x5/windnoise": "general",
+  "x5/remotestart": "general",
+  "x5/hazards": "general",
+  "x5/glovebox": "general",
+  "x5/codes": "general",
+  "x5/misfire": "common",
+  "x5/lean": "common",
+  "x5/rich": "common",
+  "x5/catcode": "common",
+  "x5/evap": "common",
+  "x5/coldcode": "common",
+  "x5/o2code": "common",
+  "x5/camcode": "common",
+  "x5/transcode": "common",
+  "x5/quote": "common",
+  "x5/due": "common",
+  "x5/patch": "common",
+  "x5/newtires": "common",
+  "x5/sat": "common",
+  "x5/usedcar": "common",
+  "x5/recall": "common",
+  "x5/catgone": "common",
+  "x5/stall": "common",
+  "x5/exhaustsmoke": "common",
+  "x5/warmup": "common",
+  "x5/floaty": "common",
+  "x5/revgrind": "common",
+  "x5/lens": "common",
+  "x5/octane": "common",
+  "x5/e15": "common",
+  "x5/oilmuch": "common",
+  "x5/turnnoise": "common",
+  "x5/winter": "common",
+  "x5/batage": "common",
+  "x5/parkhit": "common",
+  "x5/blownworth": "common",
+  "x5/shieldrattle": "common",
+  "x5/outwarranty": "common",
+  "x5/snowstuck": "common",
+  "x5/longpark": "common",
+  "x5/oilwhich": "common",
+  "x5/crash": "common",
+  "x5/deer": "common",
+  "x5/tiresize": "common",
+  "x5/dealeronly": "common",
+  "x5/lostkey": "common",
+  "x5/childseat": "common",
+  "x5/additive": "common",
+  "x5/hail": "common",
+  "x5/spillseat": "common",
+  "x5/carbugs": "common",
+  "x5/towedaway": "common",
+  "x5/canttow": "common",
+  "x5/roofmax": "common",
+  "x5/rust": "common",
+  "x5/washcar": "common",
+  "x5/servicecontract": "common",
+  "x5/wearlife": "common",
+  "x5/watergas": "common",
+  "x5/iceglass": "common",
+  "x5/modes": "common",
+  "x5/downhill": "common",
+  "x5/rain": "common",
+  "x5/sleepcar": "common",
+  "x5/findshop": "common",
+  "x5/cameback": "common",
+  "x5/claim": "common",
+  "x5/roadtrip": "common",
+  "x5/wrongcool": "common",
+  "x5/battswap": "common",
+  "x5/lightgone": "common",
+  "x5/drovebrake": "common",
+  "x5/sap": "common",
+  "x5/bumperoff": "common",
+  "x5/oldcar": "common",
+  "x5/donut": "common",
+  "x5/seatstuck": "common",
+  "x5/autohold": "common",
+  "x5/rattle": "common",
+  "x5/sellcar": "common",
+  "x5/acshake": "common",
+  "x5/startsort": "common",
+  "x5/gpsmap": "common",
+  "x5/smashed": "common",
+  "x5/breakin": "common",
+  "x5/dashcam": "common",
+  "x5/savegas": "common",
+  "x5/tint": "common",
+  "x5/washbay": "common",
+  "x5/highidle": "common",
+  "x5/beamaim": "common",
+  "x5/lugstuck": "common",
+  "x5/curbrash": "common",
+  "x5/pethair": "common",
+  "x5/chains": "common",
+  "x5/mirrorfell": "common",
+  "x5/headliner": "common",
+  "x5/totaled": "common",
+  "x5/lampfog": "common",
+  "x5/wheelbearing": "common",
+  "x5/cvaxle": "common",
+  "x5/headgasket": "common",
+  "x5/drivebelt": "common",
+  "x5/fuelpumpbad": "common",
+  "x5/wipedata": "common",
+  "x5/phonecharge": "common",
+  "x5/radio": "common",
+  "x5/recycle": "common",
+  "x5/hotcabin": "common",
+  "x5/drowsy": "common",
+  "x5/plate": "common",
+  "x5/leaseend": "common",
+  "x5/dashsound": "common",
+  "x5/diybrake": "common",
+  "x5/diyoil": "common",
+  "x5/nitrogen": "common",
+  "x5/extinguisher": "common",
+  "x5/laneoff": "common",
+  "x5/isgoff": "common",
+  "x5/shocks": "common",
+  "x5/enginemount": "common",
+  "x5/turbo": "common",
+  "x5/diyplugs": "common",
+  "x5/evlimit": "none",
+  "x5/evrain": "none",
+  "x5/evlife": "none",
+  "x5/evbreakin": "none",
+  "x5/evsmog": "none",
+  "x5/evhome": "none",
+  "x5/evplug": "none",
+  "x5/evempty": "none",
+  "x5/onepedal": "none",
+  "x5/charging": "none",
+  "x5/screen": "none",
+  "x5/range": "none",
+  "x5/hvinfo": "none",
+  "x1/nostart": "mixed",
+  "x1/jump": "steps",
+  "x1/battlight": "general",
+  "x1/mil": "mixed",
+  "x1/oillight": "general",
+  "x1/oilcheck": "steps",
+  "x1/overheat": "mixed",
+  "x1/coolantlow": "steps",
+  "x1/tpms": "mixed",
+  "x1/flat": "steps",
+  "x1/tread": "common",
+  "x1/vibration": "mixed",
+  "x1/pull": "mixed",
+  "x1/brakenoise": "general",
+  "x1/brakelight": "mixed",
+  "x1/srs": "common",
+  "x1/wipers": "common",
+  "x1/washer": "general",
+  "x1/headlight": "general",
+  "x1/taillight": "general",
+  "x1/fuse": "common",
+  "x1/key": "mixed",
+  "x1/shift": "general",
+  "x1/acwarm": "general",
+  "x1/cabinfilter": "common",
+  "x1/foggy": "general",
+  "x1/glare": "general",
+  "x1/leaks": "mixed",
+  "x1/enginenoise": "general",
+  "x1/airfilter": "common",
+  "x1/thirsty": "mixed",
+  "x1/gascap": "common",
+  "x1/hoodopen": "common",
+  "x1/wrongfuel": "general",
+  "x1/lockedin": "common",
+  "x1/window": "general",
+  "x1/doors": "general",
+  "x1/heater": "general",
+  "x1/drain": "general",
+  "x1/weak": "general",
+  "x1/gearbox": "general",
+  "x1/slip": "general",
+  "x1/chip": "common",
+  "x1/wetfloor": "general",
+  "x1/phone": "general",
+  "x1/camera": "general",
+  "x1/parkbrake": "general",
+  "x1/nofuel": "common",
+  "x1/bump": "general",
+  "x1/alarm": "general",
+  "x1/belt": "general",
+  "x1/beltneck": "common",
+  "x1/service": "common",
+  "x1/wiperdead": "general",
+  "x1/beep": "general",
+  "x1/cruise": "general",
+  "x1/assist": "general",
+  "x1/mirror": "general",
+  "x1/steering": "general",
+  "x1/smell": "general",
+  "x1/keyturn": "general",
+  "x1/domelight": "general",
+  "x1/alllights": "general",
+  "x1/battclean": "common",
+  "x1/brakerust": "common",
+  "x1/garage": "general",
+  "x1/mice": "common",
+  "x1/paint": "common",
+  "x1/startstop": "general",
+  "x1/smog": "general",
+  "x1/pumpclick": "general",
+  "x1/wheellock": "common",
+  "x1/gauges": "general",
+  "x1/reardefrost": "general",
+  "x1/seatheat": "general",
+  "x1/squeak": "general",
+  "x1/doorclose": "general",
+  "x1/towcar": "common",
+  "x1/windnoise": "general",
+  "x1/remotestart": "general",
+  "x1/hazards": "general",
+  "x1/glovebox": "general",
+  "x1/codes": "general",
+  "x1/misfire": "common",
+  "x1/lean": "common",
+  "x1/rich": "common",
+  "x1/catcode": "common",
+  "x1/evap": "common",
+  "x1/coldcode": "common",
+  "x1/o2code": "common",
+  "x1/camcode": "common",
+  "x1/transcode": "common",
+  "x1/quote": "common",
+  "x1/due": "common",
+  "x1/patch": "common",
+  "x1/newtires": "common",
+  "x1/sat": "common",
+  "x1/usedcar": "common",
+  "x1/recall": "common",
+  "x1/catgone": "common",
+  "x1/stall": "common",
+  "x1/exhaustsmoke": "common",
+  "x1/warmup": "common",
+  "x1/floaty": "common",
+  "x1/revgrind": "common",
+  "x1/lens": "common",
+  "x1/octane": "common",
+  "x1/e15": "common",
+  "x1/oilmuch": "common",
+  "x1/turnnoise": "common",
+  "x1/winter": "common",
+  "x1/batage": "common",
+  "x1/parkhit": "common",
+  "x1/blownworth": "common",
+  "x1/shieldrattle": "common",
+  "x1/outwarranty": "common",
+  "x1/snowstuck": "common",
+  "x1/longpark": "common",
+  "x1/oilwhich": "common",
+  "x1/crash": "common",
+  "x1/deer": "common",
+  "x1/tiresize": "common",
+  "x1/dealeronly": "common",
+  "x1/lostkey": "common",
+  "x1/childseat": "common",
+  "x1/additive": "common",
+  "x1/hail": "common",
+  "x1/spillseat": "common",
+  "x1/carbugs": "common",
+  "x1/towedaway": "common",
+  "x1/canttow": "common",
+  "x1/roofmax": "common",
+  "x1/rust": "common",
+  "x1/washcar": "common",
+  "x1/servicecontract": "common",
+  "x1/wearlife": "common",
+  "x1/watergas": "common",
+  "x1/iceglass": "common",
+  "x1/modes": "common",
+  "x1/downhill": "common",
+  "x1/rain": "common",
+  "x1/sleepcar": "common",
+  "x1/findshop": "common",
+  "x1/cameback": "common",
+  "x1/claim": "common",
+  "x1/roadtrip": "common",
+  "x1/wrongcool": "common",
+  "x1/battswap": "common",
+  "x1/lightgone": "common",
+  "x1/drovebrake": "common",
+  "x1/sap": "common",
+  "x1/bumperoff": "common",
+  "x1/oldcar": "common",
+  "x1/donut": "common",
+  "x1/seatstuck": "common",
+  "x1/autohold": "common",
+  "x1/rattle": "common",
+  "x1/sellcar": "common",
+  "x1/acshake": "common",
+  "x1/startsort": "common",
+  "x1/gpsmap": "common",
+  "x1/smashed": "common",
+  "x1/breakin": "common",
+  "x1/dashcam": "common",
+  "x1/savegas": "common",
+  "x1/tint": "common",
+  "x1/washbay": "common",
+  "x1/highidle": "common",
+  "x1/beamaim": "common",
+  "x1/lugstuck": "common",
+  "x1/curbrash": "common",
+  "x1/pethair": "common",
+  "x1/chains": "common",
+  "x1/mirrorfell": "common",
+  "x1/headliner": "common",
+  "x1/totaled": "common",
+  "x1/lampfog": "common",
+  "x1/wheelbearing": "common",
+  "x1/cvaxle": "common",
+  "x1/headgasket": "common",
+  "x1/drivebelt": "common",
+  "x1/fuelpumpbad": "common",
+  "x1/wipedata": "common",
+  "x1/phonecharge": "common",
+  "x1/radio": "common",
+  "x1/recycle": "common",
+  "x1/hotcabin": "common",
+  "x1/drowsy": "common",
+  "x1/plate": "common",
+  "x1/leaseend": "common",
+  "x1/dashsound": "common",
+  "x1/diybrake": "common",
+  "x1/diyoil": "common",
+  "x1/nitrogen": "common",
+  "x1/extinguisher": "common",
+  "x1/laneoff": "common",
+  "x1/isgoff": "common",
+  "x1/shocks": "common",
+  "x1/enginemount": "common",
+  "x1/turbo": "common",
+  "x1/diyplugs": "common",
+  "x1/evlimit": "none",
+  "x1/evrain": "none",
+  "x1/evlife": "none",
+  "x1/evbreakin": "none",
+  "x1/evsmog": "none",
+  "x1/evhome": "none",
+  "x1/evplug": "none",
+  "x1/evempty": "none",
+  "x1/onepedal": "none",
+  "x1/charging": "none",
+  "x1/screen": "none",
+  "x1/range": "none",
+  "x1/hvinfo": "none",
   "countryman/nostart": "mixed",
   "countryman/jump": "steps",
   "countryman/battlight": "general",
@@ -12560,7 +15129,75 @@
   "crvh/charging": "none",
   "crvh/screen": "none",
   "crvh/range": "none",
-  "crvh/hvinfo": "steps"
+  "crvh/hvinfo": "steps",
+  "a1mini/nostick": "model",
+  "a1mini/squish": "model",
+  "a1mini/noflow3d": "model",
+  "a1mini/stringing": "model",
+  "a1mini/blob": "model",
+  "a1mini/layershift": "mixed",
+  "a1mini/warp": "model",
+  "a1mini/gaps": "model",
+  "a1mini/homing": "model",
+  "a1mini/noheat3d": "model",
+  "a1mini/nopower3d": "general",
+  "a1mini/offline": "mixed",
+  "a1mini/wash3d": "steps",
+  "a1mini/dry3d": "steps",
+  "a1mini/codes3d": "steps",
+  "a1mini/recall3d": "steps",
+  "a1mini/care3d": "none",
+  "a1/nostick": "model",
+  "a1/squish": "model",
+  "a1/noflow3d": "model",
+  "a1/stringing": "model",
+  "a1/blob": "model",
+  "a1/layershift": "model",
+  "a1/warp": "model",
+  "a1/gaps": "model",
+  "a1/homing": "model",
+  "a1/noheat3d": "mixed",
+  "a1/nopower3d": "model",
+  "a1/offline": "mixed",
+  "a1/wash3d": "steps",
+  "a1/dry3d": "steps",
+  "a1/codes3d": "steps",
+  "a1/recall3d": "steps",
+  "a1/care3d": "steps",
+  "p1s/nostick": "mixed",
+  "p1s/squish": "mixed",
+  "p1s/noflow3d": "general",
+  "p1s/stringing": "model",
+  "p1s/blob": "mixed",
+  "p1s/layershift": "mixed",
+  "p1s/warp": "model",
+  "p1s/gaps": "mixed",
+  "p1s/homing": "general",
+  "p1s/noheat3d": "mixed",
+  "p1s/nopower3d": "general",
+  "p1s/offline": "mixed",
+  "p1s/wash3d": "steps",
+  "p1s/dry3d": "steps",
+  "p1s/codes3d": "steps",
+  "p1s/recall3d": "none",
+  "p1s/care3d": "none",
+  "centauricarbon/nostick": "model",
+  "centauricarbon/squish": "mixed",
+  "centauricarbon/noflow3d": "mixed",
+  "centauricarbon/stringing": "general",
+  "centauricarbon/blob": "model",
+  "centauricarbon/layershift": "mixed",
+  "centauricarbon/warp": "mixed",
+  "centauricarbon/gaps": "mixed",
+  "centauricarbon/homing": "mixed",
+  "centauricarbon/noheat3d": "model",
+  "centauricarbon/nopower3d": "mixed",
+  "centauricarbon/offline": "mixed",
+  "centauricarbon/wash3d": "steps",
+  "centauricarbon/dry3d": "steps",
+  "centauricarbon/codes3d": "steps",
+  "centauricarbon/recall3d": "none",
+  "centauricarbon/care3d": "none"
  },
  "guided": {
   "bes450/nopower": {
@@ -20867,6 +23504,366 @@
    "general": 4,
    "withPage": 0
   },
+  "hrv/nostart": {
+   "questions": 7,
+   "reasons": 12,
+   "general": 1,
+   "withPage": 11
+  },
+  "hrv/tpms": {
+   "questions": 7,
+   "reasons": 10,
+   "general": 0,
+   "withPage": 10
+  },
+  "hrv/mil": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 3,
+   "withPage": 5
+  },
+  "hrv/overheat": {
+   "questions": 8,
+   "reasons": 16,
+   "general": 2,
+   "withPage": 14
+  },
+  "hrv/acwarm": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 5,
+   "withPage": 3
+  },
+  "hrv/key": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 2
+  },
+  "hrv/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "hrv/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 1
+  },
+  "hrv/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 1
+  },
+  "hrv/glare": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "hrv/thirsty": {
+   "questions": 9,
+   "reasons": 16,
+   "general": 15,
+   "withPage": 1
+  },
+  "hrv/brakelight": {
+   "questions": 4,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 6
+  },
+  "hrv/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 11,
+   "withPage": 2
+  },
+  "hrv/oillight": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 4,
+   "withPage": 5
+  },
+  "hrv/steering": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
+  },
+  "hrv/weak": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "hrv/codes": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "hrv/gearbox": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "hrv/drain": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "hrv/heater": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "hrv/enginenoise": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "hrv/smell": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "hrv/alllights": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 3,
+   "withPage": 0
+  },
+  "hrv/headlight": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "hrv/taillight": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 3,
+   "withPage": 3
+  },
+  "hrv/window": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
+  "hrv/doors": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
+   "withPage": 0
+  },
+  "hrv/parkbrake": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 1
+  },
+  "hrv/shift": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 1
+  },
+  "hrv/wiperdead": {
+   "questions": 3,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
+  },
+  "hrv/washer": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "hrv/wetfloor": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "hrv/bump": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "hrv/beep": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "hrv/battlight": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "hrv/slip": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 1
+  },
+  "hrv/foggy": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "hrv/phone": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "hrv/camera": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "hrv/alarm": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "hrv/belt": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "hrv/cruise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 1
+  },
+  "hrv/assist": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "hrv/mirror": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 1
+  },
+  "hrv/keyturn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "hrv/domelight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "hrv/garage": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "hrv/startstop": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "hrv/smog": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 2
+  },
+  "hrv/pumpclick": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "hrv/gauges": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
+  "hrv/reardefrost": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
+  },
+  "hrv/seatheat": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
+  },
+  "hrv/squeak": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "hrv/doorclose": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "hrv/windnoise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "hrv/remotestart": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 5,
+   "withPage": 1
+  },
+  "hrv/hazards": {
+   "questions": 8,
+   "reasons": 9,
+   "general": 7,
+   "withPage": 2
+  },
+  "hrv/glovebox": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "hrv/wrongfuel": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
   "sentra/nostart": {
    "questions": 6,
    "reasons": 10,
@@ -21587,6 +24584,366 @@
    "general": 4,
    "withPage": 1
   },
+  "maverick/nostart": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 0
+  },
+  "maverick/tpms": {
+   "questions": 9,
+   "reasons": 12,
+   "general": 1,
+   "withPage": 0
+  },
+  "maverick/mil": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 0
+  },
+  "maverick/overheat": {
+   "questions": 8,
+   "reasons": 17,
+   "general": 7,
+   "withPage": 0
+  },
+  "maverick/acwarm": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "maverick/key": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 0
+  },
+  "maverick/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 0
+  },
+  "maverick/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 0
+  },
+  "maverick/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 5,
+   "withPage": 0
+  },
+  "maverick/glare": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "maverick/thirsty": {
+   "questions": 9,
+   "reasons": 17,
+   "general": 10,
+   "withPage": 0
+  },
+  "maverick/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 0
+  },
+  "maverick/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 11,
+   "withPage": 0
+  },
+  "maverick/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 0
+  },
+  "maverick/steering": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 0
+  },
+  "maverick/weak": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "maverick/codes": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "maverick/gearbox": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "maverick/drain": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "maverick/heater": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "maverick/enginenoise": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "maverick/smell": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "maverick/alllights": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 3,
+   "withPage": 0
+  },
+  "maverick/headlight": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "maverick/taillight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "maverick/window": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 5,
+   "withPage": 0
+  },
+  "maverick/doors": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
+   "withPage": 0
+  },
+  "maverick/parkbrake": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 0
+  },
+  "maverick/shift": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 0
+  },
+  "maverick/wiperdead": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "maverick/washer": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "maverick/wetfloor": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "maverick/bump": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "maverick/beep": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "maverick/battlight": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "maverick/slip": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "maverick/foggy": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "maverick/phone": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "maverick/camera": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "maverick/alarm": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "maverick/belt": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "maverick/cruise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "maverick/assist": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "maverick/mirror": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "maverick/keyturn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "maverick/domelight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "maverick/garage": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "maverick/startstop": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 0
+  },
+  "maverick/smog": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "maverick/pumpclick": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "maverick/gauges": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "maverick/reardefrost": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "maverick/seatheat": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "maverick/squeak": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "maverick/doorclose": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "maverick/windnoise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "maverick/remotestart": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "maverick/hazards": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "maverick/glovebox": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "maverick/wrongfuel": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
   "nautilus/nostart": {
    "questions": 6,
    "reasons": 9,
@@ -22306,6 +25663,366 @@
    "reasons": 5,
    "general": 4,
    "withPage": 1
+  },
+  "wrangler/nostart": {
+   "questions": 6,
+   "reasons": 10,
+   "general": 3,
+   "withPage": 0
+  },
+  "wrangler/tpms": {
+   "questions": 9,
+   "reasons": 12,
+   "general": 3,
+   "withPage": 0
+  },
+  "wrangler/mil": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 2,
+   "withPage": 0
+  },
+  "wrangler/overheat": {
+   "questions": 5,
+   "reasons": 10,
+   "general": 3,
+   "withPage": 0
+  },
+  "wrangler/acwarm": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 0
+  },
+  "wrangler/key": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 0
+  },
+  "wrangler/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 0
+  },
+  "wrangler/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "wrangler/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "wrangler/glare": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "wrangler/thirsty": {
+   "questions": 9,
+   "reasons": 16,
+   "general": 14,
+   "withPage": 0
+  },
+  "wrangler/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 0
+  },
+  "wrangler/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 11,
+   "withPage": 0
+  },
+  "wrangler/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 0
+  },
+  "wrangler/steering": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "wrangler/weak": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "wrangler/codes": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "wrangler/gearbox": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 0
+  },
+  "wrangler/drain": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "wrangler/heater": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "wrangler/enginenoise": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "wrangler/smell": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "wrangler/alllights": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 3,
+   "withPage": 0
+  },
+  "wrangler/headlight": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "wrangler/taillight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "wrangler/window": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "wrangler/doors": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
+   "withPage": 0
+  },
+  "wrangler/parkbrake": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 0
+  },
+  "wrangler/shift": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 0
+  },
+  "wrangler/wiperdead": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "wrangler/washer": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "wrangler/wetfloor": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "wrangler/bump": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "wrangler/beep": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "wrangler/battlight": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "wrangler/slip": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "wrangler/foggy": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "wrangler/phone": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "wrangler/camera": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "wrangler/alarm": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "wrangler/belt": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "wrangler/cruise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "wrangler/assist": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "wrangler/mirror": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "wrangler/keyturn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "wrangler/domelight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "wrangler/garage": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "wrangler/startstop": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 0
+  },
+  "wrangler/smog": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "wrangler/pumpclick": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "wrangler/gauges": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "wrangler/reardefrost": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "wrangler/seatheat": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "wrangler/squeak": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "wrangler/doorclose": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "wrangler/windnoise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "wrangler/remotestart": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "wrangler/hazards": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "wrangler/glovebox": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "wrangler/wrongfuel": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
   },
   "durango/nostart": {
    "questions": 6,
@@ -23386,6 +27103,726 @@
    "reasons": 5,
    "general": 4,
    "withPage": 1
+  },
+  "equinox/nostart": {
+   "questions": 6,
+   "reasons": 10,
+   "general": 3,
+   "withPage": 0
+  },
+  "equinox/tpms": {
+   "questions": 7,
+   "reasons": 10,
+   "general": 1,
+   "withPage": 0
+  },
+  "equinox/mil": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 2,
+   "withPage": 0
+  },
+  "equinox/overheat": {
+   "questions": 8,
+   "reasons": 18,
+   "general": 4,
+   "withPage": 0
+  },
+  "equinox/acwarm": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 0
+  },
+  "equinox/key": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 0
+  },
+  "equinox/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 0
+  },
+  "equinox/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "equinox/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "equinox/glare": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "equinox/thirsty": {
+   "questions": 9,
+   "reasons": 17,
+   "general": 14,
+   "withPage": 0
+  },
+  "equinox/brakelight": {
+   "questions": 4,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 0
+  },
+  "equinox/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 11,
+   "withPage": 0
+  },
+  "equinox/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 0
+  },
+  "equinox/steering": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "equinox/weak": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "equinox/codes": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "equinox/gearbox": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "equinox/drain": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "equinox/heater": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "equinox/enginenoise": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "equinox/smell": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "equinox/alllights": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 3,
+   "withPage": 0
+  },
+  "equinox/headlight": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "equinox/taillight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "equinox/window": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "equinox/doors": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
+   "withPage": 0
+  },
+  "equinox/parkbrake": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 0
+  },
+  "equinox/shift": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "equinox/wiperdead": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "equinox/washer": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "equinox/wetfloor": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "equinox/bump": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "equinox/beep": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "equinox/battlight": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "equinox/slip": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "equinox/foggy": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "equinox/phone": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "equinox/camera": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "equinox/alarm": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "equinox/belt": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "equinox/cruise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "equinox/assist": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "equinox/mirror": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "equinox/keyturn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "equinox/domelight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "equinox/garage": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "equinox/startstop": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 0
+  },
+  "equinox/smog": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "equinox/pumpclick": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "equinox/gauges": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "equinox/reardefrost": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "equinox/seatheat": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "equinox/squeak": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "equinox/doorclose": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "equinox/windnoise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "equinox/remotestart": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "equinox/hazards": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "equinox/glovebox": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "equinox/wrongfuel": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "trax/nostart": {
+   "questions": 6,
+   "reasons": 10,
+   "general": 3,
+   "withPage": 7
+  },
+  "trax/tpms": {
+   "questions": 7,
+   "reasons": 10,
+   "general": 0,
+   "withPage": 10
+  },
+  "trax/mil": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 2,
+   "withPage": 7
+  },
+  "trax/overheat": {
+   "questions": 8,
+   "reasons": 18,
+   "general": 2,
+   "withPage": 16
+  },
+  "trax/acwarm": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 4,
+   "withPage": 4
+  },
+  "trax/key": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 3,
+   "withPage": 3
+  },
+  "trax/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "trax/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 1
+  },
+  "trax/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 1
+  },
+  "trax/glare": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 1
+  },
+  "trax/thirsty": {
+   "questions": 9,
+   "reasons": 17,
+   "general": 14,
+   "withPage": 3
+  },
+  "trax/brakelight": {
+   "questions": 4,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 6
+  },
+  "trax/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 11,
+   "withPage": 2
+  },
+  "trax/oillight": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 4,
+   "withPage": 5
+  },
+  "trax/steering": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "trax/weak": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "trax/codes": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "trax/gearbox": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "trax/drain": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "trax/heater": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "trax/enginenoise": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "trax/smell": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "trax/alllights": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 3,
+   "withPage": 0
+  },
+  "trax/headlight": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "trax/taillight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "trax/window": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "trax/doors": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
+   "withPage": 0
+  },
+  "trax/parkbrake": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 1
+  },
+  "trax/shift": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "trax/wiperdead": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "trax/washer": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "trax/wetfloor": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "trax/bump": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "trax/beep": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "trax/battlight": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "trax/slip": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "trax/foggy": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "trax/phone": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "trax/camera": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "trax/alarm": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "trax/belt": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "trax/cruise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "trax/assist": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "trax/mirror": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "trax/keyturn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "trax/domelight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "trax/garage": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "trax/startstop": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 1
+  },
+  "trax/smog": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "trax/pumpclick": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "trax/gauges": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "trax/reardefrost": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "trax/seatheat": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "trax/squeak": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "trax/doorclose": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "trax/windnoise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "trax/remotestart": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "trax/hazards": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "trax/glovebox": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "trax/wrongfuel": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
   },
   "encoregx/nostart": {
    "questions": 6,
@@ -24822,6 +29259,726 @@
    "withPage": 0
   },
   "sportage/wrongfuel": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 0
+  },
+  "telluride/nostart": {
+   "questions": 5,
+   "reasons": 10,
+   "general": 0,
+   "withPage": 0
+  },
+  "telluride/tpms": {
+   "questions": 9,
+   "reasons": 12,
+   "general": 0,
+   "withPage": 0
+  },
+  "telluride/mil": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 0
+  },
+  "telluride/overheat": {
+   "questions": 8,
+   "reasons": 16,
+   "general": 1,
+   "withPage": 0
+  },
+  "telluride/acwarm": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 0
+  },
+  "telluride/key": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 0
+  },
+  "telluride/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 0
+  },
+  "telluride/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 0
+  },
+  "telluride/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "telluride/glare": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "telluride/thirsty": {
+   "questions": 9,
+   "reasons": 16,
+   "general": 11,
+   "withPage": 0
+  },
+  "telluride/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 0
+  },
+  "telluride/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 10,
+   "withPage": 0
+  },
+  "telluride/oillight": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 4,
+   "withPage": 0
+  },
+  "telluride/steering": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "telluride/weak": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "telluride/codes": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "telluride/gearbox": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 0
+  },
+  "telluride/drain": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "telluride/heater": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "telluride/enginenoise": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "telluride/smell": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "telluride/alllights": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 3,
+   "withPage": 0
+  },
+  "telluride/headlight": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 0
+  },
+  "telluride/taillight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 0
+  },
+  "telluride/window": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 0
+  },
+  "telluride/doors": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
+   "withPage": 0
+  },
+  "telluride/parkbrake": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 0
+  },
+  "telluride/shift": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 0
+  },
+  "telluride/wiperdead": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 0
+  },
+  "telluride/washer": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 0
+  },
+  "telluride/wetfloor": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "telluride/bump": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "telluride/beep": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "telluride/battlight": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 0
+  },
+  "telluride/slip": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "telluride/foggy": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "telluride/phone": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "telluride/camera": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "telluride/alarm": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 0
+  },
+  "telluride/belt": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 0
+  },
+  "telluride/cruise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 0
+  },
+  "telluride/assist": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "telluride/mirror": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 0
+  },
+  "telluride/keyturn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "telluride/domelight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "telluride/garage": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "telluride/startstop": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 0
+  },
+  "telluride/smog": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "telluride/pumpclick": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "telluride/gauges": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 0
+  },
+  "telluride/reardefrost": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 0
+  },
+  "telluride/seatheat": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 0
+  },
+  "telluride/squeak": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "telluride/doorclose": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "telluride/windnoise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "telluride/remotestart": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 5,
+   "withPage": 0
+  },
+  "telluride/hazards": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "telluride/glovebox": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "telluride/wrongfuel": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 0
+  },
+  "santafe/nostart": {
+   "questions": 5,
+   "reasons": 9,
+   "general": 2,
+   "withPage": 0
+  },
+  "santafe/tpms": {
+   "questions": 9,
+   "reasons": 12,
+   "general": 2,
+   "withPage": 0
+  },
+  "santafe/mil": {
+   "questions": 7,
+   "reasons": 10,
+   "general": 6,
+   "withPage": 0
+  },
+  "santafe/overheat": {
+   "questions": 8,
+   "reasons": 16,
+   "general": 1,
+   "withPage": 0
+  },
+  "santafe/acwarm": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 0
+  },
+  "santafe/key": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 0
+  },
+  "santafe/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 0
+  },
+  "santafe/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "santafe/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "santafe/glare": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "santafe/thirsty": {
+   "questions": 9,
+   "reasons": 16,
+   "general": 15,
+   "withPage": 0
+  },
+  "santafe/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 0
+  },
+  "santafe/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 11,
+   "withPage": 0
+  },
+  "santafe/oillight": {
+   "questions": 6,
+   "reasons": 9,
+   "general": 4,
+   "withPage": 0
+  },
+  "santafe/steering": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 0
+  },
+  "santafe/weak": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "santafe/codes": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "santafe/gearbox": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 0
+  },
+  "santafe/drain": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "santafe/heater": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "santafe/enginenoise": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "santafe/smell": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "santafe/alllights": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 3,
+   "withPage": 0
+  },
+  "santafe/headlight": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 0
+  },
+  "santafe/taillight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 0
+  },
+  "santafe/window": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 0
+  },
+  "santafe/doors": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
+   "withPage": 0
+  },
+  "santafe/parkbrake": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 0
+  },
+  "santafe/shift": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "santafe/wiperdead": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 0
+  },
+  "santafe/washer": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 0
+  },
+  "santafe/wetfloor": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "santafe/bump": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "santafe/beep": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "santafe/battlight": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 0
+  },
+  "santafe/slip": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "santafe/foggy": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "santafe/phone": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "santafe/camera": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "santafe/alarm": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 0
+  },
+  "santafe/belt": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 0
+  },
+  "santafe/cruise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 0
+  },
+  "santafe/assist": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "santafe/mirror": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 0
+  },
+  "santafe/keyturn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "santafe/domelight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "santafe/garage": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "santafe/startstop": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 0
+  },
+  "santafe/smog": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "santafe/pumpclick": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "santafe/gauges": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 0
+  },
+  "santafe/reardefrost": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 0
+  },
+  "santafe/seatheat": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 0
+  },
+  "santafe/squeak": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "santafe/doorclose": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "santafe/windnoise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "santafe/remotestart": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 5,
+   "withPage": 0
+  },
+  "santafe/hazards": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "santafe/glovebox": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "santafe/wrongfuel": {
    "questions": 4,
    "reasons": 5,
    "general": 4,
@@ -27347,6 +32504,726 @@
    "general": 4,
    "withPage": 1
   },
+  "forester/nostart": {
+   "questions": 7,
+   "reasons": 11,
+   "general": 3,
+   "withPage": 8
+  },
+  "forester/tpms": {
+   "questions": 9,
+   "reasons": 12,
+   "general": 0,
+   "withPage": 12
+  },
+  "forester/mil": {
+   "questions": 7,
+   "reasons": 10,
+   "general": 3,
+   "withPage": 7
+  },
+  "forester/overheat": {
+   "questions": 8,
+   "reasons": 14,
+   "general": 5,
+   "withPage": 9
+  },
+  "forester/acwarm": {
+   "questions": 5,
+   "reasons": 9,
+   "general": 4,
+   "withPage": 5
+  },
+  "forester/key": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 4
+  },
+  "forester/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "forester/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 5,
+   "withPage": 3
+  },
+  "forester/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 6,
+   "withPage": 2
+  },
+  "forester/glare": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
+  "forester/thirsty": {
+   "questions": 9,
+   "reasons": 16,
+   "general": 11,
+   "withPage": 5
+  },
+  "forester/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 5
+  },
+  "forester/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 10,
+   "withPage": 3
+  },
+  "forester/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
+  "forester/steering": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
+  },
+  "forester/weak": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "forester/codes": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "forester/gearbox": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 1
+  },
+  "forester/drain": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 5,
+   "withPage": 1
+  },
+  "forester/heater": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "forester/enginenoise": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "forester/smell": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "forester/alllights": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 3,
+   "withPage": 0
+  },
+  "forester/headlight": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "forester/taillight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
+  },
+  "forester/window": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
+  "forester/doors": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
+   "withPage": 0
+  },
+  "forester/parkbrake": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 1
+  },
+  "forester/shift": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 1
+  },
+  "forester/wiperdead": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "forester/washer": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 1
+  },
+  "forester/wetfloor": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "forester/bump": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "forester/beep": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "forester/battlight": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 1
+  },
+  "forester/slip": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 1
+  },
+  "forester/foggy": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "forester/phone": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "forester/camera": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "forester/alarm": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 1
+  },
+  "forester/belt": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 1
+  },
+  "forester/cruise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 1
+  },
+  "forester/assist": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "forester/mirror": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 1
+  },
+  "forester/keyturn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "forester/domelight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "forester/garage": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "forester/startstop": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 4,
+   "withPage": 3
+  },
+  "forester/smog": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 1
+  },
+  "forester/pumpclick": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "forester/gauges": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 1
+  },
+  "forester/reardefrost": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "forester/seatheat": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "forester/squeak": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "forester/doorclose": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "forester/windnoise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "forester/remotestart": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 2
+  },
+  "forester/hazards": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 1
+  },
+  "forester/glovebox": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "forester/wrongfuel": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 1
+  },
+  "crosstrek/nostart": {
+   "questions": 7,
+   "reasons": 11,
+   "general": 3,
+   "withPage": 8
+  },
+  "crosstrek/tpms": {
+   "questions": 9,
+   "reasons": 12,
+   "general": 0,
+   "withPage": 12
+  },
+  "crosstrek/mil": {
+   "questions": 7,
+   "reasons": 10,
+   "general": 3,
+   "withPage": 7
+  },
+  "crosstrek/overheat": {
+   "questions": 8,
+   "reasons": 14,
+   "general": 5,
+   "withPage": 9
+  },
+  "crosstrek/acwarm": {
+   "questions": 5,
+   "reasons": 9,
+   "general": 4,
+   "withPage": 5
+  },
+  "crosstrek/key": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 3,
+   "withPage": 3
+  },
+  "crosstrek/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "crosstrek/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 1
+  },
+  "crosstrek/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 1
+  },
+  "crosstrek/glare": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "crosstrek/thirsty": {
+   "questions": 9,
+   "reasons": 16,
+   "general": 15,
+   "withPage": 1
+  },
+  "crosstrek/brakelight": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 5
+  },
+  "crosstrek/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 11,
+   "withPage": 2
+  },
+  "crosstrek/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
+  "crosstrek/steering": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
+  },
+  "crosstrek/weak": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "crosstrek/codes": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "crosstrek/gearbox": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "crosstrek/drain": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "crosstrek/heater": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "crosstrek/enginenoise": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "crosstrek/smell": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "crosstrek/alllights": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 3,
+   "withPage": 0
+  },
+  "crosstrek/headlight": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "crosstrek/taillight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 2
+  },
+  "crosstrek/window": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
+  "crosstrek/doors": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
+   "withPage": 0
+  },
+  "crosstrek/parkbrake": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 1
+  },
+  "crosstrek/shift": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 1
+  },
+  "crosstrek/wiperdead": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "crosstrek/washer": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 2,
+   "withPage": 1
+  },
+  "crosstrek/wetfloor": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "crosstrek/bump": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "crosstrek/beep": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "crosstrek/battlight": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "crosstrek/slip": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 1
+  },
+  "crosstrek/foggy": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "crosstrek/phone": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "crosstrek/camera": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "crosstrek/alarm": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 1
+  },
+  "crosstrek/belt": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "crosstrek/cruise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 1
+  },
+  "crosstrek/assist": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "crosstrek/mirror": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 1
+  },
+  "crosstrek/keyturn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "crosstrek/domelight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "crosstrek/garage": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "crosstrek/startstop": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 2
+  },
+  "crosstrek/smog": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "crosstrek/pumpclick": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "crosstrek/gauges": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 1
+  },
+  "crosstrek/reardefrost": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "crosstrek/seatheat": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "crosstrek/squeak": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "crosstrek/doorclose": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "crosstrek/windnoise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "crosstrek/remotestart": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 2
+  },
+  "crosstrek/hazards": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 1
+  },
+  "crosstrek/glovebox": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "crosstrek/wrongfuel": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
   "glc/nostart": {
    "questions": 5,
    "reasons": 9,
@@ -28062,6 +33939,1086 @@
    "withPage": 0
   },
   "x3/wrongfuel": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "bmw3/nostart": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 3,
+   "withPage": 0
+  },
+  "bmw3/tpms": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 0
+  },
+  "bmw3/mil": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 3,
+   "withPage": 0
+  },
+  "bmw3/overheat": {
+   "questions": 7,
+   "reasons": 14,
+   "general": 8,
+   "withPage": 0
+  },
+  "bmw3/acwarm": {
+   "questions": 5,
+   "reasons": 10,
+   "general": 7,
+   "withPage": 0
+  },
+  "bmw3/key": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 0
+  },
+  "bmw3/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "bmw3/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "bmw3/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "bmw3/glare": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "bmw3/thirsty": {
+   "questions": 9,
+   "reasons": 16,
+   "general": 8,
+   "withPage": 0
+  },
+  "bmw3/brakelight": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 0
+  },
+  "bmw3/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 12,
+   "withPage": 0
+  },
+  "bmw3/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "bmw3/steering": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "bmw3/weak": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "bmw3/codes": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "bmw3/gearbox": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "bmw3/drain": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "bmw3/heater": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "bmw3/enginenoise": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "bmw3/smell": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "bmw3/alllights": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 3,
+   "withPage": 0
+  },
+  "bmw3/headlight": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "bmw3/taillight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "bmw3/window": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "bmw3/doors": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
+   "withPage": 0
+  },
+  "bmw3/parkbrake": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 1,
+   "withPage": 0
+  },
+  "bmw3/shift": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "bmw3/wiperdead": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "bmw3/washer": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "bmw3/wetfloor": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "bmw3/bump": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "bmw3/beep": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "bmw3/battlight": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "bmw3/slip": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "bmw3/foggy": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "bmw3/phone": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "bmw3/camera": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "bmw3/alarm": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "bmw3/belt": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "bmw3/cruise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "bmw3/assist": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "bmw3/mirror": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "bmw3/keyturn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "bmw3/domelight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "bmw3/garage": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "bmw3/startstop": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "bmw3/smog": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "bmw3/pumpclick": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "bmw3/gauges": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "bmw3/reardefrost": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "bmw3/seatheat": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "bmw3/squeak": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "bmw3/doorclose": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "bmw3/windnoise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "bmw3/remotestart": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "bmw3/hazards": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "bmw3/glovebox": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "bmw3/wrongfuel": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "x5/nostart": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 3,
+   "withPage": 0
+  },
+  "x5/tpms": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 4,
+   "withPage": 0
+  },
+  "x5/mil": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 3,
+   "withPage": 0
+  },
+  "x5/overheat": {
+   "questions": 7,
+   "reasons": 14,
+   "general": 8,
+   "withPage": 0
+  },
+  "x5/acwarm": {
+   "questions": 5,
+   "reasons": 9,
+   "general": 7,
+   "withPage": 0
+  },
+  "x5/key": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 0
+  },
+  "x5/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "x5/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "x5/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "x5/glare": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "x5/thirsty": {
+   "questions": 9,
+   "reasons": 16,
+   "general": 9,
+   "withPage": 0
+  },
+  "x5/brakelight": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 0
+  },
+  "x5/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 12,
+   "withPage": 0
+  },
+  "x5/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "x5/steering": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "x5/weak": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "x5/codes": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "x5/gearbox": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "x5/drain": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "x5/heater": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "x5/enginenoise": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "x5/smell": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "x5/alllights": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 3,
+   "withPage": 0
+  },
+  "x5/headlight": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "x5/taillight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "x5/window": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "x5/doors": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
+   "withPage": 0
+  },
+  "x5/parkbrake": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "x5/shift": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "x5/wiperdead": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "x5/washer": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "x5/wetfloor": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "x5/bump": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "x5/beep": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "x5/battlight": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "x5/slip": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "x5/foggy": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "x5/phone": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "x5/camera": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "x5/alarm": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "x5/belt": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "x5/cruise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "x5/assist": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "x5/mirror": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "x5/keyturn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "x5/domelight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "x5/garage": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "x5/startstop": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "x5/smog": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "x5/pumpclick": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "x5/gauges": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "x5/reardefrost": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "x5/seatheat": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "x5/squeak": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "x5/doorclose": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "x5/windnoise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "x5/remotestart": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "x5/hazards": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "x5/glovebox": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "x5/wrongfuel": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "x1/nostart": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 3,
+   "withPage": 0
+  },
+  "x1/tpms": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 0
+  },
+  "x1/mil": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 3,
+   "withPage": 0
+  },
+  "x1/overheat": {
+   "questions": 7,
+   "reasons": 14,
+   "general": 8,
+   "withPage": 0
+  },
+  "x1/acwarm": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "x1/key": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 0
+  },
+  "x1/brakenoise": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "x1/vibration": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "x1/pull": {
+   "questions": 5,
+   "reasons": 8,
+   "general": 7,
+   "withPage": 0
+  },
+  "x1/glare": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "x1/thirsty": {
+   "questions": 9,
+   "reasons": 16,
+   "general": 11,
+   "withPage": 0
+  },
+  "x1/brakelight": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 0
+  },
+  "x1/leaks": {
+   "questions": 8,
+   "reasons": 13,
+   "general": 12,
+   "withPage": 0
+  },
+  "x1/oillight": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "x1/steering": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "x1/weak": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "x1/codes": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "x1/gearbox": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "x1/drain": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "x1/heater": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "x1/enginenoise": {
+   "questions": 4,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "x1/smell": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "x1/alllights": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 3,
+   "withPage": 0
+  },
+  "x1/headlight": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "x1/taillight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "x1/window": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "x1/doors": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 9,
+   "withPage": 0
+  },
+  "x1/parkbrake": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "x1/shift": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "x1/wiperdead": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "x1/washer": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "x1/wetfloor": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "x1/bump": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "x1/beep": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "x1/battlight": {
+   "questions": 2,
+   "reasons": 2,
+   "general": 2,
+   "withPage": 0
+  },
+  "x1/slip": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "x1/foggy": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "x1/phone": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "x1/camera": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "x1/alarm": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "x1/belt": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "x1/cruise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "x1/assist": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "x1/mirror": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "x1/keyturn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "x1/domelight": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "x1/garage": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "x1/startstop": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "x1/smog": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "x1/pumpclick": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "x1/gauges": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 7,
+   "withPage": 0
+  },
+  "x1/reardefrost": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "x1/seatheat": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "x1/squeak": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "x1/doorclose": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "x1/windnoise": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "x1/remotestart": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "x1/hazards": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 8,
+   "withPage": 0
+  },
+  "x1/glovebox": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "x1/wrongfuel": {
    "questions": 4,
    "reasons": 5,
    "general": 5,
@@ -32288,8 +39245,8 @@
   "accordh/steering": {
    "questions": 4,
    "reasons": 5,
-   "general": 3,
-   "withPage": 2
+   "general": 2,
+   "withPage": 3
   },
   "accordh/weak": {
    "questions": 6,
@@ -32884,6 +39841,294 @@
    "reasons": 5,
    "general": 4,
    "withPage": 0
+  },
+  "a1mini/nostick": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1mini/squish": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1mini/noflow3d": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1mini/stringing": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1mini/blob": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1mini/layershift": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 0
+  },
+  "a1mini/warp": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1mini/gaps": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1mini/homing": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1mini/noheat3d": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 1
+  },
+  "a1mini/nopower3d": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "a1mini/offline": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 5,
+   "withPage": 0
+  },
+  "a1/nostick": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1/squish": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1/noflow3d": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1/stringing": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1/blob": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1/layershift": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1/warp": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1/gaps": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1/homing": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1/noheat3d": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 1
+  },
+  "a1/nopower3d": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 0
+  },
+  "a1/offline": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 5,
+   "withPage": 0
+  },
+  "p1s/nostick": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 0
+  },
+  "p1s/squish": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 0
+  },
+  "p1s/noflow3d": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 6,
+   "withPage": 0
+  },
+  "p1s/stringing": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "p1s/blob": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 0
+  },
+  "p1s/layershift": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 0
+  },
+  "p1s/warp": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 0
+  },
+  "p1s/gaps": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "p1s/homing": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 3,
+   "withPage": 0
+  },
+  "p1s/noheat3d": {
+   "questions": 3,
+   "reasons": 4,
+   "general": 3,
+   "withPage": 1
+  },
+  "p1s/nopower3d": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 4,
+   "withPage": 0
+  },
+  "p1s/offline": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 0
+  },
+  "centauricarbon/nostick": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 0
+  },
+  "centauricarbon/squish": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 0
+  },
+  "centauricarbon/noflow3d": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 0
+  },
+  "centauricarbon/stringing": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "centauricarbon/blob": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "centauricarbon/layershift": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 0
+  },
+  "centauricarbon/warp": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 0
+  },
+  "centauricarbon/gaps": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 0
+  },
+  "centauricarbon/homing": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 0
+  },
+  "centauricarbon/noheat3d": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 1
+  },
+  "centauricarbon/nopower3d": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 0
+  },
+  "centauricarbon/offline": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 0
   }
  },
  "demos": {
@@ -33081,11 +40326,20 @@
    "hybrid": 2,
    "tires": 3
   },
+  "hrv": {
+   "start": 3,
+   "tires": 4
+  },
   "sentra": {
    "start": 4,
    "tires": 4
   },
   "explorer": {
+   "start": 3,
+   "hybrid": 2,
+   "tires": 4
+  },
+  "maverick": {
    "start": 3,
    "hybrid": 2,
    "tires": 4
@@ -33096,6 +40350,11 @@
    "tires": 4
   },
   "grandcherokee": {
+   "start": 4,
+   "hybrid": 2,
+   "tires": 4
+  },
+  "wrangler": {
    "start": 4,
    "hybrid": 2,
    "tires": 4
@@ -33113,6 +40372,14 @@
    "start": 4,
    "tires": 3
   },
+  "equinox": {
+   "start": 4,
+   "tires": 4
+  },
+  "trax": {
+   "start": 4,
+   "tires": 4
+  },
   "encoregx": {
    "start": 4,
    "tires": 3
@@ -33128,6 +40395,15 @@
    "tires": 4
   },
   "sportage": {
+   "start": 3,
+   "hybrid": 2,
+   "tires": 4
+  },
+  "telluride": {
+   "start": 3,
+   "tires": 4
+  },
+  "santafe": {
    "start": 3,
    "hybrid": 2,
    "tires": 4
@@ -33162,6 +40438,14 @@
    "start": 3,
    "tires": 4
   },
+  "forester": {
+   "start": 3,
+   "tires": 4
+  },
+  "crosstrek": {
+   "start": 3,
+   "tires": 4
+  },
   "glc": {
    "start": 3,
    "hybrid": 2,
@@ -33170,6 +40454,20 @@
   "x3": {
    "start": 3,
    "hybrid": 2,
+   "tires": 1
+  },
+  "bmw3": {
+   "start": 3,
+   "hybrid": 2,
+   "tires": 1
+  },
+  "x5": {
+   "start": 3,
+   "hybrid": 2,
+   "tires": 1
+  },
+  "x1": {
+   "start": 3,
    "tires": 1
   },
   "countryman": {
@@ -33235,6 +40533,22 @@
   "crvh": {
    "own": 3,
    "tires": 3
+  },
+  "a1mini": {
+   "print": 11,
+   "heat": 3
+  },
+  "a1": {
+   "print": 11,
+   "heat": 3
+  },
+  "p1s": {
+   "print": 11,
+   "heat": 3
+  },
+  "centauricarbon": {
+   "print": 11,
+   "heat": 3
   }
  },
  "noPicture": [],

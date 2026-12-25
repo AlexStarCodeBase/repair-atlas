@@ -3,12 +3,14 @@
 // Checks that branch the same way are clicked through once; every other model's copy is still opened and answered once.
 const path = require('path');
 
+const SECTION = { cars: 'car', coffee: 'coffee', printers: 'printer' };
+
 // What there is to click: { full: [distinct checks], rest: [the other models' copies], plain: [entries without questions] }, each as #address.
 function work(APP) {
-  const F = require(path.join(APP, 'cars-flows.js')); for (const f of ['auto-flows.js', 'pod-flows.js', 'sorts.js']) require(path.join(APP, f));
-  const CAR = require(path.join(APP, 'cars-models.js')), COFFEE = require(path.join(APP, 'pod-models.js')), full = [], rest = [], plain = [], shapes = new Set(), lists = new Set();
-  for (const [cat, A] of [['cars', CAR], ['coffee', COFFEE]]) for (const m of ['', ...A.MODELS.map(m => m.id)]) for (const e of A.kbFor(m || undefined)) {
-    const f = F.flowOf(m, e.id, cat === 'cars' ? 'car' : 'coffee'), at = `${cat}/${m || 'any'}/${e.id}`;
+  const F = require(path.join(APP, 'cars-flows.js')); for (const f of ['auto-flows.js', 'pod-flows.js', 'sorts.js', 'printer-flows.js']) require(path.join(APP, f));
+  const CAR = require(path.join(APP, 'cars-models.js')), COFFEE = require(path.join(APP, 'pod-models.js')), PRINTERS = require(path.join(APP, 'printer-models.js')), full = [], rest = [], plain = [], shapes = new Set(), lists = new Set();
+  for (const [cat, A] of [['cars', CAR], ['coffee', COFFEE], ['printers', PRINTERS]]) for (const m of ['', ...A.MODELS.map(m => m.id)]) for (const e of A.kbFor(m || undefined)) {
+    const f = F.flowOf(m, e.id, SECTION[cat]), at = `${cat}/${m || 'any'}/${e.id}`;
     if (!f) { const k = cat + e.id + JSON.stringify(e.zh); if (!lists.has(k)) { lists.add(k); plain.push(at); } continue; }
     const k = cat + e.id + !m + JSON.stringify([f.start, Object.entries(f.nodes).map(([id, n]) => [id, n.kind, n.left, n.to.map(o => [o[0], o[3]])])]);
     (shapes.has(k) ? rest : full).push(at); shapes.add(k);
@@ -18,7 +20,7 @@ function work(APP) {
 
 // Runs in the page. how = full | rest | plain. Gives back { n: answers clicked, bad: [what went wrong] }.
 function probe({ at, how }) {
-  const F = window.AtlasFlows, $ = s => document.querySelector(s), st = () => atlasState(), [sec, model, id] = at.split('/'), cat = sec === 'cars' ? 'car' : 'coffee', bad = []; let n = 0;
+  const F = window.AtlasFlows, $ = s => document.querySelector(s), st = () => atlasState(), [sec, model, id] = at.split('/'), cat = { cars: 'car', printers: 'printer' }[sec] || sec, bad = []; let n = 0;
   const go = h => { history.replaceState(null, '', '#' + h); dispatchEvent(new PopStateEvent('popstate')); }, start = () => { go(sec); go(at); };
   const labelled = re => [...document.querySelectorAll('#out .chips button')].find(b => re.test(b.textContent)), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   // Whatever is on screen must say something and offer a way on, or be a clear end.
