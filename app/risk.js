@@ -6,7 +6,9 @@
     car: /车|发动机|引擎|油门|方向盘|轮胎|变速箱|汽油|排气管|\b(car|truck|suv|van|vehicle|engine|hood|bonnet|t[iy]res?|dashboard|brakes?|steering|gasoline)\b/i
   };
   // cat = the open section, apis = { section: its data and risk() }. Returns null or { from: section whose warning fits, kind }.
-  function check(question, cat, apis) {
+  // live = the model chosen is electric or a hybrid. Water it was driven through is then never only the story behind another question.
+  function check(question, cat, apis, live) {
+    if (live && apis[cat].waded && apis[cat].waded(question)) return { from: cat, kind: 'flood' };
     const named = Object.keys(apis).filter(c => NAMES[c].test(question)), covers = c => apis[c].covers || [];
     const own = apis[cat].risk(question);
     // A fire is handled one way at an outlet and another way in a car, and both sections see it.
