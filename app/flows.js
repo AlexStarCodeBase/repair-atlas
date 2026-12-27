@@ -3,6 +3,7 @@
 // changing an answer drops everything that depended on it.
 (function (root) {
   const R = typeof module !== 'undefined' ? require('./relations.js') : root.AtlasLinks;
+  const NOTED = typeof module !== 'undefined' ? require('./noted.js') : root.AtlasNoted;
   const YES = ['yes', '是', 'Yes'], NO = ['no', '不是', 'No'], DUNNO = ['unsure', '不确定', 'Not sure'], WORKS = ['yes', '出水了', 'It flows now'], STILL = ['no', '还是不出水', 'Still nothing'];
   const STEAMS = ['yes', '蒸汽正常了', 'Steam is strong now'], WEAK = ['no', '还是弱或没有', 'Still weak or none'];
   const LOCK = ['水箱要向下压到底，锁到位。', 'Press down until it locks into place.'];
@@ -513,7 +514,8 @@
       const n = f.nodes[id], o = answer(n, a);
       // Answered in an earlier check already, which is where it is listed.
       // Only looked at: the step tells the reader to clear or to fill something, and that did not happen. So the answer stands alone, without the step.
-      const line = [n.kind !== 'ask' && LOOKED.includes(a) ? '' : (L ? n.en : n.zh)[0], o[1 + L]];
+      // A question is named by what it looked at (noted.js): the record states what was found and gives no orders.
+      const line = [n.kind === 'ask' ? NOTED.name(n.zh[0], n.en[0], L) : LOOKED.includes(a) ? '' : (L ? n.en : n.zh)[0], o[1 + L]];
       if (again) { if (o.length > 4 && o[4]) { out.maybe = o[4][L]; out.by = line; } continue; }
       // Not done: it is listed as such, and what the earlier answers point to stays exactly as it was.
       if (undone(n, a)) { out.skipped.push((L ? n.en : n.zh)[0]); missed = true; if (o[4] && o[4][2] === 'until') out.until = o[4][L]; continue; }

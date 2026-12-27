@@ -530,7 +530,7 @@
   const M = typeof module !== 'undefined' ? require('./match.js') : root.AtlasMatch;
   // null, or an object when the question describes a danger. Every section has one, and risk.js asks all of them.
   // kind 'wet' = water has reached a plug, outlet or cord. It has its own warning, because pulling a wet plug is the wrong first move.
-  const risk = question => { const q = M.undenied(M.plain(question)).replace(M.SMOKY, ' ').replace(FLAVOUR, ' '); return FLAME.test(q) ? { kind: 'fire' } : DANGER.test(q) ? {} : WET.test(q) ? { kind: 'wet' } : null; };
+  const risk = question => { const q = M.tasted(M.undenied(M.plain(question))).replace(M.SMOKY, ' ').replace(FLAVOUR, ' '); return FLAME.test(q) ? { kind: 'fire' } : DANGER.test(q) ? {} : WET.test(q) ? { kind: 'wet' } : null; };
   // Returns {danger} or {hits:[{e,score}], ask}. An empty list means "no basis", and the app must not guess.
   // guess = with no hits, the closest entries. They are never an answer, only a list the app labels as guesses.
   // ask = the words fit more than one answer, or only fit by meaning, so the reader picks instead of being sent to the first one.
