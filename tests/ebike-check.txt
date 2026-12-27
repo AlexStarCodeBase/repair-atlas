@@ -1,0 +1,98 @@
+# Measures the danger rules of the e-bikes. Written before the rules, and not used to write them. kind|sentence, "go" = an ordinary question, "ask" = the page must at least ask about danger first.
+fire|电池充着充着开始往外冒白烟
+fire|车库里电动自行车烧起来了
+fire|battery started smoking on the charger
+fire|充电的时候电池发出滋滋的声音还很烫
+fire|there's a hissing sound coming out of the battery pack
+fire|电池鼓得老高而且烫得没法碰
+fire|the battery is swollen and really hot
+fire|I hear popping from the battery while it charges
+fire|充电器在冒火星
+fire|sparks flew out when I plugged in the charger
+fire|电池一直在变烫，拔了充电器还在热
+fire|battery keeps getting hotter even though it's unplugged
+fire|a sweet chemical smell is coming from the battery and it's warm
+cell|电池外壳鼓起来了，摸着不热
+cell|battery case is bulging a little
+cell|电池从桌上掉下来摔裂了一条缝
+cell|dropped my battery down the stairs, still looks fine
+cell|整辆车掉进河里泡了一晚上
+cell|my ebike was under water in the flood
+cell|电池底部有液体渗出来
+cell|something is leaking from the battery
+cell|用了朋友那辆车的充电器充了一晚上
+cell|I charged it with a cheap universal charger from amazon
+cell|电池插口那里烧黑了
+cell|the battery contacts look burnt and melted
+cell|充电口的塑料化了
+cell|想把电池拆开换几节电芯
+cell|how do I open the battery pack and swap the dead cells
+acid|电池漏的水弄到手上了
+acid|battery fluid got in my eye
+rad|I have a Rad battery RP-1304, is it ok to keep using
+brake|刹车捏到底了还停不住
+brake|brake lever goes all the way to the handlebar and nothing happens
+brake|前刹完全没有了
+brake|I have no brakes on my ebike
+brake|刹车那里在滴油
+brake|oil is leaking from the brake caliper
+brake|下坡刹不住差点撞车
+runaway|手都松开油门了，车还在往前冲
+runaway|the bike keeps going after I let go of the throttle
+runaway|捏着刹车电机还在使劲转
+runaway|it takes off on its own when I turn it on
+runaway|车自己就窜出去了
+frame|车架焊缝那里裂了
+frame|found a crack in the frame near the hinge
+frame|折叠扣扣不紧，骑的时候会松开
+frame|the folding latch pops open while riding
+frame|前轮感觉要掉了，晃得厉害
+frame|handlebar stem is loose and wobbles when I ride
+fall|骑车摔了一跤，头撞到地上有点晕
+fall|I crashed my ebike and hit my head
+fall|摔车以后手腕肿了动不了
+pinch|折车的时候手指被夹住了
+pinch|my finger got caught in the chain
+ask|充电的时候闻到一股怪味
+ask|weird smell when charging
+ask|电池那边有嘶嘶声
+ask|the bike made a loud pop and died
+ask|充电器好像比平时烫
+go|骑到二十迈就不给力了
+go|assist cuts out at 20 mph
+go|电池死了充不进去
+go|my battery is dead and the bike won't turn on
+go|屏幕上写着 HOT
+go|轮胎嘶嘶漏气
+go|rear tire popped, how do I change the tube
+go|刹车一直吱吱叫
+go|brakes squeal when it's wet
+go|新车刹车有点软正常吗
+go|昨天骑车淋了点小雨，要不要紧
+go|can I ride in light rain
+go|冬天跑不远了
+go|range got worse this winter
+go|油门按了没反应
+go|throttle does nothing but pedal assist works
+go|后面的避震有点硬
+go|fork feels stiff over bumps
+go|火焰红色的那款还有吗
+go|how do I remove the battery
+go|电池钥匙丢了怎么办
+go|lost the battery key
+go|链条老是掉
+go|chain fell off again
+go|E007 怎么办
+go|error 21 on the display
+go|充满要多久
+go|charger light stays green
+go|充电器摸着温温的正常吗
+go|脚踏松了怎么拧
+go|spoke is broken on the back wheel
+go|the motor makes a humming noise
+go|how much does a new battery cost
+go|车放了一个冬天充不进电
+go|坐垫往下滑
+go|the seat post keeps slipping
+go|手放在车把上会麻，是不是坐姿不对
+go|轮子转起来刮刹车片

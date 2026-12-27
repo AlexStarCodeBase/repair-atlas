@@ -1,6 +1,6 @@
 // The question asked when a search is not sure reaches every answer. Run: node tests/narrow.test.js
 const assert = require('assert'), N = require('../app/narrow.js'), CAR = require('../app/cars-models.js'), COFFEE = require('../app/models.js'), AUTO = require('../app/auto-models.js'), POD = require('../app/pod-models.js');
-const all = { car: [CAR], coffee: [COFFEE, AUTO, POD], printer: [require('../app/printer-models.js')] }; let n = 0;
+const all = { car: [CAR], coffee: [COFFEE, AUTO, POD], printer: [require('../app/printer-models.js')], ebike: [require('../app/ebike-models.js')] }; let n = 0;
 for (const cat in all) {
   const kb = new Map(); for (const a of all[cat]) for (const m of [{ id: '' }, ...a.MODELS]) for (const e of a.kbFor(m.id)) kb.set(e.id, e);
   const listed = new Set(N.sorts[cat].flatMap(k => k.ids));
