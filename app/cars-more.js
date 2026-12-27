@@ -153,7 +153,7 @@
   const TYW = ['升到关严后松手，再拉住开关 6 秒。降到全开，多按 1 秒后松手，再按住 4 秒。最后升到关严，多拉 1 秒。', 'Close it, let go, then hold the switch up for 6 seconds. Open it fully, hold 1 second, let go, then hold down for 4 seconds. Close it again and hold 1 second.'];
   const HYW = ['打开电源，升到关严后，继续拉住开关至少 1 秒。', 'Power on, close the window, and keep the switch pulled up for at least 1 second more.'], NIW = ['打开电源，窗降到一半以下，拉住开关到关严，再多拉 3 秒以上。', 'Power on, open it more than halfway, then hold the switch up until shut and for over 3 seconds more.'];
   const WINDOW = Object.fromEntries([
-    ...win(...GMW, ['encoregx', 'xt5', 'silverado', 'sierra', 'prologue']), ...win(...TYW, ['camry', 'rav4', 'bz4x', 'camryh', 'prius', 'corolla', 'tacoma', 'rx350']), ...win(...HYW, ['tucson', 'elantra', 'ioniq5', 'gv70']), ...win(...NIW, ['qx60', 'sentra']),
+    ...win(...GMW, ['encoregx', 'xt5', 'traverse', 'silverado', 'sierra', 'prologue']), ...win(...TYW, ['camry', 'rav4', 'bz4x', 'camryh', 'prius', 'corolla', 'tacoma', 'sienna', 'grandhighlander', 'fourrunner', 'corollacross', 'rx350']), ...win(...HYW, ['tucson', 'elantra', 'ioniq5', 'gv70']), ...win(...NIW, ['qx60', 'sentra']),
     ...win('升到关严后松手，再拉住 5 秒。降到全开后松手，再按住 5 秒，然后升上去。', 'Close it, let go, then hold up for 5 seconds. Open it fully, let go, hold down for 5 seconds, then close it.', ['rogue']),
     ...win('升到关严后继续拉住 2 秒，再降到全开后继续按住 2 秒。', 'Close it and keep holding for 2 seconds, then open it fully and keep holding for 2 seconds.', ['ram1500']),
     ...win('先解除车窗锁，把窗降到底，再拉住到关严，多拉 2 秒。', 'Release the window lock, open it fully, then hold the switch up until shut and 2 seconds more.', ['cx5']),
@@ -162,9 +162,10 @@
   const ANYW = [WZ + '多数车是升到关严后继续拉住几秒，再降到底继续按几秒。准确做法看手册“车窗”一节。', WE + 'On most cars, close it and hold the switch a few seconds, then open it fully and hold again. Your manual has the exact way under windows.'];
   const say = (zh, en) => ['换完机油后归零：' + zh, 'Reset after the oil change: ' + en], set = (ids, zh, en) => ids.map(id => [id, say(zh, en)]);
   const SERVICE = Object.fromEntries([
-    ...set(['camry', 'corolla'], '停好车，在仪表菜单里选“Vehicle Settings”，再选“Scheduled Maintenance”，选“Yes”。', 'park, open Vehicle Settings in the dash menu, choose Scheduled Maintenance, then Yes.'),
+    ...set(['camry', 'corollacross', 'sienna', 'corolla'], '停好车，在仪表菜单里选“Vehicle Settings”，再选“Scheduled Maintenance”，选“Yes”。', 'park, open Vehicle Settings in the dash menu, choose Scheduled Maintenance, then Yes.'),
     ...set(['rav4'], '停好车，在仪表菜单里选“Vehicle Settings”，再选“Scheduled Maintenance”，按提示归零。', 'park, open Vehicle Settings in the dash menu, choose Scheduled Maintenance and follow the prompt.'),
-    ...set(['camryh', 'tacoma', 'prius'], '停好车，在仪表菜单里选“Vehicle Settings”，再选“Oil Maintenance”，选“Yes”。', 'park, open Vehicle Settings in the dash menu, choose Oil Maintenance, then Yes.'),
+    ...set(['camryh', 'grandhighlander', 'tacoma', 'prius'], '停好车，在仪表菜单里选“Vehicle Settings”，再选“Oil Maintenance”，选“Yes”。', 'park, open Vehicle Settings in the dash menu, choose Oil Maintenance, then Yes.'),
+    ...set(['nx350'], '停好车，在中控屏打开“Vehicle customize”，选“Oil maintenance”，点“Reset”。', 'park, open Vehicle customize on the centre screen, choose Oil maintenance, then Reset.'),
     ...set(['rx350'], '停好车，在中控屏打开“Vehicle customize”，选“Utility”，再选“Oil maintenance”，点“Reset”。', 'park, open Vehicle customize on the centre screen, choose Utility, then Oil maintenance, then Reset.'),
     ...set(['accordh'], '通电，转方向盘右边的滚轮到“Maintenance Minder”，按住约 10 秒，再选要归零的项目。', 'power on, roll the right steering wheel selector to Maintenance Minder, hold it about 10 seconds, then pick the item to reset.'),
     ...set(['crvh'], '通电，转方向盘左边的滚轮到“Maintenance Minder”，按住约 10 秒，再选要归零的项目。', 'power on, roll the left steering wheel selector to Maintenance Minder, hold it about 10 seconds, then pick the item to reset.'),
@@ -173,6 +174,8 @@
     ...set(['silverado', 'sierra'], '通电，在仪表上翻到机油寿命，按住滚轮或里程按键，出现提示后选“YES”，直到变成 100%。', 'power on, show Oil Life on the dash, hold the thumbwheel or trip stem, choose YES when asked, and check that it reads 100%.'),
     ...set(['f150'], '通电，按“Menu”，选“Settings”，再选“Vehicle Maintenance”和“Oil Life”，按住“OK”到归零。', 'power on, press Menu, choose Settings, Vehicle Maintenance, Oil Life, then hold OK until it resets.'),
     ...set(['explorer'], '通电，在主菜单选“Vehicle Maintenance”和“Oil Life”，按住“OK”到归零。', 'power on, choose Vehicle Maintenance and Oil Life in the main menu, then hold OK until it resets.'),
+    ...set(['broncosport'], '通电，在主菜单依次选“Settings”“Vehicle”“Oil Life”，按住“OK”到显示 100%。', 'power on, choose Settings, Vehicle and Oil Life in the main menu, then hold OK until it reads 100%.'),
+    ...set(['bronco'], '通电，在中控屏依次选“Settings”“Vehicle Maintenance”“Oil Life Reset”，按住“OK”到提示完成。', 'power on, choose Settings, Vehicle Maintenance and Oil Life Reset on the screen, then hold OK until it confirms.'),
     ...set(['nautilus'], '通电，选“Vehicle Settings”和“Oil Life”，按住“OK”到归零。', 'power on, choose Vehicle Settings and Oil Life, then hold OK until it resets.'),
     ...set(['durango', 'grandcherokee', 'ram1500'], '不踩刹车按启动键，只通电不启动。在仪表上选“Vehicle Info”和“Oil Life”，按住“OK”到变成 100%。', 'press start without the brake, so the power is on and the engine off. Choose Vehicle Info and Oil Life on the dash, then hold OK until it reads 100%.'),
     ...set(['pacifica'], '通电，在仪表上翻到“Oil Life”，按住“OK”到变成 100%。', 'power on, show Oil Life on the dash, then hold OK until it reads 100%.'),

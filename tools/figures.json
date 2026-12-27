@@ -2555,6 +2555,650 @@
     "how": "original",
     "checked": "2026-12-23"
    }
+  },
+  "k4": {
+   "oil": {
+    "value": "0W-20 full synthetic, with filter: 2.0L 4.5 qt, 1.6L turbo 5.07 qt",
+    "src": "k4spec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "lug": {
+    "value": "79–94 lb·ft (107–127 N·m)",
+    "src": "k4lug",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "wait": {
+    "value": "about 15 minutes",
+    "src": "k4oil",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "key": {
+    "value": "CR2450, or CR2032 in a folding key",
+    "src": "k4key",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "cool": {
+    "value": "phosphate-based ethylene glycol coolant",
+    "src": "k4spec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "brake": {
+    "value": "DOT 4 LV",
+    "src": "k4spec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   }
+  },
+  "palisade": {
+   "oil": {
+    "value": "5W-30 (ACEA A5), 6.86 qt with filter",
+    "src": "paspec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "lug": {
+    "value": "79–94 lb·ft (107–127 N·m)",
+    "src": "palug",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "wait": {
+    "value": "about 15 minutes",
+    "src": "paoil",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "key": {
+    "value": "CR2032",
+    "src": "pakey",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "cool": {
+    "value": "phosphate-based ethylene glycol coolant",
+    "src": "pacool",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "brake": {
+    "value": "DOT 4 LV",
+    "src": "paspec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   }
+  },
+  "cx50": {
+   "oil": {
+    "value": "With filter: 2.5L 0W-20, 4.8 qt; 2.5L turbo 5W-30, 5.1 qt",
+    "src": "mxspec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "lug": {
+    "value": "80–108 lb·ft (108–147 N·m)",
+    "src": "mxtire",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "wait": {
+    "value": "at least 5 minutes",
+    "src": "mxoil",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "key": {
+    "value": "CR2032",
+    "src": "mxkeybat",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "cool": {
+    "value": "Mazda FL-22 coolant",
+    "src": "mxcool",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   },
+   "brake": {
+    "value": "DOT 3",
+    "src": "mxlube",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-25"
+   }
+  },
+  "corollacross": {
+   "oil": {
+    "value": "0W-16, 4.9 qt with filter",
+    "src": "corollacross",
+    "page": "544",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "lug": {
+    "value": "76 lb·ft (103 N·m)",
+    "src": "corollacross",
+    "page": "548",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "wait": {
+    "value": "more than 5 minutes",
+    "src": "corollacross",
+    "page": "544",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "key": {
+    "value": "CR2450 (CR2016 without the smart key)",
+    "src": "corollacross",
+    "page": "483",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "cool": {
+    "value": "Toyota SLLC coolant",
+    "src": "corollacross",
+    "page": "545",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "brake": {
+    "value": "DOT 3 or DOT 4",
+    "src": "corollacross",
+    "page": "547",
+    "how": "original",
+    "checked": "2026-12-25"
+   }
+  },
+  "fourrunner": {
+   "oil": {
+    "value": "0W-20, 6.6 qt with filter",
+    "src": "fourrunner",
+    "page": "535",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "lug": {
+    "value": "76 lb·ft (103 N·m) for aluminium wheels, 83 lb·ft (112 N·m) for steel wheels",
+    "src": "fourrunner",
+    "page": "540",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "wait": {
+    "value": "more than 5 minutes",
+    "src": "fourrunner",
+    "page": "535",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "key": {
+    "value": "CR2032 (CR2016 without the smart key)",
+    "src": "fourrunner",
+    "page": "455",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "cool": {
+    "value": "Toyota SLLC coolant",
+    "src": "fourrunner",
+    "page": "425",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "brake": {
+    "value": "DOT 3",
+    "src": "fourrunner",
+    "page": "539",
+    "how": "original",
+    "checked": "2026-12-25"
+   }
+  },
+  "grandhighlander": {
+   "oil": {
+    "value": "0W-20, 5.6 qt with filter",
+    "src": "grandhighlander",
+    "page": "522",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "lug": {
+    "value": "103 lb·ft (140 N·m)",
+    "src": "grandhighlander",
+    "page": "526",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "wait": {
+    "value": "about 5 minutes",
+    "src": "grandhighlander",
+    "page": "438",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "key": {
+    "value": "CR2450",
+    "src": "grandhighlander",
+    "page": "462",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "cool": {
+    "value": "Toyota SLLC coolant",
+    "src": "grandhighlander",
+    "page": "523",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "brake": {
+    "value": "DOT 3 or DOT 4",
+    "src": "grandhighlander",
+    "page": "525",
+    "how": "original",
+    "checked": "2026-12-25"
+   }
+  },
+  "tundra": {
+   "oil": {
+    "value": "0W-20, 7.7 qt with filter",
+    "src": "tundra",
+    "page": "436",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "lug": {
+    "value": "97 lb·ft (131 N·m) for aluminium wheels, 154 lb·ft (209 N·m) for steel wheels",
+    "src": "tundra",
+    "page": "437",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "lugnote": {
+    "value": "The two wheel types differ, so check which you have. Check aluminium wheels again after 1,000 miles.",
+    "src": "tundra",
+    "page": "397",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "key": {
+    "value": "CR2450",
+    "src": "tundra",
+    "page": "398",
+    "how": "original",
+    "checked": "2026-12-25"
+   }
+  },
+  "sienna": {
+   "oil": {
+    "value": "0W-16, 4.5 qt with filter. 0W-20 will do for a short time",
+    "src": "sienna",
+    "page": "692",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "lug": {
+    "value": "76 lb·ft (103 N·m)",
+    "src": "sienna",
+    "page": "696",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "wait": {
+    "value": "about 5 minutes",
+    "src": "sienna",
+    "page": "691",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "key": {
+    "value": "CR2450",
+    "src": "sienna",
+    "page": "595",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "cool": {
+    "value": "Toyota SLLC coolant",
+    "src": "sienna",
+    "page": "693",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "brake": {
+    "value": "DOT 3 or DOT 4",
+    "src": "sienna",
+    "page": "694",
+    "how": "original",
+    "checked": "2026-12-25"
+   }
+  },
+  "nx350": {
+   "oil": {
+    "value": "0W-20, 5.6 qt with filter",
+    "src": "nx350",
+    "page": "702",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "lug": {
+    "value": "103 lb·ft (140 N·m)",
+    "src": "nx350",
+    "page": "706",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "wait": {
+    "value": "about 5 minutes",
+    "src": "nx350",
+    "page": "702",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "key": {
+    "value": "CR2032",
+    "src": "nx350",
+    "page": "655",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "cool": {
+    "value": "Toyota SLLC coolant",
+    "src": "nx350",
+    "page": "703",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "brake": {
+    "value": "DOT 3 or DOT 4",
+    "src": "nx350",
+    "page": "705",
+    "how": "original",
+    "checked": "2026-12-25"
+   }
+  },
+  "traverse": {
+   "oil": {
+    "value": "5W-30 meeting dexos1, 6.0 qt with filter",
+    "src": "traverse",
+    "page": "333",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "lug": {
+    "value": "140 lb·ft (190 N·m)",
+    "src": "traverse",
+    "page": "334",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "wait": {
+    "value": "at least 15 minutes",
+    "src": "traverse",
+    "page": "260",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "key": {
+    "value": "CR2032",
+    "src": "traverse",
+    "page": "13",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "cool": {
+    "value": "DEX-COOL coolant",
+    "src": "traverse",
+    "page": "329",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "brake": {
+    "value": "DOT 4",
+    "src": "traverse",
+    "page": "329",
+    "how": "original",
+    "checked": "2026-12-25"
+   }
+  },
+  "broncosport": {
+   "oil": {
+    "value": "1.5L: 0W-20, 5.0 qt with filter. 2.0L: 5W-30, 5.3 qt with filter",
+    "src": "broncosport",
+    "page": "299",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "lug": {
+    "value": "100 lb·ft (135 N·m)",
+    "src": "broncosport",
+    "page": "365",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "lugnote": {
+    "value": "Check them again within 100 miles.",
+    "src": "broncosport",
+    "page": "365",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "turn": {
+    "value": "about half a turn",
+    "src": "broncosport",
+    "page": "362",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "wait": {
+    "value": "about 15 minutes",
+    "src": "broncosport",
+    "page": "297",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "key": {
+    "value": "CR2450",
+    "src": "broncosport",
+    "page": "60",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "cool": {
+    "value": "Ford yellow prediluted coolant (WSS-M97B57-A2)",
+    "src": "broncosport",
+    "page": "307",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "brake": {
+    "value": "DOT 4 LV",
+    "src": "broncosport",
+    "page": "175",
+    "how": "original",
+    "checked": "2026-12-25"
+   }
+  },
+  "bronco": {
+   "oil": {
+    "value": "5W-30 with filter: 2.3L and 2.7L 6.0 qt, Raptor 3.0L 7.0 qt",
+    "src": "bronco",
+    "page": "476",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "lug": {
+    "value": "100 lb·ft (135 N·m)",
+    "src": "bronco",
+    "page": "468",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "lugnote": {
+    "value": "Check them again within 100 miles.",
+    "src": "bronco",
+    "page": "468",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "turn": {
+    "value": "about half a turn",
+    "src": "bronco",
+    "page": "461",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "wait": {
+    "value": "about 15 minutes",
+    "src": "bronco",
+    "page": "361",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "key": {
+    "value": "CR2450",
+    "src": "bronco",
+    "page": "83",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "cool": {
+    "value": "Ford yellow prediluted coolant (WSS-M97B57-A2)",
+    "src": "bronco",
+    "page": "482",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "brake": {
+    "value": "DOT 4 LV",
+    "src": "bronco",
+    "page": "486",
+    "how": "original",
+    "checked": "2026-12-25"
+   }
+  },
+  "pilot": {
+   "oil": {
+    "value": "0W-20, 5.8 qt with filter",
+    "src": "pilot",
+    "page": "779",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "lug": {
+    "value": "94 lb·ft (127 N·m)",
+    "src": "pilot",
+    "page": "746",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "turn": {
+    "value": "about one turn",
+    "src": "pilot",
+    "page": "743",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "wait": {
+    "value": "about 3 minutes",
+    "src": "pilot",
+    "page": "698",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "key": {
+    "value": "CR2032",
+    "src": "pilot",
+    "page": "727",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "cool": {
+    "value": "Honda Type 2 coolant",
+    "src": "pilot",
+    "page": "702",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "brake": {
+    "value": "Honda DOT 3",
+    "src": "pilot",
+    "page": "705",
+    "how": "original",
+    "checked": "2026-12-25"
+   }
+  },
+  "odyssey": {
+   "oil": {
+    "value": "0W-20, 5.7 qt with filter",
+    "src": "odyssey",
+    "page": "761",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "lug": {
+    "value": "94 lb·ft (127 N·m)",
+    "src": "odyssey",
+    "page": "728",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "turn": {
+    "value": "about one turn",
+    "src": "odyssey",
+    "page": "725",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "wait": {
+    "value": "about 3 minutes",
+    "src": "odyssey",
+    "page": "677",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "key": {
+    "value": "CR2032",
+    "src": "odyssey",
+    "page": "708",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "cool": {
+    "value": "Honda Type 2 coolant",
+    "src": "odyssey",
+    "page": "681",
+    "how": "original",
+    "checked": "2026-12-25"
+   },
+   "brake": {
+    "value": "Honda DOT 3",
+    "src": "odyssey",
+    "page": "684",
+    "how": "original",
+    "checked": "2026-12-25"
+   }
   }
  },
  "coffee": {

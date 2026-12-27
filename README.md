@@ -9,7 +9,7 @@ An interactive 3D repair guide for coffee machines, cars and 3D printers. Pick a
 ## What it covers
 
 - **Coffee machines:** 19 semi-automatic espresso machines, 6 fully automatic (bean-to-cup) ones and 9 pod or capsule machines (Keurig and Nespresso), from 13 brands
-- **Cars:** 48 models from 32 brands sold in the US, with the manual year shown for each. Where we could not find a figure, the page says so
+- **Cars:** 62 models from 32 brands sold in the US, with the manual year shown for each. Where we could not find a figure, the page says so
 - **3D printers:** Bambu Lab A1 mini, A1 and P1S, and Elegoo Centauri Carbon, with the checks from the makers' own pages where they have them
 
 Answers for espresso and fully automatic machines also show **real repairs**: what happened to 378 home espresso machines taken to community repair events, including the ones that could not be fixed. The records rarely name a model, so they are shown by problem, as plain counts, and never as a brand ranking.
@@ -60,7 +60,7 @@ To go back to an earlier version of the site: Actions, "Test and publish site", 
 - `app/steps.js`: turns each step into a picture, short lines and the part to light up, without changing the words
 - `app/flows.js`: guided checks that ask one question at a time: no water, weak steam, a leaking handle, water underneath, no power and no heat, on all 19 machines with a portafilter. Steps rest on the model's own manual or its maker's help pages first. Where those say nothing, a general source is used and the page marks the step as general
 - `app/brew-flows.js`: three more for the same 19 machines: coffee runs too fast, too slow, or tastes sour or bitter
-- `app/cars-flows.js`: the guided checks for cars: brake noise, shaking and pulling to one side (all 48; anything that could make the car unsafe ends at "do not drive, have it towed"), will not start (all 48 cars; the Tesla and the Rivian have their own version, "dead or will not shift to Drive", and the hybrids and the other electric cars start from the ready light), tire pressure light (all 48 cars, electric ones too), check engine light (42 cars with an engine; the six electric ones have no such light and get "does not charge" instead), and engine overheating (the same 42; the electric ones get "range drops faster than expected"), AC not cold (all 48), glass that smears and glares on rainy nights (all 48; where the maker rules out abrasive cleaners on glass, polishing is left to a shop), and a key fob that does nothing (all 48; the Tesla and the Rivian start with the key card); anything beyond owner steps goes to a shop
+- `app/cars-flows.js`: the guided checks for cars: brake noise, shaking and pulling to one side (all 62; anything that could make the car unsafe ends at "do not drive, have it towed"), will not start (all 62 cars; the Tesla and the Rivian have their own version, "dead or will not shift to Drive", and the hybrids and the other electric cars start from the ready light), tire pressure light (all 62 cars, electric ones too), check engine light (56 cars with an engine; the six electric ones have no such light and get "does not charge" instead), and engine overheating (the same 56; the electric ones get "range drops faster than expected"), AC not cold (all 62), glass that smears and glares on rainy nights (all 62; where the maker rules out abrasive cleaners on glass, polishing is left to a shop), and a key fob that does nothing (all 62; the Tesla and the Rivian start with the key card); anything beyond owner steps goes to a shop
 - `app/says.js`, `app/match.js`: everyday sentences for each answer, and the search that learns from them in the browser. When it is not sure it shows three answers at most and asks one question
 - `tools/learn.js`: works out before each publishing what that search would otherwise learn in every reader's browser (`learned.gz`, made anew each time and never committed). If a sentence, answer, title or rule here differs from the ones it was made from, the page does not use it and learns by itself
 - `app/hear.js`, `app/small/`: a small language model that runs in the reader's browser (about 32 MB, fetched once after the page is up, skipped on a phone network or with data saving on). It only understands the wording and points at an answer that is already written; it never writes or changes one, the danger rules go before it, and the search works without it. Where it comes from and its licenses: `app/small/NOTICE.txt`. A newly trained one goes in with `node tools/small.js <folder>`; answers written after it was trained are found by the other two ways
@@ -76,7 +76,7 @@ To go back to an earlier version of the site: Actions, "Test and publish site", 
 - `app/auto-*.js`: the fully automatic machines: their models and answers, guided checks, how they work, drawings and 3D shape. They load after the files for the other coffee machines and add to them
 - `app/pod-*.js`: the same for the pod and capsule machines
 - `app/works.js`, `app/works-view.js`, `app/works.css`: how a machine works, step by step, and a "what if" simulation next to it, for the same 19 machines. Pipes inside are never drawn, and a simulation stops where the manual says nothing
-- `app/cars-works.js`: the same for all 48 cars: how a gasoline car starts (38), how the hybrid version starts (the 21 of them that are also sold as a hybrid), how a hybrid starts (4), how an electric car drives off (6), and how the car knows a tire is low (48). A sentence from a general source says that it is not from the model's manual
+- `app/cars-works.js`: the same for all 62 cars: how a gasoline car starts (51), how the hybrid version starts (the 31 of them that are also sold as a hybrid), how a hybrid starts (5), how an electric car drives off (6), and how the car knows a tire is low (62). A sentence from a general source says that it is not from the model's manual
 - `app/decide.js`, `app/decide-view.js`, `app/decide.css`: "Repair or replace?" for every machine and car. Danger comes first, then the warranty, then the free checks, then the costs the reader fills in. It also makes a repair record the reader can edit, copy, download or keep in the browser. Nothing is uploaded
 - `app/pics.js`: our own simple drawing for every step
 - `app/cases.js`, `app/real.js`: real repair records for coffee machines, and the page that shows them
@@ -90,7 +90,7 @@ Found a wrong step? Use "This is wrong" under the answer, or [open an issue](htt
 
 ## 中文说明
 
-Repair Atlas 是一个 3D 维修自查工具，目前有咖啡机和汽车两个版块。选择型号，点击出问题的零件，用中文或英文描述问题，再按步骤排查。也可以直接看图找问题，包括汽车仪表盘上的警告灯；步骤里的生词旁边有配图解释。每个答案都附来源链接。40 款车都可以逐步排查“打不着火”（纯电车是“没反应或挂不了挡”）和“胎压灯亮”，也都有工作原理演示和故障模拟。在电脑上，图上先显示各个系统，拉近后显示零件，也可以单独看一个零件或系统。页面默认显示英文，点右上角的“中文”即可切换，下次打开会记住。
+Repair Atlas 是一个 3D 维修自查工具，目前有咖啡机和汽车两个版块。选择型号，点击出问题的零件，用中文或英文描述问题，再按步骤排查。也可以直接看图找问题，包括汽车仪表盘上的警告灯；步骤里的生词旁边有配图解释。每个答案都附来源链接。62 款车都可以逐步排查“打不着火”（纯电车是“没反应或挂不了挡”）和“胎压灯亮”，也都有工作原理演示和故障模拟。在电脑上，图上先显示各个系统，拉近后显示零件，也可以单独看一个零件或系统。页面默认显示英文，点右上角的“中文”即可切换，下次打开会记住。
 
 **[打开 Repair Atlas](https://alexstarcodebase.github.io/repair-atlas/)**
 

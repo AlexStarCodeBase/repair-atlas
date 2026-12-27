@@ -314,21 +314,32 @@
     'camry/nostart': ['camry', car(TOYOTA, { blade: 1 })],
     'rav4/nostart': ['rav4', car(TOYOTA, { blade: 1 })],
     'corolla/nostart': ['corolla', car(TOYOTA, { key: touch('', 'the key') })],
-    'tacoma/nostart': ['tacoma', car(TOYOTA, { parkmore: STICK })],
+    'tacoma/nostart': ['tacoma', car(TOYOTA, { parkmore: STICK })], 
+    'nx350/nostart': ['nx350', car(TOYOTA)], 
+    'tundra/nostart': ['tundra', car(TOYOTA)], 
+    'grandhighlander/nostart': ['grandhighlander', car(TOYOTA)], 
+    'fourrunner/nostart': ['fourrunner', car(TOYOTA, { blade: 1 })], 
+    'corollacross/nostart': ['corollacross', car(TOYOTA)],
     'rx350/nostart': ['lexrx', car(TOYOTA)],
     'crv/nostart': ['crv', car(HONDA)],
     'civic/nostart': ['civic', car(HONDA, { hold: 1 })], 
     'hrv/nostart': ['hrv', car(HONDA, { hold: 1 })],
     'accord/nostart': ['accord', car(HONDA, { hold: 1 })],
-    'mdx/nostart': ['mdx', car(HONDA, { hold: 1, key: honda('A') })],
+    'mdx/nostart': ['mdx', car(HONDA, { hold: 1, key: honda('A') })], 
+    'odyssey/nostart': ['odyssey', car(HONDA)], 
+    'pilot/nostart': ['pilot', car(HONDA, { hold: 1 })],
     'elantra/nostart': ['elantra', car(KOREA, { blade: 1 })],
     'tucson/nostart': ['tucson', car(KOREA)],
     'gv70/nostart': ['gv70', car(KOREA)],
     'sportage/nostart': ['sportage', car(KOREA, { turn: 1 })], 
+    'palisade/nostart': ['palisade', car(KOREA)], 
+    'k4/nostart': ['k4', car(KOREA)], 
     'telluride/nostart': ['telluride', car(KOREA, { turn: 1 })], 
     'santafe/nostart': ['santafe', car(KOREA)],
     'f150/nostart': ['f150om', car({ blade: 1, slot: 1, least: ['5 升', '1.3 gal (5 L)'], parkmore: LOCK, flood: ford, key: slot('备用槽，按键朝车尾', 'the backup slot with its buttons toward the rear', '有中控台：槽在杯架的垫子下面。没有中控台：掀开中间的储物格盖。', 'With a center console, the slot is under the cup holder mat. Without one, lift the lid of the middle storage box.') })],
     'explorer/nostart': ['explorer', car({ slot: 1, least: ['3.8 升', '3.8 L (1 gal)'], parkmore: LOCK, flood: ford, key: slot('中控台储物格里的备用槽，按键朝车尾', 'the backup slot under the center console lid, with its buttons toward the rear') })], 
+    'bronco/nostart': ['bronco', car({ slot: 1, least: ['5 升', '5 L (1.3 gal)'], parkmore: ['手动挡挂空挡，把离合踩到底。试太多次，车会暂时不让启动，要等 15 分钟。', 'With a manual gearbox, use neutral and press the clutch right down. After too many tries the car blocks starting for 15 minutes.'], flood: ford, key: slot('中控储物盒里的备用槽，按键朝上，解锁键朝车头', 'the backup slot in the center console bin, buttons up, with the unlock button toward the front') })], 
+    'broncosport/nostart': ['broncosport', car({ slot: 1, least: ['3.8 升', '3.8 L (1 gal)'], parkmore: LOCK, flood: ford, key: slot('换挡旋钮前面储物盒里的备用槽（先拿开橡胶垫），按键朝上', 'the backup slot in the tray ahead of the shift knob, under the rubber mat, with its buttons facing up') })], 
     'maverick/nostart': ['maverick', car({ least: ['5 升', '5 L (1.3 gal)'], blade: 1, key: ['按一下遥控器的开锁键，把钥匙放在身边，离手机和金属远一点。再挂 P，踩住刹车，按启动键。', '锁车时留在车里的钥匙会被停用，按开锁键才恢复。', 'Press unlock on the remote and keep the key on you, away from phones and metal. Then shift to P, hold the brake and press the start button.', 'A key left inside while the car is locked gets switched off. Pressing unlock wakes it up.'] })],
     'nautilus/nostart': ['nautilus', car({ slot: 1, least: ['3.8 升', '1 gal (3.8 L)'], parkmore: LOCK, flood: ford, key: slot('中控台储物格里的备用槽，按键朝车尾', 'the backup slot under the center console lid, with its buttons toward the rear') })],
     'ram1500/nostart': ['ramom', car(MOPAR)],
@@ -338,7 +349,8 @@
     'pacifica/nostart': ['pacifica', car(MOPAR)],
     'silverado/nostart': ['silvom', car({ slot: 1, flood: gm(1), key: slot('中控台上的钥匙槽', 'the key pocket in the center console', '前排是整排座椅的车，槽在中间储物格的下层。', 'With a front bench seat, the pocket is in the lower part of the middle storage box.') })],
     'sierra/nostart': ['sierraom', car({ slot: 1, flood: gm(1), key: slot('中控台上的钥匙槽', 'the key pocket in the center console', '前排是整排座椅的车，槽在中间储物格的下层。', 'With a front bench seat, the pocket is in the lower part of the middle storage box.') })],
-    'xt5/nostart': ['xt5om', car({ slot: 1, flood: gm(1), key: slot('中控台储物格里的钥匙槽', 'the key pocket inside the center console box', '先掀起里面的托盘，才看得到槽。钥匙很久没动过，先晃一下再试。', 'Lift the tray inside to find it. If the key has not moved for a while, move it a little first and try again.') })],
+    'xt5/nostart': ['xt5om', car({ slot: 1, flood: gm(1), key: slot('中控台储物格里的钥匙槽', 'the key pocket inside the center console box', '先掀起里面的托盘，才看得到槽。钥匙很久没动过，先晃一下再试。', 'Lift the tray inside to find it. If the key has not moved for a while, move it a little first and try again.') })], 
+    'traverse/nostart': ['traverse', car({ slot: 1, flood: gm(1), key: slot('中控台扶手储物格里的钥匙槽', 'the key pocket inside the center console, under the armrest') })],
     'encoregx/nostart': ['encom', car({ slot: 1, flood: gm(0), key: slot('中控台上的钥匙槽，按键朝车头', 'the key pocket in the center console, buttons toward the front') })], 
     'trax/nostart': ['trax', car({ slot: 1, blade: 1, flood: gm(1), key: slot('放遥控钥匙的小槽，按键朝车头', 'the key pocket, buttons toward the front') })], 
     'equinox/nostart': ['equinox', car({ flood: gm(0), key: slot('杯架', 'the cup holder') })],
@@ -346,7 +358,8 @@
     'sentra/nostart': ['sentra', car(NISSAN, { parkmore: STICK })],
     'qx60/nostart': ['qx60', car(NISSAN)],
     'outlander/nostart': ['outlander', car(NISSAN)],
-    'cx5/nostart': ['cx5', car({ key: ['一直踩住刹车。启动键绿灯闪烁时，把钥匙车标的中心对准启动键。', '绿灯不闪、一直亮着时，再按启动键。钥匙上不要挂别的金属。', 'Keep the brake down. While the green light on the start button flashes, hold the center of the badge on the key against the button.', 'Press the button once the green light stays on. Keep other keys and metal away from it.'], flood: ['等 10 秒。拉驻车制动，挂 P，把油门踩到底，踩住刹车，按启动键。', '一启动马上松开油门，转速会突然升高。没启动就松开油门，再启动一次。', 'Wait 10 seconds. With the parking brake on and the car in P, press the accelerator to the floor, hold the brake and press the start button.', 'Let go of the accelerator the moment it starts, because the engine will rev up. If it does not start, try again with your foot off the accelerator.', 'nostart.flood'] })],
+    'cx5/nostart': ['cx5', car({ key: ['一直踩住刹车。启动键绿灯闪烁时，把钥匙车标的中心对准启动键。', '绿灯不闪、一直亮着时，再按启动键。钥匙上不要挂别的金属。', 'Keep the brake down. While the green light on the start button flashes, hold the center of the badge on the key against the button.', 'Press the button once the green light stays on. Keep other keys and metal away from it.'], flood: ['等 10 秒。拉驻车制动，挂 P，把油门踩到底，踩住刹车，按启动键。', '一启动马上松开油门，转速会突然升高。没启动就松开油门，再启动一次。', 'Wait 10 seconds. With the parking brake on and the car in P, press the accelerator to the floor, hold the brake and press the start button.', 'Let go of the accelerator the moment it starts, because the engine will rev up. If it does not start, try again with your foot off the accelerator.', 'nostart.flood'] })], 
+    'cx50/nostart': ['cx50', car({ key: ['一直踩住刹车。启动键绿灯闪烁时，把钥匙车标的中心对准启动键。', '绿灯不闪、一直亮着时，再按启动键。钥匙上不要挂别的金属。', 'Keep the brake down. While the green light on the start button flashes, hold the center of the badge on the key against the button.', 'Press the button once the green light stays on. Keep other keys and metal away from it.'], flood: ['等 10 秒。拉驻车制动，把油门踩到底，踩住刹车，按启动键。', '一启动马上松开油门，转速会突然升高。没启动就松开油门，再启动一次。', 'Wait 10 seconds. With the parking brake on, press the accelerator to the floor, hold the brake and press the start button.', 'Let go of the accelerator the moment it starts, because the engine will rev up. If it does not start, try again with your foot off the accelerator.', 'nostart.flood'] })],
     'outback/nostart': ['outback', car({ key: ['拉驻车制动，挂 P，踩住刹车，用钥匙碰启动键，钥匙按键朝向自己。', '听到提示音后，踩着刹车按启动键。', 'Set the parking brake, shift to P, hold the brake and touch the start button with the key, key buttons facing you.', 'After the chime, keep the brake down and press the button.'], flood: ['松开刹车按一下启动键，关掉电源，等 10 秒。再用力踩住刹车启动一次。', '每次按启动键不要超过 10 秒。', 'Press the button with your foot off the brake to switch the power off and wait 10 seconds. Then press the brake hard and start again.', 'Never hold the button for more than 10 seconds.', 'nostart.wait', 'startpress'] })], 
     'forester/nostart': ['forester', car({ blade: 1, hold: 1, key: ['拉驻车制动，挂 P，踩住刹车，用钥匙碰启动键，钥匙按键朝向自己。', '听到提示音后，踩着刹车按启动键。', 'Set the parking brake, shift to P, hold the brake and touch the start button with the key, key buttons facing you.', 'After the chime, keep the brake down and press the button.'], flood: ['松开刹车按一下启动键，关掉电源，等 10 秒。再用力踩住刹车启动一次。', '每次启动不要超过 10 秒。插钥匙启动的款：每次最多拧 10 秒，中间至少等 10 秒。', 'Press the button with your foot off the brake to switch the power off and wait 10 seconds. Then press the brake hard and start again.', 'Never crank for more than 10 seconds. With an ordinary key: turn it for 10 seconds at most and wait at least 10 seconds in between.', 'nostart.wait', 'startpress'] })], 
     'crosstrek/nostart': ['crosstrek', car({ blade: 1, hold: 1, key: ['拉手刹，挂 P，踩住刹车，用钥匙碰启动键，钥匙按键朝向自己。', '听到提示音后，踩着刹车按启动键。', 'Set the parking brake, shift to P, hold the brake and touch the start button with the key, key buttons facing you.', 'After the chime, keep the brake down and press the button.'], flood: ['松开刹车按一下启动键，关掉电源，等 10 秒。再用力踩住刹车启动一次。', '每次启动不要超过 10 秒。插钥匙启动的款：每次最多拧 10 秒，中间至少等 10 秒。', 'Press the button with your foot off the brake to switch the power off and wait 10 seconds. Then press the brake hard and start again.', 'Never crank for more than 10 seconds. With an ordinary key: turn it for 10 seconds at most and wait at least 10 seconds in between.', 'nostart.wait', 'startpress'] })],
@@ -378,7 +391,8 @@
   const RL = ['READY 灯', 'the READY light'], TOYKEY = touch('有车标的一面', 'the side of the key that has the badge'), HONKEY = honda('H');
   F.add({
     'camryh/nostart': ['camryh', ready({ light: RL, dim: 1, hold: 1, key: TOYKEY })],
-    'prius/nostart': ['prius', ready({ light: RL, dim: 1, hold: 1, key: TOYKEY })],
+    'prius/nostart': ['prius', ready({ light: RL, dim: 1, hold: 1, key: TOYKEY })], 
+    'sienna/nostart': ['sienna', ready({ light: RL, dim: 1, hold: 1, key: TOYKEY })],
     'accordh/nostart': ['accordh', ready({ light: RL, hold: 1, key: HONKEY })],
     'crvh/nostart': ['crvh', ready({ light: RL, hold: 1, key: HONKEY })],
     'ioniq5/nostart': ['ioniq5', ready({ ev: 1, light: RL, dim: 1, empty: 1, key: press })],
@@ -399,7 +413,13 @@
     'camry/tpms': ['camry', tire(FEW, blink('在仪表菜单里依次选“Vehicle Settings”“TPWS”“Set Pressure”，按住确认键，直到胎压灯闪 3 下。', 'In the dash menu choose "Vehicle Settings", "TPWS", "Set Pressure", and hold the OK button until the tire light blinks 3 times.'))],
     'rav4/tpms': ['rav4', tire(FEW, blink('在仪表菜单里依次选“Vehicle Settings”“TPWS”“Set Pressure”，按住确认键，直到胎压灯闪 3 下。', 'In the dash menu choose "Vehicle Settings", "TPWS", "Set Pressure", and hold the OK button until the tire light blinks 3 times.'))],
     'corolla/tpms': ['corolla', tire(FEW, stored('停稳并启动。在仪表菜单里依次选“Vehicle Settings”“TPWS setting”“Tire Pressure Setting”“Setting by Specified Pressure”，再选标签上的胎压。', 'Stop with the engine running. In the dash menu choose "Vehicle Settings", "TPWS setting", "Tire Pressure Setting", "Setting by Specified Pressure", then the pressures on the label.', '胎压灯慢闪 3 下，表示开始存入。', 'The tire light blinks slowly 3 times when it starts storing them.'))],
-    'tacoma/tpms': ['tacoma', tire(FEW, blink('在仪表菜单里依次选“Vehicle Settings”“TPWS setting”“Setting Pressure”，按住确认键，直到胎压灯闪 3 下。', 'In the dash menu choose "Vehicle Settings", "TPWS setting", "Setting Pressure", and hold the OK button until the tire light blinks 3 times.'))],
+    'tacoma/tpms': ['tacoma', tire(FEW, blink('在仪表菜单里依次选“Vehicle Settings”“TPWS setting”“Setting Pressure”，按住确认键，直到胎压灯闪 3 下。', 'In the dash menu choose "Vehicle Settings", "TPWS setting", "Setting Pressure", and hold the OK button until the tire light blinks 3 times.'))], 
+    'nx350/tpms': ['nx350', tire(FEW, stored('停稳并启动。在中间的屏幕上依次选“Vehicle customize”“Tire pressure”“Set indicated air pressure”，再选标签上的胎压。', 'Stop with the engine running. On the center screen choose "Vehicle customize", "Tire pressure", "Set indicated air pressure", then the pressures on the label.', '胎压灯慢闪 3 下，表示开始存入。', 'The tire light blinks slowly 3 times when it starts storing them.'))], 
+    'sienna/tpms': ['sienna', tire(FEW, blink('在仪表菜单里依次选“Vehicle Settings”“TPWS setting”“Setting Pressure”，按住确认键，直到胎压灯闪 3 下。', 'In the dash menu choose "Vehicle Settings", "TPWS setting", "Setting Pressure", and hold the OK button until the tire light blinks 3 times.'))], 
+    'tundra/tpms': ['tundra', tire(FEW, blink('在仪表菜单里依次选“Vehicle Settings”“TPWS”“Set Pressure”，按住确认键，直到胎压灯闪 3 下。', 'In the dash menu choose "Vehicle Settings", "TPWS", "Set Pressure", and hold the OK button until the tire light blinks 3 times.'))], 
+    'grandhighlander/tpms': ['grandhighlander', tire(FEW, stored('停稳并启动。在仪表菜单里依次选“Vehicle Settings”“TPWS setting”“Tire Pressure Setting”“Setting by Specified Pressure”，再选标签上的胎压。', 'Stop with the engine running. In the dash menu choose "Vehicle Settings", "TPWS setting", "Tire Pressure Setting", "Setting by Specified Pressure", then the pressures on the label.', '胎压灯慢闪 3 下，表示开始存入。', 'The tire light blinks slowly 3 times when it starts storing them.'))], 
+    'fourrunner/tpms': ['fourrunner', tire(FEW, blink('在仪表菜单里依次选“Vehicle Settings”“TPWS”“Set Pressure”，按住确认键，直到胎压灯闪 3 下。', 'In the dash menu choose "Vehicle Settings", "TPWS", "Set Pressure", and hold the OK button until the tire light blinks 3 times.'))], 
+    'corollacross/tpms': ['corollacross', tire(FEW, blink('在仪表菜单里依次选“Vehicle Settings”“TPWS setting”“Setting Pressure”，按住确认键，直到胎压灯闪 3 下。', 'In the dash menu choose "Vehicle Settings", "TPWS setting", "Setting Pressure", and hold the OK button until the tire light blinks 3 times.'))],
     'rx350/tpms': ['lexrx', tire(FEW, stored('停稳并启动。在中间的屏幕上依次选“Vehicle customize”“Tire pressure”“Set indicated air pressure”，再选标签上的胎压。', 'Stop with the engine running. On the center screen choose "Vehicle customize", "Tire pressure", "Set indicated air pressure", then the pressures on the label.', '胎压灯慢闪 3 下，表示开始存入。', 'The tire light blinks slowly 3 times when it starts storing them.'))],
     ...Object.fromEntries(['camryh', 'prius', 'bz4x'].map(id => [id + '/tpms', [id, tire(FEW, stored('停稳，让 READY 亮着。在仪表菜单里依次选“Vehicle Settings”“TPWS setting”“Tire Pressure Setting”“Setting by Specified Pressure”，再选标签上的胎压。', 'Stop with READY on. In the dash menu choose "Vehicle Settings", "TPWS setting", "Tire Pressure Setting", "Setting by Specified Pressure", then the pressures on the label.', '胎压灯慢闪 3 下，表示开始存入。', 'The tire light blinks slowly 3 times when it starts storing them.'))]])),
     'accordh/tpms': ['accordh', tire(hcal('中间屏幕的“Vehicle Settings”', 'the "Vehicle Settings" menu on the center screen', '30–60 mph (48–97 km/h)', '48–97 km/h'))],
@@ -411,15 +431,21 @@
     'civic/tpms': ['civic', tire(hcal('车辆设置“Vehicle Settings”', 'the "Vehicle Settings" menu'))], 
     'hrv/tpms': ['hrv', tire(hcal('仪表的“Vehicle settings”', 'the "Vehicle settings" menu on the dash', '30–60 mph (48–97 km/h)', '48–97 km/h'))],
     'accord/tpms': ['accord', tire(hcal('仪表的“Vehicle settings”', 'the "Vehicle settings" menu on the dash', '30–60 mph (48–97 km/h)', '48–97 km/h'))],
-    'mdx/tpms': ['mdx', tire(at('开几公里', 'Drive a few miles'))],
+    'mdx/tpms': ['mdx', tire(at('开几公里', 'Drive a few miles'))], 
+    'odyssey/tpms': ['odyssey', tire(at('开几公里', 'Drive a few miles'))], 
+    'pilot/tpms': ['pilot', tire(at('开几公里', 'Drive a few miles'))],
     'elantra/tpms': ['elantra', tire(FEW)],
     'tucson/tpms': ['tucson', tire(FEW)],
     'gv70/tpms': ['gv70', tire(FEW)],
     'sportage/tpms': ['sportage', tire(FEW)], 
+    'palisade/tpms': ['palisade', tire(FEW)], 
+    'k4/tpms': ['k4', tire(FEW)], 
     'telluride/tpms': ['telluride', tire(FEW)], 
     'santafe/tpms': ['santafe', tire(FEW)],
     'f150/tpms': ['f150om', tire(FORD)],
     'explorer/tpms': ['explorer', tire(FORD)], 
+    'bronco/tpms': ['bronco', tire(FORD)], 
+    'broncosport/tpms': ['broncosport', tire(FORD)], 
     'maverick/tpms': ['maverick', tire(FORD)],
     'nautilus/tpms': ['nautilus', tire(FORD, stored('打开电源，在屏幕的车辆设置里选胎压，按住重置键。', 'Switch the ignition on, open tire pressure in the vehicle settings on the screen, and hold the reset button.', '有的车没有这一项，就选“灯还亮着”。四个轮胎的胎压都对了才能做。', 'If your car does not have it, choose "The light is still on". Only do this once all four tires are right.'))],
     'ram1500/tpms': ['ramom', tire(MOP)],
@@ -429,7 +455,8 @@
     'pacifica/tpms': ['pacifica', tire(MOP)],
     'silverado/tpms': ['silvom', tire(ONCE, { beep: 1, again: 0 })],
     'sierra/tpms': ['sierraom', tire(ONCE, { beep: 1, again: 0 })],
-    'xt5/tpms': ['xt5om', tire(ONCE, { beep: 1, again: 0 })],
+    'xt5/tpms': ['xt5om', tire(ONCE, { beep: 1, again: 0 })], 
+    'traverse/tpms': ['traverse', tire(ONCE, { beep: 1, again: 0 })],
     'encoregx/tpms': ['encom', tire(ONCE, { beep: 1, again: 0 })], 
     'trax/tpms': ['trax', tire(ONCE, { beep: 1, again: 0 })], 
     'equinox/tpms': ['equinox', tire(ONCE, { beep: 1, again: 0 })],
@@ -437,7 +464,8 @@
     'sentra/tpms': ['sentra', tire(NIS, { beep: 1 })],
     'qx60/tpms': ['qx60', tire(NIS)],
     'outlander/tpms': ['outlander', tire(NIS, { beep: 1, cold: 0 })],
-    'cx5/tpms': ['cx5', tire(at('以 25 km/h 以上的速度开 10 分钟', 'Drive faster than 16 mph (25 km/h) for 10 minutes'))],
+    'cx5/tpms': ['cx5', tire(at('以 25 km/h 以上的速度开 10 分钟', 'Drive faster than 16 mph (25 km/h) for 10 minutes'))], 
+    'cx50/tpms': ['cx50', tire(at('以 25 km/h 以上的速度开 3 分钟', 'Drive faster than 16 mph (25 km/h) for 3 minutes'), { cold: 0 })],
     'outback/tpms': ['outback', tire(at('以 40 km/h 以上的速度开几分钟', 'Drive faster than 25 mph (40 km/h) for a few minutes'))], 
     'forester/tpms': ['forester', tire(at('以 32 km/h 以上的速度开几分钟', 'Drive faster than 20 mph (32 km/h) for a few minutes'))], 
     'crosstrek/tpms': ['crosstrek', tire(at('以 32 km/h 以上的速度开几分钟', 'Drive faster than 20 mph (32 km/h) for a few minutes'))],
@@ -615,12 +643,12 @@
     return { start: o.ev ? 'hit' : 'smell', seen: ['body', '地上有液体', 'Fluid on the ground'], nodes: n };
   }
 
-  const engine = { camry: ['camry', TY], rav4: ['rav4', TY], corolla: ['corolla', TY], tacoma: ['tacoma', TY], rx350: ['lexrx', TY], crv: ['crv', HM], civic: ['civic', HM], hrv: ['hrv', HM], accord: ['accord', HM], mdx: ['mdx', HM], elantra: ['elantra', HY], tucson: ['tucson', HY], gv70: ['gv70', HY], sportage: ['sportage', { cap: 1, oil: 1 }], telluride: ['telluride', { cap: 1 }], santafe: ['santafe', { oil: 1 }],
-    f150: ['f150om', FO], explorer: ['explorer', FO], maverick: ['maverick', { slow: frd, code: 0 }], nautilus: ['nautilus', FO], ram1500: ['ramom', MO], grandcherokee: ['jeepl', MO], wrangler: ['wrangler', { ...MO, cap: 1 }], durango: ['durango', MO], pacifica: ['pacifica', MO], silverado: ['silvom', GC], sierra: ['sierraom', GC], xt5: ['xt5om', GC], encoregx: ['encom', GC], trax: ['trax', GC], equinox: ['equinox', GC],
-    rogue: ['rogue', NI], sentra: ['sentra', { ...NI, cap: 1 }], qx60: ['qx60', NI], outlander: ['outlander', { ...NI, code: 0 }], cx5: ['cx5', { cap: 1, low: 1, code: 0 }], outback: ['outback', { slow: sub, cap: 1, code: 0 }], forester: ['forester', { slow: sub, cap: 1 }], crosstrek: ['crosstrek', { slow: sub, cap: 1 }], glc: ['glc', { cap: 1, code: 0 }], countryman: ['f60om', { slow: easy, cap: 1, code: 0 }], x3: ['x3', { slow: easy, cap: 1, code: 0 }], x1: ['x1', { slow: easy, cap: 1, code: 0 }], x5: ['x5', { slow: easy, cap: 1, code: 0 }], bmw3: ['bmw3', { slow: easy, cap: 1, code: 0 }], tiguan: ['tiguan', { slow: easy, cap: 1 }], q5: ['q5', { slow: easy, blink: 'mil.gentle', cap: 1 }], cayenne: ['cayenne', { cap: 'maybe' }], defender: ['defender', { slow: easy, blink: 'mil.gentle', cap: 1 }], xc60: ['xc60', {}],
+  const engine = { camry: ['camry', TY], rav4: ['rav4', TY], corolla: ['corolla', TY], tacoma: ['tacoma', TY], sienna: ['sienna', TY], tundra: ['tundra', TY], grandhighlander: ['grandhighlander', { cap: 1, low: 1, go: ['这款车的手册写着：停到安全的地方，马上联系经销商。', 'The manual for this car says to stop somewhere safe and contact a dealer right away.'] }], fourrunner: ['fourrunner', TY], corollacross: ['corollacross', { cap: 1, go: ['这款车的手册写着：停到安全的地方，马上联系经销商。', 'The manual for this car says to stop somewhere safe and contact a dealer right away.'] }], rx350: ['lexrx', TY], nx350: ['nx350', { cap: 1, low: 1, go: ['这款车的手册写着：停到安全的地方，马上联系经销商。', 'The manual for this car says to stop somewhere safe and contact a dealer right away.'] }], crv: ['crv', HM], civic: ['civic', HM], hrv: ['hrv', HM], accord: ['accord', HM], mdx: ['mdx', HM], odyssey: ['odyssey', { ...HM, low: ['13.3 升', '3.5 gallons (13.3 L)'] }], pilot: ['pilot', { ...HM, low: ['9.8 升', '2.6 gallons (9.8 L)'] }], elantra: ['elantra', HY], tucson: ['tucson', HY], gv70: ['gv70', HY], sportage: ['sportage', { cap: 1, oil: 1 }], palisade: ['palisade', {}], k4: ['k4', { cap: 1, oil: 1 }], telluride: ['telluride', { cap: 1 }], santafe: ['santafe', { oil: 1 }],
+    f150: ['f150om', FO], explorer: ['explorer', FO], bronco: ['bronco', { slow: frd, code: 0 }], broncosport: ['broncosport', { slow: frd, code: 0 }], maverick: ['maverick', { slow: frd, code: 0 }], nautilus: ['nautilus', FO], ram1500: ['ramom', MO], grandcherokee: ['jeepl', MO], wrangler: ['wrangler', { ...MO, cap: 1 }], durango: ['durango', MO], pacifica: ['pacifica', MO], silverado: ['silvom', GC], sierra: ['sierraom', GC], xt5: ['xt5om', GC], traverse: ['traverse', GC], encoregx: ['encom', GC], trax: ['trax', GC], equinox: ['equinox', GC],
+    rogue: ['rogue', NI], sentra: ['sentra', { ...NI, cap: 1 }], qx60: ['qx60', NI], outlander: ['outlander', { ...NI, code: 0 }], cx5: ['cx5', { cap: 1, low: 1, code: 0 }], cx50: ['cx50', { cap: 1, low: 1, code: 0 }], outback: ['outback', { slow: sub, cap: 1, code: 0 }], forester: ['forester', { slow: sub, cap: 1 }], crosstrek: ['crosstrek', { slow: sub, cap: 1 }], glc: ['glc', { cap: 1, code: 0 }], countryman: ['f60om', { slow: easy, cap: 1, code: 0 }], x3: ['x3', { slow: easy, cap: 1, code: 0 }], x1: ['x1', { slow: easy, cap: 1, code: 0 }], x5: ['x5', { slow: easy, cap: 1, code: 0 }], bmw3: ['bmw3', { slow: easy, cap: 1, code: 0 }], tiguan: ['tiguan', { slow: easy, cap: 1 }], q5: ['q5', { slow: easy, blink: 'mil.gentle', cap: 1 }], cayenne: ['cayenne', { cap: 'maybe' }], defender: ['defender', { slow: easy, blink: 'mil.gentle', cap: 1 }], xc60: ['xc60', {}],
     camryh: ['camryh', TY], prius: ['prius', TY], accordh: ['accordh', { ...HM, low: 1 }], crvh: ['crvh', { ...HM, low: 1 }] };
   // On a hybrid the engine may start or stop by itself at any time, so "engine off" has to be "power off, READY out". Applied to the checks written for gasoline cars.
-  const HEV = ['camryh', 'prius', 'accordh', 'crvh'], HEVWORDS = [
+  const HEV = ['camryh', 'sienna', 'prius', 'accordh', 'crvh'], HEVWORDS = [
     [/先不要熄火，怠速一会儿/g, '先不要关闭电源，让它开着等一会儿'], [/熄火后/g, '关闭电源后'], [/(先|马上)?熄火，等发动机放凉/g, '关闭电源，确认 READY 灭了，等发动机放凉'], [/我已经熄火/g, '我已经关闭电源'], [/已停车熄火/g, '已停车并关闭电源'], [/先不要熄火/g, '先不要关闭电源'], [/熄火/g, '关闭电源'], [/发动机启动后，/g, 'READY 亮起后，'], [/启动发动机/g, '按启动键，等 READY 亮'], [/让发动机怠速一会儿/g, '让电源开着，等一会儿'],
     [/switch the engine off/gi, m => m[0] === 'S' ? 'Switch the power off' : 'switch the power off'], [/With the engine running/g, 'With READY on'], [/Start the engine/g, 'Press start until READY is on'], [/Let the engine idle for a while/g, 'Leave the power on for a while'], [/leave the engine off/g, 'leave the power off'], [/Switch off and let the engine cool/g, 'Switch the power off, check that READY is out and let the engine cool']];
   const hybrid = f => { const fix = t => HEVWORDS.reduce((a, [re, to]) => a.replace(re, to), t), walk = v => typeof v === 'string' ? (/[\u4e00-\u9fff ]/.test(v) ? fix(v) : v) : Array.isArray(v) ? v.map(walk) : v; for (const n of Object.values(f.nodes)) { n.zh = walk(n.zh); n.en = walk(n.en); n.to = walk(n.to); } return f; };
@@ -643,8 +671,8 @@
   // Overheating: what each manual has the driver do first, and how much of the rest it leaves to the owner.
   const FEW_MIN = ['几分钟', 'for a few minutes'], SOME = ['一会儿', 'for a while'], TYH = { off: 1, acfan: 1 }, HNH = { fan: 1, idle: SOME }, KRH = { fan: 1, idle: SOME, half: 1 }, NIH = { fan: 1, heater: 1, idle: SOME }, FOH = { idle: ['几分钟', 'for several minutes'], load: 1 }, MOH = { heater: 1, idle: SOME, stay: 1, pro: 'all' };
   const GMH = (zh, en) => ({ fan: 1, heater: 1, idle: [zh, en], slow: 1, load: 1, mark: 1 }), G5 = GMH(' 5 分钟', 'for 5 minutes'), G3 = GMH(' 3 分钟', 'for 3 minutes');
-  const hot = { camry: TYH, rav4: TYH, corolla: TYH, tacoma: TYH, rx350: TYH, crv: HNH, civic: HNH, hrv: HNH, accord: HNH, mdx: HNH, elantra: KRH, tucson: KRH, gv70: KRH, sportage: KRH, telluride: KRH, santafe: KRH, f150: FOH, explorer: FOH, maverick: FOH, nautilus: FOH, ram1500: MOH, grandcherokee: MOH, wrangler: { idle: SOME, stay: 1, pro: 'all' }, durango: MOH, pacifica: MOH, silverado: G5, sierra: G5, xt5: G3, encoregx: G3, trax: G3, equinox: G3,
-    rogue: NIH, sentra: NIH, qx60: NIH, outlander: NIH, cx5: { fan: 1, idle: SOME }, outback: { fan: 1, idle: SOME }, forester: { fan: 1, idle: SOME }, crosstrek: { fan: 1, idle: SOME }, glc: { off: 1, front: 1, pro: 'level' }, countryman: { off: 1, neck: 1 }, x3: { off: 1, neck: 1 }, x1: { off: 1, neck: 1 }, x5: { off: 1, neck: 1 }, bmw3: { off: 1, neck: 1 }, tiguan: { off: 1 }, xc60: { idle: FEW_MIN }, q5: { idle: FEW_MIN, stay: 1 }, cayenne: { off: 1, front: 1 }, defender: { off: 1, pro: 'drive' },
+  const hot = { camry: TYH, rav4: TYH, corolla: TYH, tacoma: TYH, sienna: TYH, tundra: TYH, grandhighlander: TYH, fourrunner: TYH, corollacross: TYH, rx350: TYH, nx350: TYH, crv: HNH, civic: HNH, hrv: HNH, accord: HNH, mdx: HNH, odyssey: HNH, pilot: HNH, elantra: KRH, tucson: KRH, gv70: KRH, sportage: KRH, palisade: KRH, k4: KRH, telluride: KRH, santafe: KRH, f150: FOH, explorer: FOH, bronco: FOH, broncosport: FOH, maverick: FOH, nautilus: FOH, ram1500: MOH, grandcherokee: MOH, wrangler: { idle: SOME, stay: 1, pro: 'all' }, durango: MOH, pacifica: MOH, silverado: G5, sierra: G5, xt5: G3, encoregx: G3, traverse: G3, trax: G3, equinox: G3,
+    rogue: NIH, sentra: NIH, qx60: NIH, outlander: NIH, cx5: { fan: 1, idle: SOME }, cx50: { fan: 1, idle: SOME }, outback: { fan: 1, idle: SOME }, forester: { fan: 1, idle: SOME }, crosstrek: { fan: 1, idle: SOME }, glc: { off: 1, front: 1, pro: 'level' }, countryman: { off: 1, neck: 1 }, x3: { off: 1, neck: 1 }, x1: { off: 1, neck: 1 }, x5: { off: 1, neck: 1 }, bmw3: { off: 1, neck: 1 }, tiguan: { off: 1 }, xc60: { idle: FEW_MIN }, q5: { idle: FEW_MIN, stay: 1 }, cayenne: { off: 1, front: 1 }, defender: { off: 1, pro: 'drive' },
     camryh: TYH, prius: TYH, accordh: HNH, crvh: HNH };
   for (const [id, o] of Object.entries(hot)) F.add({ [id + '/overheat']: [engine[id][0], fit(id, heat(o))] });
   F.add({
@@ -683,7 +711,7 @@
   for (const id of Object.keys(engine)) F.add({ [id + '/thirsty']: [MAN(id), fit(id, thirst({ hev: HEV.includes(id) }))] });
   // Brake light and fluid under the car: every car. Oil light: every car with an engine.
   // Only these manuals have the owner start the engine again after topping up the oil. The others say to call the dealer first.
-  const AGAIN = { crv: 10, civic: 10, hrv: 10, accord: 10, mdx: 10, accordh: 10, crvh: 10, silverado: 10, sierra: 10, xt5: 10, encoregx: 10, trax: 10, elantra: 1, tucson: 1, gv70: 1, sportage: 1, telluride: 1, santafe: 1, q5: 1 }, NODIP = ['glc', 'x3', 'countryman', 'xc60', 'cayenne'], OILSTEPS = { q5: { screen: 1, level: [1], add: [2] }, defender: { level: [1, 2], add: [3] } };
+  const AGAIN = { crv: 10, civic: 10, hrv: 10, accord: 10, mdx: 10, odyssey: 10, pilot: 10, accordh: 10, crvh: 10, silverado: 10, sierra: 10, xt5: 10, traverse: 10, encoregx: 10, trax: 10, elantra: 1, tucson: 1, gv70: 1, sportage: 1, palisade: 1, k4: 1, telluride: 1, santafe: 1, q5: 1 }, NODIP = ['glc', 'x3', 'countryman', 'xc60', 'cayenne'], OILSTEPS = { q5: { screen: 1, level: [1], add: [2] }, defender: { level: [1, 2], add: [3] } };
   for (const id of [...Object.keys(engine), ...EVS]) F.add({ [id + '/brakelight']: [MAN(id), brakelamp(says('stop.amber', id))], [id + '/leaks']: [MAN(id), fit(id, puddle({ ev: !engine[id], screen: id === 'q5' || NODIP.includes(id) }))] });
   for (const id of Object.keys(engine)) { const m = A.modelOf(id); F.add({ [id + '/oillight']: [MAN(id), fit(id, oillamp({ nodip: NODIP.includes(id), again: AGAIN[id], wait: A.say(m, 'wait'), oil: A.say(m, 'oilgrade'), ...OILSTEPS[id] }))] }); }
   if (typeof module !== 'undefined') { module.exports = F; require('./sorts.js'); }   // the browser loads sorts.js by itself
