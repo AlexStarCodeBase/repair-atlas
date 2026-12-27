@@ -11,16 +11,22 @@
       word: /车|发动机|引擎|油门|方向盘|轮胎|变速箱|汽油|排气管|\b(car|truck|suv|van|vehicle|engine|hood|bonnet|t[iy]res?|dashboard|brakes?|steering|gasoline)\b/i },
     // Only words that mean nothing else: a nozzle, a bed or an error code belong to other things too.
     { id: 'printer', at: 'printers', mark: 'nozzle', own: true, name: ['3D 打印机', '3D printers'], cross: ['这像是 3D 打印机的问题', 'This sounds like a 3D printer problem'], near: ['“3D 打印机”里也有接近的', 'Close matches in 3D printers'],
-      word: /3d ?打印|打印(?!说明书|手册|记录|发票|小票|出来的?(说明|资料|清单))|热床|热端|挤出机|首层|切片|光固化|耗材(丝|盘|卷|断|受潮|打结|潮了)|\b(3d[- ]?print\w*|printers?|hot ?end|extruder|(?<!bulb )filament|(print|heated) ?bed|build plate|slicer|pla|petg|bambu\w*|elegoo|centauri|(uncured|liquid|printer) resin|resin (printer|print|vat)s?)\b/i }
+      word: /3d ?打印|打印(?!说明书|手册|记录|发票|小票|出来的?(说明|资料|清单))|热床|热端|挤出机|首层|切片|光固化|耗材(丝|盘|卷|断|受潮|打结|潮了)|\b(3d[- ]?print\w*|printers?|hot ?end|extruder|(?<!bulb )filament|(print|heated) ?bed|build plate|slicer|pla|petg|bambu\w*|elegoo|centauri|(uncured|liquid|printer) resin|resin (printer|print|vat)s?)\b/i },
+    // A bike has brakes, tires and a throttle too, so while a bike is named, or this section is open, only the words in over mean a car.
+    { id: 'ebike', at: 'ebikes', mark: 'pedals', own: true, name: ['电动自行车', 'E-bikes'], cross: ['这像是电动自行车的问题', 'This sounds like an e-bike problem'], near: ['“电动自行车”里也有接近的', 'Close matches in E-bikes'],
+      over: { car: /(?<!被)汽车(?!撞)|轿车|卡车|皮卡|越野车|发动机|引擎|变速箱|方向盘|汽油|排气管|\b((?<!by an? )(cars?|trucks?|suv|van)(?! (hit|clipped|cut|door|turned|pulled|behind))|engine|hood|bonnet|dashboard|steering|gasoline)\b/i },
+      word: /电动?(自行|单|助力|踏板助力)车|电自行车|(?<!放|装|带|载|拉|辆)自行车(?!架|托架|支架)|折叠车|\b(e-?bikes?|electric (bikes?|bicycles?)|(?<!(dirt|motor|exercise|stationary) |on an? )bikes?(?! ?(racks?|carriers?|hitch|mounts?|knocked|hit|scraped|scratched|ran))|bicycles?(?! ?(racks?|carriers?|hitch|mounts?))|pedal[- ]assist|lectric|aventon|velotric|radrunner|rad power)\b/i }
   ];
   const get = id => LIST.find(s => s.id === id);
+  // Does the question name this section? open = the section it was typed in. over = the words that still mean an older section where a newer one shares the rest.
+  const names = (id, q, open) => { const near = LIST.find(s => s.id !== id && s.over && s.over[id] && (s.id === open || s.word.test(q))); return (near ? near.over[id] : get(id).word).test(q); };
   const api = { LIST, get,
     // Whose list of parts this is. The first section is the one without a mark.
     of: parts => (LIST.find(s => s.mark && parts[s.mark]) || LIST[0]).id,
     // One wording of every section, such as { coffee: 'Coffee machines', car: 'Cars' }.
     say: (what, li) => Object.fromEntries(LIST.map(s => [s.id, s[what][li]])),
-    names: (id, q) => get(id).word.test(q),
+    names,
     // May a question asked in section a be answered from section b?
-    meet: (a, b, q) => !(get(a).own || get(b).own) || get(b).word.test(q) };
+    meet: (a, b, q) => !(get(a).own || get(b).own) || names(b, q, a) };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasSections = api;
 })(typeof self !== 'undefined' ? self : this);
