@@ -92,6 +92,17 @@ One problem on one machine can be led from the first question to "fixed": Tell, 
 - `app/line-view.js` draws the card. Its rows of buttons have fixed heights and places on every screen: yes left, no right, lesser choices under them, back at the lower left. Drawings stand above the buttons and never move them. `app/line-scene.js` draws the picture, `app/line.css` is the layout.
 
 The ordinary page is drawn underneath as before, and the line presses its answers. That keeps one record, one danger rule and one set of sources. To add a machine or a problem, add an entry to `line-data.js`; `tests/line.test.js` walks every way through it and fails if a node has no words, a step has no source or a way does not end.
+## How do I wash this?
+
+A small section of its own, at `#laundry` or `#laundry/wool`, with a button beside the others in the header (`Laundry`). The washing machines link to it. It is no check of a fault: the reader picks the clothes, says what the care label allows, how dirty they are and which washer it is, and gets one plan and then one act per screen. At most four presses; the washer is asked once and kept in the browser (`atlas-washer`).
+
+- `app/care-data.js` holds the words: fifteen kinds of clothes, each with cycle, water, spin, detergent and drying, and the page every line rests on. A line without a source is shown as our own advice. Where pages disagree, `note` says so.
+- `app/care.js` works out the next question and the plan. Gasoline comes before everything, then the care label, then the washer's own manual (`never`), then the pages about the clothes. A setting the washer does not offer becomes the next gentler one, never a hotter or faster one. Anything with cooking oil on it, and anything without a label, is never tumbled.
+- `app/care-view.js`, `app/care-pics.js` and `app/care.css` draw it. The rows of buttons stand in the same place on every screen, as in the guided line. `app.js` only opens it, closes it and hands over the language.
+
+The names on the panel come from the washers in `wash-models.js`: a model with `cycles` appears in the question "Which washer do you have?" by itself. `cycles` = `{ src, page, he, never, list }`, where `list` has one entry per kind of cycle (`normal`, `heavy`, `delicate`, `wool`, `perm`, `towels`, `bulky`, `sport`, `sheets`, ...) with `name` as printed on the panel, `temps`, `temp`, `spins`, `spin` and `max` in pounds. `he` is the page that asks for HE detergent, and `never` names kinds of clothes its manual rules out, with the page. Until a model has it, `OWN` in `care-data.js` stands in with the one washer read for this page.
+
+`tests/care.test.js` walks every way through for every washer; `tests/browser/care.js` does it in a real browser at five window sizes.
 
 ## A new section
 
