@@ -344,6 +344,11 @@
       dwnormal: '滤网那里总有一小滩水要紧吗|洗完里面都是水珠|底下总有薄薄一层水是坏了吗|留一点水是不是设计成这样的|there is always a little puddle near the filter, is that ok|the walls are covered in droplets|is a cup of water in there a problem|should it be bone dry inside',
       dwother: '我的不是博世|能不能倒通乐|可以用管道疏通剂吗|惠而浦的底部有水|型号在哪儿看|mine is not a bosch|can i pour drano in it|can i use drain cleaner|where do i find the model number|what if i have a different brand',
       dwwater: '洗完打开门下面一滩水|脏水都积在里面|洗好了水却不走|一开门里面全是水|水泡着滤网|昨晚洗的今早还有一池水|程序走完了水还在|最后一步抽不干水|老是要用杯子往外舀水|排水的时候嗡嗡响但水不下去|there is a pool of dirty water in the bottom|opened the door and it was full of water|the water never goes down|it hums but the water stays|i have to scoop water out every time|water sitting over the filter this morning|it finished but the tub is still flooded|gross water in there after every load|the last step never empties it|shows e61|it says e:92-40'
+    },
+    wash: {
+      '-': '洗衣机多少钱|哪个牌子的洗衣机好|衣服洗不干净|门打不开|不进水|不排水|开不了机|有霉味|怎么清洗滚筒|洗衣液放哪儿|漏水|衣服洗完很皱|which washer should i buy|clothes come out dirty|the door is locked|it does not fill|it will not drain|it wont turn on|it smells like mildew|how do i clean the drum|where does the detergent go|it leaks from the door|how long is a normal cycle|the remote app does not connect',
+      waother: '我的不是 LG|我家是上开盖的|是和烘干机叠在一起的|惠而浦的一脱水就跳|三星的也一样|mine is a top loader|mine is not an lg|it is a one piece tower|the dryer sits on top of it|what if i have another brand',
+      washake: '一甩干整个阳台都在震|洗到最后像要飞起来|自己从墙边挪出来了|楼下邻居说像在打桩|每次甩干都咣咣响|搬家以后甩起来特别凶|新买的一脱水就跳舞|衣服拧成一团然后机器乱晃|脱着脱着就停下来重新加水|屏幕跳 UE|it dances across the laundry room|sounds like a helicopter at the end|the whole floor trembles when it spins|it crept out from the wall|bangs against the cabinet on the last part|got a new one and it goes crazy in the spin|started after we moved house|one heavy blanket and it goes nuts|it stops spinning and says ue|the machine hops around|clothes end up in one lump and it thuds'
     }
   };
   if (typeof module !== 'undefined') module.exports = SAYS; else root.AtlasSays = SAYS;
