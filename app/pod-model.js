@@ -87,6 +87,18 @@
     } else if (m.kind === 'v') { add(g, cyl(1.9, 1.9, .5, 36), red(), 0, 31.4, 5.2); key(0, 31.8, 5.2, 1.3, 0); }
     else { add(g, box(6.4, .7, 3.6, .3), red(), 0, T + .3, -8); key(-1.5, T + .8, -8, 1, 0, true); key(1.5, T + .8, -8, 1.3, 0); }
 
+    // The jug side of the K-Duo and the separate milk frother of the K-Café stand to the right of the machine. Our own simple shapes.
+    if (keep.includes('carafe')) {
+      const X = x1 + 9; g = part('carafe', 12, 0, 6);
+      add(g, box(15, 2, 17, .6), dark(), X, 1.4, 4); add(g, cyl(6, 6, .5, 40), steel(), X, 2.7, 4); add(g, cyl(5.4, 6.2, 11, 40, true), clear(.35), X, 8.6, 4); add(g, cyl(5.8, 6, 6, 40), coffee(), X, 6.2, 4); add(g, cyl(4.6, 5.2, 1, 40), dark(), X, 14.6, 4);
+      add(g, tube([[X + 5.4, 13, 4], [X + 9, 12, 4], [X + 8.6, 6, 4], [X + 5.9, 5, 4]], .5), dark()); add(g, box(14, 6, 15, .8), cream(), X, 21, 4); add(g, cyl(4.8, 3, 4, 36), dark(), X, 17.2, 4);
+    }
+    if (keep.includes('frother')) {
+      const X = x1 + 7.5; g = part('frother', 12, 2, 6);
+      add(g, cyl(5.4, 5.8, 1.8, 40), dark(), X, 1.2, 5); add(g, cyl(4.4, 4.4, 12, 40, true), steel(), X, 8.2, 5); add(g, cyl(4.1, 4.1, 5, 40), M(0xfffdf6, 0, .6), X, 5.4, 5); add(g, cyl(4.6, 4.6, .8, 40), clear(.5), X, 14.6, 5); add(g, cyl(.2, .2, 8, 12), steel(), X, 7.5, 5); add(g, cyl(1.5, 1.5, .4, 24), steel(), X, 8.6, 5);
+      add(g, tube([[X + 4.4, 12, 5], [X + 7.4, 11, 5], [X + 7.2, 6, 5], [X + 4.4, 5, 5]], .45), dark());
+    }
+
     // Drip tray, cord
     g = part('tray', 0, -4, 13); const tl = F - 1.6;
     add(g, box(W - 1.6, 1.8, tl, .6), dark(), 0, 3.4, F / 2 + .8); add(g, box(W - 2.6, .3, tl - 1, .12), steel(), 0, 4.4, F / 2 + .8);

@@ -312,6 +312,15 @@
   // No model chosen: the same check. Its first question finds out whether the steps fit.
   const ANY = [{ id: '', fam: 'any', brand: '', name: '', lacks: [] }], COMMON = ALL.answersOf({ M: ANY, V, KIND: 'dish', PART1, ANSWERS, JOBS, KEYS });
   for (const m of [...M, ...ANY]) for (const e of m.kb) if (FROM[e.id]) { const f = FROM[e.id], s = f[m.fam] || f[KIN[m.fam]]; e.src = typeof s === 'function' ? s(m.fam) : s; }
+  // A code opens the check it belongs to, for the maker whose code it is. The rest of them open the list of codes, which says what to do about each.
+  // "bE", "HE" and "PE" are ordinary words or letters, so they need the word "code" or "error" beside them.
+  const BOE = { dwwater: 'e24|e25|e22|e61-03|e61-02|e92-40|e:61-03|e:61-02|e:92-40', dwleak: 'e15|e30-00|e31-00|e34-00|e:30-00|e:31-00|e:34-00', dwcode: 'e18|e12|e27|e32-00|e20-60|e90-01|e:32-00|e:20-60|e:90-01' }, WHIRL = { dwwater: 'f9e1|f9 e1', dwleak: 'f8e4|f8 e4', dwstart: 'h20|h2o', dwcode: 'f7e2|f6e1|f7 e2|f6 e1' };
+  const CODES = { bo3: BOE, bo5: BOE, bo8: BOE, wh: WHIRL, ka: WHIRL,
+    ge: { dwwater: 'ftd|f56|c1|c3', dwleak: 'leak detected|999', dwclean: 'c6', dwcode: 'c7|c8|cup open|prs|pf|h2o|h20' },
+    sa: { dwwater: '5c|sc|5e|se|oc|oe|0c|0e', dwleak: 'lc|le', dwcode: '4c|4e|3e|1e|ie|6e|ap|3c|9e|hc|error+be|code+be|error+he|code+he|tc1|te' },
+    lg: { dwwater: 'oe|0e', dwleak: 'ae|ei|e1|fe', dwstart: 'cl|ie|1e', dwdry: 'cd', dwcode: 'ne|te|le|f31|f35|error+be|code+be|error+he|code+he|error+pe|code+pe' },
+    any: { dwwater: 'e24|e25|f9e1|ftd|oe|5c', dwleak: 'e15|f8e4', dwcode: 'e18|h20' } };
+  for (const m of [...M, ...ANY]) for (const e of m.kb) { const c = (CODES[m.fam] || {})[e.id]; if (c) { e.kw += '|' + (e.id === 'dwcode' ? c : c.split('|').flatMap(x => [x, x + ' error', 'error ' + x, x + ' code', 'code ' + x, x + ' error code', 'error code ' + x, 'shows ' + x, 'dishwasher shows ' + x, '代码 ' + x, '错误 ' + x, '显示 ' + x, '报错 ' + x]).join('|')); e.keys = e.kw.split('|'); } }
   // Other makers' pages stand behind these, so they are not marked as written for this series.
   for (const m of M) for (const e of m.kb) if (e.id === 'dwother' || e.id === 'dwnormal' && KIN[m.fam] === 'bo') e.own = 0;
   for (const e of ANY[0].kb) e.own = 0;

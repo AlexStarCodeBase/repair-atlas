@@ -14,7 +14,7 @@ const same = m => { const like = ALL.filter(x => x !== m && KIND(x) === KIND(m))
 const MEANT = {
   'marax/wanddrip': 'its own manual gives other steps, so its plain list is kept',
   'bianca/sensor': 'the same', 'kes6551/airlock': 'the same', 'bes870/traywater': 'the same', 'e24/channel': 'the same',
-  'e8/astuck': 'its brewer cannot be taken out by the owner', 'essenzamini/pgrounds': 'its manual says nothing about grounds in the cup',
+  'e8/astuck': 'its brewer cannot be taken out by the owner', 'essenzamini/pgrounds': 'its manual says nothing about grounds in the cup', 'citiz/pgrounds': 'the same', 'pixie/pgrounds': 'the same',
   'ec9155/steam': 'its manual names no cause of weak steam that could be shown',
   'silvia/warranty': 'the maker publishes no terms for home machines, so the page sends the reader to the seller', 'go/warranty': 'the same',
   'roomba600/works': 'the pages we could read do not say how its parts work together',

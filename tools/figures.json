@@ -4102,6 +4102,99 @@
     "how": "original",
     "checked": "2026-12-23"
    }
+  },
+  "kclassic": {
+   "off": {
+    "value": "2 hours",
+    "src": "kclassic",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   }
+  },
+  "kexpress": {
+   "off": {
+    "value": "5 minutes",
+    "src": "kexpress",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   }
+  },
+  "ksupreme": {
+   "off": {
+    "value": "5 minutes",
+    "src": "ksup",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   }
+  },
+  "kduo": {
+   "off": {
+    "value": "5 minutes",
+    "src": "kduo",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   }
+  },
+  "kcafe": {
+   "off": {
+    "value": "2 hours",
+    "src": "kcafe",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   }
+  },
+  "vertuopop": {
+   "tank": {
+    "value": "0.6 L",
+    "src": "vertuopop",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "off": {
+    "value": "2 minutes",
+    "src": "vertuopop",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   }
+  },
+  "citiz": {
+   "tank": {
+    "value": "1 L",
+    "src": "citiz",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "off": {
+    "value": "9 or 30 minutes",
+    "src": "citiz",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   }
+  },
+  "pixie": {
+   "tank": {
+    "value": "0.7 L",
+    "src": "pixie",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "off": {
+    "value": "9 or 30 minutes",
+    "src": "pixie",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   }
   }
  }
 }
