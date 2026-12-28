@@ -97,7 +97,6 @@
     ['dish', /光亮剂/, /\brinse aid\b/i, '光亮剂', 'Rinse aid', '另外倒进去的液体，让水从碗上滑下来，干得快。不是洗涤剂。', 'A liquid with its own small tank. It makes water slide off the dishes so they dry. It is not detergent.', () => small(r(14, 4, 20, 8, 2, 'dark') + r(10, 12, 28, 26, 4, 'water'))],
     ['dish', /air gap/, /\bair gap\b/i, '小圆帽（air gap）', 'Air gap', '有的水槽在水龙头旁边有这个小圆帽，防止脏水流回洗碗机。', 'A small round cap beside the faucet on some sinks. It keeps dirty water from running back.', () => small(p('M6 36h36', 'thick') + r(16, 12, 16, 24, 6, 'mid'))],
     ['dish', /断路器/, /\bbreaker\b/i, '断路器', 'Circuit breaker', '配电箱里的开关，一个管一路电。', 'A switch in the home panel. Each one controls one circuit.', () => small(r(14, 6, 20, 32, 3) + r(18, 10, 12, 12, 2, 'dark'))],
-    ['dish', /叶轮/, /\bimpeller\b/i, '叶轮', 'Impeller', '排水泵里转动的小轮子，把水推出去。', 'The small wheel in the drain pump that pushes the water out.', () => small(wheel(24, 20))],
     ['dish', /排水泵盖|泵盖/, /\bpump cover\b/i, '排水泵盖', 'Pump cover', '滤网下面的小盖子，能用勺子撬开。', 'The small cover below the filter. A spoon lifts it off.', () => small(cover(24, 24))],
     ['dish', /厨余处理机/, /\bgarbage disposals?\b/i, '厨余处理机', 'Garbage disposal', '装在水槽下面、把剩菜打碎的机器。', 'The machine under the sink that grinds up food scraps.', () => small(r(12, 8, 24, 28, 5, 'dark') + p('M10 6h28', 'thick'))]
   );

@@ -306,6 +306,10 @@
   // No model chosen: the same check. Its first question finds out whether the steps fit.
   const ANY = [{ id: '', fam: 'any', brand: '', name: '', lacks: [] }], COMMON = ALL.answersOf({ M: ANY, V, KIND: 'vacuum', PART1, ANSWERS, JOBS, KEYS });
   for (const m of [...M, ...ANY]) for (const e of m.kb) if (FROM[e.id]) e.src = FROM[e.id][m.fam];
+  // A numbered error opens the check it belongs to, for the maker whose number it is. The others open the list, which says what to do about each.
+  const no = (...n) => n.flatMap(x => ['error ' + x, '错误 ' + x, '错误' + x, 'err ' + x]).join('|'), CHARGE = [1, 2, 3, 4, 5, 6, 7, 8, 9, 21].flatMap(x => ['charging error ' + x, '充电错误 ' + x, '充电错误' + x]).join('|'), ROCK = { rvjam: no(1, 2, 5, 6, 7), rvcharge: no(12, 13), rvdock: no(22, 23) };
+  const CODES = { rv6: { rvdebris: no(2), rvjam: no(5, 7, 9, 10), rvdock: no(18), rvcharge: CHARGE }, rvi: { rvdebris: no(2), rvjam: no(4, 5, 9), rvdock: no(17, 18), rvcharge: CHARGE }, rvj: { rvdock: no(18), rvcharge: CHARGE }, rk5: ROCK, rk7: ROCK };
+  for (const m of M) for (const e of m.kb) { const c = (CODES[m.fam] || {})[e.id]; if (c) { e.kw += '|' + c; e.keys = e.kw.split('|'); } }
   for (const e of ANY[0].kb) e.own = 0;
   A.KB.push(...ANY[0].kb);
 
