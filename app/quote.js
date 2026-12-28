@@ -246,6 +246,7 @@
     // What the reader sees decides what is worth asking first. It goes into the message as a fact, and a second press takes it out again.
     if (x) box.append(...[el('p', { className: 'head', textContent: x.see.q[r.kind] }), el('div', { className: 'chips dc-chips', role: 'group' }, ...Object.entries(x.see[r.kind]).map(([k, s]) => btn(s, 'q-see-' + k, set('q-see-' + k, () => { d.sees = d.sees === k ? null : k; }), d.sees === k))), d.sees ? el('p', { className: 'qt-mean' }, x.see.mean[r.kind][d.sees], ...(d.sees === 'light' && c.light ? [' ', btn(x.light, 'q-light', c.light, undefined, 'text')] : [])) : null].filter(Boolean));
     box.append(el('p', { className: 'head' }, t.q[r.parts]), el('div', { className: 'chips dc-chips', role: 'group' }, ...['yes', 'no', 'unsure'].map(k => btn(t.proof[k], 'q-' + k, set('q-' + k, () => { d.proof = k; }), d.proof === k))));
+    if (x && c.before) box.append(el('p', { className: 'soft' }, btn(x.before, 'q-before', c.before, undefined, 'text')));
     if (d.proof) {
       // What was typed shows up in the list at once. The page is not drawn anew for it, or the next click would be lost.
       const note = k => k === 'items' ? works(lang, r, d) : (d.note[k] || '').trim(), kinds = itemsOf(r).map(k => [k, t.item[k](r.parts)]), told1 = el('ul'), list = () => told1.replaceChildren(...kinds.filter(([k]) => d.has[k]).map(([k, s]) => el('li', { textContent: s + (note(k) ? (zh ? '：' : ': ') + note(k) : '') })));
