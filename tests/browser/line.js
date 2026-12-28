@@ -1,4 +1,4 @@
-// The guided line (app/line.js) in a real browser, offline: every way through the Bambino, in Chinese and English, at three window sizes. On every screen the question and the
+// The guided line (app/line.js) in a real browser, offline: every way through the Bambino, in Chinese and English, at four window sizes. On every screen the question and the
 // main button must be in full view without scrolling, and nothing may cover them. Needs what run.js needs.
 // node tests/browser/line.js          all of it
 // OUT=folder keeps a picture of every different screen, with the drawing.
@@ -21,7 +21,7 @@ const WAYS = {
     tank: ['No', 'All steps', 'Back', '*', '*', 'It flows now'], seat: ['Yes', 'Yes'], coffee: ['Yes', 'No', 'The portafilter is already off', 'Yes, normally'], wipe: ['Yes', 'No', 'The portafilter is already off', 'Little or none', 'Yes', 'I have everything'], repair: ['Yes', 'No', 'The portafilter is already off', 'Little or none', 'No', 'Send it for repair']
   }
 };
-const SIZES = [[1280, 720], [1440, 900], [1024, 700]];
+const SIZES = [[1280, 720], [1440, 900], [1024, 700], [1280, 650]];
 
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r)); const url = 'http://127.0.0.1:' + server.address().port + '/', home = new URL(url).origin, browser = await chromium.launch();
