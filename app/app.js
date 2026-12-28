@@ -1060,8 +1060,8 @@
   }
   // A quote has its questions in the page, not in a bar: in a short window it is set smaller, so that they and all their answers are in sight before anything is scrolled.
   function fitQuote() {
-    const o = $('out'), s = $('scroll'), y = s.scrollTop, last = [...o.querySelectorAll('.qt .dc-chips button:not([data-k^=q-to-])')].pop(); o.classList.remove('lean'); if (!last) return;
-    if (last.getBoundingClientRect().bottom - s.getBoundingClientRect().top + s.scrollTop > s.clientHeight) o.classList.add('lean'); s.scrollTop = y;
+    const o = $('out'), s = $('scroll'), y = s.scrollTop, last = [...o.querySelectorAll('.qt .dc-chips button:not([data-k^=q-to-])')].pop(); o.classList.remove('lean', 'leaner'); if (!last) return;
+    for (const c of ['lean', 'leaner']) if (last.getBoundingClientRect().bottom - s.getBoundingClientRect().top + s.scrollTop > s.clientHeight) o.classList.add(c); s.scrollTop = y;
   }
   let failed = false, aimed = '';
 
