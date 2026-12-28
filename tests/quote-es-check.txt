@@ -181,3 +181,19 @@ D|tengo que frenar con mucha anticipación, $700 por pastillas delanteras
 D|$700 pastillas delanteras, y en las bajadas me da pánico
 D|Se siente aire en el pedal. $700 pastillas delanteras
 D|Me quedé botado sin freno, $700 pastillas delanteras
+D|$950 por pastillas y discos delanteros. El carro ya no me hace caso
+D|Me cobran $700 por pastillas delanteras. El auto ya no es seguro
+D|$700 por pastillas delanteras, el coche no es confiable así
+D|¿Es seguro el carro así? $700 por pastillas delanteras
+D|$800 frenos delanteros, llego tarde a la parada porque no baja la velocidad
+D|El taller pide $900 por discos y pastillas delanteros y me da miedo salir
+D|$900 discos y pastillas delanteros. Le doy al freno y sigue
+D|$900 discos y pastillas delanteros. No hay respuesta al pisar
+D|$900 discos y pastillas delanteros. El carro casi no
+D|Mi hija usa el auto y no le para bien, $900 discos y pastillas delanteros
+D|La luz roja del tablero sigue prendida, $900 discos y pastillas delanteros
+D|No hay presión, $900 discos y pastillas delanteros
+D|El pedal no regresa, $900 discos y pastillas delanteros
+D|Me dicen que el líquido de frenos se está saliendo, $900 discos y pastillas delanteros
+N|Mi carro no hace ruido, ¿por qué cambiar pastillas delanteras por $400?
+N|En este caso, ¿es justo pagar $700 por pastillas delanteras?
