@@ -850,7 +850,7 @@
     const back = btn(w.back, leave, 'text'), qc = checkOf(); back.id = 'back'; back.prepend(svg('M10 3L5 8l5 5', 16));
     return [el('div', { className: 'bar top' }, back, btn(w.smoke, () => { halt('car', null); showStop(); }, 'alarm')), el('p', { className: 'said' }, el('span', { className: 'soft', textContent: w.said }), el('q', { textContent: st.q.trim() }), ' ', btn(w.edit, () => leave(true), 'text')), el('h2', { className: 'big', textContent: w.title }),
       qc ? quoteCard(qc) : el('p', { textContent: w.other }), el('details', { className: 'all rest', open: !qc }, el('summary', { textContent: QT.T.es.more }), el('ol', {}, ...w.list.map((s, i) => el('li', {}, el('b', { textContent: i + 1 }), el('span', { textContent: s }))))),
-      el('div', { className: 'src' }, el('p', {}, el('b', { textContent: w.src + ': ' }), link(S.ftcrepair), ' · ', link(S.carspad), ' (' + w.chk + ' ' + A().CHECKED + ')'), legal())];
+      el('div', { className: 'src' }, el('p', {}, el('b', { textContent: w.src + ': ' }), link(S.ftcrepair), ...(qc && !qc.r.kind ? [' · ', link(S.carspad)] : []), ' (' + w.chk + ' ' + A().CHECKED + ')'), legal())];
   }
   // Offered among the cars; at the top, and in every section, when the browser itself is set to Spanish.
   const spoken = () => (navigator.languages || []).some(x => /^es\b/i.test(x)), offerEs = () => { if (!ES || !QT || st.part || !(st.cat === 'car' || spoken())) return null; const b = btn(ES.T.offer, () => { if (st.cat !== 'car') setCat('car'); st.es = true; $('q').value = st.q = ''; st.view = 'list'; draw(); $('q').focus({ preventScroll: true }); }, 'text'); b.lang = 'es'; b.dataset.k = 'es'; return el('p', { className: 'soft' }, b); };
