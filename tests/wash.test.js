@@ -61,6 +61,13 @@ for (const [q, want] of [['my LG WM4000HWA shakes', 'lg3600'], ['wm3400cw walks'
 for (const [q, want] of [['lg washtower shakes', /WashTower/], ['WKEX200HBA', /WashTower/], ['miele washer', /Miele/], ['speed queen front load washer', /Speed Queen/], ['electrolux top load washer', /Electrolux/], ['GFW148SSMWW', /another number/], ['海尔洗衣机脱水晃', /洗衣机/]]) ok(want.test(N.missing(q) || '') && !N.find(q).length, 'a washer that is not covered', q, N.missing(q), JSON.stringify(N.find(q)));
 for (const q of ['my bes870 leaks', 'camry 2024', 'bosch 800 series dishwasher', 'samsung tv', 'lg monitor']) ok(!/WashTower|top load|洗衣机/.test(N.missing(q) || '') && !N.find(q).some(x => x.cat === 'wash'), 'another thing taken for a washer', q, N.missing(q));
 
+// --- the panels for the laundry guide: single models with their own page, and only settings the guide knows
+const HOT = ['xhot', 'hot', 'warm', 'cold', 'tap'], FAST = ['xhigh', 'high', 'medium', 'low', 'none']; ok(D.PANELS.length > 5 && new Set(D.PANELS.map(m => m.id)).size === D.PANELS.length, 'every panel once');
+for (const { id: who, kind, full, cycles: c } of D.PANELS) {
+  ok(D.modelOf(kind) && full && D.S[c.src] && SITE.test(D.S[c.src][1]) && c.page && /^\d{4}-\d\d-\d\d$/.test(c.checked) && c.list.normal, who, 'its kind, its guide, page and day'); ok(N.find(full.replace(/^\S+( Queen)? /, '')).some(x => x.id === kind), who, 'its number leads to its kind', full);
+  for (const [k, x] of Object.entries(c.list)) ok(x.name && x.temps.length && x.temps.every(t => HOT.includes(t)) && x.spins.length && x.spins.every(t => FAST.includes(t)) && (!x.temp || x.temps.includes(x.temp)) && x.spins.includes(x.spin), who, k, 'its settings');
+}
+
 // --- the search, on sentences that it was not taught, and on questions it has no answer for
 const taught = new Set(Object.values(SAYS.wash).flatMap(s => s.split('|'))), first = q => { const r = D.search(q, null, D.kbFor('lgfront')); return ((r.hits || [])[0] || { e: {} }).e.id; };
 for (const q of ['脱水时晃动大', '洗衣机甩干抖得厉害', '脱水的时候机器会走', '显示 UE', 'shakes in the spin cycle', 'my washer is vibrating a lot', 'it walks across the floor', 'loud banging during spin', 'off balance', 'UE error']) { ok(!taught.has(q), 'taught', q); ok(first(q) === 'washake', 'found', q, first(q)); }

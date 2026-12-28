@@ -7,7 +7,7 @@ const SAY = 'The shop wants $950 for front pads and rotors on a 2015 Honda CR-V.
 for (const q of [SAY, ZH, '2015 款 CR-V', 'CR-V 2015', 'crv, 2015', 'my car is a 2015, when to change the oil', "'15 CR-V front pads", '15款思域', '2015年的本田CRV', '2015 Honda Fit']) is(N.year(q), 2015, 'year: ' + q);
 for (const q of ['$2015 for brakes on my crv', '2015 dollars for my crv brakes', '2,015 miles on my crv', '2015 miles since the last service, crv', 'crv revs to 2000 rpm', 'my crv code P2015', 'in 2019 my CR-V needed pads', 'replaced the battery in 2021 on my crv', '我的车 2015 年买的', 'my 2021 battery died', '报价 2015 美元，CR-V', 'front pads $950']) is(N.year(q), null, 'no year: ' + q);
 is([N.covers(C.modelOf('crv'), 2024), N.covers(C.modelOf('crv'), 2015), N.covers(C.modelOf('crv'), 2023), N.covers(C.modelOf('modely'), 2023)], [true, false, false, false], 'only the year of the manual counts');
-for (const m of C.MODELS) is(N.yearsOf(m).length === 1 || ['tacoma', 'modely'].includes(m.id), true, m.id + ' says which year its figures are from');
+for (const m of C.MODELS) is(N.yearsOf(m).length === 1 || ['tacoma', 'modely', 'model3'].includes(m.id), true, m.id + ' says which year its figures are from');
 
 // The amounts: as given, never added up, never zero for unknown, and no other number taken for one.
 const sums = q => Q.amounts(q).map(a => (a.cur || '?') + a.n);

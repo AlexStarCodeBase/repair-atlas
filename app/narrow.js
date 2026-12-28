@@ -43,6 +43,11 @@
     ],
     dish: [
       ['drain', '底部有水，排不掉', 'Water stays at the bottom', 'dwwater dwnormal'],
+      ['clean', '洗不干净', 'Dishes come out dirty', 'dwclean'],
+      ['dry', '洗完是湿的', 'Dishes stay wet', 'dwdry'],
+      ['leak', '漏水', 'It leaks', 'dwleak'],
+      ['start', '不启动', 'It will not start', 'dwstart'],
+      ['code', '错误代码', 'An error code', 'dwcode'],
       ['which', '别的洗碗机', 'Another dishwasher', 'dwother']
     ],
     wash: [
