@@ -144,15 +144,17 @@
   // What stands in the question box is a draft. It becomes the question only here, when the reader does something with it, and every
   // such path then goes through stopped() before anything is shown or sent.
   const commit = () => { if (!$('ask').hidden) st.q = $('q').value; };
-  const kept = {}, M = window.AtlasMatch, N = window.AtlasNamed, P = () => PACKS[st.cat], A = () => P().api, partsOf = m => A().partsOf(m), search = (...a) => A().search(...a);
+  const kept = {}, M = window.AtlasMatch, ES = window.AtlasSpanish, N = ES ? ES.names : window.AtlasNamed, P = () => PACKS[st.cat], A = () => P().api, partsOf = m => A().partsOf(m), search = (...a) => A().search(...a);
   // A section may reword only some lines of a group such as `guide`; the rest stay as they are.
   const t = k => { const own = P().text[st.lang][k], all = T[st.lang][k]; return own && all && own.constructor === Object ? { ...all, ...own } : own ?? all; }, li = () => st.lang === 'zh' ? 0 : 1, pn = id => (mod()?.names?.[id] || A().PARTS[id])[li()], KB = () => A().kbFor(st.model), mod = () => A().modelOf(st.model), entry = () => KB().find(e => e.id === st.id);
+  // A quote typed in Spanish (quote-es.js) is read and answered in Spanish, whichever language the rest of the page is in. st.es = asked for before anything was typed.
+  const esp = () => !!ES && !!QT && (st.q.trim() ? ES.is(st.q) : !!st.es && st.cat === 'car');
   // Every way to an answer asks this first: search, parts, lists, back and the web lookup. True = the warning is on screen instead.
   const APIS = Object.fromEntries(Object.entries(PACKS).map(([c, p]) => [c, p.api]));
   const danger = q => window.AtlasRisk.check(q, st.cat, APIS, !!(mod() && (mod().ev || mod().hev)));
   // note = something added on the way through a check: only the rules may end a check that is under way.
   function stopped(note) {
-    commit(); const r = danger(st.q), hurt = M.hurt(M.plain(st.q)), like = !r && !hurt && !note && st.cleared !== st.q ? QT && QT.unsafe(st.q, window.CarAtlas.sound(M.plain(st.q))) ? ['car', 'tow'] : likely(st.q) : null; if (!r && !hurt && !like) return false;
+    commit(); const es = esp() && ES.danger(st.q), r = danger(st.q), hurt = M.hurt(M.plain(st.q)), like = !r && !hurt && !note && st.cleared !== st.q ? QT && QT.unsafe(st.q, window.CarAtlas.sound(M.plain(st.q))) ? ['car', 'tow'] : esp() ? es && ['car', es.kind] : likely(st.q) : null; if (!r && !hurt && !like) return false;
     if (st.auto) { st.part = null; st.auto = false; }
     if (like) { halt(...like); st.like = true; return true; }
     if (r) halt(r.from, r.kind); else if (['rise', 'sink'].includes(hurt)) halt(st.cat, 'aid-' + hurt); else { halt(st.cat, null); st.view = 'none'; }
@@ -313,13 +315,13 @@
   }
   // First without the small model. When that asks about danger first, it stands: whatever the model makes of the words, it can add to the caution and never take it away.
   function lookup(asis, after = draw) {
-    look(asis, after); const ear = !['wait', 'danger'].includes(st.view) && st.wary !== true && window.AtlasHear && window.AtlasHear.of(st.q); if (!ear) return repaired();
+    look(asis, after); const ear = !esp() && !['wait', 'danger'].includes(st.view) && st.wary !== true && window.AtlasHear && window.AtlasHear.of(st.q); if (!ear) return repaired();
     M.hear(ear); try { look(asis, after); } finally { M.hear(null); } repaired();
   }
   // Repaired a short while ago and back again (shopnote.js): straight to the checks of that problem, which begin with the note to the shop. A danger that has to be ruled out
   // first, and the question which car it is, keep their pages. So does a new price: the quote card stands, with a way to that note.
   function repaired() {
-    if (!['choose', 'guess', 'entry'].includes(st.view) || st.wary === true || st.misfit || st.view === 'entry' && SN && st.id === SN.ENTRY || st.view === 'entry' && st.id === 'quote' && checkOf() || !backOf() || !KB().some(e => e.id === SN.ENTRY)) return;
+    if (esp() || !['choose', 'guess', 'entry'].includes(st.view) || st.wary === true || st.misfit || st.view === 'entry' && SN && st.id === SN.ENTRY || st.view === 'entry' && st.id === 'quote' && checkOf() || !backOf() || !KB().some(e => e.id === SN.ENTRY)) return;
     Object.assign(st, fresh(), { untold: st.untold || !!st.wary, wary: false, loose: false, view: 'entry', id: SN.ENTRY, hits: [SN.ENTRY, ...st.hits.filter(id => id !== SN.ENTRY)].slice(0, 4) }); const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); }
   }
   // Takes the car out of the choice when the question gives it a year that none of our figures are for. True = done, so nobody is asked which of them it is.
@@ -339,7 +341,7 @@
   // A quote for any brakes whose words leave a danger to rule out: what is left without the ordinary words still speaks of the brakes, the pedal or the speed (QT.drift), or the
   // small model or the rules for cars are uneasy about it. Asked anew for every question, on every way to that page: a search, a card in a list, a link. Only an answer to
   // exactly this question settles it.
-  const doubt = q => { if (!QT || !QT.read(q) || st.cleared === q) return false; const car = window.CarAtlas, s = car.sound(M.plain(q)), left = QT.bared(s); return QT.drift(s) || M.uneasy(q) || car.unsure(left) || st.cat === 'car' && !(Math.min(dangerous(left), dangerous(q)) < .3); };
+  const doubt = q => { if (ES && QT && ES.is(q)) return st.cleared !== q && ES.doubt(q); if (!QT || !QT.read(q) || st.cleared === q) return false; const car = window.CarAtlas, s = car.sound(M.plain(q)), left = QT.bared(s); return QT.drift(s) || M.uneasy(q) || car.unsure(left) || st.cat === 'car' && !(Math.min(dangerous(left), dangerous(q)) < .3); };
   function askQuote() { if (!inStep()) keepView(0); Object.assign(st, fresh(), { id: null, hits: ['quote'], hurt: false, loose: false, untold: false, alt: null, misfit: null, view: 'choose', wary: true }); }
   const quotedPart = r => r.kind ? QT.PART[r.kind] : 'brake';
   function quoteFirst(models) {
@@ -351,6 +353,11 @@
     if (st.model !== was) { alone = null; st.brand = mod() ? mod().brand : ''; scene3 && scene3.build(); }
     if (ask) { askQuote(); return true; }
     const part = quotedPart(any); if (!inStep()) keepView(0); Object.assign(st, fresh(), { id: 'quote', hits: ['quote'], hurt: false, loose: false, wary: false, untold: sensed(st.q), alt: null, misfit: null, view: 'entry', part, auto: true }); scene3 && scene3.focus(part); return true;
+  }
+  // Spanish words: the card for a quote we know, and otherwise what helps with any quote. The danger question comes first here too.
+  function spanish() {
+    if (quoteFirst(N.find(st.q))) return; if (st.cat !== 'car') { const q = st.q; setCat('car'); $('q').value = st.q = q; }
+    if (doubt(st.q)) return askQuote(); if (!inStep()) keepView(0); Object.assign(st, fresh(), { id: 'quote', hits: ['quote'], hurt: false, loose: false, wary: false, untold: false, alt: null, misfit: null, view: 'entry', part: null });
   }
   // The quote that was just on the page. After "edit", what is typed next may only add to it ("they gave me the thickness but no reason for new rotors"): then it is joined to
   // those words, so that the car, the amount, the parts and the answers stay. A whole quote of its own takes nothing over, and where the two do not go together the card asks
@@ -369,18 +376,18 @@
   const checkOf = () => { const r = st.cat === 'car' && st.q.trim() ? ownQuote(st.q) : null; return r && { r: works[st.q] || r, d: checks[st.q] = checks[st.q] || QT.start(r) }; };
   function quoteCard(x) {
     const y = N.year(st.q) || (st.car && st.car.year), named = N.find(st.q).find(m => m.cat === 'car');
-    const go = q => { $('q').value = st.q = q; same = null; lookup(false, draw); draw(); }, here = joined && joined.q === st.q ? joined : null, alone = () => { const q = here.more, zh = /[\u4e00-\u9fff]/.test(q); joined = null; go(QT.read(q) || !here.ask ? q : [carName(), QT.JOB[zh ? 'zh' : 'en'][here.r.parts]].filter(Boolean).join(zh ? ' ' : ', ') + (zh ? '。' : '. ') + q); }, all = QT.quotes(st.q);
-    const whole = QT.read(st.q), job = whole && QT.JOB[/[\u4e00-\u9fff]/.test(st.q) ? 'zh' : 'en'][whole.parts];
-    const two = all && all.map(p => { const q = !QT.read(p) && whole.kind ? job + (/[\u4e00-\u9fff]/.test(p) ? '。' : '. ') + p : p, r = QT.read(q), who = /\bshop [a-e]\b|\b(?:the )?(?:other|another|second) \w+|\bdealer\w*|另外?一?[家份]|第二[家份]|[A-Ea-e甲乙丙]\s?店/i.exec(q); return { label: [who && who[0], r && QT.money(QT.start(r), r)].filter(Boolean).join(' ') || q.slice(0, 24), go: () => { joined = null; const c = N.find(st.q).find(m => m.cat === 'car'), y = N.year(st.q); go(c && !N.find(q).length ? [y, A().modelOf(c.id).full].filter(Boolean).join(' ') + '. ' + q : q); } }; });
+    const go = q => { $('q').value = st.q = q; same = null; lookup(false, draw); draw(); }, here = joined && joined.q === st.q ? joined : null, alone = () => { const q = here.more, zh = /[\u4e00-\u9fff]/.test(q), es = ES && ES.is(q); joined = null; go(QT.read(q) || !here.ask ? q : [carName(), QT.JOB[zh ? 'zh' : es ? 'es' : 'en'][here.r.parts]].filter(Boolean).join(zh ? ' ' : ', ') + (zh ? '。' : '. ') + q); }, all = QT.quotes(st.q);
+    const es = esp(), whole = QT.read(st.q), job = whole && QT.JOB[/[\u4e00-\u9fff]/.test(st.q) ? 'zh' : es ? 'es' : 'en'][whole.parts];
+    const two = all && all.map(p => { const q = !QT.read(p) && whole.kind ? job + (/[\u4e00-\u9fff]/.test(p) ? '。' : '. ') + p : p, r = QT.read(q), who = /\b(?:otro |segundo )?(?:taller|concesionari[oa]|agencia)(?: [a-e]\b)?|\bshop [a-e]\b|\b(?:the )?(?:other|another|second) \w+|\bdealer\w*|另外?一?[家份]|第二[家份]|[A-Ea-e甲乙丙]\s?店/i.exec(q); return { label: [who && who[0], r && QT.money(QT.start(r), r)].filter(Boolean).join(' ') || q.slice(0, 24), go: () => { joined = null; const c = N.find(st.q).find(m => m.cat === 'car'), y = N.year(st.q); go(c && !N.find(q).length ? [y, A().modelOf(c.id).full].filter(Boolean).join(' ') + '. ' + q : q); } }; });
     const more = { two, ask: here && here.ask ? { sum: here.sum, yes: () => { here.ask = false; draw(); }, no: alone } : null, own: here && !here.ask && !here.later ? alone : null, later: here && here.later ? { sum: here.sum, go: () => { link({ ...here, q: here.all, later: false }); lookup(false, draw); draw(); } } : null };
-    return QT.draw({ ...x, ...more, lang: st.lang, el, car: { year: y, name: mod() ? mod().full : st.car && st.car.name || (named ? A().modelOf(named.id).full : stranger(st.q)) },
-      again: k => { draw(); const n = $('out').querySelector(k ? `[data-k="${k}"]` : '.qt'); if (n) { n.focus({ preventScroll: true }); if (n.setSelectionRange) n.setSelectionRange(n.value.length, n.value.length); } }, open: () => follow(x.r.kind ? QT.OPEN[x.r.kind] : 'wearlife'), light: KB().some(e => e.id === 'battlight') ? () => follow('battlight') : null, before: x.r.kind === 'ac' && backOf() && KB().some(e => e.id === SN.ENTRY) ? () => follow(SN.ENTRY) : null, record: () => openDecide('record'),
+    return QT.draw({ ...x, ...more, lang: es ? 'es' : st.lang, el, car: { year: y, name: mod() ? mod().full : st.car && st.car.name || (named ? A().modelOf(named.id).full : stranger(st.q)) },
+      again: k => { draw(); const n = $('out').querySelector(k ? `[data-k="${k}"]` : '.qt'); if (n) { n.focus({ preventScroll: true }); if (n.setSelectionRange) n.setSelectionRange(n.value.length, n.value.length); } }, open: es ? null : () => follow(x.r.kind ? QT.OPEN[x.r.kind] : 'wearlife'), light: !es && KB().some(e => e.id === 'battlight') ? () => follow('battlight') : null, before: !es && x.r.kind === 'ac' && backOf() && KB().some(e => e.id === SN.ENTRY) ? () => follow(SN.ENTRY) : null, record: es ? null : () => openDecide('record'),
       danger: s => { if (s === undefined) { halt('car', x.r.kind ? null : 'brake'); showStop(); return true; } if (!s.trim()) return false; const r = danger(s), hurt = M.hurt(M.plain(s)); if (!r && !hurt && !QT.signs(s)) return false; if (hurt) st.q = s; halt(r ? r.from : 'car', r ? r.kind : hurt ? null : 'tow'); showStop(); return true; } });
   }
   function look(asis, after) {
     // A part the app picked while showing an earlier answer says nothing about this question.
     if (st.auto) { st.part = null; st.auto = false; }
-    if (stopped()) return;
+    if (stopped()) return; if (esp()) return spanish();
     const models = asis ? [] : N.find(st.q).filter(x => PACKS[x.cat]);
     if (quoteFirst(models)) return;
     // Every model named belongs to the other section: go there first, so its dangers, drawing and answers are the ones shown.
@@ -669,7 +676,7 @@
 
   // Repair it, send it in, claim on the warranty or replace it (decide.js). Answers are kept per machine and problem while the page is open,
   // and leave it only when the reader copies, downloads or keeps the record. Nothing is sent anywhere.
-  const QT = window.AtlasQuote, checks = {}, works = {};
+  const QT = ES ? ES.rules : window.AtlasQuote, checks = {}, works = {};
   const Q = window.AtlasDecide, QV = window.AtlasDecideView, decs = {}, STORE = 'atlas-records'; let dropped = null;
   const saved = () => { try { const v = JSON.parse(localStorage.getItem(STORE)); return Array.isArray(v) ? v.filter(r => r && r.d && r.facts && PACKS[r.cat]) : []; } catch (x) { return []; } }, store = v => { try { localStorage.setItem(STORE, JSON.stringify(v.slice(0, 20))); return true; } catch (x) { return false; } };
   // What the reader did up to now, in the words of this language.
@@ -774,7 +781,7 @@
   let every = false, live = '';
   function matches() {
     const q = $('q').value.trim(), s = q.toLowerCase(), kb = KB(); if (st.view !== 'list' || st.part || !(/[\u4e00-\u9fff]/.test(s) || s.length > 2)) return [];
-    if (danger(q) || doubt(q) || M.hurt(M.plain(q)) || M.uneasy(q) || A().unsure && A().unsure(q) || sensed(q)) return [];
+    if (ES && ES.is(q) || danger(q) || doubt(q) || M.hurt(M.plain(q)) || M.uneasy(q) || A().unsure && A().unsure(q) || sensed(q)) return [];
     const starts = x => /[\u4e00-\u9fff]/.test(s) ? x.includes(s) : (' ' + x.replace(/[^a-z0-9']+/g, ' ')).includes(' ' + s), r = search(q, null, kb);
     const ids = [...new Set([...(r.loose ? [] : r.hits.map(h => h.e.id)), ...kb.filter(e => starts(e[st.lang][0].toLowerCase())).map(e => e.id)])];
     // The list of search words is wide, so it only fills in while the names themselves say little.
@@ -829,8 +836,27 @@
     const f = flow(), k = !st.model ? 'any' : f && general(f) && !e.own ? 'gen' : f && mixed(f) || e.vary && e.tuned ? 'mixed' : f || e.own ? 'own' : 'gen';
     const said = k === 'any' && st.car && st.car.off, b = btn(t('scope')[said || k === 'gen' && e.info ? 'tips' : k] + (copied(e) ? ' · ' + t('scope').copy : ''), () => { if (k === 'any' && !said) return $('swap').click(); const d = [...$('out').querySelectorAll('.fold')].pop(); d.open = true; d.scrollIntoView({ block: 'start' }); d.querySelector('summary').focus({ preventScroll: true }); }, 'text scope'); b.dataset.scope = k; return b;
   }
+  // The pages around a quote in Spanish: a warning, the question about danger, the card, and what helps with any quote. null = a page that is not in Spanish.
+  function inSpanish() {
+    const w = ES.T, S = A().S, link = ([name, to]) => el('a', { href: S && S[to] ? S[to][1] : to, target: '_blank', rel: 'noopener', lang: 'en', textContent: name }), legal = () => el('p', { className: 'soft', textContent: w.legal });
+    if (st.view === 'danger') {
+      if (M.hurt(M.plain(st.q)) || /^(aid-|injury|flood)/.test(st.kind || '')) return null; const [head, list, from] = w.alarm[st.kind] || w.alarm.other;
+      return [el('div', { className: 'warn', role: 'alert' }, el('h2', { textContent: head }), rows(list.map(all => ({ all, kind: 'care' }))), from ? el('p', {}, w.src + ': ', link(from)) : null),
+        st.like ? el('div', { className: 'chips unlike' }, el('p', { className: 'soft', textContent: w.like }), btn(w.notlike, () => { st.cleared = st.q; lookup(); draw(); $('scroll').scrollTop = 0; })) : null, legal()];
+    }
+    if (st.view === 'choose' && st.wary === true) return [el('h2', { textContent: w.first }), el('p', { textContent: w.firstt }), el('div', { className: 'chips first' }, ...w.kinds.map(([name, kind]) => btn(name, () => { halt('car', kind); showStop(); }))), el('p', { textContent: w.hurt }), el('div', { className: 'chips' }, btn(w.none, () => settled('quote'), 'go')), legal()];
+    if (st.view === 'choose') return [el('div', { className: 'chips' }, btn(w.open, () => openEntry('quote'), 'go'))];
+    if (st.view === 'list' && !st.q.trim()) return [el('p', { textContent: w.intro }), el('div', { className: 'chips' }, btn(w.off, () => { st.es = false; draw(); }, 'text'))];
+    if (st.view !== 'entry' || st.id !== 'quote') return null;
+    const back = btn(w.back, leave, 'text'), qc = checkOf(); back.id = 'back'; back.prepend(svg('M10 3L5 8l5 5', 16));
+    return [el('div', { className: 'bar top' }, back, btn(w.smoke, () => { halt('car', null); showStop(); }, 'alarm')), el('p', { className: 'said' }, el('span', { className: 'soft', textContent: w.said }), el('q', { textContent: st.q.trim() }), ' ', btn(w.edit, () => leave(true), 'text')), el('h2', { className: 'big', textContent: w.title }),
+      qc ? quoteCard(qc) : el('p', { textContent: w.other }), el('details', { className: 'all rest', open: !qc }, el('summary', { textContent: QT.T.es.more }), el('ol', {}, ...w.list.map((s, i) => el('li', {}, el('b', { textContent: i + 1 }), el('span', { textContent: s }))))),
+      el('div', { className: 'src' }, el('p', {}, el('b', { textContent: w.src + ': ' }), link(S.ftcrepair), ' · ', link(S.carspad), ' (' + w.chk + ' ' + A().CHECKED + ')'), legal())];
+  }
+  // Offered among the cars; at the top, and in every section, when the browser itself is set to Spanish.
+  const spoken = () => (navigator.languages || []).some(x => /^es\b/i.test(x)), offerEs = () => { if (!ES || !QT || st.part || !(st.cat === 'car' || spoken())) return null; const b = btn(ES.T.offer, () => { if (st.cat !== 'car') setCat('car'); st.es = true; $('q').value = st.q = ''; st.view = 'list'; draw(); $('q').focus({ preventScroll: true }); }, 'text'); b.lang = 'es'; b.dataset.k = 'es'; return el('p', { className: 'soft' }, b); };
   function drawOut() {
-    const o = $('out'); o.textContent = ''; live = ''; $('found').textContent = '';
+    const o = $('out'); o.textContent = ''; live = ''; $('found').textContent = ''; const es = !(every && st.view === 'list') && esp() && inSpanish(); o.lang = es ? 'es' : ''; if (es) return o.append(...es.filter(Boolean));
     if (every && ['list', 'choose', 'guess', 'none', 'need'].includes(st.view)) return o.append(problems());
     if (st.view === 'danger') {
       if (st.kind === 'injury') return o.append(el('div', { className: 'warn', role: 'alert' }, el('h2', { textContent: t('injuryq') }), el('div', { className: 'chips' }, ...t('injuries').map(([name, k]) => btn(name, () => { st.kind = 'aid-' + k; showStop(); })))));
@@ -866,7 +892,7 @@
       // Warning lights are picked by their symbol. After them, four pictures at most: every other problem is behind "All problems", sorted by area.
       const lamps = (P().lamps || []).filter(id => KB().some(e => e.id === id)), extra = [worksBox(), helpBox(), st.cat === 'coffee' && !(mod() && mod().pod) && Real.entry(st.lang, openReal), savedBox()];
       const now = matches(); live = now.join(); $('found').textContent = now.length ? t('found')(now.length) : ''; if (now.length) return o.append(el('h2', { textContent: t('hits') }), listOf(now));
-      return o.append(...[lamps.length && el('h2', { textContent: t('lampq') }), lamps.length && listOf(lamps, openEntry, 'lamps'), el('h2', { textContent: t('all') }), listOf(ids.filter(id => !lamps.includes(id)).slice(0, 4), openEntry, lamps.length ? '' : 'home'), fold('home', t('extra'), extra)].filter(Boolean));
+      const mine = offerEs(), top = mine && spoken(); return o.append(...[top && mine, lamps.length && el('h2', { textContent: t('lampq') }), lamps.length && listOf(lamps, openEntry, 'lamps'), el('h2', { textContent: t('all') }), listOf(ids.filter(id => !lamps.includes(id)).slice(0, 4), openEntry, lamps.length ? '' : 'home'), !top && mine, fold('home', t('extra'), extra)].filter(Boolean));
     }
     if (st.view === 'entry' || st.view === 'solved' || st.view === 'hand') {
       const e = entry(), d = e[st.lang], n = d[2].length;
@@ -983,7 +1009,7 @@
     if (alone && (inStep() || (alone.key === 'part' ? !st.part : st.part && !alone.ids.includes(st.part)))) endSolo();
     document.documentElement.lang = st.lang === 'zh' ? 'zh-CN' : 'en';
     for (const [id, k] of [['swapt', 'swap'], ['exl', 'ex'], ['xray', 'xr'], ['reset', 'rs'], ['ql', 'ql'], ['find', 'find'], ['web', 'web'], ['lang', 'lang'], ['note', 'note'], ['legal', 'legal']]) $(id).textContent = t(k); $('wrong').textContent = window.AtlasReport.T[st.lang].open;
-    $('web').textContent = t(canAsk() ? 'web' : 'openb'); $('web').hidden = !WEB || !(['guess', 'web', 'need'].includes(st.view) || st.view === 'choose' && st.loose); $('q').placeholder = mod() && mod().about && P().text[st.lang].ph2 || t('ph');
+    $('web').textContent = t(canAsk() ? 'web' : 'openb'); $('web').hidden = !WEB || !(['guess', 'web', 'need'].includes(st.view) || st.view === 'choose' && st.loose); $('q').placeholder = mod() && mod().about && P().text[st.lang].ph2 || t('ph'); if (esp()) { $('ql').textContent = ES.T.ask; $('find').textContent = ES.T.go; $('q').placeholder = ES.T.ph; }
     $('xray').setAttribute('aria-pressed', st.xray); $('explode').value = closed() ? 0 : st.ex;
     document.querySelectorAll('#cats button').forEach(b => { b.hidden = !PACKS[b.dataset.cat]; b.textContent = t('kinds')[b.dataset.cat]; b.setAttribute('aria-pressed', b.dataset.cat === st.cat); }); $('cats').setAttribute('aria-label', t('kindl'));
     menu(); $('every').textContent = t(every ? 'close' : 'every'); $('every').setAttribute('aria-expanded', every); $('more3').textContent = t('view3'); $('swapt').textContent = t(st.model ? 'swap' : 'choose'); $('swap').classList.toggle('go', !st.model); $('legals').textContent = t('legals');
@@ -1073,7 +1099,7 @@
   $('swap').onclick = () => { if (!$('menu').hidden) return shut(); $('menu').hidden = false; $('swap').setAttribute('aria-expanded', 'true'); const b = $('menu').querySelector('[aria-pressed=true]'); b && b.focus(); };
   document.addEventListener('pointerdown', e => { if (!$('pop').contains(e.target)) shut(); });
   $('pop').addEventListener('keydown', e => { if (e.key === 'Escape') shut(true); });
-  $('lang').onclick = () => { stopWeb(); if (st.view === 'web') st.view = 'list'; st.lang = st.lang === 'zh' ? 'en' : 'zh'; try { localStorage.setItem('atlas-language', st.lang); } catch (x) { } draw(); };
+  $('lang').onclick = () => { stopWeb(); st.es = false; if (st.view === 'web') st.view = 'list'; st.lang = st.lang === 'zh' ? 'en' : 'zh'; try { localStorage.setItem('atlas-language', st.lang); } catch (x) { } draw(); };
   $('explode').oninput = e => { st.ex = +e.target.value; st.apart = true; scene3 && scene3.sync(); };
   $('xray').onclick = () => { st.xray = !st.xray; draw(); };
   // How parts are named on the drawing: lines to names, numbers on the parts, or nothing until one is picked.

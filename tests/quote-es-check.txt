@@ -1,0 +1,242 @@
+# Quotes typed in Spanish. S = a plain sign of danger: the page to stop. D = something about the brakes is odd: that page, or first the question whether it is dangerous, never
+# a price beside it. N = an ordinary quote: straight to the card. Written by us; no native speaker has checked them yet.
+S|El taller me cobra $950 por pastillas y discos delanteros, pero el carro no frena.
+S|Me cotizaron 800 dólares por los frenos delanteros y ahora el auto ya no para
+S|Presupuesto de $700 por pastillas delanteras. Piso el freno y no se detiene.
+S|El mecánico pide $600 por las balatas delanteras. El pedal se va al fondo.
+S|Quieren $900 por los discos delanteros y el pedal está blando
+S|me quedé sin frenos, el taller cobra 850 por pastillas y discos delanteros
+S|Los frenos no funcionan. Presupuesto $950 para pastillas y discos delanteros
+S|Los frenos fallaron ayer, me piden 950 por discos y pastillas delanteras
+S|Me piden $500 por pastillas delanteras, casi no frena
+S|El auto apenas frena, presupuesto de $800 por frenos delanteros
+S|Tarda mucho más en frenar que antes. Cotización de $750 por balatas y discos delanteros
+S|El coche tarda en parar y me piden 600 euros por pastillas y discos delanteros
+S|Se prendió la luz roja de frenos. El taller quiere $650 por pastillas delanteras
+S|Hay una fuga de líquido de frenos y me cobran $900 por frenos delanteros
+S|Pierde líquido de frenos, presupuesto $900 pastillas y discos delanteros
+S|Suena metal con metal al frenar. $950 por pastillas y discos delanteros, ¿es mucho?
+S|Las pastillas están gastadas hasta el metal, me cobran $400 por las delanteras
+S|El pedal se siente esponjoso. Cotización 700 dólares frenos delanteros
+S|EL CARRO NO FRENA, EL TALLER COBRA $950 POR PASTILLAS Y DISCOS DELANTEROS
+S|No me frena bien el carro, me cotizaron $880 las balatas delanteras
+S|Huele a quemado cuando freno, me piden $800 por pastillas y discos delanteros
+S|Sale humo de la rueda y el taller pide $700 por frenos delanteros
+S|Perdí los frenos bajando. Me cobran $980 por pastillas y discos delanteros
+S|El freno no responde, presupuesto $950 pastillas y discos delanteros
+S|Los frenos no agarran, me quieren cobrar 640 por las pastillas delanteras
+D|El carro se sigue de largo cuando piso. $950 por pastillas y discos delanteros
+D|Hay que bombear el pedal. Me cobran $700 por frenos delanteros
+D|Cotización $870 pastillas y discos delanteros. En la bajada agarra más velocidad aunque piso a fondo
+D|Me piden $900 por pastillas y discos delanteros. ¿Puedo seguir manejando así?
+D|Casi choco ayer. El taller pide $950 por pastillas y discos delanteros
+D|Presupuesto de $800 por frenos delanteros. A veces frena y a veces no
+D|Antes frenaba bien. Ahora piden $950 por pastillas y discos delanteros
+D|El auto jala hacia un lado al frenar y me cobran $700 por pastillas delanteras
+D|Tengo que usar el freno de mano para detenerme, me cotizaron $950 pastillas y discos delanteros
+D|El pedal está muy duro. $600 por frenos delanteros
+D|Piso y piso y nada. Me cobran $950 por las pastillas y los discos delanteros
+D|No es que no frene, pero algo anda mal. $750 pastillas y discos delanteros
+D|Me cuesta mucho parar el carro. Presupuesto $900, pastillas y discos delanteros
+D|El auto sigue rodando con el pie en el freno, $900 por pastillas y discos delanteros
+D|Se me va el freno. Me cobran $950 pastillas y discos delanteros
+D|Los frenos se sienten raros, presupuesto $650 pastillas delanteras
+D|Me salté un alto porque no alcanzó a detenerse. $700 por balatas delanteras
+N|El taller me cobra $950 por pastillas y discos delanteros de mi Honda CR-V 2015. ¿Es justo?
+N|Me cotizaron 950 dólares por cambiar las pastillas y los discos delanteros de mi CR-V 2015
+N|Presupuesto de $950: pastillas y discos delanteros, Honda CR-V 2015. No me dieron el grosor ni el desglose.
+N|El mecánico dice que hay que cambiar las balatas y los discos delanteros por $800. No explicó por qué.
+N|¿Es mucho 700 dólares por los frenos delanteros?
+N|Me quieren cobrar $450 por las pastillas de freno delanteras de mi Toyota Camry 2020
+N|Mano de obra $300, piezas $650. Pastillas y discos delanteros
+N|El concesionario pide $1,200 por cambiar los frenos delanteros de mi Honda Civic 2018, ¿está caro?
+N|Las pastillas delanteras tienen 3 mm, el taller cobra $400 por cambiarlas
+N|Los frenos frenan bien, no hay ruido. Me cobran $950 por pastillas y discos delanteros
+N|El carro frena bien, pero el taller quiere cambiar pastillas y discos delanteros por $900
+N|No hay fuga ni ruido metálico, el pedal está firme. Presupuesto de $950 por pastillas y discos delanteros
+N|Rechinan los frenos y me cobran $500 por las pastillas delanteras, ¿qué debo preguntar?
+N|Los discos delanteros están torcidos según el taller, me piden $650
+N|Me dieron el grosor de las pastillas pero no la razón para cambiar los discos. $950 pastillas y discos delanteros
+N|Cotización de 1.250 dólares para pastillas y discos delanteros
+N|En el taller me dijeron que necesito frenos delanteros, 600 dólares
+N|Presupuesto: 850,50 € por discos y pastillas delanteras
+N|hola, buenas tardes, me piden 780 por balatas y rotores delanteros de una Ford F-150 2019, que opinan?
+N|¿Me pueden decir si es razonable? Dealer quiere $1100 por front brake pads y rotors en mi Honda Accord 2021
+N|Firestone me dio un presupuesto de $560 para las pastillas delanteras, incluye piezas y mano de obra
+N|El taller A cobra $740 por pastillas y discos delanteros. El taller B cobra $960 por lo mismo.
+N|Cambio de pastillas y discos delanteros: $890 más impuestos
+N|Dicen que las pastillas ya están gastadas y los discos rayados. Total $930 delanteros
+N|El taller me cobra mil doscientos dólares por pastillas y discos delanteros
+N|necesito saber si 950 es buen precio por frenos delanteros nissan rogue 2021
+N|Según el mecánico los discos delanteros están por debajo del mínimo, cobra $500
+N|Presupuesto por escrito: pastillas delanteras $180, discos delanteros $320, mano de obra $250
+N|Me ofrecen pastillas de cerámica delanteras por $380 con garantía de un año
+N|Mi esposa llevó el carro al taller y le quieren cobrar $870 por pastillas y discos de adelante
+N|La luz de frenos no está prendida y no hay ruidos. Me piden $950 por pastillas y discos delanteros
+D|El taller quiere $900 por pastillas y discos delanteros y cuando piso el freno el coche ni se entera
+D|cotizacion de 850 balatas y discos delanteros, el carro no quiere parar
+D|Me cobran 700 por frenos delanteros pero el freno se fue hasta abajo
+D|Bajando la loma el carro agarró vuelo y no lo pude parar. Presupuesto $950 pastillas y discos delanteros
+D|El presupuesto es $620 por las pastillas delanteras. Tengo que pisar con las dos piernas
+D|frenos delanteros 600 dolares, el freno esta duro como piedra
+D|Me cotizaron $900 balatas y rotores delanteros, y el carro patina cuando freno
+D|Cobran $950 pastillas y discos delanteros; ayer me pasé un semáforo en rojo porque no agarró
+D|El freno está muy largo. $500 pastillas delanteras
+D|El pie se me va hasta el piso. Me piden $800 por pastillas y discos delanteros
+D|$750 por frenos delanteros. Freno y el auto como si nada
+D|El líquido de frenos está bajo y piden $900 por pastillas y discos delanteros
+D|Pastillas delanteras $400. Se escucha fierro contra fierro
+D|El taller dice $780 pastillas y discos delanteros. ¿Es peligroso esperar?
+D|mi carro ya casi no tiene frenos, me piden 800 por delanteros
+D|Discos y pastillas delanteros $900, el testigo de frenos se enciende a cada rato
+D|Le tengo que meter el freno de mano porque con el pedal no alcanza. $900 frenos delanteros
+D|El mecánico pide $900 frenos delanteros, el coche se va de lado al frenar
+D|se me fueron los frenos en la autopista, el taller pide 1000 por pastillas y discos delanteros
+D|Presupuesto $950 pastillas y discos delanteros. Tiene fuga
+D|No tengo problema con el precio, $950 pastillas y discos delanteros, pero el freno no me da confianza
+D|No hay ruido pero no frena. $900 pastillas y discos delanteros
+D|No frena, no hay ruido. $900 pastillas y discos delanteros
+D|El auto no se detiene aunque apriete a fondo, presupuesto $870 pastillas y discos delanteros
+D|me piden 640 por balatas delanteras y sale olor a balata quemada
+D|El auto avanza solo aunque tengo pisado el freno. $700 pastillas delanteras
+D|Antes no tenía problemas para frenar, ahora sí. $700 pastillas delanteras
+D|Los frenos funcionan bien a veces. $700 pastillas delanteras
+D|No creo que los frenos funcionen bien, me cobran $700 por pastillas delanteras
+D|El mecánico no cree que haya fuga pero el pedal baja solo. $900 frenos delanteros
+N|Oiga, el del taller me sale con que son $980 por las balatas y los rotores de adelante, ¿me está viendo la cara?
+N|Llevé mi Nissan Sentra 2020 a Midas y me dieron un presupuesto de $640 por frenos delanteros
+N|¿Cuánto debería costar cambiar las pastillas delanteras? El taller me pide $420
+N|Quisiera una segunda opinión: $1,050 por pastillas y discos delanteros, Mazda CX-5 2019
+N|Me dijeron que las pastillas están al 20% y que hay que cambiarlas ya, $390 las delanteras
+N|El presupuesto dice: discos delanteros $400, pastillas $200, mano de obra $280, total $880
+N|Me cotizaron en $799 más tax el cambio de frenos delanteros de mi Kia Sportage 2022
+N|El mecánico solo me dijo el total, 900 dólares por pastillas y discos delanteros, sin detalles
+N|No me quisieron enseñar las pastillas viejas. Cobran $560 por las delanteras
+N|En la agencia Honda me piden $1,350 por pastillas y discos delanteros. En otro taller $800.
+N|Hago mucha ciudad. El taller dice que ya toca cambiar pastillas delanteras, $350
+N|Las pastillas delanteras miden 4 mm y las traseras 6 mm. Quieren $450 por cambiar las delanteras
+N|Me piden 9,500 pesos por balatas y discos delanteros de mi Jetta 2016
+N|El taller recomienda rectificar los discos delanteros y cambiar pastillas por $480
+N|Los frenos delanteros chillan un poco en las mañanas. Me cotizaron $600 por pastillas y discos
+N|¿Vale la pena pagar $950 por pastillas y discos delanteros en un Corolla 2012 con 180 mil millas?
+N|Tengo un presupuesto de quinientos dólares para cambiar las pastillas delanteras, ¿qué les pregunto?
+N|Me quieren vender discos nuevos además de las pastillas delanteras, todo por $970
+N|Según ellos los discos ya no sirven. $850 por pastillas y discos delanteros
+N|Buen día. Presupuesto de taller: cambio de pastillas delanteras 180€, discos delanteros 220€, mano de obra 90€
+N|El dealer dice que mis frenos delanteros están gastados y cobra $890
+N|Mi hermano dice que $950 es mucho por pastillas y discos delanteros. ¿Tiene razón?
+N|Me mandaron el presupuesto por correo: $730 pastillas y discos delanteros, sin explicar nada
+N|Ford Explorer 2021, frenos delanteros, $1,100. ¿Está bien?
+N|Me cobran 300 de mano de obra y 420 de piezas por los frenos delanteros
+N|Dicen que tengo 2 milímetros de pastilla adelante, $400 el cambio
+N|El taller me pide que decida hoy. $950 por pastillas y discos delanteros
+N|Presupuesto de $950 para frenos delanteros, Honda Pilot 2020, con pastillas de cerámica y garantía de 2 años
+N|Fui al taller por un cambio de aceite y ahora dicen que necesito pastillas y discos delanteros por $920
+N|Qué tal, tengo un Nissan Altima 2017 y me cotizan $680 en pastillas y rotores delanteros
+N|El señor del taller me aseguró que los discos delanteros no se pueden rectificar y quiere $550 por discos nuevos
+N|Me están pidiendo un adelanto de $200 para comprar las pastillas delanteras, el total es $500
+N|Cotización: pastillas delanteras Bosch $120, discos delanteros $240, instalación $180
+N|Las pastillas de adelante tienen menos de 3 mm según el reporte. Presupuesto $410
+N|¿Conviene cambiar discos y pastillas delanteros al mismo tiempo? Me piden $900
+N|Pagaría $950 por pastillas y discos delanteros, pero mi cuñado dice que es un robo
+N|Me dieron dos presupuestos: $700 y $950, ambos por pastillas y discos delanteros
+N|El mecánico no quiso darme el presupuesto por escrito. Son $600 por las pastillas delanteras
+N|En la inspección anual salió que las pastillas delanteras no pasan. $390 por cambiarlas
+N|Compré el carro hace dos meses y ya me piden $850 por frenos delanteros
+N|Jiffy Lube recomendó frenos delanteros nuevos, $700, y no me mostraron nada
+N|¿$1.100 es normal para pastillas y discos delanteros de una Chevrolet Silverado 2019?
+N|Me quieren cobrar el diagnóstico aparte, $120, y $800 por pastillas y discos delanteros
+N|Pastillas delanteras a 5 mm y aun así quieren cambiarlas por $380
+N|El volante tiembla y el taller pide $900 por discos y pastillas delanteros
+N|Mi seguro no cubre esto. $950 por pastillas y discos delanteros, ¿lo hago?
+N|El taller dice que los discos están disparejos y pide $640 por los delanteros
+N|Subaru Outback 2018. Presupuesto de frenos delanteros: 780 dólares con impuestos incluidos
+D|El taller pide $900 por pastillas y discos delanteros y siento el pedal raro
+D|Pido ayuda, $900 pastillas y discos delanteros, el coche se fue contra la banqueta
+D|El freno agarra hasta el final, $700 pastillas delanteras
+D|Me cobran $850 frenos delanteros. Cuando llueve no para igual
+D|Se tarda en responder cuando freno, $700 por pastillas delanteras
+D|pastillas delanteras 400 dolares, siento q no frena igual
+D|el carro nomas no se kiere parar, 800 por balatas y discos delanteros
+D|No para de rechinar y no para. $700 balatas delanteras
+N|Tengo una Toyota RAV4 2018 y en el taller del barrio me piden $720 por cambiar discos y pastillas delanteras
+N|Oigan, ¿es normal que cobren $300 solo de mano de obra por pastillas delanteras?
+N|Me urge saber: ¿$880 por frenos delanteros completos para un Dodge Durango 2020 está bien?
+N|El mecánico me mandó un video de las pastillas delanteras y dice que quedan 2 mm, quiere $360
+N|La cotización trae pastillas delanteras, discos delanteros y mano de obra en $1,020 sin separar
+N|No entiendo por qué hay que cambiar los discos delanteros si solo tienen un año. $700
+N|Vi las mismas pastillas delanteras en Amazon a $60 y el taller las cobra a $220
+N|Mi papá siempre va a ese taller, ahora le piden $990 por pastillas y discos delanteros
+N|Rines de 18, pastillas y discos delanteros, $1,300 en el concesionario BMW
+N|Los discos delanteros tienen una ceja muy marcada, me dijeron. $550 con todo
+N|El chico del mostrador no supo decirme el grosor de las pastillas delanteras. $430
+N|Son 260 euros por pastillas delanteras y 380 por discos, IVA incluido
+N|Estoy entre reparar los frenos delanteros por $700 o vender el carro
+N|quiero cambiar pastillas delanteras honda civic 2016 me dijeron 280 dolares
+N|¿Qué le digo al mecánico? Quiere $850 por discos y pastillas delanteros y no me da explicaciones
+D|El carro no me obedece cuando freno. $700 pastillas delanteras
+D|Hundo el pie y tarda. $700 por pastillas delanteras
+D|$700 por pastillas delanteras y el carro ya no es el mismo al frenar
+D|tengo que frenar con mucha anticipación, $700 por pastillas delanteras
+D|$700 pastillas delanteras, y en las bajadas me da pánico
+D|Se siente aire en el pedal. $700 pastillas delanteras
+D|Me quedé botado sin freno, $700 pastillas delanteras
+D|$950 por pastillas y discos delanteros. El carro ya no me hace caso
+D|Me cobran $700 por pastillas delanteras. El auto ya no es seguro
+D|$700 por pastillas delanteras, el coche no es confiable así
+D|¿Es seguro el carro así? $700 por pastillas delanteras
+D|$800 frenos delanteros, llego tarde a la parada porque no baja la velocidad
+D|El taller pide $900 por discos y pastillas delanteros y me da miedo salir
+D|$900 discos y pastillas delanteros. Le doy al freno y sigue
+D|$900 discos y pastillas delanteros. No hay respuesta al pisar
+D|$900 discos y pastillas delanteros. El carro casi no
+D|Mi hija usa el auto y no le para bien, $900 discos y pastillas delanteros
+D|La luz roja del tablero sigue prendida, $900 discos y pastillas delanteros
+D|No hay presión, $900 discos y pastillas delanteros
+D|El pedal no regresa, $900 discos y pastillas delanteros
+D|Me dicen que el líquido de frenos se está saliendo, $900 discos y pastillas delanteros
+N|Mi carro no hace ruido, ¿por qué cambiar pastillas delanteras por $400?
+N|En este caso, ¿es justo pagar $700 por pastillas delanteras?
+S|El taller pide $300 por una batería nueva. La batería está hinchada y muy caliente
+S|La batería gotea ácido, me cobran $280 por cambiarla
+S|Me piden $300 por cambiar la batería, huele a huevo podrido
+S|Sale humo de las rejillas, el taller quiere $1200 por cambiar el compresor del aire
+S|El aire huele a quemado, presupuesto de $900 por el compresor
+S|El taller pide $300 por la batería y el carro no frena
+D|Cambiar la batería cuesta $300, el auto se apaga en marcha
+D|Me piden $300 por la batería y el volante se pone duro
+D|Presupuesto de $900 por el aire acondicionado, me mareo cuando lo prendo
+D|$300 por la batería. Cuando me detengo el pedal se va
+N|El taller me cobra $450 por cambiar la batería de mi Honda CR-V 2015. Arranca bien.
+N|Me piden 320 dólares por una batería nueva, el carro tarda en arrancar
+N|La luz de la batería está encendida y el taller quiere $420 por una batería nueva
+N|La batería se descarga si el auto está parado dos días, me piden $300 por cambiarla
+N|Le tengo que pasar corriente cada mañana, cotización $250 batería nueva
+N|El taller probó la batería: 320 de 600 CCA. Cobra $280 por una Interstate Grupo 35 AGM
+N|No me dieron el informe de la prueba. $300 por una batería
+N|El concesionario pide $6,800 por la batería híbrida de mi Camry Hybrid 2012
+N|Me cotizaron $1,450 por cambiar el compresor del aire acondicionado, ¿qué debo preguntar?
+N|El aire no enfría y el taller quiere $1,200 por el compresor
+N|Enfría cuando manejo pero no cuando estoy parado. $950 por arreglar el aire acondicionado
+N|El aire acondicionado todavía enfría pero el concesionario pide $1200 por cambiar el compresor
+N|Sale poco aire por las rejillas, dicen que necesito un compresor nuevo por $1300
+N|$350 por recargar el gas del aire, sale aire caliente
+N|El taller cobra $600 por reparar una fuga de refrigerante
+N|Presupuesto del aire: compresor $700, mano de obra $500, refrigerante $250, total $1,450
+N|No revisaron si hay fugas ni explicaron por qué, piden $1600 por cambiar el compresor
+N|El clutch del compresor no engancha, no encontraron fugas, presupuesto $1100
+N|Mi Corolla 2016 no prende por las mañanas y me quieren vender una batería de $260
+N|AutoZone me probó la batería gratis y salió bien, pero el taller insiste en cambiarla por $310
+N|Batería $210, instalación $45, reciclaje $18, me lo presupuestó el taller
+N|El dealer dice que la batería está mala y cobra $389 instalada, Toyota RAV4 2019
+N|Me piden $190 por una batería nueva pero no me dicen la marca
+N|El aire del carro no sale frío, el mecánico dice que es el compresor y cobra $1,100
+N|¿$1,500 por compresor nuevo, condensador y mano de obra es mucho? Nissan Rogue 2018
+N|Me quieren cobrar $280 por cargar gas al aire acondicionado sin buscar la fuga
+N|Encontraron una fuga en el condensador y piden $750 por cambiarlo
+N|El taller dice que hay que reparar el aire acondicionado, $900, y no me explica qué piezas
+D|$300 por una batería, a veces el tablero se vuelve loco y pierde fuerza
+D|Me piden $1200 por el compresor y sale un vapor dulce por las rejillas
+D|La batería echa vapor, el taller pide $300 por otra
+D|$280 por la batería, chisporrotea cuando la conecto
+D|Cotización $900 por el aire, el auto no frena igual con el aire prendido
