@@ -22,6 +22,7 @@
     lectric3: ['Lectric: XP 3.0 manual, p. 61', 'https://cdn.shopify.com/s/files/1/0229/0735/5214/files/3.0-Manual-Hydraulic-v1.5.pdf?v=1762459148'], aventon: ['Aventon: warranty', 'https://www.aventon.com/pages/warranty'],
     irobot: ['iRobot: limited warranty', 'https://homesupport.irobot.com/articles/en_US/Knowledge/3096'],
     bosch: ['Bosch: SHE53B75UC manual, p. 57', 'https://media3.bosch-home.com/Documents/9001964589_A.pdf'],
+    lgwash: ['LG: washing machine warranty', 'https://www.lg.com/us/PDF/warranty/ha/WM/WM_1.pdf'],
     elegoo: ['Elegoo: Centauri Carbon manual, p. 18', 'https://elegoo-downloads.oss-us-west-1.aliyuncs.com/tutorials/Centauri%20Carbon/Accompanying/Centauri%20Carbon%20User%20Manual-EN-V1.2.pdf'],
     nhtsarecalls: ['NHTSA: recalls', 'https://www.nhtsa.gov/recalls'], cpsc: ['CPSC: recalls', 'https://www.cpsc.gov/Recalls'],
     ftc: ['FTC: auto warranties', 'https://www.ftc.gov/news-events/news/press-releases/2011/01/ftc-offers-tips-making-most-your-auto-warranty'],
@@ -49,7 +50,9 @@
     // The terms changed for bikes bought from January 1, 2026. The parts differ, so no single length is claimed.
     Aventon: { src: 'aventon', months: null, call: MAKER, receipt: 1, checked: '2026-12-25', note: ['2026 年 1 月 1 日起在美国或加拿大买的：电机、电子件保 2 年，电池保 2 年或 300 次充电，先到为准，别的零件多半 1 年。更早买的，按当时的条款。', 'Bought in the US or Canada from January 1, 2026: 2 years for the motor and electrical parts, 2 years or 300 charges for the battery, whichever comes first, and mostly 1 year for other parts. Earlier purchases follow the terms of their time.'] },
     iRobot: { src: 'irobot', months: 12, call: MAKER, receipt: 1, alter: 1, checked: '2026-12-27', note: ['包括电池，但正常变旧不算。滤网和主刷是消耗品，不保。在未经授权的卖家那里买的，也不保。', 'It includes the battery, but not normal wear. Filters and brushes are consumables and are not covered, and neither is a robot from an unauthorized seller.'] },
-    Bosch: { src: 'bosch', months: 12, call: MAKER, receipt: 1, open: 1, from: 1, checked: '2026-12-27', note: ['整机保 365 天，从送到那天算起。装错造成的问题和正常变旧不算。', 'The whole machine is covered for 365 days from delivery. Faults from a wrong installation and normal wear are not covered.'] }
+    Bosch: { src: 'bosch', months: 12, call: MAKER, receipt: 1, open: 1, from: 1, checked: '2026-12-27', note: ['整机保 365 天，从送到那天算起。装错造成的问题和正常变旧不算。', 'The whole machine is covered for 365 days from delivery. Faults from a wrong installation and normal wear are not covered.'] },
+    // LG has two versions of the terms for washers. Both give one year for parts and labor and differ in what they add for single parts.
+    LG: { src: 'lgwash', months: 12, call: MAKER, receipt: 1, alter: 1, checked: '2026-12-27', note: ['零件和人工保 1 年，滚筒电机的零件保 10 年。装错造成的问题，和上门教怎么用、装机，不算在内。', 'Parts and labor are covered for 1 year, and the parts of the drum motor for 10. Faults from a wrong installation, and visits to install it or explain it, are not included.'] }
   };
   const MODEL = {
     xp3: { src: 'lectric3' },
@@ -111,8 +114,9 @@
   // A street address, read with its capitals, so "5 miles down the road" is not one.
   const ADDRESS = /\b\d{1,5} (?:[NSEW]\.? )?(?:[A-Z][\w']+ ){1,3}(?:St|Street|Ave|Avenue|Rd|Road|Blvd|Boulevard|Dr|Ln|Lane|Ct|Court|Pl|Place)\b\.?|(?:[\u4e00-\u9fff]{1,8}(?:路|街|道|巷|弄|小区|花园))\s?\d+\s?(?:号|弄|栋|幢|室)(?:\s?\d+\s?(?:号|楼|单元|室|栋))*/g;
   const PRIVATE = /(?:\b(?:serial(?: ?(?:number|no\.?))?|s\/n|sn|vin|licen[cs]e plate|plate (?:number|no\.?))|序列号|机身号|机身编号|出厂编号|车牌号?|车架号)\s*(?:is|是|为|[:：#])?\s*(?=[\u4e00-\u9fff]?[A-Z0-9-]*\d)[\u4e00-\u9fff]?[A-Z0-9][A-Z0-9-]{3,}|[\w.+-]+@[\w-]+\.[\w.]+|\+?\(?\d[\d ().-]{7,}\d|\b(?=[A-Z0-9-]*\d)(?=[A-Z0-9-]*[A-Z])[A-Z0-9][A-Z0-9-]{8,}[A-Z0-9]\b/gi;
-  const notDate = s => !/^\d{4}[-./ ]\d{1,2}[-./ ]\d{1,2}$/.test(s.trim());
-  const personal = s => [...String(s).match(ADDRESS) || [], ...(String(s).match(PRIVATE) || []).filter(notDate)], clean = (s, w) => String(s).replace(ADDRESS, w).replace(PRIVATE, m => notDate(m) ? w : m);
+  // A date stays, and so does the model number of a Bosch dishwasher or an LG washer: it is as long as a serial number, but it is what a service needs first.
+  const secret = s => !/^\d{4}[-./ ]\d{1,2}[-./ ]\d{1,2}$|^S[GHP][A-Z]\d\d[A-Z]{1,2}\d{1,2}[A-Z]{1,2}$|^W[KM][A-Z]{0,3}\d{3,4}[A-Z]{2,3}$/i.test(s.trim());
+  const personal = s => [...String(s).match(ADDRESS) || [], ...(String(s).match(PRIVATE) || []).filter(secret)], clean = (s, w) => String(s).replace(ADDRESS, w).replace(PRIVATE, m => secret(m) ? w : m);
 
   const api = { CHECKED, S, BRAND, MODEL, FIELDS, warrantyOf, covered, amount, total, blank, shut, advise, personal, clean };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasDecide = api;

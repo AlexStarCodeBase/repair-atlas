@@ -23,7 +23,7 @@ for (const m of [null, ...V.MODELS]) for (const e of V.kbFor(m ? m.id : '')) {
   e.zh[2].forEach((s, i) => { ok(X.D[X.pick(s, e.id, 'vacuum')], who, i, 'a step without a drawing', s); ok(digits(s).replace(/\b(6 )?600\b/g, '') === digits(e.en[2][i]).replace(/\b(6 )?600\b/g, '') || i < 2, who, i, 'other numbers in English', s, '|', e.en[2][i]); });
   if (e.id === 'rvother') { ok(!f && /615/.test(zh) && /不适用/.test(zh) && !/倒空|磕掉|SPOT/.test(zh), who, 'cleans nothing'); continue; }
   // Said by iRobot: bin and filter stay dry, and it never runs without the bearings. Never a step: battery, base, bottom cover. No odds.
-  ok(/尘盒不能水洗/.test(zh) && /滤网不能水洗/.test(zh) && /Do not wash the bin/.test(en) && /Do not wash the filter/.test(en) && /少了轴套，不要开机/.test(zh) && /Do not run it without the bearings/.test(en), who, 'what the maker forbids');
+  ok(/不要水洗尘盒/.test(zh) && /不要水洗滤网/.test(zh) && /Do not wash the bin/.test(en) && /Do not wash the filter/.test(en) && /不要在少了轴套时开机/.test(zh) && /Do not run it without the bearings/.test(en), who, 'what the maker forbids');
   ok(!/电芯|电路板|充电板|(?<!不要)打开底盖|\b(circuit board|battery cell|solder)\b/i.test(zh + en) && !/\d ?%|多半|通常是|\b(probably|most likely|usually)\b/i.test(zh + en), who, 'inner parts or odds');
   ok(!e.own === !m, who, 'only a chosen model has steps of its own');
   // The way through: which robot, a first try on the patch, then bin, filter and brushes one at a time, each with the same patch again.

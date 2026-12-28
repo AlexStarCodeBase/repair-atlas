@@ -1,5 +1,5 @@
 // Repair or replace: danger first, then warranty, then the free checks, then money. Run: node tests/decide.test.js
-const D = require('../app/decide.js'), A = require('../app/pod-models.js'), C = require('../app/cars-models.js'), P = require('../app/printer-models.js'), E = require('../app/ebike-models.js'), V = require('../app/vacuum-models.js'), W = require('../app/dish-models.js');
+const D = require('../app/decide.js'), A = require('../app/pod-models.js'), C = require('../app/cars-models.js'), P = require('../app/printer-models.js'), E = require('../app/ebike-models.js'), V = require('../app/vacuum-models.js'), W = require('../app/dish-models.js'), L = require('../app/wash-models.js');
 let n = 0, bad = 0; const is = (a, b, m) => { n++; if (JSON.stringify(a) !== JSON.stringify(b)) { bad++; console.log('FAIL', m, 'got', JSON.stringify(a), 'want', JSON.stringify(b)); } };
 const d = o => ({ ...D.blank(), ...o }), f = { pro: false, done: true, entry: true }, key = (o, g = f) => D.advise(d(o), g).key;
 const cost = (fix, ship, price) => ({ self: {}, send: { fix, ship }, fresh: { price } }), out = { danger: 'no', cover: 'no' };
@@ -23,8 +23,8 @@ is([D.shut(d({ danger: 'yes' }), { ...f, done: false }), D.shut(d({}), { pro: tr
 const w = { months: 12 }, x = (b, now, y = w) => (D.covered(y, b, now) || {}).cover;
 is([x('2026-01', '2026-12'), x('2026-01', '2027-01'), x('2026-01', '2027-02'), x('2026-12', '2026-12')], ['yes', 'unsure', 'no', 'yes'], 'month edges'); is(D.covered({ months: null }, '2026-01', '2026-02'), null, 'no length, no claim'); is(D.covered(w, '', '2026-02'), null, 'no date');
 is([x('2025-01', '2026-06', { months: 12, more: [12] }), x('2025-01', '2027-02', { months: 12, more: [12] })], ['unsure', 'no'], 'extra year for some');
-for (const [cat, api] of [['coffee', A], ['car', C], ['printer', P], ['ebike', E], ['vacuum', V], ['dish', W]]) for (const m of [null, ...api.MODELS]) { const v = D.warrantyOf(cat, m), who = cat + ' ' + (m ? m.id : 'any'); is(v.call.length, 2, who + ' says who to ask'); is(!v.src || !!D.S[v.src], true, who + ' source exists'); is(!v.months || !!v.src, true, who + ' a length needs a source'); }
-for (const b in D.BRAND) is([...A.MODELS, ...P.MODELS, ...E.MODELS, ...V.MODELS, ...W.MODELS].some(m => m.brand === b), true, b + ' is a brand we have'); for (const id in D.MODEL) is([...A.MODELS, ...E.MODELS].some(m => m.id === id), true, id + ' is a model we have');
+for (const [cat, api] of [['coffee', A], ['car', C], ['printer', P], ['ebike', E], ['vacuum', V], ['dish', W], ['wash', L]]) for (const m of [null, ...api.MODELS]) { const v = D.warrantyOf(cat, m), who = cat + ' ' + (m ? m.id : 'any'); is(v.call.length, 2, who + ' says who to ask'); is(!v.src || !!D.S[v.src], true, who + ' source exists'); is(!v.months || !!v.src, true, who + ' a length needs a source'); }
+for (const b in D.BRAND) is([...A.MODELS, ...P.MODELS, ...E.MODELS, ...V.MODELS, ...W.MODELS, ...L.MODELS].some(m => m.brand === b), true, b + ' is a brand we have'); for (const id in D.MODEL) is([...A.MODELS, ...E.MODELS].some(m => m.id === id), true, id + ' is a model we have');
 for (const k in D.S) is(/^https:\/\//.test(D.S[k][1]), true, k);
 
 // Private details are pointed out; ordinary text is not.
@@ -32,6 +32,7 @@ for (const s of ['call 415-555-0100', 'me@example.com', '+1 (415) 555 0100', 'se
 for (const s of ['123 Main St', '45 N. Oak Hill Road', '南京路 100 号', '幸福小区3栋201室']) is(D.personal(s).length, 1, 'address: ' + s);
 for (const s of ['BES450 leaks after 30 seconds', '5 miles down the road', 'turned it 3 times all the way', '第 3 步', '2024 Toyota Camry', 'KES6551', '2026-12-21', 'about 1-1.2 bar at 93°C', 'cost 1200, bought 2024', '第 3 步，共 5 步', 'comfortable temperature', 'PL41TEM', 'refrigerator', 'serial number is on the base', '序列号在底部', 'plate 5 cm', 'fits BES450 and 2 cups']) is(D.personal(s).length, 0, 'ordinary: ' + s);
 is(D.clean('call 415-555-0100 now', '[x]'), 'call [x] now', 'taking it out');
+for (const m of ['SHE53B75UC', 'SGE53C55UC', 'she53b75uc', 'WKEX200HWA', 'WM4000HWA']) { is(D.clean('my ' + m + ' has water left', '[x]'), 'my ' + m + ' has water left', 'a model number stays: ' + m); is(D.clean('serial ' + m, '[x]'), '[x]', 'unless it is called a serial number: ' + m); }
 
 // Both languages say the same set of things.
 global.self = { AtlasPics: require('../app/pics.js') }; require('../app/decide-view.js'); const T = self.AtlasDecideView.T;
