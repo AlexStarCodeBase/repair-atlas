@@ -1,0 +1,16 @@
+/* "What do I buy?" (buy.js): a small card over the page. The rows of buttons keep their place when another supply is picked. */
+.by{width:min(480px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:24px;background:var(--bg);color:var(--ink);box-shadow:0 24px 70px #0b2b3340,0 2px 8px #0b2b3320;overflow:hidden}
+.by::backdrop{background:light-dark(#14232b59,#0009);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.by-in{display:flex;flex-direction:column;max-height:calc(100dvh - 24px);padding:18px 28px 16px;overflow-y:auto}.by-in>*{flex:none}
+.by-top{display:flex;justify-content:space-between;align-items:center}.by-top p{margin:0;font-size:15px;font-weight:700;color:var(--act)}
+.by button,.by-acts a{border:0;border-radius:25px;background:none;font:inherit;font-weight:700}.by .by-x{width:44px;min-height:44px;margin-right:-12px;padding:0;border-radius:50%;font-size:26px;line-height:1;font-weight:400;color:var(--soft)}.by .by-x:hover{background:var(--fill)}
+.by-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.by .by-tabs button{min-height:36px;padding:4px 14px;border-radius:18px;background:var(--fill);font-size:14.5px;font-weight:500}.by .by-tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.by h2{margin:4px 0 0;font-size:27px;line-height:1.25;font-weight:900;letter-spacing:-.01em}.by-lead{margin:6px 0 0;font-size:14.5px;line-height:1.5;color:var(--soft)}
+.by .by-body{height:min(312px,44dvh);margin-top:12px;overflow-y:auto;outline:0}html[lang=en] .by .by-body{height:min(236px,44dvh)}
+.by-text{padding:14px 18px;border-radius:16px;background:var(--fill)}.by-text p{margin:0;font-size:17px;line-height:1.55;font-weight:500;user-select:text;overflow-wrap:anywhere}.by-text p+p{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.by-not,.by-mind{margin:10px 0 0;font-size:15px;line-height:1.5}.by-not b{color:var(--warn)}.by-src{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--soft)}.by-src a{color:inherit}
+.by-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.by-acts>:nth-child(3){grid-column:1/-1}.by-acts button,.by-acts a{display:grid;place-items:center;min-height:50px;padding:4px 14px;font-size:16.5px;line-height:1.2;text-decoration:none;text-align:center}
+.by .by-main{background:var(--act);color:var(--actink)}.by .by-alt{background:var(--fill);color:var(--ink)}.by .by-main:hover{filter:brightness(1.08)}.by .by-alt:hover{background:light-dark(#e1e9ec,#26343c)}.by .ok{background:light-dark(#2f7d50,#8fdcae);color:light-dark(#fff,#08281a)}
+.by-say{min-height:20px;margin:8px 0 0;font-size:13.5px;line-height:20px;text-align:center;color:var(--soft)}
+@media(prefers-reduced-motion:no-preference){.by[open]{animation:by .22s cubic-bezier(.2,.8,.2,1)}@keyframes by{from{opacity:0;transform:translateY(14px) scale(.98)}}}
+@media(max-width:560px){.by{width:100vw;margin:auto 0 0;border-radius:24px 24px 0 0}.by-in{padding:14px 20px 12px}.by h2{font-size:24px}}

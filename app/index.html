@@ -218,6 +218,7 @@ details.all li.at{color:var(--ink);font-weight:700}
 </div><p id="legal"></p></main>
 <link rel="stylesheet" href="line.css"><div id="line"></div>
 <link rel="stylesheet" href="care.css"><div id="laundry"></div>
+<link rel="stylesheet" href="buy.css">
 <script>
 // If a file did not arrive, the page must not look as if nothing happened: it says so and offers to load again.
 // broken = a script stopped, or a file that every answer and danger check needs is missing: no answers at all. part = the rest still works, but some answers,
@@ -231,7 +232,7 @@ details.all li.at{color:var(--ink);font-weight:700}
   addEventListener('error', function (e) {
     var t = e.target, src = t && t !== window && t.getAttribute('src') || '';
     if (document.readyState === 'complete') return;
-    if (t && t.tagName === 'SCRIPT') { if (/^vendor\//.test(src)) return; if (SPARE.test(src) || /line(-data|-scene|-view)?\.js/.test(src)) part = true; else broken = true; }
+    if (t && t.tagName === 'SCRIPT') { if (/^vendor\//.test(src)) return; if (SPARE.test(src) || /(line(-data|-scene|-view)?|buy(-data)?)\.js/.test(src)) part = true; else broken = true; }
     else if (e.filename && e.filename.indexOf(new URL('.', location.href).href) === 0 && !/\/vendor\//.test(e.filename)) broken = true;
   }, true);
   // Nothing on the page works until the last file is here, so a long wait is explained.
@@ -255,5 +256,6 @@ details.all li.at{color:var(--ink);font-weight:700}
 <script src="vendor/OrbitControls.js"></script>
 <script src="plain3d.js"></script>
 <script src="line-data.js"></script><script src="line.js"></script><script src="line-scene.js"></script><script src="line-view.js"></script>
+<script src="buy-data.js"></script><script src="buy.js"></script>
 <script src="care-data.js"></script><script src="care.js"></script><script src="care-pics.js"></script><script src="care-view.js"></script>
 <script src="cases.js"></script><script src="real.js"></script><script src="report.js"></script><script src="route.js"></script><script src="hear.js"></script><script src="app.js"></script></body></html>
