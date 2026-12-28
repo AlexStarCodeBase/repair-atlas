@@ -60,4 +60,6 @@ const whole = load(), pack = (whole.w.AtlasPacks || {}).wash; ok(!whole.errs.len
 for (const f of mine) { const { w, errs } = load(f); ok(!errs.length && !(w.AtlasPacks || {}).wash && w.AtlasPacks.dish && w.Atlas && w.CarAtlas, f, 'missing: the others go on without it', errs.join()); }
 const shape = v => Array.isArray(v) ? v.length : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, shape(v[k])])) : typeof v;
 if (pack) { ok(JSON.stringify(shape(pack.text.zh)) === JSON.stringify(shape(pack.text.en)), 'the same wording in both languages'); ok(!/[一-鿿]/.test(JSON.stringify(pack.text.en)), 'no Chinese in English'); ok(!/咖啡|水箱|洗碗|dishwasher|portafilter|\bcar\b|\bbike\b|roomba|扫地/i.test(JSON.stringify(pack.text)), 'words of another section'); }
+{ // What must not be done is marked red in both languages: as many such sentences in Chinese as in English.
+  const G = require('../app/steps.js'), bans = t => t.flatMap(x => G.cut(x)).filter(c => c.kind === 'ban').length, e = D.modelOf('lgfront').kb.find(e => e.id === 'waother'); ok(bans(e.zh[2]) === 1 && bans(e.en[2]) === 1, 'another washer', 'the sentence about not moving it alone is red in both languages', [bans(e.zh[2]), bans(e.en[2])].join()); }
 console.log(n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);

@@ -17,7 +17,7 @@ for (const [q, want] of [[SAY, ['$950']], [ZH, ['$950']], ['front pads and rotor
 // Which questions get the card.
 const job = q => { const r = Q.read(q); return r && [r.front, r.parts]; };
 for (const [q, want] of [[SAY, [true, 'both']], [ZH, [true, 'both']], ['Shop quoted $400 for front brake pads', [true, 'pads']], ['店里说要换前刹车盘，650 美元', [true, 'rotors']], ['Shop quoted 950 for front brakes', [true, 'brakes']], ['brake pads and rotors quoted $700', [null, 'both']], ['rear pads $400 quote', [false, 'pads']], ['front and rear pads and rotors $1800', [false, 'both']],
-  ['how much does it cost to replace front pads and rotors', null], ['how do I change front pads and rotors myself, parts were $120', null], ['I paid $950 for front pads and rotors last week and they squeal', null], ['my front brakes squeak', null], ['They quoted $1,450 to replace the AC compressor', null]]) is(job(q), want, 'job: ' + q);
+  ['how much does it cost to replace front pads and rotors', null], ['how do I change front pads and rotors myself, parts were $120', null], ['I paid $950 for front pads and rotors last week and they squeal', null], ['my front brakes squeak', null], ['They quoted $1,450 to replace the alternator', null]]) is(job(q), want, 'job: ' + q);
 
 // What the shop already gave is not asked for again, and what it refused is not taken as given.
 const told = q => Q.told(q);
