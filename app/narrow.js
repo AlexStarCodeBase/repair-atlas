@@ -44,6 +44,10 @@
     dish: [
       ['drain', '底部有水，排不掉', 'Water stays at the bottom', 'dwwater dwnormal'],
       ['which', '别的洗碗机', 'Another dishwasher', 'dwother']
+    ],
+    wash: [
+      ['shake', '脱水时晃', 'It shakes in the spin', 'washake'],
+      ['which', '别的洗衣机', 'Another washing machine', 'waother']
     ]
   };
   const sorts = Object.fromEntries(Object.entries(KINDS).map(([c, l]) => [c, l.map(([key, zh, en, ids]) => ({ key, zh, en, ids: ids.split(' ') }))]));

@@ -8,13 +8,14 @@
   "ebike": 6,
   "vacuum": 1,
   "dish": 1,
-  "guided": 5039,
+  "wash": 1,
+  "guided": 5040,
   "combos": {
    "mixed": 2512,
    "general": 2292,
-   "common": 11016,
+   "common": 11017,
    "steps": 833,
-   "model": 235,
+   "model": 236,
    "none": 1401
   },
   "records": 378,
@@ -18309,7 +18310,9 @@
   "roomba600/rvother": "steps",
   "bosch300/dwwater": "mixed",
   "bosch300/dwother": "common",
-  "bosch300/dwnormal": "common"
+  "bosch300/dwnormal": "common",
+  "lgfront/washake": "model",
+  "lgfront/waother": "common"
  },
  "guided": {
   "bes450/nopower": {
@@ -48545,6 +48548,12 @@
    "reasons": 16,
    "general": 1,
    "withPage": 12
+  },
+  "lgfront/washake": {
+   "questions": 10,
+   "reasons": 17,
+   "general": 0,
+   "withPage": 0
   }
  },
  "demos": {
@@ -49052,7 +49061,8 @@
    "charge": 3
   },
   "roomba600": {},
-  "bosch300": {}
+  "bosch300": {},
+  "lgfront": {}
  },
  "noPicture": [],
  "faults": [],
