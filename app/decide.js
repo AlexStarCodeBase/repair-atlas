@@ -13,6 +13,8 @@
     lelit: ['Lelit: US warranty', 'https://lelit.com/en-us/support/warranty'],
     rocketshop: ['Rocket: dealers', 'https://rocket-espresso.com/dealers'],
     lm: ['La Marzocco Home: US warranty', 'https://home.lamarzoccousa.com/warranty/'],
+    ph5544: ['Philips: EP5544 support page (Canada)', 'https://www.philips.ca/c-p/EP5544_50/series-5500-fully-automatic-espresso-machine/support'],
+    ph4347: ['Philips: EP4347 support page (Canada)', 'https://www.philips.ca/c-p/EP4347_94/philips-4300-series-fully-automatic-espresso-machines/support'], ph5447: ['Philips: EP5447 data sheet', 'https://cdn.shopify.com/s/files/1/1204/5544/files/EP5447_specsheet.pdf'],
     ph3241: ['Philips: EP3241 data sheet', 'https://www.documents.philips.com/assets/20211008/b2b38fa4a6e1419dbaafadbb008db560.pdf'], ph2200: ['Philips: EP2220 data sheet', 'https://cdn.shopify.com/s/files/1/0080/8727/3524/files/ep2220_14_pss_aenca.pdf'],
     jura: ['Jura: US warranty', 'https://us.jura.com/en/customer-care/terms-conditions/warranty'],
     keurig: ['Keurig: K-Elite guide, p. 6', 'https://m.media-amazon.com/images/I/916mxT1UYVL.pdf'], kmini: ['Keurig: K-Mini guide, p. 22', 'https://m.media-amazon.com/images/I/B1BMG5daFnL.pdf'], kminiplus: ['Keurig: K-Mini Plus guide, p. 5', 'https://m.media-amazon.com/images/I/A1+j4AUPIJL.pdf'], kslim: ['Keurig: K-Slim guide, p. 6', 'https://m.media-amazon.com/images/I/B143uHEv3-L.pdf'], kselect: ['Keurig: K-Select guide, p. 6', 'https://m.media-amazon.com/images/I/A1rhDadKd9L.pdf'], ksupreme: ['Keurig: K-Supreme Plus Smart guide, p. 8', 'https://m.media-amazon.com/images/I/A1L3dAS8qCL.pdf'],
@@ -88,7 +90,7 @@
     xp3: { src: 'lectric3' },
     ec260: { src: 'dl260', more: [12, '在厂家网站登记过，会再多 1 年。', 'Registering it with the maker adds 1 year.'] },
     kes6551: { src: 'ka6551', months: 24, from: 1 },
-    ep2220: { src: 'ph2200' }, ecam35075: { months: 24 },
+    ep2220: { src: 'ph2200' }, ep4347: { src: 'ph4347', checked: '2026-12-28' }, ep5447: { src: 'ph5447', checked: '2026-12-28' }, ep5544: { src: 'ph5544', checked: '2026-12-28' }, ecam35075: { months: 24 },
     kmini: { src: 'kmini' }, kminiplus: { src: 'kminiplus' }, kslim: { src: 'kslim' }, kselect: { src: 'kselect' }, ksupremeplus: { src: 'ksupreme' }, vertuoplus: { receipt: 1 }, vertuonext: { src: 'vertuonext', receipt: 1, open: 1 }, essenzamini: { src: 'essenza', phone: '1-800-562-1465' },
     kclassic: { src: 'kclassic' }, kexpress: { src: 'kexpress' }, ksupreme: { src: 'ksup' }, kduo: { src: 'kduo' }, kcafe: { src: 'kcafe' }, vertuopop: { src: 'vertuopop', receipt: 1 }, citiz: { src: 'citiz', phone: '1-800-562-1465', receipt: 1 }, pixie: { src: 'pixie', phone: '1-800-562-1465', receipt: 1 },
     ecam29043: { months: 24, more: [12, '在厂家网站登记过，会再多 1 年。', 'Registering it with the maker adds 1 year.'], moreSrc: 'dlevo' }

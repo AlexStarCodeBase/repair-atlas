@@ -8,27 +8,27 @@
   const MANUAL = {}; for (const m of A.MODELS) if (m.bean) MANUAL[m.id] = A.AUTO.GUIDED[m.id + '/anocoffee'].manual;
 
   const FACTS = {
-    'aw.press': fact('panel', ['你选一种咖啡', '按一下，后面的事机器自己做完。'], ['You choose a coffee', 'After that the machine does everything by itself.'], { ph3200: 8, evo: 30, dinamica: 10, jurae8: 19, magenta: 17 }),
-    'aw.grind': fact('grinder', ['磨豆机现磨咖啡豆', '每一杯都现磨。磨得粗还是细，你可以调。'], ['The grinder grinds the beans', 'They are ground fresh for each cup. You can set how fine.'], { ph3200: 11, evo: 31, dinamica: 10, jurae8: 18, magenta: 23 }),
+    'aw.press': fact('panel', ['你选一种咖啡', '按一下，后面的事机器自己做完。'], ['You choose a coffee', 'After that the machine does everything by itself.'], { ph3200: 8, ph4300: 11, ph5500: 7, evo: 30, dinamica: 10, jurae8: 19, magenta: 17 }),
+    'aw.grind': fact('grinder', ['磨豆机现磨咖啡豆', '每一杯都现磨。磨得粗还是细，你可以调。'], ['The grinder grinds the beans', 'They are ground fresh for each cup. You can set how fine.'], { ph3200: 11, ph4300: 14, ph5500: 10, evo: 31, dinamica: 10, jurae8: 18, magenta: 23 }),
     'aw.tamp': fact('brewer', ['冲泡组件把粉压实', '咖啡粉落进冲泡组件，在里面被压成一块粉饼。'], ['The brew group presses the coffee', 'The ground coffee drops into the brew group, which presses it into a puck.'], {}, { general: 'wllauto' }),
     'aw.heat': fact('boiler', ['水从水箱进来，加热', '水一般热到 90–96°C 再去冲咖啡。'], ['Water comes from the tank and is heated', 'It is usually heated to about 195–205°F.'], {}, { general: 'ecsauto' }),
     'aw.brew': fact('brewer', ['热水用力穿过粉饼', '水压一般约 9 bar。咖啡的味道就是这样冲出来的。'], ['Hot water is pushed through the puck', 'The pressure is usually around 9 bar. This is what brews the coffee.'], {}, { general: 'ecsauto' }),
-    'aw.pour': fact('spout', ['咖啡从出口流进杯子', '出口可以上下移动，靠近杯口更好。'], ['Coffee runs from the spout into the cup', 'You can slide the spout up or down to suit the cup.'], { ph3200: 8, dinamica: 11, magenta: 17 }),
+    'aw.pour': fact('spout', ['咖啡从出口流进杯子', '出口可以上下移动，靠近杯口更好。'], ['Coffee runs from the spout into the cup', 'You can slide the spout up or down to suit the cup.'], { ph3200: 8, ph4300: 10, ph5500: 7, dinamica: 11, magenta: 17 }),
     'aw.flow': fact('spout', ['咖啡从出口流进杯子', '水量到了，机器自己停下。'], ['Coffee runs from the spout into the cup', 'The machine stops by itself at the set amount.'], { evo: 31, jurae8: 19 }),
-    'aw.puck': fact('pucks', ['用过的粉饼掉进渣盒', '机器会数做了几杯，满了就提醒你倒。'], ['The used puck drops into the grounds container', 'The machine counts the cups and tells you when to empty it.'], { ph3200: 20, jurae8: 20, magenta: 32 }),
+    'aw.puck': fact('pucks', ['用过的粉饼掉进渣盒', '机器会数做了几杯，满了就提醒你倒。'], ['The used puck drops into the grounds container', 'The machine counts the cups and tells you when to empty it.'], { ph3200: 20, ph4300: 24, ph5500: 17, jurae8: 20, magenta: 32 }),
     'aw.puck72': fact('pucks', ['用过的粉饼掉进渣盒', '满了，或第一杯后过了 72 小时，机器会提醒你倒。'], ['The used puck drops into the grounds container', 'The machine tells you to empty it when it is full, or 72 hours after the first coffee.'], { evo: 36, dinamica: 15 }),
-    'aw.rinse': fact('tray', ['机器自己冲洗', '一部分冲洗的水流进接水盘，所以它满得很快。这是正常的。'], ['The machine rinses itself', 'Some of the rinse water goes into the drip tray, so it fills quickly. That is normal.'], { ph3200: 19, magenta: 32 }),
+    'aw.rinse': fact('tray', ['机器自己冲洗', '一部分冲洗的水流进接水盘，所以它满得很快。这是正常的。'], ['The machine rinses itself', 'Some of the rinse water goes into the drip tray, so it fills quickly. That is normal.'], { ph3200: 19, ph4300: 24, ph5500: 17, magenta: 32 }),
     'aw.rinseoff': fact('tray', ['机器自己冲洗', '做过咖啡，关机时会从出口流出一点热水。'], ['The machine rinses itself', 'When you switch off after making coffee, a little hot water runs from the spout.'], { evo: 30, dinamica: 8, jurae8: 20 }),
     // Milk
     'am.press': fact('panel', ['你选蒸汽', '选好蒸汽，按开始。'], ['You choose steam', 'Select steam, then press start.'], { ph3200: 9, magenta: 19 }, { only: wand }),
     'am.knob': fact('milk', ['你打开蒸汽', '把蒸汽旋钮拧到底。'], ['You turn on the steam', 'Open the steam knob fully.'], { evo: 31 }, { only: wand }),
-    'am.pick': fact('panel', ['你选一种带奶的饮品', '牛奶和咖啡，机器按顺序自己做。'], ['You choose a milk drink', 'The machine makes the milk and the coffee in turn.'], { ph3200: 9, dinamica: 14, jurae8: 17 }, { only: auto }),
+    'am.pick': fact('panel', ['你选一种带奶的饮品', '牛奶和咖啡，机器按顺序自己做。'], ['You choose a milk drink', 'The machine makes the milk and the coffee in turn.'], { ph3200: 9, ph4300: 11, ph5500: 7, dinamica: 14, jurae8: 17 }, { only: auto }),
     'am.steam': fact('boiler', ['机器加热，送出蒸汽', '蒸汽用来加热牛奶，也用来打泡。'], ['The machine heats up and makes steam', 'The steam both heats the milk and froths it.'], { ph3200: 9, evo: 31, magenta: 19 }, { general: 'wllauto' }),
     'am.dip': fact('milk', ['蒸汽在牛奶里打出泡', '奶泡器伸进奶壶，把蒸汽和牛奶搅在一起。奶泡留在奶壶里，你自己倒。'], ['Steam froths the milk in your jug', 'The frother sits in the jug and mixes steam into the milk. You pour the foam yourself.'], { ph3200: 9, evo: 31, magenta: 20 }, { only: wand }),
-    'am.jug': fact('milk', ['牛奶从奶壶进到奶泡器', '奶壶直接装在机器上，要推到底。'], ['Milk goes from its container to the frother', 'The container plugs straight into the machine and must be fully in.'], { ph3200: 8, dinamica: 13 }, { only: auto }),
+    'am.jug': fact('milk', ['牛奶从奶壶进到奶泡器', '奶壶直接装在机器上，要推到底。'], ['Milk goes from its container to the frother', 'The container plugs straight into the machine and must be fully in.'], { ph3200: 8, ph4300: 11, ph5500: 7, dinamica: 13 }, { only: auto }),
     'am.pipe': fact('milk', ['牛奶从奶管进到奶泡器', '奶管一头接奶泡器，一头放进牛奶。'], ['Milk goes through a pipe to the frother', 'One end of the pipe is on the frother, the other is in the milk.'], { jurae8: 13 }, { only: auto }),
-    'am.pour': fact('spout', ['奶泡直接流进杯子', '到了设定的量，机器自己停下。'], ['Foam runs straight into the cup', 'The machine stops at the set amount.'], { ph3200: 9, dinamica: 14, jurae8: 17 }, { only: auto }),
-    'am.clean': fact('milk', ['用完马上清洗', '奶干在里面，下次就打不出奶泡。'], ['Clean it straight away', 'If milk dries inside, it will not froth next time.'], { ph3200: 14, evo: 37, dinamica: 14, jurae8: 24, magenta: 23 })
+    'am.pour': fact('spout', ['奶泡直接流进杯子', '到了设定的量，机器自己停下。'], ['Foam runs straight into the cup', 'The machine stops at the set amount.'], { ph3200: 9, ph4300: 11, ph5500: 7, dinamica: 14, jurae8: 17 }, { only: auto }),
+    'am.clean': fact('milk', ['用完马上清洗', '奶干在里面，下次就打不出奶泡。'], ['Clean it straight away', 'If milk dries inside, it will not froth next time.'], { ph3200: 14, ph4300: 18, ph5500: 12, evo: 37, dinamica: 14, jurae8: 24, magenta: 23 })
   };
   const MODES = {
     coffee: { steps: [['aw.press'], ['aw.grind'], ['aw.tamp'], ['aw.heat'], ['aw.brew'], ['aw.pour', 'aw.flow'], ['aw.puck', 'aw.puck72'], ['aw.rinse', 'aw.rinseoff']],
