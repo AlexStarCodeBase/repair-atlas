@@ -781,7 +781,7 @@
   }
   // "Can I still drive it?" and "what does it cost?" get a short reply of their own, right under the question, and only when they were asked.
   function askedLine(e) {
-    const x = !(e.id === 'quote' && checkOf()) && st.view === 'entry' && !st.step && A().asked && A().asked(e.id, st.q, st.lang === 'zh', st.trail); if (!x) return null;
+    const x = !(e.id === 'quote' && checkOf()) && st.view === 'entry' && !st.step && A().asked && A().asked(e.id, st.q, st.lang === 'zh', st.trail, st.model); if (!x) return null;
     const S = A().S || {}, from = (x.src || []).filter(k => S[k]);
     return el('div', { className: 'asked ' + x.kind, role: 'note' }, el('p', { textContent: x.text }), from.length ? el('p', { className: 'soft' }, st.lang === 'zh' ? '来源：' : 'Source: ', ...from.flatMap((k, i) => [i ? ' · ' : '', el('a', { href: S[k][1], target: '_blank', rel: 'noopener', textContent: S[k][0] })])) : null, x.to ? btn(t('goto') + KB().find(k => k.id === x.to)[st.lang][0], () => openEntry(x.to), 'text') : null);
   }

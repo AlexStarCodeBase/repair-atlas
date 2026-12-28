@@ -20,7 +20,7 @@
   const left = job => s => job.steps.length - s.done.filter(Boolean).length;
   // What is on screen: say / check / plan / do / try, and at the end ok or send.
   function screen(st) {
-    const x = at(st); if (st.view === 'solved') return { ...x, kind: 'ok' }; if (st.view === 'hand' || x.line.out) return { ...x, kind: 'send' };
+    const x = at(st); if (st.view !== 'hand' && !x.line.out) x.line.note = null; if (st.view === 'solved') return { ...x, kind: 'ok' }; if (st.view === 'hand' || x.line.out) return { ...x, kind: 'send' };
     if (x.n.kind === 'ask') return { ...x, kind: x.s.phase === 'prep' ? 'prep' : 'ask', step: x.s.phase === 'prep' ? x.ask.prep[x.s.i] : null };
     // Trying it comes only after every act was confirmed, whatever the state says.
     if (x.s.phase === 'test' && left(x.job)(x.s)) Object.assign(x.s, { phase: 'step', i: x.s.done.indexOf(false) });
@@ -33,6 +33,8 @@
     prepOk(x, skip) { if (skip || x.s.i + 1 >= x.ask.prep.length) x.s.phase = 'ask'; else x.s.i++; x.s.help = false; },
     begin(x) { const i = x.s.done.indexOf(false); Object.assign(x.s, { phase: i < 0 ? 'test' : 'step', i: Math.max(0, i), help: false }); },
     stepOk(x) { x.s.done[x.s.i] = true; const i = x.s.done.indexOf(false); Object.assign(x.s, i < 0 ? { phase: 'test' } : { i }, { help: false }); },
+    // From the list to the first step that is still open, with its help: for a step that will not work.
+    stuck(x) { act.begin(x); x.s.help = x.s.phase === 'step' && !!x.job.steps[x.s.i].no; },
     list(x) { Object.assign(x.s, { phase: 'all', help: false }); },
     tick(x, i) { x.s.done[i] = !x.s.done[i]; },
     test(x) { if (!left(x.job)(x.s)) x.s.phase = 'test'; },

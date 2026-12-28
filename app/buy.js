@@ -16,7 +16,7 @@
     if (!D || !plan) return []; if (plan.stop) return k.id === 'leather' ? ['suede'] : []; const S = node ? require('./care-data.js').S : root.AtlasCareData.S, soap = D.SOAP[k.id] || (plan.way === 'hand' ? 'gentle' : 'he');
     const of = x => {
       if (x.id === 'soap' || x.id === 'basin') return [soap];
-      if (x.id === 'stain') { if (x.items.some(a => a === S.nodye || a === S.noalcohol)) return []; const list = D.STAIN[s.stain] || [soap]; return k.id === 'shell' ? [soap] : k.mild ? [soap, ...list.filter(y => y === 'alcohol')] : list; }
+      if (x.id === 'stain') { if (x.items.some(a => a === S.nodye || a === S.noalcohol)) return []; const list = D.STAIN[s.stain] || [soap]; return k.id === 'shell' ? [soap] : x.soft ? [soap, ...(x.alcohol ? ['alcohol'] : [])] : list; }
       if (x.id === 'prep') return x.items.some(a => /洗衣袋/.test(a[0])) ? ['bag'] : [];
       if (x.id === 'dry') return k.id === 'down' && ['low', 'medium'].includes(x.dry) ? ['balls'] : k.id === 'suit' && x.dry === 'hang' ? ['hanger'] : x.dry === 'flat' ? ['rack'] : [];
       return [];

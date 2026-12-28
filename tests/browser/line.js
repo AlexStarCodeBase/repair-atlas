@@ -13,12 +13,12 @@ let checks = 0; const failed = [], ok = (v, what, got) => { checks++; if (!v) { 
 const WAYS = {
   zh: {
     say: '按了键没有水出来',
-    full: ['是', '不是', '等过了', '手柄取下来了', '很少或没有', '为什么查这里', '不是', '东西齐了', '加满了', '放好了', '机器忽然没反应', '冲过几次了', '还是不出水', '东西齐了', '加好了', '两边都接得住', '灯没有闪', '“双杯”的灯在闪了', '全部步骤', '4', '5', '都做完了', '还是不出水', 'Español', '中文', '联系前准备什么', '关上', '记录', '关上', '上一步', '出水了'],
+    full: ['是', '不是', '等过了', '手柄取下来了', '很少或没有', '为什么查这里', '不是', '东西齐了', '加满了', '放好了', '机器忽然没反应', '冲过几次了', '还是不出水', '东西齐了', '倒空了', '加好了', '两边都接得住', '灯没有闪', '“双杯”的灯在闪了', '一直没有流出来', '上一步', '“双杯”的灯在闪了', '全部步骤', '下一步做不成', '全部步骤', '5', '6', '7', '8', '都做完了', '还是不出水', 'Español', '中文', '联系前准备什么', '关上', '记录', '关上', '上一步', '出水了'],
     tank: ['不是', '全部步骤', '上一步', '*', '*', '出水了'], seat: ['是', '是'], coffee: ['是', '不是', '手柄本来就没装', '正常'], wipe: ['是', '不是', '手柄本来就没装', '很少或没有', '是', '东西齐了'], repair: ['是', '不是', '手柄本来就没装', '很少或没有', '不是', '不想自己做']
   },
   en: {
     say: 'I press the button and no water comes out',
-    full: ['Yes', 'No', 'I have waited', 'It is off', 'Little or none', 'Why check this', 'No', 'I have everything', '*', '*', 'The machine went dead', '*', 'Still nothing', 'I have everything', '*', '*', '+', '*', 'All steps', '4', '5', 'All done', 'Still nothing', 'Español', 'English', 'What to have ready', 'Close', 'Record', 'Close', 'Back', 'It flows now'],
+    full: ['Yes', 'No', 'I have waited', 'It is off', 'Little or none', 'Why check this', 'No', 'I have everything', '*', '*', 'The machine went dead', '*', 'Still nothing', 'I have everything', '*', '*', '*', '+', '*', 'Nothing comes out', 'Back', '*', 'All steps', 'The next step will not work', 'All steps', '5', '6', '7', '8', 'All done', 'Still nothing', 'Español', 'English', 'What to have ready', 'Close', 'Record', 'Close', 'Back', 'It flows now'],
     tank: ['No', 'All steps', 'Back', '*', '*', 'It flows now'], seat: ['Yes', 'Yes'], coffee: ['Yes', 'No', 'The portafilter is already off', 'Yes, normally'], wipe: ['Yes', 'No', 'The portafilter is already off', 'Little or none', 'Yes', 'I have everything'], repair: ['Yes', 'No', 'The portafilter is already off', 'Little or none', 'No', 'Send it for repair']
   }
 };

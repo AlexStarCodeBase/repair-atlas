@@ -72,4 +72,7 @@ const whole = load(), pack = (whole.w.AtlasPacks || {}).dish; ok(!whole.errs.len
 for (const f of mine) { const { w, errs } = load(f); ok(!errs.length && !(w.AtlasPacks || {}).dish && w.AtlasPacks.vacuum && w.Atlas && w.CarAtlas, f, 'missing: the others go on without it', errs.join()); }
 const shape = v => Array.isArray(v) ? v.length : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, shape(v[k])])) : typeof v;
 if (pack) { ok(JSON.stringify(shape(pack.text.zh)) === JSON.stringify(shape(pack.text.en)), 'the same wording in both languages'); ok(!/[一-鿿]/.test(JSON.stringify(pack.text.en)), 'no Chinese in English'); ok(!/咖啡|水箱|portafilter|\bcar\b|\bbike\b|roomba|扫地/i.test(JSON.stringify(pack.text)), 'words of another section'); }
+// A number or code opens its answer, and the line above it says what it means on this model. What is no fault is not called one.
+const says = (T, m, q, zh) => { const h = T.search(q, null, T.kbFor(m)).hits[0], x = h && T.asked(h.e.id, q, zh, [], m); return [h && h.e.id, x ? x.text : '']; };
+for (const [m, q, id, zh, en] of [['lgdw', 'Cd', 'dwcode', /不是故障/, /not a (fault|problem)|no fault|not an error/i], ['lgdw', 'CL', 'dwcode', /不是坏了|不是故障/, /not (broken|a fault)/i], ['bosch300', 'E24', 'dwwater', /./, /./], ['bosch300', '61-03', 'dwwater', /./, /./]]) { const a = says(D, m, q, true), b = says(D, m, q, false); ok(a[0] === id && zh.test(a[1]) && en.test(b[1]), 'a code', m, q, a.join(' '), b[1]); }
 console.log(n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);
