@@ -7,14 +7,14 @@
     step: (i, n) => `第 ${i} 步，共 ${n} 步`, then: '接下来：', tryit: '试一次', still: '还是不行，换下一个办法', all: '全部步骤', one: '一步一步看', allk: n => `共 ${n} 步，做完一步勾一步`, done: '都做完了，试一次', left: n => `还有 ${n} 步没勾`,
     test: '都做完了，试一次', testk: '试一次', little: '只有一点点', src: '依据：', good: '好了的样子', note: '示意图，和真机不完全一样。仅供参考，我们不承担法律责任。',
     ok: '修好了', okby: s => `这次是${s}解决的。`, save: '存一份检查记录', finish: '回到首页', notyet: '其实还没好', keep: '记录只存在你自己的浏览器里，不会上传。',
-    sendk: '自己能做的都做完了', sendgap: '有一步没做完，先问问厂家', sendearly: '不自己做也可以', sendh: s => `把这段话发给 ${s}`, copy: '复制这段话', copied: '复制好了', copyno: '没能自动复制，请选中文字复制', own: '这段话由你自己发，网站不会替你发。', call: s => `也可以打美国客服：${s}`, prepcall: '联系前准备什么', shut: '关上', rect: '到现在为止的记录', copyrec: '复制记录', wrong: '内容有错？告诉我们', lost: '图没能画出来，照文字做就行。'
+    sendk: '自己能做的都做完了', sendgap: '有一步没做完，先问问厂家', sendearly: '不自己做也可以', sendh: s => `把这段话发给 ${s}`, copy: '复制这段话', copied: '复制好了', copyno: '没能自动复制，请选中文字复制', own: '这段话由你自己发，网站不会替你发。', call: s => `也可以打美国客服：${s}`, prepcall: '联系前准备什么', anyhelp: '这几条对各种咖啡机通用。', shut: '关上', rect: '到现在为止的记录', copyrec: '复制记录', wrong: '内容有错？告诉我们', lost: '图没能画出来，照文字做就行。'
   }, {
     stage: ['Tell', 'Check', 'Decide', 'Do', 'Try'], steps: 'Where you are', danger: 'Smoke, burning smell, shock?', rec: 'Record', lang: '中文', home: 'Different problem', back: 'Back', why: 'Why check this', whyshut: 'Hide',
     most: n => n > 1 ? `${n} checks left at most` : 'Last check', prep: 'Get ready first', best: 'What we recommend', next: 'Not fixed. Try this next', ready: 'Have ready', facts: n => `${n} steps. Nothing to take apart.`, begin: 'I have everything, start', on: n => `Carry on, ${n} to go`, send: 'Send it for repair instead', swap: 'Repair or replace', general: 'General advice',
     step: (i, n) => `Step ${i} of ${n}`, then: 'Next: ', tryit: 'try it', still: 'Still not right, try the next thing', all: 'All steps', one: 'One at a time', allk: n => `${n} steps. Tick each one when it is done`, done: 'All done, try it', left: n => n > 1 ? `${n} steps not ticked yet` : '1 step not ticked yet',
-    test: 'All done. Try it', testk: 'Try it', little: 'Only a little', src: 'Based on: ', good: 'What it should look like', note: 'A sketch, not the exact look of your machine. For information only. We accept no legal liability.',
+    test: 'All done. Try it', testk: 'Try it', little: 'Only a little', src: 'Based on: ', good: 'What it should look like', note: 'A sketch, not exact. For information only, no legal liability.',
     ok: 'Fixed', okby: s => `This time it was ${s}.`, save: 'Keep a record', finish: 'Back to the start', notyet: 'It is not fixed after all', keep: 'The record stays in your own browser. Nothing is uploaded.',
-    sendk: 'You have done all you can do yourself', sendgap: 'One step is not finished. Ask the maker first', sendearly: 'You do not have to do it yourself', sendh: s => `Send this to ${s}`, copy: 'Copy this message', copied: 'Copied', copyno: 'Could not copy it. Select the text instead', own: 'You send it yourself. This site sends nothing.', call: s => `Or call support in the US: ${s}`, prepcall: 'What to have ready', shut: 'Close', rect: 'The record so far', copyrec: 'Copy record', wrong: 'Something wrong here? Tell us', lost: 'The drawing could not load. The words are enough.'
+    sendk: 'You have done all you can do yourself', sendgap: 'One step is not finished. Ask the maker first', sendearly: 'You do not have to do it yourself', sendh: s => `Send this to ${s}`, copy: 'Copy this message', copied: 'Copied', copyno: 'Could not copy it. Select the text instead', own: 'You send it yourself. This site sends nothing.', call: s => `Or call support in the US: ${s}`, prepcall: 'What to have ready', anyhelp: 'This list is general, for any coffee machine.', shut: 'Close', rect: 'The record so far', copyrec: 'Copy record', wrong: 'Something wrong here? Tell us', lost: 'The drawing could not load. The words are enough.'
   }], LANGS = [['English', 'en'], ['Español', 'es'], ['中文', 'zh-CN']];
   let scene = null, made = '', ui = { why: '', panel: '', tongue: 0 }, last = '';
 
@@ -35,7 +35,7 @@
     // --- the card ---
     // A source in one line: the maker's page behind this very screen.
     const from = s => s && el('p', { className: 'ln-src' }, t.src, el('a', { href: c.src(s[0])[1] + (s[1] ? '#page=' + String(s[1]).split('–')[0] : ''), target: '_blank', rel: 'noopener', textContent: c.src(s[0])[0] + (s[1] ? c.page(s[1]) : '') }));
-    const kk = (s, more) => el('p', { className: 'ln-k' }, s, more || null), head = s => el('h2', { className: 'ln-h', tabIndex: -1, textContent: s }), tip = s => s && el('p', { className: 'ln-tip', textContent: s }), main = (s, f) => btn(s, f, 'ln-main'), alt = (s, f) => btn(s, f, 'ln-alt');
+    const kk = (s, more) => el('p', { className: 'ln-k' }, s, more || null), head = s => el('h2', { className: 'ln-h', tabIndex: -1 }, ...(zh ? s.split(/(?<=[，。；])/).map(x => el('span', { textContent: x })) : [s])), tip = s => s && el('p', { className: 'ln-tip', textContent: s }), main = (s, f) => btn(s, f, 'ln-main'), alt = (s, f) => btn(s, f, 'ln-alt');
     const back = () => btn(t.back, () => { if (act.back(x)) c.redraw(); else c.back(); }, 'ln-back'), can = st.trail.length || x.kind !== 'ask' && x.kind !== 'prep' || x.s && x.s.i || x.kind === 'ask' && (x.ask.prep || []).length;
     const list = () => btn(t.all, go(() => act.list(x))), exit = () => btn(t.send, go(() => act.out(x)));
     let body = [], acts = [], links = [can && back()], view = null;
@@ -86,7 +86,7 @@
 
     // --- the record so far, or what to have ready before a call: over the picture, never over the card ---
     over.hidden = !ui.panel; if (ui.panel === 'rec') { const text = c.record(), said = el('span', { role: 'status', className: 'ln-src' }), no = () => { said.textContent = t.copyno; }; over.replaceChildren(el('h3', { textContent: t.rect }), el('pre', { textContent: text }), el('div', { className: 'ln-pair' }, alt(t.shut, go(() => { ui.panel = ''; })), alt(t.copyrec, () => { try { navigator.clipboard.writeText(text).then(() => { said.textContent = t.copied; }, no); } catch (e) { no(); } })), said); }
-    else if (ui.panel === 'help' && c.help) over.replaceChildren(el('h3', { textContent: c.help.title }), el('ol', {}, ...c.help.steps.map(s => el('li', { textContent: s }))), from([c.help.src]), el('div', { className: 'ln-pair' }, alt(t.shut, go(() => { ui.panel = ''; }))));
+    else if (ui.panel === 'help' && c.help) over.replaceChildren(el('h3', { textContent: c.help.title }), el('ol', {}, ...c.help.steps.map(s => el('li', { textContent: s }))), el('p', { className: 'ln-src', textContent: t.anyhelp }), from([c.help.src]), el('div', { className: 'ln-pair' }, alt(t.shut, go(() => { ui.panel = ''; }))));
 
     // --- the picture ---
     if (made !== c.scene.key || !scene) { if (scene) scene.dispose(); scene = null; made = c.scene.key; try { scene = root.AtlasLineScene.mount(stage, c.scene); } catch (e) { stage.classList.add('none'); note.prepend(t.lost + ' '); } if (scene) scene.room({ l: 24, r: 24, t: 76, b: 96 }); }

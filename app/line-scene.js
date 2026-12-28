@@ -4,7 +4,7 @@
 (function (root) {
   const TEAL = 0x0e93a8, CAMS = {
     // [where it is seen from, what it looks at, how much room around it]
-    front: [[-.30, .20, 1], null, 1.04], hero: [[-.52, .26, 1], null, 1.04], rear: [[-.75, .55, .62], null, 1.0],
+    front: [[-.30, .20, 1], null, 1.04], hero: [[-.52, .26, 1], null, 1.04], rear: [[-.75, .55, .62], null, 1.0], back: [[-.8, .5, -.62], null, 1.04],
     panel: [[-.06, .02, 1], 'keys', 1], group: [[-.42, .06, 1], ['group', 'porta', 'tray'], 1.12], under: [[-.28, -.42, 1], ['group', 'gasket'], 1.7]
   };
   function mount(host, { THREE, build, inner, reduced }) {

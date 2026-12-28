@@ -39,6 +39,7 @@ const SIZES = [[1280, 720], [1440, 900], [1024, 700]];
     for (const e of document.querySelectorAll('#line button, #line h2, #line p, #line span, #line li')) if (e.clientWidth && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflow !== 'visible') bad.push('text cut: ' + e.textContent.slice(0, 30));
     const c = card.getBoundingClientRect(), pins = [...document.querySelectorAll('.ln-pins > *')].filter(p => p.getBoundingClientRect().width), under = pins.filter(p => { const r = p.getBoundingClientRect(); return r.right > c.left && r.bottom > c.top && r.top < c.bottom || r.left < 0; }); if (under.length) bad.push('pin under the card: ' + under.map(p => p.textContent));
     for (const s of ['.ln-chips span', '.ln-top button', '.ln-note']) for (const e of document.querySelectorAll(s)) { const r = e.getBoundingClientRect(); if (r.width && (r.right > W || r.bottom > H + .5)) bad.push(s + ' off the window'); if (s !== '.ln-top button' && r.width && r.right > c.left && r.bottom > c.top) bad.push(s + ' runs under the card'); }
+    const chips = [...document.querySelectorAll('.ln-chips span')].map(e => e.getBoundingClientRect()), note = document.querySelector('.ln-note').getBoundingClientRect(); if (chips.some(r => r.bottom > note.top + 2)) bad.push('the chips cover the note');
     return { bad, kind: card.dataset.kind, head: card.querySelector('.ln-h').textContent, extra: body.scrollHeight - body.clientHeight };
   }).then(x => { ok(!x.bad.length, at + ' "' + x.head + '"', x.bad); return x; });
   const press = async (g, s, at) => {
