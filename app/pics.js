@@ -351,7 +351,7 @@
     ['car', 'jumprun', /^(救援车怠速|启动你的车)/, /jump/], ['car', 'jumpoff', /先拆你车的黑线/], ['car', 'batttest', /12V 系统(可能|没电)|12V 系统没电/],
     ['car', 'oiladd', /屏幕提示加|只加屏幕写的量|^到下限就加/], ['car', 'oilscreen', /油位.{0,14}读数|(屏|页面).*看油位|^没有加油提示|^再测一次/, /oilcheck/],
     ['car', 'newrear', /新的装在后轮/], ['car', 'ventclear', /进气口散热/], ['car', 'capless', /没有油箱盖要拧|无盖式/],
-    ['car', 'grille', /散热器前面/], ['car', 'chock', /垫木/], ['car', 'wheels', /方向盘最外侧/], ['car', 'filters', /^脏了或破了/], ['car', 'glove', /箱门右侧/], ['car', 'glovefilter', /里面的盖板|进气口盖板/], ['car', 'keyopen', /撬开外壳/], ['car', 'twokeys', /备用钥匙试/], ['car', 'keyblade', /^取出机械钥匙/], ['car', 'tempgauge', /^几分钟后还不下降|水温警告灯熄灭后/], ['car', 'allout', /提示关闭发动机，|^关闭点火，雨刮|把点火关掉再打开/],
+    ['car', 'grille', /散热器前面/], ['car', 'chock', /垫木/], ['car', 'wheels', /方向盘最外侧/], ['car', 'filters', /^脏了或破了/], ['car', 'glove', /箱门右侧/], ['car', 'glovefilter', /里面的盖板|进气口盖板/], ['car', 'keyopen', /撬开外壳/], ['car', 'twokeys', /备用钥匙试/], ['car', 'keyblade', /^取出机械钥匙/], ['car', 'tempgauge', /^几分钟后还不下降|水温警告灯熄灭后/], ['car', 'allout', /提示关闭发动机，|^关闭点火，雨刮|把点火关掉再打开|打开电源再关掉/],
     ['car', 'armdown', /先把(两支)?雨刮臂放回/], ['car', 'book', /^更换前看手册/], ['car', 'screen', /在中控屏的功能页打开雨刮/], ['car', 'stalk', /MIST|(开关|按钮).*(停到|停在|回到原位)|开一下雨刮/, /wipers/], ['car', 'wiperswap', /^按住雨刮片顶部|^稍微转动旧片/], ['car', 'app', /拍下(屏幕上的)?提示/], ['car', 'brakeoff', /驻车制动已完全松开/],
     // --- words that a broader rule below would read wrongly
     ['car', 'flat', /^防爆胎/], ['car', 'loosen', /拧松(约|半圈|一到两圈)/], ['car', 'swap', /装上备胎/], ['car', 'hole', /洞大于/], ['car', 'grille', /散热网/], ['car', 'wheels', /滚轮/], ['car', 'softpedal', /踩踏板/], ['car', 'behind', /^(请人看|看)刹车灯/], ['car', 'reset', /重置保养/], ['car', 'fluid', /制动液壶液位/],
