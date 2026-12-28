@@ -1,6 +1,6 @@
 # Repair Atlas
 
-An interactive 3D repair guide for coffee machines, cars, 3D printers and e-bikes. Pick a model, click the part that is acting up, describe the problem in Chinese or English, and follow the checks one step at a time. Problems can also be found by picture, including car warning lights, and unusual words are explained beside the step. Every answer links its sources. On a computer, the drawing shows the main systems first and their parts as you zoom in, and any part or system can be shown alone. The page opens in English; the button at the top right switches to Chinese and remembers your choice.
+An interactive 3D repair guide for coffee machines, cars, 3D printers, e-bikes and robot vacuums. Pick a model, click the part that is acting up, describe the problem in Chinese or English, and follow the checks one step at a time. Problems can also be found by picture, including car warning lights, and unusual words are explained beside the step. Every answer links its sources. On a computer, the drawing shows the main systems first and their parts as you zoom in, and any part or system can be shown alone. The page opens in English; the button at the top right switches to Chinese and remembers your choice.
 
 **[Open Repair Atlas](https://alexstarcodebase.github.io/repair-atlas/)**
 
@@ -12,6 +12,7 @@ An interactive 3D repair guide for coffee machines, cars, 3D printers and e-bike
 - **Cars:** 74 models from 32 brands sold in the US, with the manual year shown for each. Where we could not find a figure, the page says so
 - **3D printers:** Bambu Lab A1 mini, A1 and P1S, and Elegoo Centauri Carbon, with the checks from the makers' own pages where they have them
 - **E-bikes:** Lectric XP4, with its error codes and the checks from its manual
+- **Robot vacuums:** the ordinary iRobot Roomba 600 series, and one problem so far: debris left after cleaning. Every step rests on iRobot's own US help pages
 
 Answers for espresso and fully automatic machines also show **real repairs**: what happened to 378 home espresso machines taken to community repair events, including the ones that could not be fixed. The records rarely name a model, so they are shown by problem, as plain counts, and never as a brand ranking.
 

@@ -2,12 +2,12 @@
 // node tools/model.js            one line for each model
 // node tools/model.js camry      one model in full, with the file where each missing piece belongs
 const T = require('../app/trace.js'), N = require('../app/named.js'), L = require('../app/looks.js'), D = require('../app/decide.js');
-const A = require('../app/pod-models.js'), C = require('../app/cars-models.js'), P = require('../app/printer-models.js'), E = require('../app/ebike-models.js'); require('../app/auto-pics.js'); require('../app/pod-pics.js'); require('../app/printer-pics.js'); require('../app/ebike-pics.js');
-const W = { semi: require('../app/works.js'), bean: require('../app/auto-works.js'), pod: require('../app/pod-works.js'), car: require('../app/cars-works.js'), printer: require('../app/printer-works.js'), ebike: require('../app/ebike-works.js') };
+const A = require('../app/pod-models.js'), C = require('../app/cars-models.js'), P = require('../app/printer-models.js'), E = require('../app/ebike-models.js'), R = require('../app/vacuum-models.js'); require('../app/auto-pics.js'); require('../app/pod-pics.js'); require('../app/printer-pics.js'); require('../app/ebike-pics.js'); require('../app/vacuum-pics.js');
+const W = { semi: require('../app/works.js'), bean: require('../app/auto-works.js'), pod: require('../app/pod-works.js'), car: require('../app/cars-works.js'), printer: require('../app/printer-works.js'), ebike: require('../app/ebike-works.js'), vacuum: { modesOf: () => [], faultsOf: () => [] } };
 const REG = require('./figures.json');
-const LATER = { printer: P, ebike: E }, later = m => Object.keys(LATER).find(k => m[k]);   // the sections that were added later
+const LATER = { printer: P, ebike: E, vacuum: R }, later = m => Object.keys(LATER).find(k => m[k]);   // the sections that were added later
 const KIND = m => later(m) || (m.body ? m.ev ? 'ev' : m.hev ? 'hev' : 'gas' : m.pod ? 'pod' : m.bean ? 'bean' : 'semi'), isCar = m => !!m.body, api = m => later(m) ? LATER[later(m)] : isCar(m) ? C : A;
-const ALL = [...A.MODELS, ...C.MODELS, ...P.MODELS, ...E.MODELS], two = v => Array.isArray(v) && v.length === 2 && v.every(s => typeof s === 'string' && s.trim());
+const ALL = [...A.MODELS, ...C.MODELS, ...P.MODELS, ...E.MODELS, ...R.MODELS], two = v => Array.isArray(v) && v.length === 2 && v.every(s => typeof s === 'string' && s.trim());
 // The guided checks that every other model of the same kind has: a new one is held to the same list.
 const same = m => { const like = ALL.filter(x => x !== m && KIND(x) === KIND(m)); return like.length ? T.flowsOf(like[0].id).filter(id => like.every(x => T.flowsOf(x.id).includes(id))) : []; };
 // Gaps that are right for that machine, each with its reason. A gap without a reason here holds the model back.
@@ -16,10 +16,11 @@ const MEANT = {
   'bianca/sensor': 'the same', 'kes6551/airlock': 'the same', 'bes870/traywater': 'the same', 'e24/channel': 'the same',
   'e8/astuck': 'its brewer cannot be taken out by the owner', 'essenzamini/pgrounds': 'its manual says nothing about grounds in the cup',
   'ec9155/steam': 'its manual names no cause of weak steam that could be shown',
-  'silvia/warranty': 'the maker publishes no terms for home machines, so the page sends the reader to the seller', 'go/warranty': 'the same'
+  'silvia/warranty': 'the maker publishes no terms for home machines, so the page sends the reader to the seller', 'go/warranty': 'the same',
+  'roomba600/works': 'the pages we could read do not say how its parts work together'
 };
 // Figures the page shows as "not in the sources". They may stay empty, but never by accident.
-const FIGURES = { car: ['oil', 'lug', 'cool', 'brake', 'key'], semi: ['heat', 'pf', 'tank', 'valve'], bean: ['tank'], pod: ['tank'], printer: [], ebike: [] };
+const FIGURES = { car: ['oil', 'lug', 'cool', 'brake', 'key'], semi: ['heat', 'pf', 'tank', 'valve'], bean: ['tank'], pod: ['tank'], printer: [], ebike: [], vacuum: [] };
 // [what, the file it belongs in, what is missing (empty = fine)]. `soft` = worth knowing, but does not hold a model back.
 function check(m) {
   const a = api(m), k = KIND(m), kb = a.kbFor(m.id), parts = a.partsOf(m), cat = later(m) || (isCar(m) ? 'car' : 'coffee'), guided = T.flowsOf(m.id), list = (file, x) => file + (isCar(m) ? 'cars-' : later(m) ? later(m) + '-' : k === 'semi' ? '' : k === 'bean' ? 'auto-' : 'pod-') + x;
@@ -31,7 +32,7 @@ function check(m) {
     { what: 'answers in both languages, with steps and sources', file: list('app/', isCar(m) ? 'kb.js' : 'models.js'), missing: kb.filter(e => !['zh', 'en'].every(l => e[l] && e[l][0] && e[l][1] && e[l][2].length) || e.zh[2].length !== e.en[2].length || !e.src.length || e.src.some(s => !a.S[s]) || !e.parts.length || e.parts.some(p => !a.PARTS[p])).map(e => e.id) },
     { what: 'guided checks the others of its kind have', file: list('app/', 'flows.js'), missing: same(m).filter(id => !guided.includes(id) && !MEANT[m.id + '/' + id]) },
     { what: 'guided checks without a fault', file: list('app/', 'flows.js'), missing: guided.flatMap(id => T.faults(a, m.id, id)).map(x => x.join(' ')) },
-    { what: 'how it works, and what if', file: list('app/', 'works.js'), missing: (w => w.length ? w.filter(x => !W[k in W ? k : 'car'].faultsOf(m.id, x).length && !MEANT[m.id + '/' + x]) : ['none'])(W[k in W ? k : 'car'].modesOf(m.id)) },
+    { what: 'how it works, and what if', file: list('app/', 'works.js'), missing: (w => w.length ? w.filter(x => !W[k in W ? k : 'car'].faultsOf(m.id, x).length && !MEANT[m.id + '/' + x]) : MEANT[m.id + '/works'] ? [] : ['none'])(W[k in W ? k : 'car'].modesOf(m.id)) },
     { what: 'warranty for "Repair or replace?"', file: 'app/decide.js', missing: isCar(m) || D.BRAND[m.brand] || MEANT[m.id + '/warranty'] ? [] : [m.brand] },
     { what: 'key figures found in their source, with page and date', file: 'tools/figures.json', missing: isCar(m) ? C.FIGURES.filter(f => m[f] && !(REG.cars[m.id] || {})[f] && /\d+ (miles|qt|lb)|minute|CR\d|DOT|cool/.test(m[f][1])) : a.FIGURES.filter(f => m[f] && !((REG[cat] || {})[m.id] || {})[f]) },
     { what: 'a picture for every problem', file: 'app/looks.js', soft: 1, missing: kb.filter(e => !L.look(cat, e.id)).map(e => e.id) },
