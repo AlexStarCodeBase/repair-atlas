@@ -363,14 +363,6 @@
   }
   // The answers on that card, kept for each question while the page is open: a question changed and changed back finds them again.
   const checkOf = () => { const r = st.cat === 'car' && st.q.trim() ? brakeQuote(st.q) : null; return r && { r, d: checks[st.q] = checks[st.q] || QT.start(r) }; };
-  // A repair that did not last (shopnote.js), with the answers kept for each question. The note comes first; the checks below it stay as they are, and what they found goes into it.
-  const SN = window.AtlasShopNote, backs = {}, backOf = (q = st.q) => { const r = SN && st.cat === 'car' && q.trim() ? SN.again(q) : null; return r && (backs[q] = backs[q] || SN.start(r)); };
-  const noteNow = () => SN && st.id === SN.ENTRY ? backOf() : null;
-  function noteCard(d, end) {
-    const f = flow(), hit = f && st.trail.find(a => a[0] === 'air'), y = N.year(st.q) || (st.car && st.car.year), named = N.find(st.q).find(m => m.cat === 'car'), aim = k => { draw(); const n = $('out').querySelector(`[data-k="${k}"]`); if (n) n.focus({ preventScroll: true }); };
-    return SN.card({ lang: st.lang, el, d, guided: !!f, air: hit && hit[1] !== 'unsure' && hit[1] !== 'skip' ? hit[1] : null, car: { year: y, name: mod() ? mod().full : st.car && st.car.name || (named ? A().modelOf(named.id).full : stranger(st.q)) }, again: aim,
-      go: end ? null : () => { d.on = true; draw(); const s = document.querySelector('.step-card'); s && s.focus({ preventScroll: true }); $('scroll').scrollTop = 0; fitStep(); }, shop: () => follow('cameback'), record: () => openDecide('record') });
-  }
   function quoteCard(x) {
     const y = N.year(st.q) || (st.car && st.car.year), named = N.find(st.q).find(m => m.cat === 'car');
     const own = joined && joined.q === st.q ? () => { $('q').value = st.q = joined.more; joined = same = null; lookup(false, draw); draw(); } : null;
@@ -704,6 +696,14 @@
     Object.assign(st, structuredClone(a)); const f = flow(); if (f) { const w = F.walk(f, st.trail); st.trail = w.trail; st.view = f.nodes[w.at] ? 'entry' : w.at === 'hand' ? 'hand' : w.at === 'solved' ? 'solved' : 'entry'; if (!f.nodes[w.at] && st.view === 'entry') st.trail = st.trail.slice(0, -1); } else st.step = Math.min(st.step, entry().zh[2].length - 1);
     if (back === true && st.view === 'solved') { st.view = 'entry'; st.outcome = null; if (f) st.trail = st.trail.slice(0, -1); }
     draw(); $('scroll').scrollTop = 0; const s = document.querySelector('.step-card') || $('back'); s && s.focus({ preventScroll: true });
+  }
+  // A repair that did not last (shopnote.js), with the answers kept for each question. The note comes first; the checks below it stay as they are, and what they found goes into it.
+  const SN = window.AtlasShopNote, backs = {}, backOf = (q = st.q) => { const r = SN && st.cat === 'car' && q.trim() ? SN.again(q) : null; return r && (backs[q] = backs[q] || SN.start(r)); };
+  const noteNow = () => SN && st.id === SN.ENTRY ? backOf() : null;
+  function noteCard(d, end) {
+    const f = flow(), hit = f && st.trail.find(a => a[0] === 'air'), y = N.year(st.q) || (st.car && st.car.year), named = N.find(st.q).find(m => m.cat === 'car'), aim = k => { draw(); const n = $('out').querySelector(`[data-k="${k}"]`); if (n) n.focus({ preventScroll: true }); };
+    return SN.card({ lang: st.lang, el, d, guided: !!f, air: hit && hit[1] !== 'unsure' && hit[1] !== 'skip' ? hit[1] : null, car: { year: y, name: mod() ? mod().full : st.car && st.car.name || (named ? A().modelOf(named.id).full : stranger(st.q)) }, again: aim,
+      go: end ? null : () => { d.on = true; draw(); const s = document.querySelector('.step-card'); s && s.focus({ preventScroll: true }); $('scroll').scrollTop = 0; fitStep(); }, shop: () => follow('cameback'), record: () => openDecide('record') });
   }
   const helpBox = page => el('div', { className: 'chips dc-help' }, btn(QV.T[st.lang].openit, () => openDecide(page)));
   function savedBox() {
