@@ -239,15 +239,21 @@
   }
   // The reader took a year back and has given no other: which year it is stays open, so the car keeps its name and every page stays general until a year is written or a model is
   // chosen by hand. year = null with off says so.
-  const carNote = () => !st.car.year ? (st.lang === 'zh' ? '年款还没确认，下面只给通用建议。写上年份，或点“选型号”确认车型。' : 'The model year is not known yet, so this is general advice only. Write the year, or choose the model yourself.') : st.lang === 'zh' ? `手上的资料不是 ${st.car.year} 款的，下面只给通用建议。` : `Our figures are not from a ${st.car.year}, so this is general advice only.`;
+  // The version of the car is open (N.OPEN): "Corolla" is a sedan or a hatchback, and our figures are for one of them. It keeps the plain name, no model is chosen, and one press settles it.
+  const versions = (i = li()) => st.car && st.car.open && !mod() ? N.OPEN[st.car.id][2][i] : '', byHand = id => st.car && st.car.id === id && st.car.off && !st.car.open;
+  // The name for the card and for the shop: as the reader said it, unless the model was chosen by hand.
+  const nameIn = (id, q) => (N.called(id, q) || {}).name || window.CarAtlas.modelOf(id).full, saidName = id => { const c = N.called(id, st.q); return c && !c.open ? c.name : st.car && st.car.id === id && st.car.name ? st.car.name : nameIn(id, st.q); };
+  const cardName = () => { const c = mod() && st.cat === 'car' && N.called(st.model, st.q), named = N.find(st.q).find(m => m.cat === 'car'); return mod() ? c && !c.open ? c.name : mod().full : st.car && st.car.name || (named ? nameIn(named.id, st.q) : stranger(st.q)); };
+  const carNote = () => versions() && !notMine(st.car.id, st.car.year) ? (st.lang === 'zh' ? `还没确认是哪一种：${versions()}。先给通用建议。` : `Not settled yet: ${versions()}. General advice for now.`) : yearNote() + (versions() ? st.lang === 'zh' ? `车身或版本也还没确认：${versions()}。` : ` Not settled either: ${versions()}.` : '');
+  const yearNote = () => !st.car.year ? (st.lang === 'zh' ? '年款还没确认，下面只给通用建议。写上年份，或点“选型号”确认车型。' : 'The model year is not known yet, so this is general advice only. Write the year, or choose the model yourself.') : st.lang === 'zh' ? `手上的资料不是 ${st.car.year} 款的，下面只给通用建议。` : `Our figures are not from a ${st.car.year}, so this is general advice only.`;
   function noYear(id) {
-    if (guided() && take()) return showStop(); const open = inStep() && st.id; alone = null; stopWeb(); st.car = carOf(null, id, window.CarAtlas.modelOf(id).full, true); st.model = st.brand = '';
+    if (guided() && take()) return showStop(); const open = inStep() && st.id; alone = null; stopWeb(); st.car = { ...carOf(null, id, st.car && st.car.id === id ? st.car.name : window.CarAtlas.modelOf(id).full, true), ...(st.car && st.car.id === id && st.car.open ? { open: true } : {}) }; st.model = st.brand = '';
     if (st.q.trim()) lookup(true); else if (open) openEntry(open); scene3 && scene3.build(); draw(); scene3 && scene3.focus(showing());
   }
   function specLine() {
     const m = mod(), o = $('spec'), zh = st.lang === 'zh', f = t('spec'), unk = [], S = A().S, cl = zh ? '：' : ': ', and = zh ? '、' : ', ';
     $('name').textContent = carName() || t('anyt'); o.textContent = ''; o.hidden = !m; o.className = P().table ? '' : 'line';
-    if (!m) { $('sub').textContent = t('sub'); $('sub').hidden = false; if (st.car && st.car.off) { const { id, year } = st.car; $('sub').replaceChildren(carNote() + ' ', !year ? '' : btn(zh ? `不是 ${year} 款` : `Not a ${year}`, () => { const out = s => s.replace(new RegExp(`['’‘]?\\b(${year}|${String(year).slice(2)}(?= ?款))\\b ?(年?款 ?|年的? ?)?`), '').replace(/ {2,}/g, ' '); const was = st.q, now = out($('ask').hidden || !$('q').value ? st.q : $('q').value); if (checks[was] && now !== was) checks[now] = checks[was]; if (st.cleared === was) st.cleared = now; $('q').value = st.q = now; noYear(id); }, 'text')); } return; }
+    if (!m) { $('sub').textContent = t('sub'); $('sub').hidden = false; if (st.car && st.car.off) { const { id, year } = st.car; $('sub').replaceChildren(carNote() + ' ', !year ? '' : btn(zh ? `不是 ${year} 款` : `Not a ${year}`, () => { const out = s => s.replace(new RegExp(`['’‘]?\\b(${year}|${String(year).slice(2)}(?= ?款))\\b ?(年?款 ?|年的? ?)?`), '').replace(/ {2,}/g, ' '); const was = st.q, now = out($('ask').hidden || !$('q').value ? st.q : $('q').value); if (checks[was] && now !== was) checks[now] = checks[was]; if (st.cleared === was) st.cleared = now; $('q').value = st.q = now; noYear(id); }, 'text'), versions() ? ' ' : '', versions() ? btn(N.OPEN[id][3][li()], () => setModel(id, year), 'text') : ''); } return; }
     $('sub').hidden = true; if (P().table) { const y = yearOf(m); $('sub').textContent = y; $('sub').hidden = !y; }
     const from = el('details', {}, el('summary', { textContent: t(P().table ? 'specst' : 'specs') })); from.open = specOpen; from.ontoggle = () => { specOpen = from.open; };
     const links = () => !m.specs.length ? from.append(zh ? '目前没有可用的来源' : 'no source in use right now') : m.specs.forEach((k, i) => from.append(i ? ' · ' : '', el('a', { href: S[k][1], target: '_blank', rel: 'noopener', textContent: S[k][0] })));
@@ -324,14 +330,20 @@
     if (esp() || !['choose', 'guess', 'entry'].includes(st.view) || st.wary === true || st.misfit || st.view === 'entry' && SN && st.id === SN.ENTRY || st.view === 'entry' && st.id === 'quote' && checkOf() || !backOf() || !KB().some(e => e.id === SN.ENTRY)) return;
     Object.assign(st, fresh(), { untold: st.untold || !!st.wary, wary: false, loose: false, view: 'entry', id: SN.ENTRY, hits: [SN.ENTRY, ...st.hits.filter(id => id !== SN.ENTRY)].slice(0, 4) }); const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); }
   }
+  // Takes the car out of the choice when its name leaves the version open: it stays the car the reader named, with general answers, until they say which one it is. True = done.
+  function openVersion(models) {
+    const ids = models.filter(x => x.cat === 'car').map(x => x.id), id = ids.length === 1 ? ids[0] : !ids.length && st.car && st.car.open ? st.car.id : null; if (!id || st.model === id || byHand(id)) return false;
+    const c = ids.length ? N.called(id, st.q) : { name: st.car.name, open: true }; if (!c || !c.open) { if (st.car && st.car.open && st.car.id === id) st.car = st.car.year ? carOf(st.car.year, id, saidName(id), true) : null; return false; }
+    st.car = { ...carOf(N.year(st.q) || (st.car && st.car.id === id ? st.car.year : null), id, c.name, true), open: true }; if (st.model) { alone = null; st.model = st.brand = ''; if (scene3) scene3.build(); } return true;
+  }
   // Takes the car out of the choice when the question gives it a year that none of our figures are for. True = done, so nobody is asked which of them it is.
   function otherYear(models) {
     const ids = models.filter(x => x.cat === 'car').map(x => x.id), mine = st.car && st.car.id; if (ids.length && mine && !ids.includes(mine) && !(st.car.off && !st.car.year)) st.car = null;
     // The year is open (noYear): a question about the same car, also one that only names it again, does not settle it.
-    if (st.car && st.car.off && !st.car.year && !N.year(st.q)) { const own = N.find(st.car.name).map(x => x.id); if (!ids.length || ids.some(id => own.includes(id) || id === mine)) { const id = ids.find(x => x === mine) || ids[0] || mine; st.car = carOf(null, id, A().modelOf(id).full, true); if (st.model) { alone = null; st.model = st.brand = ''; if (scene3) scene3.build(); } return true; } st.car = null; }
+    if (st.car && st.car.off && !st.car.year && !N.year(st.q)) { const own = N.find(st.car.name).map(x => x.id); if (!ids.length || ids.some(id => own.includes(id) || id === mine)) { const id = ids.find(x => x === mine) || ids[0] || mine; st.car = carOf(null, id, saidName(id), true); if (st.model) { alone = null; st.model = st.brand = ''; if (scene3) scene3.build(); } return true; } st.car = null; }
     const y = N.year(st.q) || (st.car && st.car.year), of = ids.length ? ids : st.model ? [st.model] : mine ? [mine] : []; if (!y || !of.length) return false;
     if (of.some(id => !notMine(id, y))) { st.car = null; if (!ids.length && !st.model) { alone = null; st.model = of[0]; st.brand = mod().brand; if (scene3) scene3.build(); } return false; }
-    st.car = carOf(y, of[0], A().modelOf(of[0]).full, true); if (st.model) { alone = null; st.model = st.brand = ''; if (scene3) scene3.build(); } return true;
+    st.car = carOf(y, of[0], st.model === of[0] ? A().modelOf(of[0]).full : saidName(of[0]), true); if (st.model) { alone = null; st.model = st.brand = ''; if (scene3) scene3.build(); } return true;
   }
   // A quote for front brakes, a 12-volt battery or the AC goes straight to its own card on the page about quotes, unless the words leave a danger to rule out first. Which version of the car it is
   // makes no difference there, so it is not asked: a car that is not settled keeps the name and year it was given.
@@ -349,7 +361,9 @@
     if (!ownQuote(st.q) && !doubt(st.q) && !QT.general(st.q, any)) return false;
     if (st.cat !== 'car') { const q = st.q; setCat('car'); $('q').value = st.q = q; } if (!KB().some(e => e.id === 'quote')) return false; const ask = doubt(st.q);
     const y = N.year(st.q), one = cars.length === 1 && cars[0].id, gone = !cars.length && stranger(st.q), was = st.model;
-    if (!otherYear(cars) && (cars.length && !cars.some(x => x.id === st.model) || gone)) { if (one && y) { st.model = one; st.car = null; } else { st.model = ''; st.car = carOf(y, cars.length ? cars[0].id : null, gone || A().modelOf(cars[0].id).full); } }
+    // A car we do not have, named in the question, is the car of this quote, whichever one was there before.
+    if (gone) { st.car = carOf(y || (st.car && st.car.name === gone ? st.car.year : null), null, gone); st.model = ''; }
+    else if (!openVersion(cars) && !otherYear(cars) && cars.length && !cars.some(x => x.id === st.model)) { if (one && y) { st.model = one; st.car = null; } else { st.model = ''; st.car = carOf(y, cars[0].id, nameIn(cars[0].id, st.q)); } }
     if (st.model !== was) { alone = null; st.brand = mod() ? mod().brand : ''; scene3 && scene3.build(); }
     if (ask) { askQuote(); return true; }
     const part = quotedPart(any); if (!inStep()) keepView(0); Object.assign(st, fresh(), { id: 'quote', hits: ['quote'], hurt: false, loose: false, wary: false, untold: sensed(st.q), alt: null, misfit: null, view: 'entry', part, auto: true }); scene3 && scene3.focus(part); return true;
@@ -369,7 +383,7 @@
     if (!on && (y && y !== (N.year(was.q) || st.car && st.car.year) || ids(more).some(id => !old.includes(id)) || stranger(more) && stranger(more) !== stranger(was.q))) return;
     const how = QT.relate(more, was.r, was.d, was.q), whole = how === 'own'; if (!how || whole && !was.edit && !on) return;
     // A whole quote takes the place of the old words. Where it does not say which car, the car of the old ones goes in front.
-    const car = whole && !on && !ids(more).length && !stranger(more) && N.find(was.q).find(m => m.cat === 'car'), full = car ? [N.year(was.q), A().modelOf(car.id).full].filter(Boolean).join(' ') + (/[\u4e00-\u9fff]/.test(more) ? '。' : '. ') + more : more;
+    const car = whole && !on && !ids(more).length && !stranger(more) && N.find(was.q).find(m => m.cat === 'car'), full = car ? [N.year(was.q), nameIn(car.id, was.q)].filter(Boolean).join(' ') + (/[\u4e00-\u9fff]/.test(more) ? '。' : '. ') + more : more;
     const all = on ? q : whole ? full : QT.join(was.q, more), r = QT.read(all); if (!r) return; const told = whole && QT.again(more, was.r, was.d, was.q), d = QT.carry(was.d, r, QT.told(more, r.parts), more); if (told && was.d.n) Object.assign(d, { n: was.d.n, cur: was.d.cur });
     const it = { was, q: all, more: full, r, d, ask: how === 'ask' || whole && !told, sum: QT.money(was.d, was.r), old: whole && !on ? [checks[all], works[all]] : null };
     if (!was.edit && !on) { if (how === 'adds') joined = { ...it, q: more, all, later: true }; return; } link(it, on);
@@ -378,12 +392,12 @@
   // The answers on that card, kept for each question while the page is open: a question changed and changed back finds them again.
   const checkOf = () => { const r = st.cat === 'car' && st.q.trim() ? ownQuote(st.q) : null; return r && { r: works[st.q] || r, d: checks[st.q] = checks[st.q] || QT.start(r) }; };
   function quoteCard(x) {
-    const y = N.year(st.q) || (st.car && st.car.year), named = N.find(st.q).find(m => m.cat === 'car');
+    const y = N.year(st.q) || (st.car && st.car.year);
     const go = q => { $('q').value = st.q = q; same = null; lookup(false, draw); draw(); }, here = joined && joined.q === st.q ? joined : null, alone = () => { const q = here.more, zh = /[\u4e00-\u9fff]/.test(q), es = ES && ES.is(q); joined = null; if (here.old) [checks, works].forEach((m, i) => { if (here.old[i]) m[here.q] = here.old[i]; else delete m[here.q]; }); go(QT.read(q) || !here.ask ? q : [carName(), QT.JOB[zh ? 'zh' : es ? 'es' : 'en'][here.r.parts]].filter(Boolean).join(zh ? ' ' : ', ') + (zh ? '。' : '. ') + q); }, all = QT.quotes(st.q);
     const es = esp(), whole = QT.read(st.q), job = whole && QT.JOB[/[\u4e00-\u9fff]/.test(st.q) ? 'zh' : es ? 'es' : 'en'][whole.parts];
-    const two = all && all.map(p => { const q = !QT.read(p) && whole.kind ? job + (/[\u4e00-\u9fff]/.test(p) ? '。' : '. ') + p : p, r = QT.read(q), who = /\b(?:otro |segundo )?(?:taller|concesionari[oa]|agencia)(?: [a-e]\b)?|\bshop [a-e]\b|\b(?:the )?(?:other|another|second) \w+|\bdealer\w*|另外?一?[家份]|第二[家份]|[A-Ea-e甲乙丙]\s?店/i.exec(q); return { label: [who && who[0], r && QT.money(QT.start(r), r)].filter(Boolean).join(' ') || q.slice(0, 24), go: () => { joined = null; const c = N.find(st.q).find(m => m.cat === 'car'), y = N.year(st.q); go(c && !N.find(q).length ? [y, A().modelOf(c.id).full].filter(Boolean).join(' ') + '. ' + q : q); } }; });
+    const two = all && all.map(p => { const q = !QT.read(p) && whole.kind ? job + (/[\u4e00-\u9fff]/.test(p) ? '。' : '. ') + p : p, r = QT.read(q), who = /\b(?:otro |segundo )?(?:taller|concesionari[oa]|agencia)(?: [a-e]\b)?|\bshop [a-e]\b|\b(?:the )?(?:other|another|second) \w+|\bdealer\w*|另外?一?[家份]|第二[家份]|[A-Ea-e甲乙丙]\s?店/i.exec(q); return { label: [who && who[0], r && QT.money(QT.start(r), r)].filter(Boolean).join(' ') || q.slice(0, 24), go: () => { joined = null; const c = N.find(st.q).find(m => m.cat === 'car'), y = N.year(st.q); go(c && !N.find(q).length ? [y, nameIn(c.id, st.q)].filter(Boolean).join(' ') + '. ' + q : q); } }; });
     const more = { two, ask: here && here.ask ? { sum: here.sum, yes: () => { here.ask = false; draw(); }, no: alone } : null, own: here && !here.ask && !here.later ? alone : null, later: here && here.later ? { sum: here.sum, go: () => { link({ ...here, q: here.all, later: false }); lookup(false, draw); draw(); } } : null };
-    return QT.draw({ ...x, ...more, lang: es ? 'es' : st.lang, el, car: { year: y, name: mod() ? mod().full : st.car && st.car.name || (named ? A().modelOf(named.id).full : stranger(st.q)) },
+    return QT.draw({ ...x, ...more, lang: es ? 'es' : st.lang, el, car: { year: y, name: cardName(), open: versions(es ? 2 : li()) },
       again: k => { draw(); const n = $('out').querySelector(k ? `[data-k="${k}"]` : '.qt'); if (n) { n.focus({ preventScroll: true }); if (n.setSelectionRange) n.setSelectionRange(n.value.length, n.value.length); } }, open: es ? null : () => follow(x.r.kind ? QT.OPEN[x.r.kind] : 'wearlife'), light: !es && KB().some(e => e.id === 'battlight') ? () => follow('battlight') : null, before: !es && x.r.kind === 'ac' && backOf() && KB().some(e => e.id === SN.ENTRY) ? () => follow(SN.ENTRY) : null, record: es ? null : () => openDecide('record'),
       danger: s => { if (s === undefined) { halt('car', x.r.kind ? null : 'brake'); showStop(); return true; } if (!s.trim()) return false; const r = danger(s), hurt = M.hurt(M.plain(s)); if (!r && !hurt && !QT.signs(s)) return false; if (hurt) st.q = s; halt(r ? r.from : 'car', r ? r.kind : hurt ? null : 'tow'); showStop(); return true; } });
   }
@@ -395,7 +409,7 @@
     if (quoteFirst(models)) return;
     // Every model named belongs to the other section: go there first, so its dangers, drawing and answers are the ones shown.
     if (models.length && models.every(x => x.cat !== st.cat)) { const q = st.q; setCat(models[0].cat); $('q').value = st.q = q; return look(asis, after); }
-    if (st.cat === 'car' && !asis && otherYear(models)) models.length = 0;
+    if (st.cat === 'car' && !asis && (openVersion(models) || otherYear(models))) models.length = 0;
     const other = models.length && !models.some(x => x.cat === st.cat && x.id === st.model);
     // Nothing chosen and one model models: that is the choice. Otherwise ask before answering for the wrong machine.
     if (other && !st.model && models.length === 1 && models[0].cat === st.cat) { alone = null; st.car = null; st.model = models[0].id; st.brand = mod().brand; if (st.part && !partsOf(mod()).includes(st.part)) st.part = null; scene3 && scene3.build(); }
@@ -724,8 +738,8 @@
   const SN = window.AtlasShopNote, backs = {}, backOf = (q = st.q) => { const r = SN && st.cat === 'car' && q.trim() ? SN.again(q) : null; return r && (backs[q] = backs[q] || SN.start(r)); };
   const noteNow = () => SN && st.id === SN.ENTRY ? backOf() : null;
   function noteCard(d, end) {
-    const f = flow(), hit = f && st.trail.find(a => a[0] === 'air'), y = N.year(st.q) || (st.car && st.car.year), named = N.find(st.q).find(m => m.cat === 'car'), aim = k => { draw(); const n = $('out').querySelector(`[data-k="${k}"]`); if (n) n.focus({ preventScroll: true }); };
-    return SN.card({ lang: st.lang, el, d, guided: !!f, air: hit && hit[1] !== 'unsure' && hit[1] !== 'skip' ? hit[1] : null, car: { year: y, name: mod() ? mod().full : st.car && st.car.name || (named ? A().modelOf(named.id).full : stranger(st.q)) }, again: aim,
+    const f = flow(), hit = f && st.trail.find(a => a[0] === 'air'), y = N.year(st.q) || (st.car && st.car.year), aim = k => { draw(); const n = $('out').querySelector(`[data-k="${k}"]`); if (n) n.focus({ preventScroll: true }); };
+    return SN.card({ lang: st.lang, el, d, guided: !!f, air: hit && hit[1] !== 'unsure' && hit[1] !== 'skip' ? hit[1] : null, car: { year: y, name: cardName() }, again: aim,
       go: end ? null : () => { d.on = true; draw(); const s = document.querySelector('.step-card'); s && s.focus({ preventScroll: true }); $('scroll').scrollTop = 0; fitStep(); }, shop: () => follow('cameback'), record: () => openDecide('record') });
   }
   const helpBox = page => el('div', { className: 'chips dc-help' }, btn(QV.T[st.lang].openit, () => openDecide(page)));

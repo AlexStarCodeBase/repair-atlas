@@ -35,12 +35,12 @@
   const HY = '(?:plug ?in ?)?hybrid|phev|hev|e ?hev|插电?式?混动?|混动|双擎', KIN = [
     ['tucson|途胜', HY, 'Hyundai Tucson Hybrid'], ['elantra|伊兰特', HY, 'Hyundai Elantra Hybrid'], ['elantra|伊兰特', 'n', 'Hyundai Elantra N'], ['ioniq ?5', 'n', 'Hyundai Ioniq 5 N'], ['sportage|智跑', HY, 'Kia Sportage Hybrid'],
     ['pacifica', HY, 'Chrysler Pacifica Hybrid'], ['explorer|探险者', HY, 'Ford Explorer Hybrid'], ['nautilus|航海家', HY, 'Lincoln Nautilus Hybrid'], ['f ?150', 'lightning|闪电', 'Ford F-150 Lightning'], ['f ?150', HY + '|power ?boost', 'Ford F-150 Hybrid'],
-    ['corolla cross|锐放', HY, 'Toyota Corolla Cross Hybrid'], ['corolla|卡罗拉', HY, 'Toyota Corolla Hybrid'], ['rav ?4', 'prime|phev|plug ?in(?: hybrid)?', 'Toyota RAV4 Prime'], ['tacoma|塔科马', HY + '|i ?force max', 'Toyota Tacoma Hybrid'],
+    ['corolla cross|锐放', HY, 'Toyota Corolla Cross Hybrid'], ['corolla|卡罗拉', HY, 'Toyota Corolla Hybrid'], ['corolla|卡罗拉', 'sedan|三厢', 'Toyota Corolla sedan'], ['rav ?4', 'prime|phev|plug ?in(?: hybrid)?', 'Toyota RAV4 Prime'], ['tacoma|塔科马', HY + '|i ?force max', 'Toyota Tacoma Hybrid'],
     ['prius|普锐斯', 'prime|phev|plug ?in(?: hybrid)?|插混|插电', 'Toyota Prius Prime'], ['prius', 'c', 'Toyota Prius c'], ['prius', 'v', 'Toyota Prius v'], ['civic|思域', HY, 'Honda Civic Hybrid'], ['civic|思域', 'type ?r', 'Honda Civic Type R'],
     ['cr ?v', 'phev|plug ?in(?: hybrid)?|e ?fcev', 'Honda CR-V plug-in'], ['silverado', '2500(?: ?hd)?|3500(?: ?hd)?|hd', 'Chevrolet Silverado HD'], ['silverado', 'ev', 'Chevrolet Silverado EV'], ['sierra', '2500(?: ?hd)?|3500(?: ?hd)?|hd', 'GMC Sierra HD'], ['sierra', 'ev', 'GMC Sierra EV'],
     ['ram', '2500|3500', 'Ram HD'], ['grand cherokee|大切诺基', HY + '|4xe', 'Jeep Grand Cherokee 4xe'], ['atlas', 'cross sport', 'Volkswagen Atlas Cross Sport'], ['rogue', 'sport', 'Nissan Rogue Sport'], ['rogue', HY, 'Nissan Rogue Plug-in Hybrid'], ['outlander|欧蓝德', HY, 'Mitsubishi Outlander PHEV'], ['outlander', 'sport', 'Mitsubishi Outlander Sport'],
     ['rx', '350h|450h ?\\+?|500h', 'Lexus RX Hybrid'], ['rx ?350', HY, 'Lexus RX Hybrid'], ['gv70', 'ev|electrified|纯电', 'Genesis Electrified GV70'], ['electrified', 'gv70', 'Genesis Electrified GV70'], ['glc', HY + '|350 ?e', 'Mercedes-Benz GLC plug-in hybrid'], ['x3', HY + '|30 ?e|xdrive ?30e', 'BMW X3 plug-in hybrid'],
-    ['countryman', HY + '|se|electric|纯电', 'MINI Countryman plug-in or electric'], ['q5', HY + '|55 ?tfsi ?e|e', 'Audi Q5 plug-in hybrid'], ['cayenne|卡宴', HY + '|e ?hybrid', 'Porsche Cayenne E-Hybrid'], ['xc60', HY + '|recharge|t8', 'Volvo XC60 plug-in hybrid'], ['xc90', HY + '|recharge|t8', 'Volvo XC90 plug-in hybrid'], ['defender|路虎卫士', HY + '|p400e|p300e', 'Land Rover Defender plug-in hybrid'],
+    ['countryman', HY + '|se|electric|纯电', 'MINI Countryman plug-in or electric'], ['q5', HY + '|55 ?tfsi ?e|e', 'Audi Q5 plug-in hybrid'], ['audi|奥迪', 'sq5', 'Audi SQ5'], ['cayenne|卡宴', HY + '|e ?hybrid', 'Porsche Cayenne E-Hybrid'], ['xc60', HY + '|recharge|t8', 'Volvo XC60 plug-in hybrid'], ['xc90', HY + '|recharge|t8', 'Volvo XC90 plug-in hybrid'], ['defender|路虎卫士', HY + '|p400e|p300e', 'Land Rover Defender plug-in hybrid'],
     ['outback', HY, 'Subaru Outback Hybrid'], ['forester', HY, 'Subaru Forester Hybrid'], ['cclass', HY + '|350 ?e', 'Mercedes-Benz C-Class plug-in hybrid'], ['gle', HY + '|400 ?e|450 ?e', 'Mercedes-Benz GLE plug-in hybrid'], ['tx', '500 ?h|550 ?h ?\\+?', 'Lexus TX Hybrid'], ['es', '300 ?h|350 ?h|350 ?e|500 ?e', 'Lexus ES hybrid or electric'], ['nx ?350', HY, 'Lexus NX Hybrid'], ['nx', '350h|450h ?\\+?', 'Lexus NX Hybrid'], ['tundra|坦途', HY + '|i ?force max', 'Toyota Tundra Hybrid'], ['grand highlander', HY, 'Toyota Grand Highlander Hybrid'], ['4 ?runner', HY + '|i ?force max', 'Toyota 4Runner Hybrid'], ['cx ?50', HY, 'Mazda CX-50 Hybrid'], ['palisade', HY, 'Hyundai Palisade Hybrid'], ['crosstrek', HY, 'Subaru Crosstrek Hybrid'], ['equinox|探界者', 'ev|electric|电动', 'Chevrolet Equinox EV'], ['wrangler|牧马人', HY + '|4 ?xe', 'Jeep Wrangler 4xe'], ['maverick', HY, 'Ford Maverick Hybrid'], ['bmw|宝马', 'i ?x1', 'BMW iX1'], ['x5', 'm', 'BMW X5 M'], ['x5', HY + '|xdrive ?(?:40|45|50) ?e|(?:45|50) ?e', 'BMW X5 plug-in hybrid'], ['bmw|宝马', 'm3', 'BMW M3'], ['bmw|宝马', '330 ?e', 'BMW 330e plug-in hybrid'], ['(?:bmw |宝马 ?)?3 ?(?:series|系)', HY + '|330 ?e', 'BMW 330e plug-in hybrid'], ['santa ?fe', 'sport|xl', 'Hyundai Santa Fe Sport or XL'], ['santa ?fe|胜达', HY, 'Hyundai Santa Fe Hybrid'], ['cx ?5', HY, 'Mazda CX-5 Hybrid'], ['barista express', 'impress', 'Breville Barista Express Impress'], ['barista touch', 'impress', 'Breville Barista Touch Impress'], ['dinamica', 'plus', "De'Longhi Dinamica Plus"], ['magnifica', 's|start|plus', "De'Longhi Magnifica S, Start or Plus"]
   ].map(([name, end, full]) => [new RegExp(`(?<![a-z0-9])(?:(?:${name})(?: (?:19|20)\\d\\d| awd| 4wd| suv)? ?(?:${end})(?![a-z0-9])|(?:${name === 'q5' || /^(c|v|n|s|hd|ev|e)$/.test(end) ? '(?!)' : end})版?的? ?(?:${name})(?![a-z0-9]))`, 'g'), full]);
   // Printers that are not covered. Their layout, error codes and temperatures differ from the four that are.
@@ -60,6 +60,23 @@
     for (const [re] of KIN) s = s.replace(re, ' | ');
     for (const [cat, ids, re] of NAMES) { const t = s.replace(re, ' | '); if (t !== s) { s = t; for (const id of ids) if (!out.some(x => x.id === id)) out.push({ cat, id }); } }
     return out;
+  }
+  // Names that leave open which version of the car it is, while our figures are for one of them: id: [the name as it is said, the words that settle it, the versions, the button for ours], the last two in
+  // Chinese, English and Spanish. Such a car keeps the plain name until the reader says which one it is; nobody guesses it. The words are read in the question as flat() leaves it.
+  const OPEN = {
+    corolla: ['Toyota Corolla', /hatchback|掀背|两厢/, ['三厢还是掀背', 'sedan or hatchback', 'sedán o hatchback'], ['是掀背版', 'It is the hatchback', 'Es el hatchback']],
+    grandcherokee: ['Jeep Grand Cherokee', /(?:grand cherokee|大切诺基) ?l(?![a-z0-9])|\b(?:3|three) ?rows?\b|(?:三|3) ?排/, ['两排座，还是三排座的 L', 'two rows, or the L with three', 'dos filas, o la L de tres'], ['是三排座的 L', 'It is the L', 'Es la L']],
+    silverado: ['Chevrolet Silverado', /(?:silverado|索罗德|西尔维拉多) ?1500/, ['1500，还是 2500 或 3500', '1500, or a 2500 or 3500', '1500, o una 2500 o 3500'], ['是 1500', 'It is the 1500', 'Es la 1500']],
+    sierra: ['GMC Sierra', /sierra ?1500/, ['1500，还是 2500 或 3500', '1500, or a 2500 or 3500', '1500, o una 2500 o 3500'], ['是 1500', 'It is the 1500', 'Es la 1500']],
+    es350: ['Lexus ES', /es ?(?:350|250)/, ['ES 350，还是混动的 ES 300h', 'ES 350, or the hybrid ES 300h', 'ES 350, o la híbrida ES 300h'], ['是 ES 350', 'It is the ES 350', 'Es el ES 350']],
+    tx350: ['Lexus TX', /tx ?350/, ['TX 350，还是混动的 TX 500h', 'TX 350, or the hybrid TX 500h', 'TX 350, o la híbrida TX 500h'], ['是 TX 350', 'It is the TX 350', 'Es la TX 350']]
+  };
+  // Another name on the same manual: the reader's own name stays on the card and in the words for the shop.
+  const ALSO = [['tahoe', /suburban/, 'Chevrolet Suburban'], ['es350', /es ?250/, 'Lexus ES 250']];
+  // How the question calls that model: { name, open } or null when it does not name it or the name is the one we use. open = which version it is has not been said.
+  function called(id, q) {
+    const s = flat(q), also = ALSO.find(([x, re]) => x === id && re.test(s)), v = OPEN[id]; if (!also && !v || !find(q).some(m => m.id === id)) return null;
+    return also ? { name: also[2], open: false } : v[1].test(s) ? null : { name: v[0], open: true };
   }
   // The model year a question gives its car: "2015 Honda CR-V", "CR-V, 2015", "'15 CR-V", "2015 款". null = none. An amount, a distance, an engine speed, a fault code
   // or the year it was bought is not one.
@@ -83,6 +100,6 @@
   // they do not count. BOOK = where the line about the manual does not start with that year; none = no year is given for it.
   const BOOK = { tacoma: [], modely: [], model3: [], r1s: [2024], x5: [2021], x1: [2023], atlas: [2018, 2019, 2020, 2021, 2022, 2023], jetta: [2019, 2020, 2021, 2022, 2023, 2024, 2025] };
   const yearsOf = m => BOOK[m.id] || (m.basis ? [+(m.basis[1].match(/\b20\d\d\b/) || [0])[0]].filter(Boolean) : []), covers = (m, y) => !m.basis || yearsOf(m).includes(y);
-  const api = { find, missing, NAMES, year, yearsOf, covers };
+  const api = { find, missing, called, OPEN, NAMES, year, yearsOf, covers };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasNamed = api;
 })(typeof self !== 'undefined' ? self : this);
