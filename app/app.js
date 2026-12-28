@@ -472,7 +472,7 @@
   function closeWorks() { V.stop();
     if (st.held) { const h = st.held; Object.assign(st, h, { held: null, work: null, show: null }); draw(); backView('held'); const b = $('out').querySelector('.how'); b && b.focus({ preventScroll: true }); return; }
     Object.assign(st, { view: 'list', work: null, show: null }); draw(); backView(0); const b = $('out').querySelector('.wk-open button'); b && b.focus({ preventScroll: true }); }
-  const worksBox = () => { const w = V.T[st.lang], list = st.model ? modes().map(m => { const b = btn(modeName(m), () => openWorks(m)); b.dataset.works = m; return b; }) : [btn(w.pick, () => $('swap').click())]; return list.length ? el('div', { className: 'chips wk-open' }, ...list) : null; };
+  const worksBox = () => { const w = V.T[st.lang], list = st.model ? modes().map(m => { const b = btn(modeName(m), () => openWorks(m)); b.dataset.works = m; return b; }) : KS().none ? [] : [btn(w.pick, () => $('swap').click())]; return list.length ? el('div', { className: 'chips wk-open' }, ...list) : null; };
   function drawWorks(o) {
     V.draw(o, { ...st.work, works: KS(), lang: st.lang, model: st.model, el, svg, sources: A().S, back: closeWorks, has: id => KB().some(e => e.id === id), open: id => { if (st.held && st.held.id === id) return closeWorks(); if (st.held) { const q = st.held.q; st.held = null; st.q = q; } st.work = null; openEntry(id); },
       save: (w, again) => { st.work = w; if (again) { draw(); const b = $('out').querySelector('[data-mode=' + w.mode + ']'); b && b.focus({ preventScroll: true }); } },

@@ -36,6 +36,10 @@
       ['brake', '刹车软，或有响声', 'Soft or noisy brakes', 'ebsoft ebnoise ebrecall'],
       ['wheel', '轮胎、链条和变速', 'Tires, chain and gears', 'ebflat ebgears ebcare'],
       ['care', '保养、召回和怎么用', 'Care, recalls and how to use it', 'ebcare ebrecall ebwet ebstore ebout']
+    ],
+    vacuum: [
+      ['pickup', '扫不干净', 'It does not pick up well', 'rvdebris'],
+      ['which', '是哪个系列', 'Which series it is', 'rvother']
     ]
   };
   const sorts = Object.fromEntries(Object.entries(KINDS).map(([c, l]) => [c, l.map(([key, zh, en, ids]) => ({ key, zh, en, ids: ids.split(' ') }))]));
