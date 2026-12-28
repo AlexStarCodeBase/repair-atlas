@@ -8,15 +8,15 @@
   "ebike": 6,
   "vacuum": 1,
   "dish": 1,
-  "wash": 12,
-  "guided": 5123,
+  "wash": 16,
+  "guided": 5151,
   "combos": {
-   "mixed": 2568,
+   "mixed": 2588,
    "general": 2292,
-   "common": 11069,
-   "steps": 845,
-   "model": 263,
-   "none": 1420
+   "common": 11085,
+   "steps": 849,
+   "model": 271,
+   "none": 1428
   },
   "records": 378,
   "examples": 45
@@ -18339,6 +18339,20 @@
   "lg4370/waother": "common",
   "lg4370/warecall": "none",
   "lg4370/waring": "none",
+  "lg3600/wadoor": "model",
+  "lg3600/wastart": "mixed",
+  "lg3600/wacode": "steps",
+  "lg3600/waleak": "model",
+  "lg3600/wafill": "mixed",
+  "lg3600/waover": "common",
+  "lg3600/wasupply": "common",
+  "lg3600/wadrain": "mixed",
+  "lg3600/wasmell": "mixed",
+  "lg3600/wapipe": "common",
+  "lg3600/washake": "model",
+  "lg3600/waother": "common",
+  "lg3600/warecall": "none",
+  "lg3600/waring": "none",
   "lgtop/wadoor": "mixed",
   "lgtop/wastart": "mixed",
   "lgtop/wacode": "steps",
@@ -18381,6 +18395,20 @@
   "samtop/waother": "common",
   "samtop/warecall": "common",
   "samtop/waring": "none",
+  "sam55/wadoor": "model",
+  "sam55/wastart": "model",
+  "sam55/wacode": "steps",
+  "sam55/waleak": "mixed",
+  "sam55/wafill": "mixed",
+  "sam55/waover": "common",
+  "sam55/wasupply": "common",
+  "sam55/wadrain": "mixed",
+  "sam55/wasmell": "model",
+  "sam55/wapipe": "common",
+  "sam55/washake": "model",
+  "sam55/waother": "common",
+  "sam55/warecall": "none",
+  "sam55/waring": "none",
   "gefront/wadoor": "mixed",
   "gefront/wastart": "mixed",
   "gefront/wacode": "steps",
@@ -18478,7 +18506,35 @@
   "amtop/washake": "mixed",
   "amtop/waother": "common",
   "amtop/warecall": "none",
-  "amtop/waring": "common"
+  "amtop/waring": "common",
+  "sqtop/wadoor": "mixed",
+  "sqtop/wastart": "mixed",
+  "sqtop/wacode": "steps",
+  "sqtop/waleak": "mixed",
+  "sqtop/wafill": "mixed",
+  "sqtop/waover": "common",
+  "sqtop/wasupply": "common",
+  "sqtop/wadrain": "mixed",
+  "sqtop/wasmell": "mixed",
+  "sqtop/wapipe": "common",
+  "sqtop/washake": "mixed",
+  "sqtop/waother": "common",
+  "sqtop/warecall": "none",
+  "sqtop/waring": "none",
+  "elfront/wadoor": "mixed",
+  "elfront/wastart": "mixed",
+  "elfront/wacode": "steps",
+  "elfront/waleak": "mixed",
+  "elfront/wafill": "model",
+  "elfront/waover": "common",
+  "elfront/wasupply": "common",
+  "elfront/wadrain": "mixed",
+  "elfront/wasmell": "mixed",
+  "elfront/wapipe": "common",
+  "elfront/washake": "mixed",
+  "elfront/waother": "common",
+  "elfront/warecall": "none",
+  "elfront/waring": "none"
  },
  "guided": {
   "bes450/nopower": {
@@ -48799,6 +48855,48 @@
    "general": 0,
    "withPage": 0
   },
+  "lg3600/wadoor": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "lg3600/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "lg3600/waleak": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 0,
+   "withPage": 0
+  },
+  "lg3600/wafill": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 0
+  },
+  "lg3600/wadrain": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 1,
+   "withPage": 0
+  },
+  "lg3600/wasmell": {
+   "questions": 8,
+   "reasons": 10,
+   "general": 2,
+   "withPage": 0
+  },
+  "lg3600/washake": {
+   "questions": 10,
+   "reasons": 17,
+   "general": 0,
+   "withPage": 0
+  },
   "lgtop/wadoor": {
    "questions": 5,
    "reasons": 5,
@@ -48922,6 +49020,48 @@
   "samtop/washake": {
    "questions": 7,
    "reasons": 7,
+   "general": 0,
+   "withPage": 0
+  },
+  "sam55/wadoor": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "sam55/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "sam55/waleak": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 0
+  },
+  "sam55/wafill": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 0
+  },
+  "sam55/wadrain": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 2,
+   "withPage": 0
+  },
+  "sam55/wasmell": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "sam55/washake": {
+   "questions": 6,
+   "reasons": 6,
    "general": 0,
    "withPage": 0
   },
@@ -49217,6 +49357,90 @@
    "questions": 5,
    "reasons": 5,
    "general": 1,
+   "withPage": 0
+  },
+  "sqtop/wadoor": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "sqtop/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "sqtop/waleak": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 3,
+   "withPage": 0
+  },
+  "sqtop/wafill": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 3,
+   "withPage": 0
+  },
+  "sqtop/wadrain": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 0
+  },
+  "sqtop/wasmell": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 0
+  },
+  "sqtop/washake": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 0
+  },
+  "elfront/wadoor": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 0
+  },
+  "elfront/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 0
+  },
+  "elfront/waleak": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 0
+  },
+  "elfront/wafill": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 0
+  },
+  "elfront/wadrain": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 1,
+   "withPage": 0
+  },
+  "elfront/wasmell": {
+   "questions": 8,
+   "reasons": 10,
+   "general": 4,
+   "withPage": 0
+  },
+  "elfront/washake": {
+   "questions": 9,
+   "reasons": 9,
+   "general": 3,
    "withPage": 0
   }
  },
@@ -49728,16 +49952,20 @@
   "bosch300": {},
   "lgfront": {},
   "lg4370": {},
+  "lg3600": {},
   "lgtop": {},
   "samfront": {},
   "samtop": {},
+  "sam55": {},
   "gefront": {},
   "getop": {},
   "whfront": {},
   "whtop": {},
   "mtfront": {},
   "mttop": {},
-  "amtop": {}
+  "amtop": {},
+  "sqtop": {},
+  "elfront": {}
  },
  "noPicture": [],
  "faults": [

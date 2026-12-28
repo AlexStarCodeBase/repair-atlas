@@ -20,7 +20,7 @@ const MEANT = {
   'roomba600/works': 'the pages we could read do not say how its parts work together',
   'bosch300/works': 'its manual says what to clean, not how the parts work together',
   'lgfront/works': 'the pages say what to put right, not how the parts work together',
-  'lg4370/works': 'the same', 'lgtop/works': 'the same', 'samfront/works': 'the same', 'samtop/works': 'the same', 'gefront/works': 'the same', 'getop/works': 'the same', 'whfront/works': 'the same', 'whtop/works': 'the same', 'mtfront/works': 'the same', 'mttop/works': 'the same', 'amtop/works': 'the same'
+  'lg4370/works': 'the same', 'lgtop/works': 'the same', 'samfront/works': 'the same', 'samtop/works': 'the same', 'gefront/works': 'the same', 'getop/works': 'the same', 'whfront/works': 'the same', 'whtop/works': 'the same', 'mtfront/works': 'the same', 'mttop/works': 'the same', 'amtop/works': 'the same', 'lg3600/works': 'the same', 'sam55/works': 'the same', 'sqtop/works': 'the same', 'elfront/works': 'the same'
 };
 // Figures the page shows as "not in the sources". They may stay empty, but never by accident.
 const FIGURES = { car: ['oil', 'lug', 'cool', 'brake', 'key'], semi: ['heat', 'pf', 'tank', 'valve'], bean: ['tank'], pod: ['tank'], printer: [], ebike: [], vacuum: [], dish: [], wash: [] };
