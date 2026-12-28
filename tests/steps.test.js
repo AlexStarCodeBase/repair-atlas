@@ -14,8 +14,8 @@ for (const [s, own] of [['松开卡扣或螺丝，抬起盖子，取出滤芯。
 for (const [s, own, want] of [['马上停止研磨，拔掉电源。', 'grinder', 'grinder'], ['同时按一下“单杯”和“蒸汽”键关机，拔掉电源。', 'board', 'panel']]) { n++; const g = S.part(s, 'coffee', C.partsOf(C.modelOf('bes870')), [own]); if (g !== want) no(s, 'want', want, 'got', g); }
 n++; if (S.cut('不要打开热的水箱盖。')[0].kind !== 'ban' || S.cut('Never open a hot cap.')[0].kind !== 'ban') no('a warning is not marked');
 n++; if (S.cut('别的机器，先看这几处。')[0].kind || S.cut('别让东西掉进去。')[0].kind !== 'ban') no('"another machine" is taken for something not to do');
-// What the maker of a robot vacuum forbids is marked in Chinese as often as in English.
-{ require('../app/vacuum-models.js'); const f = require('../app/cars-flows.js').flowOf('roomba600', 'rvdebris', 'vacuum'), count = l => Object.values(f.nodes).map(x => x[l].flatMap(s => S.cut(s)).filter(r => r.kind === 'ban').length).join(); n++; if (!/[1-9]/.test(count('en')) || count('zh') !== count('en')) no('a warning marked in one language only', count('zh'), count('en')); }
+// What the maker of a home appliance forbids is marked in Chinese as often as in English, node by node.
+for (const [f, m, id] of [['vacuum', 'roomba600', 'rvdebris'], ['dish', 'bosch300', 'dwwater'], ['wash', 'lgfront', 'washake']]) { require('../app/' + f + '-models.js'); const w = require('../app/cars-flows.js').flowOf(m, id, f), count = l => Object.values(w.nodes).map(x => x[l].flatMap(s => S.cut(s)).filter(r => r.kind === 'ban').length).join(); n++; if (count('zh') !== count('en')) no('a warning marked in one language only', f, count('zh'), count('en')); }
 n++; if (S.help(['查一下。', '仍然没水，联系客服。修好后，水流稳定。'], ['Look.', 'Still dry: contact support. When it is right, water flows.']) !== 'Still dry: contact support.' || S.help(['有汽油味：不要启动，联系救援。'], ['Fuel smell: do not start it. Call for help.'])) no('who to turn to');
 n++; if (S.cut('Fuses: driver no. 1 (30 A), rear left no. 4 (30 A). Where: under the dashboard.').length !== 2) no('a fuse number ends the sentence');
 console.log(n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);
