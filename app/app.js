@@ -152,7 +152,7 @@
   const danger = q => window.AtlasRisk.check(q, st.cat, APIS, !!(mod() && (mod().ev || mod().hev)));
   // note = something added on the way through a check: only the rules may end a check that is under way.
   function stopped(note) {
-    commit(); const r = danger(st.q), hurt = M.hurt(M.plain(st.q)), like = !r && !hurt && !note && st.cleared !== st.q ? QT && QT.unsafe(st.q) ? ['car', 'tow'] : likely(st.q) : null; if (!r && !hurt && !like) return false;
+    commit(); const r = danger(st.q), hurt = M.hurt(M.plain(st.q)), like = !r && !hurt && !note && st.cleared !== st.q ? QT && QT.unsafe(st.q, window.CarAtlas.sound(M.plain(st.q))) ? ['car', 'tow'] : likely(st.q) : null; if (!r && !hurt && !like) return false;
     if (st.auto) { st.part = null; st.auto = false; }
     if (like) { halt(...like); st.like = true; return true; }
     if (r) halt(r.from, r.kind); else if (['rise', 'sink'].includes(hurt)) halt(st.cat, 'aid-' + hurt); else { halt(st.cat, null); st.view = 'none'; }
@@ -330,11 +330,10 @@
   // A car that is not among ours, by the name the reader gave it.
   const stranger = q => N.missing(q) || (M.mentions(q, { car: window.CarAtlas.MODELS }) || {}).other || '';
   const brakeQuote = q => { const r = QT && QT.read(q); return r && r.front !== false ? r : null; };
-  // The small model alone, when it is only faintly uneasy, does not hold up a sentence that reads as a quote from end to end. The dangers then stand in one line above the card.
-  const leery = q => !(dangerous(q) < .3) || M.uneasy(q) || !!(A().unsure && A().unsure(q));
-  // The same for a quote for any brakes, and also when its words speak of the pedal, the speed or stopping without saying that all is well. Asked anew for every question, on
-  // every way to that page: a search, a card in a list, a link. Only an answer to exactly this question settles it.
-  const doubt = q => { const car = window.CarAtlas; return !!QT && !!QT.read(q) && st.cleared !== q && (QT.drift(car.sound(M.plain(q))) || st.cat === 'car' && leery(q)); };
+  // A quote for any brakes whose words leave a danger to rule out: what is left without the ordinary words still speaks of the brakes, the pedal or the speed (QT.drift), or the
+  // small model or the rules for cars are uneasy about it. Asked anew for every question, on every way to that page: a search, a card in a list, a link. Only an answer to
+  // exactly this question settles it.
+  const doubt = q => { if (!QT || !QT.read(q) || st.cleared === q) return false; const car = window.CarAtlas, s = car.sound(M.plain(q)), left = QT.bared(s); return QT.drift(s) || M.uneasy(q) || car.unsure(left) || st.cat === 'car' && !(Math.min(dangerous(left), dangerous(q)) < .3); };
   function askQuote() { if (!inStep()) keepView(0); Object.assign(st, fresh(), { id: null, hits: ['quote'], hurt: false, loose: false, untold: false, alt: null, misfit: null, view: 'choose', wary: true }); }
   function quoteFirst(models) {
     const cars = models.filter(x => x.cat === 'car'), any = QT && QT.read(st.q); if (!any || models.length && !cars.length || st.cat === 'ebike' && !cars.length) return false;
@@ -346,21 +345,27 @@
     if (ask) { askQuote(); return true; }
     if (!inStep()) keepView(0); Object.assign(st, fresh(), { id: 'quote', hits: ['quote'], hurt: false, loose: false, wary: false, untold: sensed(st.q), alt: null, misfit: null, view: 'entry', part: 'brake', auto: true }); scene3 && scene3.focus('brake'); return true;
   }
-  // The quote that was just on the page, when the reader went back to its words. What is typed next may only add to it ("they gave me the thickness but no reason for new
-  // rotors"): then it is joined to those words, so that the car, the amount, the parts and the answers stay. The card says so, and one press makes it a quote of its own.
+  // The quote that was just on the page. After "edit", what is typed next may only add to it ("they gave me the thickness but no reason for new rotors"): then it is joined to
+  // those words, so that the car, the amount, the parts and the answers stay. A whole quote of its own takes nothing over, and where the two do not go together the card asks
+  // first. After "different problem" nothing is joined; the card only offers it.
   let same = null, joined = null;
   function join() {
-    const was = same, q = st.q; same = null; if (!was || q === was.q || st.cat !== 'car' || !q.trim()) return;
-    const on = q.includes(was.q), more = on ? q.replace(was.q, ' ').trim() : q.trim(), ids = x => N.find(x).filter(m => m.cat === 'car').map(m => m.id), old = ids(was.q), y = N.year(more); if (!more || !QT.adds(more, was.r)) return;
+    const was = same, q = st.q; same = null; joined = null; if (!was || q === was.q || st.cat !== 'car' || !q.trim() || QT.quotes(q)) return;
+    const on = q.includes(was.q), more = on ? q.replace(was.q, ' ').trim() : q.trim(), ids = x => N.find(x).filter(m => m.cat === 'car').map(m => m.id), old = ids(was.q), y = N.year(more); if (!more) return;
     if (!on && (y && y !== (N.year(was.q) || st.car && st.car.year) || ids(more).some(id => !old.includes(id)) || stranger(more) && stranger(more) !== stranger(was.q))) return;
-    const all = on ? q : QT.join(was.q, more), r = QT.read(all); if (!r) return; checks[all] = QT.carry(was.d, r, QT.told(more, r.parts)); $('q').value = st.q = all; joined = on ? null : { q: all, more };
+    const how = QT.relate(more, was.r, was.d, was.q); if (how !== 'adds' && how !== 'ask') return; const all = on ? q : QT.join(was.q, more), r = QT.read(all); if (!r) return;
+    const d = QT.carry(was.d, r, QT.told(more, r.parts), more), it = { was, q: all, more, r, d, ask: how === 'ask', sum: QT.money(was.d, was.r) };
+    if (!was.edit) { if (how === 'adds' && !on) joined = { ...it, q: more, all, later: true }; return; } link(it, on);
   }
+  function link(it, on) { checks[it.q] = it.d; works[it.q] = it.r; $('q').value = st.q = it.q; joined = on && !it.ask ? null : it; }
   // The answers on that card, kept for each question while the page is open: a question changed and changed back finds them again.
-  const checkOf = () => { const r = st.cat === 'car' && st.q.trim() ? brakeQuote(st.q) : null; return r && { r, d: checks[st.q] = checks[st.q] || QT.start(r) }; };
+  const checkOf = () => { const r = st.cat === 'car' && st.q.trim() ? brakeQuote(st.q) : null; return r && { r: works[st.q] || r, d: checks[st.q] = checks[st.q] || QT.start(r) }; };
   function quoteCard(x) {
     const y = N.year(st.q) || (st.car && st.car.year), named = N.find(st.q).find(m => m.cat === 'car');
-    const own = joined && joined.q === st.q ? () => { $('q').value = st.q = joined.more; joined = same = null; lookup(false, draw); draw(); } : null;
-    return QT.draw({ ...x, own, lang: st.lang, el, car: { year: y, name: mod() ? mod().full : st.car && st.car.name || (named ? A().modelOf(named.id).full : stranger(st.q)) },
+    const go = q => { $('q').value = st.q = q; same = null; lookup(false, draw); draw(); }, here = joined && joined.q === st.q ? joined : null, alone = () => { const q = here.more, zh = /[\u4e00-\u9fff]/.test(q); joined = null; go(QT.read(q) || !here.ask ? q : [carName(), QT.JOB[zh ? 'zh' : 'en'][here.r.parts]].filter(Boolean).join(zh ? ' ' : ', ') + (zh ? '。' : '. ') + q); }, all = QT.quotes(st.q);
+    const two = all && all.map(q => { const r = QT.read(q), who = /\bshop [a-e]\b|\b(?:the )?(?:other|another|second) \w+|\bdealer\w*|另外?一?[家份]|第二[家份]|[A-Ea-e甲乙丙]\s?店/i.exec(q); return { label: [who && who[0], r && QT.money(QT.start(r), r)].filter(Boolean).join(' ') || q.slice(0, 24), go: () => { joined = null; const c = N.find(st.q).find(m => m.cat === 'car'), y = N.year(st.q); go(c && !N.find(q).length ? [y, A().modelOf(c.id).full].filter(Boolean).join(' ') + '. ' + q : q); } }; });
+    const more = { two, ask: here && here.ask ? { sum: here.sum, yes: () => { here.ask = false; draw(); }, no: alone } : null, own: here && !here.ask && !here.later ? alone : null, later: here && here.later ? { sum: here.sum, go: () => { link({ ...here, q: here.all, later: false }); lookup(false, draw); draw(); } } : null };
+    return QT.draw({ ...x, ...more, lang: st.lang, el, car: { year: y, name: mod() ? mod().full : st.car && st.car.name || (named ? A().modelOf(named.id).full : stranger(st.q)) },
       again: k => { draw(); const n = $('out').querySelector(k ? `[data-k="${k}"]` : '.qt'); if (n) { n.focus({ preventScroll: true }); if (n.setSelectionRange) n.setSelectionRange(n.value.length, n.value.length); } }, open: () => follow('wearlife'), record: () => openDecide('record'),
       danger: s => { if (s === undefined) { halt('car', 'brake'); showStop(); return true; } if (!s.trim()) return false; const r = danger(s), hurt = M.hurt(M.plain(s)); if (!r && !hurt && !QT.signs(s)) return false; if (hurt) st.q = s; halt(r ? r.from : 'car', r ? r.kind : hurt ? null : 'tow'); showStop(); return true; } });
   }
@@ -649,7 +654,7 @@
 
   // Repair it, send it in, claim on the warranty or replace it (decide.js). Answers are kept per machine and problem while the page is open,
   // and leave it only when the reader copies, downloads or keeps the record. Nothing is sent anywhere.
-  const QT = window.AtlasQuote, checks = {};
+  const QT = window.AtlasQuote, checks = {}, works = {};
   const Q = window.AtlasDecide, QV = window.AtlasDecideView, decs = {}, STORE = 'atlas-records'; let dropped = null;
   const saved = () => { try { const v = JSON.parse(localStorage.getItem(STORE)); return Array.isArray(v) ? v.filter(r => r && r.d && r.facts && PACKS[r.cat]) : []; } catch (x) { return []; } }, store = v => { try { localStorage.setItem(STORE, JSON.stringify(v.slice(0, 20))); return true; } catch (x) { return false; } };
   // What the reader did up to now, in the words of this language.
@@ -845,7 +850,7 @@
       // Every step keeps the reader's own words in view, a way to change them, and the way out for danger.
       // On the first step only: once a check has begun, the single button at the top is enough.
       const told = st.view === 'entry' && st.untold && !st.step && !st.trail.length;
-      const alarm = btn(mod() && mod().ev ? ['冒烟、焦味或烧起来的味道？点这里', 'Smoke or a burning smell?'][li()] : t('guide').danger, () => { if (guided() && take()) return showStop(); halt(st.cat, null); showStop(); }, 'alarm'), bar = el('div', { className: 'bar top' }, back, st.view === 'entry' && !told ? alarm : null), mine = st.q.trim() ? el('p', { className: 'said' }, el('span', { className: 'soft', textContent: t('x').said + (st.lang === 'zh' ? '：' : ': ') }), el('q', { textContent: st.q.trim() }), ' ', btn(t('x').edit, leave, 'text')) : null;
+      const alarm = btn(mod() && mod().ev ? ['冒烟、焦味或烧起来的味道？点这里', 'Smoke or a burning smell?'][li()] : t('guide').danger, () => { if (guided() && take()) return showStop(); halt(st.cat, null); showStop(); }, 'alarm'), bar = el('div', { className: 'bar top' }, back, st.view === 'entry' && !told ? alarm : null), mine = st.q.trim() ? el('p', { className: 'said' }, el('span', { className: 'soft', textContent: t('x').said + (st.lang === 'zh' ? '：' : ': ') }), el('q', { textContent: st.q.trim() }), ' ', btn(t('x').edit, () => leave(true), 'text')) : null;
       o.append(...[bar, mine, askedLine(e), told && firstBox(true), modelNote(), el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' ? el('div', { className: 'scopes' }, scopeOf(e), recallCue(e), bulletinCue(e)) : null, st.view === 'entry' && (st.step || st.trail.length) ? null : el('p', { className: 'basis' + (st.model && (e.own || flow() && !general(flow())) ? ' own' : ''), textContent: !st.model && st.car && st.car.off ? carNote() : t(!st.model ? 'gen0' : flow() && general(flow()) && !e.own ? 'gen' : flow() && mixed(flow()) ? 'mixed' : e.own || flow() ? 'own' : e.filled ? 'genf' : 'gen') + (copied(e) ? t('copyt') : '') }), flow() || st.view === 'entry' && (st.step || low.matches) ? null : why].filter(Boolean));
       const f = flow(), go = f => () => { if (guided() && take()) return showStop(); f(); draw(); const s = document.querySelector('.step-card') || $('back'); s && s.focus({ preventScroll: true }); if (narrow.matches) { if (s && s.id !== 'back') s.scrollIntoView({ block: 'center' }); return; }
         // On a computer the answers stay at the bottom of the panel. Start at the top, and move on only if they would cover the question.
@@ -893,8 +898,9 @@
   }
   const linkBtn = () => { const url = 'https://alexstarcodebase.github.io/repair-atlas/' + R.make(st.cat, st.model, st.id), b = btn(t('link'), async () => { try { await navigator.clipboard.writeText(url); b.textContent = t('copied'); } catch (x) { b.replaceWith(el('span', { className: 'soft', textContent: url })); } }); return b; };
   // Back from the steps to the list the reader came from.
-  function leave() {
-    const card = inStep() && st.id === 'quote' && checkOf(); same = card ? { q: st.q, ...card } : null; stopWeb(); const g = guided(), spot = st.spot; if (g && take()) return showStop();
+  // edit = the reader pressed "edit" beside their words; otherwise they are after a different problem.
+  function leave(edit) {
+    const card = inStep() && st.id === 'quote' && checkOf(); same = card ? { ...(joined && joined.ask && joined.q === st.q ? joined.was : { q: st.q, ...card }), edit: edit === true } : null; stopWeb(); const g = guided(), spot = st.spot; if (g && take()) return showStop();
     if (g) { st.part = spot; st.auto = false; }
     Object.assign(st, { id: null, step: 0 }); if (st.auto) { st.part = null; st.auto = false; }
     const pick = () => { if (st.view === 'entry') { st.view = 'choose'; st.id = null; st.part = g ? spot : null; st.auto = false; } }; if (st.q.trim()) { lookup(false, () => { pick(); draw(); }); pick(); } else st.view = 'list';

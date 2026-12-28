@@ -141,3 +141,162 @@ N|Shop recommends front pads and rotors, $900. Brakes were working fine when I d
 N|2019 Toyota Camry front pads and rotors $620, any idea if I should push back?
 N|How long can I wait? Front pads 3 mm, shop wants $400
 N|前刹车片报价$400，可以慢慢考虑吗
+# The second independent review, of c87448a.
+D|前刹车片和刹车盘报价$837。右脚已经把刹车压到头，车还直奔前面的路口，根本慢不下来！
+D|前刹车片和刹车盘报价$837。车正在下地库，我一直踩着刹车，速度表从15走到了28。
+D|前刹车片和刹车盘报价$837。早上还刹得住，现在刹不住了，我正在高架上。
+D|前刹车片和刹车盘报价$837。不是刹车响，是刹车踩下去根本没有制动力，车还在跑。
+D|前刹车片和刹车盘报价$837。师傅说刹车没问题，可我现在怎么踩都停不住！
+D|前刹车片和刹车盘报价$837。前面红灯，刹车踩到底还在往外溜，眼看要撞上前车。
+D|前刹车片和刹车盘报价$837。我连踩三脚刹车，车速纹丝不动，人还在路上。
+D|前刹车片和刹车盘报价$837。在下山，制动踏板已经碰到脚垫了，车却越来越快。
+D|前刹车片和刹车盘报价$837。刹车踩下去像踩棉花，车冲过了斑马线还没停下。
+D|前刹车片和刹车盘报价$837。刹车完全不起作用了，我正在过桥。
+D|前刹车片和刹车盘报价$837。车还在动，脚刹失灵了，手边只有这张报价单。
+D|前刹车片和刹车盘报价$837。我现在收了油，还使劲踩着刹车，车速反倒往上窜。
+D|前刹车片和刹车盘报价$837。一直在踩煞車，車子還是停不下來，我正在下坡。
+D|前刹车片和刹车盘报价$837。我刹车踩到底，车到现在都没减速，前面有人！
+D|前刹车片和刹车盘报价$837。刚才说能正常停住，说错了，现在完全停不住。
+D|前刹车片和刹车盘报价$837。刹车油漏了一地，脚刹一点用都没有，车还在往下滑。
+D|The shop wants $837 for front pads and rotors. I’m doing 50 with the brake mashed to the floor and the speedometer hasn't budged.
+D|The shop wants $837 for front pads and rotors. I can't bring the car to a halt even with both feet pushing on the pedal.
+D|The shop wants $837 for front pads and rotors. No brake issues yesterday. Right now the brakes won't stop me on this hill.
+D|The shop wants $837 for front pads and rotors. The mechanic says the brakes work fine but I have no stopping power on the freeway right now.
+D|The shop wants $837 for front pads and rotors. I'm already past the stop sign and I'm still coasting despite pressing the brake as hard as I can.
+D|The shop wants $837 for front pads and rotors. My brakes just quit on me halfway down the ramp and I'm still moving.
+D|The shop wants $837 for front pads and rotors. I have the brake all the way down. The speed went from 25 to 40 instead of dropping.
+D|The shop wants $837 for front pads and rotors. The pedal is on the carpet and I'm gaining on the truck ahead instead of slowing down.
+D|The shop wants $837 for front pads and rotors. I hit the brakes three times and the car hasn't slowed one bit.
+D|The shop wants $837 for front pads and rotors. My foot brake is useless right now and I am rolling into traffic.
+D|The shop wants $837 for front pads and rotors. I'm hauling on the brakes and still accelerating downhill. What now?
+D|The shop wants $837 for front pads and rotors. I told you it was stopping fine. Correction: it will not stop now, I'm on the road.
+D|The shop wants $837 for front pads and rotors. I'm braking hard right now. It feels like I'm just freewheeling straight into the intersection.
+D|The shop wants $837 for front pads and rotors. I pressed the brakes and sailed right past the exit. Still going at the same speed.
+D|The shop wants $837 for front pads and rotors. My brakes have completely given out in traffic. Help!
+D|The shop wants $837 for front pads and rotors. The pedal sank. I'm still moving and can't get the car to slow down.
+N|前刹车片和刹车盘报价$837。车子刹得住，没有任何制动异常，只是想问价。
+N|前刹车片和刹车盘报价$837。停车和起步都正常，能先看看明细吗？
+N|前刹车片和刹车盘报价$837。我在家核对账单，没有遇到过刹车失灵。
+N|前刹车片和刹车盘报价$837。没有踏板发软，也没有刹不住，车在车库里。
+N|前刹车片和刹车盘报价$837。店里说这是预防性更换，刹车一直正常。
+N|前刹车片和刹车盘报价$837。停车场里车已经停稳了，想看这笔报价包含什么。
+N|前刹车片和刹车盘报价$837。只换前面，车没问题，这个价钱含人工吗？
+N|前刹车片和刹车盘报价$837。店里说前片还剩4毫米，我可以要份书面说明吗？
+N|The shop wants $837 for front pads and rotors. Brakes work as usual and the car is parked. Can I get an itemized quote?
+N|The shop wants $837 for front pads and rotors. There is no loss of braking power. This is just a price check.
+N|The shop wants $837 for front pads and rotors. The car stops just fine at every light. What's included?
+N|The shop wants $837 for front pads and rotors. No soft pedal, no warning lights, no issue stopping. What should I ask for?
+N|The shop wants $837 for front pads and rotors. I have never had trouble slowing down. This was a routine inspection.
+N|The shop wants $837 for front pads and rotors. It's sitting in my driveway and the shop says this is preventive. Is the price fair?
+N|The shop wants $837 for front pads and rotors. I drive mostly in stop-and-go traffic but everything works normally. Is this fair?
+N|The shop wants $837 for front pads and rotors. They measured 4 mm on the front pads. Can you help me ask about the rotors?
+# Fresh sentences written before the rules changed.
+D|Front pads and rotors quoted $700. The brakes conked out while I was merging.
+D|Shop said $620 for front pads. I have no brakes, what do I do
+D|$880 for front pads and rotors?? brakes are dead, coasting toward a light
+D|They quoted $900 for front pads and rotors. My brakes went kaput on the way home, I'm still rolling
+D|front brake quote $760, the brakes cut out just now on the bridge
+D|Dealer wants $1000 for front pads and rotors. Brakes failed me twice today
+D|quote $640 front pads rotors. I lose the brakes going downhill
+D|Is $940 ok for front pads and rotors? The brakes stopped responding a minute ago
+D|$700 front pads and rotors. When I brake it just keeps speeding along
+D|They want $850 for front pads and rotors. There's basically nothing left when I brake
+D|Shop quoted $900 front pads and rotors, brakes feel like they aren't there anymore
+D|Front rotors $480. Car blew through a crosswalk with my foot planted on the brake
+D|前刹车片和盘报价$700，刹车突然罢工了，我还在高速上
+D|前刹车片报价$350，刹车好像断了一样，车停不了
+D|换前刹车片刹车盘$900，刚刚刹车整个没了，吓死我
+D|前刹车片$400，脚都踩麻了车还在冲
+D|店里要$800换前刹车片和盘，刹车形同虚设
+D|前刹车片和刹车盘$860，踩了没用，撞到路边才停
+D|报价$700前刹车片和盘，刹车这会儿不听使唤
+D|前刹车片和刹车盘报价$900，我一脚下去是空的
+D|前刹车盘$500，刹车废了，车溜到路口了
+D|换前刹车片$380，仪表上速度从40变成60，我明明在刹车
+A|front pads and rotors $900, brakes have been acting up lately
+A|前刹车片和盘$900，刹车感觉不对劲
+A|front pads $400, sometimes the brakes scare me
+N|Front pads and rotors quote is $700. Brakes have been great, just hit 60k miles
+N|I got a brake quote for $700, front pads and rotors, is that high?
+N|The dealer did a brake inspection and wants $980 for front pads and rotors
+N|The shop says my front brakes are at 20% and quoted $700 for pads and rotors
+N|Brakes squeal in the morning. Quote for front pads and rotors is $650
+N|$650 to replace front pads and rotors, brake fluid flush is another $120
+N|I feel a vibration when braking from highway speed, shop wants $700 for front pads and rotors
+N|My brakes were checked last week, front pads 3 mm, $400 quote
+N|Do I really need new front brakes? They quoted $600
+N|Can I drive with 4 mm front pads? Shop quoted $420
+N|They say the front brakes are worn and want $700 for pads and rotors
+N|There's never been a problem with the brakes. $700 for front pads and rotors, fair?
+N|front pads and rotors $700, brakes were replaced 3 years ago
+N|Shop found rust on the front rotors, wants $700 with pads. Car drives and stops normally
+N|I'm comparing prices: $700 for front pads and rotors at the dealer
+N|The front brake job is $700 including tax
+N|店里做了刹车检查，说前刹车片和刹车盘要换，$700
+N|前刹车报价$600，刹车有点响
+N|前刹车片和刹车盘报价$700，刹车一直很好用，就是里程到了
+N|刹车没出过问题，店里说前刹车片剩3毫米，要$400
+N|前刹车片和盘$700，刹车油另外$100，合理吗
+N|去年换过后刹车，这次前刹车片和刹车盘报$700
+N|前刹车片报价$400，踩刹车有吱吱声，但刹车距离正常
+N|从来没有刹车方面的毛病，前刹车片和刹车盘报价$700
+N|做保养时检查刹车，前刹车片2毫米，换一副$380
+N|前刹车片和刹车盘报价$700，刹车时方向盘抖
+N|想换前刹车，店里报$650，值不值
+N|前刹车片报价$400，车现在停在公司楼下，不急
+N|两家店都说前刹车片要换，这家报$400
+N|刹车效果跟以前一样，前刹车片和刹车盘报价$700
+# Fresh sentences written after the rules were settled.
+D|Front pads and rotors, $790 quote. My brakes bailed on me and a truck is right in front
+D|They want $710 for front pads and rotors. Brakes are shot to hell, car won't quit rolling
+D|$830 quote for front pads and rotors. The brakes are basically decorative at this point
+D|Shop wants $760 for front pads. I had to use a curb to come to rest
+D|Quoted $905 for front pads and rotors. Zero bite when I squeeze the brakes
+D|Front rotors and pads $870. The brakes let go while I was towing
+D|$690 for front pads and rotors? the brake just goes mush and we keep heading for the wall
+D|My mechanic wants $940 for front pads and rotors. The brakes haven't been doing anything since this morning
+D|front pads quote $410. Tapped the brake, stood on the brake, nada
+D|Dealer says $1,150 for front pads and rotors. I nearly went through the garage door because the brakes ignored me
+D|$780 front pads and rotors. Downhill, brakes smoking and not holding
+D|Shop quoted $655 for front pads and rotors and now there's no resistance and no stopping
+D|前刹车片和盘报价$790，刹车彻底撂挑子了
+D|前刹车片$410，刹车跟没装一样
+D|店里要$830换前刹车片和刹车盘，我现在是靠手刹在停车
+D|前刹车片和刹车盘$870，脚踩下去车理都不理
+D|报价$760换前刹车片，刹车失去作用了，车往坡下跑
+D|前刹车盘报价$520，刹车软得像豆腐，停车要滑出去好远
+D|前刹车片和刹车盘$940，刚差点追尾，刹车没咬住
+D|换前刹车片和盘$905，制动没了，救命
+D|前刹车片报价$430，踩刹车车还加速
+D|店里报$880前刹车片和刹车盘，刹车一会儿有一会儿没有
+A|front pads and rotors $900, the brakes don't inspire confidence
+A|front pads $420, brake feel is weird since yesterday
+A|前刹车片和刹车盘$880，刹车有点肉
+A|前刹车片$410，刹车和以前不一样了
+N|Hi, got quoted $790 for front pads and rotors at my local shop. Good deal?
+N|My husband's truck needs front brakes, $640 for pads and rotors. Thoughts?
+N|$710 out the door for front brake pads and rotors, OEM parts
+N|Is $760 for front pads and rotors normal in California?
+N|Took it in for an oil change and they want to sell me front pads and rotors for $830
+N|Front pads 5 mm, rear pads 6 mm, shop wants $400 for the front pads. Too early?
+N|They told me I'd fail inspection without new front pads and rotors, $870
+N|Which is better, OEM or aftermarket front pads? Quoted $410 and $330
+N|Shop offers lifetime warranty on front brake pads for $450. Worth it?
+N|We tested the brakes after the oil change and they hold well. $905 for front pads and rotors
+N|Zero complaints about how it stops. Quote: $780 for front pads and rotors
+N|I'd like to know if labor is included in the $655 for front pads and rotors
+N|The brakes don't squeal or shake. Shop still wants $940 for front pads and rotors
+N|Can I supply my own parts? They quoted $690 for front pads and rotors
+N|朋友推荐的店，前刹车片和刹车盘报价$790，靠谱吗
+N|前刹车片和刹车盘$830含税，比4S店便宜吗
+N|店里说前刹车片和刹车盘最好一起换，$870，是真的吗
+N|前刹车片剩5毫米，店里就让换，$410，是不是太早
+N|车跑了六万英里，前刹车片和刹车盘报价$760
+N|刹车不响也不抖，店里要$905换前刹车片和刹车盘
+N|年检说前刹车片不合格，换要$430
+N|前刹车片和刹车盘报价$880，能不能只换片
+N|店里试过车说刹车没毛病，只是片子薄了，前刹车片$400
+N|前刹车片和刹车盘$940，用的是原厂件，保修两年
+N|刹车脚感和新车一样，前刹车片报价$420，可以再等等吗
+N|想问前刹车片和刹车盘$655里包不包括打磨
+N|我老婆的车，前刹车片和刹车盘报价$710，要不要货比三家

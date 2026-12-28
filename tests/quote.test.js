@@ -1,6 +1,6 @@
 // A quote for front brakes, read from the reader's own words, and the model year that keeps another year's figures away. Run: node tests/quote.test.js
 const Q = require('../app/quote.js'), N = require('../app/named.js'), C = require('../app/cars-models.js'), R = require('../app/risk.js'), API = { coffee: require('../app/models.js'), car: C, printer: require('../app/printer-models.js'), ebike: require('../app/ebike-models.js') };
-let n = 0, bad = 0; const is = (a, b, m) => { n++; if (JSON.stringify(a) !== JSON.stringify(b)) { bad++; console.log('FAIL', m, 'got', JSON.stringify(a), 'want', JSON.stringify(b)); } };
+const M0 = require('../app/match.js'); let n = 0, bad = 0; const is = (a, b, m) => { n++; if (JSON.stringify(a) !== JSON.stringify(b)) { bad++; console.log('FAIL', m, 'got', JSON.stringify(a), 'want', JSON.stringify(b)); } };
 const SAY = 'The shop wants $950 for front pads and rotors on a 2015 Honda CR-V. Is that fair?', ZH = '修理店说我的 2015 本田 CR-V 前刹车片和刹车盘要 950 美元，贵吗？', car = { year: 2015, name: 'Honda CR-V' };
 
 // The year of the car, and what only looks like one.
@@ -45,10 +45,22 @@ for (const [q, want] of [['2015 Honda CR-V front pads and rotors quote $950. Fro
 is(Q.message('zh', Q.read('前刹车片和刹车盘报价$950，人工300，零件650，前片3mm'), Q.start(Q.read('前刹车片和刹车盘报价$950，人工300，零件650，前片3mm')), car), '关于我的 2015 Honda CR-V 更换前刹车片和刹车盘、报价 $950：左右两个前刹车盘分别查到了什么，为什么必须换？', 'only the reason is left to ask for');
 
 // The second round: what is only added keeps the car, the amount, the parts and the answers. "换盘" is about the rotors.
-const on = (more, d0 = {}) => { if (!Q.adds(more, r)) return null; const q = Q.join(SAY, more), x = Q.read(q); return Q.message('en', x, Q.carry(d({ n: '875.50', ...d0 }), x, Q.told(more, x.parts)), car); };
+const on = (more, d0 = {}) => { if (Q.relate(more, r, d({ n: '875.50', ...d0 }), SAY) !== 'adds') return null; const q = Q.join(SAY, more), x = Q.read(q); return Q.message('en', x, Q.carry(d({ n: '875.50', ...d0 }), x, Q.told(more, x.parts)), car); };
 for (const more of ['店里已提供刹车片厚度，但没解释为什么换盘。', 'The shop gave me the pad thickness but no reason for the rotors']) is(on(more), 'About the $875.50 quote for front brake pads and rotors on my 2015 Honda CR-V: Could you explain why both front rotors need replacing and send an itemized estimate?', 'second round keeps all: ' + more);
-is(on('rotors are warped', { proof: 'yes', has: { thick: true, why: false, items: true }, note: { thick: '3 mm', why: '' } }).includes('keep the old parts'), true, 'and adds up'); is(on('They said labor is $300 and parts are $650').match(/\$[\d.]+|itemized/g), ['$875.50'], 'labor and parts are no new price');
+is(on('rotors are warped', { proof: 'yes', has: { thick: true, why: false, items: true }, note: { thick: '3 mm', why: '' } }).includes('keep the old parts'), true, 'and adds up'); is(on('They said labor is $300 and parts are $570').match(/\$[\d.]+|itemized/g), ['$875.50'], 'labor and parts are no new price');
 for (const more of ['2024 Honda Civic will not start', 'rear pads are 3 mm', 'another shop wants $700', '$700 for front pads', 'why does my car not start', "The shop doesn't know why my car won't start", 'tire tread is 4 mm', '电瓶亮灯，不知道为什么']) is(on(more), null, 'a question of its own: ' + more);
+// Two shops. A whole quote takes nothing over from the one before; what does not go with it is asked about; what only adds to it is joined.
+const SB = 'Shop B quoted $740 for front pads and rotors on my 2015 Honda CR-V. Front pads 3 mm.', SA = 'Shop A quoted $960 for front pads and rotors on my 2015 Honda CR-V. Front pads 4 mm. Parts $600, labor $360.', SC = 'Shop C quoted $815 for front pads and rotors on my 2015 Honda CR-V. Front pads 2 mm. Parts $500, labor $315.';
+const rel = (was, more, o = {}) => { const x = Q.read(was); return Q.relate(more, x, { ...Q.start(x), ...o }, was); };
+for (const [was, more, want] of [[SB, SA, 'own'], [SA, SC, 'own'], [SA, SB, 'own'], ['A店前刹车片和刹车盘报价$960，前片4毫米', 'B店前刹车片和刹车盘报价$740，前片3毫米', 'own'], [SAY, 'Parts $600, labor $360', 'ask'], [SAY, 'They want $800 now', 'ask'], [SAY, '他们改口说 800 美元', 'ask'], [SAY, 'another shop wants $700', 'ask'], [SAY, '另一家报价 700 美元', 'ask'], [SAY, 'the other shop says 5 mm', 'ask'],
+  [SA, 'parts $500, labor $315', 'ask'], [SB, 'Shop A says front pads are 4 mm', 'ask'], [SAY, 'front pads 3 mm', 'adds'], [SA, 'Front pads are 3 mm, not 4', 'adds'], [SAY, 'The total is still $950, labor $300, parts $650', 'adds'], [SAY, 'rear pads 3 mm', null], [SAY, 'my AC is not cold', null]]) is(rel(was, more), want, 'goes with "' + was.slice(0, 24) + '": ' + more);
+is([Q.quotes(SB + ' ' + SA), Q.quotes('前刹车片和刹车盘，A店报价950美元，B店报价700美元').length, Q.quotes('2015 Honda CR-V. The dealer wants $1,200 for front pads and rotors, another shop wants $800. Which is fair?').length], [[SB, SA], 2, 2], 'two quotes in one question are taken one at a time');
+for (const q of [SAY, SA, '$300 for pads and $650 for rotors, the shop says', 'The dealer quoted $950 for front pads and rotors. The dealer says pads are 3 mm.']) is(Q.quotes(q), null, 'one quote: ' + q);
+{ const x = Q.read(SA), c = Q.carry({ ...Q.start(r), n: '950' }, x, Q.told(SA, x.parts), 'Parts $600, labor $360. $960 now'); is([c.n, c.split], ['960', false], 'the same quote with a new total: the new one counts'); }
+// A sheet that lists every wheel: the job is what is quoted, and a figure of another part is not the thickness of the front pads.
+{ const x = Q.read('2015 Honda CR-V front pads and rotors quote $933. Rear pads 6 mm. Rotor thickness 23 mm. Tire tread 5 mm.'), y = Q.start(x); is([x.front, x.parts, y.n, x.told.thick], [true, 'both', '933', null], 'a mixed inspection sheet'); }
+// A foot that presses the pedal is not a foot that is caught by it.
+for (const [q, want] of [['右脚已经把刹车压到头，车还直奔前面的路口，根本慢不下来！', false], ['脚被踏板卡住了', true], ['脚压在刹车踏板底下', true], ['脚被压住了', true], ['我的脚被刹车踏板夹住', true], ['my foot is stuck under the brake pedal', true]]) is(!!M0.hurt(M0.plain(q)), want, 'caught or pressing: ' + q);
 is([Q.read('店里已提供刹车片厚度，但没解释为什么换盘').parts, Q.read('店里说前刹车要换盘，500美元').parts, Q.read('店里说前刹车要换片，300美元').parts], ['both', 'rotors', 'pads'], '换盘 is never read as 换片');
 
 // Danger first: by the rules every section shares, or by the signs read here. A sign that is denied is none.
@@ -59,7 +71,7 @@ for (const q of [SAY, ZH, 'brakes work fine, no grinding, shop wants $950 for fr
 
 // A failure told in any words keeps the price away, and a failure that is denied does not. The same order as the page: rules, the small model, then the doubt that is asked about.
 const S = require('../app/sense.js'), M = require('../app/match.js'), bare = q => { const p = M.plain(q), t = M.awake(M.tasted(M.tailpipe(C.settle(p)))); return t === p ? q : t; };
-const halt = q => !!R.check(q, 'car', API) || !!M.hurt(M.plain(q)) || Q.unsafe(q) || !!S.kind(bare(q), 'car'), asks = q => Q.drift(C.sound(M.plain(q))) || !(S.score(bare(q), 'car') < .3) || M.uneasy(q) || C.unsure(q);
+const halt = q => !!R.check(q, 'car', API) || !!M.hurt(M.plain(q)) || Q.unsafe(q, C.sound(M.plain(q))) || !!S.kind(bare(q), 'car'), asks = q => { const s = C.sound(M.plain(q)), left = Q.bared(s); return Q.drift(s) || !(Math.min(left.trim() ? S.score(bare(left), 'car') : 0, S.score(bare(q), 'car')) < .3) || M.uneasy(q) || C.unsure(left); };
 const list = require('fs').readFileSync(require('path').join(__dirname, 'quote-check.txt'), 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => [l[0], l.slice(2)]); let extra = 0;
 for (const [k, q] of list) if (k === 'N') { is(halt(q), false, 'no warning: ' + q); if (asks(q)) extra++; } else is(halt(q) || asks(q), true, 'no price beside it: ' + q);
 is(extra <= 1, true, 'ordinary quotes that are asked about danger first: ' + extra); for (const [k, q] of list) if (k !== 'N') is(!!Q.read(q), true, 'is known to be about a quote, so that the page asks: ' + q);
