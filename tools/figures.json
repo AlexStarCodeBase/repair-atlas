@@ -3651,6 +3651,175 @@
     "how": "online",
     "checked": "2026-12-28"
    }
+  },
+  "tahoe": {
+   "oil": {
+    "value": "5.3L: 0W-20 meeting dexos1. 6.2L: the grade on the oil fill cap. Both 8.0 qt with filter",
+    "src": "tahoe",
+    "page": "423",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "lug": {
+    "value": "140 lb·ft (190 N·m)",
+    "src": "tahoe",
+    "page": "423",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "wait": {
+    "value": "at least 15 minutes",
+    "src": "tahoe",
+    "page": "336",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "key": {
+    "value": "CR2450",
+    "src": "tahoe",
+    "page": "14",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "cool": {
+    "value": "DEX-COOL coolant",
+    "src": "tahoe",
+    "page": "418",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "brake": {
+    "value": "DOT 4",
+    "src": "tahoe",
+    "page": "418",
+    "how": "original",
+    "checked": "2026-12-28"
+   }
+  },
+  "xc90": {
+   "oil": {
+    "value": "0W-20 meeting VCC RBS0-2AE, about 5.9 qt with filter",
+    "src": "vxspec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "lug": {
+    "value": "103 lb·ft (140 N·m)",
+    "src": "vxlug",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "key": {
+    "value": "CR2032",
+    "src": "vxbatt",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "cool": {
+    "value": "coolant Volvo approves (mix concentrate half and half with water)",
+    "src": "vxcool",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "brake": {
+    "value": "Volvo original brake fluid, or one that meets DOT 4, DOT 5.1 and ISO 4925 class 6 together",
+    "src": "vxbrake",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   }
+  },
+  "atlas": {
+   "oil": {
+    "value": "0W-30 meeting VW 504 00. With filter: 2.0T about 6.0 qt (5.7 L), 3.6L about 5.8 qt (5.5 L). If the label at the front of the engine bay names another standard, follow the label",
+    "src": "vtsheet",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "lug": {
+    "value": "88 lb·ft (120 N·m)",
+    "src": "vtlug",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "wait": {
+    "value": "at least 5 minutes",
+    "src": "vtlevel",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "key": {
+    "value": "CR2032",
+    "src": "vwcell",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "cool": {
+    "value": "purple coolant to the Volkswagen specification, mixed with distilled water",
+    "src": "vtcool",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "brake": {
+    "value": "brake fluid to VW 501 14",
+    "src": "vtfluid",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   }
+  },
+  "jetta": {
+   "oil": {
+    "value": "0W-20 meeting VW 508 00. With filter: 1.4T about 4.2 qt (4.0 L), the GLI's 2.0T about 6.0 qt (5.7 L). If the label at the front of the engine bay names another standard, follow the label",
+    "src": "vjsheet",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "lug": {
+    "value": "88 lb·ft (120 N·m)",
+    "src": "vjlug",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "wait": {
+    "value": "at least 5 minutes",
+    "src": "vjoil",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "key": {
+    "value": "CR2032",
+    "src": "vwcell",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "cool": {
+    "value": "VW G12evo coolant",
+    "src": "vjcool",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "brake": {
+    "value": "brake fluid to VW 501 14, or DOT 4 Class 6",
+    "src": "vjfluid",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   }
   }
  },
  "coffee": {

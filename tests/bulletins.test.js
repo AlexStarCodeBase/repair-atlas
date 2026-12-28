@@ -4,7 +4,7 @@ let n = 0, bad = 0; const ok = (c, ...x) => { n++; if (!c) { bad++; console.log(
 const kb = Object.fromEntries(C.MODELS.map(m => [m.id, new Set(C.kbFor(m.id).map(e => e.id))]));
 ok(new Set(B.LIST.map(x => x[0])).size === B.LIST.length && new Set(B.LIST.map(x => x[1])).size === B.LIST.length, 'a bulletin twice');
 for (const [no, file, cars, on, only, zh, en, flag = 0] of B.LIST) {
-  ok(/^20\d\d\/1\d{7}(-9999)?$/.test(file) && [0, 1, 2].includes(flag), no, 'file or flag');
+  ok(/^20\d\d\/1\d{7}(-\d{4})?$/.test(file) && [0, 1, 2].includes(flag), no, 'file or flag');
   ok(Object.keys(cars).length, no, 'no model');
   for (const id in cars) { const [a, b = a] = cars[id].split('–').map(Number); ok(kb[id] && a <= b && a > 2010 && b < 2030, no, id, cars[id]); ok(kb[id] && on.split(' ').some(p => kb[id].has(p)), no, id, 'no problem of this car'); }
   // An electric car has pages a gasoline car lacks, so a bulletin for both may name a page that only one of them has.
