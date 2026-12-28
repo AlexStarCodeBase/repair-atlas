@@ -78,8 +78,9 @@
     return /^\d{1,7}(\.\d{1,2})?$/.test(v) ? +v : null;
   }
   const FIELDS = { self: ['part'], send: ['fix', 'ship'], fresh: ['price'] };
+  // cost.send.inc: does the quote cover inspection and shipping? 'all' = nothing more to pay for them, 'unsure' = unknown, whatever stood in that field before.
   function total(cost, opt) {
-    const v = FIELDS[opt].map(f => amount((cost[opt] || {})[f])), known = v.filter(x => x !== null);
+    const c = cost[opt] || {}, v = FIELDS[opt].map(f => f === 'ship' && c.inc === 'all' ? (amount(c.fix) === null ? null : 0) : f === 'ship' && c.inc === 'unsure' ? null : amount(c[f])), known = v.filter(x => x !== null);
     return { sum: known.length ? Math.round(known.reduce((a, b) => a + b, 0) * 100) / 100 : null, missing: FIELDS[opt].filter((f, i) => v[i] === null) };
   }
   const blank = () => ({ danger: null, alarm: null, cover: null, bought: '', cur: '$', cost: { self: {}, send: {}, fresh: {} }, quote: {}, who: {}, over: {}, gone: [], status: '', why: '' });
@@ -92,14 +93,17 @@
     if (!d.cover) return { key: 'start2' };
     if (d.cover === 'yes') return { key: 'cover' };
     if (d.cover === 'unsure') return { key: 'find' };
-    if (!f.entry) return { key: 'pick' };
-    if (!f.pro && !f.done) return { key: 'steps' };
+    // A shop has looked at it and named its price (said, see shopnote.js): the comparison goes on, and free = the checks an owner can do are still open.
+    const free = !!d.said && !f.pro && !f.done, open = k => ({ ...k, ...(free ? { free } : {}) });
+    if (!d.said && !f.entry) return { key: 'pick' };
+    if (!d.said && !f.pro && !f.done) return { key: 'steps' };
     const a = total(d.cost, 'send'), b = total(d.cost, 'fresh'), firm = !!(d.quote.send && d.quote.fresh);
-    if (a.missing.includes('fix')) return { key: 'quote' };
-    if (b.sum === null) return { key: 'price' };
-    if (a.sum >= b.sum) return { key: 'replace', gap: Math.round((a.sum - b.sum) * 100) / 100, firm };
-    if (a.missing.length) return { key: 'ship' };
-    return { key: 'repair', gap: Math.round((b.sum - a.sum) * 100) / 100, firm };
+    if (a.missing.includes('fix')) return open({ key: 'quote' });
+    const ask = !!d.said && a.missing.length && !d.cost.send.inc;
+    if (b.sum === null) return open({ key: ask ? 'inc' : 'price' });
+    if (a.sum >= b.sum) return open({ key: 'replace', gap: Math.round((a.sum - b.sum) * 100) / 100, firm });
+    if (a.missing.length) return open({ key: ask ? 'inc' : 'ship' });
+    return open({ key: 'repair', gap: Math.round((b.sum - a.sum) * 100) / 100, firm });
   }
 
   // Things that should not travel with a shared record: e-mail addresses, phone numbers, long numbers and codes such as serial numbers or a VIN.
