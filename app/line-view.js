@@ -92,7 +92,7 @@
     card.dataset.kind = x.kind; const words = el('div', { className: 'ln-body' }, ...body.filter(Boolean)), slot = (cls, ...k) => el('div', { className: cls }, ...k.filter(Boolean));
     card.replaceChildren(...[bars, words, pics && slot('ln-pics', ...pics), slot('ln-acts', slot('ln-one', ...one), slot('ln-sub', ...sub), slot('ln-links', slot('', left), slot('', right)))].filter(Boolean));
     // When the words do not fit they scroll, never the buttons; the last lines fade so that it shows.
-    const more = () => words.classList.toggle('more', words.scrollTop + words.clientHeight < words.scrollHeight - 4); words.onscroll = more; more();
+    const more = () => words.classList.toggle('ln-more', words.scrollTop + words.clientHeight < words.scrollHeight - 4); words.onscroll = more; more();
     chips.replaceChildren(...G.chips(x).slice(-4).map(k => el('span', { className: k[0] === 'y' ? 'yes' : 'no', textContent: k[1 + li] })));
     note.replaceChildren(t.note + ' ', btn(t.wrong, () => c.report()));
 
