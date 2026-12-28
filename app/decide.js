@@ -20,6 +20,8 @@
     bambu: ['Bambu Lab: announcement of the longer US warranty', 'https://forum.bambulab.com/t/buy-more-save-more-on-filaments-plus-new-30-day-return-window-now-available/258287'],
     lectric: ['Lectric: XP4 manual, p. 68', 'https://cdn.shopify.com/s/files/1/0229/0735/5214/files/XP4-Manual-v1.3.pdf?v=1763584969'],
     lectric3: ['Lectric: XP 3.0 manual, p. 61', 'https://cdn.shopify.com/s/files/1/0229/0735/5214/files/3.0-Manual-Hydraulic-v1.5.pdf?v=1762459148'], aventon: ['Aventon: warranty', 'https://www.aventon.com/pages/warranty'],
+    rbwar: ['Roborock: US warranty', 'https://us.roborock.com/pages/service-warranty'], euwar: ['eufy: how the warranty works', 'https://service.eufy.com/article-description/How-Your-eufy-Warranty-Service-Works'],
+    shiqwar: ["Shark: IQ Robot RV1000AE owner's guide (copy at Home Depot)", 'https://images.thdstatic.com/catalog/pdfImages/68/68efd634-26b0-4b2c-9fa3-234d70635918.pdf'], shaiwar: ["Shark: AI Robot RV2000 owner's guide (copy at Lowe's)", 'https://pdf.lowes.com/productdocuments/41151fa7-48cb-49d0-bb46-c746dd965366/84270957.pdf'],
     irobot: ['iRobot: limited warranty', 'https://homesupport.irobot.com/articles/en_US/Knowledge/3096'],
     bosch: ['Bosch: SHE53B75UC manual, p. 57', 'https://media3.bosch-home.com/Documents/9001964589_A.pdf'],
     dwwarwh: ['Whirlpool: dishwasher user guide, p. 8', 'https://www.whirlpool.com/content/dam/global/documents/201707/UserGuide-W10901523-RevA(ECO).pdf'], dwwarka: ['KitchenAid: major appliance warranty', 'https://www.whirlpool.com/content/dam/global/documents/201609/warranty-W10896670-W.pdf'], dwwarge: ['GE Appliances: dishwasher manual, p. 24', 'https://images.salsify.com/image/upload/s--is-cXSHS--/da518f9c79ea9964e31d77b9507d3da12a3db05f.pdf'],
@@ -64,7 +66,13 @@
     Maytag: { src: 'mtwash', months: 12, call: MAKER, phone: '1-800-688-9900', receipt: 1, alter: 1, checked: '2026-12-28', note: ['零件和人工保 1 年。第 2 到 10 年，只保驱动电机和筒壁的零件，不含人工。', 'Parts and labor are covered for 1 year. In years 2 to 10 only the drive motor and the basket walls are covered, for the part and not the labor.'] },
     Amana: { src: 'amwash', months: 12, call: MAKER, phone: '1-800-843-0304', receipt: 1, alter: 1, checked: '2026-12-28', note: ['零件和人工保 1 年，只算家里自用。装错造成的问题不算。', 'Parts and labor are covered for 1 year, for use at home only. Faults from a wrong installation are not included.'] }
   };
+  // Makers that also sell other things: their terms are written for the robot vacuums only, never for the brand.
+  const RBVAC = { src: 'rbwar', months: 12, call: MAKER, receipt: 1, alter: 1, checked: '2026-12-28', note: ['没有收据的，从出厂后 3 个月算起。刷子这类消耗品不保，官方店的翻新机保 6 个月。', 'Without a receipt it starts 3 months after the robot left the factory. Consumables such as brushes are not covered, and refurbished ones from the official store have 6 months.'] };
+  const SHVAC = (src, phone) => ({ src, months: 12, call: MAKER, phone, receipt: 1, checked: '2026-12-28', note: ['只保第一个买主，要在授权的店买。电池正常变旧不算。', 'Only the first buyer is covered, and only from an authorized shop. Normal wear of the battery is not included.'] });
+  // The eufy page names no length, so none is claimed.
+  const EUVAC = { src: 'euwar', months: null, call: MAKER, receipt: 1, checked: '2026-12-28' };
   const MODEL = {
+    roborockq5: RBVAC, roborocks7: RBVAC, roborocks8: RBVAC, sharkiq: SHVAC('shiqwar', '1-888-228-5531'), sharkai: SHVAC('shaiwar', '1-888-668-9600'), eufy11s: EUVAC, eufy30c: EUVAC, eufy15cmax: EUVAC,
     // A maker of both dishwashers and washers has its washer terms in BRAND, so its dishwashers bring their own here, with nothing left over from the washers.
     whirldw: { src: 'dwwarwh', months: 12, phone: undefined, receipt: 1, open: 1, alter: undefined, checked: '2026-12-28', note: undefined }, samsungdw: { src: 'dwwarsa', months: 12, phone: undefined, receipt: undefined, open: undefined, alter: undefined, checked: '2026-12-28', note: undefined },
     // The part of its manual for the US names no length, so none is claimed.

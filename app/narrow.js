@@ -39,6 +39,11 @@
     ],
     vacuum: [
       ['pickup', '扫不干净', 'It does not pick up well', 'rvdebris'],
+      ['charge', '充不上电，开不了机', 'It will not charge or switch on', 'rvcharge'],
+      ['dock', '回不到充电座', 'It cannot get back to its base', 'rvdock'],
+      ['jam', '刷子或轮子卡住', 'A brush or a wheel is stuck', 'rvjam'],
+      ['code', '亮红灯，报错误', 'A red light or an error', 'rvcode'],
+      ['wifi', '连不上 Wi-Fi', 'No Wi-Fi', 'rvwifi'],
       ['which', '是哪个系列', 'Which series it is', 'rvother']
     ],
     dish: [
