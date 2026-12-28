@@ -16,7 +16,7 @@
     marax: { on: [7], tank: 'top', power: 'lowL', knob: 'frontL', wand: 'L', gauge: 'groupL' }, bianca: { on: [7], tank: 'top', power: 'lowL', knob: 'frontL', wand: 'L', gauge: 'groupLR' },
     go: { on: [23], tank: 'top', power: 'third', knob: 'frontR', wand: 'R', gauge: 'lowL' }, appartamento: { on: [15, 'rockettca'], tank: 'top', power: 'cornerL', knob: 'frontL', wand: 'L', gauge: 'behind' }, mini: { on: [8], tank: ['under', 9], power: 'rearL', knob: 'frontR', wand: 'R', gauge: 'pair' },
     kes6403: { on: [0], tank: null, power: null, wand: null }, kes6551: { on: [5], tank: 'back', power: ['panel', 6], wand: null, gauge: null },
-    ep3241: { on: [3], tank: 'right', power: 'first', milk: 'L' }, ep2220: { on: [3], tank: 'right', power: 'first', milk: 'L' }, ecam29043: { on: [3], tank: 'right', power: ['last', 5], milk: 'L' },
+    ep3241: { on: [3], tank: 'right', power: 'first', milk: 'L' }, ep2220: { on: [3], tank: 'right', power: 'first', milk: 'L' }, ep4347: { on: [7], tank: null, power: null, milk: null }, ep5447: { on: [7], tank: null, power: null, milk: null }, ep5544: { on: [4], tank: null, power: null, milk: null }, ecam29043: { on: [3], tank: 'right', power: ['last', 5], milk: 'L' },
     ecam35075: { on: [2], tank: 'right', power: 'both', milk: 'L' }, e8: { on: [8], tank: 'left', power: 'topR', milk: 'R' }, magentaplus: { on: [2], tank: 'topL', power: ['maybe', 6], milk: 'L' },
     kmini: { on: [19], tank: 'fixed', power: 'lidR' }, kminiplus: { on: [2], tank: 'back', power: 'lidR' }, kslim: { on: [3], tank: 'back', power: 'lidR' }, kselect: { on: [3], tank: 'left', power: 'stripR' }, kelite: { on: [2], tank: 'left', power: 'lid' },
     ksupremeplus: { on: [4], tank: 'left', power: 'any' }, vertuoplus: { on: [9], tank: 'back', power: 'head' }, kclassic: { on: [0], tank: null, power: null }, kexpress: { on: [0], tank: null, power: null }, ksupreme: { on: [0], tank: null, power: null }, kduo: { on: [0], tank: null, power: null }, kcafe: { on: [0], tank: null, power: null },
@@ -47,7 +47,7 @@
     tray: { descale: ['在正面最下面。除垢口在它后面的墙上，灰色盖子，写着 DESCALE ACCESS', 'at the bottom of the front. The descaling ports are on the wall behind it, under a grey cover marked DESCALE ACCESS'] }
   };
   const ROUGH = {
-    tank: ['手册的文字没写在哪一侧', 'the text of the manual does not say which side it is on'], power: ['手册的文字没写开关在哪一侧，找标着电源符号的键', 'the text of the manual does not say where the switch is. Look for the power symbol'], wand: ['手册的文字没写在左边还是右边', 'the text of the manual does not say left or right'], gauge: ['手册的文字没写在哪一侧', 'the text of the manual does not say which side it is on']
+    tank: ['手册的文字没写在哪一侧', 'the text of the manual does not say which side it is on'], power: ['手册的文字没写开关在哪一侧，找标着电源符号的键', 'the text of the manual does not say where the switch is. Look for the power symbol'], wand: ['手册的文字没写在左边还是右边', 'the text of the manual does not say left or right'], milk: ['手册的文字没写在左边还是右边', 'the text of the manual does not say left or right'], gauge: ['手册的文字没写在哪一侧', 'the text of the manual does not say which side it is on']
   };
   const KINDS = Object.keys(WORDS), held = () => typeof module !== 'undefined' ? require('./held.js') : root.AtlasHeld, gone = (m, r) => !!r && !!held() && held().WITHDRAWN.has(r.on[1] || (m.specs0 || m.specs)[0]), row = m => m && P[m.id] && !gone(m, P[m.id]) ? P[m.id] : null, at = (m, part) => { const r = row(m); return r && [].concat(r[part])[0] || null; };
   // One line for the reader, or null when there is nothing to say about this part.
