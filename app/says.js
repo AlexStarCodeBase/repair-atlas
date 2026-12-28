@@ -360,7 +360,7 @@
       wastart: '按哪个键都没用|一点亮光都没有|按了开始就滴一声不动|停电以后就没反应了|昨天还好好的今天死机了|插着电也不亮|nothing lights up|it beeps and just sits there|it went dead after the power cut|pressing start does nothing|the panel is black',
       wacode: '屏幕上一串字母是什么意思|显示 LE|显示 FE|显示 SUD|tCL 是坏了吗|闪一个我看不懂的码|显示 F7 E1|what does this code mean|it shows le|fe on the display|what is tcl|it says sud|some letters are flashing on the screen|what does ofb mean',
       waleak: '洗着洗着地上一滩水|机器后面老是湿的|门缝往外渗|洗完底下一圈水|一到排水就流一地|盖子边上往外溅|楼下说天花板湿了|泡沫从机器里冒出来|there is a puddle in front of it|the floor behind it is always wet|water drips from the door|it drips under the machine|water runs out when it drains|suds are coming out of it|it splashes over the top|the laundry room floor is soaked',
-      wafill: '按了开始没有水流进来|水细得像线一样|等了二十分钟还在进水|冷水不出来|只进热水|屏幕跳 IE|出现 4C|H2O SUPPLY 是什么意思|LF 是什么意思|衣服还是干的就停了|it just hums and no water runs|the water trickles in|it takes forever to fill|only the hot water comes in|ie on the display|it shows 4c|what does h2o supply mean|the clothes stay dry',
+      wafill: '屏幕上显示 IE|按了开始没有水流进来|水细得像线一样|等了二十分钟还在进水|冷水不出来|只进热水|屏幕跳 IE|出现 4C|H2O SUPPLY 是什么意思|LF 是什么意思|衣服还是干的就停了|it just hums and no water runs|the water trickles in|it takes forever to fill|only the hot water comes in|ie on the display|it shows 4c|what does h2o supply mean|the clothes stay dry',
       waover: '水满得要溢出来|不管怎么按都在加水|关了机还在进水|the water just keeps coming|it filled up to the top|water runs in even when it is off',
       wasupply: '拆下管子水也很小|水龙头本来就没劲|水管冻住了|even the hose barely runs|the faucet itself is weak|the pipe froze last night',
       warecall: '三星洗衣机有没有召回|顶盖飞起来过|was my samsung washer recalled|the top blew off in the spin',
@@ -370,7 +370,7 @@
       waring: '空转的时候像有水在晃|搬家以后听到里面有水响但看不到水|sounds like water inside but it is empty|i hear water moving when i push the basket',
       wapipe: '一排水地上的管子就往外冒|厨房水槽也跟着返水|water shoots out of the pipe in the wall|the drain in the wall overflows when it empties|the laundry sink backs up',
       waother: '我的不是 LG，也是一脱水就跳|是和烘干机叠在一起的|惠而浦的一脱水就跳|三星的也一样晃|mine is not an lg and it shakes too|it is a one piece tower|the dryer sits on top of it|what if i have another brand',
-      washake: '一甩干整个阳台都在震|洗到最后像要飞起来|自己从墙边挪出来了|楼下邻居说像在打桩|每次甩干都咣咣响|搬家以后甩起来特别凶|新买的一脱水就跳舞|衣服拧成一团然后机器乱晃|脱着脱着就停下来重新加水|屏幕跳 UE|it dances across the laundry room|sounds like a helicopter at the end|the whole floor trembles when it spins|it crept out from the wall|bangs against the cabinet on the last part|got a new one and it goes crazy in the spin|started after we moved house|one heavy blanket and it goes nuts|it stops spinning and says ue|the machine hops around|clothes end up in one lump and it thuds'
+      washake: '屏幕上显示 UE|一甩干整个阳台都在震|洗到最后像要飞起来|自己从墙边挪出来了|楼下邻居说像在打桩|每次甩干都咣咣响|搬家以后甩起来特别凶|新买的一脱水就跳舞|衣服拧成一团然后机器乱晃|脱着脱着就停下来重新加水|屏幕跳 UE|it dances across the laundry room|sounds like a helicopter at the end|the whole floor trembles when it spins|it crept out from the wall|bangs against the cabinet on the last part|got a new one and it goes crazy in the spin|started after we moved house|one heavy blanket and it goes nuts|it stops spinning and says ue|the machine hops around|clothes end up in one lump and it thuds'
     }
   };
   if (typeof module !== 'undefined') module.exports = SAYS; else root.AtlasSays = SAYS;
