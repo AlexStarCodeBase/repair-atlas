@@ -47,7 +47,7 @@
     'wl.where': link('signals', 'wbody', 'inlethose', '水出现的位置，说明该先查哪里。', 'Where the water shows tells what to check first.', 'lgleak lgfloor lgtopleak gefleak gerear wptback samleak'),
     'wl.seal': link('causes', 'gasket', 'wdoor', '头发、线头或衣服夹在橡胶圈里，门就封不严。', 'Hair, lint or clothing in the gasket keeps the door from sealing.', 'lgleak samleak gefleak wpfleak'),
     'wl.tray': link('causes', 'drawer', 'wbody', '洗衣液结块堵住水路，或盒子没推到底，水就从那里漏出来。', 'Residue that blocks the water, or a dispenser that is not closed, lets water out there.', 'lgleak gefleak wpfleak'),
-    'wl.fill': link('causes', 'laundry', 'wbody', '放得太满，或有会浮起来的大件，水就会溅出来。', 'An overfull load, or a large item that floats, makes water splash out.', 'lgtopleak wptleak samleak'),
+    'wl.fill': link('causes', 'laundry', 'wbody', '放得太满，或有会浮起来的大件，水就会溅出来。', 'An overfull load, or a large item that floats, makes water splash out.', 'lgtopleak getleak wptleak samleak'),
     'wl.level': link('causes', 'wfeet', 'wbody', '机器没放平，水会从筒边晃出来。', 'In a washer that is not level, water slops over the edge.', 'lgtopleak getleak samleak wptleak'),
     'wl.suds': link('causes', 'drawer', 'wbody', '泡沫太多，会从缝里挤出来，变成漏水。', 'Too much foam pushes out and shows up as a leak.', 'lgleak lgtopleak samleak gefleak getleak wpfleak'),
     'wl.inlet': link('causes', 'inlethose', 'wbody', '进水管的垫圈缺了、裂了，或没拧紧，接口就漏。', 'A supply hose drips where its rubber washer is missing or cracked, or where it is loose.', 'lgtopleak lgleak samleak gefleak gerear wpfback wptback'),
