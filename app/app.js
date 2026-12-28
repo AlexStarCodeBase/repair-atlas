@@ -313,8 +313,14 @@
   }
   // First without the small model. When that asks about danger first, it stands: whatever the model makes of the words, it can add to the caution and never take it away.
   function lookup(asis, after = draw) {
-    look(asis, after); const ear = !['wait', 'danger'].includes(st.view) && st.wary !== true && window.AtlasHear && window.AtlasHear.of(st.q); if (!ear) return;
-    M.hear(ear); try { look(asis, after); } finally { M.hear(null); }
+    look(asis, after); const ear = !['wait', 'danger'].includes(st.view) && st.wary !== true && window.AtlasHear && window.AtlasHear.of(st.q); if (!ear) return repaired();
+    M.hear(ear); try { look(asis, after); } finally { M.hear(null); } repaired();
+  }
+  // Repaired a short while ago and back again (shopnote.js): straight to the checks of that problem, which begin with the note to the shop. A danger that has to be ruled out
+  // first, and the question which car it is, keep their pages.
+  function repaired() {
+    if (!['choose', 'guess', 'entry'].includes(st.view) || st.wary === true || st.misfit || st.view === 'entry' && SN && st.id === SN.ENTRY || !backOf() || !KB().some(e => e.id === SN.ENTRY)) return;
+    Object.assign(st, fresh(), { untold: st.untold || !!st.wary, wary: false, loose: false, view: 'entry', id: SN.ENTRY, hits: [SN.ENTRY, ...st.hits.filter(id => id !== SN.ENTRY)].slice(0, 4) }); const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); }
   }
   // Takes the car out of the choice when the question gives it a year that none of our figures are for. True = done, so nobody is asked which of them it is.
   function otherYear(models) {
@@ -431,8 +437,6 @@
     const odd = !M.keysOnly(st.q) && M.uneasy(st.q) && !(risky < .03 && known || risky < .2 && !M.uneasy(st.q.replace(WHOM, ' '))), firm = st.view === 'entry' && r.like >= .6 && risky < (odd ? .05 : .5) && M.likely(st.q, KB(), A().PARTS).get(r.hits[0].e) >= .9;
     if (firm && (odd || risky >= .3)) st.untold = true;
     else if (['entry', 'choose', 'guess'].includes(st.view) && (odd || A().unsure && A().unsure(st.q) || risky >= .3)) { st.wary = odd || risky >= .5 || A().unsure && A().unsure(st.q) ? true : 'mild'; if (st.view === 'entry') { st.view = 'choose'; st.hits = st.hits.slice(0, 3); } }
-    // Repaired a short while ago and back again: straight to the checks of that problem, which begin with the note to the shop. A danger that has to be ruled out first keeps its page.
-    if (['choose', 'guess', 'entry'].includes(st.view) && st.wary !== true && backOf() && KB().some(e => e.id === SN.ENTRY)) { st.untold = st.untold || !!st.wary; Object.assign(st, { wary: false, loose: false, view: 'entry', hits: [SN.ENTRY, ...st.hits.filter(id => id !== SN.ENTRY)].slice(0, 4) }); }
     if (st.view === 'entry') { st.id = st.hits[0]; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } }
   }
   // A child or a pet in the question is a reason to look twice, not a danger by itself.
