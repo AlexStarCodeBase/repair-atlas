@@ -130,7 +130,7 @@
   // The cycles on the panel, as each model's own manual lists them: src and page say where. The names are the maker's; what no manual gives is left out. Only for models with a manual of their own.
   // temps and spins are what can be chosen, temp and spin what is set at first, max the load in pounds. The guide to washing kinds of clothes reads this; nothing here is shown by itself.
   const ALLSPIN = ['xhigh', 'high', 'medium', 'low', 'none'], HOTTER = ['hot', 'warm', 'cold', 'tap'], FIVE = ['hot', 'warm', 'cool', 'cold', 'tap'], CYCLES = {
-    lg4370: { src: 'lg43man', page: 23, list: {
+    lg4370: { src: 'lg43man', page: 23, he: 20, checked: A.CHECKED, never: { shell: 18 }, list: {
       normal: { name: 'Cotton/Normal', temps: ['xhot', ...HOTTER], temp: 'warm', spins: ['xhigh', 'high', 'medium', 'low'], spin: 'high' }, heavy: { name: 'Heavy Duty', temps: HOTTER, temp: 'warm', spins: ['xhigh', 'high', 'medium', 'low'], spin: 'xhigh' },
       delicate: { name: 'Delicates', temps: ['warm', 'cold', 'tap'], temp: 'cold', spins: ['medium', 'low', 'none'], spin: 'medium' }, wool: { name: 'Hand Wash/Wool', temps: ['warm', 'cold', 'tap'], temp: 'warm', spins: ['low', 'none'], spin: 'low', max: 8 },
       perm: { name: 'Perm. Press', temps: HOTTER, temp: 'warm', spins: ['high', 'medium', 'low'], spin: 'medium' }, towels: { name: 'Towels', temps: HOTTER, temp: 'warm', spins: ALLSPIN, spin: 'xhigh' }, bulky: { name: 'Bulky/Large', temps: HOTTER, temp: 'warm', spins: ['medium', 'low', 'none'], spin: 'medium' },
@@ -139,7 +139,8 @@
     mttop: { src: 'mtman', page: 6, list: { normal: { name: 'Normal', spin: 'high' }, heavy: { name: 'Power Wash', spin: 'high' }, wool: { name: 'Hand Wash', spin: 'low' }, perm: { name: 'Wrinkle Control', spin: 'low' }, bulky: { name: 'Bulky/Sheets', spin: 'high' }, rinse: { name: 'Rinse & Spin', spin: 'high' } } },
     amtop: { src: 'amman', page: 6, list: { normal: { name: 'Normal', temps: FIVE, spin: 'high' }, heavy: { name: 'Heavy', temps: FIVE, spin: 'high' }, delicate: { name: 'Delicates', temps: FIVE, spin: 'low' }, bulky: { name: 'Bulky/Sheets', temps: FIVE, spin: 'low' }, quick: { name: 'Quick Wash', temps: FIVE, spin: 'high' }, whites: { name: 'Whites', temps: FIVE, spin: 'high' }, rinse: { name: 'Rinse/Spin', spin: 'high' } } }
   };
-  for (const m of M) if (CYCLES[m.id]) m.cycles = CYCLES[m.id];
+  // Kept beside the models and not yet in their `cycles`: the guide to washing clothes (care.js) offers every washer that has it, and needs temps and spins for each cycle, which only the WM4370H has here.
+  A.PANELS = CYCLES;
 
   // The names. The first letters of the number say which kind it is. A name without front or top fits both, and the reader picks. Kinds with other steps are said to be missing.
   if (N) {
