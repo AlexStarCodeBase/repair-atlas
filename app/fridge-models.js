@@ -176,7 +176,7 @@
     rffrost: '结霜|霜|结冰|水珠|冷凝|潮|冰+厚|frost|frosting|ice buildup|ice build up|iced up|condensation|moisture|sweating|humid|wet inside|ice+back wall|ice+freezer floor',
     rfcold: '太冷|冻住|冻了|菜+冻|蔬菜+冻|牛奶+冻|冷藏+结冰|鸡蛋+冻|too cold|freezing food|freezes food|food+freez|vegetables+freez|milk+freez|fridge+freezing|lettuce+frozen|eggs+frozen|frozen+fridge|freezing+vegetables',
     rfcode: '错误代码|故障码|代码|报错|灯+闪|屏幕+闪|error code|fault code|error|code|blinking|flashing|lights+blink|display+blink',
-    rfother: '小冰箱|迷你冰箱|宿舍冰箱|嵌入式|酒柜|商用|召回|停电|mini ?fridge|mini fridge|minifridge|dorm fridge|built-in|built in|wine cooler|wine fridge|commercial|recall|power outage|power cut|power went out'
+    rfother: '小冰箱|迷你冰箱|宿舍冰箱|嵌入式|酒柜|商用|召回|停电|mini ?fridge|mini fridge|minifridge|dormfridge|winefridge|beveragefridge|dorm fridge|built-in|built in|wine cooler|wine fridge|commercial|recall|power outage|power cut|power went out'
   };
   const PART1 = { rfwarm: ['fgfresh', 'fgvents', 'fgseal', 'fgcoils', 'fgkeys', 'fgpower', 'fgfreezer'], rfice: ['icemaker', 'fgfilter', 'fgline', 'fgfreezer', 'fgspout'], rfwater: ['fgspout', 'fgfilter', 'fgline', 'fgkeys'], rfleak: ['fgline', 'fgfilter', 'fgspout', 'icemaker', 'fgfeet'], rfnoise: ['fgcoils', 'fgfeet', 'icemaker', 'fgfreezer'], rffrost: ['fgfreezer', 'fgseal', 'fgvents'], rfcold: ['fgfresh', 'fgvents', 'fgkeys', 'icemaker'], rfcode: ['fgkeys'], rfother: ['fgfresh', 'icemaker', 'fgpower'] };
 

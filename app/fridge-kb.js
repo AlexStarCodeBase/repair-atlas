@@ -48,7 +48,7 @@
   const unsure = question => base.unsure ? base.unsure(calm(question)) : false;
 
   // Everything here is about a refrigerator, so naming it says nothing about the problem. "Fridge" and "freezer" stay where they mean the two sections.
-  const bare = q => { const r = q.replace(/(?:我的?|我家的?|这台|那台)?(?:三星|惠而浦|美泰克?|厨宝|富及第|通用电气)?(?:双开门|对开门|多门|法式)?(?:电冰箱|冰箱|雪柜)的?|\b(?:my |our |the |this |a |an )?(?:lg |samsung |ge |whirlpool |maytag |kitchen ?aid |frigidaire )?(?:french door |side by side |top freezer |bottom freezer )?(?:refrigerator|fridge)(?:'s)?\b(?! (?:side|part|section|is (?:warm|cold|fine)))/gi, ' '); return r.trim().length > 1 ? r : q; };
+  const bare = q => { const r = q.replace(/\b(mini|dorm|wine|beverage)[ -]fridge/gi, '$1fridge').replace(/(?:我的?|我家的?|这台|那台)?(?:三星|惠而浦|美泰克?|厨宝|富及第|通用电气)?(?:双开门|对开门|多门|法式)?(?:电冰箱|冰箱|雪柜)的?|\b(?:my |our |the |this |a |an )?(?:lg |samsung |ge |whirlpool |maytag |kitchen ?aid |frigidaire )?(?:french door |side by side |top freezer |bottom freezer )?(?:refrigerator|fridge)(?:'s)?\b(?! (?:side|part|section|is (?:warm|cold|fine)))/gi, ' '); return r.trim().length > 1 ? r : q; };
   function search(question, part, list) { const r = risk(question); return r ? { danger: true, ...r, hits: [] } : base.search(bare(calm(M.plain(question))), part, list || api.KB, PARTS); }
   // Words that only this section uses.
   const OWN = /冰箱(?!贴)|雪柜|制冰机|冷藏室|冷冻室|\b(?:refrigerators?|fridges?|freezers?|ice ?makers?)\b/i;

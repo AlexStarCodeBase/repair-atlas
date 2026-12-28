@@ -30,7 +30,7 @@
       word: /(?<!(?:放|进|扔|丢|用|塞|跟|像|和|能|可以|洗)[^，。,.]{0,2})(?:烘干机|干衣机|烘衣机)|(?<!\b(?:hair|hand|blow|air|paint|grain|salad|desiccant|like a) )(?<!\b(?:go|goes|going|put|puts|throw|toss|stick|dry|dried|run|ran)\b[^.?!]{0,40}(?:in|into|through) (?:the |a |my |our )?)\b(?:clothes |tumble |gas |electric )?dryers?\b(?![- ]?(?:safe|sheets?|balls?))/i },
     // Beans, tapes and leftovers are put into a refrigerator, and cars and coffee machines have small ones, so those are not meant.
     { id: 'fridge', at: 'refrigerators', mark: 'fgfresh', own: true, name: ['冰箱', 'Refrigerators'], cross: ['这像是冰箱的问题', 'This sounds like a refrigerator problem'], near: ['“冰箱”里也有接近的', 'Close matches in Refrigerators'],
-      word: /(?<!(?:放|进|扔|丢|用|塞|跟|像|和|能|可以|存|车载|从|在)[^，。,.]{0,3})(?:电?冰箱(?!贴)|雪柜)|制冰机|(?<!\b(?:car|truck|portable|milk) )(?<!\b(?:go|goes|going|put|puts|store|stored|storing|keep|kept|stick|from|out of|chill|chilled|cool|leave|left)\b[^.?!]{0,40}(?:in|into|from|of) (?:the |a |my |our )?)\b(?:refrigerators?|fridges?|ice ?makers?)\b(?![- ]?(?:magnets?|temperature milk))/i }
+      word: /(?<!(?:放|进|扔|丢|用|塞|跟|像|和|能|可以|存|车载|从|在)[^，。,.]{0,3})(?:电?冰箱(?!贴|也|都)|雪柜)|制冰机|(?<!\b(?:car|truck|portable|milk|still|even the) )(?<!\b(?:milk|cream|water|beans) (?:from|in) (?:the|my) )(?<!\b(?:go|goes|going|put|puts|store|stored|storing|keep|kept|stick|from|out of|chill|chilled|cool|leave|left)\b[^.?!]{0,40}(?:in|into|from|of) (?:the |a |my |our )?)\b(?:refrigerators?|fridges?|ice ?makers?)\b(?![- ]?(?:magnets?|temperature milk)| [a-z ]{2,12} too\b)/i }
   ];
   const get = id => LIST.find(s => s.id === id);
   // Does the question name this section? open = the section it was typed in. over = the words that still mean an older section where a newer one shares the rest.

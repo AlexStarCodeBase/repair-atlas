@@ -391,7 +391,7 @@
       rfice: '冰盒一直是空的|三天了一块冰都没有|冰块变得特别小|以前满满一盒现在只有几块|装好以后就没出过冰|the bucket stays empty|three days and not a single cube|cubes come out tiny|it used to fill up and now only a handful|it has never made any since we installed it',
       rfwater: '按了杯子里没东西|水像细线一样|换了芯以后就不来水了|门上那个接水的坏了|水流越来越小|i push the glass and nothing comes|just a thin trickle|it stopped after i changed the filter|the thing in the door is dead|it takes a minute to fill a glass',
       rfleak: '早上起来厨房地上湿了一片|蔬菜盒下面积了一层水|拉出来看到后面在滴|门边一直有水流下来|每天都要擦一次地|woke up to a wet kitchen floor|there is a pool below the crisper|something drips behind it|water runs down the front|i mop under it every day',
-      rfnoise: '半夜突然轰的一下|像有人在敲墙|一直嗡个不停|后面好像在烧开水|开门就不叫了关上又叫|it hums all night|sounds like someone knocking|like water boiling at the back|it goes quiet when i open the door|a loud crack in the middle of the night',
+      rfnoise: '半夜突然轰的一下|像有人在敲墙|一直嗡个不停|后面咕嘟咕嘟像水开了|开门就不叫了关上又叫|it hums all night|sounds like someone knocking|like water boiling at the back|it goes quiet when i open the door|a loud crack in the middle of the night',
       rffrost: '后壁上厚厚一层白的|抽屉被冰粘住了|冷冻袋上全是雪|顶上一直滴水珠|门边都是湿的|a thick white layer on the back|the drawer is stuck in ice|bags are covered in snow|drops hang from the ceiling|the edges of the door are wet',
       rfcold: '生菜都成冰了|鸡蛋裂开了硬邦邦的|饮料拿出来是冰沙|葡萄冻得像石头|my lettuce turned to ice|eggs cracked and went solid|soda comes out as slush|grapes are hard as rocks',
       rfcode: '屏幕上跳出几个字母|显示 Er FF|出来个 21E 是什么|一直闪 PO|上面写着 dE|数字不见了变成字母|the screen shows letters instead of the temperature|says er ff|what does 21e mean|po keeps blinking|there is a pf on the panel',
