@@ -60,6 +60,28 @@
     for (const [cat, ids, re] of NAMES) { const t = s.replace(re, ' | '); if (t !== s) { s = t; for (const id of ids) if (!out.some(x => x.id === id)) out.push({ cat, id }); } }
     return out;
   }
-  const api = { find, missing, NAMES };
+  // The model year a question gives its car: "2015 Honda CR-V", "CR-V, 2015", "'15 CR-V", "2015 款". null = none. An amount, a distance, an engine speed, a fault code
+  // or the year it was bought is not one.
+  const Y4 = /(?<![\d$€£¥￥.,\/a-z])(19[89]\d|20[0-4]\d)(?![\d%]|[.,]\d)/gi, NOTYEAR = /^\s*(?:miles?|mi\b|k?m\b|k\b|dollars?|bucks|usd|美元|美金|美刀|刀|块|元|加元|人民币|rpm|转|psi|pounds?|lbs?|mah|w\b|英里|公里|年\s*(?:\d|买|换|修|开始|的时候|以后|之后|[初底中]))/i, WHEN = /(?:\b(?:in|since|until|till|by|before|after|during|early|late|mid|end of|summer|winter|spring|fall|january|february|march|april|may|june|july|august|september|october|november|december|(?:bought|got|had|replaced|changed|done)(?: (?:it|her|him|them|new|used))?(?: in)?)|[$€£¥￥]|买于|从|自)\s*$/i;
+  const FAR = /^\s*(?:\w+ )?(?:and|my|the|with|when|on|in|at|of)\b/i, ALONE = /^\s*(?:$|[,.;!?)，。；！？）]|(?:and|with|but|front|rear|brakes?|awd|suv|sedan|hybrid|ex|lx)\b|前|后|的|，)/i;
+  const BRAND = /^\s*(?:ford|chevy|chevrolet|gmc|honda|toyota|nissan|tesla|lincoln|jeep|dodge|chrysler|cadillac|buick|hyundai|kia|genesis|lexus|acura|infiniti|mitsubishi|mazda|subaru|mercedes|benz|bmw|mini|volkswagen|vw|audi|porsche|volvo|land rover|rivian|ram|pontiac|saturn|scion|丰田|本田|福特|雪佛兰|日产|尼桑|特斯拉|林肯|吉普|道奇|克莱斯勒|凯迪拉克|别克|现代|起亚|捷尼赛思|雷克萨斯|讴歌|英菲尼迪|三菱|马自达|斯巴鲁|奔驰|宝马|大众|奥迪|保时捷|沃尔沃|路虎)/i;
+  const names = s => BRAND.test(s) || find(s).length > 0 || !!missing(s);
+  function year(q) {
+    const s = String(q || ''), short = /(?:['’‘]\s?(\d\d)(?=\s+[a-z\u4e00-\u9fff])|(?<!\d)(\d\d)(?=\s?款))/i.exec(s), weak = [];
+    for (const m of s.matchAll(Y4)) {
+      const after = s.slice(m.index + 4), before = s.slice(0, m.index); if (NOTYEAR.test(after)) continue;
+      if (/^\s*年?\s*款|^\s*年?(?:的|产|式|出厂)|^\s*model\b/i.test(after)) return +m[1]; if (WHEN.test(before)) continue;
+      if (!FAR.test(after) && names(after.split(/[,.;!?，。；！？]/)[0].slice(0, 32))) return +m[1];
+      // After the name, or on its own: only where the words say "it is a 2015", never "the 2021 battery".
+      if (/(?:^|\b(?:is|was|a|an|mine|its|['’]s)|[,(，（是])\s*$/i.test(before) && ALONE.test(after)) weak.push(+m[1]); else if (!/\b(?:had|has|have|the|of|with|my|new)\s*$/i.test(before) && names(before.split(/[.;!?。；！？]/).pop().slice(-28))) return +m[1];
+    }
+    if (short) { const n = +(short[1] || short[2]); return n + (n < 50 ? 2000 : 1900); }
+    return weak.length ? weak[0] : null;
+  }
+  // The model years a car's figures come from: the year of the manual they were read in. Its neighbours may be the same generation, but nobody has compared them, so
+  // they do not count. BOOK = where the line about the manual does not start with that year; none = no year is given for it.
+  const BOOK = { tacoma: [], modely: [], r1s: [2024], x5: [2021], x1: [2023] };
+  const yearsOf = m => BOOK[m.id] || (m.basis ? [+(m.basis[1].match(/\b20\d\d\b/) || [0])[0]].filter(Boolean) : []), covers = (m, y) => !m.basis || yearsOf(m).includes(y);
+  const api = { find, missing, NAMES, year, yearsOf, covers };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasNamed = api;
 })(typeof self !== 'undefined' ? self : this);
