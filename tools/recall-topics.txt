@@ -193,7 +193,7 @@ evalcar | | 厂家内部评估用过的车，改动后可能不符合法规 | Ca
 = Performance 版 | Performance version only | 22V263
 = 敞篷版 | convertible only | 21V406
 = 24 英寸轮圈 | with 24-inch wheels only | 26V304
-= GLI | GLI only | 24V110 19V879
+= GLI 版 | GLI only | 24V110 19V879
 = 加装了脚踏板 | with accessory side steps only | 22V086
 = Excellence 版 | Excellence only | 21V273
 = 四驱版 | four-wheel drive only | 26V289
