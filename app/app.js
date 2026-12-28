@@ -319,9 +319,9 @@
     M.hear(ear); try { look(asis, after); } finally { M.hear(null); } repaired();
   }
   // Repaired a short while ago and back again (shopnote.js): straight to the checks of that problem, which begin with the note to the shop. A danger that has to be ruled out
-  // first, and the question which car it is, keep their pages.
+  // first, and the question which car it is, keep their pages. So does a new price: the quote card stands, with a way to that note.
   function repaired() {
-    if (esp() || !['choose', 'guess', 'entry'].includes(st.view) || st.wary === true || st.misfit || st.view === 'entry' && SN && st.id === SN.ENTRY || !backOf() || !KB().some(e => e.id === SN.ENTRY)) return;
+    if (esp() || !['choose', 'guess', 'entry'].includes(st.view) || st.wary === true || st.misfit || st.view === 'entry' && SN && st.id === SN.ENTRY || st.view === 'entry' && st.id === 'quote' && checkOf() || !backOf() || !KB().some(e => e.id === SN.ENTRY)) return;
     Object.assign(st, fresh(), { untold: st.untold || !!st.wary, wary: false, loose: false, view: 'entry', id: SN.ENTRY, hits: [SN.ENTRY, ...st.hits.filter(id => id !== SN.ENTRY)].slice(0, 4) }); const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); }
   }
   // Takes the car out of the choice when the question gives it a year that none of our figures are for. True = done, so nobody is asked which of them it is.
@@ -381,7 +381,7 @@
     const two = all && all.map(p => { const q = !QT.read(p) && whole.kind ? job + (/[\u4e00-\u9fff]/.test(p) ? '。' : '. ') + p : p, r = QT.read(q), who = /\b(?:otro |segundo )?(?:taller|concesionari[oa]|agencia)(?: [a-e]\b)?|\bshop [a-e]\b|\b(?:the )?(?:other|another|second) \w+|\bdealer\w*|另外?一?[家份]|第二[家份]|[A-Ea-e甲乙丙]\s?店/i.exec(q); return { label: [who && who[0], r && QT.money(QT.start(r), r)].filter(Boolean).join(' ') || q.slice(0, 24), go: () => { joined = null; const c = N.find(st.q).find(m => m.cat === 'car'), y = N.year(st.q); go(c && !N.find(q).length ? [y, A().modelOf(c.id).full].filter(Boolean).join(' ') + '. ' + q : q); } }; });
     const more = { two, ask: here && here.ask ? { sum: here.sum, yes: () => { here.ask = false; draw(); }, no: alone } : null, own: here && !here.ask && !here.later ? alone : null, later: here && here.later ? { sum: here.sum, go: () => { link({ ...here, q: here.all, later: false }); lookup(false, draw); draw(); } } : null };
     return QT.draw({ ...x, ...more, lang: es ? 'es' : st.lang, el, car: { year: y, name: mod() ? mod().full : st.car && st.car.name || (named ? A().modelOf(named.id).full : stranger(st.q)) },
-      again: k => { draw(); const n = $('out').querySelector(k ? `[data-k="${k}"]` : '.qt'); if (n) { n.focus({ preventScroll: true }); if (n.setSelectionRange) n.setSelectionRange(n.value.length, n.value.length); } }, open: es ? null : () => follow(x.r.kind ? QT.OPEN[x.r.kind] : 'wearlife'), light: !es && KB().some(e => e.id === 'battlight') ? () => follow('battlight') : null, record: es ? null : () => openDecide('record'),
+      again: k => { draw(); const n = $('out').querySelector(k ? `[data-k="${k}"]` : '.qt'); if (n) { n.focus({ preventScroll: true }); if (n.setSelectionRange) n.setSelectionRange(n.value.length, n.value.length); } }, open: es ? null : () => follow(x.r.kind ? QT.OPEN[x.r.kind] : 'wearlife'), light: !es && KB().some(e => e.id === 'battlight') ? () => follow('battlight') : null, before: !es && x.r.kind === 'ac' && backOf() && KB().some(e => e.id === SN.ENTRY) ? () => follow(SN.ENTRY) : null, record: es ? null : () => openDecide('record'),
       danger: s => { if (s === undefined) { halt('car', x.r.kind ? null : 'brake'); showStop(); return true; } if (!s.trim()) return false; const r = danger(s), hurt = M.hurt(M.plain(s)); if (!r && !hurt && !QT.signs(s)) return false; if (hurt) st.q = s; halt(r ? r.from : 'car', r ? r.kind : hurt ? null : 'tow'); showStop(); return true; } });
   }
   function look(asis, after) {
