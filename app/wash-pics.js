@@ -55,7 +55,7 @@
   P.ONE['washake/waface'] = { yes: 'waFront', no: 'waOther' }; P.ONE['washake/wawhen'] = { new: 'waNew', once: 'waOnce', always: 'waAlways' }; P.ONE['wadrain/waseen'] = { water: 'waWater', damp: 'waDamp', ring: 'waRing' }; P.ONE['wadrain/wapour'] = { down: 'waRuns', back: 'waBacks' }; P.ONE['wasmell/wasmellq'] = { must: 'waMusty', sewer: 'waSewer', burnt: 'waBurnt' };
   P.ONE['washake/wadrum'] = { moves: 'waMoves', stuck: 'waStuck' };
 
-  const RULES = [[/^(?:是|看它是不是) ?LG 的滚筒/, 'waface'], [/什么时候开始晃/, 'wawhen'], [/^按暂停，等滚筒停稳、水排掉/, 'waload'], [/顶板的对角/, 'walevel'], [/推一推滚筒/, 'wadrum'], [/^先拔掉插头/, 'wabolts'], [/^按暂停，等滚筒停稳，把衣服/, 'waspread'], [/^刚装好的滚筒/, 'waask'], [/^看四只脚/, 'wastand'], [/^还是晃|^还是不行：先不要再用|^还是有味道/, 'wacall'],
+  const RULES = [[/^(?:是|看它是不是) ?LG 的滚筒/, 'waface'], [/什么时候开始晃/, 'wawhen'], [/^按暂停，等滚筒停稳、水排掉/, 'waload'], [/顶板的对角/, 'walevel'], [/推一推滚筒/, 'wadrum'], [/^先拔掉插头。/, 'wabolts'], [/^按暂停，等滚筒停稳，把衣服/, 'waspread'], [/^刚装好的滚筒/, 'waask'], [/^看四只脚/, 'wastand'], [/^还是晃|^还是不行：先不要再用|^还是有味道/, 'wacall'],
     [/筒里有没有积水/, 'waseen'], [/脱水转速（Spin）|^看洗的是哪个程序/, 'waspeed'], [/^按暂停，等它停稳/, 'waload'], [/很多泡沫/, 'wasuds'], [/的排水管/, 'wahose'], [/^先拔掉插头，等水放凉/, 'wafilter'], [/往排水口慢慢倒/, 'wapour'], [/Delay End/, 'wacalib'], [/^闻一闻空筒/, 'wasmellq'], [/橡胶圈/, 'waseal'], [/洗衣液盒拉出来/, 'wadrawer'], [/^把筒清空/, 'watub'],
     [/平衡环|^刚搬过机器/, 'waring'], [/^筒里看得到水/, 'waseen'], [/^先不要再洗衣服|^请水管工/, 'waplumb'], [/^通好以后/, 'wahose']];
   const pick = X.pick; X.pick = (zh, id, cat) => cat === 'wash' ? (RULES.find(q => q[0].test(zh)) || [])[1] || '' : pick(zh, id, cat);
