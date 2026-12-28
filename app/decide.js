@@ -76,7 +76,7 @@
   const FIELDS = { self: ['part'], send: ['fix', 'ship'], fresh: ['price'] };
   // cost.send.inc: does the quote cover inspection and shipping? 'all' = nothing more to pay for them, 'unsure' = unknown, whatever stood in that field before.
   function total(cost, opt) {
-    const c = cost[opt] || {}, v = FIELDS[opt].map(f => f === 'ship' && c.inc === 'all' ? 0 : f === 'ship' && c.inc === 'unsure' ? null : amount(c[f])), known = v.filter(x => x !== null);
+    const c = cost[opt] || {}, v = FIELDS[opt].map(f => f === 'ship' && c.inc === 'all' ? (amount(c.fix) === null ? null : 0) : f === 'ship' && c.inc === 'unsure' ? null : amount(c[f])), known = v.filter(x => x !== null);
     return { sum: known.length ? Math.round(known.reduce((a, b) => a + b, 0) * 100) / 100 : null, missing: FIELDS[opt].filter((f, i) => v[i] === null) };
   }
   const blank = () => ({ danger: null, alarm: null, cover: null, bought: '', cur: '$', cost: { self: {}, send: {}, fresh: {} }, quote: {}, who: {}, over: {}, gone: [], status: '', why: '' });
