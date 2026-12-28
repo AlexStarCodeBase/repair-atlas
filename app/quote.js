@@ -7,8 +7,8 @@
   // --- the job ---
   const PADS = /\b(brake )?pads?\b|刹车片|刹车皮|煞车皮|来令片|制动片|前片(?=[和跟与加连带、+\/ ]*前?[盘碟])/i, ROTORS = /\b(rotors?|dis[ck]s?)\b|(刹车|煞车|制动)(盘|碟)|碟盘|碟片|片(和|跟|与|加|连|带|、|\+|\/| )*(刹车|前)?(盘|碟)/i, BRAKES = /\bbrakes?\b|刹车|煞车|制动/i;
   const FRONT = /\bfronts?\b|前(轮|面|边|轴|桥|刹|煞|制动|片|盘|碟|后|左|右)|左右前/i, REAR = /\brears?\b|\bback (brakes?|pads?|rotors?|axle|wheels?|ones)\b|\b(all (four|4)|both axles|four wheels)\b|后(轮|面|边|轴|桥|刹|煞|制动|片|盘|碟)|前后|四个?轮|四个都/i;
-  const SHOP = /\b(quot\w+|estimates?|wants?|charg(e|es|ing)|ask(s|ing)|shops?|mechanics?|dealers?(hips?)?|garage|they (say|said)|says? i need|told me)\b|报价|要价|开价|修理店|修车店|店里|这家店|师傅|4s|车行|他们(说|要)|收我|让我(换|花)|要我(换|花)/i;
-  const OWN = /\b(myself|diy|install(ing)?|how (do i|to)(?! (?:stop|tell|know|ask|say|talk|avoid|negotiate|decide|respond|judge|make sure|push back|get (?:them|a)))|(bought|ordered)\b[^.,;]{0,20}\b(pads?|rotors?|parts)|paid|already (replaced|changed|done))\b|自己(换|装|动手)|怎么换|买了[^，。]{0,8}(片|盘|零件|配件)|已经?(付|换|修)|换过|刚换/i, FIRM = /\b(quot\w+|estimates?|wants?|asking)\b|报价|要价|开价|让我|要我/i;
+  const SHOP = /\b(quot\w+|estimates?|wants?|charg(e|es|ing)|ask(s|ing)|shops?|mechanics?|dealers?(hips?)?|garage|they (say|said)|says? i need|told me)\b|报价|要价|开价|修理店|修车店|店里|这家店|师傅|4s|车行|他们(说|要)|收我|让我(换|花)|要我(换|花)|报(?=\s*[$￥¥]?\d)/i;
+  const OWN = /\b(myself|diy|install(ing)?|how (do i|to)(?! (?:stop|tell|know|ask|say|talk|avoid|negotiate|decide|respond|judge|make sure|push back|get (?:them|a)))|(bought|ordered)\b[^.,;]{0,20}\b(pads?|rotors?|parts)|paid|already (replaced|changed|done))\b|自己(换|装|动手)|怎么换|买了[^，。]{0,8}(片|盘|零件|配件)|已经?(付|换|修)|换过|刚换/i, FIRM = /\b(quot\w+|estimates?|wants?|asking)\b|报价|要价|开价|让我|要我|报(?=\s*[$￥¥]?\d)/i;
 
   // "换盘" and "换片" on their own name the part only in a sentence that is about brakes anyway.
   const DISC = /换(?:掉|了|前|左右|左|右|两个?|两边|新|的)*(?:盘(?!子)|碟)|(?:盘|碟)(?:也|都)*要换|片和?盘/, PADONLY = /换(?:掉|了|前|左右|新|的)*(?:片|皮)|(?:片|皮)(?:也|都)*要换/;
@@ -80,26 +80,68 @@
   const UNLIKE = /(?<!有)(?:没有?|未|不)(?:失灵|不灵|变弱|变软|发软|亮)$|(?:\bnot|n't)(?: really| too| at all)? (?:soft|spongy|mushy|squishy|weak|sinking|fading)$/i;   // the sign itself is denied inside the words that name it
   const signs = s => { const q = M.plain(String(s || '')); for (const m of q.matchAll(WORN)) if (!UNLIKE.test(m[0]) && !DENY.test(q.slice(0, m.index)) && !/^[^，。,.;]{0,24}(正常|没问题|\bfine\b|\bnormal\b)/i.test(q.slice(m.index).replace(/^.*?(软|soft)/i, ''))) return true; return false; };
 
-  // Beside the money and the parts the words also speak of the pedal, of the speed or of stopping, and do not say that all is well (sound = what is left of the question
-  // without such words). Nobody can list every way of saying that a car does not slow down, so the page then rules out a danger first. A noise at the brakes is ordinary.
-  const DRIFT = /\b(pedal|foot|feet|decelerat\w*|slow(s|ed|ing|er)?|stop(s|ped|ping)?|speed(s|ing)?|speedometer|momentum|stop signs?|downhill|skid\w*|slid\w*|(still|keeps?) (going|moving|rolling))\b|踏板|踩|脚|[车时]速|速度|减速|刹(?!车)|停|溜|滑|下坡|失控|失灵|制动力/i;
-  const ASIDE = /\bstop(ped|ping|s)? (calling|texting|emailing|pushing|pressuring|asking|bugging|by|at the (shop|dealer\w*|garage)|in|them|him|her|the shop|overpaying|paying|getting)\b|\b(one|full|non)[- ]stop\b|\bpedal (covers?|rubbers?)\b|踩(坑|雷|空的?价)|停车[场位]|停[在放着]|停业|脚垫|踏板(套|垫|胶)|润滑|滑块|滑动销|滑轨|速度(快|慢)?(换|修|出)/gi;
-  const SOUNDS = /\b(squeak\w*|squeal\w*|squ\w+ (noise|sound)|nois\w*|chirp\w*|click\w*)\b|响|声|吱|叫/i, LOSS = /\b(no|not|never|barely|hardly|longer|farther|soft|spongy|floor|sink\w*|fail\w*|weak\w*|slid\w*|skid\w*)\b|n't\b|不|没|软|到底|沉|空|溜|滑|失/i;
-  const drift = sound => { const s = String(sound || '').replace(ASIDE, ' '); return DRIFT.test(s) && !(SOUNDS.test(s) && !LOSS.test(s)); };
+  // Nobody can list every way of saying that a car does not stop. So it is read the other way round: from a quote are taken the words that say all is well (sound, in cars-kb.js),
+  // the noises, and the ordinary ways to name brakes as a job, a part or a check. If what is left still speaks of the brakes, the pedal, the speed or stopping, or calls for
+  // help, the page asks whether it is dangerous before it shows any price. A new figure of speech for a failure therefore ends in that question, never on the card.
+  const EARLY = /\bstop(ped|ping|s)? (calling|texting|emailing|pushing|pressuring|asking|bugging|by|at the (shop|dealer\w*|garage)|in|them|him|her|the shop|overpaying|paying|getting)\b|\b(one|full|non)[- ]stop\b|\bstop[- ]and[- ]go\b|\bpedal (covers?|rubbers?)\b|\b(rolled|roll|rolling) (into|in with) (the |another )?(price|quote|bill|total)\b|\b(move|moving|go|going) (forward|ahead|with)\b|踩(坑|雷|空的?价)|停车[场位]|停[在放着]|停业|脚垫|踏板(套|垫|胶)|润滑|滑块|滑动销|滑轨|速度(快|慢)?(换|修|出)|冲(着|洗|高|突)|往前(推|约|排)/gi;
+  const NOISE = /\b(squeak\w*|squeal\w*|squ\w+ (noise|sound)|nois\w*|chirp\w*|click\w*|vibrat\w*|shak\w*|shudder\w*|puls\w*|judder\w*|wobbl\w*|hum\w*)\b|响|声|吱|叫|抖|震|振|晃/i, LOSS = /\b(no|not|never|barely|hardly|longer|farther|soft|spongy|floor|sink\w*|fail\w*|weak\w*|slid\w*|skid\w*|gone|nothing)\b|n't\b|不|没|软|到底|沉|空|溜|滑|失|冲/i;
+  const END = '(?=\\s*(?:$|[.,;:!?()/&+-]|\\$|\\d|(?:on|for|in|at|and|or|from|with|of|only|this|today|too|please|plus|as|by|before|after|around|about|now|soon|done|quote\\w*|is it|is that|is this)\\b))', SIDE = '(?:the|my|our|your|these|new|both|front|rear|back|all|four|4|disc|drum|full|complete|some|just|only|car(?:\'s)?|vehicle(?:\'s)?)';
+  const JOBS = [
+    // brakes as part of a longer name: "brake job", "brake inspection", "刹车油", "刹车检查"
+    new RegExp('\\b(?:' + SIDE + ' )*brakes? (?:pads?|rotors?|dis[ck]s?|jobs?|work|services?|servicing|quotes?|estimates?|pric\\w+|costs?|repairs?|replace\\w*|kits?|sets?|parts?|shops?|places?|fluid|flush|inspections?|checks?|check-?up|lines?|hoses?|calipers?|dust|shoes?|cleaner|hardware|upgrades?|bills?|invoices?|specialists?|center|components?|maintenance|package|special|deal|coupon|wear|life|thickness|measurements?)\\b', 'gi'),
+    /(刹车|制动|脚刹|煞车)(系统)?(片|盘|碟|皮|油|液|灯|管路?|线|卡钳|分泵|总泵|配件|零件|报价|保养|检查|检测|维修|费用|价格|套装|磨损|厚度|项目|工时|套餐|店|这块|方面|部分|活儿?)(?!.{0,3}(失|没用|没反应|不行|漏))/g,
+    // what one does to them or pays for them, up to the end of the phrase: "replace the front brakes", "换前刹车", "检查刹车"
+    new RegExp('\\b(?:for|replac\\w+|chang\\w+|do|doing|did|done|redo\\w*|fix\\w*|install\\w*|need\\w*|get\\w*|want\\w*|check\\w*|inspect\\w*|measur\\w+|test\\w*|servic\\w+|look\\w* (?:at|over)|quot\\w+(?: \\w+)?(?: for| on)?|about|of) (?:' + SIDE + ' )*brakes?' + END, 'gi'),
+    /(换|修|做|检查|检测|看看?|弄|更换|保养|测|报|问)(了|过|一下|一?下|前|后|左右|新|的|整套|全套|两个|四个|副|套|我的?|车的?)*(刹车|制动|脚刹|煞车)(?=[，。,.？?！!、\s]|$|的?(时候)?(报价|多少|要|吗|么|呢|吧|花|大概|需要|费|贵|值|和|跟|加))/g,
+    // what the shop or the reader says of their state, when it is about wear and age: "brakes are at 20%", "front brakes are worn", "were replaced 3 years ago"
+    /\b(front |rear |my |the |all )*brakes? (are|is|were|was|look\w*|have|has|had|got)( (been|a bit|little|getting|pretty|quite|almost|about|only|really|also|still|just|down to|at|last|recently|both|all))* (worn( down| out)?|thin(ning)?|due|low|old|original|new|rusty|dusty|dirty|replaced|changed|checked|inspected|measured|serviced|done|next|\d+ ?(%|percent|mm|\/32)|(\d+|three|two|four|five) (years?|months?|miles?))(?!\w)/gi,
+    /(前|后|前后|四轮)(刹车|制动|煞车)(?=[，。,.？?！!、\s]|$|报价|总价|多少|要(?!命)|[\d$￥¥一两三四五六七八九]|需要|大概|花|费|贵|值|都?该换|都?要换|薄|磨|旧)/g, /(刹车|制动|煞车)(都|也|已经|有点|比较|快)*(薄|磨损|磨薄|旧|老|该换|要换|到期|到寿命|换过|检查过|保养过|是(原厂|新|去年|前年)[^，。,.]{0,3})(了|的)?/g
+  ];
+  const QUIETER = /(刹车|制动)?(也|都|从来|完全)*(不|没有?)(响|叫|抖|吱|跑偏|异响|声音|噪音|抖动)(了)?([，,、]?(也|都)?(不|没有?)(响|叫|抖|吱|跑偏|异响|声音|噪音|抖动))*|\b(the |my )?brakes? (don't|do not|doesn't|never|aren't|are not) (squeak|squeal|shake|vibrate|grind|noisy|make (any )?noise)\w*(,? (or|and|nor) (squeak|squeal|shake|vibrate|grind|noisy)\w*)*/gi;
+  const LEFT = /\b(brak(e|es|ed|ing)|pedal|foot|feet|decelerat\w*|accelerat\w*|slow(s|ed|ing|er)?|stop(s|ped|ping)?|speed(s|ing)?|speedometer|momentum|downhill|skid\w*|slid\w*|glid\w*|coast(s|ed|ing)?|(still|keeps?|just|already) (going|moving|rolling|sailing|flying)|roll(s|ed|ing)?|lurch\w*|surg(e|es|ing)|faster|crash\w*|(almost|nearly) (hit|rear)|911)\b|\b(come|came|coming|comes) to (rest|a (halt|stop))\b|\b(curb|ditch|guard ?rail|garage door|wall)\b|\bhelp\s*!|刹|制动|煞|踏板|踩|脚|[车时]速|速度|[减加]速|停|溜|滑|下坡|失控|失灵|往前|[直乱猛还]冲|冲[过向出下]|追尾|撞|救命/i;
+  // The question without what is ordinary in a quote.
+  const bared = sound => { const s = String(sound || '').replace(EARLY, ' ').replace(QUIETER, ' ').split(/(?<=[.;!?。；！？，,](?!\d))/).filter(c => !(NOISE.test(c) && !LOSS.test(c))).join(' '); return JOBS.reduce((t, re) => t.replace(re, ' '), s); };
+  const drift = sound => LEFT.test(bared(sound));
 
+  // What is quoted, without the notes beside it: a measurement of another wheel, or work done long ago, says nothing about which brakes this quote is for.
+  const PAST = /换过|去年|前年|上次|之前换|\b(last (year|time)|(years?|months?) ago|already (replaced|changed|did|done)|previously)\b/i, jobOf = s => { const all = s.split(/[;!?。；！？\n，]|[.,](?!\d)/), on = all.filter(c => !((/\d\s?(mm|毫米)|\d\/32/i.test(c) || PAST.test(c)) && !amounts(c).length && !FIRM.test(c))); return on.length ? on.join(' ; ') : s; };
   // null = not a quote for brakes. { front: true, false (rear, or front and rear) or null (not said), parts: 'both', 'pads', 'rotors' or 'brakes', amounts, told }.
   function read(q) {
     const s = M.plain(String(q || '')), [pads, rotors] = parts(s); if (!pads && !rotors && !BRAKES.test(s)) return null;
     const sums = amounts(q); if (!SHOP.test(s) && !(sums.length && !OWN.test(s)) || OWN.test(s) && !FIRM.test(s)) return null;
-    const front = REAR.test(s) ? false : FRONT.test(s) ? true : null; if (!pads && !rotors && !(front && sums.length)) return null;
+    const on = jobOf(s), front = REAR.test(on) ? false : FRONT.test(s) ? true : null; if (!pads && !rotors && !(front && sums.length)) return null;
     const job = pads && rotors ? 'both' : pads ? 'pads' : rotors ? 'rotors' : 'brakes', work = split(q); return { front, parts: job, amounts: sums, told: told(q, job), work };
   }
-  // The reader goes on about the quote that was just on the page ("they gave me the thickness but no reason for new rotors") and writes only what is new. true = these words
-  // carry no amount for the job, name nothing else to repair and say something about what the shop gave.
+  // Who quoted: a letter, a number, a well-known name or the kind of shop. null = not said. 'other' = said to be another one.
+  const WHO = [[/\b(another|other|different|second|third|next) (shop|place|dealer\w*|garage|mechanic|quote|estimate|store)\b|\b(shop|place|garage|quote|estimate) (two|three|2|3)\b|另外?(的)?一?(家|个|份|间)|第[二三]\s?(家|份|个)|别的店|换(了)?一家|[乙丙]店/i, () => 'other'], [/\b(?:shop|garage|dealer|place|quote) ([a-e]|\d)\b(?! ?(?:mm|%))/i, m => m[1].toLowerCase()], [/([A-Ea-e甲])\s?(?:店|家|厂)/, m => m[1].toLowerCase()],
+    [/\b(midas|firestone|pep ?boys|jiffy lube|meineke|monro|goodyear|walmart|costco|sears|les schwab|ntb|valvoline|mavis|just brakes|brakes plus|big o|discount tire|autozone)\b/i, m => m[1].toLowerCase().replace(/\s/g, '')], [/\bdealer(ship)?s?\b|4s店?/i, () => 'dealer'], [/\b(independent|local) (shop|garage|mechanic)\b|路边店|私人店/i, () => 'independent']];
+  const who = q => { for (const [re, f] of WHO) { const m = re.exec(q); if (m) return f(m); } return null; };
+  // The amounts that are neither the labor nor the parts of the same words.
+  const totals = (q, w = split(q)) => amounts(q).filter(a => !w || a.n !== w.labor && a.n !== w.parts);
+  // Two quotes in one question, each with a total of its own and told apart by the shop: the words of each, or null. What stands before the first one (the car) goes with both.
+  function quotes(q) {
+    const out = [], whole = x => { const p = parts(x), y = totals(x).length; return y === 1 && p[0] && p[1] && SHOP.test(x); }; let lead = '';
+    for (const c of String(q || '').match(/[^.;!?。；！？\n]+(?:[.](?=\d)[^.;!?。；！？\n]+)*[.;!?。；！？\n]*/g) || []) for (const x of c.split(/(?<=[,，]\s?)(?=[^,，]*(?:\bshop [a-e]\b|\banother\b|\bthe (?:other|second)\b|\bdealer|另|第二|[A-Ea-e乙]\s?店))/i)) {
+      const id = who(x), last = out.at(-1); if (id && totals(x).length && (!last || last.id !== id && last.sum)) out.push({ id, sum: true, text: x }); else if (last && whole(x) && whole(last.text) && !totals(x).some(a => totals(last.text).some(b => a.n === b.n))) out.push({ id, sum: true, text: x }); else if (!last && totals(x).length && SHOP.test(x)) out.push({ id: '', sum: true, text: x }); else if (last) last.text += x; else lead += x;
+    }
+    return out.length > 1 ? out.map(o => (lead.trim() + ' ' + o.text.trim()).trim()) : null;
+  }
+  // How words typed after "edit" stand to the quote that was on the page (was = read of it, d = its answers, its words): 'adds' = they only add to it; 'own' = a whole quote of
+  // its own, which takes nothing over; 'ask' = they bring an amount, a breakdown or a shop that does not go with it, and only the reader can say; null = something else.
   const ELSEWISE = /\b(tires?|tyres?|tread|engine|battery|alternator|coolant|radiator|transmission|wipers?|headlights?|start(s|ed|ing)?|leak\w*|suspension|struts?|shocks?|a\/?c)\b|胎|机油|电瓶|发动机|变速箱|雨刮|空调|打不着|启动|漏|减震/i;
-  const adds = (q, was) => { const s = M.plain(String(q || '')), w = split(q), t = told(q, was.parts), on = parts(s).some(Boolean) || /\breplac\w*|\bneed\w*|换/i.test(s) || s.length < 40; return !!s && !ELSEWISE.test(s) && (t.thick !== null || t.items !== null || on) && !(REAR.test(s) && !FRONT.test(s)) && !/\b(another|different|other|new|second) (quote|estimate|shop|car)\b|另(外)?(一)?(家|辆|张|个)|第二家|换(了)?一家/i.test(s) && (!amounts(q).length || !!w && w.labor !== null && w.parts !== null) && !OWN.test(s) && ITEM.some(k => t[k] !== null); };
+  function relate(more, was, d, words) {
+    const s = M.plain(String(more || '')), w = split(more), full = w && w.labor !== null && w.parts !== null, t = told(more, was.parts), sum = totals(more, w), names = parts(s).some(Boolean), kept = K.amount(d.n), a = who(more), b = who(words);
+    if (!s || REAR.test(jobOf(s)) && !FRONT.test(s) || OWN.test(s) && !FIRM.test(s)) return null;
+    if (sum.length && names || (a === 'other' || a && b && a !== b) && (sum.length || full) && names) return 'own';
+    const says = ITEM.some(k => t[k] !== null), on = t.thick !== null || t.items !== null || names || /\breplac\w*|\bneed\w*|换/i.test(s) || s.length < 40;
+    if (ELSEWISE.test(s) || !(says && on || sum.length && (SHOP.test(s) || s.length < 40))) return null;
+    if (a === 'other' || a && b && a !== b || sum.length && !(kept !== null && sum.some(x => x.n === kept)) && (kept !== null || d.split)) return 'ask';
+    if (full && kept !== null && (w.labor + w.parts > kept * 1.005 || w.labor + w.parts < kept * .8)) return 'ask';
+    if (full && was.work && was.work.labor !== null && was.work.parts !== null && (w.labor !== was.work.labor || w.parts !== was.work.parts)) return 'ask';
+    return 'adds';
+  }
   // A quote for brakes, on any wheel, told together with a sign that they may not hold.
-  const unsafe = q => { const s = M.plain(String(q || '')); return BRAKES.test(s.replace(PADS, '刹车')) && (SHOP.test(s) || !!amounts(q).length) && signs(q); };
+  const unsafe = (q, sound = q) => { const s = M.plain(String(q || '')); return BRAKES.test(s.replace(PADS, '刹车')) && (SHOP.test(s) || !!amounts(q).length) && signs(sound); };
 
   // --- the answers on the card. d = { n (as typed), cur, split, proof: null, 'yes', 'no' or 'unsure', has: { thick, why, items }, note: { thick, why } } ---
   const ITEM = ['thick', 'why', 'items'];
@@ -112,10 +154,10 @@
   }
   const join = (was, more) => was.trim().replace(/[，,、;；]$/, '') + (/[.!?。！？]$/.test(was.trim()) ? ' ' : /[\u4e00-\u9fff]/.test(more) ? '。' : '. ') + more.trim();
   // The answers given so far, carried over to the longer question. d = those answers, r = read(the longer one), t = told(what was added): only what it speaks of changes.
-  function carry(d, r, t) {
+  function carry(d, r, t, more = '') {
     const n = { ...start(r), n: d.n, cur: d.cur, split: d.split && r.amounts.length > 1, front: d.front === null ? r.front : d.front, to: d.to, has: { ...d.has }, note: { ...d.note }, proof: d.proof }; if (d.proof !== 'yes') n.has = { thick: false, why: false, items: false };
     for (const k of ITEM) if (t[k] !== null) { n.has[k] = t[k] !== false; if (k !== 'items') n.note[k] = t[k] || (t[k] === '' ? d.note[k] : ''); }
-    if (ITEM.some(k => t[k] !== null)) n.proof = ITEM.some(k => n.has[k]) ? 'yes' : 'no'; if (!d.n && !d.split) { const s = start(r); n.n = s.n; n.cur = s.cur || d.cur; n.split = s.split; } return n;
+    if (ITEM.some(k => t[k] !== null)) n.proof = ITEM.some(k => n.has[k]) ? 'yes' : 'no'; if (!d.n && !d.split) { const s = start(r); n.n = s.n; n.cur = s.cur || d.cur; n.split = s.split; } const sum = totals(more); if (sum.length === 1) { n.n = String(sum[0].n); n.cur = sum[0].cur || d.cur; n.split = false; } const w = split(more); if (w && w.labor !== null && w.parts !== null) r.work = w; return n;
   }
   const missing = d => ITEM.filter(k => !(d.proof === 'yes' && d.has[k]));
   const figure = n => Number.isInteger(n) ? n.toLocaleString('en-US') : n.toLocaleString('en-US', { minimumFractionDigits: 2 });
@@ -145,14 +187,14 @@
 
   const T = {
     zh: { quote: '报价', unknown: '未知', bad: '请只填数字', cur: '货币', curq: '是哪种钱？选一下。', nocar: '车型没写，或不在我们的资料里。复制后自己加上车型，店里好核对。', noyear: '年份没写。在上面的问题里补上，店里好核对。',
-      joined: '这句话已经接在刚才那份报价后面。', own: '这是另一份报价', many: n => `你写了 ${n} 个金额。哪一个是这次的总价？`, split: '都是分项，没写总价', where: '是前面的刹车吗？', front: '前面', rear: '后面，或前后都换',
+      joined: '这句话已经接在刚才那份报价后面。', own: '这是另一份报价', same: a => `这和刚才那份${a ? ' ' + a + ' ' : ''}报价是同一份吗？`, samet: '里面的金额、明细或店家和刚才的对不上。选好之前，不会生成发给店里的话。', yes2: '是同一份，更新它', no2: '是另一份，单独看', later: a => `把这句话接到刚才那份${a ? ' ' + a + ' ' : ''}报价后面`, two: n => `你写了 ${n} 份报价。先看哪一份？`, twot: '一次看一份，两家的金额和依据不会混在一起。', many: n => `你写了 ${n} 个金额。哪一个是这次的总价？`, split: '都是分项，没写总价', where: '是前面的刹车吗？', front: '前面', rear: '后面，或前后都换',
       say: { both: '单看总价还不能判断。先弄清楚为什么刹车片和刹车盘都要换。', pads: '单看总价还不能判断。先弄清楚刹车片还剩多厚。', rotors: '单看总价还不能判断。先弄清楚刹车盘为什么要换。', brakes: '单看总价还不能判断。先弄清楚要换哪些零件、为什么。' }, nosum: '还不知道报价。空着就是未知，不会当成 0。', whole: '店里该给的说法都有了，但这是店里说的，没有独立核实。不放心，就请另一家也写一张报价单。',
       q: { both: '店里提供了刹车片厚度，或换刹车盘的理由吗？', pads: '店里提供了刹车片厚度，或更换的理由吗？', rotors: '店里提供了刹车盘厚度，或更换的理由吗？', brakes: '店里提供了刹车片厚度，或更换的理由吗？' }, proof: { yes: '有，填一下', no: '没有，帮我问', unsure: '不确定' }, tick: '店里给了哪几样？点一下，内容可填可不填。',
       item: { thick: r => r === 'rotors' ? '前刹车盘厚度' : '前刹车片厚度', why: r => ({ pads: '换刹车片的理由', brakes: '换哪些零件和理由' })[r] || '换刹车盘的理由', items: () => '零件和人工明细' }, ph: { thick: '例如：2 mm', why: '例如：低于最小厚度' },
       have: '店里说过的', havet: '（店里的说法，没有核实）', gap: '还缺的依据', send: '发给店里的话', only: '只复制，不会自动发送。', to: { en: 'English', es: 'Español', zh: '中文' }, copy: '复制这段话', copied: '已复制', copyno: '无法自动复制，请选中文字复制。', danger: '刹不住、踏板发软、磨金属声或刹车灯亮？点这里', rec: '放进维修记录', more: '看报价的一般方法', thickq: '刹车片剩多厚该换',
       line: { sum: s => '店里报价：' + s, thick: '店里说的厚度', why: '店里说的更换理由', items: '店里给了零件和人工明细', none: '店里还没给：' } },
     en: { quote: 'Quote', unknown: 'Unknown', bad: 'Numbers only', cur: 'Currency', curq: 'Which currency is it? Please pick one.', nocar: 'No car given, or not one we know. Add it to the message yourself, so the shop can match it.', noyear: 'No year given. Add it to your question above, so the shop can match it.',
-      joined: 'Added to the quote you were looking at.', own: 'This is a different quote', many: n => `You gave ${n} amounts. Which one is the total for this job?`, split: 'These are separate items, no total', where: 'Is it for the front brakes?', front: 'Front', rear: 'Rear, or front and rear',
+      joined: 'Added to the quote you were looking at.', own: 'This is a different quote', same: a => `Is this the same quote as the ${a ? a + ' ' : ''}one before?`, samet: 'The amount, the breakdown or the shop does not match it. Until you choose, there is no message to send.', yes2: 'Same quote, update it', no2: 'Another quote, on its own', later: a => `Add this to the ${a ? a + ' ' : ''}quote before`, two: n => `You gave ${n} quotes. Which one first?`, twot: 'One at a time, so that the amounts and reasons of two shops do not mix.', many: n => `You gave ${n} amounts. Which one is the total for this job?`, split: 'These are separate items, no total', where: 'Is it for the front brakes?', front: 'Front', rear: 'Rear, or front and rear',
       say: { both: 'The total alone cannot tell you. First find out why both the pads and the rotors need replacing.', pads: 'The total alone cannot tell you. First find out how thick the pads still are.', rotors: 'The total alone cannot tell you. First find out why the rotors need replacing.', brakes: 'The total alone cannot tell you. First find out which parts need replacing, and why.' }, nosum: 'The price is not known yet. Empty means unknown, never zero.', whole: 'The shop has given its reasons for everything. They are the shop\'s words and nobody else has checked them. If you are not sure, get a written estimate from a second shop.',
       q: { both: 'Did the shop give you the pad thickness, or a reason to replace the rotors?', pads: 'Did the shop give you the pad thickness, or a reason to replace them?', rotors: 'Did the shop give you the rotor thickness, or a reason to replace them?', brakes: 'Did the shop give you the pad thickness, or a reason for the work?' }, proof: { yes: 'Yes, add it', no: 'No, help me ask', unsure: 'Not sure' }, tick: 'What did the shop give you? Tap each one. The details are optional.',
       item: { thick: r => r === 'rotors' ? 'Front rotor thickness' : 'Front pad thickness', why: r => ({ pads: 'Reason to replace the pads', brakes: 'Which parts, and why' })[r] || 'Reason to replace the rotors', items: () => 'Parts and labor listed' }, ph: { thick: 'For example: 2 mm', why: 'For example: below minimum thickness' },
@@ -169,6 +211,10 @@
   function draw(c) {
     const { el, r, d, lang } = c, t = T[lang], zh = lang === 'zh', name = [c.car.year, c.car.name].filter(Boolean).join(' '), box = el('section', { className: 'step-card full qt', tabIndex: -1 });
     const btn = (text, k, fn, on, cls) => { const b = el('button', { type: 'button', textContent: text, className: cls || '', onclick: fn }); b.dataset.k = k; if (on !== undefined) b.setAttribute('aria-pressed', !!on); return b; }, set = (k, f) => () => { f(); c.again(k); };
+    // Which quote is it? Nothing else stands on the card until that is settled.
+    if (c.two) { box.append(el('p', { className: 'head', textContent: t.two(c.two.length) }), el('div', { className: 'chips dc-chips', role: 'group' }, ...c.two.map((x, i) => btn(x.label, 'q-two' + i, x.go))), el('p', { className: 'soft', textContent: t.twot })); return box; }
+    if (c.ask) { box.append(el('p', { className: 'head', textContent: t.same(c.ask.sum) }), el('p', { className: 'soft', textContent: t.samet }), el('div', { className: 'chips dc-chips', role: 'group' }, btn(t.yes2, 'q-same', c.ask.yes), btn(t.no2, 'q-own', c.ask.no))); return box; }
+    if (c.later) box.append(el('p', { className: 'soft' }, btn(t.later(c.later.sum), 'q-later', c.later.go, undefined, 'text')));
     if (c.own) box.append(el('p', { className: 'soft' }, t.joined + ' ', btn(t.own, 'q-own', c.own, undefined, 'text')));
     if (d.front !== true) { box.append(el('p', { className: 'head', textContent: t.where }), el('div', { className: 'chips dc-chips', role: 'group' }, btn(t.front, 'q-front', () => { d.front = true; c.again('q-yes'); }), btn(t.rear, 'q-rear', set('q-rear', () => { d.front = false; })))); return box; }
     const text = el('p', { className: 'qt-text' }), say = el('span', { className: 'soft', role: 'status' }), verdict = el('p', {}), fresh = () => { text.textContent = message(d.to, r, d, c.car); text.lang = d.to; say.textContent = ''; verdict.textContent = d.proof === 'yes' && !missing(d).length ? t.whole : !money(d, r) && !r.amounts.length ? t.nosum + (zh ? '' : ' ') + t.say[r.parts] : t.say[r.parts]; };
@@ -195,6 +241,6 @@
     }
     fresh(); return box;
   }
-  const api = { read, amounts, told, measures, split, adds, join, carry, drift, signs, unsafe, start, missing, money, message, lines, draw, T, ITEM, JOB };
+  const api = { read, amounts, told, measures, split, who, quotes, relate, join, carry, drift, bared, signs, unsafe, start, missing, money, message, lines, draw, T, ITEM, JOB };
   if (node) module.exports = api; else if (M && N && K) root.AtlasQuote = api;
 })(typeof self !== 'undefined' ? self : this);
