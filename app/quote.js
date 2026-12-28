@@ -16,8 +16,8 @@
 
   // --- the amounts ---
   const NUM = '(\\d{1,3}(?:,\\d{3})+(?:\\.\\d{1,2})?|\\d+(?:\\.\\d{1,2})?)', UNIT = '(?!\\s*(?:mm|cm|毫米|厘米|miles?|mi\\b|k?m\\b|英里|公里|年|月|天|号|款|%|percent|psi|years?|months?|weeks?|days?|hours?|小时|个|片|pads?|rotors?|/\\s?\\d))';
-  const CUR = [[/^(c|ca|cad)\s?\$?$|加元|加币/i, 'C$'], [/^(a|au|aud)\s?\$?$|澳元/i, 'A$'], [/€|eur/i, '€'], [/£|gbp/i, '£'], [/[¥￥]|rmb|人民币/i, '¥'], [/\$|usd|dollars?|bucks|美元|美金|美刀|刀/i, '$']], curOf = s => { const x = s && CUR.find(([re]) => re.test(s.trim())); return x ? x[1] : null; };
-  const SIGN = '((?:us|ca?|au?)?\\$|[€£¥￥])', WORD = '(us dollars?|dollars?|bucks|usd|cad|aud|eur|gbp|rmb|美元|美金|美刀|刀|加元|加币|澳元|人民币|块钱?|元)';
+  const CUR = [[/mx/i, 'MX$'], [/^(c|ca|cad)\s?\$?$|加元|加币/i, 'C$'], [/^(a|au|aud)\s?\$?$|澳元/i, 'A$'], [/€|eur/i, '€'], [/£|gbp/i, '£'], [/[¥￥]|rmb|人民币/i, '¥'], [/\$|usd|dollars?|bucks|美元|美金|美刀|刀/i, '$']], curOf = s => { const x = s && CUR.find(([re]) => re.test(s.trim())); return x ? x[1] : null; };
+  const SIGN = '((?:us|ca?|au?)?\\$|[€£¥￥])', WORD = '(us dollars?|dollars?|bucks|usd|cad|aud|eur|gbp|rmb|美元|美金|美刀|刀|加元|加币|澳元|人民币|块钱?|元|mxn|pesos)';
   const TO = '(?:\\s?(?:-|–|—|~|to|到|至)\\s?(?:' + SIGN + ')?\\s?' + NUM + ')?';
   // [pattern, where the sign stands, the number, a second number of a range]
   const FORMS = [[new RegExp('(?<![a-z])' + SIGN + '\\s?' + NUM + '(k\\b)?' + TO, 'gi'), 1, 2, 3, 5], [new RegExp('(?<![\\d$€£¥￥a-z-])(?<!\\d[.,])' + NUM + '(k)?' + TO.replace(SIGN, '(x{0})') + '\\s?' + WORD, 'gi'), 5, 1, 2, 4],
@@ -165,7 +165,7 @@
   const money = (d, r) => { const n = K.amount(d.n); return d.split ? r.amounts.map(a => (a.cur || d.cur || '') + figure(a.n)).join(' + ') : n === null ? '' : (d.cur || '') + figure(n); };
 
   // "labor $300, parts $650", as the reader gave them.
-  const works = (lang, r, d) => { if (!r.work || r.work.labor === null || r.work.parts === null) return ''; const m = n => (d.cur || '') + figure(n); return lang === 'zh' ? `人工 ${m(r.work.labor)}，零件 ${m(r.work.parts)}` : `labor ${m(r.work.labor)}, parts ${m(r.work.parts)}`; };
+  const works = (lang, r, d) => { if (!r.work || r.work.labor === null || r.work.parts === null) return ''; const m = n => (d.cur || '') + figure(n); return lang === 'zh' ? `人工 ${m(r.work.labor)}，零件 ${m(r.work.parts)}` : lang === 'es' ? `mano de obra ${m(r.work.labor)}, piezas ${m(r.work.parts)}` : `labor ${m(r.work.labor)}, parts ${m(r.work.parts)}`; };
 
   // What is asked for, for each kind of job. [share the thickness, explain why, the same alone as a question]
   const ASK = {
@@ -220,8 +220,8 @@
     const text = el('p', { className: 'qt-text' }), say = el('span', { className: 'soft', role: 'status' }), verdict = el('p', {}), fresh = () => { text.textContent = message(d.to, r, d, c.car); text.lang = d.to; say.textContent = ''; verdict.textContent = d.proof === 'yes' && !missing(d).length ? t.whole : !money(d, r) && !r.amounts.length ? t.nosum + (zh ? '' : ' ') + t.say[r.parts] : t.say[r.parts]; };
     const err = el('span', { className: 'dc-err', role: 'alert' }), sum = el('input', { type: 'text', inputMode: 'decimal', maxLength: 12, autocomplete: 'off', placeholder: t.unknown, value: d.split ? '' : d.n, ariaLabel: t.quote }), check = () => { const bad = !!sum.value.trim() && K.amount(sum.value) === null; err.textContent = bad ? t.bad : ''; sum.setAttribute('aria-invalid', bad); };
     sum.dataset.k = 'q-sum'; const picks = []; sum.oninput = () => { d.n = sum.value; if (d.split) { d.split = false; return c.again('q-sum'); } check(); fresh(); for (const [b, n] of picks) b.setAttribute('aria-pressed', K.amount(d.n) === n); }; check();
-    const cur = el('select', { ariaLabel: t.cur, onchange: () => { d.cur = cur.value || null; c.again('q-cur'); } }, ...(d.cur ? [] : [new Option('?', '')]), ...['$', 'C$', 'A$', '€', '£', '¥'].map(x => new Option(x, x))); cur.value = d.cur || ''; cur.dataset.k = 'q-cur';
-    box.append(el('p', { className: 'head' }, [name, JOB[lang][r.parts].replace(/^./, x => x.toUpperCase())].filter(Boolean).join(' · ')),
+    const cur = el('select', { ariaLabel: t.cur, onchange: () => { d.cur = cur.value || null; c.again('q-cur'); } }, ...(d.cur ? [] : [new Option('?', '')]), ...['$', 'C$', 'A$', '€', '£', '¥', ...(lang === 'es' || d.cur === 'MX$' ? ['MX$'] : [])].map(x => new Option(x, x))); cur.value = d.cur || ''; cur.dataset.k = 'q-cur';
+    box.append(el('p', { className: 'head' }, [name, (lang === 'es' ? JOB.es[r.parts].replace(/\bl[ao]s /g, '') : JOB[lang][r.parts]).replace(/^./, x => x.toUpperCase())].filter(Boolean).join(' · ')),
       el('div', { className: 'qt-sum' }, el('label', {}, el('b', { textContent: t.quote }), el('span', { className: 'dc-money' }, cur, sum)), err, d.split ? el('span', { textContent: money(d, r) }) : null));
     if (r.amounts.length > 1 && !total(r)) box.append(el('p', { textContent: t.many(r.amounts.length) }), el('div', { className: 'chips dc-chips', role: 'group' }, ...r.amounts.map((a, i) => { const b = btn((a.cur || '') + figure(a.n), 'q-n' + i, set('q-n' + i, () => { d.n = String(a.n); d.cur = a.cur || d.cur; d.split = false; }), !d.split && K.amount(d.n) === a.n); picks.push([b, a.n]); return b; }), btn(t.split, 'q-split', set('q-split', () => { d.split = true; d.n = ''; }), d.split)));
     if (!d.cur && (d.n || d.split)) box.append(el('p', { className: 'soft', textContent: t.curq }));
@@ -237,7 +237,7 @@
       box.append(...[d.proof === 'yes' && gap.length < 3 ? part(t.have + t.havet, told1, 'have') : null, gap.length ? part(t.gap, el('ul', {}, ...kinds.filter(([k]) => gap.includes(k)).map(x => el('li', { textContent: x[1] }))), 'gap') : null].filter(Boolean),
         el('p', { className: 'head', textContent: t.send }), el('div', { className: 'chips dc-chips', role: 'group' }, ...['en', 'es', 'zh'].map(k => { const b = btn(t.to[k], 'q-to-' + k, set('q-to-' + k, () => { d.to = k; }), d.to === k); b.lang = k; return b; })), el('div', { className: 'ans' }, text),
         el('div', { className: 'chips' }, btn(t.copy, 'q-copy', () => { const no = () => { say.textContent = t.copyno; }; try { navigator.clipboard.writeText(text.textContent).then(() => { say.textContent = t.copied; }, no); } catch (x) { no(); } }, undefined, 'go'), say), el('p', { className: 'soft', textContent: t.only }),
-        el('div', { className: 'chips' }, btn(t.rec, 'q-rec', c.record), r.parts === 'rotors' ? null : btn(t.thickq, 'q-thick', c.open, undefined, 'text')));
+        el('div', { className: 'chips' }, c.record ? btn(t.rec, 'q-rec', c.record) : null, r.parts === 'rotors' || !c.open ? null : btn(t.thickq, 'q-thick', c.open, undefined, 'text')));
     }
     fresh(); return box;
   }
