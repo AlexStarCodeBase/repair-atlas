@@ -50,7 +50,7 @@
 
   // No water, for manuals whose causes do not follow the list above: the checks are written out one by one.
   const dry = (start, nodes) => ({ start, seen: ['group', '不出水的位置', 'No water here'], nodes });
-  const look = (part, pic, why, zh, en, to) => ({ kind: 'ask', part, pic, why, zh, en, to }), attempt = (part, pic, why, zh, en, next, list, still = STILL) => ({ kind: 'do', part, pic, why, list, zh, en, to: [[...WORKS, 'solved'], [...still, ...[].concat(next)]] });
+  const look = (part, pic, why, zh, en, to, said) => ({ kind: 'ask', part, pic, why, zh, en, to, ...(said ? { said } : {}) }), attempt = (part, pic, why, zh, en, next, list, still = STILL) => ({ kind: 'do', part, pic, why, list, zh, en, to: [[...WORKS, 'solved'], [...still, ...[].concat(next)]] });
   const SPLASH = ['不装手柄，下面放一个杯子。手柄还装着，就等 1–2 分钟再慢慢取下，水很烫。', 'Leave the portafilter off and put a cup underneath. If it is still on, wait 1–2 minutes and ease it off. The water is very hot.'];
   const bare = (none, run = ['按咖啡键', 'press the coffee button'], why = 'noflow.grind') => look('group', 'flush', [].concat(why, 'noflow.vent'), freed(run).zh, freed(run).en,
     [['yes', '正常', 'Yes, normally', 'coffee', ['咖啡粉太细，或压得太紧', 'coffee ground too fine or pressed too hard']], ['no', '很少或没有', 'Little or none', none], [...DUNNO, none]]);
@@ -446,9 +446,14 @@
   const RUN = ['像做咖啡那样放水', 'run water as if making coffee'];
   // Problems that people describe with the same words, and whose causes the check named first goes through anyway.
   const SORTS = { noflow: ['airlock', 'steam', 'sensor'] };
+  // "Steam still works" and "hot water is fine" are half the answer to "where is there no water?". A no in the same few words (no steam, steam is weak) is not.
+  const FINE = '(?:works?|working|fine|ok(?:ay)?|good|great|normal(?:ly)?|strong|comes? out|coming out|flows?)', works = (en, zh) => q => [...q.matchAll(new RegExp('[^.,;!?，。；！？]{0,12}(?:\\b(?:' + en + ')\\b[^.,;!?]{0,24}?\\b' + FINE + '\\b|(?:' + zh + ')[^，。；,.]{0,6}?(?:正常|能用|可以用|好的|没问题|没事|有力|出得来|能出|还有))', 'g'))].some(m => !/\b(?:no|not|never|nothing|neither|without|barely|hardly|weak|poor|nor|if|when|until|before|used to)\b|n't|不|没(?!问题|事)|弱|很小|如果|以前/.test(m[0]));
+  const STEAMOK = works('steam(?: wand| function| side)?|steamer|frother|milk wand', '蒸汽棒?|奶泡'), WATEROK = works('hot water(?: tap| spout| outlet| button| wand)?', '热水(?:口|棒|键)?'), HAS = /\b(?:still|only|just) (?:get|gets|have|has|got|makes?|gives?|produces?)(?: \w+)? steam\b|\b(?:can|does|will|it) still steams?\b|(?:还|仍|只)(?:能|可以|会|是)?(?:有|出|打|喷)(?:出)?(?:蒸汽|奶泡)/;
+  const GROUPSAY = (zh, en, wand) => ({ zh: [zh + '，只有冲咖啡的地方不出水，对吗？', '冲咖啡的地方叫冲煮头，就是装手柄的位置。凭记忆回答就行。'], en: [en + ', and only the brewing side gives no water. Is that right?', 'The brewing side is the group head, where the portafilter goes. Answering from memory is fine.'],
+    to: { group: ['对，只有那里不出水', 'Yes, only there'], wand, both: ['不对，两处都不出', 'No, nothing at either'] } });
   const COMMON = { noflow: { manual: 'BES450', ...dry('where', {
     where: look('group', 'flush', ['noflow.split'], ['哪里没有水？', '先看冲煮头（装手柄的地方），再看热水口或蒸汽棒。凭记忆回答就行。'], ['Where is there no water?', 'Think of the group head, where the portafilter goes, and then the hot water outlet or steam wand. Answering from memory is fine.'],
-      [['group', '只有冲煮头不出水', 'Only at the group head', 'bare', ['冲煮头这一侧的水路堵了，或咖啡粉太细', 'a blockage on the group head side, or coffee ground too fine']], ['wand', '只有蒸汽棒不出', 'Only at the steam wand', 'goto:steam'], ['both', '两处都不出', 'At both', 'tank', ['水箱没装好，或水泵里有空气', 'a badly seated tank, or air in the pump']], ['unsure', '说不清', 'Not sure', 'tank']]),
+      [['group', '只有冲煮头不出水', 'Only at the group head', 'bare', ['冲煮头这一侧的水路堵了，或咖啡粉太细', 'a blockage on the group head side, or coffee ground too fine']], ['wand', '只有蒸汽棒不出', 'Only at the steam wand', 'goto:steam'], ['both', '两处都不出', 'At both', 'tank', ['水箱没装好，或水泵里有空气', 'a badly seated tank, or air in the pump']], ['unsure', '说不清', 'Not sure', 'tank']], [{ when: q => STEAMOK(q) || HAS.test(q), ...GROUPSAY('蒸汽正常', 'Steam works', ['不对，是蒸汽棒不出', 'No, it is the steam wand']) }, { when: WATEROK, ...GROUPSAY('热水正常', 'Hot water works', ['不对，是蒸汽棒不出', 'No, it is the steam wand']) }]),
     tank: look('tank', 'seat', ['noflow.tank'], ['水箱里有水，而且装到底了吗？', '用力按一下，水箱和机身之间没有缝才算到底。'], ['Is there water in the tank, and is it pushed all the way in?', 'Press it firmly. There should be no gap between the tank and the machine.'], [[...YES, 'air'], [...NO, 'fill'], [...DUNNO, 'fill']]),
     fill: attempt('tank', 'tank', ['noflow.tank'], [`把水箱加满，装到底，再${RUN[0]}。`, '带滤芯的，先取下滤芯试一次。下面放一个杯子，水很烫。'], [`Fill the tank, push it all the way in, then ${RUN[1]}.`, 'If it has a filter, try once without it. Put a cup underneath. The water is very hot.'], 'air'),
     air: { kind: 'do', part: 'wand', pic: 'knob', why: ['noflow.airlock'], zh: ['打开热水口或蒸汽棒，放到水流稳定，关上，再看冲煮头出不出水。', '先在下面放一个杯子。水和蒸汽很烫，手和脸离开出口。'], en: ['Open the hot water outlet or steam wand until the water runs steadily, close it, then check the group head.', 'Put a cup underneath first. Water and steam burn, so keep your hands and face away.'],
@@ -480,6 +485,13 @@
     for (const [id, a, again] of trail || []) { const o = id === at && f.nodes[id] && answer(f.nodes[id], a); if (!o) break; good.push([id, a, ...(again ? [again] : [])]); at = o[3]; }
     return { at, trail: good };
   }
+  // What the question itself already says about the first thing a check asks. It is taken over as an answer the reader can see and change, never as a hidden one, and only where the
+  // words can mean nothing else: "flashing" beside "steady", or "if it flashes", is asked as usual. What comes after it, such as other signs of danger, is always asked.
+  const STEADY = /一直亮|常亮|长亮|稳定亮|亮着不灭|\b(solid|steady|steadily|constant(ly)?)\b|\b(stays?|stayed|staying|always|constantly) (on|lit)\b/, NOFLASH = /(不|没有?|未)(在|会|再)?闪(烁)?|\b(not|isn ?'?t|doesn ?'?t|never|no|without|rather than|instead of) (a |any )?(flash|blink)\w*/g, FLASH = /闪|\b(flash|blink)(es|ing|ed)?\b/, MAYBE = /(如果|要是|万一|会不会|什么时候|之前|刚才|昨天)[^，。,.?？]{0,12}闪|\b(if|when|whenever|unless|until|before|was|were|had|used to|starts?|started|stopped|sometimes|occasionally)\b[^.?!,]{0,40}\b(flash|blink)|\b(flashed|blinked)\b/;
+  const HEARD = { mil: { light: q => { const no = NOFLASH.test(q); NOFLASH.lastIndex = 0; const s = q.replace(NOFLASH, ' '), on = STEADY.test(s) || no, blink = FLASH.test(s); return MAYBE.test(s) || on === blink ? null : on ? 'steady' : 'flash'; } } };
+  const heard = (f, id, q) => { const g = f && HEARD[id] && HEARD[id][f.start], a = g && (q || '').trim() && g(q.toLowerCase().replace(/[\u2018\u2019]/g, "'")); return a && f.nodes[f.start].to.some(o => o[0] === a) ? [[f.start, a]] : []; };
+  // The same question put as one to confirm, when the reader has already said half of it. Only the words change: the answers keep their names and lead where they always led.
+  const asSaid = (n, q) => { const x = n.said && q && n.said.find(x => x.when(q.toLowerCase().replace(/[\u2018\u2019]/g, "'"))); return x ? { ...n, zh: x.zh, en: x.en, to: n.to.map(o => x.to[o[0]] ? [o[0], ...x.to[o[0]], ...o.slice(3)] : o) } : n; };
   // The same thing asked in other words in two checks: what was answered in the first, and what that is called in the second.
   const SAME = { 'noheat.water=yes': 'lukewarm.water=hot', 'lukewarm.water=cold': 'noheat.water=no', 'noheat.wait=no': 'lukewarm.ready=no', 'slow.bare=no': 'noflow.bare=no', 'mil.red=oil': 'oillight.which=red' };
   // of = the check of this model with a given id. Answers from earlier checks (past = [{ id, trail }]) that this one would ask for again are filled in, marked true. Only an answer that goes on
@@ -529,6 +541,6 @@
     const zh = out.maybe && walk(f, trail).trail.map(([id, a]) => answer(f.nodes[id], a)[4]).filter(m => m && m[L] === out.maybe).pop(); out.open = !zh || /^(还(不|没|分)|没(排除|有存下|发现))/.test(zh[0]); return out;
   }
   Object.values(COMMON).forEach(f => Object.values(f.nodes).forEach(n => own(n, f.manual)));
-  const api = { FLOWS, COMMON, SORTS, own, SKIP, answer, canSkip, undone, regain, add, flowOf, whyOf, sourcesOf, walk, fill, unsolved, facts, LOOKED };
+  const api = { FLOWS, COMMON, SORTS, own, SKIP, answer, canSkip, undone, regain, add, flowOf, whyOf, sourcesOf, walk, heard, asSaid, fill, unsolved, facts, LOOKED };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasFlows = api;
 })(typeof self !== 'undefined' ? self : this);

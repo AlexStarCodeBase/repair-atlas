@@ -120,9 +120,9 @@
   const totals = (q, w = split(q)) => amounts(q).filter(a => !w || a.n !== w.labor && a.n !== w.parts);
   // Two quotes in one question, each with a total of its own and told apart by the shop: the words of each, or null. What stands before the first one (the car) goes with both.
   function quotes(q) {
-    const out = []; let lead = '';
+    const out = [], whole = x => { const p = parts(x), y = totals(x).length; return y === 1 && p[0] && p[1] && SHOP.test(x); }; let lead = '';
     for (const c of String(q || '').match(/[^.;!?。；！？\n]+(?:[.](?=\d)[^.;!?。；！？\n]+)*[.;!?。；！？\n]*/g) || []) for (const x of c.split(/(?<=[,，]\s?)(?=[^,，]*(?:\bshop [a-e]\b|\banother\b|\bthe (?:other|second)\b|\bdealer|另|第二|[A-Ea-e乙]\s?店))/i)) {
-      const id = who(x), last = out.at(-1); if (id && totals(x).length && (!last || last.id !== id && last.sum)) out.push({ id, sum: true, text: x }); else if (!last && totals(x).length && SHOP.test(x)) out.push({ id: '', sum: true, text: x }); else if (last) last.text += x; else lead += x;
+      const id = who(x), last = out.at(-1); if (id && totals(x).length && (!last || last.id !== id && last.sum)) out.push({ id, sum: true, text: x }); else if (last && whole(x) && whole(last.text) && !totals(x).some(a => totals(last.text).some(b => a.n === b.n))) out.push({ id, sum: true, text: x }); else if (!last && totals(x).length && SHOP.test(x)) out.push({ id: '', sum: true, text: x }); else if (last) last.text += x; else lead += x;
     }
     return out.length > 1 ? out.map(o => (lead.trim() + ' ' + o.text.trim()).trim()) : null;
   }
