@@ -1026,9 +1026,9 @@
   // back beside the title and the words a little smaller, then the question above the notes about it. If that is still not enough let the buttons follow the words, so an answer never covers the question it belongs to.
   function fitStep() {
     const o = $('out'), bar = o.querySelector('.act'), head = o.querySelector('.head'); o.classList.remove('tight', 'snug', 'close'); if (!bar || !head || st.step || st.trail.length && !byWords() || $('scroll').scrollTop) return;
-    const hides = () => head.getBoundingClientRect().bottom > bar.getBoundingClientRect().top;
-    for (const c of ['tight', 'snug', 'close']) if (hides()) o.classList.add(c);
-    if (hides()) bar.classList.add('late');
+    const hides = e => e.getBoundingClientRect().bottom > bar.getBoundingClientRect().top, last = o.querySelector('.step-card .goalt') || head;
+    for (const c of ['tight', 'snug', 'close']) if (hides(last)) o.classList.add(c);
+    if (hides(head)) bar.classList.add('late');
   }
   let failed = false, aimed = '';
 
