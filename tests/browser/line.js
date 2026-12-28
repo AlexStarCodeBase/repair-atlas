@@ -65,7 +65,7 @@ const SIZES = [[1280, 720], [1440, 900], [1024, 700]];
 
   // Pictures of the full way with the drawing on, for somebody to look at.
   if (OUT) for (const [lang, size, way] of [['zh', [1280, 720], 'full'], ['en', [1280, 720], 'full'], ['zh', [1440, 900], 'wipe'], ['zh', [1280, 720], 'tank'], ['zh', [1280, 720], 'coffee'], ['zh', [1280, 720], 'seat']]) {
-    const g = await start(lang, size, { draw: 1 }); g.setDefaultTimeout(60000); let i = 0; const shot = async () => { await g.waitForFunction(() => window.AtlasLineView.idle(), null, { timeout: 60000 }).catch(() => ok(false, 'the drawing comes to rest ' + lang + ' ' + way + ' ' + i)); await g.screenshot({ path: path.join(OUT, [lang, size[0], way, String(i++).padStart(2, '0')].join('-') + '.jpg'), type: 'jpeg', quality: 72 }); };
+    const g = await start(lang, size, { draw: 1 }); g.setDefaultTimeout(60000); let i = 0; const shot = async () => { await g.waitForFunction(() => window.AtlasLineView.idle(), null, { timeout: 60000 }).catch(() => ok(false, 'the drawing comes to rest ' + lang + ' ' + way + ' ' + i)); await g.screenshot({ path: path.join(OUT, [lang, size[0], way, String(i++).padStart(2, '0')].join('-') + '.jpg'), type: 'jpeg', quality: 55 }); };
     try { await g.waitForSelector('.ln-card .ln-h'); await shot(); for (const s of WAYS[lang][way]) { if (!await press(g, s, 'picture')) break; await look(g, 'drawn ' + lang + ' ' + way); await shot(); } ok(!g.errs.length, 'drawn ' + way + ' has no page error', g.errs); } catch (e) { ok(false, 'drawn ' + lang + ' ' + way, e.message); } await g.context().close();
   }
   await browser.close(); server.close(); console.log(checks + ' checks, ' + failed.length + ' failed'); process.exit(failed.length ? 1 : 0);
