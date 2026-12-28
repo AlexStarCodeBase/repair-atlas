@@ -135,7 +135,7 @@
   };
   // How far the drawing is taken apart to begin with: enough to see and label the inner parts.
   const EX = 60;
-  const fresh = () => ({ step: 0, trail: [], notes: [], draft: '', skipped: [], passed: [], outcome: null, past: [], rest: [], sort: '' });
+  const fresh = () => ({ line: null, step: 0, trail: [], notes: [], draft: '', skipped: [], passed: [], outcome: null, past: [], rest: [], sort: '' });
   let st = { cat: 'coffee', lang: 'en', brand: '', model: '', part: null, q: '', view: 'list', hits: [], id: null, step: 0, trail: [], spot: null, notes: [], draft: '', skipped: [], passed: [], outcome: null, past: [], rest: [], car: null, ex: EX, xray: false }, scene3 = null, ctl = null, run = 0, specOpen = false;
   // Web answers need Claude. Elsewhere the button is a plain search link.
   const WEB = !/[?&]web=off\b/.test(location.search), canAsk = () => WEB && !!(window.claude && window.claude.use);
@@ -603,6 +603,7 @@
     const n0 = f.nodes[w.at], n = F.asSaid(n0, st.q), d = n[st.lang], g = t('guide'), S = A().S, why = F.whyOf(f, w.at), list = n.list && KB().find(e => e.id === n.list);
     const HALT = { stop: 'wet', trip: 'trip', tow: 'tow', gas: 'fuel', fire: 'fire', danger: null };
     const pick = b => pickTo([b[0], b[1], b[2], there(b[3]), b[4]]), pickTo = a => a[3] in HALT && !f.nodes[a[3]] ? () => { if (take()) showStop(); else { st.trail = [...st.trail, [w.at, a[0]]]; halt(st.cat, HALT[a[3]]); if (a[3] === 'tow' && a[4]) st.because = { zh: a[4][0], en: a[4][1], src: [...new Set(why.map(x => x.src))].map(k => S[k]).filter(Boolean) }; showStop(); } } : a[3].startsWith('goto:') ? () => follow(a[3].slice(5), [...st.trail, [w.at, a[0]]]) : go(() => { keepView(st.trail.length + 1); st.trail = [...st.trail, [w.at, a[0]]]; if (['solved', 'hand'].includes(a[3])) st.view = a[3]; else known(); });
+    lineDo = a => pick(F.answer(n, a))();
     const goal = n.kind === 'do' && L.look(st.cat, seen(st.cat, st.id), true), out = away(), at = aimOf(n.part, n.list === 'jump'), shots = window.AtlasPairs.of(n0, st.id);
     const own = byWords() && f.nodes[st.trail[0][0]], heard = own && el('p', { className: 'heard' }, t('x').heard + (st.lang === 'zh' ? '：' : ': '), el('b', { textContent: F.answer(own, st.trail[0][1])[1 + li()] }), ' ', btn(t('x').unheard, go(() => { st.trail = []; }), 'text'));
     o.append(...[heard || null, el('div', { className: 'step-card', tabIndex: -1 }, shots ? null : show(X.draw(n0.pic, n0.zh[0], mod()), '', goal ? shot(st.cat, st.id, true) : null, t('done')),
@@ -850,7 +851,7 @@
     const back = btn(w.back, leave, 'text'), qc = checkOf(); back.id = 'back'; back.prepend(svg('M10 3L5 8l5 5', 16));
     return [el('div', { className: 'bar top' }, back, btn(w.smoke, () => { halt('car', null); showStop(); }, 'alarm')), el('p', { className: 'said' }, el('span', { className: 'soft', textContent: w.said }), el('q', { textContent: st.q.trim() }), ' ', btn(w.edit, () => leave(true), 'text')), el('h2', { className: 'big', textContent: w.title }),
       qc ? quoteCard(qc) : el('p', { textContent: w.other }), el('details', { className: 'all rest', open: !qc }, el('summary', { textContent: QT.T.es.more }), el('ol', {}, ...w.list.map((s, i) => el('li', {}, el('b', { textContent: i + 1 }), el('span', { textContent: s }))))),
-      el('div', { className: 'src' }, el('p', {}, el('b', { textContent: w.src + ': ' }), link(S.ftcrepair), ' · ', link(S.carspad), ' (' + w.chk + ' ' + A().CHECKED + ')'), legal())];
+      el('div', { className: 'src' }, el('p', {}, el('b', { textContent: w.src + ': ' }), link(S.ftcrepair), ...(qc && !qc.r.kind ? [' · ', link(S.carspad)] : []), ' (' + w.chk + ' ' + A().CHECKED + ')'), legal())];
   }
   // Offered among the cars; at the top, and in every section, when the browser itself is set to Spanish.
   const spoken = () => (navigator.languages || []).some(x => /^es\b/i.test(x)), offerEs = () => { if (!ES || !QT || st.part || !(st.cat === 'car' || spoken())) return null; const b = btn(ES.T.offer, () => { if (st.cat !== 'car') setCat('car'); st.es = true; $('q').value = st.q = ''; st.view = 'list'; draw(); $('q').focus({ preventScroll: true }); }, 'text'); b.lang = 'es'; b.dataset.k = 'es'; return el('p', { className: 'soft' }, b); };
@@ -906,6 +907,7 @@
         // On a computer the answers stay at the bottom of the panel. Start at the top, and move on only if they would cover the question.
         $('scroll').scrollTop = 0; fitStep(); const bar = $('out').querySelector('.act'); if (bar && s.getBoundingClientRect().bottom > bar.getBoundingClientRect().top) s.scrollIntoView({ block: 'start' }); };
       const stepBack = () => { let n = st.trail.length; while (n && st.trail[n - 1][2]) n--; go(() => { if (!n && st.past.length) { const p = st.past[st.past.length - 1]; resume(st.past.length - 1, F.flowOf(st.model, p.id, st.cat) ? -1 : undefined); return; } st.trail = st.trail.slice(0, Math.max(0, n - 1)); st.outcome = null; st.view = 'entry'; })(); if (guided()) backView(n); };
+      lineBack = stepBack;
       const undo = () => btn(t('guide').back, f ? stepBack : go(() => { mark(); st.outcome = null; st.view = 'entry'; }), 'text');
       if (st.view === 'solved') verify(o, f, go, undo);
       else if (st.view === 'hand') {
@@ -1024,9 +1026,22 @@
     const step = inStep(), was = document.body.classList.contains('step'); document.body.classList.toggle('step', step); $('ask').hidden = step || ['works', 'decide'].includes(st.view); $('out').setAttribute('aria-live', ['works', 'decide'].includes(st.view) ? 'off' : 'polite');
     if (step !== was) { $('scroll').scrollTop = 0; if (narrow.matches && step) scrollTo(0, 0); }
     if (step && !narrow.matches) { fitStep(); fitQuote(); }
+    guideLine();
     const aim = st.cat + showing() + step; if (scene3 && aim !== aimed) { aimed = aim; scene3.focus(showing()); }
     note(); if (!failed && scene3) scene3.sync();
     route();
+  }
+  // The guided line (line.js) takes over the window for a check that has the data for it, on a computer. The page underneath stays as it is and holds the answers:
+  // the line presses the same buttons, so dangers, records and the way back work in one place. ?line=off keeps the ordinary page.
+  const LN = window.AtlasLineData && window.AtlasLine && window.AtlasLineScene && window.AtlasLineView, noLine = window.noLine || /[?&]line=off\b/.test(location.search);
+  let lineDo = null, lineBack = null;
+  function guideLine() {
+    const host = $('line'), on = !!LN && !noLine && !narrow.matches && window.AtlasLine.has(st), was = document.body.classList.contains('line'); document.body.classList.toggle('line', on);
+    if (!on) { if (was) LN.close(host); return; }
+    const e = entry(), help = KB().find(x => x.id === (window.AtlasLineData.of(st.cat, st.model, st.id).send || {}).help), S = A().S, w = window.AtlasDecide && window.AtlasDecide.warrantyOf(st.cat, mod()), K = P().places && P().places.KEYS;
+    LN.draw({ st, li: li(), el, host, name: mod().full.replace(' ' + mod().code, ''), title: e[st.lang][0], ask: n => F.asSaid(n, st.q), answer: a => lineDo(a), back: () => lineBack(), leave: () => leave(), danger: () => { halt(st.cat, null); showStop(); }, lang: () => $('lang').onclick(), redraw: draw, report, record: () => record(), decide: openDecide, restart,
+      src: k => S[k], page: t('guide').page, why: k => F.whyOf(flow(), k), shots: n => window.AtlasPairs.of(n, st.id), shot: k => drawn(X.draw(k, ''), 'shot'), part: pn, key: k => K && K[k] && K[k][1 + li()], help: help ? { title: help[st.lang][0], steps: help[st.lang][2], src: help.src[0] } : null, phone: w && w.phone || null,
+      scene: { key: st.cat + '/' + st.model, THREE: window.THREE, build: x => P().build(x, mod()), inner: P().hidden.filter(x => x !== 'tank'), reduced: () => matchMedia('(prefers-reduced-motion: reduce)').matches } });
   }
   // Every model and every problem has its own address (route.js), so it can be sent to someone and the browser's Back button works.
   // Side pages, such as how it works, keep the address of the answer they were opened from. A warning is never an address of its own.
