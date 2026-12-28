@@ -54,5 +54,11 @@
   // Words that only this section uses.
   const OWN = /烘干机|干衣机|烘衣机|毛絮滤网|\b(?:clothes dryers?|tumble dryers?|lint (?:screen|trap|filter)|dryer vents?)\b/i;
   const api = { covers: ['coffee', 'car'], OWN, KB: [], PARTS, S, CHECKED: '2026-12-28', risk, unsure, calm, search };
+  // Supplies that the steps name, for "What to buy" (buy.js).
+  (root.AtlasBuys = root.AtlasBuys || []).push({ S: { b_drduct: ['GE Appliances: ducting for a dryer', S.drgduct[1]] }, items: {
+    ventpipe: { name: ['金属排气管', 'Metal vent duct'], say: ['烘干机排气用的金属管，4 英寸口径，硬管或半硬的都行。', 'Metal dryer vent duct, 4 inch, rigid or semi-rigid.'], find: '4 inch semi-rigid metal dryer vent duct', not: ['白色的塑料软管。转弯处会积毛絮，有的因此起过火。', 'White plastic hose. Lint builds up at its bends and has caused fires.'], src: ['b_drduct'], on: { dryer: /\breplace plastic or foil duct|\buse metal duct/i } },
+    lintbrush: { name: ['毛絮软刷', 'Lint screen brush'], say: ['刷洗毛絮滤网用的软毛刷，不会划破网面。', 'Soft bristle brush for washing a dryer lint screen, gentle on the mesh.'], find: 'soft brush dryer lint screen', on: { dryer: /\bsoft brush\b/i } },
+    drylevel: { name: ['水平尺', 'Bubble level'], say: ['放在烘干机顶上看平不平的小水平尺。', 'Small bubble level for leveling a dryer.'], find: 'small bubble level', on: { dryer: /\bput a level on top\b/i } }
+  } });
   if (node) module.exports = api; else root.DryerAtlas = api;
 })(typeof self !== 'undefined' ? self : this);
