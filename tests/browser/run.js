@@ -565,6 +565,15 @@ const GROUPS = {
     await at('washers/samfront/wadrain'); for (const [b, re] of [['Water is standing', /drain hose behind the washer/], ['No change', /Pull the plug first and let the water cool/], ['No change', /Does it run down/]]) { await say(b); t.ok(re.test(await text(g)), 'water left in: after "' + b + '"', (await text(g)).slice(0, 300)); } await say('No, it stays'); t.ok((await state(g)).id === 'wapipe' && /plumber/.test(await text(g)), 'a clogged drain in the house is not the washer', (await text(g)).slice(0, 300));
     await at('cars'); await find(g, 'the windshield washer does not spray'); t.ok((await state(g)).cat === 'car' && !/washing machine/i.test(await g.innerText('#out')), 'the washer of a windshield is about the car'); await close(t, g, 'wash');
   },
+  // The refrigerators: two checks, a day between the steps, and codes by maker.
+  async fridge(t) {
+    const g = await open({ flat: true, path: '#refrigerators' }), at = async c => { await g.goto(url + '?' + Math.random() + '#' + c); await g.waitForSelector('#out .pick button, #out .step-card'); }, say = b => g.locator('.step-card button, #out .chips button, .pickone button', { hasText: b }).first().click(), home = 'refrigerators/gefr/rfwarm';
+    t.ok((await state(g)).cat === 'fridge' && /Any refrigerator/.test(await g.innerText('#name')) && !await g.locator('.wk-open').count(), 'its address opens the section, without an empty "how it works"');
+    await at(home); for (const [b, re] of [['Light on, normal display', /37°F/], ['Still not cold', /air vents/], ['Still not cold', /door seal/], ['Still not cold', /Look around it/]]) { await say(b); t.ok(re.test(await text(g)), 'after "' + b + '"', (await text(g)).slice(0, 300)); }
+    await say('Still not cold'); const s = await text(g); t.ok((await state(g)).view === 'hand' && /GE Appliances service/.test(s) && !/probably/i.test(s), 'still warm: a record for the maker', s.slice(0, 300)); await at(home); await say('shows the shop mode'); t.ok(/1 to 2 minutes/.test(await text(g)), 'the shop mode of this maker', (await text(g)).slice(0, 300));
+    await at('refrigerators'); await find(g, 'the refrigerator is smoking'); t.ok(await stops(g) && /circuit breaker/.test(await text(g)), 'danger', (await text(g)).slice(0, 200));
+    await at('refrigerators'); await find(g, 'my kenmore refrigerator is not cold'); t.ok(/Kenmore/.test(await text(g)) && (await state(g)).model === '', 'another maker is not taken for one of these', (await text(g)).slice(0, 200)); await close(t, g, 'fridge');
+  },
   // The dryers: two checks, and electric and gas go different ways.
   async dryer(t) {
     const g = await open({ flat: true, path: '#dryers' }), at = async c => { await g.goto(url + '?' + Math.random() + '#' + c); await g.waitForSelector('#out .pick button, #out .step-card'); }, say = b => g.locator('.step-card button, #out .chips button, .pickone button', { hasText: b }).first().click(), home = 'dryers/lgdr/drheat';

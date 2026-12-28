@@ -1,6 +1,6 @@
 # Repair Atlas
 
-An interactive 3D repair guide for coffee machines, cars, 3D printers, e-bikes, robot vacuums, dishwashers, washing machines and dryers. Pick a model, click the part that is acting up, describe the problem in Chinese or English, and follow the checks one step at a time. Problems can also be found by picture, including car warning lights, and unusual words are explained beside the step. Every answer links its sources. On a computer, the drawing shows the main systems first and their parts as you zoom in, and any part or system can be shown alone. The page opens in English; the button at the top right switches to Chinese and remembers your choice.
+An interactive 3D repair guide for coffee machines, cars, 3D printers, e-bikes, robot vacuums, dishwashers, washing machines, dryers and refrigerators. Pick a model, click the part that is acting up, describe the problem in Chinese or English, and follow the checks one step at a time. Problems can also be found by picture, including car warning lights, and unusual words are explained beside the step. Every answer links its sources. On a computer, the drawing shows the main systems first and their parts as you zoom in, and any part or system can be shown alone. The page opens in English; the button at the top right switches to Chinese and remembers your choice.
 
 **[Open Repair Atlas](https://alexstarcodebase.github.io/repair-atlas/)**
 
@@ -16,6 +16,7 @@ An interactive 3D repair guide for coffee machines, cars, 3D printers, e-bikes, 
 - **Dishwashers:** Bosch (100, 300, 500 and 800 Series), Whirlpool, KitchenAid, GE, Samsung and LG, with six problems: water left at the bottom, dirty dishes, wet dishes, leaks, not starting and error codes. The steps follow each maker's own manuals and help pages
 - **Washing machines:** LG front load washers that stand by themselves, and one problem so far: shaking in the spin. The steps follow LG's own US pages
 - **Dryers:** separate dryers with a vent, electric and gas, from LG, Samsung, GE, Whirlpool, Maytag, Amana, Electrolux, Frigidaire and Speed Queen. Two guided checks (no heat, takes too long) and seven lists (stops early, will not start, noise, smells, codes, the vent, dryers without a vent). The steps follow each maker's own pages and manuals
+- **Refrigerators:** full size refrigerators from LG, Samsung, GE, Whirlpool, Maytag, KitchenAid and Frigidaire, of every door style. Two guided checks (not cold enough, no ice), each step looked at again a day later, and seven lists (no water, leaks, noises, frost, food that freezes, codes, minifridges and recalls). The steps follow each maker's own pages and manuals
 
 Answers for espresso and fully automatic machines also show **real repairs**: what happened to 378 home espresso machines taken to community repair events, including the ones that could not be fixed. The records rarely name a model, so they are shown by problem, as plain counts, and never as a brand ranking.
 

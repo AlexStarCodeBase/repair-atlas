@@ -332,7 +332,7 @@
   for (const m of [...M, ...ANY]) for (const e of m.kb) { const c = (CODES[m.fam] || {})[e.id]; if (c) { e.kw += '|' + (e.id === 'drcode' ? c : c.split('|').flatMap(x => /\+|^(?:shows|显示|代码) /.test(x) ? [x] : [x, x + ' error', 'error ' + x, x + ' code', 'code ' + x, x + ' error code', 'error code ' + x, 'shows ' + x, 'dryer shows ' + x, '代码 ' + x, '错误 ' + x, '显示 ' + x, '报错 ' + x]).join('|')); e.keys = e.kw.split('|'); } }
   // The guide of a sister brand stands behind this one, so it is not marked as Electrolux's own.
   for (const m of M) for (const e of m.kb) if (m.fam === 'el' && e.id === 'drsmell') e.own = 0;
-  for (const e of ANY[0].kb) e.own = 0;
+  for (const e of ANY[0].kb) { e.own = 0; e.zh[2] = e.zh[2].map(x => x.replace('联系 厂家', '联系厂家')); }
   A.KB.push(...ANY[0].kb);
 
   const partsOf = () => LIST, kbFor = id => { const m = M.find(m => m.id === id); return m ? m.kb.filter(e => H.keeps(e, true)) : A.KB.filter(e => H.keeps(e, false)); };

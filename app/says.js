@@ -384,6 +384,18 @@
       drcode: '屏幕上跳出几个字母|一直在哔哔响|显示 tE1 是什么意思|出来个 F1 E1|上面写着 HC|it shows some letters and numbers|it keeps beeping|what does te1 mean|there is a pf on the screen|says f1 e1',
       drvent: '后面的管子多久清一次|管子里全是毛絮怎么弄|管子可以接多长|用铝箔软管行不行|外墙那个口怎么清|how often do i clean the hose behind it|the pipe is full of lint|can i use the foil hose|how far can the pipe run|birds nest in the outside cover',
       drother: '我的后面没有管子|水盒里有水的那种|洗衣机上面叠着的一体机|mine has no hose at the back|the one with a water tank|the washer and dryer are one piece'
+    },
+    fridge: {
+      '-': '冰箱多少钱|哪个牌子的冰箱好|冰箱怎么摆东西|鸡蛋能放几天|冰箱贴哪里买|which refrigerator should i buy|how do i organize my shelves|how long do eggs keep|can i put hot soup in it|how much power does a refrigerator use',
+      rfwarm: '牛奶摸着是温的|冰淇淋都软了|里面跟室温差不多|上面不凉下面还行|调到最低也没用|昨天搬了家以后就不凉了|菜放两天就馊了|the milk feels lukewarm|ice cream is soft|the top part is room temperature and the bottom is fine|turning it down does nothing|it quit chilling last night|everything inside is going bad',
+      rfice: '冰盒一直是空的|三天了一块冰都没有|冰块变得特别小|以前满满一盒现在只有几块|装好以后就没出过冰|the bucket stays empty|three days and not a single cube|cubes come out tiny|it used to fill up and now only a handful|it has never made any since we installed it',
+      rfwater: '按了杯子里没东西|水像细线一样|换了芯以后就不来水了|门上那个接水的坏了|水流越来越小|i push the glass and nothing comes|just a thin trickle|it stopped after i changed the filter|the thing in the door is dead|it takes a minute to fill a glass',
+      rfleak: '早上起来厨房地上湿了一片|蔬菜盒下面积了一层水|拉出来看到后面在滴|门边一直有水流下来|每天都要擦一次地|woke up to a wet kitchen floor|there is a pool below the crisper|something drips behind it|water runs down the front|i mop under it every day',
+      rfnoise: '半夜突然轰的一下|像有人在敲墙|一直嗡个不停|后面好像在烧开水|开门就不叫了关上又叫|it hums all night|sounds like someone knocking|like water boiling at the back|it goes quiet when i open the door|a loud crack in the middle of the night',
+      rffrost: '后壁上厚厚一层白的|抽屉被冰粘住了|冷冻袋上全是雪|顶上一直滴水珠|门边都是湿的|a thick white layer on the back|the drawer is stuck in ice|bags are covered in snow|drops hang from the ceiling|the edges of the door are wet',
+      rfcold: '生菜都成冰了|鸡蛋裂开了硬邦邦的|饮料拿出来是冰沙|葡萄冻得像石头|my lettuce turned to ice|eggs cracked and went solid|soda comes out as slush|grapes are hard as rocks',
+      rfcode: '屏幕上跳出几个字母|显示 Er FF|出来个 21E 是什么|一直闪 PO|上面写着 dE|数字不见了变成字母|the screen shows letters instead of the temperature|says er ff|what does 21e mean|po keeps blinking|there is a pf on the panel',
+      rfother: '宿舍里那个小的|放红酒的柜子|停电一天了里面的还能吃吗|我的是不是被召回了|柜子里嵌着的那种|the little one in my dorm|my wine cabinet|the power was out all day is the food ok|was mine recalled|the kind built into the cabinets'
     }
   };
   if (typeof module !== 'undefined') module.exports = SAYS; else root.AtlasSays = SAYS;

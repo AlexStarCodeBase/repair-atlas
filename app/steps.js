@@ -10,7 +10,8 @@
     vacuum: { guard: /盖板|卡扣/, buttons: /SPOT|CLEAN(?=[ ，])|Reset 键|重置/, dustbin: /尘盒/, filter: /滤网/, brushes: /主刷|毛发/, bearings: /轴套/, body: /客服|底盖/, dock: /充电座(?!上拿开)|(?<!充电)座上/, bumper: /前挡板/, wheels: /侧轮|大轮子/, caster: /前轮|小轮/, side: /边刷/ },
     dish: { pumpcover: /排水泵盖|排水泵/, strainer: /滤网/, drainhose: /排水管/, disposer: /水槽|疏通剂/, keys: /开关键|按住/, plate: /铭牌|53/, tub: /底部|水珠|泡沫|浮子|放平/, frontdoor: /开门|关严|把门|门封|从门边/, racks: /碗篮|碗盘|盘子竖/, sprays: /喷臂|喷嘴/ },
     wash: { pumpfilter: /底部的小盖板|排水泵/, inlethose: /进水(?!多)|水龙头/, draintube: /的排水管|排水口/, gasket: /橡胶圈/, drawer: /洗衣液盒拉|泡沫/, wkeys: /脱水转速|哪个程序|Delay End|Start\/Pause 暂停|Child Lock|电源键|开始键|^拔掉插头，等/, wfeet: /机脚|四只脚|顶板/, shipbolts: /螺栓/, wdrum: /推一推滚筒|开始晃|有没有积水|把筒清空|空筒|平衡环|筒里看得到/, laundry: /衣服抖散|洗衣服|衣服/, wbody: /滚筒洗衣机|客服|机身|运输用的/ },
-    dryer: { gascock: /燃气管上的阀门|没有燃气|燃气阀/, dryfeet: /底脚|四只脚/, drybars: /感应条/, drypower: /断路器|插头|插座|电压|电源线|用电还是/, lintscreen: /滤网/, venthood: /屋外/, ventduct: /排气管|管子|金属管|清一次/, drydoor: /推门|把门|关门|门没关|打开门|型号/, drypanel: /按住|屏幕|干度|程序|旋钮|按键|面板/, drydrum: /筒|衣服|几件|转/ }
+    dryer: { gascock: /燃气管上的阀门|没有燃气|燃气阀/, dryfeet: /底脚|四只脚/, drybars: /感应条/, drypower: /断路器|插头|插座|电压|电源线|用电还是/, lintscreen: /滤网/, venthood: /屋外/, ventduct: /排气管|管子|金属管|清一次/, drydoor: /推门|把门|关门|门没关|打开门|型号/, drypanel: /按住|屏幕|干度|程序|旋钮|按键|面板/, drydrum: /筒|衣服|几件|转/ },
+    fridge: { fgfilter: /滤水芯|滤芯|旁通塞/, fgline: /进水管|进水阀|铜管|水压|反渗透/, fgspout: /出水口|接一杯水|量杯|接水|Lock|锁/, icemaker: /制冰机|冰盒|Ice On|Ice Off|出冰/, fgvents: /出风口/, fgseal: /门封|门能不能|关上门|门都关|门关|开门|门轴/, fgcoils: /四周|散热|压缩机/, fgpower: /插头|断路器|停过电|停电/, fgfeet: /底脚|往后仰|抖动/, fgfreezer: /冷冻|霜/, fgfresh: /冷藏|架子|蔬菜|食物|型号/, fgkeys: /展示模式|屏幕|按住|代码|按/ }
   };
   // A car has two filters. A bare "滤芯" means the one this answer is about, never the other.
   const FILTERS = ['airfilter', 'cabin'];

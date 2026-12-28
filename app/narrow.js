@@ -70,6 +70,14 @@
       ['noise', '声音不对', 'A strange noise', 'drnoise'],
       ['smell', '有味道', 'It smells', 'drsmell'],
       ['vent', '清排气管，或没有排气管的', 'Cleaning the vent, or a dryer without one', 'drvent drother']
+    ],
+    fridge: [
+      ['cold', '不够冷', 'It is not cold enough', 'rfwarm'],
+      ['ice', '不出冰，或不出水', 'No ice, or no water', 'rfice rfwater'],
+      ['wet', '漏水，或结霜', 'It leaks, or has frost', 'rfleak rffrost'],
+      ['noise', '有响声', 'It makes noises', 'rfnoise'],
+      ['froze', '太冷，菜冻了', 'Too cold, food freezes', 'rfcold'],
+      ['code', '有代码，或是小冰箱、查召回', 'A code, a minifridge or a recall', 'rfcode rfother']
     ]
   };
   const sorts = Object.fromEntries(Object.entries(KINDS).map(([c, l]) => [c, l.map(([key, zh, en, ids]) => ({ key, zh, en, ids: ids.split(' ') }))]));
