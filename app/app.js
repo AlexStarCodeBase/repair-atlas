@@ -347,7 +347,7 @@
   }
   // The quote that was just on the page. After "edit", what is typed next may only add to it ("they gave me the thickness but no reason for new rotors"): then it is joined to
   // those words, so that the car, the amount, the parts and the answers stay. A whole quote of its own takes nothing over, and where the two do not go together the card asks
-  // first. After "different problem" nothing is joined; the card only offers it.
+  // first. After "different problem" nothing is joined, unless it was typed behind the old words, which stay in the box; the card only offers it.
   let same = null, joined = null;
   function join() {
     const was = same, q = st.q; same = null; joined = null; if (!was || q === was.q || st.cat !== 'car' || !q.trim() || QT.quotes(q)) return;
@@ -355,7 +355,7 @@
     if (!on && (y && y !== (N.year(was.q) || st.car && st.car.year) || ids(more).some(id => !old.includes(id)) || stranger(more) && stranger(more) !== stranger(was.q))) return;
     const how = QT.relate(more, was.r, was.d, was.q); if (how !== 'adds' && how !== 'ask') return; const all = on ? q : QT.join(was.q, more), r = QT.read(all); if (!r) return;
     const d = QT.carry(was.d, r, QT.told(more, r.parts), more), it = { was, q: all, more, r, d, ask: how === 'ask', sum: QT.money(was.d, was.r) };
-    if (!was.edit) { if (how === 'adds' && !on) joined = { ...it, q: more, all, later: true }; return; } link(it, on);
+    if (!was.edit && !on) { if (how === 'adds') joined = { ...it, q: more, all, later: true }; return; } link(it, on);
   }
   function link(it, on) { checks[it.q] = it.d; works[it.q] = it.r; $('q').value = st.q = it.q; joined = on && !it.ask ? null : it; }
   // The answers on that card, kept for each question while the page is open: a question changed and changed back finds them again.
