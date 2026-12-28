@@ -91,7 +91,7 @@
 
   // How words typed after "edit" stand to the quote before them: see relate in quote.js, which asks here for these jobs. h = its helpers.
   function relate(more, was, d, words, h) {
-    const s = h.plain(more), m = sums(more, h.amounts), t = told(more, was.parts, h.amounts), mine = was.kind === 'battery' ? BATT.test(s) : AC.test(s), other = was.kind === 'battery' ? AC.test(s) : BATT.test(s), a = h.who(more), b = h.who(words), kept = h.amount(d.n), far = a === 'other' || a && b && a !== b;
+    const s = h.plain(more), m = sums(more, h.amounts), t = told(more, was.parts, h.amounts), mine = was.kind === 'battery' ? BATT.test(s) : AC.test(s), other = was.kind === 'battery' ? AC.test(s) : BATT.test(s), a = h.who(more), b = h.who(words), kept = h.amount(d.n), far = h.apart(a, b);
     const total = m.lines.length ? m.lines.reduce((x, l) => x + l.n, 0) : 0, sum = m.sum && !m.lines.length ? [m.sum] : m.rest, shift = AC.test(s) && was.kind === 'ac' && jobOf(s) !== 'ac' && jobOf(s) !== was.parts && was.parts !== 'ac';
     if (!s || other || ELSEWHERE.test(s) || OWN.test(s) || DONE.test(s) && !PRICED.test(s)) return null; if (sum.length && mine && (h.shop.test(s) || far || shift)) return 'own';
     const says = Object.values(t).some(v => v !== null), on = says || mine || seen(was.kind, s) || s.length < 40; if (!((says || seen(was.kind, s)) && on || (sum.length || total) && (h.shop.test(s) || s.length < 60))) return null;

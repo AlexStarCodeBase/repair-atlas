@@ -300,3 +300,21 @@ N|前刹车片和刹车盘$940，用的是原厂件，保修两年
 N|刹车脚感和新车一样，前刹车片报价$420，可以再等等吗
 N|想问前刹车片和刹车盘$655里包不包括打磨
 N|我老婆的车，前刹车片和刹车盘报价$710，要不要货比三家
+# The review of 8b072b5: a denial right beside the word it denies, and quotes without the word "quote". A denial that goes on to say what the pedal does instead takes nothing away.
+D|踩刹车得踩两三下才有制动力，换前片盘报价 $720
+D|Brake pedal has almost no resistance, shop says pads and rotors $840
+D|刹车附近有焦味，前片维修报价 $530
+D|前刹车片报价$420，踏板没有发软，是直接踩到底
+D|前刹车片报价$420，踏板没有发软，是突然就没了
+D|前刹车片报价$420，踏板没有发软，但是停不住
+D|前刹车片报价$420，踏板没有以前硬了
+D|前刹车片报价$420，以前踏板没有发软，现在一踩就软
+A|前刹车片报价$420，踏板没有发软吗？我觉得不对
+N|换后刹车片报价 $420，踏板没有发软
+N|前刹车片报价$420，踏板不软
+N|前刹车片报价$420，踏板踩着没有变软，也没有异响
+N|经销商说前片剩 4mm，换盘和片一共 $670
+N|刹车片有正常磨损，换前后片 $800
+N|前片盘报价 $560，刹车正常没有异响
+N|Front brake pads and rotors estimate $780, car stops normally
+N|前刹车片和盘报价 $650，含税吗
