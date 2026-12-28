@@ -19,6 +19,7 @@ const MEANT = {
   'silvia/warranty': 'the maker publishes no terms for home machines, so the page sends the reader to the seller', 'go/warranty': 'the same',
   'roomba600/works': 'the pages we could read do not say how its parts work together',
   'bosch300/works': 'its manual says what to clean, not how the parts work together',
+  'bosch100/works': 'the same', 'bosch500/works': 'the same', 'bosch800/works': 'the same', 'whirldw/works': 'the same', 'kadw/works': 'the same', 'gedw/works': 'the same', 'samsungdw/works': 'the same', 'lgdw/works': 'the same',
   'lgfront/works': 'the pages say what to put right, not how the parts work together',
   'lg4370/works': 'the same', 'lgtop/works': 'the same', 'samfront/works': 'the same', 'samtop/works': 'the same', 'gefront/works': 'the same', 'getop/works': 'the same', 'whfront/works': 'the same', 'whtop/works': 'the same', 'mtfront/works': 'the same', 'mttop/works': 'the same', 'amtop/works': 'the same'
 };
