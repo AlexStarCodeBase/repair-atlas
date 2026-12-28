@@ -341,7 +341,7 @@ const GROUPS = {
         for (const q of [...more, ...names]) { if ($('#back')) $('#back').click(); $('#q').value = q; $('#find').click(); while (atlasState().view === 'wait') await nap(10); const head = $('#out .step-card .head'), bar = $('#out .act'); if (!head || !bar) continue; seen++;
           const h = head.getBoundingClientRect(), s = $('#scroll').getBoundingClientRect(), a = bar.getBoundingClientRect(); if (h.top < s.top - 1 || h.bottom > Math.min(s.bottom, a.top) + 1) hid.push([q, Math.round(h.bottom - Math.min(s.bottom, a.top)), $('#out').className, bar.className]); else if (a.bottom > s.bottom + 1) late.push(q); }
         return { names: names.length, seen, hid, late }; }, (LONG[cat] || {})[lang] || []);
-      for (const h of x.hid) t.ok(false, at + ': the question is covered', h); t.ok(x.seen > 12, at + ': the whole question is above the answers', x); if (OUT) console.log(at, JSON.stringify(x)); await close(t, g, at); };
+      for (const h of x.hid) t.ok(false, at + ': the question is covered', h); t.ok(x.seen > 12, at + ': the whole question is above the answers', x); if (x.late.length) t.note(at + ': answers further down', x.late.length + ' of ' + x.seen); await close(t, g, at); };
     const sets = [['cars', ''], ['cars', 'camry'], ['coffee', ''], ['coffee', 'BES870'], ['printers', ''], ['ebikes', '']].flatMap(c => ['en', 'zh'].map(l => [...c, l])); for (let i = 0; i < sets.length; i += 4) await Promise.all(sets.slice(i, i + 4).map(asks));
   },
   // 05 The same task without the drawing, by keyboard, turned sideways and with large text.
