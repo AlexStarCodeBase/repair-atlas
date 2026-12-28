@@ -313,8 +313,14 @@
   }
   // First without the small model. When that asks about danger first, it stands: whatever the model makes of the words, it can add to the caution and never take it away.
   function lookup(asis, after = draw) {
-    look(asis, after); const ear = !['wait', 'danger'].includes(st.view) && st.wary !== true && window.AtlasHear && window.AtlasHear.of(st.q); if (!ear) return;
-    M.hear(ear); try { look(asis, after); } finally { M.hear(null); }
+    look(asis, after); const ear = !['wait', 'danger'].includes(st.view) && st.wary !== true && window.AtlasHear && window.AtlasHear.of(st.q); if (!ear) return repaired();
+    M.hear(ear); try { look(asis, after); } finally { M.hear(null); } repaired();
+  }
+  // Repaired a short while ago and back again (shopnote.js): straight to the checks of that problem, which begin with the note to the shop. A danger that has to be ruled out
+  // first, and the question which car it is, keep their pages.
+  function repaired() {
+    if (!['choose', 'guess', 'entry'].includes(st.view) || st.wary === true || st.misfit || st.view === 'entry' && SN && st.id === SN.ENTRY || !backOf() || !KB().some(e => e.id === SN.ENTRY)) return;
+    Object.assign(st, fresh(), { untold: st.untold || !!st.wary, wary: false, loose: false, view: 'entry', id: SN.ENTRY, hits: [SN.ENTRY, ...st.hits.filter(id => id !== SN.ENTRY)].slice(0, 4) }); const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); }
   }
   // Takes the car out of the choice when the question gives it a year that none of our figures are for. True = done, so nobody is asked which of them it is.
   function otherYear(models) {
@@ -438,7 +444,9 @@
   const WORTH = /修[^，。]{0,6}(多少钱|划算|值不值)|值得修|修还是(换|买)|要不要换(一台)?新|\b(cost|price|expensive|worth)\b.{0,16}\b(fix\w*|repair\w*)\b|\b(fix|repair)\b.{0,16}\b(cost|worth|or (buy|replace))\b/i;
   // A bare question of that kind, or how long such a machine lasts, has no danger in it for the page to rule out first.
   const BARE = /^\s*(is (it|this|my [\w' ]{2,20}) (even |still )?worth (repairing|fixing|repair)( it)?|how long (do|does|will|should) (it|this|these|they|([\w' ]{0,30} )?(machines?|makers?|keurigs?|brewers?|one|ones))( usually| typically)? last|(这|咖啡)?[^，。]{0,8}(能用几年|能用多久|用多少年|寿命[^，。]{0,5}))\s*[?？!.]*\s*$/i;
-  const worth = () => P().worth && ['guess', 'choose'].includes(st.view) && (!st.misfit || st.misfit.length < 5) && (BARE.test(st.q) || st.view === 'guess' && !st.wary && WORTH.test(st.q));
+  // The same page when the words weigh a shop's price against a new machine (shopnote.js).
+  const costOf = () => SN && st.cat !== 'car' && st.q.trim() ? SN.cost(st.q) : null, weighs = () => { const c = costOf(); return !!c && c.choice && c.sums.some(x => x.role === 'fix'); };
+  const worth = () => P().worth && weighs() && !st.wary && ['guess', 'choose'].includes(st.view) && (!st.misfit || st.misfit.length < 5) || P().worth && ['guess', 'choose'].includes(st.view) && (!st.misfit || st.misfit.length < 5) && (BARE.test(st.q) || st.view === 'guess' && !st.wary && WORTH.test(st.q));
   // left = a check was open in the other section. Its question belongs to that car or machine, so it does not come along.
   function switchTo(c, id, left) { commit(); const q = left ? '' : st.q; if (c !== st.cat) { setCat(c); $('q').value = st.q = q; } setModel(id); $('scroll').scrollTop = 0; }
   function openAlt(c, id) { commit(); const q = st.q; setCat(c); $('q').value = st.q = q; lookup(true); st.alt = null; if (st.view === 'danger') draw(); else openEntry(id); }
@@ -504,6 +512,7 @@
     const line = l => window.AtlasNoted.line(...l), out = { seen: [], unsure: [], tried: [], skipped: [], maybe: '', by: '', open: true, until: '', src: [], from: null };
     for (const p of [...past, now]) {
       const e = KB().find(x => x.id === p.id), f = F.flowOf(st.model, p.id, st.cat), x = f ? F.facts(f, p.trail, li()) : null;
+      if (SN && p.id === SN.ENTRY && backOf(st.dec ? st.dec.from.q : st.q)) out.seen.push(...SN.lines(st.lang, backOf(st.dec ? st.dec.from.q : st.q)));
       out.seen.push(...(x ? x.seen.map(line) : [])); out.unsure.push(...(x ? x.unsure.map(line) : [])); out.tried.push(...(x ? x.tried.map(line) : went(e, p.passed))); out.skipped.push(...(x ? x.skipped : left(e, p.view, p)));
       out.maybe = x && x.maybe || ''; out.by = x && x.by ? line(x.by) : ''; out.said = x && x.by && x.by[1]; out.open = !x || x.open; out.until = x && x.until || out.until; out.src.push(...(f ? F.sourcesOf(f) : e.src));
       if (p !== now) out.from = [...(out.from || []), e[st.lang][0]];
@@ -669,7 +678,7 @@
   function openDecide(page) {
     stopWeb(); if (guided() && take()) return showStop(); if (stopped()) return draw();
     endSolo(); const id = inStep() ? st.id : null, key = [st.cat, st.model || carName(), id].join('/');
-    const d = decs[key] = decs[key] || Q.blank(); d.page = page || 'compare';
+    const cost = costOf(), own = cost ? [st.cat, st.model || carName(), st.q.trim()].join('/') : key, d = decs[own] = decs[own] || (cost ? SN.fill(Q.blank(), cost) : Q.blank()); d.page = page || 'compare';
     st.dec = { d, id, from: { view: st.view, step: st.step, trail: st.trail, notes: st.notes, skipped: st.skipped, passed: st.passed, past: st.past, spot: st.spot, q: st.q, part: st.part, auto: st.auto, id: st.id, hits: st.hits } };
     st.view = 'decide'; draw(); $('back').focus({ preventScroll: true }); $('scroll').scrollTop = 0; if (narrow.matches) reveal();
   }
@@ -683,16 +692,26 @@
   function drawDecide(o) {
     const c = st.dec, v = c.from, e = c.id && KB().find(x => x.id === c.id), facts = c.old ? c.old.facts : decideFacts(c.id, v);
     QV.draw(o, { lang: st.lang, cat: st.cat, model: mod(), machine: carName() || t('anyt'), title: e ? e[st.lang][0] : '', d: c.d, facts, el, svg, back: closeDecide,
-      steps: () => { if (c.old && c.id) goOn(c.old); else closeDecide(); }, goOn: c.old && c.id ? () => goOn(c.old) : null,
+      steps: () => { if (c.old && c.id) goOn(c.old); else closeDecide(); }, goOn: c.old && c.id ? back => goOn(c.old, back) : null,
       risk: s => M.hurt(M.plain(s)) ? { hurt: true, q: s } : danger(s),
       box: a => a && a.hurt ? hurtBox(a.q) : warnBox(a && a.from, a && a.kind),
       save: () => { c.key = c.key || Date.now().toString(36); return store([{ key: c.key, date: new Date().toLocaleDateString('en-CA'), cat: st.cat, model: st.model, car: st.car, id: c.id, d: c.d, facts, at: c.old ? c.old.at : c.id ? { view: v.view, outcome: st.outcome, step: v.step, trail: v.trail, skipped: v.skipped, passed: v.passed, past: v.past } : null }, ...saved().filter(r => r.key !== c.key)]); } });
   }
   // Back into the check a kept record came from, at the same place, for when the problem is still there after a repair. Answers that no longer fit the check are dropped.
-  function goOn(r) {
+  // back = it was fixed once and has come back: then the step that settled it is the one to do again.
+  function goOn(r, back) {
     st.dec = null; st.view = 'list'; openEntry(r.id); const a = r.at; if (!a || st.view !== 'entry' || !a.past.every(p => KB().some(e => e.id === p.id))) return;
     Object.assign(st, structuredClone(a)); const f = flow(); if (f) { const w = F.walk(f, st.trail); st.trail = w.trail; st.view = f.nodes[w.at] ? 'entry' : w.at === 'hand' ? 'hand' : w.at === 'solved' ? 'solved' : 'entry'; if (!f.nodes[w.at] && st.view === 'entry') st.trail = st.trail.slice(0, -1); } else st.step = Math.min(st.step, entry().zh[2].length - 1);
+    if (back === true && st.view === 'solved') { st.view = 'entry'; st.outcome = null; if (f) st.trail = st.trail.slice(0, -1); }
     draw(); $('scroll').scrollTop = 0; const s = document.querySelector('.step-card') || $('back'); s && s.focus({ preventScroll: true });
+  }
+  // A repair that did not last (shopnote.js), with the answers kept for each question. The note comes first; the checks below it stay as they are, and what they found goes into it.
+  const SN = window.AtlasShopNote, backs = {}, backOf = (q = st.q) => { const r = SN && st.cat === 'car' && q.trim() ? SN.again(q) : null; return r && (backs[q] = backs[q] || SN.start(r)); };
+  const noteNow = () => SN && st.id === SN.ENTRY ? backOf() : null;
+  function noteCard(d, end) {
+    const f = flow(), hit = f && st.trail.find(a => a[0] === 'air'), y = N.year(st.q) || (st.car && st.car.year), named = N.find(st.q).find(m => m.cat === 'car'), aim = k => { draw(); const n = $('out').querySelector(`[data-k="${k}"]`); if (n) n.focus({ preventScroll: true }); };
+    return SN.card({ lang: st.lang, el, d, guided: !!f, air: hit && hit[1] !== 'unsure' && hit[1] !== 'skip' ? hit[1] : null, car: { year: y, name: mod() ? mod().full : st.car && st.car.name || (named ? A().modelOf(named.id).full : stranger(st.q)) }, again: aim,
+      go: end ? null : () => { d.on = true; draw(); const s = document.querySelector('.step-card'); s && s.focus({ preventScroll: true }); $('scroll').scrollTop = 0; fitStep(); }, shop: () => follow('cameback'), record: () => openDecide('record') });
   }
   const helpBox = page => el('div', { className: 'chips dc-help' }, btn(QV.T[st.lang].openit, () => openDecide(page)));
   function savedBox() {
@@ -866,10 +885,12 @@
         const x = facts(), w = t('x'), back = missed(go), told = G.help(e.zh[2], d[2]), ends = f && /告诉|叫拖车|不要启动|不要再(开|插电)/.test(F.facts(f, st.trail, 0).maybe || ''), right = L.right(st.cat, seen(st.cat, e.id), li()), box = (head, s, by, key) => s ? el('div', { className: 'found' + (key ? ' key1' : '') }, el('p', { className: 'soft', textContent: head }), rows(G.cut(s[0].toUpperCase() + s.slice(1))), by ? el('p', { className: 'soft', textContent: w.by + (st.lang === 'zh' ? '：' : ': ') + by }) : '') : '';
         o.append(el('p', {}, el('b', { textContent: t('hand') })), box(w.until, x.until), x.maybe ? box(t('grec')[2], x.maybe, x.said && x.said.length > (li() ? 14 : 5) ? x.said : x.by, true) : box(w.open, x.skipped.length ? back.length ? w.missed(back.length) : t('x').gap : w.tried, '', true),
           // A step that was left out comes first: it costs nothing and may settle it.
-          back.length ? el('div', { className: 'chips redo' }, ...back.slice(0, 2).map(([s, f], i) => btn(w.redo + s, f, i ? '' : 'go'))) : '', told && !ends ? box(w.help, told) : el('p', { textContent: t('handt') }), right ? el('p', { className: 'goalt' }, pic('ok', 20), el('span', {}, el('b', { textContent: t('done') + (st.lang === 'zh' ? '：' : ': ') }), right)) : '', el('div', { className: 'chips dc-help' }, btn(QV.T[st.lang].openit, () => openDecide(), back.length ? '' : 'go')), ...recordBox(), f ? answers(f, go) : '', el('div', { className: 'chips' }, btn(t('again'), restart), undo() || ''));
+          back.length ? el('div', { className: 'chips redo' }, ...back.slice(0, 2).map(([s, f], i) => btn(w.redo + s, f, i ? '' : 'go'))) : '', told && !ends ? box(w.help, told) : el('p', { textContent: t('handt') }), right ? el('p', { className: 'goalt' }, pic('ok', 20), el('span', {}, el('b', { textContent: t('done') + (st.lang === 'zh' ? '：' : ': ') }), right)) : '', el('div', { className: 'chips dc-help' }, btn(QV.T[st.lang].openit, () => openDecide(), back.length ? '' : 'go')), noteNow() ? noteCard(noteNow(), true) : '', ...recordBox(), f ? answers(f, go) : '', el('div', { className: 'chips' }, btn(t('again'), restart), undo() || ''));
       } else {
-        const w = risks(e); if (w) o.append(w);
-        const qc = e.id === 'quote' && checkOf(); if (f) drawGuide(o, f, go, stepBack); else if (e.info) o.append(...[...(qc ? [quoteCard(qc), el('details', { className: 'all rest' }, el('summary', { textContent: QT.T[st.lang].more }), ...whole(e, d))] : whole(e, d)), e.id === 'quote' && A().prices ? priceBox() : null, st.past.length ? el('div', { className: 'chips' }, btn(t('guide').back, stepBack, 'text')) : null].filter(Boolean)); else {
+        const w = risks(e), sn = noteNow(), cost = weighs() && costOf(); if (w) o.append(w);
+        if (cost && !st.step && !st.trail.length) o.append(el('div', { className: 'asked soon', role: 'note' }, el('p', { textContent: SN.W[st.lang].entry(cost.sums.filter(x => x.role === 'fix').map(x => SN.figure(x.n, x.cur))[0]) }), btn(SN.W[st.lang].go, () => openDecide(), 'text')));
+        if (sn && sn.on) o.append(SN.line({ lang: st.lang, el, d: sn, open: () => { sn.on = false; draw(); const n = $('out').querySelector('.qt'); n && n.focus({ preventScroll: true }); $('scroll').scrollTop = 0; } }));
+        const qc = e.id === 'quote' && checkOf(); if (sn && !sn.on) o.append(noteCard(sn)); else if (f) drawGuide(o, f, go, stepBack); else if (e.info) o.append(...[...(qc ? [quoteCard(qc), el('details', { className: 'all rest' }, el('summary', { textContent: QT.T[st.lang].more }), ...whole(e, d))] : whole(e, d)), e.id === 'quote' && A().prices ? priceBox() : null, st.past.length ? el('div', { className: 'chips' }, btn(t('guide').back, stepBack, 'text')) : null].filter(Boolean)); else {
         const zh = e.zh[2], [first, ...more] = G.cut(d[2][st.step]), kind = G.icon(zh[st.step]), on = st.show;
         const all = el('details', { className: 'all rest', open: st.all, ontoggle: x => { st.all = x.target.open; } }, el('summary', { textContent: t('allst') }), el('ol', {}, ...d[2].map((s, i) => el('li', { className: i === st.step ? 'at' : '' }, el('b', { textContent: i + 1 }), draws(zh[i], e.id), el('span', { textContent: s })))));
         const seq = SEQ.includes(e.id), doing = st.step + 1 < n && seq, goal = kind !== 'call' && L.right(st.cat, seen(st.cat, e.id), li()), goalw = t(seq || HOWTO.includes(e.id) ? 'rightw' : 'done'), to = L.next(st.cat, zh[st.step], e.id, id => KB().some(x => x.id === id)), toE = to && KB().find(x => x.id === to), terms = L.words(st.cat, d[2][st.step] + (st.step ? '' : ' ' + d[1]), li(), mod() && kindOf(mod()));
