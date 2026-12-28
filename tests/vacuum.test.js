@@ -16,12 +16,23 @@ for (const q of ['there is a vacuum leak', 'can i vacuum the coffee grounds out'
 for (const [c, q] of old) { ok(id(R.check(q, c, OLD)) === id(R.check(q, c, ALL)), 'another warning than before', c, q); ok(!S.names('vacuum', q, c) && !S.meet(c, 'vacuum', q), 'taken for a robot vacuum question', c, q); }
 
 // --- the answer, with and without a model
-const digits = s => (s.match(/\d+/g) || []).sort().join(' ');
+const digits = s => (s.match(/\d+/g) || []).sort().join(' '), SITE = /^https:\/\/(homesupport\.irobot\.com\/articles\/en_US|support\.roborock\.com|images\.thdstatic\.com\/catalog|pdf\.lowes\.com|(service|support\.(nz|au))\.eufy\.com|cdn\.shopify\.com\/s\/files\/1\/1353\/9755|d2211byn0pk9fi\.cloudfront\.net)\//;
 for (const m of [null, ...V.MODELS]) for (const e of V.kbFor(m ? m.id : '')) {
   const who = (m ? m.id : 'any') + '/' + e.id, zh = e.zh.flat().join(''), en = e.en.flat().join(' '), f = F.flowOf(m ? m.id : '', e.id, 'vacuum');
-  ok(e.zh[2].length === e.en[2].length && !/[一-鿿]/.test(en) && !/[—–]/.test(zh + en), who, 'language'); ok(e.src.length && e.src.every(k => V.S[k] && /^https:\/\/homesupport\.irobot\.com\/articles\/en_US\//.test(V.S[k][1])), who, 'only iRobot\'s own US pages', e.src.join()); ok(L.look('vacuum', e.id), who, 'a drawing of the problem');
+  ok(e.zh[2].length === e.en[2].length && !/[一-鿿]/.test(en) && !/[—–]/.test(zh + en), who, 'language'); ok(e.src.length && e.src.every(k => V.S[k] && SITE.test(V.S[k][1]) && (!m || V.S[k][0].startsWith(m.brand + ':'))), who, 'only pages and manuals of the maker of this robot', e.src.join()); ok(L.look('vacuum', e.id), who, 'a drawing of the problem');
   e.zh[2].forEach((s, i) => { ok(X.D[X.pick(s, e.id, 'vacuum')], who, i, 'a step without a drawing', s); ok(digits(s).replace(/\b(6 )?600\b/g, '') === digits(e.en[2][i]).replace(/\b(6 )?600\b/g, '') || i < 2, who, i, 'other numbers in English', s, '|', e.en[2][i]); });
   if (e.id === 'rvother') { ok(!f && /615/.test(zh) && /不适用/.test(zh) && !/倒空|磕掉|SPOT/.test(zh), who, 'cleans nothing'); continue; }
+  ok(!/电芯|电路板|充电板|(?<!不要)打开底盖|\b(circuit board|battery cell|solder)\b/i.test(zh + en) && !/\d ?%|多半|通常是|\b(probably|most likely|usually)\b/i.test(zh + en), who, 'inner parts or odds'); ok(!e.own === !m, who, 'only a chosen model has steps of its own');
+  // The lists end with who to turn to, and nobody wipes the contacts of a base that is still plugged in.
+  if (e.id !== 'rvdebris') { const s = e.zh[2]; ok(!f && /联系/.test(s[s.length - 1]) && /contact/.test(e.en[2][s.length - 1]), who, 'ends with who to turn to'); if (/^rv(charge|dock)$/.test(e.id)) ok(s.filter(x => /触点/.test(x) && /擦/.test(x)).every(x => /^先从墙上拔掉充电座/.test(x) || /机器底下的传感器/.test(x)), who, 'the base is unplugged first'); continue; }
+  // The other robots: one try, then bin, brush and filter one at a time, each on the same patch. What gets wet is what this maker allows, and it dries for a day.
+  if (m && m.id !== 'roomba600') {
+    const go = (k, o) => f.nodes[k].to.find(x => x[0] === o)[3], wet = /用清水(反复)?冲|用清水把/.test(f.nodes.filter.zh[0]) || /清水冲/.test(f.nodes.filter.zh[0]), doing = Object.values(f.nodes).filter(x => x.kind === 'do');
+    ok(f.start === 'spot' && go('spot', 'left') === 'bin' && go('spot', 'clean') === 'solved' && go('spot', 'error') === 'jam' && go('jam', 'turns') === 'bin2' && go('bin2', 'no') === 'filter2' && go('filter2', 'no') === 'hand' && ['brush', 'filter'].every(k => go(k, 'no') === 'hand' || f.nodes[go(k, 'no')]), who, 'the order');
+    ok(doing.length === 6 && doing.every(x => /^让它停下/.test(x.zh[0]) && /在同一处扫一次/.test(x.zh[0]) && /^Stop it/.test(x.en[0]) && /same patch again/.test(x.en[0]) && x.to.length === 3 && x.to[0][3] === 'solved'), who, 'stop first, then the same patch');
+    ok(wet ? /24 小时/.test(f.nodes.filter.zh[0]) && /24 hours/.test(f.nodes.filter.en[0]) : /不要(水洗|让机器里的滤网沾水)/.test(f.nodes.filter.zh[1]) && /Do not/.test(f.nodes.filter.en[1]), who, 'a filter is dried for a day or kept dry'); ok(wet === ['rk5', 'rk7', 'rk8', 'sha', 'eu5'].includes(m.fam), who, 'which filters may be rinsed');
+    const w = T.faults(V, m.id, e.id); ok(!w.length, who, w.join(' ')); continue;
+  }
   // Said by iRobot: bin and filter stay dry, and it never runs without the bearings. Never a step: battery, base, bottom cover. No odds.
   ok(/不要水洗尘盒/.test(zh) && /不要水洗滤网/.test(zh) && /Do not wash the bin/.test(en) && /Do not wash the filter/.test(en) && /不要在少了轴套时开机/.test(zh) && /Do not run it without the bearings/.test(en), who, 'what the maker forbids');
   ok(!/电芯|电路板|充电板|(?<!不要)打开底盖|\b(circuit board|battery cell|solder)\b/i.test(zh + en) && !/\d ?%|多半|通常是|\b(probably|most likely|usually)\b/i.test(zh + en), who, 'inner parts or odds');
@@ -33,17 +44,19 @@ for (const m of [null, ...V.MODELS]) for (const e of V.kbFor(m ? m.id : '')) {
   const walk = (k, trail) => f.nodes[k] ? f.nodes[k].to.forEach(o => walk(o[3], [...trail, [k, o[0]]])) : [0, 1].forEach(l => { const x = F.facts(f, trail, l), clean = k === 'solved', told = trail.some(([a, b]) => a === 'spot' && b === 'error'); ok(clean || told || !x.maybe, who, 'a cause nobody has shown', JSON.stringify(trail), x.maybe); }); walk(f.start, []);
   if (m) { const w = T.faults(V, m.id, e.id); ok(!w.length, who, w.join(' ')); }
 }
-ok(O.kind(V.S.rvbin, 'rvbin', V.modelOf('roomba600')) === 'own' && O.kind(V.S.rvbrush, 'rvbrush', V.modelOf('roomba600')) === 'own', 'its pages are its own');
+ok(O.kind(V.S.rvbin, 'rvbin', V.modelOf('roomba600')) === 'own' && O.kind(V.S.rvbrush, 'rvbrush', V.modelOf('roomba600')) === 'own', 'its pages are its own'); ok(V.MODELS.length === 11 && O.kind(V.S.rkq5, 'rkq5', V.modelOf('roborockq5')) === 'own' && O.kind(V.S.shiq, 'shiq', V.modelOf('sharkiq')) === 'copy' && !V.modelOf('eufy11s').kb.some(e => e.id === 'rvwifi'), 'whose pages they are, and no Wi-Fi steps for a robot without it');
 
 // --- names: the ordinary 600 numbers open it, others are said to be missing
 for (const q of ['my roomba 690 leaves crumbs', 'Roomba 675 not picking up', 'irobot roomba 614', 'Roomba 600 series', 'Roomba® 650']) ok(N.find(q).map(x => x.id).join() === 'roomba600' && !N.missing(q), 'the name', q, JSON.stringify(N.find(q)), N.missing(q));
-for (const [q, want] of [['roomba plus 615 leaves crumbs', /Plus/], ['Roomba Plus 675 Combo', /Plus/], ['roomba j7+ leaves debris', /Roomba/], ['roomba i3', /Roomba/], ['roomba 960', /Roomba/], ['roborock s8 leaves dirt', /Roborock/], ['科沃斯扫不干净', /Ecovacs/]]) ok(want.test(N.missing(q) || '') && !N.find(q).length, 'a robot that is not covered', q, N.missing(q), JSON.stringify(N.find(q)));
+for (const [q, want] of [['roomba plus 615 leaves crumbs', /Plus/], ['Roomba Plus 675 Combo', /Plus/], ['roomba s9+ leaves debris', /Roomba/], ['roomba combo j7', /Roomba/], ['roomba 960', /Roomba/], ['roborock s7 maxv leaves dirt', /Roborock/], ['roborock q revo', /Roborock/], ['shark matrix robot', /Shark/], ['shark av2501ae', /Shark/], ['eufy 11s max', /eufy/], ['robovac g30', /eufy/], ['科沃斯扫不干净', /Ecovacs/]]) ok(want.test(N.missing(q) || '') && !N.find(q).length, 'a robot that is not covered', q, N.missing(q), JSON.stringify(N.find(q)));
+for (const [q, want] of [['roomba j7+ leaves debris', 'roombaj'], ['Roomba i3 EVO', 'roombai'], ['roborock q5+ will not charge', 'roborockq5'], ['my roborock s7', 'roborocks7'], ['roborock s8 lost', 'roborocks8'], ['shark rv1001ae', 'sharkiq'], ['Shark AI robot vacuum', 'sharkai'], ['eufy 11s', 'eufy11s'], ['robovac 30c', 'eufy30c'], ['eufy RoboVac 15C MAX', 'eufy15cmax'], ['audi q5 noise', 'q5']]) ok(N.find(q).map(x => x.id).join() === want && !N.missing(q), 'the name', q, JSON.stringify(N.find(q)), N.missing(q));
 for (const q of ['my bes870 leaks', 'camry 2024', 'f-150 max tow']) ok(!N.missing(q) || !/Roomba/.test(N.missing(q)), 'another thing taken for a robot', q);
 
 // --- the search, on sentences that it was not taught, and on questions it has no answer for
 const taught = new Set(Object.values(SAYS.vacuum).flatMap(s => s.split('|'))), first = q => { const r = V.search(q, null, V.kbFor('roomba600')); return ((r.hits || [])[0] || { e: {} }).e.id; };
 for (const q of ['扫完仍有碎屑', '扫地机扫完还是很脏', '吸不起来东西', 'debris left after cleaning', 'my roomba is not picking up dirt', 'it leaves crumbs behind', 'poor suction', 'error 2']) { ok(!taught.has(q), 'taught', q); ok(first(q) === 'rvdebris', 'found', q, first(q)); }
-for (const q of ['it will not charge', '连不上无线网', 'cannot find the dock', '开机没反应']) ok(!first(q), 'nothing here answers', q, first(q));
+for (const [q, id] of [['it will not charge', 'rvcharge'], ['充不进去电', 'rvcharge'], ['连不上无线网', 'rvwifi'], ['cannot find the dock', 'rvdock'], ['它找不到充电座了', 'rvdock'], ['the side brush is stuck', 'rvjam'], ['轮子卡住了', 'rvjam'], ['a red light and an error number', 'rvcode']]) { ok(!taught.has(q), 'taught', q); ok(first(q) === id, 'found', q, first(q)); }
+for (const q of ['which one should i buy', '哪个牌子安静']) ok(!first(q), 'nothing here answers', q, first(q));
 for (const k in SAYS.vacuum) for (const q of SAYS.vacuum[k].split('|')) ok(!R.check(q, 'vacuum', ALL), 'an everyday sentence stops the page', q, id(R.check(q, 'vacuum', ALL)));
 
 // --- the drawing and the files

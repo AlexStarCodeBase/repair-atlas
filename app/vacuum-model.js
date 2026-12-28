@@ -22,6 +22,9 @@
     g = part('caster', 0, 8, 8); add(g, cyl(2, 1), dark(), 0, 9, 2.5, H); add(g, cyl(1.2, 1.4), light(), 0, 9, 3.2, 0, 0, H);
     g = part('side', 9, 7, 7); add(g, cyl(.9, 1), dark(), 7.5, 7.5, 3, H); for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2 + .5; add(g, box(4.5, .4, .3), green(), 7.5 + Math.cos(a) * 2.6, 7.5 + Math.sin(a) * 2.6, 3.2, 0, 0, a); }
     g = part('buttons', 0, 0, -12); add(g, cyl(8, .7), light(), 0, 0, -2.7, H); add(g, cyl(2.6, 1), dark(), 0, 0, -2.9, H); add(g, cyl(1.1, 1), yellow(), 0, -4.8, -2.9, H).userData.spot = 'spotbutton'; add(g, cyl(1.1, 1), dark(), 0, 4.8, -2.9, H);
+    // The rim at the front, and the charging base standing beside the robot.
+    g = part('bumper', 0, 9, 0); add(g, new THREE.TorusGeometry(R + .7, .55, 10, 60, Math.PI * .7), dark(), 0, 0, 0, 0, 0, Math.PI * .15);
+    g = part('dock', 10, 0, 0); add(g, box(10, 9, 4), grey(), 22, -8.5, -1.5); add(g, box(11, 1.4, 10), dark(), 22, -12.3, 2); for (const x of [19.8, 24.2]) add(g, box(1.6, .5, 2.4), yellow(), x, -11.5, 4);
     root.traverse(o => { if (o.isMesh) { let q = o; while (!q.userData.id) q = q.parent; o.userData.part = q.userData.id; o.material.userData = { o: o.material.opacity, t: o.material.transparent, e: o.material.emissive.getHex(), ei: o.material.emissiveIntensity }; } });
     return { root, parts };
   };
