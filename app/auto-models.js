@@ -39,7 +39,7 @@
       coarse: ['磨豆机正在磨的时候，按下磨豆旋钮，往大数字拧一格。', '旋钮在豆仓里面。只能在磨的时候拧，一次只拧一格。再做 2–3 杯，才看得出变化。', 'While the grinder is running, press the grind knob down and turn it one notch to a higher number.', 'The knob is inside the bean hopper. Turn it only while it grinds, one notch at a time. Make 2–3 more drinks before you judge.'],
       temp: ['把咖啡温度调到最高。', '先关机。按住“咖啡量”键，等它的灯亮起。再按到 3 个灯都亮，按启动键确认，然后开机。', 'Set the coffee temperature to the highest level.', 'Switch the machine off. Hold the coffee quantity icon until its lights come on, tap until all 3 are lit, press start to confirm, then switch on.'],
       strong: ['把咖啡浓度调高一档，再做一杯。', '按“浓度”键，3 档里最高的最浓。', 'Raise the aroma strength one level and make another cup.', 'Tap the aroma strength icon. The highest of the 3 levels is the strongest.'],
-      spout: ['用细毛刷或针，把咖啡出口的小孔通一通。', '先关机放凉。通完用湿布擦干净。', 'Clear the small holes in the coffee spout with a pipe cleaner or a needle.', 'Switch off and let it cool first. Wipe it with a damp cloth afterwards.'],
+      spout: ['关机放凉，再用细毛刷或针，把咖啡出口的小孔通一通。', '通完用湿布擦干净。', 'Switch off, let it cool, then clear the small holes in the coffee spout with a pipe cleaner or a needle.', 'Wipe it with a damp cloth afterwards.'],
       chute: ['关机并拔掉插头，用勺柄把咖啡粉口里的粉捅下去。', '先取出冲泡组件，再打开粉口的盖子，勺柄上下动几次。掉下来的粉要清干净。', 'Switch off, unplug, and push the packed coffee down the chute with a spoon handle.', 'Take the brew group out first. Open the chute lid and work the handle up and down a few times, then clear away the coffee that falls.'],
       seat: ['取下水箱，加满水，再装回去，推到底。', '没推到底，机器会吸进空气。', 'Take the water tank off, fill it, and push it back in as far as it goes.', 'If it is not fully in, the machine draws in air.']
     },
@@ -50,7 +50,7 @@
       temp: ['在设置里把咖啡温度调到“高”。', '按住设置键约 5 秒，等设置的灯亮起，选“咖啡温度”，再选“高”并确认。', 'Set the coffee temperature to high in the settings.', 'Hold the settings button for about 5 seconds until its lights come on, choose coffee temperature, pick high and confirm.'],
       strong: ['把咖啡浓度选为“浓”，再做一杯。', '有淡、中、浓三档。', 'Choose the strong aroma and make another cup.', 'There are three levels: mild, medium and strong.'],
       rinse: ['做咖啡前，先冲洗一次管路。', '按住冲洗键约 5 秒，热水会从咖啡出口流出。' + HOT[0], 'Run a rinse just before you make coffee.', 'Hold the rinse button for about 5 seconds. Hot water runs from the coffee spouts. ' + HOT[1]],
-      spout: ['用布擦咖啡出口，再用牙签把小孔通开。', '先放凉。两个出口都要看。', 'Wipe the coffee spouts with a cloth and clear the holes with a toothpick.', 'Let them cool first, and check both.'],
+      spout: ['等咖啡出口放凉，用布擦净，再用牙签把小孔通开。', '两个出口都要看。', 'Let the coffee spouts cool, wipe them with a cloth and clear the holes with a toothpick.', 'Check both of them.'],
       chute: ['关机并拔掉插头，用刷子清干净咖啡粉口。', '打开粉口的盖子，把结块的粉刷掉。', 'Switch off, unplug, and clear the ground coffee funnel with the brush.', 'Open its lid and brush out the packed coffee.'],
       seat: ['取下水箱，加满水，再装回去，推到底。', '没装到位，缺水的灯会一直亮。', 'Take the water tank off, fill it, and push it back in as far as it goes.', 'If it is not seated, the water light stays on.']
     },
@@ -75,7 +75,7 @@
       coarse: ['按下豆仓里的磨豆旋钮，用随机的钥匙往粗的方向拧一格。', '标记越大，磨得越粗。一次只拧一格，再做几杯看变化。', 'Press the grind knob inside the hopper and turn it one notch coarser with the key supplied.', 'The larger the mark, the coarser the grind. One notch at a time, then make a few cups.'],
       temp: ['把这种咖啡的温度调到最高。', '选好饮品，按 TEMP 键，直到显示最高温度。做完后机器会问要不要保存。', 'Set this coffee to the highest temperature.', 'Pick the drink and press TEMP until it shows the highest level. The machine offers to save it afterwards.'],
       strong: ['把咖啡浓度调高一档，再做一杯。', '选好饮品后按浓度键，一共 5 档。', 'Raise the aroma one level and make another cup.', 'Pick the drink, then press the aroma button. There are 5 levels.'],
-      spout: ['用小瓶刷把咖啡出口的小孔刷干净。', '先关机放凉。', 'Clean the holes in the coffee spout with a small bottle brush.', 'Switch off and let it cool first.'],
+      spout: ['关机放凉，再用小瓶刷把咖啡出口的小孔刷干净。', '每个小孔都要刷到。', 'Switch off, let it cool, then clean the holes in the coffee spout with a small bottle brush.', 'Get into every hole.'],
       chute: ['关机并拔掉插头，用勺柄把粉道里的粉清干净。', '先取出冲泡组件，再从上面的咖啡粉口捅几下。掉下来的粉要清走。', 'Switch off, unplug, and clear the coffee duct with a spoon handle.', 'Take the brew group out first, then work the handle in the ground coffee opening. Clear away what falls.'],
       seat: ['取下水箱，加满水，擦净底座，再装回去推到底。', '可以这样取放两三次，把空气赶出来。', 'Take the water tank off, fill it, wipe its seat and push it fully back in.', 'Doing this two or three times helps push the air out.']
     }
@@ -143,7 +143,7 @@
       : k === 'jura' ? [
         ['wash', 'milk', 'autofroth', ['auto.milkdirty'], '拔下奶管，取下奶泡器，全部拆开冲洗。', '奶渍很硬，就先泡在 250 毫升水加一份 JURA 奶路清洁剂里。装回时每个零件都要推紧。', 'Pull off the milk pipe, take the frother off, pull it all apart and rinse it.', 'For hard residue, soak the parts first in 8.5 oz (250 ml) of water with one dose of JURA milk cleaner. Push every part firmly back together.'],
         ['pipe', 'milk', 'autopipe', ['auto.milkpipe'], '换一根新的奶管和出奶嘴。', '大约 3 个月就该换一次。', 'Fit a new milk pipe and milk spout.', 'They are due about every 3 months.'],
-        ['black', 'milk', 'autoconnector', ['auto.milkhole'], '取下奶泡器，拧下黑色接头，清洗干净。', '只在蒸汽或水很小、水泵声音很轻时做。用咖啡粉量勺上的六角孔来拧，装回时只用手拧紧。先放凉。', 'Take the frother off, unscrew the black connector and clean it.', 'Do this only if there is little steam or water and the pump is very quiet. Use the hexagonal hole in the coffee spoon, and tighten by hand only. Let it cool first.']]
+        ['black', 'milk', 'autoconnector', ['auto.milkhole'], '放凉后取下奶泡器，拧下黑色接头，清洗干净。', '只在蒸汽或水很小、水泵声音很轻时做。用咖啡粉量勺上的六角孔来拧，装回时只用手拧紧。', 'Let it cool, take the frother off, unscrew the black connector and clean it.', 'Do this only if there is little steam or water and the pump is very quiet. Use the hexagonal hole in the coffee spoon, and tighten by hand only.']]
       : [
         ['wash', 'milk', 'autofroth', ['auto.milkdirty', 'auto.milkfit'], '放凉后，取下奶泡器，拆开用清水洗。', '装回时每个零件都要装到位。用蒸汽棒的那款，拧下喷嘴冲洗。', 'Once cool, take the frother off, pull it apart and rinse it.', 'Fit every part back properly. On the version with a steam wand, unscrew the tip and rinse that.'],
         ['purge', 'milk', 'autoair', ['auto.milkhole'], '放一点热水，把里面的奶冲出来。', '下面放一个杯子，选“HOT WATER”。可能先喷蒸汽，手离远一点。', 'Run a little hot water to flush out the milk inside.', 'Put a cup underneath and choose HOT WATER. Steam may come first, so keep clear.']])
