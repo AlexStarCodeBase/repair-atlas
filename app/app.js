@@ -1026,7 +1026,7 @@
     if (st.view === 'web') $('out').textContent = ''; else drawOut();
     const step = inStep(), was = document.body.classList.contains('step'); document.body.classList.toggle('step', step); $('ask').hidden = step || ['works', 'decide'].includes(st.view); $('out').setAttribute('aria-live', ['works', 'decide'].includes(st.view) ? 'off' : 'polite');
     if (step !== was) { $('scroll').scrollTop = 0; if (narrow.matches && step) scrollTo(0, 0); }
-    if (step && !narrow.matches) fitStep();
+    if (step && !narrow.matches) { fitStep(); fitQuote(); }
     guideLine();
     const aim = st.cat + showing() + step; if (scene3 && aim !== aimed) { aimed = aim; scene3.focus(showing()); }
     note(); if (!failed && scene3) scene3.sync();
@@ -1079,6 +1079,11 @@
     const hides = e => e.getBoundingClientRect().bottom > bar.getBoundingClientRect().top, last = o.querySelector('.step-card .goalt') || head;
     for (const c of ['tight', 'snug', 'close']) if (hides(last)) o.classList.add(c);
     if (hides(head)) bar.classList.add('late');
+  }
+  // A quote has its questions in the page, not in a bar: in a short window it is set smaller, so that they and all their answers are in sight before anything is scrolled.
+  function fitQuote() {
+    const o = $('out'), s = $('scroll'), y = s.scrollTop, last = [...o.querySelectorAll('.qt .dc-chips button:not([data-k^=q-to-])')].pop(); o.classList.remove('lean', 'leaner'); if (!last) return;
+    for (const c of ['lean', 'leaner']) if (last.getBoundingClientRect().bottom - s.getBoundingClientRect().top + s.scrollTop > s.clientHeight) o.classList.add(c); s.scrollTop = y;
   }
   let failed = false, aimed = '';
 
