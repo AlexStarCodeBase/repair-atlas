@@ -869,6 +869,7 @@
       return;
     }
     if (st.view === 'decide') return drawDecide(o);
+    if (CARE && st.cat === 'wash' && (st.view === 'list' && !st.part || ['choose', 'guess', 'none'].includes(st.view) && CARE.asked(st.q))) o.append(CARE.entry(st.q));
     if (st.view === 'none' && aidBox(st.q)) return o.append(aidBox(st.q));
     if (st.view === 'none') return o.append(el('h2', { textContent: t('none') }), el('p', { textContent: t('nonet') }));
     if (['choose', 'guess'].includes(st.view) && !(st.misfit && st.misfit[6])) { const n = modelNote(); if (n) o.append(n); }
@@ -1011,7 +1012,7 @@
     for (const [id, k] of [['swapt', 'swap'], ['exl', 'ex'], ['xray', 'xr'], ['reset', 'rs'], ['ql', 'ql'], ['find', 'find'], ['web', 'web'], ['lang', 'lang'], ['note', 'note'], ['legal', 'legal']]) $(id).textContent = t(k); $('wrong').textContent = window.AtlasReport.T[st.lang].open;
     $('web').textContent = t(canAsk() ? 'web' : 'openb'); $('web').hidden = !WEB || !(['guess', 'web', 'need'].includes(st.view) || st.view === 'choose' && st.loose); $('q').placeholder = mod() && mod().about && P().text[st.lang].ph2 || t('ph'); if (esp()) { $('ql').textContent = ES.T.ask; $('find').textContent = ES.T.go; $('q').placeholder = ES.T.ph; }
     $('xray').setAttribute('aria-pressed', st.xray); $('explode').value = closed() ? 0 : st.ex;
-    document.querySelectorAll('#cats button').forEach(b => { b.hidden = !PACKS[b.dataset.cat]; b.textContent = t('kinds')[b.dataset.cat]; b.setAttribute('aria-pressed', b.dataset.cat === st.cat); }); $('cats').setAttribute('aria-label', t('kindl'));
+    document.querySelectorAll('#cats button[data-cat]').forEach(b => { b.hidden = !PACKS[b.dataset.cat]; b.textContent = t('kinds')[b.dataset.cat]; b.setAttribute('aria-pressed', b.dataset.cat === st.cat); }); $('cats').setAttribute('aria-label', t('kindl'));
     menu(); $('every').textContent = t(every ? 'close' : 'every'); $('every').setAttribute('aria-expanded', every); $('more3').textContent = t('view3'); $('swapt').textContent = t(st.model ? 'swap' : 'choose'); $('swap').classList.toggle('go', !st.model); $('legals').textContent = t('legals');
     tagUI();
     specLine();
@@ -1029,6 +1030,7 @@
     guideLine();
     const aim = st.cat + showing() + step; if (scene3 && aim !== aimed) { aimed = aim; scene3.focus(showing()); }
     note(); if (!failed && scene3) scene3.sync();
+    if (CARE) { CARE.redraw(); const b = $('care'); b.hidden = false; b.textContent = CARE.word(); b.onclick = () => CARE.open(); }
     route();
   }
   // The guided line (line.js) takes over the window for a check that has the data for it, on a computer. The page underneath stays as it is and holds the answers:
@@ -1043,10 +1045,14 @@
       src: k => S[k], page: t('guide').page, why: k => F.whyOf(flow(), k), shots: n => window.AtlasPairs.of(n, st.id), shot: k => drawn(X.draw(k, ''), 'shot'), part: pn, key: k => K && K[k] && K[k][1 + li()], help: help ? { title: help[st.lang][0], steps: help[st.lang][2], src: help.src[0] } : null, phone: w && w.phone || null,
       scene: { key: st.cat + '/' + st.model, THREE: window.THREE, build: x => P().build(x, mod()), inner: P().hidden.filter(x => x !== 'tank'), reduced: () => matchMedia('(prefers-reduced-motion: reduce)').matches } });
   }
+  // "How do I wash this?" (care.js) is a page of its own over the whole window, with its own button beside the sections and its own address. The washing machines link to it. It reads the washers and changes nothing here.
+  const CARE = PACKS.wash && window.AtlasCareView || null;
+  if (CARE) CARE.setup({ el, li, lang: () => $('lang').onclick(), report, leave: () => { CARE.close(); draw(); }, danger: () => { CARE.close(); if (st.cat !== 'wash') setCat('wash'); halt('wash', null); showStop(); } });
   // Every model and every problem has its own address (route.js), so it can be sent to someone and the browser's Back button works.
   // Side pages, such as how it works, keep the address of the answer they were opened from. A warning is never an address of its own.
   const R = window.AtlasRoute; let going = false;
   function route(first) {
+    if (CARE && CARE.on()) return;
     if (['works', 'decide', 'real', 'web'].includes(st.view)) return;
     const to = R.make(st.cat, st.model, inStep() ? st.id : null), name = [inStep() && entry()[st.lang][0], carName(), 'Repair Atlas'].filter(Boolean).join(' · ');
     document.title = name; if (to === location.hash) return;
@@ -1054,6 +1060,7 @@
     try { history[first || going || st.view === 'danger' ? 'replaceState' : 'pushState'](null, '', to); } catch (x) { }
   }
   function visit() {
+    if (CARE && CARE.visit()) return;
     const to = R.read(location.hash, APIS); if (!to || location.hash === R.make(st.cat, st.model, inStep() ? st.id : null)) return;
     going = true;
     try {
@@ -1097,7 +1104,7 @@
   $('q').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('ask').requestSubmit(); } };
   $('web').onclick = web; $('q').addEventListener('compositionend', () => narrowDown()); $('every').onclick = () => { if (!every) { commit(); if (stopped()) return showStop(); } every = !every; draw(); if (every) $('scroll').scrollTop = 0; };
   $('more3').onclick = () => { const on = $('tools').classList.toggle('open'); $('more3').setAttribute('aria-expanded', on); };
-  document.querySelectorAll('#cats button').forEach(b => { b.onclick = () => setCat(b.dataset.cat); });
+  document.querySelectorAll('#cats button[data-cat]').forEach(b => { b.onclick = () => setCat(b.dataset.cat); });
   $('part').onchange = e => { const v = e.target.value; if (v.startsWith('sys:')) return solo(v.slice(4)); if (!v && alone) { endSolo(); st.part = null; } setPart(v || null); };
   $('solo').onclick = () => alone ? leaveSolo() : solo('part');
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && alone && !e.isComposing && $('menu').hidden) leaveSolo(); });
@@ -1401,8 +1408,9 @@
     try { st.lang = localStorage.getItem('atlas-language') === 'zh' ? 'zh' : 'en'; const c = localStorage.getItem('atlas-cat'); if (PACKS[c]) st.cat = c; } catch (x) { }
     const to = !(d && d.st) && R.read(location.hash, APIS); if (to) { Object.assign(st, { cat: to.cat, model: to.model }); if (mod()) st.brand = mod().brand; }
     if (d && d.st) { Object.assign(st, d.st); if (!PACKS[st.cat]) st.cat = 'coffee'; if (st.view === 'web') st.view = 'list'; if (!mod()) st.model = st.brand = ''; if (st.view === 'works' && !(st.work && modes().includes(st.work.mode))) st.view = 'list'; if ((st.id && !entry()) || (st.part && !partsOf(mod()).includes(st.part))) Object.assign(st, { id: null, part: null, view: 'list' }); $('q').value = st.q; }
+    const care = CARE && CARE.wants(location.hash) && location.hash;
     mount(); later();
-    going = true; draw(); if (to && to.id) openEntry(to.id); going = false; if (scene3 && showing()) scene3.focus(showing());
+    going = true; draw(); if (to && to.id) openEntry(to.id); going = false; if (care) { try { history.replaceState(null, '', care); } catch (x) { } CARE.visit(); } if (scene3 && showing()) scene3.focus(showing());
   }
   // Reloading the page, or coming back to it from a source, goes on where the reader was. This stays in the browser tab and is gone when the tab is closed.
   // Another version of the page, or another address, starts clean.
