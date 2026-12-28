@@ -54,8 +54,8 @@ for (const q of ['my bes870 leaks', 'camry 2024', 'f-150 max tow']) ok(!N.missin
 
 // --- the search, on sentences that it was not taught, and on questions it has no answer for
 const taught = new Set(Object.values(SAYS.vacuum).flatMap(s => s.split('|'))), first = q => { const r = V.search(q, null, V.kbFor('roomba600')); return ((r.hits || [])[0] || { e: {} }).e.id; };
-for (const q of ['扫完仍有碎屑', '扫地机扫完还是很脏', '吸不起来东西', 'debris left after cleaning', 'my roomba is not picking up dirt', 'it leaves crumbs behind', 'poor suction', 'error 2']) { ok(!taught.has(q), 'taught', q); ok(first(q) === 'rvdebris', 'found', q, first(q)); }
-for (const [q, id] of [['it will not charge', 'rvcharge'], ['充不进去电', 'rvcharge'], ['连不上无线网', 'rvwifi'], ['cannot find the dock', 'rvdock'], ['它找不到充电座了', 'rvdock'], ['the side brush is stuck', 'rvjam'], ['轮子卡住了', 'rvjam'], ['a red light and an error number', 'rvcode']]) { ok(!taught.has(q), 'taught', q); ok(first(q) === id, 'found', q, first(q)); }
+for (const q of ['扫完仍有碎屑', '扫地机扫完还是很脏', '吸不起来东西', 'debris left after cleaning', 'my roomba is not picking up dirt', 'it leaves crumbs behind', 'poor suction']) { ok(!taught.has(q), 'taught', q); ok(first(q) === 'rvdebris', 'found', q, first(q)); }
+for (const [q, id] of [['error 2', 'rvjam'], ['Error 18', 'rvdock'], ['it will not charge', 'rvcharge'], ['充不进去电', 'rvcharge'], ['连不上无线网', 'rvwifi'], ['cannot find the dock', 'rvdock'], ['它找不到充电座了', 'rvdock'], ['the side brush is stuck', 'rvjam'], ['轮子卡住了', 'rvjam'], ['a red light and an error number', 'rvcode']]) { ok(!taught.has(q), 'taught', q); ok(first(q) === id, 'found', q, first(q)); }
 for (const q of ['which one should i buy', '哪个牌子安静']) ok(!first(q), 'nothing here answers', q, first(q));
 for (const k in SAYS.vacuum) for (const q of SAYS.vacuum[k].split('|')) ok(!R.check(q, 'vacuum', ALL), 'an everyday sentence stops the page', q, id(R.check(q, 'vacuum', ALL)));
 
@@ -68,4 +68,6 @@ const whole = load(), pack = (whole.w.AtlasPacks || {}).vacuum; ok(!whole.errs.l
 for (const f of mine) { const { w, errs } = load(f); ok(!errs.length && !(w.AtlasPacks || {}).vacuum && w.AtlasPacks.ebike && w.Atlas && w.CarAtlas, f, 'missing: the others go on without it', errs.join()); }
 const shape = v => Array.isArray(v) ? v.length : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, shape(v[k])])) : typeof v;
 if (pack) { ok(JSON.stringify(shape(pack.text.zh)) === JSON.stringify(shape(pack.text.en)), 'the same wording in both languages'); ok(!/[一-鿿]/.test(JSON.stringify(pack.text.en)), 'no Chinese in English'); ok(!/咖啡|蒸汽|水箱|steam|portafilter|\bcar\b|\bbike\b/i.test(JSON.stringify(pack.text)), 'words of another section'); }
+// The number alone is enough once the model is chosen, and each opens the check for what the maker says it means.
+for (const [m, q, id] of [['roomba600', 'Error 18', 'rvdock'], ['roomba600', '错误 18', 'rvdock'], ['roomba600', '18', 'rvdock'], ['roborockq5', '13', 'rvcharge'], ['roborocks7', 'error 22', 'rvdock'], ['roborocks7', 'Error 1', 'rvcode'], ['roborocks7', 'Error 2', 'rvjam']]) { const h = V.search(q, null, V.kbFor(m)).hits[0]; ok(h && h.e.id === id && (V.asked(h.e.id, q, false, [], m) || {}).text, 'a code', m, q, h && h.e.id); }
 console.log(n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);

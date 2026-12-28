@@ -12,7 +12,7 @@
     'lw.fill': link('operates', 'laundry', 'wdrum', '装到大约三分之二时转得最好。太多、太少都会偏。', 'It works best about two thirds full. Too much and too little both unbalance it.', 'lwue'),
     'lw.level': link('causes', 'wfeet', 'wbody', '机器没放平，脱水时就会晃。', 'A washer that is not level shakes in the spin.', 'lg36man lwshake'),
     'lw.nuts': link('operates', 'wfeet', 'wbody', '调平以后，四只脚的锁紧螺母都要拧紧。', 'Once it is level, the lock nuts of all four feet have to be tight.', 'lwshake'),
-    'lw.push': link('signals', 'wdrum', 'shipbolts', '滚筒能前后动，说明螺栓已经拆了。推不动，说明还在。', 'If the drum moves forward and back, the bolts are out. If it does not, they are still in.', 'lwshake'),
+    'lw.push': link('signals', 'wdrum', 'shipbolts', '滚筒能前后动，说明螺栓已经拆了。推不动，说明可能还在，要到背后看。', 'If the drum moves forward and back, the bolts are out. If it does not, they may still be in. Look at the back.', 'lwshake'),
     'lw.bolts': link('causes', 'shipbolts', 'wdrum', '运输螺栓没拆就用，会剧烈抖动，还可能永久损坏机器。', 'Running it with the shipping bolts in causes hard shaking and can damage it for good.', 'lwshake'),
     'lw.foam': link('causes', 'foamblock', 'wdrum', '运输时垫在底下的泡沫托也可能还卡着。', 'The foam block that held the drum in transport may still be stuck underneath.', 'lwshake'),
     // Water that stays in, and wet laundry. The keys name every maker's page that says it; the last one is shown as general where a maker's own pages do not.
@@ -39,7 +39,7 @@
     'wv.some': link('signals', 'wdrum', 'wbody', '脱水加速和减速时，有一点抖是正常的。', 'Some vibration while the spin speeds up and slows down is normal.', 'lgtopue lwsam gefshake lwue'),
     'wv.load': link('causes', 'laundry', 'wdrum', '衣服缠在一边，或只洗一件大的，重量就偏了。', 'Laundry on one side, or a single bulky item, puts the weight there.', 'elnoise sq7 lgtopue lwsam gefshake lwwhirl wptshake'),
     'wv.level': link('causes', 'wfeet', 'wbody', '四只脚没有都踩实，脱水时就会晃。', 'A washer that does not stand on all four feet shakes in the spin.', 'sa55man elnoise sq7 sqinst lgtopue lwsam gefshake gelevel lwwhirl wptshake'),
-    'wv.push': link('signals', 'wdrum', 'shipbolts', '滚筒推得动，说明螺栓已经拆了。推不动，说明还在。', 'If the drum gives when you push it, the bolts are out. If it does not, they are still in.', 'lwsam gefshake lwshake'),
+    'wv.push': link('signals', 'wdrum', 'shipbolts', '滚筒推得动，说明螺栓已经拆了。推不动，说明可能还在，要到背后看。', 'If the drum gives when you push it, the bolts are out. If it does not, they may still be in. Look at the back.', 'lwsam gefshake lwshake'),
     'wv.bolts': link('causes', 'shipbolts', 'wdrum', '运输螺栓没拆，滚筒就动不了，脱水时整台机器跟着抖。', 'With the shipping bolts in, the drum cannot move, and the whole washer shakes in the spin.', 'elnoise lwsam gefshake lwwhirl'),
     'wv.pack': link('causes', 'wbody', 'wdrum', '运输用的长杆没拿掉，机器会又抖又响。', 'If the shipping rod was not removed, the washer vibrates and is noisy.', 'getrod'),
     'wv.brace': link('part_of', 'wbody', 'wdrum', '厂家要求，用之前先拆掉运输支架和塞子。', 'The maker wants the shipping brace and the plug out before the washer is used.', 'sqinst2 sqinst'),
@@ -98,7 +98,7 @@
       if (id === 'wadoor' && !n.water) skip(n.child, 'power');
       if (id === 'wastart') skip(n.outlet, 'power');
       if (id !== 'washake') continue;
-      if (n.drum) { n.drum2 = { ...n.drum, to: n.drum.to.map(o => o[0] === 'stuck' ? [o[0], o[1], o[2], 'bolts2', o[4]] : [o[0], o[1], o[2], 'level2']) }; n.bolts2 = then(n.bolts, 'level2'); }
+      if (n.drum) { n.drum2 = { ...n.drum, to: n.drum.to.map(o => o[0] === 'stuck' ? [o[0], o[1], o[2], 'back2', o[4]] : [o[0], o[1], o[2], 'level2']) }; n.back2 = { ...n.back, to: n.back.to.map(o => [o[0], o[1], o[2], { there: 'bolts2', gone: 'level2' }[o[0]] || 'hand', ...o.slice(4)]) }; n.bolts2 = then(n.bolts, 'level2'); }
       if (n.pack) n.pack2 = then(n.pack, 'level2');
       n.level2 = then(n.level, 'load2'); n.load2 = then(n.load, n.calib ? 'calib' : 'hand'); n.when.to.find(o => o[0] === 'new')[3] = n.drum ? 'drum2' : n.pack ? 'pack2' : 'level2';
     }

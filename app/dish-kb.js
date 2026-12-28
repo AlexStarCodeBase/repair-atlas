@@ -9,7 +9,7 @@
     keys: ['按键和屏幕', 'Buttons and display'], plate: ['铭牌', 'Rating plate'], racks: ['碗篮', 'Racks'], sprays: ['喷臂', 'Spray arms'], frontdoor: ['门', 'Door'], tub: ['内胆', 'Tub']
   };
   const S = {
-    dwman: ['Bosch: SHE53B75UC manual', BM + '9001964589_A.pdf'], dwspec: ['Bosch: SHE53B75UC spec sheet', 'https://media3.bsh-group.com/Documents/20744728_SHE53B75UC%20Spec%20Sheet.pdf'],
+    dwman: ['Bosch: SHE53B75UC manual', BM + '9001964589_A.pdf'], dwman2: ['Bosch: SHE53B75UC manual, another edition', BM + '9001798974_A.pdf'], dwspec: ['Bosch: SHE53B75UC spec sheet', 'https://media3.bsh-group.com/Documents/20744728_SHE53B75UC%20Spec%20Sheet.pdf'],
     dwcodes: ['Bosch: dishwasher error codes', 'https://bosch-home.com/us/owner-support/error-codes/dishwashers'], dwuk: ['Bosch UK: water at the bottom of a dishwasher', 'https://www.bosch-home.co.uk/customer-service/get-support/dishwashers/water-in-tub'],
     dwge: ['GE Appliances: dishwasher not draining', 'https://products.geappliances.com/appliance/gea-support-search-content?contentId=16240'], dwwhirl: ['Whirlpool: dishwasher not draining', 'https://producthelp.whirlpool.com/Dishwashers/Product_Info/Dishwasher_Product_Assistance/Dishwasher_Not_Draining'],
     dw1man: ['Bosch: SHX5AEM5N manual', BM + '9001831766_A.pdf'], dw5man: ['Bosch: SHP65CM5N manual', BM + '9001638568_B.pdf'], dw8man: ['Bosch: SHX78CM5N manual', BM + '9001642005_B.pdf'],

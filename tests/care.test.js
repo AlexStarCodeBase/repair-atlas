@@ -13,7 +13,7 @@ for (const k of D.KINDS) {
 }
 for (const k in D.S) line(D.S[k], 'S.' + k, D.OWN[0]);
 ok(new Set(D.KINDS.map(k => k.id)).size === D.KINDS.length, 'every id once'); for (const g of D.GROUPS) { const m = D.KINDS.filter(k => k.in.split(' ').includes(g[0])).length; ok(m > 0 && m <= 15, g[2], 'at most three by five tiles', m); }
-for (const x of D.STAINS) { ok(x.name.length === 2 && (x.id === 'oil' || P.SPOTS.includes(x.id)), x.id, 'a stain'); x.do.forEach(a => line(a, 'stain ' + x.id)); ok(!(x.hot && x.cold), x.id, 'hot or cold'); } for (const x of D.SIGNS) ok(P.SYMBOLS.includes(x[0]) && CJK.test(x[1]) && !CJK.test(x[2]), 'a symbol', x[0]);
+for (const x of D.STAINS) { ok(x.name.length === 2 && (x.id === 'oil' || P.SPOTS.includes(x.id)), x.id, 'a stain'); [...x.do, ...x.soft].forEach(a => line(a, 'stain ' + x.id)); ok(!x.soft.some(a => /含酶|漂白|去渍剂|去色剂|刷/.test(a[0])), x.id, 'the gentle way names no enzymes, no bleach, no stain remover and no brush'); ok(!(x.hot && x.cold), x.id, 'hot or cold'); } for (const x of D.SIGNS) ok(P.SYMBOLS.includes(x[0]) && CJK.test(x[1]) && !CJK.test(x[2]), 'a symbol', x[0]);
 
 // --- every way through
 const DIRT = C.SOIL.flatMap(x => x === 'stain' ? D.STAINS.map(y => ['stain', y.id]) : [[x, null]]);
@@ -24,12 +24,16 @@ for (const k of D.KINDS) for (const label of C.LABEL) for (const [soil, stain] o
   else if (soil === 'fuel') ok(p.stop === 'fuel' && asked === 3 && !p.steps, who, 'gasoline never goes in the washer');
   if (p.stop) { ok(p.lines.length >= 1, who, 'says what to do'); p.lines.forEach(a => line(a, who, m)); continue; }
   ok(p.steps.length >= 5 && p.steps[p.steps.length - 1].id === 'dry' && p.steps.length <= 6, who, 'steps, ending with drying', p.steps.length); for (const x of p.steps) { if (x.q) line(x.q.slice(0, 2), who); ok(x.items.length, who, x.id, 'has something to do'); [...x.items, ...(x.bans || [])].forEach(a => line(a, who, m)); }
+  // One page never says two opposite things about one stain. What is forbidden (bans) may name it, what is asked for may not.
+  const todo = p.steps.flatMap(x => x.items), says = re => todo.some(a => a !== D.S.nodye && a !== D.S.noalcohol && a !== D.S.shellspot && re.test(a[0]));
+  if (k.mild || p.way === 'hand' && !k.scrub) { ok(!says(/含酶|去渍剂|去色剂|漂白剂/), who, 'delicate: no enzymes, stain remover or bleach'); ok(!says(/搓洗|揉进|刷掉|用肥皂擦/), who, 'delicate: nothing is rubbed'); } if (k.nobleach) ok(!says(/漂白剂泡|去色剂/), who, 'its page rules out bleach'); if (k.id === 'acetate') ok(!says(/用酒精|蘸外用酒精/), who, 'no alcohol'); if (k.scrub && p.way === 'hand') ok(!p.steps.some(x => (x.bans || []).includes(D.S.rub)), who, 'a brush and "do not rub" are not on one page'); if (k.mild) ok(!todo.includes(D.S.level), who, 'delicate: no higher soil level');
   // Oil and heat never meet, and nothing is tumbled that is usually not.
   if (stain) ok(p.steps[0].id === 'stain', who, 'the stain comes first'); if (stain === 'oil') ok(!['low', 'medium'].includes(p.dry) && p.steps[0].id === 'stain', who, 'oil is washed out by hand first and never tumbled', p.dry); if (['hang', 'flat'].includes(k.dry)) ok(p.dry === k.dry, who, 'stays out of the dryer', p.dry);
   if (label === 'none' || p.way === 'hand') ok(['hang', 'flat'].includes(p.dry), who, 'no dryer without a word from the label');
   if (label === 'hand') ok(p.way === 'hand' && !p.set, who, 'a hand wash label means by hand');
   if (p.way !== 'machine') continue; const g = p.set, dirt = D.STAINS.find(x => x.id === stain) || {}, want = label === 'none' || dirt.cold ? 'cold' : (soil === 'heavy' || dirt.hot || dirt.id === 'oil') && k.heavy && k.heavy.temp || (k.temp === 'label' ? 'cold' : k.temp);
   ok(g.name && HOT.indexOf(g.temp) >= HOT.indexOf(want), who, 'never hotter than meant', g.temp, want); if (label === 'none' || stain === 'blood') ok(HOT.indexOf(g.temp) >= 3, who, 'cold without a label, and with blood on it'); if (k.spin) ok(FAST.indexOf(g.spin) >= FAST.indexOf(k.spin), who, 'never faster than meant');
+  if (label !== 'none') ok(g.tempwhy && (!dirt.cold || g.tempwhy === D.S.blood) && ((dirt.cold ? 'cold' : want) === (k.temp === 'label' ? 'cold' : k.temp) || g.tempwhy !== k.why.temp), who, 'the reason fits the temperature');
   if (m) { const c = Object.values(m.cycles.list).find(x => x.name === g.name); ok(c && c.temps.includes(g.temp) && c.spins.includes(g.spin), who, 'a setting this washer has', g.name, g.temp, g.spin); ok(!(m.cycles.never || {})[k.id], who, 'its manual allows it'); }
   ok(p.steps.find(x => x.id === 'soap').bans.some(a => a === D.S.mix), who, 'bleach is never mixed'); if (k.warn && stain !== 'oil') ok(p.warn, who, 'its warning is on the plan');
 }

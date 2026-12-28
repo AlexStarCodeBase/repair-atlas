@@ -41,12 +41,12 @@
     if (o.hot) n.hot = { kind: 'ask', part: o.hot[0], pic: 'knob', why: ['noflow.split'], zh: o.hot[1], en: o.hot[2],
       to: [[...YES, o.wipe === 0 ? 'clean' : 'wipe', ['冲煮头这一侧的水路堵了', 'a blockage on the group head side']], [...NO, o.prime ? 'prime' : 'clean', ['水泵或共用的水路有问题', 'the pump or the shared water path']], [...DUNNO, o.prime ? 'prime' : 'clean']] };
     // No water on either side: the maker's general page draws water in before it thinks of descaling. prime = the button for one cycle.
-    if (o.prime) n.prime = { kind: 'do', part: 'group', pic: 'flush', why: ['noflow.repeat'], zh: [`不装手柄，按${o.prime[0]}冲一次，等它自己停。来回做几次，直到水稳稳流出来。`, '下面放一个大杯子，水很烫。水箱要一直有水。'], en: [`With the portafilter off, press ${o.prime[1]} and let it stop by itself. Do this a few times, until water flows steadily.`, 'Put a large cup underneath. The water is very hot. Keep water in the tank.'],
+    if (o.prime) n.prime = { kind: 'do', part: 'group', pic: 'flush', why: ['noflow.repeat'], zh: [`不装手柄，按${o.prime[0]}冲一次，等它自己停。来回做几次，水稳了就停。`, '下面放一个大杯子，水很烫。水箱要一直有水。几次都没有水，就别再试了。'], en: [`With the portafilter off, press ${o.prime[1]} and let it stop by itself. Do this a few times and stop once water flows steadily.`, 'Put a large cup underneath. The water is very hot. Keep water in the tank. If a few runs bring none, stop trying.'],
       to: [[...WORKS, 'solved'], [...STILL, 'clean']] };
     if (o.wipe !== 0) n.wipe = { kind: 'do', part: 'gasket', pic: 'groupwipe', why: ['noflow.screen'], zh: [`放凉后用湿布擦净冲煮头和分水网，再${o.run[0]}。`, '不要自己拆分水网。'], en: [`Let it cool, wipe the group head and shower screen with a damp cloth, then ${o.run[1]}.`, 'Do not take the shower screen out.'],
       to: [[...WORKS, 'solved'], [...STILL, last]] };
     if (o.screen && n.wipe) Object.assign(n.wipe, { list: 'screen', zh: [n.wipe.zh[0], '还是脏，下面有拆下来洗的步骤。'], en: [n.wipe.en[0], 'Still dirty? The steps for taking the screen out are below.'] });
-    if (o.scale) n.clean = { kind: 'do', part: 'tank', pic: 'descale', why: ['noflow.scale'], list: 'descale', zh: [`运行一次${o.scale[0]}。`, '下面有完整步骤。完全不出水时程序可能走不完，就选“还是不出水”。'], en: [`Run the ${o.scale[1]} once.`, 'The full steps are below. If no water moves at all, the cycle may not finish. Choose "Still nothing".'],
+    if (o.scale) n.clean = { kind: 'do', part: 'tank', pic: 'descale', why: ['noflow.scale'], list: 'descale', zh: [`运行一次${o.scale[0]}。`, '下面有完整步骤。除垢液没有流出来，或冲洗没走完，就选“没做，或做不了”。'], en: [`Run the ${o.scale[1]} once.`, 'The full steps are below. If the descaler never ran out, or the rinse did not finish, choose "Not done, or cannot do it".'],
       to: [[...WORKS, 'solved'], [...STILL, 'hand']] };
     return { start: 'tank', seen: ['group', '不出水的位置', 'No water here'], nodes: n };
   }
@@ -62,7 +62,7 @@
   const alarm = (part, why, zh, en, no) => look(part, 'lamps', why, zh, en, [[...YES, 'fill'], [...NO, no], [...DUNNO, 'fill']]);
   const coarser = (why, zh, en, next) => ({ kind: 'do', part: 'porta', pic: 'coarser', why: [why], zh, en, to: [['yes', '出咖啡了', 'Coffee flows now', 'solved'], ['no', '还是不出', 'Still nothing', next, null]] });
   const pin = next => attempt('porta', 'holes', ['noflow.basket'], ['等粉碗放凉，取出来冲净，用细针通开堵住的小孔，再做一杯。', '对着光看，每个小孔都透光才算通了。'], ['Let the basket cool, take it out, rinse it and clear blocked holes with a pin. Then make another cup.', 'Hold it up to the light. Light should show through every hole.'], next, undefined, ['no', '还是不出', 'Still nothing']);
-  const unscale = next => attempt('tank', 'descale', ['noflow.scale'], ['很久没除垢，就除垢一次，再试。', '下面有完整步骤。最近刚做过，或水完全流不动，就选“还是不出水”。'], ['If descaling is overdue, descale once and try again.', 'The full steps are below. If you did it recently, or no water moves at all, choose "Still nothing".'], next, 'descale');
+  const unscale = next => attempt('tank', 'descale', ['noflow.scale'], ['很久没除垢，就除垢一次，再试。', '下面有完整步骤。最近刚做过，就选“还是不出水”。水流不动、没走完，就选“没做，或做不了”。'], ['If descaling is overdue, descale once and try again.', 'The full steps are below. If you did it recently, choose "Still nothing". If no water moves and it cannot finish, choose "Not done, or cannot do it".'], next, 'descale');
   const lift = ['抬起拨杆', 'lift the lever'], backflush = (zh, en) => attempt('group', 'blind', ['noflow.oils'], [zh, '下面有完整步骤。水很烫，先把拨杆放到底，再慢慢取手柄。'], [en, 'The full steps are below. The water is very hot. Put the lever fully down before you ease the portafilter off.'], 'hand', 'clean');
 
   // Weak or no steam. Each step is [part, drawing, links, [中文, 中文], [English, English], list], tried in the order given.
@@ -199,7 +199,7 @@
       to: [[...YES, ...(o.blink ? ['rest'] : ['hand', ['机器报警。拔掉电源，联系厂家客服', 'a fault warning. Unplug it and contact the maker']])], [...NO, first], [...DUNNO, first]] };
     if (o.blink) tries(n, [['rest', 'panel', 'wait', ['power.pause'], ...o.blink]], HEATS, ['no', '还是一起闪', 'Still flashing'], ['hand', ['机器报警，需要联系厂家客服', 'a fault warning, which the maker should look at']]);
     tries(n, [...(o.wake ? [['wake', o.wakepic ? 'group' : 'panel', o.wakepic || 'hold', ['power.sleep'], ...o.wake]] : []), ...(o.before || []), ['wait', o.needle ? 'gauge' : 'panel', 'heatup', ['cold.warm'], ...o.wait], ...(o.extra || [])], HEATS, CHILL, ['water']);
-    const after = [...(o.rest ? [REST[o.rest]] : []), ...(o.scale ? [['scale', 'tank', 'descale', ['cold.scale'], ['很久没除垢，就除垢一次，再试。', '下面有完整步骤。最近刚做过，或水完全是冷的，就选“还是不热”。'], ['If descaling is overdue, descale once and try again.', 'The full steps are below. If you did it recently, or the water is stone cold, choose "Still cold".'], 'descale']] : [])];
+    const after = [...(o.rest ? [REST[o.rest]] : []), ...(o.scale ? [['scale', 'tank', 'descale', ['cold.scale'], ['很久没除垢，就除垢一次，再试。', '下面有完整步骤。最近刚做过，就选“还是不热”。水完全是冷的，就先不做，选“没做，或做不了”。'], ['If descaling is overdue, descale once and try again.', 'The full steps are below. If you did it recently, choose "Still cold". If the water is stone cold, leave it and choose "Not done, or cannot do it".'], 'descale']] : [])];
     n.water = { kind: 'ask', part: 'group', pic: 'hotrun', why: ['cold.cup', 'cold.cutout'], zh: ['不装手柄，放半杯水。水冒热气吗？', '只看热气，不要用手试。'], en: ['Leave the portafilter off and run half a cup of water. Does it steam?', 'Look for steam. Do not test it with your hand.'],
       to: [['yes', '冒热气', 'Yes, it steams', 'goto:lukewarm'], ['no', '不冒，是凉的', 'No, it is cold', after.length ? after[0][0] : 'hand', NOHEAT], [...DUNNO, after.length ? after[0][0] : 'hand']] };
     if (after.length) tries(n, after, HEATS, CHILL, end);
@@ -291,13 +291,13 @@
       tank: look('tank', 'tank', ['noflow.empty'], ['水箱里有水吗？', '看一眼水位，不够就算“不是”。'], ['Is there water in the tank?', 'Check the level. If it is low, answer "No".'], [[...YES, 'mode'], [...NO, 'fill'], [...DUNNO, 'fill']]),
       fill: attempt('tank', 'tank', ['noflow.empty'], ['把水箱加满，再打开水泵开关。', SPLASH[0]], ['Fill the tank, then switch the pump on.', SPLASH[1]], 'mode'),
       mode: attempt('panel', 'knoboff', ['noflow.mode'], ['把拨杆放回咖啡位置，再打开水泵开关。', SPLASH[0]], ['Set the lever back to coffee, then switch the pump on.', SPLASH[1]], 'refill'),
-      refill: attempt('knob', 'tank', ['noflow.refill'], ['刚打过蒸汽，就给锅炉补水，再试一次。', '下面有完整步骤。最近没打过蒸汽，就选“还是不出水”。'], ['If you have just steamed milk, refill the boiler and try again.', 'The full steps are below. If you have not used steam lately, choose "Still nothing".'], 'hand', 'refill'),
+      refill: attempt('knob', 'tank', ['noflow.refill'], ['刚打过蒸汽，就给锅炉补水，再试一次。', '下面有完整步骤。最近没打过蒸汽，就选“没做，或做不了”。'], ['If you have just steamed milk, refill the boiler and try again.', 'The full steps are below. If you have not used steam lately, choose "Not done, or cannot do it".'], 'hand', 'refill'),
       coffee: { kind: 'do', part: 'porta', pic: 'coarser', why: ['noflow.grind'], zh: ['研磨调粗一点，少放粉，压轻一点，再做一杯。', '还是不出，可能是分水网脏了。手册要求交给维修点处理。'], en: ['Grind a little coarser, use less coffee, tamp more lightly and make another cup.', 'Still nothing? The shower screen may be dirty. The manual leaves that to a service centre.'], to: [['yes', '出咖啡了', 'Coffee flows now', 'solved'], ['no', '还是不出', 'Still nothing', 'hand', ['分水网脏了，需要维修点清理', 'a dirty shower screen, which a service centre should clean']]] }
     })],
     'go/noflow': ['go', dry('tank', {
       tank: look('tank', 'seat', ['noflow.tank'], ['水箱里有水，而且装到位了吗？', '水位低也算“不是”。'], ['Is there water in the tank, and is it fitted properly?', 'If the level is low, answer "No".'], [[...YES, 'boiler'], [...NO, 'fill'], [...DUNNO, 'fill']]),
       fill: attempt('tank', 'tank', ['noflow.tank'], ['把水箱加满并装到位，再按咖啡键。', SPLASH[0]], ['Fill the tank, fit it properly, then press the coffee button.', SPLASH[1]], 'boiler'),
-      boiler: attempt('group', 'flush', ['noflow.boiler'], ['刚打过蒸汽，就给锅炉补水，再试一次。', '下面有完整步骤。最近没打过蒸汽，就选“还是不出水”。'], ['If you have just steamed milk, refill the boiler and try again.', 'The full steps are below. If you have not used steam lately, choose "Still nothing".'], 'bare', 'refill'),
+      boiler: attempt('group', 'flush', ['noflow.boiler'], ['刚打过蒸汽，就给锅炉补水，再试一次。', '下面有完整步骤。最近没打过蒸汽，就选“没做，或做不了”。'], ['If you have just steamed milk, refill the boiler and try again.', 'The full steps are below. If you have not used steam lately, choose "Not done, or cannot do it".'], 'bare', 'refill'),
       bare: bare('hand'),
       coffee: { kind: 'do', part: 'porta', pic: 'coarser', why: ['noflow.grind'], zh: ['研磨调粗一点，每杯放约 7–9 克粉，压轻一点，再做一杯。', '水能正常流出，说明问题多半在咖啡粉。'], en: ['Grind a little coarser, use about 7–9 g of coffee per cup, tamp lightly and make another.', 'Water flowed without coffee, so the coffee is the likely reason.'], to: [['yes', '出咖啡了', 'Coffee flows now', 'solved'], ['no', '还是不出', 'Still nothing', 'hand', null]] }
     })],

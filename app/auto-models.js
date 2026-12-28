@@ -257,8 +257,8 @@
     adescale: {
       ph: L(['怎么除垢', '“Calc / Clean”灯慢慢闪，就该除垢了。大约 30 分钟，中间不要停。', ['只用飞利浦除垢剂，不要用醋。机器保持开着，取下奶壶或奶泡器。', '倒空接水盘和渣盒，装回去。', '倒空水箱，取出 AquaClean 滤芯。倒进整瓶除垢剂，加水到 Calc / Clean 线，装回。', '咖啡出口和热水口下面放一个 1.5 升的容器。', '按住 Calc / Clean 键 3 秒，再按启动键。水很烫。', '水箱空了，就冲净水箱，加清水到 Calc / Clean 线。倒空容器放回，再按启动键冲洗约 3 分钟。', '停水后等饮品的灯全亮，再装上新的 AquaClean 滤芯。']],
         ['How to descale', 'It is due when the Calc / Clean light flashes slowly. It takes about 30 minutes. Do not stop it halfway.', ['Use Philips descaler only, never vinegar. Leave the machine on and take off the milk container or frother.', 'Empty the drip tray and grounds container and put them back.', 'Empty the tank and take the AquaClean filter out. Pour in the whole bottle of descaler, fill with water to the Calc / Clean line and refit the tank.', 'Put a 1.5 liter container under the coffee spout and the hot water spout.', 'Hold Calc / Clean for 3 seconds, then press start. The water is very hot.', 'When the tank is empty, rinse it and fill with fresh water to the Calc / Clean line. Empty the container, put it back and press start for a 3-minute rinse.', 'When the water stops, wait until all drink lights stay on, then fit a new AquaClean filter.']], { hot: 1 }),
-      ph4: L(['怎么除垢', '屏幕提示时就要做。大约 30 分钟，中间不要停。', ['只用飞利浦除垢剂，不要用醋。取下奶壶或奶泡器。', '点清洁图标（Clean），选“Descaling”。', '倒空接水盘和渣盒，装回去。', '倒空水箱，取出 AquaClean 滤芯。倒进整瓶除垢剂，加水到 Calc / Clean 线，装回。', '咖啡出口和热水口下面放一个 1.5 升的容器，按启动键。水很烫。', '提示时冲净水箱，加清水，让它冲洗到停水。', '最后装上新的 AquaClean 滤芯。', '中途停了：按开关键退出，冲净水箱，加清水到 Calc / Clean 线再开机。放半箱热水，再不加粉做两杯咖啡粉模式倒掉，然后尽快重做一次。']],
-        ['How to descale', 'Do it when the screen asks. It takes about 30 minutes. Do not stop it halfway.', ['Use Philips descaler only, never vinegar. Take off the milk container or frother.', 'Tap the Clean icon and choose Descaling.', 'Empty the drip tray and grounds container and put them back.', 'Empty the tank and take the AquaClean filter out. Pour in the whole bottle of descaler, fill with water to the Calc / Clean line and refit the tank.', 'Put a 1.5 liter container under the coffee spout and the hot water spout and press start. The water is very hot.', 'When it asks, rinse the tank, fill it with fresh water and let it rinse until the water stops.', 'Fit a new AquaClean filter at the end.', 'It stopped halfway: press the on/off button to leave, rinse the tank, fill it with fresh water to the Calc / Clean line and switch on. Run half a tank of hot water, then two cups in the ground coffee mode without coffee, and descale again soon.']], { hot: 1 }),
+      ph4: L(['怎么除垢', '屏幕提示时就要做，每一步先照屏幕上写的做。大约 30 分钟，中间不要停。', ['只用飞利浦除垢剂，不要用醋。取下奶壶或奶泡器。', '点清洁图标（Clean），选“Descaling”。', '倒空接水盘和渣盒，装回去。', '倒空水箱，取出 AquaClean 滤芯。倒进整瓶除垢剂，加水到 Calc / Clean 线，装回。', '咖啡出口和热水口下面放一个 1.5 升的容器，按启动键。水很烫。', '提示时冲净水箱，加清水，让它冲洗到停水。', '最后装上新的 AquaClean 滤芯，除垢就做完了。', '只有中途停了才做：按开关键退出，冲净水箱，加清水到 Calc / Clean 线再开机。放半箱热水，再不加粉做两杯咖啡粉模式倒掉，然后尽快重做一次。']],
+        ['How to descale', 'Do it when the screen asks, and follow what the screen says at each step first. It takes about 30 minutes. Do not stop it halfway.', ['Use Philips descaler only, never vinegar. Take off the milk container or frother.', 'Tap the Clean icon and choose Descaling.', 'Empty the drip tray and grounds container and put them back.', 'Empty the tank and take the AquaClean filter out. Pour in the whole bottle of descaler, fill with water to the Calc / Clean line and refit the tank.', 'Put a 1.5 liter container under the coffee spout and the hot water spout and press start. The water is very hot.', 'When it asks, rinse the tank, fill it with fresh water and let it rinse until the water stops.', 'Fit a new AquaClean filter, and the descale is finished.', 'Only if it stopped halfway: press the on/off button to leave, rinse the tank, fill it with fresh water to the Calc / Clean line and switch on. Run half a tank of hot water, then two cups in the ground coffee mode without coffee, and descale again soon.']], { hot: 1 }),
       evo: L(['怎么除垢', '除垢的灯亮了就要做。大约 45 分钟，开始后不能中断。', ['只用 De\'Longhi 除垢剂。用量和按键顺序，看随机快速指南里“除垢”那几页。', '取出软水滤芯，倒空接水盘和渣盒。', '出口下面放一个 2 升的容器。', '按快速指南开始除垢，让它一直做完。水很烫。', '提示加水时，倒空容器，冲净水箱，加清水到 MAX，做第一次冲洗。', '把滤芯装回，再加清水到 MAX，做第二次冲洗。', '机器要求再冲一次，是因为上次没加到 MAX，照做就行。']],
         ['How to descale', 'Do it when the descale light comes on. It takes about 45 minutes and cannot be stopped once it starts.', ["Use De'Longhi descaler only. The amounts and buttons are on the descaling pages of the quick guide that came with the machine.", 'Take the softener filter out and empty the drip tray and grounds container.', 'Put a 2 liter container under the spouts.', 'Start the descale as the quick guide shows and let it run to the end. The water is very hot.', 'When it asks for water, empty the container, rinse the tank and fill it with fresh water to MAX for the first rinse.', 'Refit the filter, fill to MAX again and run the second rinse.', 'If it asks for one more rinse, the tank was not filled to MAX. Just follow it.']], { hot: 1 }),
       din: L(['怎么除垢', '屏幕显示 Descale 时就要做。大约 45 分钟，做完再停。', ['只用 De\'Longhi 的 EcoDecalk。屏幕提示时按 OK，或进设置，选“Maintenance”，再选“Descale”。', '取下水箱，拿掉滤芯，倒空。除垢剂倒到 A 线，再加 1 升水到 B 线，装回。', '倒空接水盘和渣盒，装回去。', '咖啡出口和热水嘴下面放一个 1.8 升以上的容器，按 OK 开始。流出来的是烫的酸水，不要碰。', '结束后倒空容器，冲净水箱，加清水到 MAX，按 OK 做第一次冲洗。', '装回滤芯，再加清水到 MAX，做第二次冲洗。', '最后倒空接水盘和渣盒。']],
@@ -338,6 +338,42 @@
     }
     return GUIDED;
   };
+  // What a code on the display means, said before anything is checked. The words come from the list of codes of the chosen model (list = its id), so nothing is written twice: a line such as
+  // "Error 18: it cannot get back to its base. ..." gives the code, its meaning and what to do. route = { family: { answer: 'code code' } } names the codes that have a check of their own; the others open the list.
+  // see = { family: { code: answer } } offers a second answer under the line, for a code that is no fault. bare = a number alone is a code here. A code that is not in the list is said to be missing.
+  // It wraps `search` (the code opens its answer) and adds `asked` (the line above that answer, see askedLine in app.js).
+  A.codesOf = (T, { list, models, route = {}, see = {}, bare }) => {
+    const key = c => c.toLowerCase().replace(/[^a-z0-9]/g, ''), num = c => /^\d+$/.test(c) ? String(+c) : c, HEADZ = /(?<=^|。)(?=[^。：]{1,44}：)/, HEADE = /(?<=^|\. )(?=(?:(?:Charging )?[Ee]rrors? )?[A-Z0-9][\w:-]*(?: Open| DETECTED)?(?:, [\w:-]+)*(?:,? or [^.]{1,44}?)?: )/, CHARGING = /充电|\bcharg/i, named = (s, ch, L) => /^\d+(?:[,、 ].{0,30}?)?[：:]/.test(s) && bare ? (L ? ch ? 'Charging error ' : 'Error ' : ch ? '充电错误 ' : '错误 ') + s : s;
+    const SAID = /显示|代码|故障码|错误|报错|编号|屏幕|\b(?:codes?|errors?|err|display(?:s|ed|ing)?|shows?|showing|says|reads|flash\w*|blink\w*|screen)\b/i, rows = new Map();
+    for (const m of models) {
+      const e = m.kb.find(x => x.id === list); if (!e || rows.has(m.fam)) continue; const to = Object.fromEntries(Object.entries(route[m.fam] || {}).flatMap(([id, s]) => s.split(' ').map(c => [c, id]))), out = [];
+      e.zh[2].forEach((z, i) => {
+        const zs = z.split(HEADZ), es = e.en[2][i].split(HEADE), one = zs.length !== es.length;
+        zs.forEach((s, j) => { const head = s.split('：')[0], ch = /^充电/.test(head) || !/^错误/.test(head) && j > 0 && /^充电/.test(zs[0]); for (const c of head.replace(/^(?:充电)?错误 ?/, '').split(/、|，| ?或 ?/).map(c => c.trim())) if (/^[A-Za-z0-9][A-Za-z0-9:. -]{0,13}$/.test(c) && /\d|^[A-Za-z]{2,3}$| /.test(c)) out.push({ c: num(key(c)), ch, zh: named(one ? z : s.trim(), ch, 0), en: named(one ? e.en[2][i] : es[j].trim(), ch, 1) }); });
+      });
+      rows.set(m.fam, { e, rows: out.map(r => ({ ...r, to: to[(r.ch ? 'ch' : '') + r.c] || list, see: (see[m.fam] || {})[r.c] || null })) });
+    }
+    const kin = kb => { const e = kb.find(x => x.id === list); return e ? { e, of: [...rows.values()].find(r => r.e.zh === e.zh) || null } : null; };
+    // The row of the code in a sentence; { c, none: 1 } for a number that is not in the list; null when it names no code. Letters alone, or one sign, also turn up in ordinary words: they count alone or beside a word like "code".
+    function read(q, of) {
+      const s = String(q || '').toLowerCase().trim(), said = SAID.test(s), ch = CHARGING.test(s); let c = null;
+      if (bare) { const m = /^#? ?0?(\d{1,2}|\d{4})$/.exec(s) || /(?:错误|代码|故障码|报错|编号|\b(?:error|err|code))(?: ?(?:代码|编号|号|是|为|code|number|no\.?|message))? ?[:：#]? ?0?(\d{1,2}|\d{4})(?!\d)/.exec(s) || /(?:显示|\b(?:shows?|says)) ?0?(\d{1,2})(?=$|[，。,.!?？])/.exec(s) || /(?<![\d.])0?(\d{1,2}) ?(?:号错误|号代码|error\b)/.exec(s); c = m && num(m[1]); if (c === null) return null; }
+      const hit = (of ? of.rows : []).filter(r => r.ch === ch).filter(r => bare ? r.c === c : new RegExp((r.c.length > 2 && /\d/.test(r.c) || said ? '(?<![a-z0-9])' : '^') + r.c.split('').join('[ :.-]?') + (r.c.length > 2 && /\d/.test(r.c) || said ? '(?![a-z0-9])' : '$')).test(s) || /^\d{2}[\d -]*$/.test(s) && r.c.replace(/\D/g, '') === s.replace(/\D/g, '')).sort((a, b) => b.c.length - a.c.length)[0];
+      return hit || (bare ? { c, none: 1, to: list } : null);
+    }
+    const plain = T.search; T.search = (q, part, kb0, ...rest) => {
+      const r = plain(q, part, kb0, ...rest); if (rest.length) return r;   // another section that borrows this search
+      const kb = kb0 || T.KB, k = !r.danger && !r.hurt && !part && q ? kin(kb) : null, x = k && read(q, k.of), e = x && kb.find(y => y.id === x.to); if (!e || x.none && !k.of && r.hits.length && !r.loose) return r;
+      return { ...r, loose: false, ask: false, told: 0, guess: [], hits: [{ e, score: Math.max(2, r.loose || !r.hits.length ? 0 : r.hits[0].score) }, ...(r.loose ? [] : r.hits.filter(h => h.e !== e))] };
+    };
+    const before = T.asked; T.asked = (id, q, zh, trail = [], model = '') => {
+      const m = model && models.find(x => x.id === model), k = m && rows.get(m.fam), x = k && trail.length < 2 && read(q, k); if (!x || x.to !== id) return before ? before(id, q, zh, trail, model) : null;
+      if (x.none) return { kind: 'code', text: zh ? `我们没有找到厂家对编号 ${x.c} 的说明，不猜。先看 App 或说明书，再问厂家客服。` : `We found nothing from the maker about number ${x.c}, and we do not guess. Look in the app or the manual, then ask the maker.` };
+      return { kind: /不是坏了|不是故障|不是错误/.test(x.zh) ? 'go' : 'code', text: zh ? x.zh : x.en, src: k.e.src, to: x.see && m.kb.some(e => e.id === x.see) ? x.see : null };
+    };
+    T.CODES = { read: (q, fam) => read(q, rows.get(fam)), rows };
+  };
+
   const GUIDED = A.answersOf({ M, V, KIND: 'bean', PART1, ANSWERS, JOBS, KEYS, more: { grinder: 1, systems: SYSTEMS } });
   // A numbered error opens the check it belongs to. The list of codes comes second.
   const no = n => ['error ', 'code ', 'error code ', '错误 ', '代码 ', '错误', '代码'].flatMap(w => [3, 5].includes(n) ? [w + '0' + n, w + n] : n > 9 ? [w + n] : [w + '0' + n]).join('|'), NUMBERS = { anocoffee: no(1), abrewer: no(3) + '|' + no(4), awater: no(5), alights: no(11) + '|' + no(14) };
@@ -351,6 +387,8 @@
   A.sureHandle = SURE; A.chips = chips;
   const H = node ? require('./held.js') : root.AtlasHeld;
   A.hold(M);
+  // A number on the screen of these machines: its meaning first, then the check it belongs to.
+  const TOA = { anocoffee: '1', abrewer: '3 4', awater: '5' }, CODEBEAN = { list: 'alights', models: M.filter(m => ['ph4', 'ph55', 'mg'].includes(m.fam)), bare: 1, route: { ph4: TOA, ph55: TOA, mg: TOA } };
   const { partsOf, kbFor, systemsOf, misfit } = A, bean = id => M.find(m => m.id === id), SEMI = A.MODELS.slice(), trip = A.KB.find(e => e.id === 'trip');
   const TRIP = trip && Object.assign({}, trip, { keys: trip.kw.split('|'), parts: ['power', 'boiler'] });
   const AUTO = /全自动|冲泡组件|冲泡器|渣盒|咖啡渣盒|super[- ]?automatic|fully automatic|bean[- ]to[- ]cup|grounds container|pucks container|brew(ing)? (unit|group)\b(?! head)|\binfuser\b|lattego|lattecrema|aquaclean|intenza|magnifica|dinamica|\bjura\b|优瑞|\bphilips\b|飞利浦/i, HANDLE = /手柄|粉碗|压粉|粉饼|冲煮头|分水网|\bporta ?filters?\b|\btamp(er|ing)?\b|\bgroup ?head\b|\bshower screen\b|\bfilter basket\b/i;
@@ -369,5 +407,6 @@
       return ['这像是一台全自动咖啡机', 'This sounds like a bean-to-cup machine', '全自动机和带手柄的机器查法不同。选你的机器。没有你的型号时，请看它自己的说明书。', 'Bean-to-cup machines are checked differently from ones with a handle. Pick yours. If it is not here, follow its own manual.', [], true, chips(M, q)];
     }
   });
+  A.codesOf(A, CODEBEAN);
   if (node) module.exports = A;
 })(typeof self !== 'undefined' ? self : this);

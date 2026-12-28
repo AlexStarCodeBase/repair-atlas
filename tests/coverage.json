@@ -58037,8 +58037,8 @@
    "withPage": 0
   },
   "lgfront/washake": {
-   "questions": 10,
-   "reasons": 17,
+   "questions": 12,
+   "reasons": 19,
    "general": 0,
    "withPage": 0
   },
@@ -58079,8 +58079,8 @@
    "withPage": 0
   },
   "lg4370/washake": {
-   "questions": 10,
-   "reasons": 17,
+   "questions": 12,
+   "reasons": 19,
    "general": 0,
    "withPage": 0
   },
@@ -58121,8 +58121,8 @@
    "withPage": 0
   },
   "lg3600/washake": {
-   "questions": 10,
-   "reasons": 17,
+   "questions": 12,
+   "reasons": 19,
    "general": 0,
    "withPage": 0
   },
@@ -58205,8 +58205,8 @@
    "withPage": 0
   },
   "samfront/washake": {
-   "questions": 10,
-   "reasons": 10,
+   "questions": 12,
+   "reasons": 12,
    "general": 0,
    "withPage": 0
   },
@@ -58331,8 +58331,8 @@
    "withPage": 0
   },
   "gefront/washake": {
-   "questions": 9,
-   "reasons": 9,
+   "questions": 11,
+   "reasons": 11,
    "general": 0,
    "withPage": 0
   },
@@ -58415,9 +58415,9 @@
    "withPage": 0
   },
   "whfront/washake": {
-   "questions": 9,
-   "reasons": 9,
-   "general": 3,
+   "questions": 11,
+   "reasons": 11,
+   "general": 5,
    "withPage": 0
   },
   "whtop/wadoor": {
@@ -58499,9 +58499,9 @@
    "withPage": 0
   },
   "mtfront/washake": {
-   "questions": 9,
-   "reasons": 9,
-   "general": 3,
+   "questions": 11,
+   "reasons": 11,
+   "general": 5,
    "withPage": 0
   },
   "mttop/wadoor": {
@@ -58667,9 +58667,9 @@
    "withPage": 0
   },
   "elfront/washake": {
-   "questions": 9,
-   "reasons": 9,
-   "general": 3,
+   "questions": 11,
+   "reasons": 11,
+   "general": 5,
    "withPage": 0
   },
   "lg3400dr/drheat": {
