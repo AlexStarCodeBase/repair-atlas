@@ -18,8 +18,8 @@
   Object.assign(D, {
     waface: () => front(14, 8, 'even') + yes(92, 16) + p('M112 8v92', 'th') + top(128, 8, '', .8) + bad(190, 14) + g(200, 4, r(0, 0, 32, 46, 3) + c(16, 24, 10, 'dark') + r(0, 48, 32, 46, 3) + c(16, 72, 10, 'dark'), .95) + bad(216, 50),
     wawhen: () => front(30, 8, 'side', 1, 4) + shaking(28, 10) + t(150, 74, '?', 44, 'v'),
-    waload: () => front(8, 10, 'side', .95) + arrow(82, 56, 98, 56) + front(104, 10, 'even', .95) + again(192, 24),
-    walevel: () => front(14, 14, '', .9, 0) + level(17, 0) + floor(4, 98, 90) + arrow(96, 24, 80, 30) + foot(124, 92) + wrench(142, 72, 90) + turn(124, 40, 13, 1) + again(192, 24),
+    waload: () => front(8, 10, 'side', .95) + arrow(79, 56, 95, 56) + front(98, 10, 'even', .95) + again(185, 24),
+    walevel: () => front(14, 14, '', .9, 0) + level(17, 0) + floor(4, 98, 90) + arrow(96, 24, 80, 30) + foot(124, 92) + wrench(142, 72, 90) + turn(124, 40, 13, 1) + again(185, 24),
     wadrum: () => front(16, 8) + arrow(110, 40, 74, 50) + arrow(74, 62, 110, 72) + back(138, 8, 1, .95) + t(214, 60, '?', 24, 'v'),
     wabolts: () => g(32, 8, plug(0, 0), .7) + bad(72, 14) + back(52, 32, 1, .72) + wrench(112, 75, 90) + turn(126, 42, 12, -1) + arrow(128, 74, 146, 74) + back(154, 32, 0, .72) + yes(216, 38),
     waspread: () => front(20, 8, 'side') + arrow(100, 54, 124, 54) + front(132, 8, 'even') + yes(212, 16),
@@ -28,9 +28,9 @@
     wacall: () => front(16, 8, 'even', .95, 0) + shaking(18, 6) + r(120, 18, 84, 72, 5) + yes(134, 34) + yes(134, 54) + yes(134, 74) + p('M150 34h44M150 54h44M150 74h30', 'th')
   });
   // --- a drawing for every answer of the three questions (pairs.js) ---
-  const N = { waFront: () => front(84, 8, 'even'), waOther: () => top(58, 8, '', .95) + g(154, 6, r(0, 0, 40, 46, 3) + c(20, 24, 13, 'dark') + r(0, 48, 40, 46, 3) + c(20, 72, 13, 'dark')), waNew: () => front(64, 8) + p('M150 30l24-12 24 12v34l-24 12-24-12zM150 30l24 12 24-12M174 42v34', 'l'), waOnce: () => front(84, 8, 'side', 1, 3) + shaking(82, 8), waMoves: () => front(50, 8) + arrow(146, 44, 116, 44) + arrow(146, 62, 176, 62) + yes(196, 53), waStuck: () => front(50, 8) + arrow(176, 53, 138, 53) + bad(196, 53) };
+  const N = { waFront: () => front(84, 8, 'even'), waOther: () => top(58, 8, '', .95) + g(154, 6, r(0, 0, 40, 46, 3) + c(20, 24, 13, 'dark') + r(0, 48, 40, 46, 3) + c(20, 72, 13, 'dark')), waNew: () => front(64, 8) + p('M150 30l24-12 24 12v34l-24 12-24-12zM150 30l24 12 24-12M174 42v34', 'l'), waOnce: () => front(84, 8, 'side', 1, 3) + shaking(82, 8), waAlways: () => [22, 96, 170].map(x => front(x, 26, 'even', .62, 4) + g(x, 22, shaking(0, 0), .62)).join(''), waMoves: () => front(50, 8) + arrow(146, 44, 116, 44) + arrow(146, 62, 176, 62) + yes(196, 53), waStuck: () => front(50, 8) + arrow(176, 53, 138, 53) + bad(196, 53) };
   Object.assign(P.N, N); for (const k in N) D['pair-' + k] = N[k];
-  P.ONE['washake/waface'] = { yes: 'waFront', no: 'waOther' }; P.ONE['washake/wawhen'] = { new: 'waNew', once: 'waOnce' }; P.ONE['washake/wadrum'] = { moves: 'waMoves', stuck: 'waStuck' };
+  P.ONE['washake/waface'] = { yes: 'waFront', no: 'waOther' }; P.ONE['washake/wawhen'] = { new: 'waNew', once: 'waOnce', always: 'waAlways' }; P.ONE['washake/wadrum'] = { moves: 'waMoves', stuck: 'waStuck' };
 
   const RULES = [[/^(?:是|看它是不是) ?LG 的滚筒/, 'waface'], [/什么时候开始晃/, 'wawhen'], [/^按暂停，等滚筒停稳、水排掉/, 'waload'], [/顶板的对角/, 'walevel'], [/推一推滚筒/, 'wadrum'], [/^先拔掉插头/, 'wabolts'], [/^按暂停，等滚筒停稳，把衣服/, 'waspread'], [/^刚装好的滚筒/, 'waask'], [/^看四只脚/, 'wastand'], [/^还是晃/, 'wacall']];
   const pick = X.pick; X.pick = (zh, id, cat) => cat === 'wash' ? (RULES.find(q => q[0].test(zh)) || [])[1] || '' : pick(zh, id, cat);
