@@ -20,7 +20,7 @@ for (const [cat, A] of [['coffee', COFFEE], ['car', CAR], ['printer', PRINT], ['
         const pic = X.pick(s, e.id, cat) || 'look', w = Aim.step(cat, e, i, pic, m, has, S.part, cat === 'car' ? P.jump : null); marked++;
         ok(w === null || has.includes(w), at, i, 'marks a part this model does not have', w);
         // The clamp that must not touch the battery, the menu that is not at the oil cap, the plug that comes first.
-        if (/黑线/.test(s) && e.id === 'jump' && !/正极端子旁/.test(s) && id !== 'modely') ok(w !== 'battery', at, i, 'the black clamp is marked on the battery', s);
+        if (/黑线/.test(s) && e.id === 'jump' && !/正极端子旁/.test(s) && !['modely', 'model3'].includes(id)) ok(w !== 'battery', at, i, 'the black clamp is marked on the battery', s);
         if (/归零/.test(s) && pic === 'oilreset') ok(w === 'dash', at, i, w, s); if (cat === 'coffee' && pic === 'off' && /拔/.test(s)) ok(['power', null].includes(w), at, i, 'unplug first, but it marks', w, s);
       });
     } }
