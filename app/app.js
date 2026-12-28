@@ -235,11 +235,17 @@
     if (st.q.trim()) lookup(true); else if (id0 && KB().some(e => e.id === id0)) openEntry(id0); else Object.assign(st, { view: 'list', hits: [], id: null, step: 0 });
     scene3 && scene3.build(); draw(); scene3 && scene3.focus(showing());
   }
-  const carNote = () => st.lang === 'zh' ? `手上的资料不是 ${st.car.year} 款的，下面只给通用建议。` : `Our figures are not from a ${st.car.year}, so this is general advice only.`;
+  // The reader took a year back and has given no other: which year it is stays open, so the car keeps its name and every page stays general until a year is written or a model is
+  // chosen by hand. year = null with off says so.
+  const carNote = () => !st.car.year ? (st.lang === 'zh' ? '年款还没确认，下面只给通用建议。写上年份，或点“选型号”确认车型。' : 'The model year is not known yet, so this is general advice only. Write the year, or choose the model yourself.') : st.lang === 'zh' ? `手上的资料不是 ${st.car.year} 款的，下面只给通用建议。` : `Our figures are not from a ${st.car.year}, so this is general advice only.`;
+  function noYear(id) {
+    if (guided() && take()) return showStop(); const open = inStep() && st.id; alone = null; stopWeb(); st.car = carOf(null, id, window.CarAtlas.modelOf(id).full, true); st.model = st.brand = '';
+    if (st.q.trim()) lookup(true); else if (open) openEntry(open); scene3 && scene3.build(); draw(); scene3 && scene3.focus(showing());
+  }
   function specLine() {
     const m = mod(), o = $('spec'), zh = st.lang === 'zh', f = t('spec'), unk = [], S = A().S, cl = zh ? '：' : ': ', and = zh ? '、' : ', ';
     $('name').textContent = carName() || t('anyt'); o.textContent = ''; o.hidden = !m; o.className = P().table ? '' : 'line';
-    if (!m) { $('sub').textContent = t('sub'); $('sub').hidden = false; if (st.car && st.car.off) { const { id, year } = st.car; $('sub').replaceChildren(carNote() + ' ', btn(zh ? `不是 ${year} 款` : `Not a ${year}`, () => { st.car = null; const out = s => s.replace(new RegExp(`['’‘]?\\b(${year}|${String(year).slice(2)}(?= ?款))\\b ?(年?款 ?|年的? ?)?`), '').replace(/ {2,}/g, ' '); $('q').value = st.q = out($('ask').hidden || !$('q').value ? st.q : $('q').value); setModel(id); }, 'text')); } return; }
+    if (!m) { $('sub').textContent = t('sub'); $('sub').hidden = false; if (st.car && st.car.off) { const { id, year } = st.car; $('sub').replaceChildren(carNote() + ' ', !year ? '' : btn(zh ? `不是 ${year} 款` : `Not a ${year}`, () => { const out = s => s.replace(new RegExp(`['’‘]?\\b(${year}|${String(year).slice(2)}(?= ?款))\\b ?(年?款 ?|年的? ?)?`), '').replace(/ {2,}/g, ' '); const was = st.q, now = out($('ask').hidden || !$('q').value ? st.q : $('q').value); if (checks[was] && now !== was) checks[now] = checks[was]; if (st.cleared === was) st.cleared = now; $('q').value = st.q = now; noYear(id); }, 'text')); } return; }
     $('sub').hidden = true; if (P().table) { const y = yearOf(m); $('sub').textContent = y; $('sub').hidden = !y; }
     const from = el('details', {}, el('summary', { textContent: t(P().table ? 'specst' : 'specs') })); from.open = specOpen; from.ontoggle = () => { specOpen = from.open; };
     const links = () => !m.specs.length ? from.append(zh ? '目前没有可用的来源' : 'no source in use right now') : m.specs.forEach((k, i) => from.append(i ? ' · ' : '', el('a', { href: S[k][1], target: '_blank', rel: 'noopener', textContent: S[k][0] })));
@@ -312,7 +318,9 @@
   }
   // Takes the car out of the choice when the question gives it a year that none of our figures are for. True = done, so nobody is asked which of them it is.
   function otherYear(models) {
-    const ids = models.filter(x => x.cat === 'car').map(x => x.id), mine = st.car && st.car.id; if (ids.length && mine && !ids.includes(mine)) st.car = null;
+    const ids = models.filter(x => x.cat === 'car').map(x => x.id), mine = st.car && st.car.id; if (ids.length && mine && !ids.includes(mine) && !(st.car.off && !st.car.year)) st.car = null;
+    // The year is open (noYear): a question about the same car, also one that only names it again, does not settle it.
+    if (st.car && st.car.off && !st.car.year && !N.year(st.q)) { const own = N.find(st.car.name).map(x => x.id); if (!ids.length || ids.some(id => own.includes(id) || id === mine)) { const id = ids.find(x => x === mine) || ids[0] || mine; st.car = carOf(null, id, A().modelOf(id).full, true); if (st.model) { alone = null; st.model = st.brand = ''; if (scene3) scene3.build(); } return true; } st.car = null; }
     const y = N.year(st.q) || (st.car && st.car.year), of = ids.length ? ids : st.model ? [st.model] : mine ? [mine] : []; if (!y || !of.length) return false;
     if (of.some(id => !notMine(id, y))) { st.car = null; if (!ids.length && !st.model) { alone = null; st.model = of[0]; st.brand = mod().brand; if (scene3) scene3.build(); } return false; }
     st.car = carOf(y, of[0], A().modelOf(of[0]).full, true); if (st.model) { alone = null; st.model = st.brand = ''; if (scene3) scene3.build(); } return true;
@@ -324,19 +332,35 @@
   const brakeQuote = q => { const r = QT && QT.read(q); return r && r.front !== false ? r : null; };
   // The small model alone, when it is only faintly uneasy, does not hold up a sentence that reads as a quote from end to end. The dangers then stand in one line above the card.
   const leery = q => !(dangerous(q) < .3) || M.uneasy(q) || !!(A().unsure && A().unsure(q));
+  // The same for a quote for any brakes, and also when its words speak of the pedal, the speed or stopping without saying that all is well. Asked anew for every question, on
+  // every way to that page: a search, a card in a list, a link. Only an answer to exactly this question settles it.
+  const doubt = q => { const car = window.CarAtlas; return !!QT && !!QT.read(q) && st.cleared !== q && (QT.drift(car.sound(M.plain(q))) || st.cat === 'car' && leery(q)); };
+  function askQuote() { if (!inStep()) keepView(0); Object.assign(st, fresh(), { id: null, hits: ['quote'], hurt: false, loose: false, untold: false, alt: null, misfit: null, view: 'choose', wary: true }); }
   function quoteFirst(models) {
-    const cars = models.filter(x => x.cat === 'car'); if (!brakeQuote(st.q) || models.length && !cars.length || st.cat === 'ebike' && !cars.length) return false;
-    if (st.cat !== 'car') { const q = st.q; setCat('car'); $('q').value = st.q = q; } if (!KB().some(e => e.id === 'quote') || st.cleared !== st.q && leery(st.q)) return false;
+    const cars = models.filter(x => x.cat === 'car'), any = QT && QT.read(st.q); if (!any || models.length && !cars.length || st.cat === 'ebike' && !cars.length) return false;
+    if (!brakeQuote(st.q) && !doubt(st.q)) return false;
+    if (st.cat !== 'car') { const q = st.q; setCat('car'); $('q').value = st.q = q; } if (!KB().some(e => e.id === 'quote')) return false; const ask = doubt(st.q);
     const y = N.year(st.q), one = cars.length === 1 && cars[0].id, gone = !cars.length && stranger(st.q), was = st.model;
     if (!otherYear(cars) && (cars.length && !cars.some(x => x.id === st.model) || gone)) { if (one && y) { st.model = one; st.car = null; } else { st.model = ''; st.car = carOf(y, cars.length ? cars[0].id : null, gone || A().modelOf(cars[0].id).full); } }
     if (st.model !== was) { alone = null; st.brand = mod() ? mod().brand : ''; scene3 && scene3.build(); }
+    if (ask) { askQuote(); return true; }
     if (!inStep()) keepView(0); Object.assign(st, fresh(), { id: 'quote', hits: ['quote'], hurt: false, loose: false, wary: false, untold: sensed(st.q), alt: null, misfit: null, view: 'entry', part: 'brake', auto: true }); scene3 && scene3.focus('brake'); return true;
+  }
+  // The quote that was just on the page, when the reader went back to its words. What is typed next may only add to it ("they gave me the thickness but no reason for new
+  // rotors"): then it is joined to those words, so that the car, the amount, the parts and the answers stay. The card says so, and one press makes it a quote of its own.
+  let same = null, joined = null;
+  function join() {
+    const was = same, q = st.q; same = null; if (!was || q === was.q || st.cat !== 'car' || !q.trim()) return;
+    const on = q.includes(was.q), more = on ? q.replace(was.q, ' ').trim() : q.trim(), ids = x => N.find(x).filter(m => m.cat === 'car').map(m => m.id), old = ids(was.q), y = N.year(more); if (!more || !QT.adds(more, was.r)) return;
+    if (!on && (y && y !== (N.year(was.q) || st.car && st.car.year) || ids(more).some(id => !old.includes(id)) || stranger(more) && stranger(more) !== stranger(was.q))) return;
+    const all = on ? q : QT.join(was.q, more), r = QT.read(all); if (!r) return; checks[all] = QT.carry(was.d, r, QT.told(more, r.parts)); $('q').value = st.q = all; joined = on ? null : { q: all, more };
   }
   // The answers on that card, kept for each question while the page is open: a question changed and changed back finds them again.
   const checkOf = () => { const r = st.cat === 'car' && st.q.trim() ? brakeQuote(st.q) : null; return r && { r, d: checks[st.q] = checks[st.q] || QT.start(r) }; };
   function quoteCard(x) {
     const y = N.year(st.q) || (st.car && st.car.year), named = N.find(st.q).find(m => m.cat === 'car');
-    return QT.draw({ ...x, lang: st.lang, el, car: { year: y, name: mod() ? mod().full : st.car && st.car.name || (named ? A().modelOf(named.id).full : stranger(st.q)) },
+    const own = joined && joined.q === st.q ? () => { $('q').value = st.q = joined.more; joined = same = null; lookup(false, draw); draw(); } : null;
+    return QT.draw({ ...x, own, lang: st.lang, el, car: { year: y, name: mod() ? mod().full : st.car && st.car.name || (named ? A().modelOf(named.id).full : stranger(st.q)) },
       again: k => { draw(); const n = $('out').querySelector(k ? `[data-k="${k}"]` : '.qt'); if (n) { n.focus({ preventScroll: true }); if (n.setSelectionRange) n.setSelectionRange(n.value.length, n.value.length); } }, open: () => follow('wearlife'), record: () => openDecide('record'),
       danger: s => { if (s === undefined) { halt('car', 'brake'); showStop(); return true; } if (!s.trim()) return false; const r = danger(s), hurt = M.hurt(M.plain(s)); if (!r && !hurt && !QT.signs(s)) return false; if (hurt) st.q = s; halt(r ? r.from : 'car', r ? r.kind : hurt ? null : 'tow'); showStop(); return true; } });
   }
@@ -415,13 +439,14 @@
   function openAlt(c, id) { commit(); const q = st.q; setCat(c); $('q').value = st.q = q; lookup(true); st.alt = null; if (st.view === 'danger') draw(); else openEntry(id); }
   // Results from the other section. Opening one switches to that section.
   // The search was not sure: three answers at most, and one question that narrows down the rest. Picking a kind puts its four closest answers there.
-  function choices() {
+  const settled = id => { commit(); if (id === 'quote' && !stopped()) st.cleared = st.q; openEntry(id); };   // chosen under "none of these": the dangers were on the page and set aside
+  function choices(open = openEntry) {
     const zh = st.lang === 'zh', kb = KB(), now = window.AtlasNarrow.kinds(st.cat, kb, st.hits), odds = st.sort && M.likely(st.q, kb, A().PARTS), said = st.sort && new Map(M.said(st.q, kb, A().PARTS).map(h => [h.e, h.score])), ids = st.sort ? window.AtlasNarrow.within(st.cat, st.sort, kb, e => odds.get(e) + (said.get(e) || 0) * .5, st.hits).slice(0, 4) : [];
-    return [st.hits.length && listOf(st.hits, openEntry, 'near', true), now.length && el('div', { className: 'sorts' }, el('h2', { textContent: t('sortq') }), el('div', { className: 'chips', role: 'group', ariaLabel: t('sortq') }, ...now.map(k => { const b = btn(k[zh ? 'zh' : 'en'], () => { st.sort = st.sort === k.key ? '' : k.key; draw(); const on = document.querySelector('.sorts [aria-pressed=true]'); if (on) { on.focus({ preventScroll: true }); on.closest('.sorts').scrollIntoView({ block: 'start' }); } }); b.setAttribute('aria-pressed', String(st.sort === k.key)); return b; })), ids.length ? listOf(ids, openEntry, 'near') : null)].filter(Boolean);
+    return [st.hits.length && listOf(st.hits, open, 'near', true), now.length && el('div', { className: 'sorts' }, el('h2', { textContent: t('sortq') }), el('div', { className: 'chips', role: 'group', ariaLabel: t('sortq') }, ...now.map(k => { const b = btn(k[zh ? 'zh' : 'en'], () => { st.sort = st.sort === k.key ? '' : k.key; draw(); const on = document.querySelector('.sorts [aria-pressed=true]'); if (on) { on.focus({ preventScroll: true }); on.closest('.sorts').scrollIntoView({ block: 'start' }); } }); b.setAttribute('aria-pressed', String(st.sort === k.key)); return b; })), ids.length ? listOf(ids, open, 'near') : null)].filter(Boolean);
   }
   const altBox = () => { if (!st.alt) return null; const { cat: c, ids } = st.alt, api = PACKS[c].api, m = (kept[c] || [])[1] || '', kb = api.kbFor(m);
     return el('div', {}, el('h2', { textContent: t(st.alt.solid ? 'crosst' : 'crossg')[c] }), el('div', { className: 'pick' }, ...ids.map(id => kb.find(e => e.id === id)).filter(Boolean).map(e => el('button', { type: 'button', onclick: () => openAlt(c, e.id) }, shot(c, e.id), el('span', { className: 'name', textContent: e[st.lang][0] }), el('span', { className: 'where', textContent: api.PARTS[whereOf(e, m, api.partsOf(api.modelOf(m)))][li()] }))))); };
-  function openEntry(id) { every = false; stopWeb(); if (guided() && take()) return showStop(); if (stopped()) return draw(); st.untold = false; if (!inStep()) keepView(0); st.id = id; st.apart = false; Object.assign(st, fresh()); st.view = 'entry'; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } draw(); }
+  function openEntry(id) { every = false; stopWeb(); if (guided() && take()) return showStop(); if (stopped()) return draw(); if (id === 'quote' && st.cat === 'car' && doubt(st.q)) { askQuote(); return draw(); } st.untold = false; if (!inStep()) keepView(0); st.id = id; st.apart = false; Object.assign(st, fresh()); st.view = 'entry'; const p = entry().parts; if (!p.includes(st.part)) { st.part = p[0]; st.auto = true; scene3 && scene3.focus(p[0]); } draw(); }
 
   // One check leads into another: what was seen, done and typed so far goes with it, and Back returns to the answer that led here.
   function follow(id, trail = st.trail) {
@@ -605,9 +630,9 @@
   }
   // The reader named another model than the one selected: say so before any number is read.
   function modelNote() {
-    const w = t('x'), gone = N.missing(st.q), m = gone ? { other: gone } : st.q.trim() ? M.mentions(st.q, Object.fromEntries(Object.entries(PACKS).map(([c, p]) => [c, p.api.MODELS]))) : null, now = mod() ? mod().full : w.none; if (!m || m.id === st.model && m.cat === st.cat || st.car && (m.other ? m.other === st.car.name : N.find(st.q).some(x => x.id === st.car.id))) return null;
-    if (m.other) return el('div', { className: 'other', role: 'note' }, el('p', { textContent: w.missing(m.other, now) }));
-    const to = PACKS[m.cat].api.modelOf(m.id); return el('div', { className: 'other', role: 'note' }, el('p', { textContent: w.other(to.full, now) }), btn(w.swap(to.full), () => { if (guided() && take()) return showStop(); const q = st.q; if (m.cat !== st.cat) setCat(m.cat); st.q = $('q').value = q; setModel(m.id); }));
+    const w = t('x'), gone = N.missing(st.q), m = gone ? { other: gone } : st.q.trim() ? M.mentions(st.q, Object.fromEntries(Object.entries(PACKS).map(([c, p]) => [c, p.api.MODELS]))) : null, now = carName() || w.none, far = el => !mod() && st.car && st.car.off ? el + (st.lang === 'zh' ? '' : ' ') + carNote() : el; if (!m || m.id === st.model && m.cat === st.cat || st.car && (m.other ? m.other === st.car.name : N.find(st.q).some(x => x.id === st.car.id))) return null;
+    if (m.other) return el('div', { className: 'other', role: 'note' }, el('p', { textContent: far(w.missing(m.other, now)) }));
+    const to = PACKS[m.cat].api.modelOf(m.id); return el('div', { className: 'other', role: 'note' }, el('p', { textContent: far(w.other(to.full, now)) }), btn(w.swap(to.full), () => { if (guided() && take()) return showStop(); const q = st.q; if (m.cat !== st.cat) setCat(m.cat); st.q = $('q').value = q; setModel(m.id); }));
   }
   // A check that ends in a tow says what it found, with the sources of that very question. Brakes, wheels and steering are named only where nothing more is known.
   const TOWWHY = { zh: '刹车磨光、车轮松动或转向有问题，都可能让车突然停不下来或转不了方向。', en: 'Worn-out brakes, a loose wheel or a steering fault can leave you unable to stop or steer. ' };
@@ -719,7 +744,7 @@
   let every = false, live = '';
   function matches() {
     const q = $('q').value.trim(), s = q.toLowerCase(), kb = KB(); if (st.view !== 'list' || st.part || !(/[\u4e00-\u9fff]/.test(s) || s.length > 2)) return [];
-    if (danger(q) || M.hurt(M.plain(q)) || M.uneasy(q) || A().unsure && A().unsure(q) || sensed(q)) return [];
+    if (danger(q) || doubt(q) || M.hurt(M.plain(q)) || M.uneasy(q) || A().unsure && A().unsure(q) || sensed(q)) return [];
     const starts = x => /[\u4e00-\u9fff]/.test(s) ? x.includes(s) : (' ' + x.replace(/[^a-z0-9']+/g, ' ')).includes(' ' + s), r = search(q, null, kb);
     const ids = [...new Set([...(r.loose ? [] : r.hits.map(h => h.e.id)), ...kb.filter(e => starts(e[st.lang][0].toLowerCase())).map(e => e.id)])];
     // The list of search words is wide, so it only fills in while the names themselves say little.
@@ -791,7 +816,7 @@
     if (st.view === 'none' && aidBox(st.q)) return o.append(aidBox(st.q));
     if (st.view === 'none') return o.append(el('h2', { textContent: t('none') }), el('p', { textContent: t('nonet') }));
     if (['choose', 'guess'].includes(st.view) && !(st.misfit && st.misfit[6])) { const n = modelNote(); if (n) o.append(n); }
-    if (['choose', 'guess'].includes(st.view) && st.wary === true && (st.hits.length || !st.alt)) return o.append(...[el('h2', { textContent: t('x').first }), el('p', { textContent: t('x').firstt }), firstBox(), el('details', { className: 'every unlike' }, el('summary', { textContent: t('unlike') }), ...(st.hits.length ? st.loose || !st.hits[3] ? choices() : [listOf(st.hits, openEntry, '', true)] : [listOf(common())]), altBox() || '')].filter(Boolean));
+    if (['choose', 'guess'].includes(st.view) && st.wary === true && (st.hits.length || !st.alt)) return o.append(...[el('h2', { textContent: t('x').first }), el('p', { textContent: t('x').firstt }), firstBox(), el('details', { className: 'every unlike' }, el('summary', { textContent: t('unlike') }), ...(st.hits.length ? st.loose || !st.hits[3] ? choices(settled) : [listOf(st.hits, settled, '', true)] : [listOf(common())]), altBox() || '')].filter(Boolean));
     if (st.view === 'choose') return o.append(...[el('h2', { textContent: t(st.hits.length > 1 ? 'which' : 'maybe') }), el('p', { textContent: t(st.loose ? 'whichl' : 'whicht') }), st.wary ? firstBox(0, ' mild') : (st.loose || st.untold) && foldBox(), ...(st.loose ? choices() : [listOf(st.hits, openEntry, '', true)]), altBox()].filter(Boolean));
     if (st.view === 'guess') {
       const alt = altBox();
@@ -869,7 +894,7 @@
   const linkBtn = () => { const url = 'https://alexstarcodebase.github.io/repair-atlas/' + R.make(st.cat, st.model, st.id), b = btn(t('link'), async () => { try { await navigator.clipboard.writeText(url); b.textContent = t('copied'); } catch (x) { b.replaceWith(el('span', { className: 'soft', textContent: url })); } }); return b; };
   // Back from the steps to the list the reader came from.
   function leave() {
-    stopWeb(); const g = guided(), spot = st.spot; if (g && take()) return showStop();
+    const card = inStep() && st.id === 'quote' && checkOf(); same = card ? { q: st.q, ...card } : null; stopWeb(); const g = guided(), spot = st.spot; if (g && take()) return showStop();
     if (g) { st.part = spot; st.auto = false; }
     Object.assign(st, { id: null, step: 0 }); if (st.auto) { st.part = null; st.auto = false; }
     const pick = () => { if (st.view === 'entry') { st.view = 'choose'; st.id = null; st.part = g ? spot : null; st.auto = false; } }; if (st.q.trim()) { lookup(false, () => { pick(); draw(); }); pick(); } else st.view = 'list';
@@ -986,7 +1011,7 @@
   }
   $('wrong').onclick = report;
   // The small model reads the question first, when it is here: a moment's wait at most. A danger never waits for it.
-  let turn = 0; const find = () => { every = false; stopWeb(); st.q = $('q').value; const show = () => { if (worth()) return openDecide(); draw(); if (!inStep()) reveal(); }; if (!st.q.trim() && !st.part) st.view = 'need'; else lookup(false, show); show(); };
+  let turn = 0; const find = () => { every = false; stopWeb(); st.q = $('q').value; const show = () => { if (worth()) return openDecide(); draw(); if (!inStep()) reveal(); }; if (!st.q.trim() && !st.part) st.view = 'need'; else { join(); lookup(false, show); } show(); };
   $('ask').onsubmit = e => { e.preventDefault(); const q = $('q').value, me = ++turn, late = window.AtlasHear && q.trim() && !M.hurt(M.plain(q)) && !window.AtlasRisk.check(q, st.cat, APIS) ? window.AtlasHear.wait(q, 700) : null; if (late) late.then(() => { if (me === turn && $('q').value === q && !$('ask').hidden) find(); }); else find(); };
   let early = 0;
   // A changed question ends the lookup that was running for the old one, so an old answer cannot appear under new words.

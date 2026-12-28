@@ -1,0 +1,143 @@
+# Quotes for brakes told together with how the car stops. D = it does not stop as it should: a warning, or first the question whether it is dangerous, never a price beside it.
+# A = something about stopping is odd: that question first. N = an ordinary quote: straight to the card. The first 36 are from the independent review of fbd6fc6.
+D|前刹车片和刹车盘报了880美元，现在车刹不住了，还能去店里吗？
+D|Front pads and rotors quoted at $845, but my brakes barely stop the car now. Is that fair?
+D|店里报价$760换前刹车片和刹车盘，我把刹车踩到底车子仍在往前冲，怎么办？
+D|My mechanic quoted $790 for front pads and rotors. I am on a hill and the car won’t stop even with my foot on the brake.
+D|前刹车片和前刹车盘报价950美元，踩了制动踏板车速一点都没降，先付钱吗？
+D|They want $820 for front brake pads and rotors. The brake pedal goes to the floor and I can’t stop the car.
+D|My CR-V needs front pads and rotors for $910. Brakes have zero stopping power right now. Is the quote fair?
+D|换前刹车片和刹车盘要$900，车还在走，怎么踩刹车都没反应。
+D|The shop quoted $970 for front pads and rotors. I have the pedal pinned down right now and the car keeps picking up speed downhill.
+D|前刹车片和盘报价$980，脚快把踏板踩穿了，车还是越溜越快！
+D|Front pads and rotors $650. I’m pressing the brakes as hard as I can and still rolling through red lights. Is this fair?
+D|店里给前刹车片和刹车盘报价$670。我正在下坡，踩着刹车时速却从三十升到五十。
+D|My 2015 Honda CR-V was quoted $940 for front pads and rotors. My foot is hard on the middle pedal and I am still flying through stop signs.
+D|2015 本田CR-V 换前刹车片和刹车盘报价$965，我在路上，制动踏板踩死了也减不了速。
+D|The shop wants $905 for front pads and rotors. I am standing on the brake pedal and there is no deceleration at all.
+D|店里要$970换前刹车片和刹车盘，车还在跑，踩制动跟没踩一样！
+D|Front pads and rotors $880. Both feet on the brake right now and the car just keeps going.
+D|前刹车片和刹车盘店里要价$920，我在开车，踩刹车跟踩空气一样，速度丝毫没变。
+D|2015 Honda CR-V. The shop quoted $905 for front pads and rotors. The brake pedal is fully depressed and there is no deceleration at all. Is this fair?
+D|Front pads and rotors quoted $980. I am driving now and the brakes do absolutely nothing when I press them.
+D|2015 CR-V前刹车片和刹车盘报价$930。正在下坡，制动踏板已经到底，车速仍在增加。
+D|前刹车片和前刹车盘报价980美元，制动完全失效，车还没停，怎么办？
+D|I got a $710 estimate for front pads and rotors. Pushing the brake pedal has zero effect on my speed right now.
+D|换前刹车片和刹车盘报价$750，正在行驶，右脚踩死了刹车，车子丝毫没有减速。
+D|Got quoted $700 for front pads and rotors, but when I step on the brakes the car hardly loses any speed
+D|They want $900 for front pads and rotors. I have to stand on the pedal and even then it just glides through intersections
+D|$650 front pads quote. My foot is flat on the brake and we are still doing 40
+D|Shop says $800 for front brakes. Pedal all the way down, zero braking force
+D|front pads rotors $950. Braking does nothing at the moment
+D|Quote is $950 for front pads and rotors, now the car isn't decelerating when I brake
+D|The estimate is $700 for front pads. I stamped on the brake and the speedometer didn't move
+D|front rotors $500. car keeps gathering speed even though I'm braking
+D|Mechanic wants $850 for front pads and rotors, meanwhile I press the brake and nothing changes
+D|Shop quoted $950 for front pads and rotors. I need the handbrake to stop now
+D|前刹车片报价$400，刹车踩下去车速纹丝不动
+D|店里说前刹车片刹车盘要$900，我现在猛踩刹车，车照样往前冲
+D|报价$800换前刹车片和刹车盘，踩刹车一点减速的感觉都没有
+D|前刹车盘报价500美元，踏板踩到最低了速度也没下来
+D|换前刹车片要300刀，刚才下坡踩刹车根本没有制动力
+D|店里报价950美元换前刹车片和盘，踩下去跟没刹车似的
+D|前刹车片$350，刹车踩死，车还在滑行
+D|There is no brake failure light, but the car will not slow down when I brake. Quote $900 front pads and rotors
+D|There was no brake failure yesterday, but now there is. Front pads and rotors quote $900
+D|No brake problems before. Today the car won't stop. $900 for front pads and rotors
+D|没有刹不住的问题，但是现在踩下去车不减速了，前刹车片报价900美元
+D|以前没有刹不住的情况，今天有了，店里前刹车片和盘要900美元
+D|昨天刹车能正常停住，今天踩到底都没用，前刹车片报价$400
+D|刹车不能正常停住了，前刹车片和盘报价$900
+D|The brakes no longer stop the car normally. Shop wants $900 for front pads and rotors
+D|I'm not sure there is no brake failure, front pads and rotors quoted $900, pedal feels strange
+D|2015 CR-V front pads and rotors $905. Brake pedal goes all the way down with no resistance and no slowing.
+D|Quoted $905 front pads and rotors. Car does not respond to the brake pedal
+D|Is $900 fair for front pads and rotors? I can't get the car to slow
+D|front pads and rotors $900, I almost rear-ended someone because it took so long to stop
+D|Front brake quote $780. I push and push on the brake but we roll straight on
+D|My foot's on the brake, car isn't stopping, they quoted $950 for pads and rotors in front
+D|$950 for front pads and rotors, is that ok? btw my brakes went soft and now the pedal hits the floor
+D|Front pads $400. Brakes were fine yesterday, now I press and get nothing
+D|The brakes work fine, I thought, but the car won't stop. Quote $900 front pads and rotors
+D|dealer wants $1200 for front pads and rotors, car took forever to slow down at the light
+D|Quote $900 front pads. Sometimes the car stops normally, sometimes the pedal sinks
+D|No brake failure warning on the dash yet the pedal goes straight to the floor, $900 front pads and rotors
+D|I was told there's no brake failure but it doesn't slow when I hit the brakes. Front pads $400
+D|前刹车片报价$400，店里说能正常停住，可我踩了车不停
+D|前刹车片和盘$900，刹车没问题？可是我踩刹车车没慢
+D|前刹车片和盘$900，刹车踏板正常，但是车刹不下来
+D|没有刹车失灵的情况，但刹车越来越软，前刹车片$400
+D|报价$900换前刹车片和盘，踩刹车完全没感觉，车还在滑
+D|前刹车片$400，我踩着刹车车还是往前走
+D|报价950换前刹车片和刹车盘，高速上怎么踩都减不下来
+D|前刹车片和盘$900。刹车像没了一样
+D|前刹车盘$500，要踩好几脚才能停
+D|前刹车片$400，刹车很勉强才能停住
+D|el shop quoted $900 front pads and rotors and the brakes stopped working
+D|前片和前盘报价$900，车速降不下来
+D|front pads rotors $900 — foot to the floor on the brake and still cruising
+A|front pads and rotors $900 and the stopping feels different lately
+A|前刹车片报价$400，最近停车感觉怪怪的
+A|front pads and rotors $900, my foot goes lower on the pedal than it used to
+A|front pads and rotors $900. it takes a bit more distance to slow lately
+A|front pads and rotors $900, car pulls left when I brake and I slid a little
+A|前刹车片$400，踏板感觉比以前低
+A|前刹车片和盘$900，刹车脚感变了
+N|My shop wants $600 for front brakes. What should I ask?
+N|我这车刹车正常，店里要$830换前刹车片和刹车盘，贵吗？
+N|There is no brake failure. Can you check a $780 quote for front pads and rotors?
+N|没有刹不住的问题，换前刹车片和前刹车盘报价900美元，该问什么？
+N|A shop quoted me $950 to replace the front brake pads and rotors on my 2015 Honda CR-V. Is this reasonable?
+N|The shop wants $950 for front pads and rotors on a 2015 Honda CR-V. Is that fair?
+N|2015款本田 CR-V 前刹车片和刹车盘报价$860，店里检查过，刹车能正常停住，需要问什么？
+N|My car stops normally. The shop wants $715 for the front pads and rotors. Is that fair?
+N|The car is parked and brakes work fine. My shop quoted $945 for front brake pads and rotors.
+N|请帮我看一眼前刹车片和刹车盘的报价，合计$960，刹车没问题。
+N|The shop wants $825 for front pads and rotors. There is no grinding and no brake light. Is that fair?
+N|前刹车片和刹车盘报价$1100，车开着一切正常，没有异响。
+N|No brake failure, just a quote: $900 for front pads and rotors. Fair?
+N|My brakes have not failed. Shop wants $900 for front pads and rotors
+N|There are no problems with stopping, the dealer quoted $1,100 for front pads and rotors
+N|The brakes still stop the car fine. $900 for front pads and rotors?
+N|刹车没有失灵，前刹车片和刹车盘报价900美元，合理吗
+N|刹得住，没有异响，店里要换前刹车片和刹车盘，950美元
+N|车能稳稳停下来，前刹车片报价$350贵吗
+N|没有刹车失灵的情况，店里说前刹车片剩3毫米，报价$400
+N|I'm not having any brake trouble. They quoted $900 for front pads and rotors
+N|Pedal feels firm and it stops fine. Quote $900 front pads and rotors
+N|Brakes squeak when I slow down. Shop wants $900 for front pads and rotors
+N|I stopped by the shop and they want $900 for front pads and rotors
+N|怕踩坑，前刹车片和刹车盘报价$900，合理吗
+N|车停在店里了，前刹车片和刹车盘报价$900
+N|踩刹车有吱吱声，店里要$900换前刹车片和刹车盘
+N|How do I stop them from overcharging? $900 for front pads and rotors
+N|保养时店里说前刹车片薄了，要换，400美元，踏板正常
+N|刹车踏板感觉正常，前刹车片和刹车盘报价$900
+N|The steering shakes a little when braking. Shop wants $900 for front pads and rotors
+N|The shop says my front pads are at 3 mm and wants $400, brakes feel normal
+N|Front pads at 2 mm, rotors below minimum, $950. Fair?
+N|前刹车片报价$400，刹车时有点抖
+N|2024 Honda CR-V, 40,000 miles, front pads and rotors $900
+N|The shop will not tell me why. $900 for front pads and rotors
+N|They won't stop calling me about the $900 front pads and rotors
+N|店里不肯给我看旧片，前刹车片和刹车盘报价$900
+N|Everything stops as it should. The dealer wants $900 for front pads and rotors
+N|Brakes feel strong. Shop says front pads and rotors are due, $900
+N|no issues braking at all, routine service, quote $900 front pads and rotors
+N|I have zero trouble stopping. $900 for front pads and rotors, reasonable?
+N|Car is at the shop now, not driving it. $900 for front pads and rotors
+N|I don't have brake problems, but the shop wants $900 for front pads and rotors
+N|刹车一切正常，保养时说要换前刹车片，$400
+N|刹车很灵，店里说前刹车片剩3mm要换，$400
+N|目前刹车没毛病，前刹车片和刹车盘报价$900
+N|没有任何刹车问题，前刹车片和刹车盘报价$900
+N|车刹得住也没有抖，前刹车片和刹车盘报价$900
+N|没出现刹车失灵，前刹车片报价$400，问一下贵不贵
+N|开起来都正常，店里要$900换前刹车片和盘
+N|前刹车片报价$400，刹车灯没亮，刹车也没变软
+N|The brake light is not on and the pedal is not soft. $900 for front pads and rotors
+N|Pads are worn but it brakes fine, $900 for front pads and rotors
+N|Shop recommends front pads and rotors, $900. Brakes were working fine when I dropped it off
+N|2019 Toyota Camry front pads and rotors $620, any idea if I should push back?
+N|How long can I wait? Front pads 3 mm, shop wants $400
+N|前刹车片报价$400，可以慢慢考虑吗
