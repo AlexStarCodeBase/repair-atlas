@@ -307,6 +307,8 @@
   F.ANYCAR = 'camry';
   F.COMMON.nostart = { manual: F.ANYCAR, ...nostart({ turn: 1, lights: 1, blade: 1, key: ['挂 P，踩住刹车，把钥匙贴着启动键，再按一次。', '有的车要把钥匙放进杯架或专门的槽，位置看手册。', 'Shift to P, hold the brake, hold the key against the start button and press it again.', 'In some cars the key goes in a cup holder or a slot instead. The manual shows where.'] }) };
   Object.values(F.COMMON.nostart.nodes).forEach(n => F.own(n, F.ANYCAR));
+  F.COMMON.mil = { manual: F.ANYCAR, ...mil({ cap: 'maybe' }) };
+  Object.values(F.COMMON.mil.nodes).forEach(n => F.own(n, F.ANYCAR));
   const car = (...o) => nostart(Object.assign({}, ...o));
 
   // car/problem: [manual, check]. For manuals that exist only as web pages the name is the car's id and relations.js names the page.
