@@ -43,7 +43,7 @@
 
   const partsOf = () => LIST, kbFor = id => { const m = M.find(m => m.id === id); return m ? m.kb.filter(e => H.keeps(e, true)) : A.KB.filter(e => H.keeps(e, false)); };
   Object.assign(A, { DISH: { GUIDED, COMMON, V }, MODELS: M, modelOf: id => M.find(m => m.id === id) || null, partsOf, kbFor, GIVEN: {}, FIGURES: [], figure: () => null, systemsOf: () => SYSTEMS,
-    misfit: q => /洗衣机|\bwashing machines?\b|\b(?:clothes|laundry) washers?\b/i.test(q) ? ['这像是洗衣机的问题', 'This sounds like a washing machine', '这里只查洗碗机。洗衣机请看它自己的说明书。', 'Only dishwashers are covered here. For a washing machine, follow its own manual.', [], true] : null });
+    misfit: q => /洗衣机|\bwashing machines?\b|\b(?:clothes|laundry) washers?\b/i.test(q) ? ['这像是洗衣机的问题', 'This sounds like a washing machine', '这里只查洗碗机。请到“洗衣机”里查。', 'Only dishwashers are covered here. Look under Washing machines.', [], true] : null });
 
   // The names. A number with 53 opens this series. Other dishwashers are said to be missing, so nobody gets steps that do not fit.
   if (N) {
