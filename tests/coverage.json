@@ -6,17 +6,17 @@
   "car": 83,
   "printer": 4,
   "ebike": 6,
-  "vacuum": 1,
+  "vacuum": 11,
   "dish": 9,
-  "wash": 12,
-  "guided": 5650,
+  "wash": 16,
+  "guided": 5688,
   "combos": {
-   "mixed": 2830,
+   "mixed": 2851,
    "general": 2541,
-   "common": 12274,
-   "steps": 933,
-   "model": 279,
-   "none": 1595
+   "common": 12290,
+   "steps": 991,
+   "model": 296,
+   "none": 1614
   },
   "records": 378,
   "examples": 45
@@ -20233,7 +20233,82 @@
   "aventure3/ebcare": "steps",
   "aventure3/ebunlock": "steps",
   "roomba600/rvdebris": "model",
+  "roomba600/rvcharge": "steps",
+  "roomba600/rvdock": "steps",
+  "roomba600/rvjam": "steps",
+  "roomba600/rvcode": "steps",
+  "roomba600/rvwifi": "steps",
   "roomba600/rvother": "steps",
+  "roombai/rvdebris": "model",
+  "roombai/rvcharge": "steps",
+  "roombai/rvdock": "steps",
+  "roombai/rvjam": "steps",
+  "roombai/rvcode": "steps",
+  "roombai/rvwifi": "steps",
+  "roombai/rvother": "none",
+  "roombaj/rvdebris": "mixed",
+  "roombaj/rvcharge": "steps",
+  "roombaj/rvdock": "steps",
+  "roombaj/rvjam": "steps",
+  "roombaj/rvcode": "steps",
+  "roombaj/rvwifi": "steps",
+  "roombaj/rvother": "none",
+  "roborockq5/rvdebris": "model",
+  "roborockq5/rvcharge": "steps",
+  "roborockq5/rvdock": "steps",
+  "roborockq5/rvjam": "steps",
+  "roborockq5/rvcode": "steps",
+  "roborockq5/rvwifi": "steps",
+  "roborockq5/rvother": "none",
+  "roborocks7/rvdebris": "model",
+  "roborocks7/rvcharge": "steps",
+  "roborocks7/rvdock": "steps",
+  "roborocks7/rvjam": "steps",
+  "roborocks7/rvcode": "steps",
+  "roborocks7/rvwifi": "steps",
+  "roborocks7/rvother": "none",
+  "roborocks8/rvdebris": "model",
+  "roborocks8/rvcharge": "steps",
+  "roborocks8/rvdock": "steps",
+  "roborocks8/rvjam": "steps",
+  "roborocks8/rvcode": "steps",
+  "roborocks8/rvwifi": "steps",
+  "roborocks8/rvother": "none",
+  "sharkiq/rvdebris": "model",
+  "sharkiq/rvcharge": "steps",
+  "sharkiq/rvdock": "steps",
+  "sharkiq/rvjam": "steps",
+  "sharkiq/rvcode": "steps",
+  "sharkiq/rvwifi": "steps",
+  "sharkiq/rvother": "none",
+  "sharkai/rvdebris": "model",
+  "sharkai/rvcharge": "steps",
+  "sharkai/rvdock": "steps",
+  "sharkai/rvjam": "steps",
+  "sharkai/rvcode": "steps",
+  "sharkai/rvwifi": "steps",
+  "sharkai/rvother": "none",
+  "eufy11s/rvdebris": "model",
+  "eufy11s/rvcharge": "steps",
+  "eufy11s/rvdock": "steps",
+  "eufy11s/rvjam": "steps",
+  "eufy11s/rvcode": "steps",
+  "eufy11s/rvwifi": "none",
+  "eufy11s/rvother": "none",
+  "eufy30c/rvdebris": "model",
+  "eufy30c/rvcharge": "steps",
+  "eufy30c/rvdock": "steps",
+  "eufy30c/rvjam": "steps",
+  "eufy30c/rvcode": "steps",
+  "eufy30c/rvwifi": "steps",
+  "eufy30c/rvother": "none",
+  "eufy15cmax/rvdebris": "model",
+  "eufy15cmax/rvcharge": "steps",
+  "eufy15cmax/rvdock": "steps",
+  "eufy15cmax/rvjam": "steps",
+  "eufy15cmax/rvcode": "steps",
+  "eufy15cmax/rvwifi": "steps",
+  "eufy15cmax/rvother": "none",
   "bosch300/dwwater": "mixed",
   "bosch300/dwclean": "steps",
   "bosch300/dwdry": "steps",
@@ -20334,6 +20409,20 @@
   "lg4370/waother": "common",
   "lg4370/warecall": "none",
   "lg4370/waring": "none",
+  "lg3600/wadoor": "model",
+  "lg3600/wastart": "mixed",
+  "lg3600/wacode": "steps",
+  "lg3600/waleak": "model",
+  "lg3600/wafill": "mixed",
+  "lg3600/waover": "common",
+  "lg3600/wasupply": "common",
+  "lg3600/wadrain": "mixed",
+  "lg3600/wasmell": "mixed",
+  "lg3600/wapipe": "common",
+  "lg3600/washake": "model",
+  "lg3600/waother": "common",
+  "lg3600/warecall": "none",
+  "lg3600/waring": "none",
   "lgtop/wadoor": "mixed",
   "lgtop/wastart": "mixed",
   "lgtop/wacode": "steps",
@@ -20376,6 +20465,20 @@
   "samtop/waother": "common",
   "samtop/warecall": "common",
   "samtop/waring": "none",
+  "sam55/wadoor": "model",
+  "sam55/wastart": "model",
+  "sam55/wacode": "steps",
+  "sam55/waleak": "mixed",
+  "sam55/wafill": "mixed",
+  "sam55/waover": "common",
+  "sam55/wasupply": "common",
+  "sam55/wadrain": "mixed",
+  "sam55/wasmell": "model",
+  "sam55/wapipe": "common",
+  "sam55/washake": "model",
+  "sam55/waother": "common",
+  "sam55/warecall": "none",
+  "sam55/waring": "none",
   "gefront/wadoor": "mixed",
   "gefront/wastart": "mixed",
   "gefront/wacode": "steps",
@@ -20473,7 +20576,35 @@
   "amtop/washake": "mixed",
   "amtop/waother": "common",
   "amtop/warecall": "none",
-  "amtop/waring": "common"
+  "amtop/waring": "common",
+  "sqtop/wadoor": "mixed",
+  "sqtop/wastart": "mixed",
+  "sqtop/wacode": "steps",
+  "sqtop/waleak": "mixed",
+  "sqtop/wafill": "mixed",
+  "sqtop/waover": "common",
+  "sqtop/wasupply": "common",
+  "sqtop/wadrain": "mixed",
+  "sqtop/wasmell": "mixed",
+  "sqtop/wapipe": "common",
+  "sqtop/washake": "mixed",
+  "sqtop/waother": "common",
+  "sqtop/warecall": "none",
+  "sqtop/waring": "none",
+  "elfront/wadoor": "mixed",
+  "elfront/wastart": "mixed",
+  "elfront/wacode": "steps",
+  "elfront/waleak": "mixed",
+  "elfront/wafill": "model",
+  "elfront/waover": "common",
+  "elfront/wasupply": "common",
+  "elfront/wadrain": "mixed",
+  "elfront/wasmell": "mixed",
+  "elfront/wapipe": "common",
+  "elfront/washake": "mixed",
+  "elfront/waother": "common",
+  "elfront/warecall": "none",
+  "elfront/waring": "none"
  },
  "guided": {
   "bes450/nopower": {
@@ -53818,6 +53949,66 @@
    "general": 0,
    "withPage": 0
   },
+  "roombai/rvdebris": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 0,
+   "withPage": 0
+  },
+  "roombaj/rvdebris": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 0
+  },
+  "roborockq5/rvdebris": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 0,
+   "withPage": 8
+  },
+  "roborocks7/rvdebris": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 0,
+   "withPage": 8
+  },
+  "roborocks8/rvdebris": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 0,
+   "withPage": 8
+  },
+  "sharkiq/rvdebris": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 0,
+   "withPage": 0
+  },
+  "sharkai/rvdebris": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 0,
+   "withPage": 0
+  },
+  "eufy11s/rvdebris": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 0,
+   "withPage": 8
+  },
+  "eufy30c/rvdebris": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 0,
+   "withPage": 8
+  },
+  "eufy15cmax/rvdebris": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 0,
+   "withPage": 8
+  },
   "bosch300/dwwater": {
    "questions": 9,
    "reasons": 16,
@@ -53956,6 +54147,48 @@
    "general": 0,
    "withPage": 0
   },
+  "lg3600/wadoor": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "lg3600/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "lg3600/waleak": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 0,
+   "withPage": 0
+  },
+  "lg3600/wafill": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 0
+  },
+  "lg3600/wadrain": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 1,
+   "withPage": 0
+  },
+  "lg3600/wasmell": {
+   "questions": 8,
+   "reasons": 10,
+   "general": 2,
+   "withPage": 0
+  },
+  "lg3600/washake": {
+   "questions": 10,
+   "reasons": 17,
+   "general": 0,
+   "withPage": 0
+  },
   "lgtop/wadoor": {
    "questions": 5,
    "reasons": 5,
@@ -54079,6 +54312,48 @@
   "samtop/washake": {
    "questions": 7,
    "reasons": 7,
+   "general": 0,
+   "withPage": 0
+  },
+  "sam55/wadoor": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "sam55/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "sam55/waleak": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 0
+  },
+  "sam55/wafill": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 0
+  },
+  "sam55/wadrain": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 2,
+   "withPage": 0
+  },
+  "sam55/wasmell": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "sam55/washake": {
+   "questions": 6,
+   "reasons": 6,
    "general": 0,
    "withPage": 0
   },
@@ -54374,6 +54649,90 @@
    "questions": 5,
    "reasons": 5,
    "general": 1,
+   "withPage": 0
+  },
+  "sqtop/wadoor": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "sqtop/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "sqtop/waleak": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 3,
+   "withPage": 0
+  },
+  "sqtop/wafill": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 3,
+   "withPage": 0
+  },
+  "sqtop/wadrain": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 0
+  },
+  "sqtop/wasmell": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 0
+  },
+  "sqtop/washake": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 0
+  },
+  "elfront/wadoor": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 0
+  },
+  "elfront/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 0
+  },
+  "elfront/waleak": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 0
+  },
+  "elfront/wafill": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 0
+  },
+  "elfront/wadrain": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 1,
+   "withPage": 0
+  },
+  "elfront/wasmell": {
+   "questions": 8,
+   "reasons": 10,
+   "general": 4,
+   "withPage": 0
+  },
+  "elfront/washake": {
+   "questions": 9,
+   "reasons": 9,
+   "general": 3,
    "withPage": 0
   }
  },
@@ -54922,6 +55281,16 @@
    "charge": 3
   },
   "roomba600": {},
+  "roombai": {},
+  "roombaj": {},
+  "roborockq5": {},
+  "roborocks7": {},
+  "roborocks8": {},
+  "sharkiq": {},
+  "sharkai": {},
+  "eufy11s": {},
+  "eufy30c": {},
+  "eufy15cmax": {},
   "bosch300": {},
   "bosch100": {},
   "bosch500": {},
@@ -54933,16 +55302,20 @@
   "lgdw": {},
   "lgfront": {},
   "lg4370": {},
+  "lg3600": {},
   "lgtop": {},
   "samfront": {},
   "samtop": {},
+  "sam55": {},
   "gefront": {},
   "getop": {},
   "whfront": {},
   "whtop": {},
   "mtfront": {},
   "mttop": {},
-  "amtop": {}
+  "amtop": {},
+  "sqtop": {},
+  "elfront": {}
  },
  "noPicture": [],
  "faults": [
