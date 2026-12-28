@@ -104,6 +104,21 @@ The names on the panel come from `PANELS` in `wash-models.js`: every washer ther
 
 `tests/care.test.js` walks every way through for every washer; `tests/browser/care.js` does it in a real browser at five window sizes.
 
+## What to buy
+
+Readers often do not know what a supply is called, so they cannot search for it. `app/buy-data.js` holds one entry for every kind of supply, written once: its name, the description to copy (`say`), the English words for a shop search (`find`), what is easily bought by mistake (`not`) and what to know before using it (`mind`). The list is short and fixed. Common trade names need no source; a figure, a part number or a word about safety does. No shop is recommended and no link pays anybody.
+
+`app/buy.js` opens the small card. In Chinese it gives both languages, because US shops are searched in English. Google opens only when the reader presses it, and nothing is sent before that. The way in never moves the answer buttons: in the laundry guide it is the supply in the plan and a link on the line above the question.
+
+A section adds supplies of its own in its own file, without touching the shared one:
+
+```js
+(root.AtlasBuys = root.AtlasBuys || []).push({ S: { key: ['Title', 'https://…'] }, items: {
+  id: { name: ['中文', 'English'], say: ['中文', 'English'], find: 'english words', not: [], mind: [], src: ['key'], fit: true, on: { dryer: /lint brush/i } } } });
+```
+
+`fit` adds the model on the page to the description and the search. `on` names the section (its id in `sections.js`) and a pattern: the supply is offered at every step there whose English words match. Ids are used once in the whole site; `not`, `mind`, `src`, `fit` and `on` may be left out. `tests/buy.test.js` checks the shared list and which supply each plan of the laundry guide asks for.
+
 ## A new section
 
 A section is a new kind of thing, such as the 3D printers. It brings files of its own and changes none of the answers of the older ones. The printers are the example to copy: every file named `printer-…` is theirs alone.
