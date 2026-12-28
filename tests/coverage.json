@@ -7,11 +7,12 @@
   "printer": 4,
   "ebike": 6,
   "vacuum": 1,
-  "guided": 5038,
+  "dish": 1,
+  "guided": 5039,
   "combos": {
-   "mixed": 2511,
+   "mixed": 2512,
    "general": 2292,
-   "common": 11014,
+   "common": 11016,
    "steps": 833,
    "model": 235,
    "none": 1401
@@ -18305,7 +18306,10 @@
   "aventure3/ebcare": "steps",
   "aventure3/ebunlock": "steps",
   "roomba600/rvdebris": "model",
-  "roomba600/rvother": "steps"
+  "roomba600/rvother": "steps",
+  "bosch300/dwwater": "mixed",
+  "bosch300/dwother": "common",
+  "bosch300/dwnormal": "common"
  },
  "guided": {
   "bes450/nopower": {
@@ -48535,6 +48539,12 @@
    "reasons": 16,
    "general": 0,
    "withPage": 0
+  },
+  "bosch300/dwwater": {
+   "questions": 9,
+   "reasons": 16,
+   "general": 1,
+   "withPage": 12
   }
  },
  "demos": {
@@ -49041,7 +49051,8 @@
    "ride": 9,
    "charge": 3
   },
-  "roomba600": {}
+  "roomba600": {},
+  "bosch300": {}
  },
  "noPicture": [],
  "faults": [],

@@ -40,6 +40,10 @@
     vacuum: [
       ['pickup', '扫不干净', 'It does not pick up well', 'rvdebris'],
       ['which', '是哪个系列', 'Which series it is', 'rvother']
+    ],
+    dish: [
+      ['drain', '底部有水，排不掉', 'Water stays at the bottom', 'dwwater dwnormal'],
+      ['which', '别的洗碗机', 'Another dishwasher', 'dwother']
     ]
   };
   const sorts = Object.fromEntries(Object.entries(KINDS).map(([c, l]) => [c, l.map(([key, zh, en, ids]) => ({ key, zh, en, ids: ids.split(' ') }))]));

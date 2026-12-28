@@ -18,7 +18,10 @@
       word: /电动?(自行|单|助力|踏板助力)车|电自行车|(?<!放|装|带|载|拉|辆)自行车(?!架|托架|支架)|折叠车|\b(e-?bikes?|electric (bikes?|bicycles?)|(?<!(dirt|motor|exercise|stationary) |on an? )bikes?(?! ?(racks?|carriers?|hitch|mounts?|knocked|hit|scraped|scratched|ran))|bicycles?(?! ?(racks?|carriers?|hitch|mounts?))|pedal[- ]assist|lectric|aventon|velotric|radrunner|rad power)\b/i },
     // A bare "vacuum" is left out: cars have vacuum hoses, and people vacuum coffee grounds.
     { id: 'vacuum', at: 'vacuums', mark: 'dustbin', own: true, name: ['扫地机器人', 'Robot vacuums'], cross: ['这像是扫地机器人的问题', 'This sounds like a robot vacuum problem'], near: ['“扫地机器人”里也有接近的', 'Close matches in Robot vacuums'],
-      word: /扫地(机|机器人)|扫拖|吸尘机器人|\b(roombas?|irobot|robot(ic)? vac(uum)?s?)\b/i }
+      word: /扫地(机|机器人)|扫拖|吸尘机器人|\b(roombas?|irobot|robot(ic)? vac(uum)?s?)\b/i },
+    // Parts of coffee machines go into a dishwasher, so one that something is put into, or safe for, is not meant. One that does not drain always is.
+    { id: 'dish', at: 'dishwashers', mark: 'strainer', own: true, name: ['洗碗机', 'Dishwashers'], cross: ['这像是洗碗机的问题', 'This sounds like a dishwasher problem'], near: ['“洗碗机”里也有接近的', 'Close matches in Dishwashers'],
+      word: /(?<!(?:放|进|扔|丢|用|塞|能|可以)[^，。,.]{0,2})洗碗机(?!洗|上层|安全)|洗碗机[^，。,.]{0,12}(?:排水|积水|有水|剩水|没排|排不)|(?<!\b(?:go|goes|going|went|put|puts|throw|toss|stick|wash|washed|clean|cleaned|run|ran|like)\b[^.?!]{0,40}(?:in|into|through|of) (?:the |a |my |our )?)\bdish ?washers?\b(?![- ]?safe)|\bdish ?washer\b(?=[^.?!]*\b(?:drain\w*|standing water|water (?:left|at|in|stays?|sits?)))/i }
   ];
   const get = id => LIST.find(s => s.id === id);
   // Does the question name this section? open = the section it was typed in. over = the words that still mean an older section where a newer one shares the rest.
