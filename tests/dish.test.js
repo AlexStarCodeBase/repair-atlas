@@ -7,7 +7,7 @@ let n = 0, bad = 0; const ok = (v, ...m) => { n++; if (!v) { bad++; console.log(
 // --- danger stops the page; everyday words that only sound like it do not
 for (const q of '洗碗机在冒烟|有股烧焦的塑料味|碰到门手会发麻|按键那里冒火花|the dishwasher is smoking|there is a burning smell when it runs|i get a tingle when i touch the door|sparks came out of the panel'.split('|')) { ok(R.check(q, 'dish', ALL), 'a danger is missed', q); ok(D.search(q, null, D.kbFor('')).danger, 'the search opens steps for', q); }
 for (const q of '烧焦的锅洗不干净|里面有个杯子碎了|开门有蒸汽冒出来|水是烫的|burnt-on food does not come off|a glass broke inside and now it will not drain|steam comes out when i open the door|the water at the bottom is hot|broken glass in the filter'.split('|')) ok(!R.check(q, 'dish', ALL), 'a false alarm', q, id(R.check(q, 'dish', ALL)));
-for (const c in ALL) for (const [q, want] of [['my dishwasher is on fire', 'dish:fire'], ['my dishwasher does not drain', 'go'], ['my car brakes failed', 'car:brake'], ['my e-bike battery is smoking', 'ebike:fire']]) ok(id(R.check(q, c, ALL)) === want, q, 'typed in', c, id(R.check(q, c, ALL)));
+for (const c in ALL) for (const [q, want] of [['my dishwasher is on fire', 'dish:fire'], ['我的洗碗机在冒烟', 'dish:'], ['my dishwasher does not drain', 'go'], ['my car brakes failed', 'car:brake'], ['my e-bike battery is smoking', 'ebike:fire']]) ok(id(R.check(q, c, ALL)) === want, q, 'typed in', c, id(R.check(q, c, ALL)));
 
 // --- the older sections: every sentence they know, and every one that measures them, is judged as if the dishwashers were not there
 const old = ['says-check.txt', 'says-hard.txt'].flatMap(f => fs.readFileSync(path.join(__dirname, f), 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|')).map(([c, , ...q]) => [c, q.join('|')]));
