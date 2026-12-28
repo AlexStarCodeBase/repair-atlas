@@ -234,9 +234,11 @@
     st.car = off ? carOf(y, id, A().modelOf(id).full, true) : null; st.model = off ? '' : id; const m = mod(); st.brand = m ? m.brand : '';
     if (st.part && !partsOf(m).includes(st.part)) st.part = null; if (st.spot && !partsOf(m).includes(st.spot)) st.spot = null;
     // The same problem on another model starts from its first question: answers about one car say nothing about the next.
-    if (st.q.trim()) lookup(true); else if (id0 && KB().some(e => e.id === id0)) openEntry(id0); else Object.assign(st, { view: 'list', hits: [], id: null, step: 0 });
-    scene3 && scene3.build(); draw(); scene3 && scene3.focus(showing());
+    if (st.q.trim()) lookup(true, shown); else if (id0 && KB().some(e => e.id === id0)) openEntry(id0); else Object.assign(st, { view: 'list', hits: [], id: null, step: 0 });
+    scene3 && scene3.build(); shown(); scene3 && scene3.focus(showing());
   }
+  // The page after another model was chosen for the same question: "is it worth fixing for $190?" goes on to that page and takes the price along, as it does when it is typed.
+  const shown = () => { if (st.q.trim() && worth()) openDecide(); else draw(); };
   // The reader took a year back and has given no other: which year it is stays open, so the car keeps its name and every page stays general until a year is written or a model is
   // chosen by hand. year = null with off says so.
   // The version of the car is open (N.OPEN): "Corolla" is a sedan or a hatchback, and our figures are for one of them. It keeps the plain name, no model is chosen, and one press settles it.
@@ -896,7 +898,7 @@
     if (st.view === 'choose') return o.append(...[el('h2', { textContent: t(st.hits.length > 1 ? 'which' : 'maybe') }), el('p', { textContent: t(st.loose ? 'whichl' : 'whicht') }), st.wary ? firstBox(0, ' mild') : (st.loose || st.untold) && foldBox(), ...(st.loose ? choices() : [listOf(st.hits, openEntry, '', true)]), altBox()].filter(Boolean));
     if (st.view === 'guess') {
       const alt = altBox();
-      if (st.misfit) return o.append(...[el('h2', { textContent: st.misfit[li()] }), el('p', { textContent: st.misfit[2 + li()] }), sensed(st.q) && firstBox(), st.misfit[6] && el('div', { className: 'chips' }, ...st.misfit[6].map(x => btn(PACKS[x.cat].api.modelOf(x.id).full, () => switchTo(x.cat, x.id), st.misfit[6].length === 1 ? 'go' : ''))), !sensed(st.q) && firstBox(), st.hits.length && el('h2', { textContent: t('maybe') }), st.hits.length && listOf(st.hits), st.misfit[7] && btn(st.lang === 'zh' ? '不换，就查 ' + mod().full : 'Keep the ' + mod().full, () => { commit(); lookup('keep'); draw(); }, 'text'), btn(t('swap'), () => $('swap').click(), st.misfit[6] ? 'text' : '')].filter(Boolean));
+      if (st.misfit) return o.append(...[el('h2', { textContent: st.misfit[li()] }), el('p', { textContent: st.misfit[2 + li()] }), sensed(st.q) && firstBox(), st.misfit[6] && el('div', { className: 'chips' }, ...st.misfit[6].map(x => btn(PACKS[x.cat].api.modelOf(x.id).full, () => switchTo(x.cat, x.id), st.misfit[6].length === 1 ? 'go' : ''))), !sensed(st.q) && firstBox(), st.hits.length && el('h2', { textContent: t('maybe') }), st.hits.length && listOf(st.hits), st.misfit[7] && btn(st.lang === 'zh' ? '不换，就查 ' + mod().full : 'Keep the ' + mod().full, () => { commit(); lookup('keep', shown); shown(); }, 'text'), btn(t('swap'), () => $('swap').click(), st.misfit[6] ? 'text' : '')].filter(Boolean));
       if (alt && st.alt.solid) return o.append(alt);
       if (st.hits.length) return o.append(...[el('h2', { textContent: t('guess') }), el('p', { textContent: t('guesst') }), st.wary ? firstBox(0, ' mild') : foldBox(), ...choices(), alt].filter(Boolean));
       if (alt) return o.append(el('p', { textContent: t('guesst') }), foldBox(), alt);
