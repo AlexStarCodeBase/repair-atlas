@@ -22,7 +22,7 @@
         { ask: [['yes', '是 Bosch，型号里有 53', 'Yes, a Bosch with 53 in it', 'much'], ['no', '不是', 'No', 'goto:dwother'], ['unsure', '找不到铭牌', 'Cannot find the plate', 'goto:dwother']], say: ['打开门，看门里面的铭牌。是 Bosch、型号里有 53（例如 SHE53B75UC），才照下面的步骤做。', 'Open the door and find the plate inside it. The steps below are for a Bosch with 53 in the model number, such as SHE53B75UC.'] }],
       ['much', 'tub', 'dwmuch', ['dw.little', 'dw.code'], '程序走完后，底部剩了多少水？', '屏幕上有代码，就先记下来。', 'How much water is left after the cycle has ended?', 'If the display shows a code, write it down first.',
         { ask: [['lots', '超过两杯', 'More than two cups', 'reset'], ['little', '不到两杯，或只有水珠', 'Less than two cups, or just drops', 'goto:dwnormal'], ['code', '屏幕显示 E:61-03', 'The display shows E:61-03', 'hose', ['水排不出去', 'water that cannot drain']], ['unsure', '不确定', 'Not sure', 'reset']], say: ['看程序走完后剩多少水。不到两杯或只有水珠，是正常的。屏幕显示 E:61-03，就先看排水管。', 'See how much water is left after the cycle. Less than two cups, or just drops, is normal. If the display shows E:61-03, check the hose first.'] }],
-      ['reset', 'keys', 'dwreset', ['dw.reset'], '关好门，按住开关键约 4 秒，等大约 1 分钟，让它把水排掉。再开门看。', '程序没走完，水也会留在里面。开门要慢，里面可能有热水和蒸汽。', 'Close the door, hold the On/Off button for about 4 seconds and give it about 1 minute to drain. Then open the door and look.', 'Water also stays in when a cycle has not ended. Open the door slowly, because hot water or steam may come out.'],
+      ['reset', 'keys', 'dwreset', ['dw.reset'], '关好门，看面板：有标着 Reset 4 sec. 的键，就按住它；没有，就按住开关键。按满约 4 秒，等灯全亮了再松手，再等大约 1 分钟让它排水。然后开门看。', '短按开关键只是暂停或关机，不会排水。按键和这里说的对不上，就照门边铭牌上那个型号的说明书做。开门要慢，里面可能有热水和蒸汽。', 'Close the door and look at the panel. If a button is marked Reset 4 sec., hold that one. If none is, hold the On/Off button. Hold it for about 4 seconds, until all the lights come on, and give it about 1 minute to drain. Then open the door and look.', 'A short press of On/Off only pauses it or switches it off, and drains nothing. If your buttons differ from this, follow the manual for the model on the plate at the door. Open the door slowly, because hot water or steam may come out.'],
       ['strainer', 'strainer', 'dwfilter', ['dw.filter', 'dw.sump'], '等它凉了，取出下碗篮，把滤网逆时针转、提出来，用流水冲干净。装回去，顺时针转到箭头对齐，再跑一次最短的程序。', '别让东西掉进滤网下面的坑里。有 Rinse 程序就选它，大约 9 分钟。', 'Let it cool and take out the lower rack. Turn the filter counterclockwise, lift it out and rinse it under running water. Put it back, turn it clockwise until the arrows line up, and run the shortest cycle again.', 'Do not let anything fall into the well under the filter. If yours has a Rinse cycle, use it. It takes about 9 minutes.'],
       ['pump', 'pumpcover', 'dwpump', ['dw.pump', 'dw.click'], '先断电，关掉它的断路器。取出碗篮和滤网，舀干水，用勺子撬开排水泵盖，拿掉里面小轮子旁的东西。把盖子按到咔哒一声，都装回去，通电，再跑一次最短的程序。', '里面可能有碎玻璃，会割手，要戴手套。盖子没卡紧，水也排不掉。', 'Switch off its circuit breaker first. Take out the racks and the filter and scoop out the water. Pry the pump cover off with a spoon and remove whatever is around the small wheel inside. Press the cover down until it clicks, put everything back, switch the power on and run the shortest cycle again.', 'There may be broken glass inside that can cut you, so wear gloves. A cover that is not clicked in also keeps the water from draining.'],
       ['hose', 'drainhose', 'dwhose', ['dw.kink', 'dw.loop'], '看水槽下面的排水管，把折弯的地方理直，再跑一次最短的程序。', '管子中间要有一段抬高，离柜底 33 到 43 英寸（84 到 110 厘米）。刚装了厨余处理机，就问安装的人：接口里的塞子拿掉了吗？', 'Look at the drain hose under the sink, straighten any kink and run the shortest cycle again.', 'Part of the hose has to be raised to between 33 and 43 inches (84 to 110 cm) above the cabinet floor. If a garbage disposal was just fitted, ask the installer whether its plug was removed.']
@@ -260,7 +260,8 @@
       ['LEAK DETECTED，或有防漏功能的机器显示 999：可能在漏。不要再开，联系客服。', 'LEAK DETECTED, or 999 on a model with leak protection: it may be leaking. Do not run it and contact service.'],
       ['C7、PrS 或别的：关掉断路器 30 秒，再合上试一次。', 'C7, PrS or any other: switch the breaker off for 30 seconds, then on, and try again.'], NEXT(v)]),
     sa: v => list(KZ, 'Samsung 说：先查原因，不要先重启。', KE, 'Samsung says to look for the cause first and not to reset it right away.', [
-      ['5C、SC、5E 或 SE：水排不出去。OC 或 oE：水太多。照“洗完底部有水”查。', '5C, SC, 5E or SE: the water cannot drain. OC or oE: too much water. Follow the check for water left at the bottom.'],
+      ['5C、SC、5E 或 SE：水排不出去。照“洗完底部有水”查。', '5C, SC, 5E or SE: the water cannot drain. Follow the check for water left at the bottom.'],
+      ['OC 或 oE：里面的水太多。照“洗完底部有水”查。', 'OC or oE: there is too much water inside. Follow the check for water left at the bottom.'],
       ['4C 或 4E：进水不对。打开进水阀，把进水管理直。3E：进水太烫，超过 176°F（80°C）。', '4C or 4E: something is wrong with the water supply. Open the water valve and straighten the hose. 3E: the water coming in is hotter than 176°F (80°C).'],
       ['LC 或 LE：底下的感应器碰到水了。关掉断路器和进水阀，找哪里漏。', 'LC or LE: the sensor underneath got wet. Switch off the breaker, close the water valve and look for the leak.'],
       ['1E 或 IE：Waterwall 款式是滤网堵了，洗干净。别的款式是加热出错：关掉断路器 30 秒，放好洗涤剂，空跑一次 Normal。', '1E or IE: on Waterwall models the filter is blocked, so clean it. On others the heater has a fault: switch the breaker off for 30 seconds, add detergent and run Normal empty.'],
@@ -268,12 +269,14 @@
       ['AP：在等手机连接，不是坏了。关机再开。', 'AP: it is waiting for a phone to connect and is not broken. Switch it off and on.'],
       ['3C、9E、HE、HC、tE 或 PC：关机再开，空跑一次。又出现，就要修。', '3C, 9E, HE, HC, tE or PC: switch it off and on and run it empty once. If the code comes back, it needs a repair.'], NEXT(v)]),
     lg: v => list(KZ, '先分清哪些能自己处理，哪些要修。', KE, 'First tell the codes you can deal with from the ones that need a repair.', [
-      ['CL：童锁开着，不是坏了。按住 Child Lock 键 3 秒。', 'CL: the child lock is on. It is not a fault. Hold Child Lock for 3 seconds.'],
+      ['Cd：正在吹风散潮气，不是故障。洗完后大约吹 1 小时，这时已经可以拿碗。碗真的还是湿的，再去查烘干。', 'Cd: a fan is clearing the damp air. This is not a fault. It runs for about 1 hour after the cycle, and you can take the dishes out by then. Only if they really are still wet, go on to drying.'],
+      ['CL：童锁开着，不是坏了。开机，按住 Child Lock 键 3 秒。有的款式是同时按住 Half Load 和 Energy Saver。', 'CL: the child lock is on. It is not a fault. Switch it on and hold Child Lock for 3 seconds. On some models you hold Half Load and Energy Saver together.'],
       ['OE：水排不出去。洗滤网，把排水管理直，照“洗完底部有水”查。', 'OE: the water cannot drain. Clean the filter, straighten the drain hose and follow the check for water left at the bottom.'],
       ['IE：没有水进来。看家里有没有停水，打开进水阀，把进水管理直。', 'IE: no water comes in. See whether the water in the house is off, open the water valve and straighten the supply hose.'],
       ['AE、EI 或 FE：漏水，或水太多。关掉断路器，照“洗碗机漏水”查。地上没有水也要找人修。', 'AE, EI or FE: a leak or too much water. Switch off the breaker and follow the steps for a leaking dishwasher. Even with a dry floor it needs a technician.'],
       ['bE：泡沫太多。不要用手洗的洗洁精。没有泡沫也显示，就要修。', 'bE: too many suds. Do not use dish soap. If it shows without any suds, it needs a repair.'],
-      ['nE：碗盘碰到喷臂了。重新摆，再开始。', 'nE: a dish touches the spray arm. Load it again and start over.'],
+      ['nE：碗盘可能碰到喷臂了。重新摆，再开始。', 'nE: a dish may be touching the spray arm. Load it again and start over.'],
+      ['F37：自动开门出错。拿开挡住门的东西。又出现，就要修。', 'F37: the door could not open by itself. Move whatever blocks it. If the code comes back, it needs a repair.'],
       ['tE、HE、LE、PE、F31 或 F35：里面的零件出错，要找人修。', 'tE, HE, LE, PE, F31 or F35: a part inside has failed and needs a technician.'], NEXT(v)]),
     any: () => list(KZ, '每个牌子的代码都不一样。', KE, 'Every maker uses its own codes.', [
       ['在上面选你的品牌和型号，再查这个代码。', 'Choose your brand and model above, then look the code up.'],
@@ -290,7 +293,7 @@
     dwdry: { bo: bo('dwbdry'), wh: ['dwwdry'], ka: ['dwkdry'], ge: ['dwgdry'], sa: ['dwsdry'], lg: ['dwldry', 'dwlwater'], any: ['dwwdry', 'dwgdry', 'dwbdry'] },
     dwleak: { bo: bo('dwcodes', 'dwbtrouble'), wh: ['dwwleak'], ka: ['dwkleak'], ge: ['dwgleak', 'dwgcodes'], sa: ['dwsleak'], lg: ['dwlleak', 'dwlcodes'], any: ['dwwleak', 'dwsleak', 'dwlleak'] },
     dwstart: { bo: bo('dwbtrouble', 'dwcodes'), wh: ['dwwstart', 'dwwguide'], ka: ['dwkstart'], ge: ['dwgpower', 'dwgrun'], sa: ['dwsstart', 'dwspower'], lg: ['dwllock', 'dwlcodes', 'dwgpower'], any: ['dwgpower', 'dwwstart', 'dwspower'] },
-    dwcode: { bo: k => k === 'bo1' ? ['dw1man'] : [own[k], 'dwcodes'], wh: ['dwwcodes'], ka: ['dwkcodes'], ge: ['dwgcodes'], sa: ['dwscodes'], lg: ['dwlcodes'], any: ['dwgcodes', 'dwscodes', 'dwlcodes'] },
+    dwcode: { bo: k => k === 'bo1' ? ['dw1man'] : [own[k], 'dwcodes'], wh: ['dwwcodes'], ka: ['dwkcodes'], ge: ['dwgcodes'], sa: ['dwscodes'], lg: ['dwlcodes', 'dwllock', 'dwldry'], any: ['dwgcodes', 'dwscodes', 'dwlcodes'] },
     dwother: { bo: () => ['dwge', 'dwwhirl'], any: ['dwge', 'dwwhirl'] }, dwnormal: { bo: k => ['dwuk', 'dwman', ...(k === 'bo3' ? ['dwge'] : [])], any: ['dwuk', 'dwman', 'dwge'], ge: ['dwge'], lg: ['dwlwater'] }
   };
   const KEYS = { dwnormal: '正常吗|正常的吗|一点水|一点点水|水珠|少量+水|is it normal|normal to have|little water|bit of water|small amount|droplets|drops+walls', dwwater: '底部+水|底下+水|积水|排不出水|不排水|排不掉|排水+慢|水+排不|剩+水|有水+没排|水+没排干|e:?61|e:?92|standing water|water+bottom|not draining|won\'t drain|doesn\'t drain|does not drain|not drain|drain|pooling|water left|full of water|water+sitting|e61|e92', dwother: '别的牌子|不是博世|疏通剂|哪个系列|什么型号|another brand|not a bosch|drain cleaner|which model|which series|model number',
@@ -318,7 +321,7 @@
   const CODES = { bo3: BOE, bo5: BOE, bo8: BOE, wh: WHIRL, ka: WHIRL,
     ge: { dwwater: 'ftd|f56|c1|c3', dwleak: 'leak detected|999', dwclean: 'c6', dwcode: 'c7|c8|cup open|prs|pf|h2o|h20' },
     sa: { dwwater: '5c|sc|5e|se|oc|oe|0c|0e', dwleak: 'lc|le', dwcode: '4c|4e|3e|1e|ie|6e|ap|3c|9e|hc|error+be|code+be|error+he|code+he|tc1|te' },
-    lg: { dwwater: 'oe|0e', dwleak: 'ae|ei|e1|fe', dwstart: 'cl|ie|1e', dwdry: 'cd', dwcode: 'ne|te|le|f31|f35|error+be|code+be|error+he|code+he|error+pe|code+pe' },
+    lg: { dwwater: 'oe|0e', dwleak: 'ae|ei|e1|fe', dwstart: 'ie|1e', dwcode: 'cd|cl|ne|te|le|f31|f35|f37|error+be|code+be|error+he|code+he|error+pe|code+pe' },
     any: { dwwater: 'e24|e25|f9e1|ftd|oe|5c', dwleak: 'e15|f8e4', dwcode: 'e18|h20' } };
   for (const m of [...M, ...ANY]) for (const e of m.kb) { const c = (CODES[m.fam] || {})[e.id]; if (c) { e.kw += '|' + (e.id === 'dwcode' ? c : c.split('|').flatMap(x => [x, x + ' error', 'error ' + x, x + ' code', 'code ' + x, x + ' error code', 'error code ' + x, 'shows ' + x, 'dishwasher shows ' + x, '代码 ' + x, '错误 ' + x, '显示 ' + x, '报错 ' + x]).join('|')); e.keys = e.kw.split('|'); } }
   // Other makers' pages stand behind these, so they are not marked as written for this series.
@@ -329,6 +332,10 @@
   const partsOf = () => LIST, kbFor = id => { const m = M.find(m => m.id === id); return m ? m.kb.filter(e => H.keeps(e, true)) : A.KB.filter(e => H.keeps(e, false)); };
   Object.assign(A, { DISH: { GUIDED, COMMON, V }, MODELS: M, modelOf: id => M.find(m => m.id === id) || null, partsOf, kbFor, GIVEN: {}, FIGURES: [], figure: () => null, systemsOf: () => SYSTEMS,
     misfit: q => /洗衣机|\bwashing machines?\b|\b(?:clothes|laundry) washers?\b/i.test(q) ? ['这像是洗衣机的问题', 'This sounds like a washing machine', '这里只查洗碗机。请到“洗衣机”里查。', 'Only dishwashers are covered here. Look under Washing machines.', [], true] : null });
+
+  // A code first says what it means on the chosen maker's machine, and then opens the check for it. A state that is no fault (Cd, CL) opens the list and offers the check below.
+  const TOB = { dwwater: 'e24 e6103 e25 e6102 e22 e9240', dwleak: 'e15 e3000 e3100' }, TOW = { dwwater: 'f9e1', dwleak: 'f8e4', dwstart: 'h20' };
+  ALL.codesOf(A, { list: 'dwcode', models: M.filter(m => m.fam !== 'bo1'), route: { bo3: TOB, bo5: TOB, bo8: TOB, wh: TOW, ka: TOW, ge: { dwwater: 'ftd f56 c1 c3', dwleak: 'leakdetected', dwclean: 'c6' }, sa: { dwwater: '5c sc 5e se oc oe', dwleak: 'lc le' }, lg: { dwwater: 'oe', dwleak: 'ae ei fe', dwstart: 'ie' } }, see: { lg: { cd: 'dwdry', cl: 'dwstart' } } });
 
   // The names. Other dishwashers are said to be missing, so nobody gets steps that do not fit.
   if (N) {

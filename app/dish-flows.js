@@ -9,7 +9,7 @@
     'dw.plate': link('part_of', 'plate', 'frontdoor', '型号写在门里面的铭牌上。', 'The model number is on the plate inside the door.', 'dwman'),
     'dw.little': link('signals', 'tub', 'strainer', '洗完剩下不超过两杯水是正常的。', 'Up to two cups of water after a cycle is normal.', 'dwuk'),
     'dw.code': link('signals', 'keys', 'drainhose', 'E:61-03 说的是水排不出去。先看排水管和厨余处理机的塞子，再看排水泵。', 'E:61-03 means that the water is not draining. Check the hose and the disposal plug, then the drain pump.', 'dw8man:28 dwman:42'),
-    'dw.reset': link('operates', 'keys', 'drainpump', '按住约 4 秒，程序就取消，剩下的水会被抽走，大约 1 分钟。', 'Holding it for about 4 seconds cancels the cycle, and the water that is left is pumped out in about 1 minute.', 'dw1man:20 dw5man:20 dw8man:21 dwman:32'),
+    'dw.reset': link('operates', 'keys', 'drainpump', '按住约 4 秒，程序就取消，剩下的水会被抽走，大约 1 分钟。短按只是暂停或关机。', 'Holding it for about 4 seconds cancels the cycle, and the water that is left is pumped out in about 1 minute. A short press only pauses it or switches it off.', 'dw1man:20 dw5man:20 dw8man:21 dwman:32 dwman2:30'),
     'dw.filter': link('causes', 'strainer', 'tub', '滤网堵了，洗完水就会留在里面。', 'With the filter blocked, water stays in after the cycle.', 'dw8man:25 dw5man:24 dw1man:31 dwwhirl dwkdrain dwge dwsdrain dwldrain dwman:51'),
     'dw.sump': link('operates', 'strainer', 'pumpcover', '滤网要转到箭头对齐才算装好。', 'The filter is in place only when its arrows line up.', 'dw8man:26 dw5man:25 dw1man:25 dwman:39'),
     'dw.pump': link('causes', 'pumpcover', 'drainpump', '大块的食物残渣或别的东西会卡住排水泵。', 'Large bits of food or other objects can block the drain pump.', 'dw8man:35 dw5man:33 dw1man:32 dwman:54'),

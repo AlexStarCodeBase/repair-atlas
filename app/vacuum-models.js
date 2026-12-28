@@ -243,15 +243,16 @@
       ['说的是滤网：取下来看。脏了就用清水冲，晾 24 小时再装。', 'It names the filter: take it out and look. Rinse it with clean water if it is dirty and let it dry for 24 hours.'],
       ['说的是充电：先从墙上拔掉充电座，用干布擦触点。', 'It names the charging: unplug the dock from the wall and wipe the contacts with a dry cloth.'],
       ['按键没反应，或关不掉：按一下 Reset 键。定时和 Wi-Fi 要重新设。', 'The buttons do nothing, or it will not switch off: press Reset. The schedule and the Wi-Fi have to be set up again.'], still(v, '还是报错', 'Still an error')] : [
-      ['错误 1 或 2：顶上的激光头或前挡板被挡住、卡住了。拿掉东西，轻轻拍一拍前挡板。', 'Errors 1 or 2: the laser turret on top or the front bumper is blocked. Remove what is there and tap the bumper lightly.'],
+      ['错误 1：顶上的激光头被挡住了。拿掉挡着它的东西，再开。2：前挡板卡住了。清干净，轻轻拍一拍。', 'Error 1: the laser turret on top is blocked. Remove what is in its way and start it again. 2: the front bumper is stuck. Clean it and tap it lightly.'],
       ['错误 3、8 或 16：它悬空了、被困住了，或放歪了。搬到平地上，再开。', 'Errors 3, 8 or 16: it hangs in the air, is trapped or stands at an angle. Move it to a level floor and start it again.'],
       ['错误 4：悬崖传感器脏了，或离台阶太近。用干布擦，换个地方。', 'Error 4: the cliff sensors are dirty or it is too close to a drop. Wipe them with a dry cloth and move it.'],
-      ['错误 5：主刷卡住。6：边刷卡住。7：轮子卡住。关机，翻过来，清掉毛发。', 'Error 5: the main brush is stuck. 6: the side brush. 7: a wheel. Switch it off, turn it over and clear the hair.'],
+      ['错误 5：主刷卡住了。6：边刷卡住了。7：轮子卡住了。先关机，再翻过来，清掉毛发。', 'Error 5: the main brush is stuck. 6: the side brush is stuck. 7: a wheel is stuck. Switch it off first, then turn it over and clear the hair.'],
       ['错误 9：尘盒没装好。把尘盒和滤网装紧。滤网堵了或没干，也会报错。', 'Error 9: the dustbin is missing. Fit the bin and the filter firmly. A filter that is clogged or damp gives an error too.'],
-      ['错误 12：电太少，先充电。13：先从墙上拔掉充电座，用干布擦触点。', 'Error 12: the charge is too low, so charge it first. 13: unplug the dock from the wall and wipe the contacts with a dry cloth.'],
-      ['错误 14：说的是电池。不要拆开它，联系 Roborock 客服。', 'Error 14 is about the battery. Do not open it. Contact Roborock support.'],
+      ['错误 12：电太少，先充电。13：充电出错。先从墙上拔掉充电座，用干布擦触点。', 'Error 12: the charge is too low, so charge it first. 13: a charging error. Unplug the dock from the wall and wipe the contacts with a dry cloth.'],
+      ['错误 14：电池出错。不要拆开它，联系 Roborock 客服。', 'Error 14: something is wrong with the battery. Do not open it. Contact Roborock support.'],
       ['错误 17 或 18：边刷或风扇出错。按一下 Reset 键，让它重启。' + (k === 'rk7' ? '定时和 Wi-Fi 要重新设。' : ''), 'Errors 17 or 18: a fault in the side brush or the fan. Press Reset to restart it.' + (k === 'rk7' ? ' The schedule and the Wi-Fi have to be set up again.' : '')],
-      ['错误 22 或 23：它找不到充电座。用干布擦座上的定位窗口。', 'Errors 22 or 23: it cannot find the dock. Wipe the location beacon on the dock with a dry cloth.'], still(v, AGAINZ, AGAINEN)]),
+      ['错误 22 或 23：它找不到充电座，或没能回去。先从墙上拔掉充电座，用干布擦座上的定位窗口。', 'Errors 22 or 23: it cannot find the dock or could not get back to it. Unplug the dock from the wall and wipe its location beacon with a dry cloth.'],
+      ['错误 21：竖着的防撞条被压住了。把机器搬开，再试。' + (k === 'rk7' ? '15' : '26') + '：侧面的墙壁传感器脏了。用干布擦。', 'Error 21: the vertical bumper is pressed. Move the robot and try again. ' + (k === 'rk7' ? '15' : '26') + ': the wall sensor at the side is dirty. Wipe it with a dry cloth.'], k === 'rk7' && ['错误 27：拖布升降的地方卡住了。看有没有东西挡着。28：它停在地毯上。搬到硬地上，再试。', 'Error 27: the part that lifts the mop is stuck. Look for something in its way. 28: it stands on carpet. Move it to a hard floor and try again.'], still(v, AGAINZ, AGAINEN)]),
     sh: (v, k) => { const [c, e] = k === 'sha' ? ['白', 'white'] : ['蓝', 'blue']; return list('亮红灯，是什么意思', '看 CLEAN、DOCK 和“!”这三个灯，哪几个亮、什么颜色。', 'What the red lights mean', 'Look at three lights: CLEAN, DOCK and "!". See which ones flash and in which color.', [
       ['只有 CLEAN 闪红：它卡在什么东西上了。搬到平的地方。', 'Only CLEAN flashes red: it is stuck on something. Move it to a level place.'],
       ['只有 DOCK 闪红：前挡板卡住了。清干净，看它能不能弹回来。', 'Only DOCK flashes red: the front bumper is stuck. Clean it and see whether it springs back.'],
@@ -285,7 +286,7 @@
     rvwifi: { rv6: ['rvwifi', 'rvconn'], rvi: ['rvwifi', 'rvconn', 'rvreboot'], rvj: ['rvwifi', 'rvconn', 'rvdockerr'], rk5: ['rkq5'], rk7: ['rks7'], rk8: ['rks8'], shq: ['shiq'], sha: ['shai'], eu3: ['eu30', 'eureset'], eu5: ['eu15', 'eureset'], any: ['rvwifi', 'rkq5', 'shai', 'eu15'] },
     rvother: { rv6: ['rvkinds', 'rvcare'], any: ['rvkinds', 'rvcare'] }
   };
-  const KEYS = { rvother: '哪个系列|什么系列|哪一款|分清|分辨|不是+600|plus 6|滚刷|which series|which roomba|what series|not+600|single roller|plus 600|tell+apart', rvdebris: '碎屑|扫不干净|吸不干净|吸不起来|吸不上来|扫完+脏|扫完+灰|扫过+灰|吸力+弱|吸力+小|吸力+差|没吸力|漏灰|掉渣|头发+留|地上+留|debris|crumbs|dirt+left|leaves dirt|leaving dirt|not picking up|won\'t pick up|doesn\'t pick up|pick up|pickup|suction|clumps|hair+left|not cleaning well|floor+dirty|still dirty|主刷+不转|error 2|brushes+turn|brush+spinning',
+  const KEYS = { rvother: '哪个系列|什么系列|哪一款|分清|分辨|不是+600|plus 6|滚刷|which series|which roomba|what series|not+600|single roller|plus 600|tell+apart', rvdebris: '碎屑|扫不干净|吸不干净|吸不起来|吸不上来|扫完+脏|扫完+灰|扫过+灰|吸力+弱|吸力+小|吸力+差|没吸力|漏灰|掉渣|头发+留|地上+留|debris|crumbs|dirt+left|leaves dirt|leaving dirt|not picking up|won\'t pick up|doesn\'t pick up|pick up|pickup|suction|clumps|hair+left|not cleaning well|floor+dirty|still dirty|主刷+不转|brushes+turn|brush+spinning',
     rvcharge: '充不|充电+不|不充电|充电+慢|充不满|没电|开不了机|开机+没反应|不通电|充电座+不亮|触点|not charg|won\'t charge|will not charge|doesn\'t charge|not hold+charge|charging|battery+dead|won\'t turn on|will not turn on|no power|dock light|slow+charge', rvdock: '回不去|回不到|找不到充电座|找不到+座|回充|不回+充电座|迷路|回家+找不到|return+dock|return+base|find+dock|find+base|find+home|get back+dock|go back+dock|won\'t dock|not dock|docking|gets lost|lost',
     rvjam: '卡住|卡死|缠住|缠+头发|刷子+不转|边刷|轮子+不转|轮子+卡|吱吱|咔咔|异响|stuck|jammed|tangled|side brush|wheel+turn|wheel+stuck|bumper|grinding|clicking|squeak|won\'t move|noise', rvwifi: 'wi-fi|wifi|无线|联网|连不上网|网络+连|掉线|离线|配对|app+连|app+添加|offline|network|router|connect|pair', rvcode: '红灯|错误|报错|代码|编号|提示音|响+声|灯+闪|error|code|red light|beep|flashing|blinking|light+red|says+error' };
   const PART1 = { rvdebris: ['brushes', 'dustbin', 'filter', 'bearings', 'guard', 'buttons'], rvcharge: ['dock', 'body'], rvdock: ['dock', 'wheels', 'caster', 'bumper'], rvjam: ['brushes', 'side', 'wheels', 'caster', 'bumper', 'guard'], rvcode: ['buttons', 'bumper', 'wheels', 'brushes'], rvwifi: ['buttons', 'dock'], rvother: ['guard', 'brushes', 'body'] };
@@ -307,8 +308,8 @@
   const ANY = [{ id: '', fam: 'any', brand: '', name: '', lacks: [] }], COMMON = ALL.answersOf({ M: ANY, V, KIND: 'vacuum', PART1, ANSWERS, JOBS, KEYS });
   for (const m of [...M, ...ANY]) for (const e of m.kb) if (FROM[e.id]) e.src = FROM[e.id][m.fam];
   // A numbered error opens the check it belongs to, for the maker whose number it is. The others open the list, which says what to do about each.
-  const no = (...n) => n.flatMap(x => ['error ' + x, '错误 ' + x, '错误' + x, 'err ' + x]).join('|'), CHARGE = [1, 2, 3, 4, 5, 6, 7, 8, 9, 21].flatMap(x => ['charging error ' + x, '充电错误 ' + x, '充电错误' + x]).join('|'), ROCK = { rvjam: no(1, 2, 5, 6, 7), rvcharge: no(12, 13), rvdock: no(22, 23) };
-  const CODES = { rv6: { rvdebris: no(2), rvjam: no(5, 7, 9, 10), rvdock: no(18), rvcharge: CHARGE }, rvi: { rvdebris: no(2), rvjam: no(4, 5, 9), rvdock: no(17, 18), rvcharge: CHARGE }, rvj: { rvdock: no(18), rvcharge: CHARGE }, rk5: ROCK, rk7: ROCK };
+  const no = (...n) => n.flatMap(x => ['error ' + x, '错误 ' + x, '错误' + x, 'err ' + x]).join('|'), CHARGE = [1, 2, 3, 4, 5, 6, 7, 8, 9, 21].flatMap(x => ['charging error ' + x, '充电错误 ' + x, '充电错误' + x]).join('|'), ROCK = { rvjam: no(2, 5, 6, 7), rvcharge: no(12, 13), rvdock: no(22, 23) };
+  const CODES = { rv6: { rvjam: no(2, 5, 7, 9, 10), rvdock: no(18), rvcharge: CHARGE }, rvi: { rvjam: no(2, 4, 5, 9), rvdock: no(17, 18), rvcharge: CHARGE }, rvj: { rvdock: no(18), rvcharge: CHARGE }, rk5: ROCK, rk7: ROCK };
   for (const m of M) for (const e of m.kb) { const c = (CODES[m.fam] || {})[e.id]; if (c) { e.kw += '|' + c; e.keys = e.kw.split('|'); } }
   for (const e of ANY[0].kb) e.own = 0;
   A.KB.push(...ANY[0].kb);
@@ -317,6 +318,10 @@
   const CORDED = /手持|立式|推着|洗地机|\b(?:upright|handheld|stick|cordless|canister|shop|central|wet[- ]dry) vac(?:uum)?s?\b|\bdyson\b/i;
   Object.assign(A, { VAC: { GUIDED, COMMON, V }, MODELS: M, modelOf: id => M.find(m => m.id === id) || null, partsOf, kbFor, GIVEN: {}, FIGURES: [], figure: () => null, systemsOf: () => SYSTEMS,
     misfit: q => CORDED.test(q) ? ['这不像是扫地机器人', 'This does not sound like a robot vacuum', '这里只查自己会走的扫地机器人。手持、立式吸尘器请看它自己的说明书。', 'Only robots that drive by themselves are covered here. For a handheld or an upright vacuum, follow its own manual.', [], true] : null });
+
+  // A number, with or without the word "error", first says what it means on the chosen robot and then opens the check for it. ch = a charging error, which has numbers of its own.
+  const CHS = [2, 3, 4, 5, 6, 7, 21].map(x => 'ch' + x).join(' '), RKTO = { rvjam: '2 5 6 7', rvcharge: '12 13', rvdock: '22 23' };
+  ALL.codesOf(A, { list: 'rvcode', models: M.filter(m => ['rv6', 'rvi', 'rvj', 'rk5', 'rk7'].includes(m.fam)), bare: 1, route: { rv6: { rvjam: '2 5 7 9 10', rvdock: '18', rvcharge: CHS }, rvi: { rvjam: '2 4 5 9', rvdock: '17 18', rvcharge: CHS }, rvj: { rvdock: '18', rvcharge: CHS }, rk5: RKTO, rk7: RKTO } });
 
   // The names. 600 numbers open this series; its first question then tells an ordinary 615 from a Plus 615. Other robots are said to be missing, so nobody gets steps that do not fit.
   // A Q5 or an S7 alone is a car, so the maker has to be named.
