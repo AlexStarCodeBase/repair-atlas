@@ -360,15 +360,18 @@
     if (doubt(st.q)) return askQuote(); if (!inStep()) keepView(0); Object.assign(st, fresh(), { id: 'quote', hits: ['quote'], hurt: false, loose: false, wary: false, untold: false, alt: null, misfit: null, view: 'entry', part: null });
   }
   // The quote that was just on the page. After "edit", what is typed next may only add to it ("they gave me the thickness but no reason for new rotors"): then it is joined to
-  // those words, so that the car, the amount, the parts and the answers stay. A whole quote of its own takes nothing over, and where the two do not go together the card asks
-  // first. After "different problem" nothing is joined, unless it was typed behind the old words, which stay in the box; the card only offers it.
+  // those words, so that the car, the amount, the parts and the answers stay. A whole quote with another total or from another shop is asked about, and so is anything else that does not go with
+  // the one before; until then nothing is taken over and nothing is lost. The same quote told again keeps its answers. After "different problem" nothing is joined, unless it was typed behind the old words, which stay in the box; the card only offers it.
   let same = null, joined = null;
   function join() {
     const was = same, q = st.q; same = null; joined = null; if (!was || q === was.q || st.cat !== 'car' || !q.trim() || QT.quotes(q)) return;
     const on = q.includes(was.q), more = on ? q.replace(was.q, ' ').trim() : q.trim(), ids = x => N.find(x).filter(m => m.cat === 'car').map(m => m.id), old = ids(was.q), y = N.year(more); if (!more) return;
     if (!on && (y && y !== (N.year(was.q) || st.car && st.car.year) || ids(more).some(id => !old.includes(id)) || stranger(more) && stranger(more) !== stranger(was.q))) return;
-    const how = QT.relate(more, was.r, was.d, was.q); if (how !== 'adds' && how !== 'ask') return; const all = on ? q : QT.join(was.q, more), r = QT.read(all); if (!r) return;
-    const d = QT.carry(was.d, r, QT.told(more, r.parts), more), it = { was, q: all, more, r, d, ask: how === 'ask', sum: QT.money(was.d, was.r) };
+    const how = QT.relate(more, was.r, was.d, was.q), whole = how === 'own'; if (!how || whole && !was.edit && !on) return;
+    // A whole quote takes the place of the old words. Where it does not say which car, the car of the old ones goes in front.
+    const car = whole && !on && !ids(more).length && !stranger(more) && N.find(was.q).find(m => m.cat === 'car'), full = car ? [N.year(was.q), A().modelOf(car.id).full].filter(Boolean).join(' ') + (/[\u4e00-\u9fff]/.test(more) ? '。' : '. ') + more : more;
+    const all = on ? q : whole ? full : QT.join(was.q, more), r = QT.read(all); if (!r) return; const told = whole && QT.again(more, was.r, was.d, was.q), d = QT.carry(was.d, r, QT.told(more, r.parts), more); if (told && was.d.n) Object.assign(d, { n: was.d.n, cur: was.d.cur });
+    const it = { was, q: all, more: full, r, d, ask: how === 'ask' || whole && !told, sum: QT.money(was.d, was.r), old: whole && !on ? [checks[all], works[all]] : null };
     if (!was.edit && !on) { if (how === 'adds') joined = { ...it, q: more, all, later: true }; return; } link(it, on);
   }
   function link(it, on) { checks[it.q] = it.d; works[it.q] = it.r; $('q').value = st.q = it.q; joined = on && !it.ask ? null : it; }
@@ -376,7 +379,7 @@
   const checkOf = () => { const r = st.cat === 'car' && st.q.trim() ? ownQuote(st.q) : null; return r && { r: works[st.q] || r, d: checks[st.q] = checks[st.q] || QT.start(r) }; };
   function quoteCard(x) {
     const y = N.year(st.q) || (st.car && st.car.year), named = N.find(st.q).find(m => m.cat === 'car');
-    const go = q => { $('q').value = st.q = q; same = null; lookup(false, draw); draw(); }, here = joined && joined.q === st.q ? joined : null, alone = () => { const q = here.more, zh = /[\u4e00-\u9fff]/.test(q), es = ES && ES.is(q); joined = null; go(QT.read(q) || !here.ask ? q : [carName(), QT.JOB[zh ? 'zh' : es ? 'es' : 'en'][here.r.parts]].filter(Boolean).join(zh ? ' ' : ', ') + (zh ? '。' : '. ') + q); }, all = QT.quotes(st.q);
+    const go = q => { $('q').value = st.q = q; same = null; lookup(false, draw); draw(); }, here = joined && joined.q === st.q ? joined : null, alone = () => { const q = here.more, zh = /[\u4e00-\u9fff]/.test(q), es = ES && ES.is(q); joined = null; if (here.old) [checks, works].forEach((m, i) => { if (here.old[i]) m[here.q] = here.old[i]; else delete m[here.q]; }); go(QT.read(q) || !here.ask ? q : [carName(), QT.JOB[zh ? 'zh' : es ? 'es' : 'en'][here.r.parts]].filter(Boolean).join(zh ? ' ' : ', ') + (zh ? '。' : '. ') + q); }, all = QT.quotes(st.q);
     const es = esp(), whole = QT.read(st.q), job = whole && QT.JOB[/[\u4e00-\u9fff]/.test(st.q) ? 'zh' : es ? 'es' : 'en'][whole.parts];
     const two = all && all.map(p => { const q = !QT.read(p) && whole.kind ? job + (/[\u4e00-\u9fff]/.test(p) ? '。' : '. ') + p : p, r = QT.read(q), who = /\b(?:otro |segundo )?(?:taller|concesionari[oa]|agencia)(?: [a-e]\b)?|\bshop [a-e]\b|\b(?:the )?(?:other|another|second) \w+|\bdealer\w*|另外?一?[家份]|第二[家份]|[A-Ea-e甲乙丙]\s?店/i.exec(q); return { label: [who && who[0], r && QT.money(QT.start(r), r)].filter(Boolean).join(' ') || q.slice(0, 24), go: () => { joined = null; const c = N.find(st.q).find(m => m.cat === 'car'), y = N.year(st.q); go(c && !N.find(q).length ? [y, A().modelOf(c.id).full].filter(Boolean).join(' ') + '. ' + q : q); } }; });
     const more = { two, ask: here && here.ask ? { sum: here.sum, yes: () => { here.ask = false; draw(); }, no: alone } : null, own: here && !here.ask && !here.later ? alone : null, later: here && here.later ? { sum: here.sum, go: () => { link({ ...here, q: here.all, later: false }); lookup(false, draw); draw(); } } : null };

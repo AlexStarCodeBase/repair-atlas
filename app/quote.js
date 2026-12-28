@@ -118,7 +118,12 @@
   // Who quoted: a letter, a number, a well-known name or the kind of shop. null = not said. 'other' = said to be another one.
   const WHO = [[/\b(another|other|different|second|third|next) (shop|place|dealer\w*|garage|mechanic|quote|estimate|store)\b|\b(shop|place|garage|quote|estimate) (two|three|2|3)\b|另外?(的)?一?(家|个|份|间)|第[二三]\s?(家|份|个)|别的店|换(了)?一家|[乙丙]店/i, () => 'other'], [/\b(?:shop|garage|dealer|place|quote) ([a-e]|\d)\b(?! ?(?:mm|%))/i, m => m[1].toLowerCase()], [/([A-Ea-e甲])\s?(?:店|家|厂)/, m => m[1].toLowerCase()],
     [/\b(midas|firestone|pep ?boys|jiffy lube|meineke|monro|goodyear|walmart|costco|sears|les schwab|ntb|valvoline|mavis|just brakes|brakes plus|big o|discount tire|autozone)\b/i, m => m[1].toLowerCase().replace(/\s/g, '')], [/\bdealer(ship)?s?\b|4s店?/i, () => 'dealer'], [/\b(independent|local) (shop|garage|mechanic)\b|路边店|私人店/i, () => 'independent']];
-  const who = q => { for (const [re, f] of WHO) { const m = re.exec(q); if (m) return f(m); } return null; };
+  // A shop by its own name: "松林店报价", "Pine Grove Auto wants". Words for any shop, such as "修理店" or "the garage", name none.
+  const NAMED = /(?:^|[^\u4e00-\u9fff]|[去在到是给问从找让被说和跟与])([\u4e00-\u9fff]{2,6}?)的?(?:修理|修车|汽修|维修|快修|汽车)?店(?!里)/, ANYSHOP = /[家个们到去在回进送来说]$|^(?:这|那|该|本|原|同|别|其他|另|哪|某)|修理|修车|维修|汽修|快修|汽车|轮胎|零件|配件|专卖|直营|连锁|旗舰|路边|私人|独立|附近|便宜|刹车|电瓶|空调|保养|美容|小|大|新|老|旧/, SIGNED = /\b([A-Z][\w'’&]+(?: [A-Z][\w'’&]+){0,2}) (?:Auto(?:motive)?|Garage|Motors|Tires?)\b/, ANYNAME = /^(?:the|my|our|a|an|this|that|another|other|local|front|rear|new|all|any|your)$/i;
+  const named = q => { const z = NAMED.exec(q), e = SIGNED.exec(q), zh = z && z[1].replace(/^.*[片盘碟去在到是给问从找让被说](?=[\u4e00-\u9fff]{2})/, ''), en = e && e[1].replace(/^(?:the|at|my|our) /i, ''); return zh && zh.length > 1 && !ANYSHOP.test(zh) ? zh : en && !ANYNAME.test(en) ? en.toLowerCase() : null; };
+  const who = q => { for (const [re, f] of WHO) { const m = re.exec(q); if (m) return f(m); } return named(String(q || '')); };
+  // Two shops, by what the words call them. A longer form of one name ("去松林" and "松林") is no second shop.
+  const apart = (a, b) => a === 'other' || !!a && !!b && a !== b && !(a.length > 1 && b.length > 1 && (a.endsWith(b) || b.endsWith(a)));
   // The amounts that are neither the labor nor the parts of the same words.
   const totals = (q, w = split(q)) => amounts(q).filter(a => !w || a.n !== w.labor && a.n !== w.parts);
   // Two quotes in one question, each with a total of its own and told apart by the shop: the words of each, or null. What stands before the first one (the car) goes with both.
@@ -129,21 +134,23 @@
     }
     return out.length > 1 ? out.map(o => (lead.trim() + ' ' + o.text.trim()).trim()) : null;
   }
-  // How words typed after "edit" stand to the quote that was on the page (was = read of it, d = its answers, its words): 'adds' = they only add to it; 'own' = a whole quote of
-  // its own, which takes nothing over; 'ask' = they bring an amount, a breakdown or a shop that does not go with it, and only the reader can say; null = something else.
+  // How words typed after "edit" stand to the quote that was on the page (was = read of it, d = its answers, its words): 'adds' = they only add to it; 'own' = a whole quote,
+  // which the page asks about unless it is the same one told again (again); 'ask' = they bring an amount, a breakdown or a shop that does not go with it, and only the reader can say; null = something else.
   const ELSEWISE = /\b(tires?|tyres?|tread|engine|battery|alternator|coolant|radiator|transmission|wipers?|headlights?|start(s|ed|ing)?|leak\w*|suspension|struts?|shocks?|a\/?c)\b|胎|机油|电瓶|发动机|变速箱|雨刮|空调|打不着|启动|漏|减震/i;
   function relate(more, was, d, words) {
-    if (was.kind) return J.relate(more, was, d, words, { plain: x => M.plain(String(x || '')), amounts, amount: K.amount, who, shop: SHOP });
+    if (was.kind) return J.relate(more, was, d, words, { plain: x => M.plain(String(x || '')), amounts, amount: K.amount, who, apart, shop: SHOP });
     const s = M.plain(String(more || '')), w = split(more), full = w && w.labor !== null && w.parts !== null, t = told(more, was.parts), sum = totals(more, w), names = parts(s).some(Boolean), kept = K.amount(d.n), a = who(more), b = who(words);
     if (!s || REAR.test(jobOf(s)) && !FRONT.test(s) || OWN.test(s) && !FIRM.test(s)) return null;
-    if (sum.length && names || (a === 'other' || a && b && a !== b) && (sum.length || full) && names) return 'own';
+    if (sum.length && names || apart(a, b) && full && names) return 'own';
     const says = ITEM.some(k => t[k] !== null), on = t.thick !== null || t.items !== null || names || /\breplac\w*|\bneed\w*|换/i.test(s) || s.length < 40;
     if (ELSEWISE.test(s) || !(says && on || sum.length && (SHOP.test(s) || s.length < 40))) return null;
-    if (a === 'other' || a && b && a !== b || sum.length && !(kept !== null && sum.some(x => x.n === kept)) && (kept !== null || d.split)) return 'ask';
+    if (apart(a, b) || sum.length && !(kept !== null && sum.some(x => x.n === kept)) && (kept !== null || d.split)) return 'ask';
     if (full && kept !== null && (w.labor + w.parts > kept * 1.005 || w.labor + w.parts < kept * .8)) return 'ask';
     if (full && was.work && was.work.labor !== null && was.work.parts !== null && (w.labor !== was.work.labor || w.parts !== was.work.parts)) return 'ask';
     return 'adds';
   }
+  // A whole quote ('own') that is the one before, told again: no other shop, and no total that was not there already. Its answers stay. Any other whole quote is asked about.
+  const again = (more, was, d, words) => { const s = was.kind && J.sums(more, amounts), now = s ? s.sum ? [s.sum] : s.rest : totals(more), old = [K.amount(d.n), ...was.amounts.map(a => a.n)]; return !apart(who(more), who(words)) && now.length > 0 && now.every(a => old.includes(a.n)); };
   // A quote for brakes, on any wheel, told together with a sign that they may not hold.
   const unsafe = (q, sound = q) => { const s = M.plain(String(q || '')); return BRAKES.test(s.replace(PADS, '刹车')) && (SHOP.test(s) || !!amounts(q).length) && signs(sound); };
 
@@ -261,6 +268,6 @@
     }
     fresh(); return box;
   }
-  const api = { read, amounts, told, measures, split, who, quotes, relate, join, carry, drift, bared, signs, unsafe, start, missing, money, message, lines, draw, T, ITEM, JOB, PART: J && J.OF, OPEN: J && J.OPEN };
+  const api = { read, amounts, told, measures, split, who, quotes, relate, again, join, carry, drift, bared, signs, unsafe, start, missing, money, message, lines, draw, T, ITEM, JOB, PART: J && J.OF, OPEN: J && J.OPEN };
   if (node) module.exports = api; else if (M && N && K) root.AtlasQuote = api;
 })(typeof self !== 'undefined' ? self : this);

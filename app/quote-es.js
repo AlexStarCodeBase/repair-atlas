@@ -177,7 +177,7 @@
   const quotes = q => { if (!is(q)) return Q.quotes(q); const list = pieces(q, 1), out = Q.quotes(en(q, 1)); if (!out) return null;
     // "The other one wants $960 for the same": the parts are the ones of the first quote.
     const first = read(marks(out[0]).map(i => list[i]).join('')); return out.map(x => { const own = marks(x).map(i => list[i]).join('').trim(); if (!first || Q.read(en(own))) return own; const job = Q.JOB.es[first.parts], full = own.replace(/(lo|el) mismo( trabajo| arreglo)?/i, job); return full === own ? own.replace(/[.,;!?]*$/, ' por ' + job + '.') : full; }); };
-  const rules = { ...Q, read, told, quotes, start: r => ({ ...Q.start(r), ...(r.es ? { to: 'es' } : {}) }), relate: (more, was, d, words) => is(more) || is(words) ? Q.relate(en(more), was, d, en(words)) : Q.relate(more, was, d, words), carry: (d, r, t, more = '') => Q.carry(d, r, t, is(more) ? en(more) : more), signs: s => Q.signs(s) || !!danger(s) };
+  const rules = { ...Q, read, told, quotes, start: r => ({ ...Q.start(r), ...(r.es ? { to: 'es' } : {}) }), relate: (more, was, d, words) => is(more) || is(words) ? Q.relate(en(more), was, d, en(words)) : Q.relate(more, was, d, words), carry: (d, r, t, more = '') => Q.carry(d, r, t, is(more) ? en(more) : more), again: (more, was, d, words) => Q.again(is(more) ? en(more) : more, was, d, is(words) ? en(words) : words), signs: s => Q.signs(s) || !!danger(s) };
   const names = { ...N, find: q => is(q) ? N.find(en(q)).filter(x => x.cat === 'car') : N.find(q), year: q => N.year(is(q) ? en(q) : q), missing: q => N.missing(is(q) ? en(q) : q) };
 
   // --- the Spanish texts: the card of quote.js, and the few pages around it. The warnings are the ones the site has in English, in Spanish. ---
