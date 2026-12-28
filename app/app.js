@@ -494,7 +494,7 @@
   function closeWorks() { V.stop();
     if (st.held) { const h = st.held; Object.assign(st, h, { held: null, work: null, show: null }); draw(); backView('held'); const b = $('out').querySelector('.how'); b && b.focus({ preventScroll: true }); return; }
     Object.assign(st, { view: 'list', work: null, show: null }); draw(); backView(0); const b = $('out').querySelector('.wk-open button'); b && b.focus({ preventScroll: true }); }
-  const worksBox = () => { const w = V.T[st.lang], list = st.model ? modes().map(m => { const b = btn(modeName(m), () => openWorks(m)); b.dataset.works = m; return b; }) : [btn(w.pick, () => $('swap').click())]; return list.length ? el('div', { className: 'chips wk-open' }, ...list) : null; };
+  const worksBox = () => { const w = V.T[st.lang], list = st.model ? modes().map(m => { const b = btn(modeName(m), () => openWorks(m)); b.dataset.works = m; return b; }) : KS().none ? [] : [btn(w.pick, () => $('swap').click())]; return list.length ? el('div', { className: 'chips wk-open' }, ...list) : null; };
   function drawWorks(o) {
     V.draw(o, { ...st.work, works: KS(), lang: st.lang, model: st.model, el, svg, sources: A().S, back: closeWorks, has: id => KB().some(e => e.id === id), open: id => { if (st.held && st.held.id === id) return closeWorks(); if (st.held) { const q = st.held.q; st.held = null; st.q = q; } st.work = null; openEntry(id); },
       save: (w, again) => { st.work = w; if (again) { draw(); const b = $('out').querySelector('[data-mode=' + w.mode + ']'); b && b.focus({ preventScroll: true }); } },
@@ -637,7 +637,7 @@
   const SLOW = ['gasketleak', 'wanddrip', 'groupdrip', 'traywater', 'under', 'leaks', 'coolantlow', 'oilcheck', 'tpms'];
   // The end of a check. Only the reader can say that the problem is gone; the page never says it first.
   function verify(o, f, go, undo) {
-    const w = t('x'), d = entry()[st.lang], last = f ? F.facts(f, st.trail, li()).tried.slice(-1)[0][0] : d[2][st.step];
+    const w = t('x'), d = entry()[st.lang], x = f && F.facts(f, st.trail, li()), last = f ? (x.tried.slice(-1)[0] || [x.seen.slice(-1)[0].join(' ')])[0] : d[2][st.step];   // a check can also end on a question, with nothing tried yet
     const still = go(() => { st.outcome = null; if (f) { const [id] = st.trail[st.trail.length - 1], other = F.unsolved(f, f.nodes[id]); st.trail = [...st.trail.slice(0, -1), ...(other ? [[id, other[0]]] : [])]; st.view = other && other[3] === 'hand' ? 'hand' : 'entry'; known(); } else if (st.step + 1 < d[2].length) { st.step++; st.view = 'entry'; } else st.view = 'hand'; });
     // The reader has just pressed "that fixed it" (or "it flows now"), so it is not asked a second time. Changing one's mind is one click.
     st.outcome = st.outcome || 'fixed'; const sure = st.outcome === 'fixed', end = (k, s, f) => { const b = btn(s, f); b.dataset.end = k; return b; }, set = k => go(() => { st.outcome = k; });
