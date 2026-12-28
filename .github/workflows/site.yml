@@ -27,8 +27,9 @@ jobs:
           node-version: 22
       - name: Run every test file
         run: |
-          set -e
-          for f in tests/*.test.js; do echo "== $f"; node "$f"; done
+          bad=""   # every file runs, so one push shows everything that is wrong
+          for f in tests/*.test.js; do echo "== $f"; node "$f" || bad="$bad $f"; done
+          if [ -n "$bad" ]; then echo "Failed:$bad" >&2; exit 1; fi
       - name: Check that no reference material is included
         run: |
           if git ls-files | grep -iE '(^|/)sources/|\.pdf$'; then

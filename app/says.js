@@ -380,7 +380,7 @@
       drstart: '按了开始没动静|一点反应都没有|整个面板是黑的|灯亮着就是不转|按哪个键都不理我|停电以后开不了|好像被锁住了|nothing happens when i press start|the panel is black|lights come on but the drum sits still|none of the buttons do anything|it went dead after the power cut|a little padlock is lit',
       drshort: '十分钟就停了衣服还是湿的|还剩四十分钟突然变成五分钟|自动程序老是提前结束|它以为衣服已经干了|转一会儿自己就关了|it quits after ten minutes and everything is wet|the timer skips from forty minutes to five|the automatic cycle always ends too soon|it thinks the clothes are dry already|it turns itself off halfway through',
       drnoise: '转起来咚咚咚像敲鼓|吱吱叫得邻居都听见|里面有东西叮叮当当|像铁皮在刮|开头几分钟特别响|it sounds like a drum|it squeaks so loud the neighbors hear it|something clinks around inside|metal scraping sound|there is a loud thud on every turn',
-      drsmell: '烘出来的衣服有怪味|有一股机油味|闻着像臭袜子|新买的有塑料味|排气管里像死了老鼠|clothes come out smelling funny|it has an oily smell|it smells like wet socks|brand new and it smells like plastic|like something died in the vent',
+      drsmell: '烘出来的衣服有怪味|有一股机油味|闻着像臭袜子|新买的有塑料味|排气管里像死了老鼠|clothes come out smelling funny|it has an oily smell|it smells like wet socks|it is brand new and has an odd smell|like something died in the vent',
       drcode: '屏幕上跳出几个字母|一直在哔哔响|显示 tE1 是什么意思|出来个 F1 E1|上面写着 HC|it shows some letters and numbers|it keeps beeping|what does te1 mean|there is a pf on the screen|says f1 e1',
       drvent: '后面的管子多久清一次|管子里全是毛絮怎么弄|管子可以接多长|用铝箔软管行不行|外墙那个口怎么清|how often do i clean the hose behind it|the pipe is full of lint|can i use the foil hose|how far can the pipe run|birds nest in the outside cover',
       drother: '我的后面没有管子|水盒里有水的那种|洗衣机上面叠着的一体机|mine has no hose at the back|the one with a water tank|the washer and dryer are one piece'
