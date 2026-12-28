@@ -38,6 +38,7 @@
     [/^屏幕上是哪个代码/, '屏幕上的代码', 'Code on the display'], [/^刹车是哪一种？看接/, '刹车的种类，看接在刹把上的', 'Kind of brakes, by what comes out of the lever'], [/^是 2022 年 11 月到 2023/, '2022 年 11 月到 2023 年 5 月买的，没换过刹车卡钳', 'Bought from November 2022 to May 2023, calipers never replaced'], [/^代码前面的字母/, '代码前面的字母', 'Letter in front of the code'], [/^E 后面是哪个数字/, 'E 后面的数字', 'Number after the E'], [/^W 后面是哪个数字/, 'W 后面的数字', 'Number after the W'],
     [/^让机器停下，从充电座上拿开/, '主刷盖板有两个黄色卡扣，里面有毛刷', 'Two yellow tabs on the brush guard, bristle brush inside'], [/^把它正着放在有碎屑的地方/, '按 SPOT 扫过后，同一处还有碎屑', 'Debris still on the same patch after a SPOT run'],
     [/^打开门，看门里面的铭牌/, '是 Bosch，型号里有 53', 'A Bosch with 53 in the model number'], [/^程序走完后，底部剩了/, '程序走完后剩下的水', 'Water left after the cycle'],
+    [/^是 LG 的滚筒洗衣机/, '是单独立在地上的 LG 滚筒洗衣机', 'An LG front load washer standing by itself'], [/^什么时候开始晃的/, '什么时候开始晃的', 'When the shaking began'], [/^等它停稳，打开门，用手前后/, '滚筒能用手前后推动', 'The drum can be moved by hand'],
     [/^主要是哪一种|^最像哪一种|^是哪一种声音|^是哪一种/, '最像的情况', 'Closest match']
   ];
   // The question as the name of what was looked at. Without a line of its own: its last question, without the steps before it.
