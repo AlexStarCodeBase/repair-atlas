@@ -42,7 +42,7 @@
     drreset: z => wall(10, 26) + g(70, 34, plug(0, 0)) + arrow(108, 26, 142, 26) + clock(180, 40, (/(\d+) 秒/.exec(z) || [0, '5'])[1] + ' s'),
     drscreen: z => r(30, 20, 180, 60, 6, 'dark') + r(44, 32, 152, 36, 3, 'glass') + words(120 - Math.min(11, label(z).length) * 6, 57, label(z), 20) + arrow(120, 106, 120, 86),
     drspin: () => front(14, 8, cool) + clock(134, 40, '') + bad(182, 40),
-    drcool: z => front(14, 8, heat) + clock(140, 40, (/(\d+) 分钟/.exec(z) || [0, '30'])[1] + ' min') + front(180, 26, socks, .6) + yes(232, 30),
+    drcool: z => front(14, 8, heat) + clock(140, 40, (/(\d+) 分钟/.exec(z) || [0, '30'])[1] + ' min') + arrow(140, 86, 172, 86) + front(180, 26, socks, .6) + yes(232, 30),
     drfew: () => front(10, 8, p('M30 66q4-6 10-3t6 1-4 6-12-4z', 'act')) + bad(94, 16) + arrow(96, 54, 114, 54) + front(120, 8, full) + yes(204, 16),
     droption: () => dial(16, 30, words(66, 52, 'MORE DRY', 11)) + arrow(88, 104, 88, 70) + arrow(150, 60, 150, 34) + yes(190, 46),
     drtimed: () => dial(16, 30, words(66, 52, 'TIME', 12)) + arrow(36, 104, 36, 70) + clock(176, 44, ''),
