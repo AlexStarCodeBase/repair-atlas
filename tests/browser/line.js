@@ -13,12 +13,12 @@ const WAYS = {
   zh: {
     say: '按了键没有水出来',
     full: ['是', '不是', '等过了', '手柄取下来了', '很少或没有', '为什么查这里', '不是', '东西齐了', '加满了', '放好了', '机器忽然没反应', '冲过几次了', '还是不出水', '东西齐了', '加好了', '两边都接得住', '灯没有闪', '“双杯”的灯在闪了', '全部步骤', '4', '5', '都做完了', '还是不出水', 'Español', '中文', '联系前准备什么', '关上', '记录', '关上', '上一步', '出水了'],
-    tank: ['不是', '全部步骤', '上一步', '东西齐了|加', '出水了'], seat: ['是', '是'], coffee: ['是', '不是', '手柄本来就没装', '正常'], wipe: ['是', '不是', '手柄本来就没装', '很少或没有', '是', '东西齐了'], repair: ['是', '不是', '手柄本来就没装', '很少或没有', '不是', '不想自己做']
+    tank: ['不是', '全部步骤', '上一步', '*', '*', '出水了'], seat: ['是', '是'], coffee: ['是', '不是', '手柄本来就没装', '正常'], wipe: ['是', '不是', '手柄本来就没装', '很少或没有', '是', '东西齐了'], repair: ['是', '不是', '手柄本来就没装', '很少或没有', '不是', '不想自己做']
   },
   en: {
     say: 'I press the button and no water comes out',
-    full: ['Yes', 'No', 'I have waited', 'It is off', 'Little or none', 'Why check this', 'No', 'I have everything', '*', '*', 'The machine suddenly', '*', 'Still nothing', 'I have everything', '*', '*', '+', '*', 'All steps', '4', '5', 'All done', 'Still nothing', 'Español', 'English', 'What to have ready', 'Close', 'Record', 'Close', 'Back', 'It flows now'],
-    tank: ['No', 'All steps', 'Back', '*', 'It flows now'], seat: ['Yes', 'Yes'], coffee: ['Yes', 'No', 'The portafilter is already off', 'Yes, normally'], wipe: ['Yes', 'No', 'The portafilter is already off', 'Little or none', 'Yes', 'I have everything'], repair: ['Yes', 'No', 'The portafilter is already off', 'Little or none', 'No', 'Send it for repair']
+    full: ['Yes', 'No', 'I have waited', 'It is off', 'Little or none', 'Why check this', 'No', 'I have everything', '*', '*', 'The machine went dead', '*', 'Still nothing', 'I have everything', '*', '*', '+', '*', 'All steps', '4', '5', 'All done', 'Still nothing', 'Español', 'English', 'What to have ready', 'Close', 'Record', 'Close', 'Back', 'It flows now'],
+    tank: ['No', 'All steps', 'Back', '*', '*', 'It flows now'], seat: ['Yes', 'Yes'], coffee: ['Yes', 'No', 'The portafilter is already off', 'Yes, normally'], wipe: ['Yes', 'No', 'The portafilter is already off', 'Little or none', 'Yes', 'I have everything'], repair: ['Yes', 'No', 'The portafilter is already off', 'Little or none', 'No', 'Send it for repair']
   }
 };
 const SIZES = [[1280, 720], [1440, 900], [1024, 700]];
@@ -44,7 +44,7 @@ const SIZES = [[1280, 720], [1440, 900], [1024, 700]];
   const press = async (g, s, at) => {
     const done = await g.evaluate(s => {
       const all = [...document.querySelectorAll('#line button')], card = [...document.querySelectorAll('.ln-card button')]; let b;
-      if (s === '*') b = document.querySelector('.ln-card .ln-main'); else if (s === '+') b = document.querySelector('.ln-acts > .ln-alt'); else for (const w of s.split('|')) if (b = card.find(b => b.textContent.trim() === w) || card.find(b => b.textContent.trim().startsWith(w)) || all.find(b => b.textContent.trim().startsWith(w))) break;
+      if (s === '*') b = document.querySelector('.ln-card .ln-main'); else if (s === '+') b = document.querySelector('.ln-acts > .ln-alt'); else { const at = b => b.textContent.trim(); b = card.find(b => at(b) === s) || card.find(b => at(b).startsWith(s)) || all.find(b => at(b).startsWith(s)); }
       if (!b || b.disabled) return card.map(b => b.textContent); b.click(); return true;
     }, s); ok(done === true, at + ' finds the button ' + s, done); return done === true;
   };
@@ -64,9 +64,9 @@ const SIZES = [[1280, 720], [1440, 900], [1024, 700]];
     const f = () => g.evaluate(() => document.activeElement && document.activeElement.className); await press(g, '全部步骤', 'keys'); await g.keyboard.press('Tab'); ok(/ln-tick/.test(await f()), 'Tab goes from the heading to the first step', await f()); await g.keyboard.press('Enter'); ok(await g.evaluate(() => document.querySelector('.ln-tick').getAttribute('aria-checked') === 'true' && document.activeElement === document.querySelector('.ln-tick')), 'a step can be ticked from the keyboard'); await g.context().close(); }
 
   // Pictures of the full way with the drawing on, for somebody to look at.
-  if (OUT) await Promise.all([['zh', [1280, 720], 'full'], ['en', [1280, 720], 'full'], ['zh', [1440, 900], 'wipe'], ['zh', [1280, 720], 'tank'], ['zh', [1280, 720], 'coffee'], ['zh', [1280, 720], 'seat']].map(async ([lang, size, way]) => {
-    const g = await start(lang, size, { draw: 1 }); let i = 0; const shot = async () => { await g.waitForFunction(() => window.AtlasLineView.idle(), null, { timeout: 60000 }).catch(() => ok(false, 'the drawing comes to rest ' + lang + ' ' + way + ' ' + i)); await g.screenshot({ path: path.join(OUT, [lang, size[0], way, String(i++).padStart(2, '0')].join('-') + '.jpg'), type: 'jpeg', quality: 72 }); };
+  if (OUT) for (const [lang, size, way] of [['zh', [1280, 720], 'full'], ['en', [1280, 720], 'full'], ['zh', [1440, 900], 'wipe'], ['zh', [1280, 720], 'tank'], ['zh', [1280, 720], 'coffee'], ['zh', [1280, 720], 'seat']]) {
+    const g = await start(lang, size, { draw: 1 }); g.setDefaultTimeout(60000); let i = 0; const shot = async () => { await g.waitForFunction(() => window.AtlasLineView.idle(), null, { timeout: 60000 }).catch(() => ok(false, 'the drawing comes to rest ' + lang + ' ' + way + ' ' + i)); await g.screenshot({ path: path.join(OUT, [lang, size[0], way, String(i++).padStart(2, '0')].join('-') + '.jpg'), type: 'jpeg', quality: 72 }); };
     try { await g.waitForSelector('.ln-card .ln-h'); await shot(); for (const s of WAYS[lang][way]) { if (!await press(g, s, 'picture')) break; await look(g, 'drawn ' + lang + ' ' + way); await shot(); } ok(!g.errs.length, 'drawn ' + way + ' has no page error', g.errs); } catch (e) { ok(false, 'drawn ' + lang + ' ' + way, e.message); } await g.context().close();
-  }));
+  }
   await browser.close(); server.close(); console.log(checks + ' checks, ' + failed.length + ' failed'); process.exit(failed.length ? 1 : 0);
 })();
