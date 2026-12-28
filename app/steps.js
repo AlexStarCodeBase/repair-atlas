@@ -8,7 +8,7 @@
     printer: { spool: /料盘|耗材|这卷|一卷|烘/, tube: /管子|送料管/, head: /喷头|前盖|切刀|摆臂|外墙/, extruder: /挤出机|挤料|挤出/, hotend: /热端|加热|冷拔/, nozzle: /喷嘴|通针|裙边/, fan: /风扇|风口/, plate: /打印板|洗板|洗洁精|丙酮|第一层/, bed: /热床|调平/, belts: /皮带|导轨|错层/, zaxis: /丝杆|升降/, screen: /屏幕|软件|代码|Wi-Fi|路由器|存储卡|U 盘|网络/, power: /插头|插座|电源|关机|拔电|断电|开关/, frame: /机身|桌子|空调|序列号|房间/, door: /前门|关上门|门和/, lid: /顶盖/ },
     ebike: { hinge: /折叠扣|折开|合紧/, battery: /电池|触点/, lock: /钥匙|电池开关|拨到/, port: /充电口/, charger: /充电器|插座|插线板|灯变绿|充满/, sensor: /踏板没力|曲柄|E003/, motor: /电机|E007|HOT/, throttle: /油门|E008/, levers: /刹把|刹车把/, brakes: /刹车|碟片|卡钳/, cables: /快插头|插头/, controller: /控制器|E009/, display: /屏幕|代码|设置/, buttons: /按键|助力/, rear: /后轮|打气|轮胎/, front: /前轮/, chain: /链条|变速/, pedals: /踏板/, seat: /坐垫/, frame: /车架|车店|泡|擦/ },
     vacuum: { guard: /盖板|卡扣/, buttons: /SPOT/, dustbin: /尘盒/, filter: /滤网/, brushes: /主刷|毛发/, bearings: /轴套/, body: /客服|底盖/ },
-    dish: { pumpcover: /排水泵盖|排水泵/, strainer: /滤网/, drainhose: /排水管/, disposer: /水槽|疏通剂/, keys: /开关键|按住/, plate: /铭牌|53/, tub: /底部|水珠/, frontdoor: /开门/, racks: /碗篮/ },
+    dish: { pumpcover: /排水泵盖|排水泵/, strainer: /滤网/, drainhose: /排水管/, disposer: /水槽|疏通剂/, keys: /开关键|按住/, plate: /铭牌|53/, tub: /底部|水珠|泡沫|浮子|放平/, frontdoor: /开门|关严|把门|门封|从门边/, racks: /碗篮|碗盘|盘子竖/, sprays: /喷臂|喷嘴/ },
     wash: { wfeet: /机脚|四只脚|顶板/, shipbolts: /螺栓/, wdrum: /推一推滚筒|开始晃/, laundry: /衣服/, wbody: /滚筒洗衣机|客服|机身/ }
   };
   // A car has two filters. A bare "滤芯" means the one this answer is about, never the other.
