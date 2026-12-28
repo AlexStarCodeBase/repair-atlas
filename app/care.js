@@ -21,9 +21,9 @@
   // The nearest setting the washer offers that is not hotter or faster than wanted. null = it has none.
   const near = (scale, want, has) => has ? scale.slice(scale.indexOf(want)).find(x => has.includes(x)) || null : want;
   function settings(s, k, m) {
-    const st = stainOf(s), very = (s.soil === 'heavy' || st && (st.hot || st.id === 'oil')) && k.heavy || {}, plain = s.label === 'none', want = very.want || k.want, list = m && m.cycles.list, key = list ? want.find(x => list[x]) || (plain ? 'normal' : null) : want.find(x => D.CYCLES[x]), c = list && list[key];
+    const st = stainOf(s), very = (s.soil === 'heavy' || st && (st.hot || st.id === 'oil')) && k.heavy || {}, plain = s.label === 'none', want = very.want || k.want, list = m && m.cycles.list, put = m && (m.cycles.put || {})[k.id] || null, key = list ? put && put[0] || want.find(x => list[x]) || (plain ? 'normal' : null) : want.find(x => D.CYCLES[x]), c = list && list[key];
     const ask = plain || st && st.cold ? 'cold' : very.temp || k.temp, temp = near(HOT, ask === 'label' ? 'cold' : ask, c && c.temps), spin = k.spin ? near(FAST, k.spin, c && c.spins) : c ? c.spin : null;
-    return { key, name: c ? c.name : D.CYCLES[key][0], max: c && c.max || null, temp, bylabel: ask === 'label' && !plain, cooler: !!c && ask !== 'label' && temp !== ask, spin, own: !k.spin, c, second: !c && D.CYCLES[key][2] || null };
+    return { key, name: c ? c.name : D.CYCLES[key][0], max: c && c.max || null, temp, bylabel: ask === 'label' && !plain, cooler: !!c && ask !== 'label' && temp !== ask, spin, own: !k.spin, c, second: !c && D.CYCLES[key][2] || null, put: put && [...D.S.put, 'own:' + put[1]] };
   }
   // The whole plan. stop = nothing goes in the washer, and why. Otherwise the settings and one act per step.
   function plan(s) {
@@ -31,7 +31,7 @@
     if (w === 'spot') return { ...b, stop: 'fuel', lines: [S.fuelwhy, S.fueldo, S.fuelair] };
     if (k.only) return { ...b, stop: 'only', lines: k.clean };
     if (w === 'clean') return { ...b, stop: s.label === 'no' ? 'no' : 'nolabel', lines: s.label === 'no' ? [S.clean, S.circle, S.tell] : [S.nolabel, ...(k.clean || [])] };
-    if (w === 'machine' && m && (m.cycles.never || {})[k.id]) return { ...b, stop: 'washer', lines: [[...S.awaywhy, 'own:' + m.cycles.never[k.id]], S.awaydo, S.awaycare] };
+    if (w === 'machine' && m && (m.cycles.never || {})[k.id]) return { ...b, stop: 'washer', lines: [[...(m.cycles.never.why || S.awaywhy), 'own:' + m.cycles.never[k.id]], S.awaydo, S.awaycare] };
     const spot = stainOf(s), oil = !!spot && spot.id === 'oil', dry = oil && k.dry !== 'flat' ? 'hang' : s.label === 'none' && k.dry !== 'flat' ? 'hang' : k.dry, noheat = dry !== k.dry, steps = [], bans = k.bans || [];
     const pre = oil ? { id: 'stain', q: ['先用手把油洗掉', 'Wash the oil out by hand first'], items: [S.oil, S.soaked] } : spot && spot.alcohol && k.id === 'acetate' ? { id: 'stain', q: ['这块污渍先别动', 'Leave this stain alone'], items: [S.noalcohol] } : spot && spot.id === 'dye' && (k.mild || bans.some(x => /漂白/.test(x[0]) && !/含氯/.test(x[0]))) ? { id: 'stain', q: ['这种布别自己去色', 'Do not strip the dye yourself'], items: [S.nodye] } : spot ? { id: 'stain', q: ['先处理这块污渍', 'Treat the stain first'], items: [...spot.do, ...(k.mild ? [S.mild] : []), S.try], bans: [S.set] } : s.soil === 'heavy' ? { id: 'stain', q: ['先处理脏的地方', 'Treat the dirty spots first'], items: [S.stain] } : null;
     const last = { id: 'dry', q: D.DRY[dry], items: noheat ? [oil ? S.oilno : S.nolabelm, ...(oil ? [S.pile] : [])] : [k.why.dry, ...(['low', 'medium'].includes(dry) ? [S.set] : [])], dry };
@@ -46,9 +46,9 @@
     if (pre) steps.push(pre);
     steps.push({ id: 'prep', q: ['先收拾好衣服', 'Get the clothes ready'], items: k.prep }, { id: 'load', q: k.alone ? ['单独放进去', 'Put it in by itself'] : ['放进滚筒，别塞满', 'Load the drum, not too full'], items: [k.load, ...(g.max ? [[`这个程序最多洗 ${g.max} 磅（约 ${Math.round(g.max * .4536 * 10) / 10} 公斤）。`, `This cycle takes ${g.max} lb at most.`, 'own:' + m.cycles.page]] : [])] },
       { id: 'soap', q: ['放洗涤剂', 'Add the detergent'], items: [[k.soap[0] + '。', k.soap[1] + '.', ...k.soap.slice(2)], ...(m && m.cycles.he ? [['你这台要用标着 HE 的洗涤剂。', 'Your washer needs detergent marked HE.', 'own:' + m.cycles.he]] : [])], bans: [...bans.filter(x => /柔顺剂|漂白|洗衣粉/.test(x[0])), S.mix].slice(0, 2) },
-      { id: 'set', q: null, items: [k.why.cycle, ...(g.cooler ? [['这个程序没有更热的一档，用这一档。', 'This cycle has no warmer setting, so use this one.', 'own:' + m.cycles.page]] : []), ...(g.second ? [[`面板上没有这个名字，就选 ${g.second}。`, `If the panel has no such name, use ${g.second}.`, ...(k.id === 'wool' ? ['wool'] : [])]] : []), ...(s.soil === 'heavy' ? [S.level] : []), ...(rinse ? [rinse] : [])] }, last);
+      { id: 'set', q: null, items: [g.put || k.why.cycle, ...(m && m.cycles.note ? [[m.cycles.note[0], m.cycles.note[1], 'own:' + (m.cycles.note[2] || m.cycles.page)]] : []), ...(g.cooler ? [['这个程序没有更热的一档，用这一档。', 'This cycle has no warmer setting, so use this one.', 'own:' + m.cycles.page]] : []), ...(g.second ? [[`面板上没有这个名字，就选 ${g.second}。`, `If the panel has no such name, use ${g.second}.`, ...(k.id === 'wool' ? ['wool'] : [])]] : []), ...(s.soil === 'heavy' ? [S.level] : []), ...(rinse ? [rinse] : [])] }, last);
     // The one warning that must not be missed comes with the plan. Then where the pages differ.
-    const own = k.id === 'down' && m && (m.cycles.never || {}).shell ? S.downwet : null, warn = oil ? S.oilno : own || k.warn || null, note = oil ? S.oildiff : s.label === 'none' ? S.nolabelm : k.note || null;
+    const own = k.id === 'down' && m && (m.cycles.never || {}).shell ? [...S.downwet.slice(0, 2), 'own:' + m.cycles.never.shell] : null, warn = oil ? S.oilno : own || k.warn || null, note = oil ? S.oildiff : s.label === 'none' ? S.nolabelm : k.note || null;
     return { ...b, set: g, dry, steps, warn, note, bans, harm: k.harm, never: oil || !!k.nodry };
   }
 
