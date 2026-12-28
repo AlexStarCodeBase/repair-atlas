@@ -201,7 +201,8 @@ details.all li.at{color:var(--ink);font-weight:700}
 #scroll{flex:none;overflow:visible;padding:18px 16px 20px}#legal{padding:12px 16px}label.q{font-size:20px}
 .step #view{height:160px}.care{margin:12px 0;padding:10px 14px}.care .rows{display:block;line-height:1.5}.care .rows li{display:inline}.care .rows li::after{content:" "}.step-card .pic{height:112px;margin-bottom:10px}.step-card .pic svg{height:104px}.show.two{display:block}.step-card .goal{display:none}details.all li{gap:10px}details.all li svg{width:92px;height:44px}#rail{margin:16px 0 14px}.step #tools,.step #spec,.step #sub,.step #pop{display:none!important}.step #scroll{padding-bottom:24px}.step{padding-bottom:120px}
 .act{position:fixed;z-index:5;left:0;right:0;bottom:0;margin:0;padding:10px 16px max(10px,env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);gap:8px}.act .go,.act .fixed{flex:1 1 0}.act .next{flex:1.4 1 0;padding-inline:8px}.act .short{display:block;flex:1 0 100%;margin:0;font-size:12.5px;line-height:1.4;color:var(--soft)}}
-</style><link rel="stylesheet" href="works.css"><link rel="stylesheet" href="decide.css"><link rel="stylesheet" href="report.css"><link rel="stylesheet" href="calm.css"></head><body>
+</style><link rel="stylesheet" href="works.css"><link rel="stylesheet" href="decide.css"><link rel="stylesheet" href="report.css"><link rel="stylesheet" href="calm.css"><link rel="stylesheet" href="line.css"></head><body>
+<div id="line"></div>
 <header id="top"><div id="mark">Repair Atlas</div><div id="cats" role="group"><button type="button" data-cat="coffee">Coffee machines</button><button type="button" data-cat="car">Cars</button><button type="button" data-cat="printer">3D printers</button><button type="button" data-cat="ebike">E-bikes</button><button type="button" data-cat="vacuum">Robot vacuums</button></div><button type="button" id="lang">中文</button></header>
 <section id="stage">
 <div id="head"><div><h1 id="name"></h1><p id="sub"></p></div><div id="pop"><button type="button" id="swap" aria-expanded="false" aria-controls="menu"><span id="swapt">Change model</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5l4 4 4-4"/></svg></button><div id="menu" hidden></div></div></div>
@@ -220,7 +221,7 @@ details.all li.at{color:var(--ink);font-weight:700}
 // broken = a script stopped, or a file that every answer and danger check needs is missing: no answers at all. part = the rest still works, but some answers,
 // pictures or records may be missing: one line on top. The drawing files in vendor/ have a message and a button of their own (app.js).
 (function () {
-  var broken = false, part = false, zh = false, slow, SPARE = /(sense|hear|says|recalls|bulletins|plain3d|cars-ask|cars-road|cars-keep|sorts|decide|quote|shopnote|(cars|auto|pod)-model|(auto|pod)-pics|(cars|brew|pod)-flows|pod-works|(printer|ebike|vacuum)-(kb|models|flows|pics|works|model|pack))\.js/, $ = function (id) { return document.getElementById(id); };
+  var broken = false, part = false, zh = false, slow, SPARE = /(sense|hear|says|recalls|bulletins|plain3d|cars-ask|cars-road|cars-keep|sorts|decide|quote|shopnote|(cars|auto|pod)-model|(auto|pod)-pics|(cars|brew|pod)-flows|pod-works|(printer|ebike|vacuum)-(kb|models|flows|pics|works|model|pack)|line(-data|-scene|-view)?)\.js/, $ = function (id) { return document.getElementById(id); };
   try { zh = localStorage.getItem('atlas-language') === 'zh'; } catch (e) { /* English then */ }
   var put = function (box, tag, text) { var n = document.createElement(tag); n.textContent = text; box.append(n); return n; };
   var again = function (box) { var b = put(box, 'button', zh ? '重新打开' : 'Load again'); b.type = 'button'; b.className = 'go'; b.id = 'again'; b.onclick = function () { location.reload(); }; return b; };
@@ -251,4 +252,6 @@ details.all li.at{color:var(--ink);font-weight:700}
 <script src="vendor/three.min.js"></script>
 <script src="vendor/OrbitControls.js"></script>
 <script src="plain3d.js"></script>
-<script src="cases.js"></script><script src="real.js"></script><script src="report.js"></script><script src="route.js"></script><script src="hear.js"></script><script src="app.js"></script></body></html>
+<script src="cases.js"></script><script src="real.js"></script><script src="report.js"></script><script src="route.js"></script><script src="hear.js"></script>
+<script src="line-data.js"></script><script src="line.js"></script><script src="line-scene.js"></script><script src="line-view.js"></script>
+<script src="app.js"></script></body></html>

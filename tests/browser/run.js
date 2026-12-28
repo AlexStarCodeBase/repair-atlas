@@ -22,6 +22,7 @@ async function open(o = {}) {
   await g.addInitScript(l => { window.opened = []; window.open = u => { window.opened.push(u); return null; }; if (!sessionStorage.getItem('t')) { sessionStorage.setItem('t', '1'); try { localStorage.setItem('atlas-language', l); } catch (x) { } } }, o.lang || 'en');
   // What waits behind one line is opened, so that every button can be reached. o.shut = as the reader first sees it.
   if (!o.shut) await g.addInitScript(() => { const all = () => { document.querySelectorAll('details.fold:not([open])').forEach(d => { d.open = true; }); const t = document.getElementById('tools'); if (t && !t.classList.contains('open')) t.classList.add('open'); }; new MutationObserver(all).observe(document, { childList: true, subtree: true }); });
+  if (!o.line) await g.addInitScript(() => { window.noLine = true; });   // the guided line has its own test, line.js
   if (o.before) await o.before(c); if (o.route) await c.route(...o.route); if (o.init) await g.addInitScript(o.init, o.arg); await g.goto(url + (o.path || '')); await g.waitForSelector('#out .pick button'); if (!o.flat && !o.wait) await idle(g); return g;
 }
 const idle = async g => { await g.waitForTimeout(120); await g.waitForFunction(() => window.atlas3d && atlas3d.idle()); };
