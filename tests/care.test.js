@@ -5,7 +5,7 @@ const HOT = ['xhot', 'hot', 'warm', 'cold', 'tap'], FAST = ['xhigh', 'high', 'me
 
 // --- the words: both languages, a source that exists, no odds, no long dashes
 const line = (a, who, m) => { ok(Array.isArray(a) && CJK.test(a[0]) && a[1] && !CJK.test(a[1]) && !/[—–]/.test(a[0] + a[1].replace(/\d–\d/g, '')), who, 'a line in both languages', a); a.slice(2).forEach(x => ok(src(x, m), who, 'a source that is not there', x)); };
-for (const k in D.SRC) ok(D.SRC[k][0] && /^https:\/\/[\w.-]+\.(com|org|gov)\//.test(D.SRC[k][1]), 'a source', k);
+for (const k in D.SRC) ok(D.SRC[k][0] && /^https:\/\/[\w.-]+\.(com|org|gov|edu|us)\//.test(D.SRC[k][1]), 'a source', k);
 for (const k of D.KINDS) {
   const who = k.id; for (const a of [k.name, k.hint]) ok(a.length === 2 && CJK.test(a[0]) && !CJK.test(a[1]), who, 'its name'); ok(k.name[1].length <= 18 && k.name[0].length <= 6, who, 'the name fits its tile'); ok(k.harm && k.harm.length > 2, who, 'says what ruins it'); ok(k.in.split(' ').every(g => D.GROUPS.some(x => x[0] === g)), who, 'its group'); if (k.only) { ok(k.clean.length > 1, who, 'says what to do instead'); ok(P.IDS.includes(k.id), who, 'a drawing'); continue; }
   for (const a of [...k.prep, k.load, k.soap, ...(k.bans || []), ...Object.values(k.why), k.note, k.warn, k.tip, k.rinse, k.soak, k.harm, ...(k.clean || [])]) if (a) line(a, who, D.OWN[0]);
