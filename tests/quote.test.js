@@ -38,10 +38,11 @@ is(Q.lines('en', r, some), ["The shop's quote: $950 (front brake pads and rotors
 
 // Danger first: by the rules every section shares, or by the signs read here. A sign that is denied is none.
 const stop = q => !!R.check(q, 'car', API) || Q.unsafe(q);
-for (const s of ["but the car won't stop when I brake", 'the brake pedal goes to the floor', 'the brakes are grinding metal on metal', 'the pedal feels soft', 'it takes longer to stop than before', 'the red brake light is on', 'pads are worn to the metal']) is(stop(SAY + ' And ' + s), true, 'stops: ' + s);
+for (const s of ["but the car won't stop when I brake", 'the brake pedal goes to the floor', 'the brakes are grinding metal on metal', 'the pedal feels soft', 'it takes longer to stop than before', 'the red brake light is on', 'pads are worn to the metal', 'the brakes went out']) is(stop(SAY + ' And ' + s), true, 'stops: ' + s);
 for (const s of ['但是现在刹不住', '踏板踩下去发软', '刹车有金属摩擦声', '刹车红灯亮了', '刹车距离变长了', '已经磨到铁了']) is(stop(ZH + s), true, 'stops: ' + s);
-for (const q of [SAY, ZH, 'brakes work fine, no grinding, shop wants $950 for front pads and rotors', '没有金属声，踏板正常，店里前刹车片刹车盘报价 $950', 'shop will grind the rotors and do front pads for $300', 'front pads are 2 mm, shop wants $950']) is(stop(q), false, 'goes on: ' + q);
+for (const q of [SAY, ZH, 'brakes work fine, no grinding, shop wants $950 for front pads and rotors', '没有金属声，踏板正常，店里前刹车片刹车盘报价 $950', 'shop will grind the rotors and do front pads for $300', 'front pads are 2 mm, shop wants $950', 'the dealer wants $600 for front brakes', 'shop asks $600 for front brakes on my 2015 CR-V']) is(stop(q), false, 'goes on: ' + q);
 
+for (const q of ['the shop wants $600 for brakes but the brakes are gone', 'they charged me $600 for brakes and now nothing happens when I brake', 'dealer wants $600 for brakes, the car does not stop', 'no brakes']) is(!!R.check(q, 'car', API), true, 'money does not hide a danger: ' + q);
 const shape = v => typeof v === 'function' ? 'f' : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, shape(v[k])])) : typeof v; is(shape(Q.T.en), shape(Q.T.zh), 'same wording keys');
 is(/fetch\(|XMLHttpRequest|sendBeacon|WebSocket|mailto:|sms:/.test(require('fs').readFileSync(require('path').join(__dirname, '../app/quote.js'), 'utf8')), false, 'nothing is sent');
 console.log(n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);

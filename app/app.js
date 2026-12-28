@@ -322,13 +322,15 @@
   // A car that is not among ours, by the name the reader gave it.
   const stranger = q => N.missing(q) || (M.mentions(q, { car: window.CarAtlas.MODELS }) || {}).other || '';
   const brakeQuote = q => { const r = QT && QT.read(q); return r && r.front !== false ? r : null; };
+  // The small model alone, when it is only faintly uneasy, does not hold up a sentence that reads as a quote from end to end. The dangers then stand in one line above the card.
+  const leery = q => !(dangerous(q) < .3) || M.uneasy(q) || !!(A().unsure && A().unsure(q));
   function quoteFirst(models) {
-    const cars = models.filter(x => x.cat === 'car'); if (!brakeQuote(st.q) || models.length && !cars.length || st.cat === 'ebike' && !cars.length || st.cleared !== st.q && wary(st.q)) return false;
-    if (st.cat !== 'car') { const q = st.q; setCat('car'); $('q').value = st.q = q; } if (!KB().some(e => e.id === 'quote')) return false;
+    const cars = models.filter(x => x.cat === 'car'); if (!brakeQuote(st.q) || models.length && !cars.length || st.cat === 'ebike' && !cars.length) return false;
+    if (st.cat !== 'car') { const q = st.q; setCat('car'); $('q').value = st.q = q; } if (!KB().some(e => e.id === 'quote') || st.cleared !== st.q && leery(st.q)) return false;
     const y = N.year(st.q), one = cars.length === 1 && cars[0].id, gone = !cars.length && stranger(st.q), was = st.model;
     if (!otherYear(cars) && (cars.length && !cars.some(x => x.id === st.model) || gone)) { if (one && y) { st.model = one; st.car = null; } else { st.model = ''; st.car = carOf(y, cars.length ? cars[0].id : null, gone || A().modelOf(cars[0].id).full); } }
     if (st.model !== was) { alone = null; st.brand = mod() ? mod().brand : ''; scene3 && scene3.build(); }
-    if (!inStep()) keepView(0); Object.assign(st, fresh(), { id: 'quote', hits: ['quote'], hurt: false, loose: false, wary: false, untold: false, alt: null, misfit: null, view: 'entry', part: 'brake', auto: true }); scene3 && scene3.focus('brake'); return true;
+    if (!inStep()) keepView(0); Object.assign(st, fresh(), { id: 'quote', hits: ['quote'], hurt: false, loose: false, wary: false, untold: sensed(st.q), alt: null, misfit: null, view: 'entry', part: 'brake', auto: true }); scene3 && scene3.focus('brake'); return true;
   }
   // The answers on that card, kept for each question while the page is open: a question changed and changed back finds them again.
   const checkOf = () => { const r = st.cat === 'car' && st.q.trim() ? brakeQuote(st.q) : null; return r && { r, d: checks[st.q] = checks[st.q] || QT.start(r) }; };
