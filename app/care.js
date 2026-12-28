@@ -4,8 +4,8 @@
 (function (root) {
   const node = typeof module !== 'undefined', D = node ? require('./care-data.js') : root.AtlasCareData, HOT = ['xhot', 'hot', 'warm', 'cold', 'tap'], FAST = ['xhigh', 'high', 'medium', 'low', 'none'];
   const LABEL = ['machine', 'hand', 'no', 'none'], SOIL = ['normal', 'heavy', 'stain', 'fuel'], kindOf = id => D.KINDS.find(k => k.id === id) || null, stainOf = s => s.soil === 'stain' && D.STAINS.find(x => x.id === s.stain) || null;
-  // Every washer that brings its panel (`cycles` in wash-models.js), otherwise the one read for this page.
-  const washers = () => { const W = node ? null : root.WashAtlas, own = ((W && W.MODELS) || []).filter(m => m.cycles && m.cycles.list && m.cycles.list.normal); return own.length ? own.map(m => ({ id: m.id, full: m.full || [m.brand, m.name].join(' '), cycles: m.cycles, src: W.S[m.cycles.src] })) : D.OWN.map(m => ({ ...m, src: D.SRC[m.cycles.src] })); };
+  // Every washer whose panel is known (PANELS in wash-models.js), otherwise the one read for this page.
+  const washers = () => { const W = node ? null : root.WashAtlas, own = ((W && W.PANELS) || []).filter(m => m.cycles.list.normal && W.S[m.cycles.src]); return (own.length ? own : D.OWN).map(m => ({ ...m, src: (own.length ? W.S : D.SRC)[m.cycles.src] })); };
   const washerOf = id => washers().find(m => m.id === id) || null;
 
   const fresh = () => ({ kind: null, label: null, soil: null, stain: null, washer: null, step: -1, i: 0, done: false });

@@ -94,7 +94,7 @@
     [/平衡环|^刚搬过机器/, 'waring'], [/^筒里看得到水/, 'waseen'], [/^先不要再洗衣服|^请水管工/, 'waplumb'], [/^通好以后/, 'wahose']];
   const pick = X.pick; X.pick = (zh, id, cat) => cat === 'wash' ? (RULES.find(q => q[0].test(zh)) || [])[1] || '' : pick(zh, id, cat);
 
-  const CODE = /^(?:[A-Za-z0-9 、，]|或|只有|灯闪|没有屏幕|和)*[：，]|^代码每家|^别的(?: F 和 E )?代码|灯在闪的|^LG 的 [OI]E、/; RULES.push([CODE, 'wacode']);
+  const CODE = /^(?:[A-Za-z0-9 、，]|或|只有|灯闪|灯一直亮|一直闪|次|\/|没有屏幕|和)*[：，]|^代码每家|^别的(?: F 和 E )?代码|灯在闪的|^LG 的 [OI]E、/; RULES.push([CODE, 'wacode']);
   L.LOOKS.wash = {
     wadoor: [front(24, 6) + padlock(104, 24), front(24, 6) + padlock(104, 24, 1), '停下几分钟后，锁的灯灭了，门就能开', 'A few minutes after it stops, the lock light goes out and the door opens'],
     wastart: [panel(20, 28, 0) + bad(126, 20), panel(20, 28, 1) + yes(126, 20), '按下开始，灯亮，水流进来', 'After you press start, a light comes on and water runs in'],
