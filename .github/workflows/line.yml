@@ -25,6 +25,3 @@ jobs:
           name: line-pictures
           path: pictures
           retention-days: 14
-      # Temporary, for looking at the pictures: some of them in the log.
-      - if: always()
-        run: cd pictures && for f in zh-1280-full-0[0124578].jpg zh-1280-full-1[1256].jpg zh-1280-full-23.jpg en-1280-full-0[27].jpg en-1280-full-23.jpg zh-1920-full-0[07].jpg zh-1920-full-12.jpg zh-1280-coffee-04.jpg; do echo "PIC $f $(base64 -w0 "$f")"; done

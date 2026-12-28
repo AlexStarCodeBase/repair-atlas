@@ -89,7 +89,7 @@ One problem on one machine can be led from the first question to "fixed": Tell, 
 
 - `app/line-data.js` holds what the line says, one entry per `section/model/problem`. A check from `flows.js` gets a shorter question, a job gets its plan, its steps, what each step should look like, what to do when it does not, and one sentence for the message to the maker in English, Spanish and Chinese.
 - `app/line.js` works out the screen from the trail of answers. It never decides an answer: the way through is the one in `flows.js`, so a flow without an entry still works and an entry cannot lead anywhere the flow does not.
-- `app/line-view.js` draws the card, `app/line-scene.js` the picture, `app/line.css` the layout.
+- `app/line-view.js` draws the card. Its rows of buttons have fixed heights and places on every screen: yes left, no right, lesser choices under them, back at the lower left. Drawings stand above the buttons and never move them. `app/line-scene.js` draws the picture, `app/line.css` is the layout.
 
 The ordinary page is drawn underneath as before, and the line presses its answers. That keeps one record, one danger rule and one set of sources. To add a machine or a problem, add an entry to `line-data.js`; `tests/line.test.js` walks every way through it and fails if a node has no words, a step has no source or a way does not end.
 
