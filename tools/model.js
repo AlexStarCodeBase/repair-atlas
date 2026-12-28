@@ -2,12 +2,12 @@
 // node tools/model.js            one line for each model
 // node tools/model.js camry      one model in full, with the file where each missing piece belongs
 const T = require('../app/trace.js'), N = require('../app/named.js'), L = require('../app/looks.js'), D = require('../app/decide.js');
-const A = require('../app/pod-models.js'), C = require('../app/cars-models.js'), P = require('../app/printer-models.js'), E = require('../app/ebike-models.js'), R = require('../app/vacuum-models.js'), DW = require('../app/dish-models.js'), WM = require('../app/wash-models.js'); require('../app/auto-pics.js'); require('../app/pod-pics.js'); require('../app/printer-pics.js'); require('../app/ebike-pics.js'); require('../app/vacuum-pics.js'); require('../app/dish-pics.js'); require('../app/wash-pics.js');
-const W = { semi: require('../app/works.js'), bean: require('../app/auto-works.js'), pod: require('../app/pod-works.js'), car: require('../app/cars-works.js'), printer: require('../app/printer-works.js'), ebike: require('../app/ebike-works.js'), vacuum: { modesOf: () => [], faultsOf: () => [] }, dish: { modesOf: () => [], faultsOf: () => [] }, wash: { modesOf: () => [], faultsOf: () => [] } };
+const A = require('../app/pod-models.js'), C = require('../app/cars-models.js'), P = require('../app/printer-models.js'), E = require('../app/ebike-models.js'), R = require('../app/vacuum-models.js'), DW = require('../app/dish-models.js'), WM = require('../app/wash-models.js'), DY = require('../app/dryer-models.js'); require('../app/auto-pics.js'); require('../app/pod-pics.js'); require('../app/printer-pics.js'); require('../app/ebike-pics.js'); require('../app/vacuum-pics.js'); require('../app/dish-pics.js'); require('../app/wash-pics.js'); require('../app/dryer-pics.js');
+const W = { semi: require('../app/works.js'), bean: require('../app/auto-works.js'), pod: require('../app/pod-works.js'), car: require('../app/cars-works.js'), printer: require('../app/printer-works.js'), ebike: require('../app/ebike-works.js'), vacuum: { modesOf: () => [], faultsOf: () => [] }, dish: { modesOf: () => [], faultsOf: () => [] }, wash: { modesOf: () => [], faultsOf: () => [] }, dryer: { modesOf: () => [], faultsOf: () => [] } };
 const REG = require('./figures.json');
-const LATER = { printer: P, ebike: E, vacuum: R, dish: DW, wash: WM }, later = m => Object.keys(LATER).find(k => m[k]);   // the sections that were added later
+const LATER = { printer: P, ebike: E, vacuum: R, dish: DW, wash: WM, dryer: DY }, later = m => Object.keys(LATER).find(k => m[k]);   // the sections that were added later
 const KIND = m => later(m) || (m.body ? m.ev ? 'ev' : m.hev ? 'hev' : 'gas' : m.pod ? 'pod' : m.bean ? 'bean' : 'semi'), isCar = m => !!m.body, api = m => later(m) ? LATER[later(m)] : isCar(m) ? C : A;
-const ALL = [...A.MODELS, ...C.MODELS, ...P.MODELS, ...E.MODELS, ...R.MODELS, ...DW.MODELS, ...WM.MODELS], two = v => Array.isArray(v) && v.length === 2 && v.every(s => typeof s === 'string' && s.trim());
+const ALL = [...A.MODELS, ...C.MODELS, ...P.MODELS, ...E.MODELS, ...R.MODELS, ...DW.MODELS, ...WM.MODELS, ...DY.MODELS], two = v => Array.isArray(v) && v.length === 2 && v.every(s => typeof s === 'string' && s.trim());
 // The guided checks that every other model of the same kind has: a new one is held to the same list.
 const same = m => { const like = ALL.filter(x => x !== m && KIND(x) === KIND(m)); return like.length ? T.flowsOf(like[0].id).filter(id => like.every(x => T.flowsOf(x.id).includes(id))) : []; };
 // Gaps that are right for that machine, each with its reason. A gap without a reason here holds the model back.
@@ -22,10 +22,12 @@ const MEANT = {
   'bosch300/works': 'its manual says what to clean, not how the parts work together',
   'bosch100/works': 'the same', 'bosch500/works': 'the same', 'bosch800/works': 'the same', 'whirldw/works': 'the same', 'kadw/works': 'the same', 'gedw/works': 'the same', 'samsungdw/works': 'the same', 'lgdw/works': 'the same',
   'lgfront/works': 'the pages say what to put right, not how the parts work together',
-  'lg4370/works': 'the same', 'lgtop/works': 'the same', 'samfront/works': 'the same', 'samtop/works': 'the same', 'gefront/works': 'the same', 'getop/works': 'the same', 'whfront/works': 'the same', 'whtop/works': 'the same', 'mtfront/works': 'the same', 'mttop/works': 'the same', 'amtop/works': 'the same', 'lg3600/works': 'the same', 'sam55/works': 'the same', 'sqtop/works': 'the same', 'elfront/works': 'the same'
+  'lg4370/works': 'the same', 'lgtop/works': 'the same', 'samfront/works': 'the same', 'samtop/works': 'the same', 'gefront/works': 'the same', 'getop/works': 'the same', 'whfront/works': 'the same', 'whtop/works': 'the same', 'mtfront/works': 'the same', 'mttop/works': 'the same', 'amtop/works': 'the same', 'lg3600/works': 'the same', 'sam55/works': 'the same', 'sqtop/works': 'the same', 'elfront/works': 'the same',
+  'lg3400dr/works': 'the pages say what to put right, not how the parts work together',
+  'lgdr/works': 'the same', 'sam45dr/works': 'the same', 'sam47dr/works': 'the same', 'samdr/works': 'the same', 'ge65dr/works': 'the same', 'gefdr/works': 'the same', 'gedr/works': 'the same', 'whdr/works': 'the same', 'mtdr/works': 'the same', 'amdr/works': 'the same', 'eldr/works': 'the same', 'frdr/works': 'the same', 'sqdr/works': 'the same'
 };
 // Figures the page shows as "not in the sources". They may stay empty, but never by accident.
-const FIGURES = { car: ['oil', 'lug', 'cool', 'brake', 'key'], semi: ['heat', 'pf', 'tank', 'valve'], bean: ['tank'], pod: ['tank'], printer: [], ebike: [], vacuum: [], dish: [], wash: [] };
+const FIGURES = { car: ['oil', 'lug', 'cool', 'brake', 'key'], semi: ['heat', 'pf', 'tank', 'valve'], bean: ['tank'], pod: ['tank'], printer: [], ebike: [], vacuum: [], dish: [], wash: [], dryer: [] };
 // [what, the file it belongs in, what is missing (empty = fine)]. `soft` = worth knowing, but does not hold a model back.
 function check(m) {
   const a = api(m), k = KIND(m), kb = a.kbFor(m.id), parts = a.partsOf(m), cat = later(m) || (isCar(m) ? 'car' : 'coffee'), guided = T.flowsOf(m.id), list = (file, x) => file + (isCar(m) ? 'cars-' : later(m) ? later(m) + '-' : k === 'semi' ? '' : k === 'bean' ? 'auto-' : 'pod-') + x;

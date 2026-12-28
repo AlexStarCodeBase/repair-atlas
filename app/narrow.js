@@ -62,6 +62,14 @@
       ['door', '门或盖子的问题，开不了机，有代码', 'The door or lid, not starting, or a code', 'wadoor wastart wacode'],
       ['smell', '有味道', 'It smells', 'wasmell'],
       ['shake', '脱水时晃', 'It shakes in the spin', 'washake waother warecall']
+    ],
+    dryer: [
+      ['heat', '不热', 'It does not heat', 'drheat'],
+      ['damp', '烘不干，或没干就停', 'Clothes stay damp, or it stops early', 'drslow drshort'],
+      ['start', '不启动，或有代码', 'It will not start, or shows a code', 'drstart drcode'],
+      ['noise', '声音不对', 'A strange noise', 'drnoise'],
+      ['smell', '有味道', 'It smells', 'drsmell'],
+      ['vent', '清排气管，或没有排气管的', 'Cleaning the vent, or a dryer without one', 'drvent drother']
     ]
   };
   const sorts = Object.fromEntries(Object.entries(KINDS).map(([c, l]) => [c, l.map(([key, zh, en, ids]) => ({ key, zh, en, ids: ids.split(' ') }))]));

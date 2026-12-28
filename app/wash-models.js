@@ -281,7 +281,7 @@
   const partsOf = m => { const lacks = (m || ANY[0]).lacks; return LIST.filter(p => !lacks.includes(p)); }, systemsOf = m => SYSTEMS.map(s => ({ ...s, parts: s.parts.filter(p => partsOf(m).includes(p)) }));
   const kbFor = id => { const m = M.find(m => m.id === id); return m ? m.kb.filter(e => H.keeps(e, true)) : A.KB.filter(e => H.keeps(e, false)); };
   Object.assign(A, { WASH: { GUIDED, COMMON, V }, MODELS: M, modelOf: id => M.find(m => m.id === id) || null, partsOf, kbFor, GIVEN: {}, FIGURES: [], figure: () => null, systemsOf,
-    misfit: q => /洗碗机|\bdish ?washers?\b/i.test(q) ? ['这像是洗碗机的问题', 'This sounds like a dishwasher', '这里只查洗衣机。请到“洗碗机”里查。', 'Only washing machines are covered here. Look under Dishwashers.', [], true] : /(?<!洗)烘干机|干衣机|\b(?:tumble |clothes |my )dryers?\b/i.test(q) && !/洗衣机|\bwash/i.test(q) ? ['这像是烘干机的问题', 'This sounds like a dryer', '这里只查洗衣机。烘干机请看它自己的说明书。', 'Only washing machines are covered here. For a dryer, follow its own manual.', [], true] : null });
+    misfit: q => /洗碗机|\bdish ?washers?\b/i.test(q) ? ['这像是洗碗机的问题', 'This sounds like a dishwasher', '这里只查洗衣机。请到“洗碗机”里查。', 'Only washing machines are covered here. Look under Dishwashers.', [], true] : /(?<!洗)烘干机|干衣机|\b(?:tumble |clothes |my )dryers?\b/i.test(q) && !/洗衣机|\bwash/i.test(q) ? ['这像是烘干机的问题', 'This sounds like a dryer', '这里只查洗衣机。请到“烘干机”里查。', 'Only washing machines are covered here. Look under Dryers.', [], true] : null });
 
   // A code from the display opens its own check, or the list of codes when it has none: the codes of the chosen kind first, then those of every maker if they all mean the same.
   // A code of letters alone, or of two signs, also turns up in ordinary words, so it counts only when nothing else was typed or the sentence speaks of a display.

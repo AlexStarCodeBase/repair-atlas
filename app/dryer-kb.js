@@ -1,0 +1,58 @@
+// Dryers: parts, sources, what counts as a danger here, and the search. The answers are in dryer-models.js.
+// LG, Samsung, GE, Whirlpool, Maytag, Amana, Electrolux, Frigidaire and Speed Queen. Everything is in our own words; nothing is copied from the makers' pages.
+(function (root) {
+  const node = typeof module !== 'undefined', base = node ? require('./kb.js') : root.Atlas, M = node ? require('./match.js') : root.AtlasMatch;
+  const PH = '/Laundry/Dryers/Product_Info/Dryer_Product_Assistance/', WP = 'https://producthelp.whirlpool.com' + PH, MP = 'https://producthelp.maytag.com' + PH, AP = 'https://producthelp.amana.com' + PH, ODOR = '/Laundry/Dryers/Dryer/Cleaning_and_Maintenance/Removing_Odors_or_Smells_-_Dryer',
+    LP = 'https://www.lg.com/us/support/help-library/', LC = 'https://www.lg.com/ca_en/support/product-support/troubleshoot/help-library/', SP = 'https://www.samsung.com/us/support/', GP = 'https://products.geappliances.com/appliance/gea-support-search-content?contentId=',
+    EP = 'https://owner.electrolux.com/support-articles/article/', FP = 'https://owner.frigidaire.com/support-articles/article/', PCR = 'https://static.pcrichard.com/docs/', QP = 'https://docs.alliancelaundry.com/tech_pdf/Production/';
+  const PARTS = {
+    lintscreen: ['毛絮滤网', 'Lint screen'], ventduct: ['排气管', 'Vent duct'], venthood: ['屋外的排气口', 'Outside vent hood'], drydrum: ['滚筒', 'Drum'], drybars: ['湿度感应条', 'Moisture sensor bars'],
+    drypanel: ['按键和屏幕', 'Buttons and display'], drydoor: ['门', 'Door'], drypower: ['插头和断路器', 'Plug and breakers'], gascock: ['燃气阀门', 'Gas shutoff valve'], dryfeet: ['底脚', 'Leveling legs']
+  };
+  const S = {
+    drwheat: ['Whirlpool: dryer is not heating', WP + 'Dryer_is_Not_Heating'], drwslow: ['Whirlpool: dryer with long dry times', WP + 'Dryer_is_not_Drying_or_Experiencing_Long_Dry_Times'], drwstart: ['Whirlpool: dryer not starting', WP + 'Dryer_Not_Starting_or_No_Operation'], drwcodes: ['Whirlpool: error codes in dryers', WP + 'Error_Codes_in_Dryers'],
+    drwnoise: ['Whirlpool: sounds or noises in a dryer', WP + 'Sounds_or_Noises_in_a_Dryer'], drwsmell: ['Whirlpool: odor or smell from a dryer', WP + 'Odor_or_Smell_from_a_Dryer'], drwvent: ['Whirlpool: AF or Check Vent on a dryer', 'https://producthelp.whirlpool.com/Laundry/Dryers/Dryer/Error_Codes/AF_or_%22Check_Vent%22/AF_or_%22Check_Vent%22_-_Dryer'],
+    drwguide: ['Whirlpool: dryer use and care guide W10557652', 'https://www.whirlpool.com/content/dam/global/documents/201310/owners-manual-W10557652-RevB.pdf'],
+    drmheat: ['Maytag: dryer is not heating', MP + 'Dryer_is_Not_Heating'], drmslow: ['Maytag: dryer with long dry times', MP + 'Dryer_is_not_Drying_or_Experiencing_Long_Dry_Times'], drmstart: ['Maytag: dryer not starting', MP + 'Dryer_Not_Starting_or_No_Operation'], drmcodes: ['Maytag: error codes in dryers', MP + 'Error_Codes_in_Dryers'],
+    drmvent: ['Maytag: Check Vent light on a dryer', MP + 'Check_Vent_Light_on_Dryer'], drmnoise: ['Maytag: dryer sounds and noises', MP + 'Dryer_Sounds_and_Noises'], drmsmell: ['Maytag: removing odors or smells from a dryer', 'https://producthelp.maytag.com' + ODOR],
+    draheat: ['Amana: dryer is not heating', AP + 'Dryer_is_Not_Heating'], draslow: ['Amana: dryer with long dry times', AP + 'Dryer_is_not_Drying_or_Experiencing_Long_Dry_Times'], drastart: ['Amana: dryer not starting', AP + 'Dryer_Not_Starting_or_No_Operation'], dracodes: ['Amana: error codes in dryers', AP + 'Error_Codes_in_Dryers'],
+    dranoise: ['Amana: sounds or noises in a dryer', AP + 'Sounds_or_Noises_in_a_Dryer'], drasmell: ['Amana: removing odors or smells from a dryer', 'https://producthelp.amana.com' + ODOR],
+    drlcodes: ['LG: dryer error codes', LP + 'lg-dryer-error-codes-CT10000011-20152310891742'], drlpower: ['LG: power issues with a laundry dryer', LP + 'power-issues-laundry-dryer--20150394890820'], drlnoise: ['LG: noise from the dryer', LP + 'lg-dryer-noise-from-the-dryer--20154774023458'], drlthump: ['LG: dryer thumping noise', 'https://www.lg.com/us/support/video-tutorials/lg-dryer-thumping-noise-CT10000011-1374594363515'],
+    drlgas: ['LG: gas smell around a dryer', LP + 'lg-dryer-what-to-do-if-you-smell-gas-around-your-lg-dryer--20152469716816'], drlheat: ['LG Canada: dryer with no heat', LC + 'cs-CT52001644-20150194349611/'], drlflow: ['LG Canada: Flow Sense on a dryer', LC + 'cs-CT20098071-1417122570588/'], drlburn: ['LG Canada: dryer not heating, thumping or a burnt smell', LC + 'cs-CT20098071-20151121507793/'],
+    drlman: ['LG: DLE3400 and DLG3401 manual MFL70442642', PCR + 'DLE3400W_Owners-Manual_01.pdf'],
+    drsdry: ['Samsung: dryer does not dry', SP + 'troubleshoot/TSG10001001/'], drscodes: ['Samsung: dryer codes', SP + 'troubleshoot/TSG10001006/'], drstest: ['Samsung: vent blockage test on a dryer', SP + 'answer/ANS10004809/'], drsclean: ['Samsung: cleaning the dryer', SP + 'answer/ANS10001019/'], drspower: ['Samsung: dryer has no power', SP + 'troubleshoot/TSG10000730/'],
+    drsspin: ['Samsung: dryer turns on but will not spin', SP + 'troubleshoot/TSG10007168/'], drsnoise: ['Samsung: dryer makes noise', SP + 'troubleshoot/TSG10007109/'], drssmell: ['Samsung: dryer smells or smokes', SP + 'troubleshoot/TSG10007108/'],
+    drs45: ['Samsung: DVE45T6000 and DVG45T6000 manual DC68-03381W', 'https://www.canadianappliance.ca/pdf/samsung/dryer/DVE45T6005W_user-manual---en.pdf'], drs47: ['Samsung: DVE47CG3500 and DVG47CG3500 manual', PCR + 'DVE47CG3500W_Owners-Manual_01.pdf'],
+    drgslow: ['GE Appliances: dryer dries slowly', GP + '18058'], drgelec: ['GE Appliances: electric dryer with no heat', GP + '16921'], drggas: ['GE Appliances: gas dryer with no heat', GP + '16922'], drgvent: ['GE Appliances: checking the dryer venting', GP + '21557'], drgduct: ['GE Appliances: ducting for a dryer', GP + '21080'], drgstart: ['GE Appliances: dryer will not start', GP + '17381'],
+    drgnoise: ['GE Appliances: dryer noises', GP + '17411'], drgsmell: ['GE Appliances: dryer odor', GP + '18962'], drglock: ['GE Appliances: control lock on a dryer', GP + '36372'],
+    drg65: ['GE Appliances: GTD65 manual 49-90536', 'https://assets.ajmadison.com/ajmadison/itemdocs/GTD65EBSJWS_owners.pdf'], drgfront: ['GE Appliances: front load dryer manual 49-3000386', 'https://www.canadianappliance.ca/pdf/ge/dryer/PFD87ESMVRS-owners-manual-canada.pdf'],
+    dreheat: ['Electrolux: dryer runs but does not heat', EP + '1853007'], dreslow: ['Electrolux: dryer takes too long', EP + '1853008'], drestart: ['Electrolux: dryer does not start', EP + '1853009'], drestop: ['Electrolux: dryer stops running', EP + '1853011'], drecodes: ['Electrolux: dryer error codes', EP + '1820071'], drenoise: ['Electrolux: dryer noises', EP + '1841859'],
+    dreman: ['Electrolux: ELFE743 guide A20448901', 'https://cdn.shopify.com/s/files/1/2660/5202/files/ELFE743W.pdf'],
+    drfheat: ['Frigidaire: dryer runs but does not heat', FP + '1853007'], drfslow: ['Frigidaire: dryer takes too long', FP + '1853008'], drfstart: ['Frigidaire: dryer does not start', FP + '1853009'], drfnoise: ['Frigidaire: dryer noises', FP + '1841859'],
+    drfman: ['Frigidaire: dryer guide A29259201', 'https://pdf.lowes.com/productdocuments/612a10c4-91dc-4a96-8853-242677e42ab8/68698487.pdf'],
+    drqman: ['Speed Queen: dryer user guide D518541', QP + 'D518541en.pdf'], drqinst: ['Speed Queen: dryer installation guide D518518', QP + 'D518518en.pdf'],
+    drcpsc: ['CPSC: Frigidaire gas laundry centers recalled', 'https://www.cpsc.gov/Recalls/2023/Electrolux-Group-Recalls-Frigidaire-Gas-Laundry-Centers-Due-to-Fire-Hazard']
+  };
+
+  // Everyday words that sound like danger and are not: warm clothes, steam out of the hood, static from fabrics, a new machine that smells of its oil.
+  const HARMLESS = new RegExp([
+    '(?:衣服|床单|毛巾)(?:都|又|很)?(?:烫|热)', '静电', '\\bstatic(?: \\w+)?\\b', '\\bsteam (?:comes|coming) out of the (?:vent|hood)\\b', '\\bburn(?:t|ed) out\\b', '\\bhot (?:clothes|towels|sheets)\\b'
+  ].join('|'), 'gi');
+  const calm = q => q.replace(HARMLESS, ' ');
+  // Every finding here is marked vague: typed in another section it counts only when the question names a dryer (risk.js).
+  function risk(question) {
+    const q = calm(M.undenied(M.plain(question))), r = kind => ({ ...(kind && { kind }), vague: true });
+    if (base.FLAME.test(q)) return r('fire');
+    if (/(?:燃气|煤气|天然气)(?:的)?(?:味|泄漏|漏)|(?:闻到|有股?)(?:\S{0,4})(?:燃气|煤气|天然气)|漏(?:燃气|煤气|天然气)|\b(?:smell(?:s|ing)?(?: \w+){0,3} (?:natural |propane )?gas|gas (?:smell|odor|leak\w*)|leaking gas)\b/i.test(q)) return r();
+    const b = base.risk(q); return b ? r(b.kind) : null;
+  }
+  const unsure = question => base.unsure ? base.unsure(calm(question)) : false;
+
+  // Everything here is about a dryer, so naming it says nothing about the problem.
+  const bare = q => { const r = q.replace(/(?:我的?|我家的?|这台|那台)?(?:三星|惠而浦|美泰克?|伊莱克斯|速比坤)?(?:烘干机|干衣机|烘衣机)的?|\b(?:my |our |the |this |a |an )?(?:lg |samsung |ge |whirlpool |maytag |amana |electrolux |frigidaire |speed ?queen )?(?:gas |electric )?(?:clothes |tumble |laundry )?dryer(?:'s)?\b|\b(?:dl[eg]x?|dv[eg]|[gp][ft]d|w[eg]d|m[eg]d|n[eg]d|elf[eg]|ffr[eg])\d\w*\b/gi, ' '); return r.trim().length > 1 ? r : q; };
+  function search(question, part, list) { const r = risk(question); return r ? { danger: true, ...r, hits: [] } : base.search(bare(calm(M.plain(question))), part, list || api.KB, PARTS); }
+  // Words that only this section uses.
+  const OWN = /烘干机|干衣机|烘衣机|毛絮滤网|\b(?:clothes dryers?|tumble dryers?|lint (?:screen|trap|filter)|dryer vents?)\b/i;
+  const api = { covers: ['coffee', 'car'], OWN, KB: [], PARTS, S, CHECKED: '2026-12-28', risk, unsure, calm, search };
+  if (node) module.exports = api; else root.DryerAtlas = api;
+})(typeof self !== 'undefined' ? self : this);

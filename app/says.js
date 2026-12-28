@@ -372,6 +372,18 @@
       wapipe: '一排水地上的管子就往外冒|厨房水槽也跟着返水|water shoots out of the pipe in the wall|the drain in the wall overflows when it empties|the laundry sink backs up',
       waother: '我的不是 LG，也是一脱水就跳|是和烘干机叠在一起的|惠而浦的一脱水就跳|三星的也一样晃|mine is not an lg and it shakes too|it is a one piece tower|the dryer sits on top of it|what if i have another brand',
       washake: '屏幕上显示 UE|一甩干整个阳台都在震|洗到最后像要飞起来|自己从墙边挪出来了|楼下邻居说像在打桩|每次甩干都咣咣响|搬家以后甩起来特别凶|新买的一脱水就跳舞|衣服拧成一团然后机器乱晃|脱着脱着就停下来重新加水|屏幕跳 UE|it dances across the laundry room|sounds like a helicopter at the end|the whole floor trembles when it spins|it crept out from the wall|bangs against the cabinet on the last part|got a new one and it goes crazy in the spin|started after we moved house|one heavy blanket and it goes nuts|it stops spinning and says ue|the machine hops around|clothes end up in one lump and it thuds'
+    },
+    dryer: {
+      '-': '烘干机多少钱|哪个牌子的烘干机好|烘干纸要不要用|衣服烘完缩水了|毛衣能烘吗|which dryer should i buy|do i need dryer sheets|can i put wool in it|my shirt shrank|how much power does it use',
+      drheat: '转是转，就是没热气|摸着里面冰凉|衣服拿出来是冷的|一直在吹凉风|昨天还热今天就不热了|跳过一次闸以后就不热了|燃气的点不着|it tumbles but there is no warmth|clothes come out cold|the air inside is cold|it was hot yesterday and cool today|since the breaker tripped it only blows cool|the burner never lights',
+      drslow: '烘了两个小时还没干|一篮要烘三遍|毛巾怎么烘都是潮的|牛仔裤腰那里总是湿的|越来越慢了|以前一小时现在要两小时|屏幕上是 d80|Check Vent 一直亮|it takes three rounds to dry towels|jeans are still wet at the waist|used to take an hour and now it takes two|everything comes out clammy|the check vent light stays on|it runs all evening',
+      drstart: '按了开始没动静|一点反应都没有|整个面板是黑的|灯亮着就是不转|按哪个键都不理我|停电以后开不了|好像被锁住了|nothing happens when i press start|the panel is black|lights come on but the drum sits still|none of the buttons do anything|it went dead after the power cut|a little padlock is lit',
+      drshort: '十分钟就停了衣服还是湿的|还剩四十分钟突然变成五分钟|自动程序老是提前结束|它以为衣服已经干了|转一会儿自己就关了|it quits after ten minutes and everything is wet|the timer skips from forty minutes to five|the automatic cycle always ends too soon|it thinks the clothes are dry already|it turns itself off halfway through',
+      drnoise: '转起来咚咚咚像敲鼓|吱吱叫得邻居都听见|里面有东西叮叮当当|像铁皮在刮|开头几分钟特别响|it sounds like a drum|it squeaks so loud the neighbors hear it|something clinks around inside|metal scraping sound|there is a loud thud on every turn',
+      drsmell: '烘出来的衣服有怪味|有一股机油味|闻着像臭袜子|新买的有塑料味|排气管里像死了老鼠|clothes come out smelling funny|it has an oily smell|it smells like wet socks|brand new and it smells like plastic|like something died in the vent',
+      drcode: '屏幕上跳出几个字母|一直在哔哔响|显示 tE1 是什么意思|出来个 F1 E1|上面写着 HC|it shows some letters and numbers|it keeps beeping|what does te1 mean|there is a pf on the screen|says f1 e1',
+      drvent: '后面的管子多久清一次|管子里全是毛絮怎么弄|管子可以接多长|用铝箔软管行不行|外墙那个口怎么清|how often do i clean the hose behind it|the pipe is full of lint|can i use the foil hose|how far can the pipe run|birds nest in the outside cover',
+      drother: '我的后面没有管子|水盒里有水的那种|洗衣机上面叠着的一体机|mine has no hose at the back|the one with a water tank|the washer and dryer are one piece'
     }
   };
   if (typeof module !== 'undefined') module.exports = SAYS; else root.AtlasSays = SAYS;

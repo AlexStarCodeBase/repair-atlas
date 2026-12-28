@@ -9,7 +9,8 @@
     ebike: { hinge: /折叠扣|折开|合紧/, battery: /电池|触点/, lock: /钥匙|电池开关|拨到/, port: /充电口/, charger: /充电器|插座|插线板|灯变绿|充满/, sensor: /踏板没力|曲柄|E003/, motor: /电机|E007|HOT/, throttle: /油门|E008/, levers: /刹把|刹车把/, brakes: /刹车|碟片|卡钳/, cables: /快插头|插头/, controller: /控制器|E009/, display: /屏幕|代码|设置/, buttons: /按键|助力/, rear: /后轮|打气|轮胎/, front: /前轮/, chain: /链条|变速/, pedals: /踏板/, seat: /坐垫/, frame: /车架|车店|泡|擦/ },
     vacuum: { guard: /盖板|卡扣/, buttons: /SPOT|CLEAN(?=[ ，])|Reset 键|重置/, dustbin: /尘盒/, filter: /滤网/, brushes: /主刷|毛发/, bearings: /轴套/, body: /客服|底盖/, dock: /充电座(?!上拿开)|(?<!充电)座上/, bumper: /前挡板/, wheels: /侧轮|大轮子/, caster: /前轮|小轮/, side: /边刷/ },
     dish: { pumpcover: /排水泵盖|排水泵/, strainer: /滤网/, drainhose: /排水管/, disposer: /水槽|疏通剂/, keys: /开关键|按住/, plate: /铭牌|53/, tub: /底部|水珠|泡沫|浮子|放平/, frontdoor: /开门|关严|把门|门封|从门边/, racks: /碗篮|碗盘|盘子竖/, sprays: /喷臂|喷嘴/ },
-    wash: { pumpfilter: /底部的小盖板|排水泵/, inlethose: /进水(?!多)|水龙头/, draintube: /的排水管|排水口/, gasket: /橡胶圈/, drawer: /洗衣液盒拉|泡沫/, wkeys: /脱水转速|哪个程序|Delay End|Start\/Pause 暂停|Child Lock|电源键|开始键|^拔掉插头，等/, wfeet: /机脚|四只脚|顶板/, shipbolts: /螺栓/, wdrum: /推一推滚筒|开始晃|有没有积水|把筒清空|空筒|平衡环|筒里看得到/, laundry: /衣服抖散|洗衣服|衣服/, wbody: /滚筒洗衣机|客服|机身|运输用的/ }
+    wash: { pumpfilter: /底部的小盖板|排水泵/, inlethose: /进水(?!多)|水龙头/, draintube: /的排水管|排水口/, gasket: /橡胶圈/, drawer: /洗衣液盒拉|泡沫/, wkeys: /脱水转速|哪个程序|Delay End|Start\/Pause 暂停|Child Lock|电源键|开始键|^拔掉插头，等/, wfeet: /机脚|四只脚|顶板/, shipbolts: /螺栓/, wdrum: /推一推滚筒|开始晃|有没有积水|把筒清空|空筒|平衡环|筒里看得到/, laundry: /衣服抖散|洗衣服|衣服/, wbody: /滚筒洗衣机|客服|机身|运输用的/ },
+    dryer: { gascock: /燃气管上的阀门|没有燃气|燃气阀/, dryfeet: /底脚|四只脚/, drybars: /感应条/, drypower: /断路器|插头|插座|电压|电源线|用电还是/, lintscreen: /滤网/, venthood: /屋外/, ventduct: /排气管|管子|金属管|清一次/, drydoor: /推门|把门|关门|门没关|打开门|型号/, drypanel: /按住|屏幕|干度|程序|旋钮|按键|面板/, drydrum: /筒|衣服|几件|转/ }
   };
   // A car has two filters. A bare "滤芯" means the one this answer is about, never the other.
   const FILTERS = ['airfilter', 'cabin'];
