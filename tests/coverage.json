@@ -9,13 +9,13 @@
   "vacuum": 1,
   "dish": 1,
   "wash": 12,
-  "guided": 5099,
+  "guided": 5123,
   "combos": {
-   "mixed": 2559,
+   "mixed": 2568,
    "general": 2292,
    "common": 11069,
-   "steps": 833,
-   "model": 248,
+   "steps": 845,
+   "model": 263,
    "none": 1420
   },
   "records": 378,
@@ -18311,6 +18311,9 @@
   "bosch300/dwwater": "mixed",
   "bosch300/dwother": "common",
   "bosch300/dwnormal": "common",
+  "lgfront/wadoor": "model",
+  "lgfront/wastart": "mixed",
+  "lgfront/wacode": "steps",
   "lgfront/waleak": "model",
   "lgfront/wafill": "mixed",
   "lgfront/waover": "common",
@@ -18322,6 +18325,9 @@
   "lgfront/waother": "common",
   "lgfront/warecall": "none",
   "lgfront/waring": "none",
+  "lg4370/wadoor": "model",
+  "lg4370/wastart": "mixed",
+  "lg4370/wacode": "steps",
   "lg4370/waleak": "model",
   "lg4370/wafill": "mixed",
   "lg4370/waover": "common",
@@ -18333,6 +18339,9 @@
   "lg4370/waother": "common",
   "lg4370/warecall": "none",
   "lg4370/waring": "none",
+  "lgtop/wadoor": "mixed",
+  "lgtop/wastart": "mixed",
+  "lgtop/wacode": "steps",
   "lgtop/waleak": "model",
   "lgtop/wafill": "mixed",
   "lgtop/waover": "common",
@@ -18344,6 +18353,9 @@
   "lgtop/waother": "common",
   "lgtop/warecall": "none",
   "lgtop/waring": "none",
+  "samfront/wadoor": "model",
+  "samfront/wastart": "model",
+  "samfront/wacode": "steps",
   "samfront/waleak": "mixed",
   "samfront/wafill": "mixed",
   "samfront/waover": "common",
@@ -18355,6 +18367,9 @@
   "samfront/waother": "common",
   "samfront/warecall": "none",
   "samfront/waring": "none",
+  "samtop/wadoor": "model",
+  "samtop/wastart": "model",
+  "samtop/wacode": "steps",
   "samtop/waleak": "mixed",
   "samtop/wafill": "mixed",
   "samtop/waover": "common",
@@ -18366,6 +18381,9 @@
   "samtop/waother": "common",
   "samtop/warecall": "common",
   "samtop/waring": "none",
+  "gefront/wadoor": "mixed",
+  "gefront/wastart": "mixed",
+  "gefront/wacode": "steps",
   "gefront/waleak": "mixed",
   "gefront/wafill": "mixed",
   "gefront/waover": "common",
@@ -18377,7 +18395,10 @@
   "gefront/waother": "common",
   "gefront/warecall": "none",
   "gefront/waring": "none",
-  "getop/waleak": "mixed",
+  "getop/wadoor": "mixed",
+  "getop/wastart": "mixed",
+  "getop/wacode": "steps",
+  "getop/waleak": "model",
   "getop/wafill": "mixed",
   "getop/waover": "common",
   "getop/wasupply": "common",
@@ -18388,6 +18409,9 @@
   "getop/waother": "common",
   "getop/warecall": "none",
   "getop/waring": "common",
+  "whfront/wadoor": "model",
+  "whfront/wastart": "mixed",
+  "whfront/wacode": "steps",
   "whfront/waleak": "mixed",
   "whfront/wafill": "mixed",
   "whfront/waover": "common",
@@ -18399,6 +18423,9 @@
   "whfront/waother": "common",
   "whfront/warecall": "none",
   "whfront/waring": "none",
+  "whtop/wadoor": "model",
+  "whtop/wastart": "model",
+  "whtop/wacode": "steps",
   "whtop/waleak": "mixed",
   "whtop/wafill": "mixed",
   "whtop/waover": "common",
@@ -18410,6 +18437,9 @@
   "whtop/waother": "common",
   "whtop/warecall": "none",
   "whtop/waring": "common",
+  "mtfront/wadoor": "model",
+  "mtfront/wastart": "mixed",
+  "mtfront/wacode": "steps",
   "mtfront/waleak": "mixed",
   "mtfront/wafill": "mixed",
   "mtfront/waover": "common",
@@ -18421,6 +18451,9 @@
   "mtfront/waother": "common",
   "mtfront/warecall": "none",
   "mtfront/waring": "none",
+  "mttop/wadoor": "model",
+  "mttop/wastart": "model",
+  "mttop/wacode": "steps",
   "mttop/waleak": "mixed",
   "mttop/wafill": "mixed",
   "mttop/waover": "common",
@@ -18432,6 +18465,9 @@
   "mttop/waother": "common",
   "mttop/warecall": "none",
   "mttop/waring": "common",
+  "amtop/wadoor": "model",
+  "amtop/wastart": "model",
+  "amtop/wacode": "steps",
   "amtop/waleak": "mixed",
   "amtop/wafill": "mixed",
   "amtop/waover": "common",
@@ -48679,6 +48715,18 @@
    "general": 1,
    "withPage": 12
   },
+  "lgfront/wadoor": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "lgfront/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
   "lgfront/waleak": {
    "questions": 8,
    "reasons": 8,
@@ -48707,6 +48755,18 @@
    "questions": 10,
    "reasons": 17,
    "general": 0,
+   "withPage": 0
+  },
+  "lg4370/wadoor": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "lg4370/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
    "withPage": 0
   },
   "lg4370/waleak": {
@@ -48739,6 +48799,18 @@
    "general": 0,
    "withPage": 0
   },
+  "lgtop/wadoor": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 0
+  },
+  "lgtop/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 0
+  },
   "lgtop/waleak": {
    "questions": 7,
    "reasons": 7,
@@ -48764,6 +48836,18 @@
    "withPage": 0
   },
   "lgtop/washake": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "samfront/wadoor": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "samfront/wastart": {
    "questions": 5,
    "reasons": 5,
    "general": 0,
@@ -48799,6 +48883,18 @@
    "general": 0,
    "withPage": 0
   },
+  "samtop/wadoor": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "samtop/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
   "samtop/waleak": {
    "questions": 7,
    "reasons": 7,
@@ -48827,6 +48923,18 @@
    "questions": 7,
    "reasons": 7,
    "general": 0,
+   "withPage": 0
+  },
+  "gefront/wadoor": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 0
+  },
+  "gefront/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
    "withPage": 0
   },
   "gefront/waleak": {
@@ -48859,10 +48967,22 @@
    "general": 0,
    "withPage": 0
   },
+  "getop/wadoor": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 0
+  },
+  "getop/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
   "getop/waleak": {
    "questions": 7,
    "reasons": 7,
-   "general": 1,
+   "general": 0,
    "withPage": 0
   },
   "getop/wafill": {
@@ -48887,6 +49007,18 @@
    "questions": 7,
    "reasons": 7,
    "general": 3,
+   "withPage": 0
+  },
+  "whfront/wadoor": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "whfront/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
    "withPage": 0
   },
   "whfront/waleak": {
@@ -48919,6 +49051,18 @@
    "general": 3,
    "withPage": 0
   },
+  "whtop/wadoor": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "whtop/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
   "whtop/waleak": {
    "questions": 7,
    "reasons": 7,
@@ -48947,6 +49091,18 @@
    "questions": 5,
    "reasons": 5,
    "general": 1,
+   "withPage": 0
+  },
+  "mtfront/wadoor": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "mtfront/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
    "withPage": 0
   },
   "mtfront/waleak": {
@@ -48979,6 +49135,18 @@
    "general": 3,
    "withPage": 0
   },
+  "mttop/wadoor": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "mttop/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
   "mttop/waleak": {
    "questions": 7,
    "reasons": 7,
@@ -49007,6 +49175,18 @@
    "questions": 5,
    "reasons": 5,
    "general": 1,
+   "withPage": 0
+  },
+  "amtop/wadoor": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "amtop/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
    "withPage": 0
   },
   "amtop/waleak": {

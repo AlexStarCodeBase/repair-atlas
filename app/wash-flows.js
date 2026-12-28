@@ -43,6 +43,16 @@
     'wv.bolts': link('causes', 'shipbolts', 'wdrum', '运输螺栓没拆，滚筒就动不了，脱水时整台机器跟着抖。', 'With the shipping bolts in, the drum cannot move, and the whole washer shakes in the spin.', 'lwsam gefshake lwwhirl'),
     'wv.pack': link('causes', 'wbody', 'wdrum', '运输用的长杆没拿掉，机器会又抖又响。', 'If the shipping rod was not removed, the washer vibrates and is noisy.', 'getrod'),
     'wv.calib': link('operates', 'wkeys', 'wdrum', '三星建议调平以后再校准一次。', 'Samsung suggests a calibration after leveling.', 'lwsam'),
+    // The door or lid, and a washer that does not start.
+    'dl.which': link('signals', 'wkeys', 'wbody', '打不开，是机器在等。锁不上，是有东西挡着。', 'One that stays shut is waiting for something. One that does not lock has something in its way.', 'lgopen lgde samdoor wpfdoor wptlatch'),
+    'dl.wait': link('operates', 'wkeys', 'wbody', '洗的时候会锁住，暂停并等一等才会开。', 'It is locked during the wash and opens after a pause and a short wait.', 'lgopen samdoor gefdoor wpfopen wptlid'),
+    'dl.child': link('causes', 'wkeys', 'wbody', '童锁开着，按键就没有反应，有的连门也锁住。', 'With the child lock on, the buttons do not respond, and on some the door stays locked.', 'lgchild samdoor sambutton gelock wpfstart wptpower samdoor'),
+    'dl.water': link('causes', 'draintube', 'wdrum', '筒里还有水，门就不会开。', 'As long as there is water in the drum, the door does not open.', 'lgopen samdoor wpfopen'),
+    'dl.clear': link('causes', 'laundry', 'wbody', '有衣服夹住，或锁孔边有洗衣液渍，就锁不上。', 'Laundry in the way or detergent on the lock keeps it from locking.', 'lgde samcodes wpfdoor wptlatch'),
+    'dl.power': link('operates', 'wkeys', 'wbody', '断一会儿电，控制就会重新开始。', 'A short time without power lets the control start afresh.', 'lgde sampower getfill sambutton wpfopen wpfstart wptlid wptstart lgpower'),
+    'st.lit': link('signals', 'wkeys', 'wbody', '什么都不亮，说明没有电进来。亮了，说明电没问题。', 'If nothing lights up, no power comes in. If something does, the power is there.', 'lgpower sampower wptpower'),
+    'st.outlet': link('causes', 'wbody', 'wkeys', '插座跳了，或断路器跳了，洗衣机就没有电。', 'If the outlet or the breaker has tripped, the washer has no power.', 'lgpower sampower getfill wptpower'),
+    'st.shut': link('causes', 'wbody', 'wkeys', '门没关紧，或没选好程序，就不会启动。', 'It does not start with the door not quite closed or without a cycle.', 'wpfstart wptstart gehelp sampower'),
     // Leaks.
     'wl.where': link('signals', 'wbody', 'inlethose', '水出现的位置，说明该先查哪里。', 'Where the water shows tells what to check first.', 'lgleak lgfloor lgtopleak gefleak gerear wptback samleak'),
     'wl.seal': link('causes', 'gasket', 'wdoor', '头发、线头或衣服夹在橡胶圈里，门就封不严。', 'Hair, lint or clothing in the gasket keeps the door from sealing.', 'lgleak samleak gefleak wpfleak'),
@@ -64,13 +74,14 @@
     'wf.siphon': link('causes', 'draintube', 'wdrum', '排水管插得太深，机器一边进水一边流走。', 'With the drain hose in too deep, the water runs out while the washer fills.', 'lgtopie samfill wplf'),
     'wf.reset': link('operates', 'wkeys', 'wdrum', '断电 1 分钟，能清掉卡住的状态。', '1 minute without power clears a control that is stuck.', 'samfill getfill')
   });
-  const GOOD = { washake: ['不晃了', 'It is calm now'], wadrain: ['水排掉了，也甩干了', 'It drains and spins now'], wasmell: ['没味道了', 'The smell is gone'], waleak: ['不漏了', 'It no longer leaks'], wafill: ['进水正常了', 'It fills normally now'] }, NOCHANGE = ['没变化', 'No change'], BAD = { washake: NOCHANGE, wadrain: NOCHANGE, wasmell: NOCHANGE, waleak: NOCHANGE, wafill: NOCHANGE }, SEEN = { washake: ['wdrum', '脱水时它转得最快', 'It turns fastest in the spin'], wadrain: ['wdrum', '水留在这里', 'The water stays in here'], wasmell: ['wdrum', '先闻这里', 'Smell in here first'], waleak: ['wbody', '先擦干地面再看', 'Dry the floor and look'], wafill: ['inlethose', '水从这里进来', 'The water comes in here'] };
+  const GOOD = { washake: ['不晃了', 'It is calm now'], wadrain: ['水排掉了，也甩干了', 'It drains and spins now'], wasmell: ['没味道了', 'The smell is gone'], waleak: ['不漏了', 'It no longer leaks'], wafill: ['进水正常了', 'It fills normally now'], wadoor: ['好了', 'It works now'], wastart: ['启动了', 'It starts now'] }, NOCHANGE = ['没变化', 'No change'], BAD = { washake: NOCHANGE, wadrain: NOCHANGE, wasmell: NOCHANGE, waleak: NOCHANGE, wafill: NOCHANGE, wadoor: ['还是不行', 'Still not'], wastart: ['还是不行', 'Still not'] }, SEEN = { washake: ['wdrum', '脱水时它转得最快', 'It turns fastest in the spin'], wadrain: ['wdrum', '水留在这里', 'The water stays in here'], wasmell: ['wdrum', '先闻这里', 'Smell in here first'], waleak: ['wbody', '先擦干地面再看', 'Dry the floor and look'], wafill: ['inlethose', '水从这里进来', 'The water comes in here'], wadoor: ['wkeys', '看这里的锁灯', 'See the lock light here'], wastart: ['wkeys', '看这里亮不亮', 'See whether this lights up'] };
   const LESS = { washake: ['less', '好一些，但还晃', 'Better, but it still shakes'], wadrain: ['less', '好一些，但还没好', 'Better, but not right yet'], wasmell: ['less', '淡了，但还有', 'Weaker, but still there'], waleak: ['less', '漏得少了，但还漏', 'It leaks less, but still leaks'], wafill: ['less', '快一些，但还是慢', 'Faster, but still slow'] };
   const FOUND = { 'lw.load': ['衣服缠在了一边', 'laundry that sat on one side'], 'lw.level': ['机器没放平', 'a washer that was not level'], 'lw.bolts': ['运输螺栓没拆', 'shipping bolts that were still in'],
     'wd.speed': ['脱水转速选低了', 'a spin speed that was set too low'], 'wd.even': ['衣服没有铺匀，或放得太多、太少', 'a load that was uneven, too big or too small'], 'wd.suds': ['泡沫太多', 'too much foam'], 'wd.kink': ['排水管折弯或压住了', 'a kinked or pinched drain hose'], 'wd.filter': ['排水泵滤网堵了', 'a clogged pump filter'], 'wd.calib': ['机器需要校准', 'a washer that needed calibration'],
     'ws.seal': ['橡胶圈里积了脏东西', 'dirt in the folds of the gasket'], 'ws.drawer': ['洗衣液盒里结了块', 'residue in the dispenser'], 'ws.tub': ['筒里有残留', 'residue in the drum'], 'ws.filter': ['排水泵滤网脏了', 'a dirty pump filter'], 'ws.siphon': ['排水管插得太深', 'a drain hose that went in too deep'],
     'wv.load': ['衣服缠在了一边', 'laundry that sat on one side'], 'wv.level': ['机器没放平', 'a washer that was not level'], 'wv.bolts': ['运输螺栓没拆', 'shipping bolts that were still in'], 'wv.pack': ['运输用的东西没拿走', 'shipping material that was still in place'], 'wv.calib': ['机器需要校准', 'a washer that needed calibration'],
     'wl.seal': ['橡胶圈里夹了东西', 'something caught in the door gasket'], 'wl.tray': ['洗衣液盒堵了或没推到底', 'a dispenser that was clogged or not closed'], 'wl.fill': ['放得太满，水溅了出来', 'an overfull load that splashed'], 'wl.level': ['机器没放平', 'a washer that was not level'], 'wl.suds': ['泡沫太多', 'too much foam'], 'wl.inlet': ['进水管接口漏水', 'a supply hose that dripped at its joint'], 'wl.drain': ['排水管松了', 'a loose drain hose'], 'wl.cap': ['底部滤网没关紧', 'a pump filter that was not closed tight'],
+    'dl.child': ['童锁开着', 'a child lock that was on'], 'dl.clear': ['锁那里有东西挡着', 'something in the way of the lock'], 'dl.power': ['控制卡住了，断电后恢复', 'a stuck control that power off cleared'], 'st.outlet': ['插座或断路器跳了', 'a tripped outlet or breaker'], 'st.shut': ['门没关紧，或没选好程序', 'a door that was not quite closed or no cycle chosen'],
     'wf.taps': ['水龙头没开到底，或管子没接好', 'a faucet that was not fully open or a hose that was not connected'], 'wf.bend': ['进水管折弯了', 'a kinked supply hose'], 'wf.screen': ['进水口的滤网脏了', 'dirty inlet screens'], 'wf.siphon': ['排水管插得太深', 'a drain hose that went in too deep'], 'wf.reset': ['控制卡住了，断电后恢复', 'a stuck control that power off cleared'] };
   // Between "calm" and "no change" there is "less". It is kept in the record, and the check goes on.
   // Shaking: a washer that was just installed or moved starts with the bolts, and the feet and the laundry still get their turn afterwards.
@@ -78,10 +89,13 @@
     const all = F.fromSteps(guided, { GOOD, BAD, SEEN, FOUND, LEFT: {} });
     for (const [key, [, { nodes: n }]] of Object.entries(all)) {
       const id = key.split('/')[1];
-      for (const x of Object.values(n)) if (x.kind === 'do') x.to.splice(1, 0, [...LESS[id], x.to.find(o => o[0] === 'no')[3], null]);
+      for (const x of Object.values(n)) if (x.kind === 'do') if (LESS[id]) x.to.splice(1, 0, [...LESS[id], x.to.find(o => o[0] === 'no')[3], null]);   // a door opens or it does not: nothing in between
       const then = (x, next) => ({ ...x, to: x.to.map(o => o[3] === 'solved' ? o : [o[0], o[1], o[2], next, null]) });
       // A sewer smell starts at the hose, and the drum still gets its turn afterwards.
       if (id === 'wasmell') { n.siphon2 = then(n.siphon, 'tub2'); n.tub2 = then(n.tub, 'hand'); }
+      const skip = (x, next) => { x.to = then(x, next).to; };   // the way without a light or a door that opens leaves out the steps for the other case
+      if (id === 'wadoor' && !n.water) skip(n.child, 'power');
+      if (id === 'wastart') skip(n.outlet, 'power');
       if (id !== 'washake') continue;
       if (n.drum) { n.drum2 = { ...n.drum, to: n.drum.to.map(o => o[0] === 'stuck' ? [o[0], o[1], o[2], 'bolts2', o[4]] : [o[0], o[1], o[2], 'level2']) }; n.bolts2 = then(n.bolts, 'level2'); }
       if (n.pack) n.pack2 = then(n.pack, 'level2');
