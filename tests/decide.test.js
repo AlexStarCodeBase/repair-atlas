@@ -32,6 +32,7 @@ for (const s of ['call 415-555-0100', 'me@example.com', '+1 (415) 555 0100', 'se
 for (const s of ['123 Main St', '45 N. Oak Hill Road', '南京路 100 号', '幸福小区3栋201室']) is(D.personal(s).length, 1, 'address: ' + s);
 for (const s of ['BES450 leaks after 30 seconds', '5 miles down the road', 'turned it 3 times all the way', '第 3 步', '2024 Toyota Camry', 'KES6551', '2026-12-21', 'about 1-1.2 bar at 93°C', 'cost 1200, bought 2024', '第 3 步，共 5 步', 'comfortable temperature', 'PL41TEM', 'refrigerator', 'serial number is on the base', '序列号在底部', 'plate 5 cm', 'fits BES450 and 2 cups']) is(D.personal(s).length, 0, 'ordinary: ' + s);
 is(D.clean('call 415-555-0100 now', '[x]'), 'call [x] now', 'taking it out');
+for (const m of ['SHE53B75UC', 'SGE53C55UC', 'she53b75uc', 'WKEX200HWA', 'WM4000HWA']) { is(D.clean('my ' + m + ' has water left', '[x]'), 'my ' + m + ' has water left', 'a model number stays: ' + m); is(D.clean('serial ' + m, '[x]'), '[x]', 'unless it is called a serial number: ' + m); }
 
 // Both languages say the same set of things.
 global.self = { AtlasPics: require('../app/pics.js') }; require('../app/decide-view.js'); const T = self.AtlasDecideView.T;

@@ -114,8 +114,9 @@
   // A street address, read with its capitals, so "5 miles down the road" is not one.
   const ADDRESS = /\b\d{1,5} (?:[NSEW]\.? )?(?:[A-Z][\w']+ ){1,3}(?:St|Street|Ave|Avenue|Rd|Road|Blvd|Boulevard|Dr|Ln|Lane|Ct|Court|Pl|Place)\b\.?|(?:[\u4e00-\u9fff]{1,8}(?:路|街|道|巷|弄|小区|花园))\s?\d+\s?(?:号|弄|栋|幢|室)(?:\s?\d+\s?(?:号|楼|单元|室|栋))*/g;
   const PRIVATE = /(?:\b(?:serial(?: ?(?:number|no\.?))?|s\/n|sn|vin|licen[cs]e plate|plate (?:number|no\.?))|序列号|机身号|机身编号|出厂编号|车牌号?|车架号)\s*(?:is|是|为|[:：#])?\s*(?=[\u4e00-\u9fff]?[A-Z0-9-]*\d)[\u4e00-\u9fff]?[A-Z0-9][A-Z0-9-]{3,}|[\w.+-]+@[\w-]+\.[\w.]+|\+?\(?\d[\d ().-]{7,}\d|\b(?=[A-Z0-9-]*\d)(?=[A-Z0-9-]*[A-Z])[A-Z0-9][A-Z0-9-]{8,}[A-Z0-9]\b/gi;
-  const notDate = s => !/^\d{4}[-./ ]\d{1,2}[-./ ]\d{1,2}$/.test(s.trim());
-  const personal = s => [...String(s).match(ADDRESS) || [], ...(String(s).match(PRIVATE) || []).filter(notDate)], clean = (s, w) => String(s).replace(ADDRESS, w).replace(PRIVATE, m => notDate(m) ? w : m);
+  // A date stays, and so does the model number of a Bosch dishwasher or an LG washer: it is as long as a serial number, but it is what a service needs first.
+  const secret = s => !/^\d{4}[-./ ]\d{1,2}[-./ ]\d{1,2}$|^S[GHP][A-Z]\d\d[A-Z]{1,2}\d{1,2}[A-Z]{1,2}$|^W[KM][A-Z]{0,3}\d{3,4}[A-Z]{2,3}$/i.test(s.trim());
+  const personal = s => [...String(s).match(ADDRESS) || [], ...(String(s).match(PRIVATE) || []).filter(secret)], clean = (s, w) => String(s).replace(ADDRESS, w).replace(PRIVATE, m => secret(m) ? w : m);
 
   const api = { CHECKED, S, BRAND, MODEL, FIELDS, warrantyOf, covered, amount, total, blank, shut, advise, personal, clean };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasDecide = api;
