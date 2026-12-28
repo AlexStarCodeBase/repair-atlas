@@ -121,7 +121,7 @@
     const ask = !gap.length ? LAST[lang][r.kind] : { en: () => 'Could you ' + end(', ', list.length > 2 ? ', and ' : ' and ') + '?', es: () => '¿Me puede ' + end(', ', / i/.test(' ' + list.at(-1)[0]) ? ' e ' : ' y ') + '?', zh: () => '能否' + end('，', '，并') + '？' }[lang]();
     return [what, see[0], ask, see[1]].filter(Boolean).join(lang === 'zh' ? '' : ' ');
   }
-  const LABEL = { zh: { labor: '人工', diag: '检测', gas: '制冷剂', comp: '压缩机', cond: '冷凝器', dry: '干燥器', fit: '安装', old: '回收或押金', tax: '税', parts: '零件', batt: '电瓶' }, en: { labor: 'labor', diag: 'diagnosis', gas: 'refrigerant', comp: 'compressor', cond: 'condenser', dry: 'drier', fit: 'installation', old: 'recycling or core', tax: 'tax', parts: 'parts', batt: 'battery' } };
+  const LABEL = { zh: { labor: '人工', diag: '检测', gas: '制冷剂', comp: '压缩机', cond: '冷凝器', dry: '干燥器', fit: '安装', old: '回收或押金', tax: '税', parts: '零件', batt: '电瓶' }, en: { labor: 'labor', diag: 'diagnosis', gas: 'refrigerant', comp: 'compressor', cond: 'condenser', dry: 'drier', fit: 'installation', old: 'recycling or core', tax: 'tax', parts: 'parts', batt: 'battery' }, es: { labor: 'mano de obra', diag: 'diagnóstico', gas: 'refrigerante', comp: 'compresor', cond: 'condensador', dry: 'filtro deshidratador', fit: 'instalación', old: 'reciclaje o depósito', tax: 'impuestos', parts: 'piezas', batt: 'batería' } };
   const works = (lang, r, m) => (r.bill || []).map(l => LABEL[lang][l.k] + ' ' + m(l.n)).join(lang === 'zh' ? '，' : ', ');
 
   // The wording on the card, put beside that of the brakes in quote.js. Keys are the jobs, or the kind where all AC jobs share a line.
