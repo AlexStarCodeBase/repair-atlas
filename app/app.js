@@ -1023,11 +1023,11 @@
   }
   window.addEventListener('popstate', visit); window.addEventListener('hashchange', visit);
   // On a short screen the first step may not fit above the answer buttons. Put its picture beside the words, then the way
-  // back beside the title and the words a little smaller. If that is still not enough let the buttons follow the words, so an answer never covers the question it belongs to.
+  // back beside the title and the words a little smaller, then the question above the notes about it. If that is still not enough let the buttons follow the words, so an answer never covers the question it belongs to.
   function fitStep() {
-    const o = $('out'), bar = o.querySelector('.act'), head = o.querySelector('.head'); o.classList.remove('tight', 'snug'); if (!bar || !head || st.step || st.trail.length || $('scroll').scrollTop) return;
+    const o = $('out'), bar = o.querySelector('.act'), head = o.querySelector('.head'); o.classList.remove('tight', 'snug', 'close'); if (!bar || !head || st.step || st.trail.length && !byWords() || $('scroll').scrollTop) return;
     const hides = () => head.getBoundingClientRect().bottom > bar.getBoundingClientRect().top;
-    for (const c of ['tight', 'snug']) if (hides()) o.classList.add(c);
+    for (const c of ['tight', 'snug', 'close']) if (hides()) o.classList.add(c);
     if (hides()) bar.classList.add('late');
   }
   let failed = false, aimed = '';
