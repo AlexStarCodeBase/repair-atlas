@@ -3199,6 +3199,458 @@
     "how": "original",
     "checked": "2026-12-25"
    }
+  },
+  "rav4h": {
+   "oil": {
+    "value": "0W-16, 4.5 qt with filter. 0W-20 will do for a short time",
+    "src": "rav4h",
+    "page": "498",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "lug": {
+    "value": "76 lb·ft (103 N·m)",
+    "src": "rav4h",
+    "page": "502",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "turn": {
+    "value": "about one turn",
+    "src": "rav4h",
+    "page": "474",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "wait": {
+    "value": "about 5 minutes",
+    "src": "rav4h",
+    "page": "498",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "key": {
+    "value": "CR2032",
+    "src": "rav4h",
+    "page": "432",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "cool": {
+    "value": "Toyota SLLC coolant",
+    "src": "rav4h",
+    "page": "403",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "brake": {
+    "value": "DOT 3 or DOT 4",
+    "src": "rav4h",
+    "page": "501",
+    "how": "original",
+    "checked": "2026-12-28"
+   }
+  },
+  "es350": {
+   "oil": {
+    "value": "ES 350 (3.5L): 0W-20, 5.7 qt with filter. ES 250 (2.5L): 0W-16, 4.8 qt",
+    "src": "esspec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "lug": {
+    "value": "76 lb·ft (103 N·m)",
+    "src": "esspec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "turn": {
+    "value": "about one turn",
+    "src": "esflat",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "wait": {
+    "value": "about 5 minutes",
+    "src": "esspec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "key": {
+    "value": "CR2032",
+    "src": "eskey",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "cool": {
+    "value": "Toyota SLLC coolant",
+    "src": "esspec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "brake": {
+    "value": "DOT 3 or DOT 4",
+    "src": "esspec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   }
+  },
+  "tx350": {
+   "oil": {
+    "value": "0W-20, 5.6 qt with filter",
+    "src": "txspec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "lug": {
+    "value": "103 lb·ft (140 N·m)",
+    "src": "txspec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "turn": {
+    "value": "about one turn",
+    "src": "txflat",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "wait": {
+    "value": "about 5 minutes",
+    "src": "txspec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "key": {
+    "value": "CR2032",
+    "src": "txkey",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "cool": {
+    "value": "Toyota SLLC coolant",
+    "src": "txspec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "brake": {
+    "value": "DOT 3 or DOT 4",
+    "src": "txspec",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   }
+  },
+  "pathfinder": {
+   "oil": {
+    "value": "0W-20, about 5.1 qt with filter",
+    "src": "pathfinder",
+    "page": "10-2",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "lug": {
+    "value": "83 lb·ft (113 N·m)",
+    "src": "pathfinder",
+    "page": "8-39",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "lugnote": {
+    "value": "Check them again after about 620 miles (1,000 km).",
+    "src": "pathfinder",
+    "page": "6-11",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "wait": {
+    "value": "more than 10 minutes",
+    "src": "pathfinder",
+    "page": "8-7",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "turn": {
+    "value": "one to two turns",
+    "src": "pathfinder",
+    "page": "6-9",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "key": {
+    "value": "CR2032",
+    "src": "pathfinder",
+    "page": "8-26",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "cool": {
+    "value": "Nissan blue long-life coolant",
+    "src": "pathfinder",
+    "page": "8-5",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "brake": {
+    "value": "DOT 3",
+    "src": "pathfinder",
+    "page": "10-3",
+    "how": "original",
+    "checked": "2026-12-28"
+   }
+  },
+  "altima": {
+   "oil": {
+    "value": "With filter: 2.5L 0W-20, 5.4 qt; 2.0L turbo 5W-30, 5 qt",
+    "src": "altima",
+    "page": "10-2",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "lug": {
+    "value": "83 lb·ft (113 N·m)",
+    "src": "altima",
+    "page": "8-39",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "lugnote": {
+    "value": "Check them again after 600 miles.",
+    "src": "altima",
+    "page": "8-39",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "wait": {
+    "value": "more than 10 minutes",
+    "src": "altima",
+    "page": "8-7",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "turn": {
+    "value": "one to two turns",
+    "src": "altima",
+    "page": "6-7",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "key": {
+    "value": "CR2032",
+    "src": "altima",
+    "page": "8-24",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "cool": {
+    "value": "Nissan blue long-life coolant",
+    "src": "altima",
+    "page": "10-2",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "brake": {
+    "value": "DOT 3",
+    "src": "altima",
+    "page": "10-3",
+    "how": "original",
+    "checked": "2026-12-28"
+   }
+  },
+  "kicks": {
+   "oil": {
+    "value": "0W-20, about 4.4 qt with filter",
+    "src": "kicks",
+    "page": "10-2",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "lug": {
+    "value": "83 lb·ft (113 N·m)",
+    "src": "kicks",
+    "page": "6-9",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "lugnote": {
+    "value": "Check them again after 600 miles.",
+    "src": "kicks",
+    "page": "8-37",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "wait": {
+    "value": "at least 10 minutes",
+    "src": "kicks",
+    "page": "8-6",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "turn": {
+    "value": "one to two turns",
+    "src": "kicks",
+    "page": "6-7",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "key": {
+    "value": "CR2032",
+    "src": "kicks",
+    "page": "8-24",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "cool": {
+    "value": "Nissan blue long-life coolant",
+    "src": "kicks",
+    "page": "10-2",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "brake": {
+    "value": "DOT 3 or DOT 4",
+    "src": "kicks",
+    "page": "10-3",
+    "how": "original",
+    "checked": "2026-12-28"
+   }
+  },
+  "gle": {
+   "oil": {
+    "value": "GLE 350 about 6.3 qt, GLE 450 about 9 qt, with oil approved to MB 229.71 or 229.72. GLE 580 about 10 qt, to 229.52 or 229.61",
+    "src": "gle",
+    "page": "458",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "lug": {
+    "value": "111 lb·ft (150 N·m)",
+    "src": "gle",
+    "page": "443",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "lugnote": {
+    "value": "This car uses wheel bolts, not nuts. Go round diagonally to no more than 59 lb·ft (80 N·m) first, then to the full torque.",
+    "src": "gle",
+    "page": "443",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "turn": {
+    "value": "about one turn",
+    "src": "gle",
+    "page": "440",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "key": {
+    "value": "CR2032",
+    "src": "gle",
+    "page": "80",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "cool": {
+    "value": "coolant to MB 320.1",
+    "src": "gle",
+    "page": "458",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "brake": {
+    "value": "brake fluid to MB 331.0",
+    "src": "gle",
+    "page": "458",
+    "how": "original",
+    "checked": "2026-12-28"
+   }
+  },
+  "cclass": {
+   "oil": {
+    "value": "0W-20 meeting MB 229.71 or 229.72, about 6.3 qt",
+    "src": "cclass",
+    "page": "378",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "lug": {
+    "value": "111 lb·ft (150 N·m)",
+    "src": "cclass",
+    "page": "367",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "lugnote": {
+    "value": "This car uses wheel bolts, not nuts. Go round diagonally to no more than 59 lb·ft (80 N·m) first, then to the full torque.",
+    "src": "cclass",
+    "page": "367",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "turn": {
+    "value": "about one turn",
+    "src": "cclass",
+    "page": "364",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "key": {
+    "value": "CR2032",
+    "src": "cclass",
+    "page": "66",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "cool": {
+    "value": "coolant to MB 320.1",
+    "src": "cclass",
+    "page": "379",
+    "how": "original",
+    "checked": "2026-12-28"
+   },
+   "brake": {
+    "value": "brake fluid to MB 331.0",
+    "src": "cclass",
+    "page": "378",
+    "how": "original",
+    "checked": "2026-12-28"
+   }
+  },
+  "model3": {
+   "lug": {
+    "value": "129 lb·ft (175 N·m)",
+    "src": "m3lug",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "key": {
+    "value": "CR2032",
+    "src": "m3key",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   },
+   "brake": {
+    "value": "DOT 4 (2017–2023 models)",
+    "src": "m3fluid",
+    "page": null,
+    "how": "online",
+    "checked": "2026-12-28"
+   }
   }
  },
  "coffee": {

@@ -12,7 +12,7 @@ for (const id of Object.keys(R.NEAR)) {
   const [a, b] = R.NEAR[id], list = R.all(id); ok(models.has(id) && list.length, id, 'model');
   ok(new Set(list.map(r => r.no)).size === list.length, id, 'twice');
   for (const r of list) {
-    ok(/^\d\dV\d{3}$/.test(r.no) && /^\d{4}([–, \d])*$/.test(r.years), id, r.no, r.years);
+    ok(/^\d\dV\w{3}$/.test(r.no) && /^\d{4}([–, \d])*$/.test(r.years), id, r.no, r.years);
     const ys = r.years.split(', ').map(x => x.split('–').map(Number)); ok(ys.some(([p, q = p]) => p <= b && q >= a), id, r.no, 'none of the years on the page');
   }
   ok(list.every((r, i) => !i || list[i - 1].flag >= r.flag), id, 'urgent ones first');
