@@ -75,7 +75,7 @@
   // "Light is flashing: slow down" becomes a tag (when) and a text (what to do).
   function cut(s) {
     return s.split(/(?<=。)|(?<=[.!?])(?!(?<=\bno\.)\s+\d)\s+(?=[A-Z“"0-9])/).map(x => x.trim()).filter(Boolean).map(x => {
-      const kind = /^(绝对)?(不要|不能|别)|^(do not|don't|never|no hard)\b/i.test(x) ? 'ban' : /^小心|^(careful|watch out|be careful|take care)\b/i.test(x) ? 'care' : '';
+      const kind = /^(绝对)?(不要|不能|别(?!的))|^(do not|don't|never|no hard)\b/i.test(x) ? 'ban' : /^小心|^(careful|watch out|be careful|take care)\b/i.test(x) ? 'care' : '';
       const m = /^([^：:。]{1,34})(?:：|: )(?=\S)/.exec(x);
       return { kind, tag: m ? m[1] : '', text: m ? x.slice(m[0].length) : x, all: x };
     });
