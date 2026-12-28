@@ -28,13 +28,13 @@
           danger: '不要开这辆车。正在开就先停到安全的地方', dangert: '关闭车辆，所有人下车，远离车辆和车流。有明火、烟雾、浓汽油味，或高压电池受损时，不要打开引擎盖，也不要回车里取东西，立即拨打 911 或当地急救电话。不要再启动，也不要自己修。',
           alarm: {
             fire: ['车着火了：停车熄火，所有人走远', '正在开就尽快安全靠边停下，关掉发动机。所有人下车，离车至少 30 米，也离开车流。拨打 911 或当地消防电话。火可能在引擎盖或后备箱里：不要打开，进了空气火会更大。不要自己灭火，也不要回车里拿东西。', ['USFA: vehicle fires', 'https://usfa.fema.gov/prevention/vehicle-fires']],
-            tow: ['不要再开这辆车，叫拖车', '还在路上就慢慢减速，停到远离车流的地方，打双闪，人到安全处等。不要自己开去维修店，慢慢开也不行。{为什么}把下面的记录给维修店看。', ['AAA：汽车异响', window.CarAtlas.S.aaasounds[1]]],
+            tow: ['不要再开这辆车，叫拖车', '正在路上停不住，或有人有危险：拨打 911。还在路上就慢慢减速，停到远离车流的地方，打双闪，人到安全处等。不要自己开去维修店，慢慢开也不行。{为什么}把下面的记录给维修店看。', ['AAA：汽车异响', window.CarAtlas.S.aaasounds[1]]],
             swallow: ['误吞纽扣电池：马上去急诊', '不要等症状出现，两小时内就可能严重烧伤食道。立即拨打 911 或赶往急诊。在美国可以同时拨打全国电池误吞热线 1-800-498-8666，按对方指示处理。不要催吐，不要自己决定喂食喂水。带上电池包装或同型号电池。', ['National Capital Poison Center', 'https://www.poison.org/battery']],
             crush: ['离开车旁。有人被压住，立即拨打 911', '不要把手或身体伸到车下，也不要自己重新顶车去救人，车可能再次落下。让其他人离开，按急救人员的指示做。如果没有人受伤，也不要靠近或去扶车，叫道路救援。'],
             fuel: ['停着的车有汽油味：不要启动，离远一点', '油气一点火星就可能着火。不要启动车，不要抽烟，也不要在旁边开关电器。所有人离开车辆。车在车库里，就到外面去。看到漏油、味道很浓，或不敢确定，到安全的地方拨打 911 或当地消防电话。味道散了也不要开去修，叫拖车送到维修厂查清来源。', ['Cars.com: car smells like gas', 'https://www.cars.com/articles/why-does-my-car-smell-like-gas-2-461720']],
             exhaust: ['马上离开车，到空气新鲜的地方', '废气里的一氧化碳看不见、闻不到，能致命。正在开车就打开所有车窗，尽快安全停车熄火，所有人下车。有人头晕、头痛、恶心或昏迷，立即拨打 911。排气系统修好之前不要再开。', ['Toyota: Camry 2024 manual', 'https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM06291U/OM06291U.pdf']],
             accel: ['踩住刹车，挂 N，靠边停下', '双脚稳稳用力踩住刹车，不要反复点踩。把挡位挂到 N，发动机转速升高也不要紧。慢慢靠边停下后再熄火。行驶中不要先熄火，否则刹车和转向会失去助力。只有挂不进 N 时，才在尽量减速后长按启动键熄火。停下后不要再开，叫拖车。', ['Toyota: Camry 2024 manual', 'https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM06291U/OM06291U.pdf']],
-            brake: ['刹车不管用：这样把车停下', '踏板一踩到底、没有阻力：快速用力反复踩几下，看能不能恢复压力。踏板还有阻力：双脚稳稳踩住，不要反复点踩，也不要碰油门。已经踩着，车还是停不住：换到低挡，再逐渐、轻轻地拉驻车制动，不要一下拉死，否则车可能打滑。打双闪，慢慢离开车道停下。行驶中不要熄火，否则会失去助力。停下后不要再开，也不要自己修，叫拖车。', ['密苏里州驾驶手册第 9 章', 'https://dor.mo.gov/pdf/Chapter9.pdf']],
+            brake: ['刹车不管用：这样把车停下', '踏板一踩到底、没有阻力：快速用力反复踩几下，看能不能恢复压力。踏板还有阻力：双脚稳稳踩住，不要反复点踩，也不要碰油门。已经踩着，车还是停不住：换到低挡，再逐渐、轻轻地拉驻车制动，不要一下拉死，否则车可能打滑。打双闪，慢慢离开车道停下。行驶中不要熄火，否则会失去助力。有危险就拨打 911。停下后不要再开，也不要自己修，叫拖车。', ['密苏里州驾驶手册第 9 章', 'https://dor.mo.gov/pdf/Chapter9.pdf']],
             steer: ['行驶中转不动方向：减速，靠边停下', '松开油门，打双闪，让车自己慢下来。除非快要撞上，否则等车速很低再刹车。失去助力时方向盘会很重，但通常还能转，双手用力转向路边停下。停下后不要再开，叫拖车。如果车本来就停着、没有启动，方向盘锁住通常是防盗功能：踩住刹车，一边左右轻转方向盘，一边启动。', ['密苏里州驾驶手册第 9 章', 'https://dor.mo.gov/pdf/Chapter9.pdf']],
             strap: ['安全带缠住脖子：马上按开插扣，按不开就剪断', '不要往外拉，它会越收越紧。插扣按不开，或本来就没扣，就用剪刀或刀从远离脖子的地方剪断带子。孩子没有反应或喘不上气，立即拨打 911。解开以后也请医生看一下。'],
             tracks: ['车停在铁轨上：现在就下车，离开铁轨', '没看到火车也要马上走。带所有人下车，离开铁轨，不要回去拿东西，也不要再试着启动。走远以后，找道口旁边的蓝白牌子，打上面的电话，告诉铁路公司有车停在铁轨上，牌子上还有道口编号。找不到牌子，就打 911。', ['Operation Lifesaver：驾车过铁路的安全提示', 'https://oli.org/education-resources/driving-safety-tips']],
@@ -50,13 +50,13 @@
           danger: 'Do not drive this car. If you are moving, stop somewhere safe', dangert: 'Switch the car off, get everyone out, and move away from the car and traffic. With flames, smoke, a strong gasoline smell or a damaged high-voltage battery, do not open the hood or go back for belongings. Call 911 or your local emergency number. Do not restart it or repair it yourself.',
           alarm: {
             fire: ['The car is on fire: stop, switch off and get everyone away', 'If you are moving, pull over as soon as it is safe and turn the engine off. Get everyone out, at least 100 feet from the car and away from traffic. Call 911 or your local fire service. The fire may be under the hood or in the trunk: do not open it, because air makes it grow. Do not fight the fire and do not go back for belongings.', ['USFA: vehicle fires', 'https://usfa.fema.gov/prevention/vehicle-fires']],
-            tow: ['Do not drive this car. Have it towed', 'If you are on the road, slow down gently, stop away from traffic with the hazards on, and wait somewhere safe. Do not drive it to the shop yourself, not even slowly. {why}Show the shop the record below.', ['AAA: Car noises', window.CarAtlas.S.aaasounds[1]]],
+            tow: ['Do not drive this car. Have it towed', 'Cannot stop, or someone is in danger: call 911. If you are on the road, slow down gently, stop away from traffic with the hazards on, and wait somewhere safe. Do not drive it to the shop yourself, not even slowly. {why}Show the shop the record below.', ['AAA: Car noises', window.CarAtlas.S.aaasounds[1]]],
             swallow: ['Swallowed battery: go to an emergency room now', 'Do not wait for symptoms. It can badly burn the throat within two hours. Call 911 or go straight to an ER. In the US you can also call the National Battery Ingestion Hotline, 1-800-498-8666, and follow their directions. Do not cause vomiting, and do not decide on food or drink yourself. Bring the packaging or a matching battery.', ['National Capital Poison Center', 'https://www.poison.org/battery']],
             crush: ['Stay clear of the car. If anyone is pinned, call 911 now', 'Do not reach or crawl under the car, and do not try to jack it up again yourself. It can drop a second time. Keep others back and do what the dispatcher says. If nobody is hurt, still stay clear, do not try to steady the car, and call roadside help.'],
             fuel: ['Gasoline smell from a parked car: do not start it, move away', 'One spark can light the vapor. Do not start the car, do not smoke, and do not switch anything electrical on or off beside it. Get everyone away from the car. If it is in a garage, go outside. If you see a leak, the smell is strong or you are unsure, call 911 or the fire department from a safe spot. Even if the smell fades, do not drive it to the shop. Have it towed and the source found.', ['Cars.com: car smells like gas', 'https://www.cars.com/articles/why-does-my-car-smell-like-gas-2-461720']],
             exhaust: ['Get out of the car and into fresh air', 'Carbon monoxide in exhaust cannot be seen or smelled and can kill. If you are driving, open all windows, stop safely as soon as you can, switch off and get everyone out. If anyone is dizzy, sick, has a headache or passes out, call 911. Do not drive again until the exhaust is repaired.', ['Toyota: Camry 2024 manual', 'https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM06291U/OM06291U.pdf']],
             accel: ['Hold the brake, shift to N, pull over', 'Press the brake hard and steadily with both feet. Do not pump it. Shift to N, and do not worry if the engine revs. Ease to the side, stop, then switch off. Do not switch off while moving, because you lose power help for brakes and steering. Only if N will not engage, slow down as much as you can and then hold the start button to shut the engine off. Do not drive it again. Call a tow.', ['Toyota: Camry 2024 manual', 'https://www.toyota.ca/content/dam/toyota/documents/manuals/en/OM06291U/OM06291U.pdf']],
-            brake: ['Brakes not stopping the car: do this', 'Pedal sinks to the floor with no resistance: pump it fast and hard several times to try to bring pressure back. Pedal still firm: press steadily with both feet, do not pump, and stay off the gas. Already braking and still moving: shift to a lower gear and apply the parking brake gradually and gently. Yanking it can make the car skid. Hazards on, and ease off the road. Do not switch off while moving, because you lose power assist. Once stopped, do not drive it or repair it yourself. Call a tow.', ['Missouri Driver Guide, chapter 9', 'https://dor.mo.gov/pdf/Chapter9.pdf']],
+            brake: ['Brakes not stopping the car: do this', 'Pedal sinks to the floor with no resistance: pump it fast and hard several times to try to bring pressure back. Pedal still firm: press steadily with both feet, do not pump, and stay off the gas. Already braking and still moving: shift to a lower gear and apply the parking brake gradually and gently. Yanking it can make the car skid. Hazards on, and ease off the road. Do not switch off while moving, because you lose power assist. In danger, call 911. Once stopped, do not drive it or repair it yourself. Call a tow.', ['Missouri Driver Guide, chapter 9', 'https://dor.mo.gov/pdf/Chapter9.pdf']],
             steer: ['Cannot steer while driving: slow down and pull over', 'Lift off the gas, put the hazards on and let the car slow by itself. Unless you are about to hit something, wait until you are almost stopped before braking. Without power assist the wheel is very heavy but usually still turns, so use both hands to ease to the side. Do not drive on. Call a tow. If the car was already parked and switched off, a locked wheel is usually the anti-theft lock: hold the brake and turn the wheel gently left and right while starting the car.', ['Missouri Driver Guide, chapter 9', 'https://dor.mo.gov/pdf/Chapter9.pdf']],
             strap: ['Belt around the neck: press the buckle now, or cut the belt', 'Do not pull on it. It only gets tighter. If the buckle will not open, or was never fastened, cut the belt with scissors or a knife, away from the neck. If the child does not respond or struggles to breathe, call 911 at once. Have a doctor look afterwards too.'],
             tracks: ['Car on the railroad tracks: get out and get away now', 'Go even if you see no train. Get everyone out and off the tracks. Do not go back for your things and do not try to start it again. Once clear, find the blue and white sign at the crossing and call the number on it. Tell the railroad a car is on the tracks and read out the crossing number on the sign. No sign? Call 911.', ['Operation Lifesaver: Driving safety tips', 'https://oli.org/education-resources/driving-safety-tips']],
@@ -136,7 +136,7 @@
   // How far the drawing is taken apart to begin with: enough to see and label the inner parts.
   const EX = 60;
   const fresh = () => ({ step: 0, trail: [], notes: [], draft: '', skipped: [], passed: [], outcome: null, past: [], rest: [], sort: '' });
-  let st = { cat: 'coffee', lang: 'en', brand: '', model: '', part: null, q: '', view: 'list', hits: [], id: null, step: 0, trail: [], spot: null, notes: [], draft: '', skipped: [], passed: [], outcome: null, past: [], rest: [], ex: EX, xray: false }, scene3 = null, ctl = null, run = 0, specOpen = false;
+  let st = { cat: 'coffee', lang: 'en', brand: '', model: '', part: null, q: '', view: 'list', hits: [], id: null, step: 0, trail: [], spot: null, notes: [], draft: '', skipped: [], passed: [], outcome: null, past: [], rest: [], car: null, ex: EX, xray: false }, scene3 = null, ctl = null, run = 0, specOpen = false;
   // Web answers need Claude. Elsewhere the button is a plain search link.
   const WEB = !/[?&]web=off\b/.test(location.search), canAsk = () => WEB && !!(window.claude && window.claude.use);
   // The page's own version, written in when it is published (see .github/workflows/site.yml).
@@ -152,7 +152,7 @@
   const danger = q => window.AtlasRisk.check(q, st.cat, APIS, !!(mod() && (mod().ev || mod().hev)));
   // note = something added on the way through a check: only the rules may end a check that is under way.
   function stopped(note) {
-    commit(); const r = danger(st.q), hurt = M.hurt(M.plain(st.q)), like = !r && !hurt && !note && st.cleared !== st.q ? likely(st.q) : null; if (!r && !hurt && !like) return false;
+    commit(); const r = danger(st.q), hurt = M.hurt(M.plain(st.q)), like = !r && !hurt && !note && st.cleared !== st.q ? QT && QT.unsafe(st.q) ? ['car', 'tow'] : likely(st.q) : null; if (!r && !hurt && !like) return false;
     if (st.auto) { st.part = null; st.auto = false; }
     if (like) { halt(...like); st.like = true; return true; }
     if (r) halt(r.from, r.kind); else if (['rise', 'sink'].includes(hurt)) halt(st.cat, 'aid-' + hurt); else { halt(st.cat, null); st.view = 'none'; }
@@ -211,7 +211,7 @@
   const kindOf = m => P().kind(m);
   function setCat(c) {
     if (c === st.cat || !PACKS[c]) return;
-    alone = null; stopWeb(); kept[st.cat] = [st.brand, st.model]; st.cat = c; [st.brand, st.model] = kept[c] || ['', ''];
+    alone = null; stopWeb(); kept[st.cat] = [st.brand, st.model, st.car]; st.cat = c; [st.brand, st.model, st.car = null] = kept[c] || ['', '', null];
     Object.assign(st, { part: null, auto: false, q: '', view: 'list', hits: [], id: null, step: 0, ex: EX, xray: false }); $('q').value = '';
     try { localStorage.setItem('atlas-cat', c); } catch (x) { }
     scene3 && scene3.build(true); draw(); $('scroll').scrollTop = 0; scene3 && scene3.focus(null);
@@ -222,18 +222,24 @@
     if (!keep) { stopWeb(); if (st.q.trim()) lookup(); else Object.assign(st, { view: 'list', hits: [], id: null, step: 0 }); }
     draw(); scene3 && scene3.focus(showing(), swap);
   }
-  function setModel(id) {
+  // The year the reader gave their car, when what we have was read in the manual of another year. The car then keeps its own name and year, no model is chosen, and so
+  // every page (figures, maintenance, recalls, checks, the record) is the general one until the year or the car changes. off = that is the reason.
+  const carName = () => mod() ? mod().full : st.car ? [st.car.year, st.car.name].filter(Boolean).join(' ') : '', carOf = (year, id, name, off) => ({ year: year || null, id: id || null, name: name || '', off: !!off });
+  const notMine = (id, year) => { const m = window.CarAtlas.modelOf(id); return !!(m && year && !N.covers(m, year)); };
+  function setModel(id, typed) {
     if (guided() && take()) return showStop(); commit(); const id0 = inStep() && st.id;
-    alone = null; stopWeb(); st.model = id; const m = mod(); st.brand = m ? m.brand : '';
+    alone = null; stopWeb(); const y = st.cat === 'car' && id ? typed || N.year(st.q) || (st.car && st.car.id === id ? st.car.year : null) : null, off = notMine(id, y);
+    st.car = off ? carOf(y, id, A().modelOf(id).full, true) : null; st.model = off ? '' : id; const m = mod(); st.brand = m ? m.brand : '';
     if (st.part && !partsOf(m).includes(st.part)) st.part = null; if (st.spot && !partsOf(m).includes(st.spot)) st.spot = null;
     // The same problem on another model starts from its first question: answers about one car say nothing about the next.
     if (st.q.trim()) lookup(true); else if (id0 && KB().some(e => e.id === id0)) openEntry(id0); else Object.assign(st, { view: 'list', hits: [], id: null, step: 0 });
     scene3 && scene3.build(); draw(); scene3 && scene3.focus(showing());
   }
+  const carNote = () => st.lang === 'zh' ? `手上的资料不是 ${st.car.year} 款的，下面只给通用建议。` : `Our figures are not from a ${st.car.year}, so this is general advice only.`;
   function specLine() {
     const m = mod(), o = $('spec'), zh = st.lang === 'zh', f = t('spec'), unk = [], S = A().S, cl = zh ? '：' : ': ', and = zh ? '、' : ', ';
-    $('name').textContent = m ? m.full : t('anyt'); o.textContent = ''; o.hidden = !m; o.className = P().table ? '' : 'line';
-    if (!m) { $('sub').textContent = t('sub'); $('sub').hidden = false; return; }
+    $('name').textContent = carName() || t('anyt'); o.textContent = ''; o.hidden = !m; o.className = P().table ? '' : 'line';
+    if (!m) { $('sub').textContent = t('sub'); $('sub').hidden = false; if (st.car && st.car.off) { const { id, year } = st.car; $('sub').replaceChildren(carNote() + ' ', btn(zh ? `不是 ${year} 款` : `Not a ${year}`, () => { st.car = null; const out = s => s.replace(new RegExp(`['’‘]?\\b(${year}|${String(year).slice(2)}(?= ?款))\\b ?(年?款 ?|年的? ?)?`), '').replace(/ {2,}/g, ' '); $('q').value = st.q = out($('ask').hidden || !$('q').value ? st.q : $('q').value); setModel(id); }, 'text')); } return; }
     $('sub').hidden = true; if (P().table) { const y = yearOf(m); $('sub').textContent = y; $('sub').hidden = !y; }
     const from = el('details', {}, el('summary', { textContent: t(P().table ? 'specst' : 'specs') })); from.open = specOpen; from.ontoggle = () => { specOpen = from.open; };
     const links = () => !m.specs.length ? from.append(zh ? '目前没有可用的来源' : 'no source in use right now') : m.specs.forEach((k, i) => from.append(i ? ' · ' : '', el('a', { href: S[k][1], target: '_blank', rel: 'noopener', textContent: S[k][0] })));
@@ -253,7 +259,7 @@
   // Brands down the left, their models on the right, and a box to narrow a long list. Chinese brand names work too.
   const ALIAS = { Ford: '福特', Chevrolet: '雪佛兰', Honda: '本田', Ram: '公羊 道奇', Tesla: '特斯拉', Toyota: '丰田', GMC: '吉姆西', Nissan: '日产 尼桑', Lincoln: '林肯', Jeep: '吉普', Dodge: '道奇', Chrysler: '克莱斯勒', Cadillac: '凯迪拉克', Buick: '别克', Hyundai: '现代', Kia: '起亚', Genesis: '捷尼赛思', Lexus: '雷克萨斯 凌志', Acura: '讴歌', Infiniti: '英菲尼迪', Mitsubishi: '三菱', Mazda: '马自达', Subaru: '斯巴鲁', 'Mercedes-Benz': '奔驰 梅赛德斯', BMW: '宝马', MINI: '迷你', Volkswagen: '大众', Audi: '奥迪', Porsche: '保时捷 波尔舍', Volvo: '沃尔沃', 'Land Rover': '路虎', Rivian: '里维安', Breville: '铂富', "De'Longhi": '德龙', Gaggia: '佳吉亚', Philips: '飞利浦', Jura: '优瑞', Rancilio: '兰奇里奥', 'La Marzocco': '辣妈', KitchenAid: '凯膳怡', Keurig: '克里格 库瑞格', Nespresso: '奈斯派索 浓遇' }; for (const p of Object.values(PACKS)) Object.assign(ALIAS, p.alias);
   function menu() {
-    const row = (id, name, full) => { const b = btn(name, () => { shut(true); setModel(id); }); b.setAttribute('aria-pressed', id === st.model); if (full) b.setAttribute('aria-label', full); return b; };
+    const row = (id, name, full) => { const b = btn(name, () => { const y = N.year(box.value + ' '); shut(true); setModel(id, y); }); b.setAttribute('aria-pressed', id === st.model && !(st.car && st.car.name)); if (full) b.setAttribute('aria-label', full); return b; };
     const by = new Map(); for (const m of A().MODELS.slice().sort((a, b) => a.full.localeCompare(b.full))) by.set(m.brand, [...by.get(m.brand) || [], m]);
     const none = el('p', { className: 'soft', textContent: t('findno'), hidden: true }), any = row('', t('any'));
     const groups = [...by].map(([brand, list]) => { const g = el('div', { className: 'brand', role: 'group', ariaLabel: brand }, el('b', { textContent: brand }), el('div', {}, ...list.map(m => row(m.id, m.full.slice(brand.length).trim(), m.full)))); g.find = [...g.querySelectorAll('button')].map((b, i) => [b, kindOf(list[i]), list[i]]); return g; });
@@ -304,16 +310,48 @@
     look(asis, after); const ear = !['wait', 'danger'].includes(st.view) && st.wary !== true && window.AtlasHear && window.AtlasHear.of(st.q); if (!ear) return;
     M.hear(ear); try { look(asis, after); } finally { M.hear(null); }
   }
+  // Takes the car out of the choice when the question gives it a year that none of our figures are for. True = done, so nobody is asked which of them it is.
+  function otherYear(models) {
+    const ids = models.filter(x => x.cat === 'car').map(x => x.id), mine = st.car && st.car.id; if (ids.length && mine && !ids.includes(mine)) st.car = null;
+    const y = N.year(st.q) || (st.car && st.car.year), of = ids.length ? ids : st.model ? [st.model] : mine ? [mine] : []; if (!y || !of.length) return false;
+    if (of.some(id => !notMine(id, y))) { st.car = null; if (!ids.length && !st.model) { alone = null; st.model = of[0]; st.brand = mod().brand; if (scene3) scene3.build(); } return false; }
+    st.car = carOf(y, of[0], A().modelOf(of[0]).full, true); if (st.model) { alone = null; st.model = st.brand = ''; if (scene3) scene3.build(); } return true;
+  }
+  // A quote for front brakes goes straight to its own card on the page about quotes, unless the words leave a danger to rule out first. Which version of the car it is
+  // makes no difference there, so it is not asked: a car that is not settled keeps the name and year it was given.
+  // A car that is not among ours, by the name the reader gave it.
+  const stranger = q => N.missing(q) || (M.mentions(q, { car: window.CarAtlas.MODELS }) || {}).other || '';
+  const brakeQuote = q => { const r = QT && QT.read(q); return r && r.front !== false ? r : null; };
+  // The small model alone, when it is only faintly uneasy, does not hold up a sentence that reads as a quote from end to end. The dangers then stand in one line above the card.
+  const leery = q => !(dangerous(q) < .3) || M.uneasy(q) || !!(A().unsure && A().unsure(q));
+  function quoteFirst(models) {
+    const cars = models.filter(x => x.cat === 'car'); if (!brakeQuote(st.q) || models.length && !cars.length || st.cat === 'ebike' && !cars.length) return false;
+    if (st.cat !== 'car') { const q = st.q; setCat('car'); $('q').value = st.q = q; } if (!KB().some(e => e.id === 'quote') || st.cleared !== st.q && leery(st.q)) return false;
+    const y = N.year(st.q), one = cars.length === 1 && cars[0].id, gone = !cars.length && stranger(st.q), was = st.model;
+    if (!otherYear(cars) && (cars.length && !cars.some(x => x.id === st.model) || gone)) { if (one && y) { st.model = one; st.car = null; } else { st.model = ''; st.car = carOf(y, cars.length ? cars[0].id : null, gone || A().modelOf(cars[0].id).full); } }
+    if (st.model !== was) { alone = null; st.brand = mod() ? mod().brand : ''; scene3 && scene3.build(); }
+    if (!inStep()) keepView(0); Object.assign(st, fresh(), { id: 'quote', hits: ['quote'], hurt: false, loose: false, wary: false, untold: sensed(st.q), alt: null, misfit: null, view: 'entry', part: 'brake', auto: true }); scene3 && scene3.focus('brake'); return true;
+  }
+  // The answers on that card, kept for each question while the page is open: a question changed and changed back finds them again.
+  const checkOf = () => { const r = st.cat === 'car' && st.q.trim() ? brakeQuote(st.q) : null; return r && { r, d: checks[st.q] = checks[st.q] || QT.start(r) }; };
+  function quoteCard(x) {
+    const y = N.year(st.q) || (st.car && st.car.year), named = N.find(st.q).find(m => m.cat === 'car');
+    return QT.draw({ ...x, lang: st.lang, el, car: { year: y, name: mod() ? mod().full : st.car && st.car.name || (named ? A().modelOf(named.id).full : stranger(st.q)) },
+      again: k => { draw(); const n = $('out').querySelector(k ? `[data-k="${k}"]` : '.qt'); if (n) { n.focus({ preventScroll: true }); if (n.setSelectionRange) n.setSelectionRange(n.value.length, n.value.length); } }, open: () => follow('wearlife'), record: () => openDecide('record'),
+      danger: s => { if (s === undefined) { halt('car', 'brake'); showStop(); return true; } if (!s.trim()) return false; const r = danger(s), hurt = M.hurt(M.plain(s)); if (!r && !hurt && !QT.signs(s)) return false; if (hurt) st.q = s; halt(r ? r.from : 'car', r ? r.kind : hurt ? null : 'tow'); showStop(); return true; } });
+  }
   function look(asis, after) {
     // A part the app picked while showing an earlier answer says nothing about this question.
     if (st.auto) { st.part = null; st.auto = false; }
     if (stopped()) return;
     const models = asis ? [] : N.find(st.q).filter(x => PACKS[x.cat]);
+    if (quoteFirst(models)) return;
     // Every model named belongs to the other section: go there first, so its dangers, drawing and answers are the ones shown.
     if (models.length && models.every(x => x.cat !== st.cat)) { const q = st.q; setCat(models[0].cat); $('q').value = st.q = q; return look(asis, after); }
+    if (st.cat === 'car' && !asis && otherYear(models)) models.length = 0;
     const other = models.length && !models.some(x => x.cat === st.cat && x.id === st.model);
     // Nothing chosen and one model models: that is the choice. Otherwise ask before answering for the wrong machine.
-    if (other && !st.model && models.length === 1 && models[0].cat === st.cat) { alone = null; st.model = models[0].id; st.brand = mod().brand; if (st.part && !partsOf(mod()).includes(st.part)) st.part = null; scene3 && scene3.build(); }
+    if (other && !st.model && models.length === 1 && models[0].cat === st.cat) { alone = null; st.car = null; st.model = models[0].id; st.brand = mod().brand; if (st.part && !partsOf(mod()).includes(st.part)) st.part = null; scene3 && scene3.build(); }
     else if (other) { const m = mod(), full = x => PACKS[x.cat].api.modelOf(x.id).full, zh = models.map(full).join('、'), en = models.map(full).join(', '); if (!inStep()) keepView(0);
       return Object.assign(st, fresh(), { id: null, hurt: false, loose: false, wary: false, untold: false, alt: null, view: 'guess', hits: [], misfit: [models.length > 1 ? '你说的是哪一款？' : '你说的是 ' + zh + ' 吗？', models.length > 1 ? 'Which one do you mean?' : 'Do you mean the ' + en + '?', (m ? '现在选的是 ' + m.full + '。' : '') + '每款的查法不同，选对型号才能看到对的步骤。', (m ? 'The ' + m.full + ' is selected now. ' : '') + 'Each model is checked differently, so pick the right one to see the right steps.', [], true, models, !!m] }); }
     if (!learned(performance.now())) return askFirst(asis, after);
@@ -423,7 +461,7 @@
   // Where a problem shows, never the part that is suspected: a car that will not start is not yet a battery problem.
   const whereOf = (e, model = st.model, parts = partsOf(mod())) => { const f = F.flowOf(model, e.id, st.cat), p = f && f.seen && f.seen[0]; return parts.includes(p) ? p : e.parts[0]; };
   const listOf = (ids, open = openEntry, cls = '', why = false) => el('div', { className: 'pick ' + cls }, ...ids.map(id => { const e = KB().find(x => x.id === id); return el('button', { type: 'button', onclick: () => open(id) }, ...[shot(st.cat, id), el('span', { className: 'name', textContent: e[st.lang][0] }), why && el('span', { className: 'match' }, ...[(w => w.length ? t('x').word + w.join(st.lang === 'zh' ? '、' : ', ') : '')(M.shared(st.q, e, A().PARTS).filter(w => w.length > 1)), t('x')[st.model && (e.own || F.flowOf(st.model, id, st.cat)) ? 'own' : 'general']].filter(Boolean).map(s => el('span', { textContent: s }))), el('span', { className: 'where' }, circle(no(whereOf(e))), pn(whereOf(e)))].filter(Boolean)); }));
-  const searchLink = () => el('a', { href: 'https://www.google.com/search?q=' + encodeURIComponent((mod() ? mod().full + ' ' : '') + P().query[li()] + (st.part ? pn(st.part) + ' ' : '') + st.q), target: '_blank', rel: 'noopener', textContent: t('open') });
+  const searchLink = () => el('a', { href: 'https://www.google.com/search?q=' + encodeURIComponent((carName() ? carName() + ' ' : '') + P().query[li()] + (st.part ? pn(st.part) + ' ' : '') + st.q), target: '_blank', rel: 'noopener', textContent: t('open') });
   // From a plain list of steps the reader only says "next", so the record keeps what each step they finished asked them to do and leaves out its guesses, its "if" sentences and the advice to call someone.
   // A step counts only when the reader moved on from it. Opening a later one from the row of steps says nothing about those in between.
   const plain = s => G.icon(s) !== 'call' && !/^(仍|还|都|如果|若|有|没有)/.test(s), went = (e, passed = st.passed) => passed.filter(i => plain(e.zh[2][i])).map(i => G.cut(e[st.lang][2][i])[0].all);
@@ -459,7 +497,7 @@
   function record(danger) {
     const x = facts(), r = t('rec'), c = st.lang === 'zh' ? '：' : ': ', g = t('grec'), w = t('x'), S = A().S, safe = s => Q.clean(s, QV.T[st.lang].rec.gone), block = (head, list) => list.length ? [head + c, ...list.map(s => '- ' + s)] : [];
     const last = asks(x.e, x), result = danger ? w.result.unknown : st.view === 'solved' ? w.result[st.outcome || 'unknown'] : st.view === 'hand' ? w.result.still : w.result.unknown;
-    return [r[0], t('model') + c + (mod() ? mod().full : t('any')), r[2] + c + (safe(st.q.trim()) || problem('', x.e, x.from)), ...(st.spot || !x.f ? [g[5] + c + pn(st.spot || st.part || x.e.parts[0])] : []), '', ...block(g[0], x.seen), ...block(w.unsure, x.unsure), ...block(x.f ? g[1] : w.went, x.tried), ...block(w.skipped, x.skipped), ...(x.maybe ? [g[2] + c + x.maybe] : []), ...(x.by ? [w.by + c + x.by] : []), ...(x.until ? [w.until + c + x.until] : []), ...block(g[6], st.notes.map(safe)),
+    return [r[0], t('model') + c + (carName() || t('any')), r[2] + c + (safe(st.q.trim()) || problem('', x.e, x.from)), ...(st.spot || !x.f ? [g[5] + c + pn(st.spot || st.part || x.e.parts[0])] : []), '', ...block(g[0], x.seen), ...block(w.unsure, x.unsure), ...block(x.f ? g[1] : w.went, x.tried), ...block(w.skipped, x.skipped), ...(x.maybe ? [g[2] + c + x.maybe] : []), ...(x.by ? [w.by + c + x.by] : []), ...(x.until ? [w.until + c + x.until] : []), ...block(g[6], st.notes.map(safe)),
       QV.T[st.lang].k.result + c + result, ...(danger ? [g[3] + c + w.halted] : st.view === 'hand' ? [g[3] + c + (x.skipped.length ? w.gap : x.unsure.length ? w.vague : g[4]), '', ...block(w.tech.head, last.ask), ...(last.goal ? [t('done') + c + last.goal] : [])] : []), ...(danger || st.view === 'solved' ? [] : ['', ...block(BULL[st.lang].rec, bulletinsFor(x.e).slice(0, 4).map(b => b.no + c + b[st.lang][0]))]), '', t('src') + c + x.src.map(k => S[k][0]).join(st.lang === 'zh' ? '；' : '; '), w.checked + ' ' + A().CHECKED + ' · Repair Atlas ' + w.version + ' ' + VERSION].join('\n');
   }
   const common = () => mod() && P().usual ? [...new Set(P().usual(mod(), id => F.flowOf(st.model, id, st.cat)))] : P().first.filter(id => KB().some(e => e.id === id)).concat(['charging', 'range', 'screen'].filter(id => mod() && mod().ev && KB().some(e => e.id === id)));
@@ -567,7 +605,7 @@
   }
   // The reader named another model than the one selected: say so before any number is read.
   function modelNote() {
-    const w = t('x'), gone = N.missing(st.q), m = gone ? { other: gone } : st.q.trim() ? M.mentions(st.q, Object.fromEntries(Object.entries(PACKS).map(([c, p]) => [c, p.api.MODELS]))) : null, now = mod() ? mod().full : w.none; if (!m || m.id === st.model && m.cat === st.cat) return null;
+    const w = t('x'), gone = N.missing(st.q), m = gone ? { other: gone } : st.q.trim() ? M.mentions(st.q, Object.fromEntries(Object.entries(PACKS).map(([c, p]) => [c, p.api.MODELS]))) : null, now = mod() ? mod().full : w.none; if (!m || m.id === st.model && m.cat === st.cat || st.car && (m.other ? m.other === st.car.name : N.find(st.q).some(x => x.id === st.car.id))) return null;
     if (m.other) return el('div', { className: 'other', role: 'note' }, el('p', { textContent: w.missing(m.other, now) }));
     const to = PACKS[m.cat].api.modelOf(m.id); return el('div', { className: 'other', role: 'note' }, el('p', { textContent: w.other(to.full, now) }), btn(w.swap(to.full), () => { if (guided() && take()) return showStop(); const q = st.q; if (m.cat !== st.cat) setCat(m.cat); st.q = $('q').value = q; setModel(m.id); }));
   }
@@ -586,35 +624,36 @@
 
   // Repair it, send it in, claim on the warranty or replace it (decide.js). Answers are kept per machine and problem while the page is open,
   // and leave it only when the reader copies, downloads or keeps the record. Nothing is sent anywhere.
+  const QT = window.AtlasQuote, checks = {};
   const Q = window.AtlasDecide, QV = window.AtlasDecideView, decs = {}, STORE = 'atlas-records'; let dropped = null;
   const saved = () => { try { const v = JSON.parse(localStorage.getItem(STORE)); return Array.isArray(v) ? v.filter(r => r && r.d && r.facts && PACKS[r.cat]) : []; } catch (x) { return []; } }, store = v => { try { localStorage.setItem(STORE, JSON.stringify(v.slice(0, 20))); return true; } catch (x) { return false; } };
   // What the reader did up to now, in the words of this language.
   function decideFacts(id, v) {
     const { view, notes, spot, q } = v, e = id && KB().find(x => x.id === id), x = e ? gather({ ...v, id }, v.past) : { seen: [], unsure: [], tried: [], skipped: [], src: [] };
     const end = view === 'solved' ? st.outcome || 'unknown' : view === 'hand' ? 'still' : '', skips = x.skipped;
-    return { skipped: skips, result: end ? t('x').result[end] : '', stop: view === 'hand' ? skips.length ? t('x').gap : x.unsure.length ? t('x').vague : t('grec')[4] : '', checked: A().CHECKED, entry: !!e, pro: !!(e && e.pro), done: view === 'hand' && !skips.length, problem: e ? problem(q, e, x.from) : q.trim(), where: spot ? pn(spot) : '', seen: [...x.seen, ...notes], unsure: x.unsure, tried: x.tried, maybe: x.maybe || '', by: x.by || '', ...(e && view === 'hand' ? asks(e, x) : {}), until: x.until || '', src: x.src.map(k => A().S[k]) };
+    return { skipped: skips, result: end ? t('x').result[end] : '', stop: view === 'hand' ? skips.length ? t('x').gap : x.unsure.length ? t('x').vague : t('grec')[4] : '', checked: A().CHECKED, entry: !!e, pro: !!(e && e.pro), done: view === 'hand' && !skips.length, problem: e ? problem(q, e, x.from) : q.trim(), where: spot ? pn(spot) : '', seen: [...x.seen, ...notes, ...(id === 'quote' && checkOf() ? QT.lines(st.lang, checkOf().r, checkOf().d) : [])], unsure: x.unsure, tried: x.tried, maybe: x.maybe || '', by: x.by || '', ...(e && view === 'hand' ? asks(e, x) : {}), until: x.until || '', src: x.src.map(k => A().S[k]) };
   }
   function openDecide(page) {
     stopWeb(); if (guided() && take()) return showStop(); if (stopped()) return draw();
-    endSolo(); const id = inStep() ? st.id : null, key = [st.cat, st.model, id].join('/');
+    endSolo(); const id = inStep() ? st.id : null, key = [st.cat, st.model || carName(), id].join('/');
     const d = decs[key] = decs[key] || Q.blank(); d.page = page || 'compare';
     st.dec = { d, id, from: { view: st.view, step: st.step, trail: st.trail, notes: st.notes, skipped: st.skipped, passed: st.passed, past: st.past, spot: st.spot, q: st.q, part: st.part, auto: st.auto, id: st.id, hits: st.hits } };
     st.view = 'decide'; draw(); $('back').focus({ preventScroll: true }); $('scroll').scrollTop = 0; if (narrow.matches) reveal();
   }
   function closeDecide() { const v = st.dec.from; st.dec = null; Object.assign(st, v); draw(); const b = $('out').querySelector('.dc-help button'); b && b.focus({ preventScroll: true }); }
   function openSaved(r) {
-    if (r.cat !== st.cat) setCat(r.cat); st.q = $('q').value = ''; if (r.model !== st.model) setModel(r.model);
+    if (r.cat !== st.cat) setCat(r.cat); st.q = $('q').value = ''; if (r.model !== st.model) setModel(r.model); st.car = r.car || null;
     st.part = null; const id = KB().some(e => e.id === r.id) ? r.id : null;
     st.dec = { d: structuredClone(r.d), id, key: r.key, old: r, from: { view: 'list', step: 0, trail: [], notes: [], spot: null, q: '', part: null, auto: false, id: null, hits: [] } }; st.dec.d.page = 'record';
     st.view = 'decide'; draw(); $('back').focus({ preventScroll: true }); $('scroll').scrollTop = 0; if (narrow.matches) reveal();
   }
   function drawDecide(o) {
     const c = st.dec, v = c.from, e = c.id && KB().find(x => x.id === c.id), facts = c.old ? c.old.facts : decideFacts(c.id, v);
-    QV.draw(o, { lang: st.lang, cat: st.cat, model: mod(), machine: mod() ? mod().full : t('anyt'), title: e ? e[st.lang][0] : '', d: c.d, facts, el, svg, back: closeDecide,
+    QV.draw(o, { lang: st.lang, cat: st.cat, model: mod(), machine: carName() || t('anyt'), title: e ? e[st.lang][0] : '', d: c.d, facts, el, svg, back: closeDecide,
       steps: () => { if (c.old && c.id) goOn(c.old); else closeDecide(); }, goOn: c.old && c.id ? () => goOn(c.old) : null,
       risk: s => M.hurt(M.plain(s)) ? { hurt: true, q: s } : danger(s),
       box: a => a && a.hurt ? hurtBox(a.q) : warnBox(a && a.from, a && a.kind),
-      save: () => { c.key = c.key || Date.now().toString(36); return store([{ key: c.key, date: new Date().toLocaleDateString('en-CA'), cat: st.cat, model: st.model, id: c.id, d: c.d, facts, at: c.old ? c.old.at : c.id ? { view: v.view, outcome: st.outcome, step: v.step, trail: v.trail, skipped: v.skipped, passed: v.passed, past: v.past } : null }, ...saved().filter(r => r.key !== c.key)]); } });
+      save: () => { c.key = c.key || Date.now().toString(36); return store([{ key: c.key, date: new Date().toLocaleDateString('en-CA'), cat: st.cat, model: st.model, car: st.car, id: c.id, d: c.d, facts, at: c.old ? c.old.at : c.id ? { view: v.view, outcome: st.outcome, step: v.step, trail: v.trail, skipped: v.skipped, passed: v.passed, past: v.past } : null }, ...saved().filter(r => r.key !== c.key)]); } });
   }
   // Back into the check a kept record came from, at the same place, for when the problem is still there after a repair. Answers that no longer fit the check are dropped.
   function goOn(r) {
@@ -625,7 +664,7 @@
   const helpBox = page => el('div', { className: 'chips dc-help' }, btn(QV.T[st.lang].openit, () => openDecide(page)));
   function savedBox() {
     const w = QV.T[st.lang], list = saved().filter(r => r.cat === st.cat); if (!list.length && !dropped) return null;
-    const name = r => { const m = A().modelOf(r.model), e = A().kbFor(r.model).find(x => x.id === r.id); return [m ? m.full : t('anyt'), e ? e[st.lang][0] : '', r.date].filter(Boolean).join(' · '); };
+    const name = r => { const m = A().modelOf(r.model), e = A().kbFor(r.model).find(x => x.id === r.id); return [m ? m.full : r.car && [r.car.year, r.car.name].filter(Boolean).join(' ') || t('anyt'), e ? e[st.lang][0] : '', r.date].filter(Boolean).join(' · '); };
     return el('div', { className: 'rest' }, el('h2', { textContent: w.list }), el('ul', { className: 'dc-saved' }, ...list.map(r => { const x = btn(w.del, () => { dropped = r; store(saved().filter(q => q.key !== r.key)); draw(); }, 'text'); x.setAttribute('aria-label', w.del + ' ' + name(r)); return el('li', {}, btn(name(r), () => openSaved(r)), x); })),
       dropped ? el('p', { role: 'status' }, w.deleted + ' ', btn(w.undo, () => { store([dropped, ...saved()]); dropped = null; draw(); }, 'text')) : null);
   }
@@ -659,7 +698,7 @@
   }
   // "Can I still drive it?" and "what does it cost?" get a short reply of their own, right under the question, and only when they were asked.
   function askedLine(e) {
-    const x = st.view === 'entry' && !st.step && !st.trail.length && A().asked && A().asked(e.id, st.q, st.lang === 'zh'); if (!x) return null;
+    const x = !(e.id === 'quote' && checkOf()) && st.view === 'entry' && !st.step && !st.trail.length && A().asked && A().asked(e.id, st.q, st.lang === 'zh'); if (!x) return null;
     const S = A().S || {}, from = (x.src || []).filter(k => S[k]);
     return el('div', { className: 'asked ' + x.kind, role: 'note' }, el('p', { textContent: x.text }), from.length ? el('p', { className: 'soft' }, st.lang === 'zh' ? '来源：' : 'Source: ', ...from.flatMap((k, i) => [i ? ' · ' : '', el('a', { href: S[k][1], target: '_blank', rel: 'noopener', textContent: S[k][0] })])) : null, x.to ? btn(t('goto') + KB().find(k => k.id === x.to)[st.lang][0], () => openEntry(x.to), 'text') : null);
   }
@@ -733,7 +772,7 @@
   }
   function scopeOf(e) {
     const f = flow(), k = !st.model ? 'any' : f && general(f) && !e.own ? 'gen' : f && mixed(f) || e.vary && e.tuned ? 'mixed' : f || e.own ? 'own' : 'gen';
-    const b = btn(t('scope')[k === 'gen' && e.info ? 'tips' : k] + (copied(e) ? ' · ' + t('scope').copy : ''), () => { if (k === 'any') return $('swap').click(); const d = [...$('out').querySelectorAll('.fold')].pop(); d.open = true; d.scrollIntoView({ block: 'start' }); d.querySelector('summary').focus({ preventScroll: true }); }, 'text scope'); b.dataset.scope = k; return b;
+    const said = k === 'any' && st.car && st.car.off, b = btn(t('scope')[said || k === 'gen' && e.info ? 'tips' : k] + (copied(e) ? ' · ' + t('scope').copy : ''), () => { if (k === 'any' && !said) return $('swap').click(); const d = [...$('out').querySelectorAll('.fold')].pop(); d.open = true; d.scrollIntoView({ block: 'start' }); d.querySelector('summary').focus({ preventScroll: true }); }, 'text scope'); b.dataset.scope = k; return b;
   }
   function drawOut() {
     const o = $('out'); o.textContent = ''; live = ''; $('found').textContent = '';
@@ -782,7 +821,7 @@
       // On the first step only: once a check has begun, the single button at the top is enough.
       const told = st.view === 'entry' && st.untold && !st.step && !st.trail.length;
       const alarm = btn(mod() && mod().ev ? ['冒烟、焦味或烧起来的味道？点这里', 'Smoke or a burning smell?'][li()] : t('guide').danger, () => { if (guided() && take()) return showStop(); halt(st.cat, null); showStop(); }, 'alarm'), bar = el('div', { className: 'bar top' }, back, st.view === 'entry' && !told ? alarm : null), mine = st.q.trim() ? el('p', { className: 'said' }, el('span', { className: 'soft', textContent: t('x').said + (st.lang === 'zh' ? '：' : ': ') }), el('q', { textContent: st.q.trim() }), ' ', btn(t('x').edit, leave, 'text')) : null;
-      o.append(...[bar, mine, askedLine(e), told && firstBox(true), modelNote(), el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' ? el('div', { className: 'scopes' }, scopeOf(e), recallCue(e), bulletinCue(e)) : null, st.view === 'entry' && (st.step || st.trail.length) ? null : el('p', { className: 'basis' + (st.model && (e.own || flow() && !general(flow())) ? ' own' : ''), textContent: t(!st.model ? 'gen0' : flow() && general(flow()) && !e.own ? 'gen' : flow() && mixed(flow()) ? 'mixed' : e.own || flow() ? 'own' : e.filled ? 'genf' : 'gen') + (copied(e) ? t('copyt') : '') }), flow() || st.view === 'entry' && (st.step || low.matches) ? null : why].filter(Boolean));
+      o.append(...[bar, mine, askedLine(e), told && firstBox(true), modelNote(), el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' ? el('div', { className: 'scopes' }, scopeOf(e), recallCue(e), bulletinCue(e)) : null, st.view === 'entry' && (st.step || st.trail.length) ? null : el('p', { className: 'basis' + (st.model && (e.own || flow() && !general(flow())) ? ' own' : ''), textContent: !st.model && st.car && st.car.off ? carNote() : t(!st.model ? 'gen0' : flow() && general(flow()) && !e.own ? 'gen' : flow() && mixed(flow()) ? 'mixed' : e.own || flow() ? 'own' : e.filled ? 'genf' : 'gen') + (copied(e) ? t('copyt') : '') }), flow() || st.view === 'entry' && (st.step || low.matches) ? null : why].filter(Boolean));
       const f = flow(), go = f => () => { if (guided() && take()) return showStop(); f(); draw(); const s = document.querySelector('.step-card') || $('back'); s && s.focus({ preventScroll: true }); if (narrow.matches) { if (s && s.id !== 'back') s.scrollIntoView({ block: 'center' }); return; }
         // On a computer the answers stay at the bottom of the panel. Start at the top, and move on only if they would cover the question.
         $('scroll').scrollTop = 0; fitStep(); const bar = $('out').querySelector('.act'); if (bar && s.getBoundingClientRect().bottom > bar.getBoundingClientRect().top) s.scrollIntoView({ block: 'start' }); };
@@ -797,7 +836,7 @@
           back.length ? el('div', { className: 'chips redo' }, ...back.slice(0, 2).map(([s, f], i) => btn(w.redo + s, f, i ? '' : 'go'))) : '', told && !ends ? box(w.help, told) : el('p', { textContent: t('handt') }), right ? el('p', { className: 'goalt' }, pic('ok', 20), el('span', {}, el('b', { textContent: t('done') + (st.lang === 'zh' ? '：' : ': ') }), right)) : '', el('div', { className: 'chips dc-help' }, btn(QV.T[st.lang].openit, () => openDecide(), back.length ? '' : 'go')), ...recordBox(), f ? answers(f, go) : '', el('div', { className: 'chips' }, btn(t('again'), restart), undo() || ''));
       } else {
         const w = risks(e); if (w) o.append(w);
-        if (f) drawGuide(o, f, go, stepBack); else if (e.info) o.append(...[...whole(e, d), e.id === 'quote' && A().prices ? priceBox() : null, st.past.length ? el('div', { className: 'chips' }, btn(t('guide').back, stepBack, 'text')) : null].filter(Boolean)); else {
+        const qc = e.id === 'quote' && checkOf(); if (f) drawGuide(o, f, go, stepBack); else if (e.info) o.append(...[...(qc ? [quoteCard(qc), el('details', { className: 'all rest' }, el('summary', { textContent: QT.T[st.lang].more }), ...whole(e, d))] : whole(e, d)), e.id === 'quote' && A().prices ? priceBox() : null, st.past.length ? el('div', { className: 'chips' }, btn(t('guide').back, stepBack, 'text')) : null].filter(Boolean)); else {
         const zh = e.zh[2], [first, ...more] = G.cut(d[2][st.step]), kind = G.icon(zh[st.step]), on = st.show;
         const all = el('details', { className: 'all rest', open: st.all, ontoggle: x => { st.all = x.target.open; } }, el('summary', { textContent: t('allst') }), el('ol', {}, ...d[2].map((s, i) => el('li', { className: i === st.step ? 'at' : '' }, el('b', { textContent: i + 1 }), draws(zh[i], e.id), el('span', { textContent: s })))));
         const seq = SEQ.includes(e.id), doing = st.step + 1 < n && seq, goal = kind !== 'call' && L.right(st.cat, seen(st.cat, e.id), li()), goalw = t(seq || HOWTO.includes(e.id) ? 'rightw' : 'done'), to = L.next(st.cat, zh[st.step], e.id, id => KB().some(x => x.id === id)), toE = to && KB().find(x => x.id === to), terms = L.words(st.cat, d[2][st.step] + (st.step ? '' : ' ' + d[1]), li(), mod() && kindOf(mod()));
@@ -893,7 +932,7 @@
     specLine();
     if (!inStep()) st.spot = st.auto ? null : st.part;
     // While steps are shown, the drawing follows the part the current step talks about.
-    const fl = st.view === 'entry' && flow(); st.show = fl ? (at => window.AtlasAim.off(st.id, at, fl.nodes[at]) ? shownAt() : aimOf(fl.nodes[at].part, fl.nodes[at].list === 'jump'))(F.walk(fl, st.trail).at) : st.view === 'entry' ? stepAt(entry(), st.step) : st.view === 'works' ? st.show : null;
+    const fl = st.view === 'entry' && flow(); st.show = fl ? (at => window.AtlasAim.off(st.id, at, fl.nodes[at]) ? shownAt() : aimOf(fl.nodes[at].part, fl.nodes[at].list === 'jump'))(F.walk(fl, st.trail).at) : st.view === 'entry' ? st.id === 'quote' && checkOf() ? 'brake' : stepAt(entry(), st.step) : st.view === 'works' ? st.show : null;
     const opt = id => new Option(no(id) + ' ' + pn(id), id), sys = systems();
     $('part').replaceChildren(new Option(t('pick'), ''), ...(sys ? sys.map(s => { const o = new Option(t('whole')(s[st.lang]), 'sys:' + s.id); o.disabled = inStep(); return el('optgroup', { label: s[st.lang] }, ...(s.parts.length > 1 && scene3 && !failed ? [o] : []), ...s.parts.map(opt)); }) : partsOf(mod()).map(opt)));
     $('part').value = (inStep() ? showing() : st.part) || (alone ? 'sys:' + alone.key : ''); $('solo').hidden = !sys || failed || !scene3; $('solo').disabled = !alone && (inStep() || !st.part); $('solo').textContent = t(alone ? 'soloall' : 'solo'); $('solo').setAttribute('aria-pressed', !!alone);
@@ -911,7 +950,7 @@
   const R = window.AtlasRoute; let going = false;
   function route(first) {
     if (['works', 'decide', 'real', 'web'].includes(st.view)) return;
-    const to = R.make(st.cat, st.model, inStep() ? st.id : null), name = [inStep() && entry()[st.lang][0], mod() ? mod().full : '', 'Repair Atlas'].filter(Boolean).join(' · ');
+    const to = R.make(st.cat, st.model, inStep() ? st.id : null), name = [inStep() && entry()[st.lang][0], carName(), 'Repair Atlas'].filter(Boolean).join(' · ');
     document.title = name; if (to === location.hash) return;
     // A page inside a frame may not be allowed to change its address. It works the same without one.
     try { history[first || going || st.view === 'danger' ? 'replaceState' : 'pushState'](null, '', to); } catch (x) { }
@@ -943,7 +982,7 @@
     const e = inStep() ? entry() : null, f = e && flow(), n = f && st.view === 'entry' ? f.nodes[F.walk(f, st.trail).at] : null, d = e && e[st.lang];
     window.AtlasReport.open({ lang: st.lang, el, clean: s => Q.clean(s, window.AtlasReport.T[st.lang].gone),
       risk: s => { if (M.hurt(M.plain(s))) return hurtBox(s); const r = danger(s); return r && warnBox(r.from, r.kind); },
-      at: { machine: mod() ? mod().full : t('kinds')[st.cat], title: d ? d[0] : '', id: e ? e.id : '', step: !e ? '' : n ? n[st.lang][0] : st.view === 'entry' && !f ? t('stepn')(st.step + 1, d[2].length) : '', q: st.q.trim(), lang: st.lang } });
+      at: { machine: carName() || t('kinds')[st.cat], title: d ? d[0] : '', id: e ? e.id : '', step: !e ? '' : n ? n[st.lang][0] : st.view === 'entry' && !f ? t('stepn')(st.step + 1, d[2].length) : '', q: st.q.trim(), lang: st.lang } });
   }
   $('wrong').onclick = report;
   // The small model reads the question first, when it is here: a moment's wait at most. A danger never waits for it.
