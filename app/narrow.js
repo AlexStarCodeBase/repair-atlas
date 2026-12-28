@@ -47,8 +47,11 @@
     ],
     wash: [
       ['drain', '排不出水，或甩不干', 'It does not drain or spin dry', 'wadrain waring wapipe'],
+      ['leak', '漏水', 'It leaks', 'waleak'],
+      ['fill', '不进水，或进水停不下来', 'It does not fill, or does not stop', 'wafill waover wasupply'],
+      ['door', '门或盖子的问题，开不了机，有代码', 'The door or lid, not starting, or a code', 'wadoor wastart wacode'],
       ['smell', '有味道', 'It smells', 'wasmell'],
-      ['shake', '脱水时晃', 'It shakes in the spin', 'washake waother']
+      ['shake', '脱水时晃', 'It shakes in the spin', 'washake waother warecall']
     ]
   };
   const sorts = Object.fromEntries(Object.entries(KINDS).map(([c, l]) => [c, l.map(([key, zh, en, ids]) => ({ key, zh, en, ids: ids.split(' ') }))]));

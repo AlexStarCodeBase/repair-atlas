@@ -110,7 +110,7 @@
   const NONE = {
     ear: ['Answered by ear', 'noise/stone anoise/autonoise pnoise/autonoise window/winlisten wiperdead/winlisten2 washer/ear mirror/mirrorhear squeak/checkarm windnoise/windspeed hazards/alarmoff airlock/ear wetpuck/valve'],
     sense: ['Felt, tasted or smelled', 'vibration/loosen vibration/shake pull/pulls pull/vbrake thirsty/fumes thirsty/hotwheel leaks/fumes gearbox/gear gearbox/record ataste/tsour acold/autoblack acold/autocup pcold/podwarm'],
-    memory: ['Only the reader knows: what happened or what was done before', 'tpms/spare tpms/nail range/rangedrop leaks/crash drain/shorttrip alllights/jumpred domelight/doorkey assist/crash startstop/battswap hazards/crash glovebox/glovefilter wrongfuel/fuelask lock/gasket trip/breaker sensor/water aweak/beans apucks/pucksout awetpucks/pucksout ppartial/podstate poverflow/podsize ptaste/podrinse'],
+    memory: ['Only the reader knows: what happened or what was done before', 'tpms/spare tpms/nail range/rangedrop leaks/crash drain/shorttrip alllights/jumpred domelight/doorkey assist/crash startstop/battswap hazards/crash glovebox/glovefilter wrongfuel/fuelask lock/gasket trip/breaker sensor/water aweak/beans apucks/pucksout awetpucks/pucksout washake/warecallq ppartial/podstate poverflow/podsize ptaste/podrinse'],
     count: ['A number read off a clock or a code reader', 'fast/shottime taste/shottime codes/codelean codes/codecam'],
     plain: ['It works or it does not, or the reader owns it or not: nothing to compare', 'key/twokeys window/winboth phone/btpair phone/app assist/wait garage/garagebtn wrongfuel/roadside'],
   };
