@@ -1,0 +1,45 @@
+// A repair that did not last, and the amounts around "repair or replace". Run: node tests/shopnote.test.js
+const S = require('../app/shopnote.js'), D = require('../app/decide.js');
+let n = 0, bad = 0; const is = (a, b, m) => { n++; if (JSON.stringify(a) !== JSON.stringify(b)) { bad++; console.log('FAIL', m, 'got', JSON.stringify(a), 'want', JSON.stringify(b)); } };
+const SAY = 'I just paid to fix my AC last week and it is blowing warm air again', ZH = '上周刚花钱修了空调，现在又吹热风了', WORTH = 'Is it worth fixing a 4 year old Bambino if the shop wants $190?', WZH = 'Bambino 用了 4 年，店里要 190 美元，还值得修吗？';
+
+// --- Repaired, and back. Only what the words say; "again" alone does not prove that it ever worked. ---
+const a = q => { const r = S.again(q); return r && [r.warm, r.when, r.back, r.what, r.worked]; };
+for (const [q, want] of [[SAY, [true, 'w1', null, null, null]], [ZH, [true, 'w1', null, null, null]], ['AC recharged 3 weeks ago, worked fine for two weeks, now blowing hot air since yesterday', [true, 'n:3:w', 'd1', 'gas', 'yes']], ['上个月加了氟，凉了两周，昨天又不凉了', [false, 'm1', 'd1', 'gas', 'yes']],
+  ['Shop replaced the compressor last month and the AC is still not cold', [false, 'm1', null, 'comp', 'never']], ['空调换了压缩机还是不凉', [false, null, null, 'comp', 'never']], ['修完空调一直没好，吹热风', [true, null, null, null, 'never']], ['The mechanic fixed the AC two days ago but it is warm again', [true, 'n:2:d', null, null, null]],
+  ['I paid $400 to have the AC fixed. It never got cold.', [false, null, null, null, 'never']], ['空调刚修好又不制冷了', [false, 'just', null, null, null]], ['前天修的空调，今天又吹热风', [true, 'n:2:d', 'd0', null, null]], ['AC was serviced last week. It cooled normally afterward, but now the air is warm again.', [true, 'w1', null, null, 'yes']]]) is(a(q), want, 'read: ' + q);
+for (const q of ['my AC needs to be fixed, it blows warm', 'how much to get AC fixed, blowing warm air', 'I replaced the compressor myself last week and AC is still warm', 'AC blowing warm air', 'AC is not cold', '空调不冷，要不要去修', '空调没修过，吹热风', 'My heater was fixed last week and AC is fine', 'should I have the AC recharged again, it is warm', '自己加了氟，空调还是不凉', '空调修一次多少钱，现在吹热风', 'The brakes were fixed last week and squeal again', '']) is(a(q), null, 'not a repair that came back: ' + q);
+
+// The three answers give three different messages, each saying only what was confirmed, in three languages.
+const d = { ...S.start(S.again(SAY)) }, car = { year: 2015, name: 'Honda CR-V' }, say = (o, l = 'en', air = null, c = car) => S.message(l, { ...d, ...o }, c, air);
+is(say({}), '', 'nothing before the question is answered');
+is(say({ worked: 'yes' }), 'The A/C on my 2015 Honda CR-V was repaired last week. It cooled normally afterward, but now the air is warm again. Could you check whether this is related to the previous work, and confirm any diagnostic fee before proceeding? Is the previous repair under warranty, and what does it cover?', 'came back');
+for (const l of ['en', 'es', 'zh']) {
+  const [y, no, dk] = ['yes', 'never', 'unsure'].map(worked => say({ worked }, l)); is(new Set([y, no, dk]).size, 3, 'three answers, three messages: ' + l);
+  is([y, no, dk].map(s => /cooled normally afterward|enfrió con normalidad, pero|恢复过正常，但/.test(s)), [true, false, false], 'only "yes" says that it worked: ' + l); is([y, no, dk].map(s => /not remember|No recuerdo|记不清/.test(s)), [false, false, true], 'only "I do not remember" says so: ' + l);
+  for (const s of [y, no, dk]) { is(/2015/.test(s) && /Honda CR-V/.test(s), true, 'the car: ' + l); is(/warranty|garantía|保修/.test(s) && /[?？]\s*$|保哪些？$/.test(s), true, 'the warranty is a question: ' + l); is(/free|gratis|免费|your fault|responsib|undefined|null/i.test(s), false, 'no claim on the shop: ' + l); is(/airflow|no air|ventilador al|风量/.test(s), false, 'a check that was not done is not in it: ' + l); }
+  is([['strong', /strong|mucho aire|风很大/], ['weak', /little|poco aire|风很小/], ['none', /no air|no sale aire|没有风/]].map(([k, re]) => re.test(say({ worked: 'yes' }, l, k))), [true, true, true], 'what the airflow check found: ' + l);
+  is(/yesterday|ayer|昨天/.test(say({ worked: 'yes', back: 'd1' }, l)), true, 'when it came back: ' + l); is(/yesterday|ayer|昨天/.test(say({ worked: 'never', back: 'd1' }, l)), false, 'and not when it never worked: ' + l); is(/compressor|compresor|压缩机/.test(say({ worked: 'yes', what: 'comp' }, l)), true, 'what was done: ' + l);
+}
+is(say({ worked: 'yes', when: null }, 'en', null, {}).startsWith('The A/C on my car was repaired. '), true, 'no car, no time'); is(say({ worked: 'yes', when: 'd1', back: 'w1' }).includes('last week'), false, 'it cannot come back before it was repaired'); is(S.picks({ when: 'd1' }, true), ['d0', 'd1'], 'nor be picked so');
+is(S.lines('en', { ...d, worked: 'unsure' }), ['Last repair: last week', 'Worked normally after the repair: I do not remember'], 'the record keeps "do not remember"'); is(S.lines('zh', d), [], 'no answer, no lines');
+
+// --- Amounts: paid, still to pay, a new one. An amount that could be more than one stays open. ---
+const c = q => { const r = S.cost(q); return r && [r.sums.map(x => x.role + ' ' + x.n).join(', '), r.age, r.inc, r.choice]; };
+for (const [q, want] of [[WORTH, ['fix 190', 4, null, true]], [WZH, ['fix 190', 4, null, true]], ['I already paid $35 for the inspection and they want $190 to fix it. A new one is $300. Worth it?', ['paid 35, fix 190, price 300', null, null, true]], ['检测费已经付了 35 美元，维修要 190 美元，新机 300 美元，修还是换？', ['paid 35, fix 190, price 300', null, null, true]],
+  ['Shop wants $190 plus $35 shipping, new one $300', ['fix 190, ship 35, price 300', null, 'apart', false]], ['is it worth fixing for $190 including inspection and return shipping', ['fix 190', null, 'all', true]], ['店里要 190 美元，运费另算，值得修吗', ['fix 190', null, 'apart', true]], ['The shop wants $190 for a new pump, should I repair or buy new?', ['fix 190', null, null, true]],
+  ['$190 or $300?', ['null 190, null 300', null, null, false]], ['修要 $120-150，划算吗', ['null 120, null 150', null, null, true]], ['my 4 year old son broke it, shop wants $190', ['fix 190', null, null, false]], ['I bought it for $500, repair costs $190, worth fixing?', ['paid 500, fix 190', null, null, true]], ['is it worth repairing?', null], ['', null]]) is(c(q), want, 'amounts: ' + q);
+
+const f = { pro: false, done: false, entry: false }, open = q => Object.assign(S.fill(D.blank(), S.cost(q)), { danger: 'no', cover: 'no' }), key = x => D.advise(x, f).key;
+let x = open(WORTH); is([x.cost.send.fix, D.total(x.cost, 'send'), x.bought, S.fill(D.blank(), S.cost(WORTH)).cover], ['190', { sum: 190, missing: ['ship'] }, '', null], 'the quote is filled in, the rest stays unknown, and the age says nothing about the warranty');
+is([D.advise(S.fill(D.blank(), S.cost(WORTH)), f).key, D.advise({ ...x, danger: 'yes' }, f).key, D.advise({ ...x, cover: 'yes' }, f).key, D.advise({ ...x, cover: 'unsure' }, f).key], ['start', 'stop', 'cover', 'find'], 'danger and warranty still come first');
+is([null, 'all', 'apart', 'unsure'].map(inc => { x.cost.send.inc = inc; return key(x); }), ['inc', 'price', 'price', 'price'], 'with $190 alone nothing is recommended'); is(D.advise(x, f).free, true, 'and the free checks are still offered');
+x.cost.fresh.price = '300'; const by = (inc, ship) => { x.cost.send.inc = inc; x.cost.send.ship = ship; const r = D.advise(x, f); return [r.key, r.gap ?? null]; };
+is([by(null, ''), by('all', ''), by('apart', ''), by('apart', '35'), by('unsure', '35'), by('all', '35'), by('apart', '35'), by('apart', '120')], [['inc', null], ['repair', 110], ['ship', null], ['repair', 75], ['ship', null], ['repair', 110], ['repair', 75], ['replace', 10]], 'every change of the answer changes the result');
+x = open('I already paid $35 for the inspection and they want $190 to fix it. A new one is $300. Worth it?'); is([D.total(x.cost, 'send').sum, D.total(x.cost, 'fresh').sum], [190, 300], 'what is already paid is not counted'); x.sums[0].role = 'ship'; S.place(x); is([D.total(x.cost, 'send'), x.cost.send.inc], [{ sum: 225, missing: [] }, 'apart'], 'moved to "still to pay"'); x.sums[0].role = 'paid'; S.place(x); is([D.total(x.cost, 'send'), x.cost.send.inc], [{ sum: 190, missing: ['ship'] }, null], 'and back');
+x = open('$190 or $300?'); is([x.cost.send.fix || '', x.cost.fresh.price || '', x.said], ['', '', false], 'an open amount counts for nothing');
+for (const l of ['en', 'es', 'zh']) { is(/\$190/.test(S.askShop(l, 'Bambino', '$190', 'unsure')) && /Bambino/.test(S.askShop(l, 'Bambino', '$190', 'apart')), true, 'what to ask the shop: ' + l); }
+
+const shape = v => v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, shape(v[k])])) : typeof v; for (const T of [S.T, S.W]) { is(shape(T.en), shape(T.zh), 'same wording keys'); is(/[\u4e00-\u9fff]/.test(JSON.stringify(T.en)), false, 'no Chinese in English'); }
+is(/fetch\(|XMLHttpRequest|sendBeacon|WebSocket/.test(require('fs').readFileSync(require('path').join(__dirname, '../app/shopnote.js'), 'utf8')), false, 'nothing is sent anywhere');
+console.log(n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);

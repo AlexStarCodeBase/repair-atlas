@@ -48,6 +48,8 @@ The action of a step is one short sentence. Lists that belong to it, such as fou
 
 When a check ends without a repair, the page says, in this order: how to stay safe until it is checked, what it may be and the answer that points there (`facts` in `flows.js`: `maybe`, `by`), any step that was left out, who to turn to and what to tell them, and what it is like once it is right. Without a sourced conclusion it says that the place is not clear yet; it never guesses.
 
+A problem that was repaired a short while ago begins with one question before its checks: did it work for a while afterwards (`shopnote.js`)? What the checks then find goes into the note for the shop, and a check that was not done is not mentioned. To add another problem, give `again` its words and `SAY` its sentences in all three languages.
+
 - Give the last answer of a check a conclusion only when a source supports it. `null` takes an earlier conclusion back, unless the step for that cause was left out.
 - "Who to turn to" comes from the answer's own steps (`help` in `steps.js`): the step that begins with "still" and names a workshop, or the sentences that say what to tell them.
 - The record ends with what the technician is asked to confirm. A kept record remembers the place in the check, so the reader can go on after a repair that did not help.
