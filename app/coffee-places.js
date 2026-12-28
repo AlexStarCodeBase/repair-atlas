@@ -19,7 +19,8 @@
     ep3241: { on: [3], tank: 'right', power: 'first', milk: 'L' }, ep2220: { on: [3], tank: 'right', power: 'first', milk: 'L' }, ecam29043: { on: [3], tank: 'right', power: ['last', 5], milk: 'L' },
     ecam35075: { on: [2], tank: 'right', power: 'both', milk: 'L' }, e8: { on: [8], tank: 'left', power: 'topR', milk: 'R' }, magentaplus: { on: [2], tank: 'topL', power: ['maybe', 6], milk: 'L' },
     kmini: { on: [19], tank: 'fixed', power: 'lidR' }, kminiplus: { on: [2], tank: 'back', power: 'lidR' }, kslim: { on: [3], tank: 'back', power: 'lidR' }, kselect: { on: [3], tank: 'left', power: 'stripR' }, kelite: { on: [2], tank: 'left', power: 'lid' },
-    ksupremeplus: { on: [4], tank: 'left', power: 'any' }, vertuoplus: { on: [9], tank: 'back', power: 'head' }, vertuonext: { on: [13], tank: 'back', power: 'head' }, essenzamini: { on: [9], tank: 'back', power: ['two', 10] }
+    ksupremeplus: { on: [4], tank: 'left', power: 'any' }, vertuoplus: { on: [9], tank: 'back', power: 'head' }, kclassic: { on: [0], tank: null, power: null }, kexpress: { on: [0], tank: null, power: null }, ksupreme: { on: [0], tank: null, power: null }, kduo: { on: [0], tank: null, power: null }, kcafe: { on: [0], tank: null, power: null },
+    vertuopop: { on: [6], tank: null, power: 'head' }, citiz: { on: [8], tank: null, power: 'two' }, pixie: { on: [9], tank: null, power: 'two' }, vertuonext: { on: [13], tank: 'back', power: 'head' }, essenzamini: { on: [9], tank: 'back', power: ['two', 10] }
   };
   const WAND = { L: ['在正面左边', 'at the front, on the left'], R: ['在正面右边', 'at the front, on the right'] };
   const WORDS = {

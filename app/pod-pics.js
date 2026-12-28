@@ -14,7 +14,17 @@
   const button = (x, y, n = 1) => Array.from({ length: n }, (_, i) => c(x + i * 24, y, 9, 'act')).join(''), finger = (x, y) => p(`M${x} ${y + 36}V${y}q0-6 5-6t5 6v14l14 4q6 2 4 9l-3 9z`), plugs = (x, y) => r(x, y, 26, 18, 5, 'dark') + p(`M${x + 26} ${y + 5}h9M${x + 26} ${y + 13}h9`) + p(`M${x} ${y + 9}h-16`, 'thick'), run = (x, y, k = 'flow') => p(`M${x - 4} ${y}v18M${x + 4} ${y}v18`, k), wall = (x, y) => r(x, y, 34, 46, 5) + p(`M${x + 12} ${y + 17}v10M${x + 22} ${y + 17}v10`);
   const minutes = s => { const m = /(\d+(?:[–-]\d+)?) ?(秒|分钟|小时)/.exec(s); return m ? m[1] + { 秒: ' s', 分钟: ' min', 小时: ' h' }[m[2]] : ''; };
 
+  // The jug on its plate under the filter drawer, and the milk frother on its base.
+  const jug = (x, y, k = 'cof', lvl = 16) => p(`M${x} ${y}h40q8 18 4 40h-48q-4-22 4-40z`, 'glass') + p(`M${x - 5} ${y + 40 - lvl}h50v${lvl}h-50z`, k) + p(`M${x + 43} ${y + 6}q18 2 14 26`, 'thick'), plate = (x, y, k = 'dark') => r(x, y, 66, 7, 3, k), froth = (x, y, lvl = 22) => r(x, y, 46, 54, 6, 'glass') + (lvl ? wave(x + 3, y + 51 - lvl, 40, lvl, 'milk') : '') + r(x - 6, y + 56, 58, 8, 3, 'dark'), whisk = (x, y) => p(`M${x} ${y}v22`, 'thick') + c(x, y + 28, 8, 'mid');
   Object.assign(D, {
+    podjug: () => r(26, 8, 78, 18, 5, 'mid') + jug(74, 40) + arrow(150, 62, 128, 62) + plate(66, 86) + clock(192, 46, '20 s', 26),
+    podjugfilter: () => r(24, 12, 60, 14, 4, 'mid') + p('M30 30h50l-8 34H38z', 'dark') + arrow(92, 46, 122, 46) + r(150, 6, 34, 10, 3, 'dark') + p('M174 16v8', 'thick') + p('M168 26v14M176 26v14', 'flow') + p('M146 46h50l-8 34h-34z', 'mid') + c(171, 80, 5, 'red'),
+    podjugdose: () => p('M36 26h70l-14 48H50z', 'glass') + p('M44 50h54l-7 24H51z', 'cof') + t(71, 94, '≤ 15', 16, 'v') + arrow(120, 46, 146, 46) + p('M156 40h30q-2 16-15 16t-15-16z', 'cof') + p('M186 42l28-14', 'thick'),
+    podjugwarm: () => jug(48, 22) + plate(40, 68, 'red') + steam(112, 30) + c(156, 74, 9, 'lit') + clock(190, 40, '2 h', 24),
+    podmilk: () => froth(70, 22, 30) + p('M62 40h62M62 58h62', 'redl') + t(152, 45, 'LATTE', 13, 'v') + t(150, 63, 'CAPP', 13, 'v') + p('M20 10l28 8-8 22-28-8z', 'milk') + arrow(44, 30, 66, 18),
+    podwhisk: () => froth(40, 30, 0) + whisk(63, 40) + arrow(63, 4, 63, 30) + froth(148, 30, 0) + whisk(171, 50) + yes(214, 30),
+    podfrothbase: () => froth(44, 20, 20) + arrow(24, 30, 24, 66) + r(134, 60, 66, 22, 5, 'dark') + c(152, 71, 5, 'lit') + c(168, 71, 5, 'lit') + c(184, 71, 5, 'lit') + yes(212, 40),
+    podfrothwash: () => r(40, 6, 34, 10, 3, 'dark') + p('M62 16v8', 'thick') + p('M56 26v12M64 26v12', 'flow') + froth(38, 40, 0) + p('M142 46h60l-6 44h-48z', 'mid') + wave(147, 60, 48, 26) + whisk(172, 34) + clock(214, 26, '', 12),
     podstate: () => [44, 120, 196].map((x, i) => r(x - 22, 12, 44, 26, 5, 'dark') + c(x, 25, 6, i ? 'lit' : 'b') + (i === 2 ? run(x, 40) + cup(x, 72) + bad(x + 24, 60) : cup(x, 72) + (i ? t(x - 4, 60, '?', 15, 'v') : p(`M${x - 8} 50l16 12M${x + 8} 50l-16 12`, 'redl')))).join(''),
     podfill: s => tankBox(120, 22, 40) + p('M22 20h46l-4 40H28z', 'glass') + wave(26, 34, 38, 22) + arrow(76, 32, 112, 24) + drop(98, 48, .8) + drop(110, 62, .8) + (/倒回/.test(s) ? '' : t(194, 42, 'MAX', 12, 'v') + p('M122 38h54', 'redl') + t(200, 84, '+2 oz', 13, 'v')),
     podtank: () => tankBox(36, 6, 14) + arrow(112, 20, 112, 70) + r(30, 86, 72, 14, 3, 'dark') + p('M134 100V30h60v70') + tankBox(136, 20, 12) + yes(212, 46),
@@ -51,7 +61,7 @@
     podbottle: () => p('M62 8h16v12q14 6 14 20v58H48V40q0-14 14-20z', 'glass') + wave(51, 46, 38, 49) + r(62, 4, 16, 8, 2, 'act') + arrow(106, 54, 136, 54) + tankBox(152, 20, 22),
     podclean: () => r(28, 14, 80, 28, 8, 'mid') + run(68, 44) + p('M42 66h54l-6 34H48z') + wave(46, 78, 46, 18) + c(160, 50, 22) + c(160, 50, 9, 'act') + p('M190 34a32 32 0 0 1-8 40M176 78l5-4 5 5', 'go') + bad(214, 24),
     // Only for the plain lists
-    podblink: s => { const n = /亮得久、灭得短/.test(s) ? 1 : /闪两下/.test(s) ? 2 : /闪三下/.test(s) ? 3 : 0, on = i => n ? i < n : true; return [0, 1, 2, 3].map(i => c(44 + i * 34, 44, 12, on(i) && i < (n || 4) ? 'lit' : 'b')).join('') + (n ? p(`M${44 + n * 34} 66v14M${54 + n * 34} 66v14`, 'thick') : arrow(40, 76, 150, 76)) + button(200, 48); },
+    podblink: s => { const n = /亮得久、灭得短|闪一下、停一下/.test(s) ? 1 : /闪两下/.test(s) ? 2 : /闪三下/.test(s) ? 3 : 0, on = i => n ? i < n : true; return [0, 1, 2, 3].map(i => c(44 + i * 34, 44, 12, on(i) && i < (n || 4) ? 'lit' : 'b')).join('') + (n ? p(`M${44 + n * 34} 66v14M${54 + n * 34} 66v14`, 'thick') : arrow(40, 76, 150, 76)) + button(200, 48); },
     podsteady: s => lamp(70, 50, !/灭了/.test(s)) + arrow(100, 50, 132, 50) + (/灭了/.test(s) ? cup(172, 46) + wave(163, 51, 18, 10, 'cof') + yes(212, 74) : pm(150, 12) + yes(224, 74)),
     podbrew: () => pm(26, 12) + run(76, 58, 'oill') + mug(76, 78) + c(176, 50, 28, 'ban') + p('M160 62L194 38', 'thick') + p('M156 70L196 30', 'banl'),
     podall: () => [0, 1, 2, 3, 4, 5].map(i => c(38 + i * 32, 36, 11, 'lit')).join('') + arrow(120, 54, 120, 78) + kcup(150, 72) + arrow(172, 80, 196, 80),
@@ -76,6 +86,10 @@
   const IDS = new Set(['plights', 'pneedle', 'pdescale', 'pclock', 'pnoclock', 'pstore', 'pclean']), LINE = {};
   for (const [key, q] of Object.entries(A.PODS.GUIDED)) { IDS.add(key.split('/')[1]); for (const [, , pic, , head, more, , , o] of q.steps) LINE[(o && o.tag ? o.tag[0] : '') + head + (more || '')] = pic; }
   const RULES = [
+    // K-Duo, K-Café and the machines with two coffee buttons
+    [/^按电源键开机，用 H/, 'podset'], [/^定时：水加到/, 'podjug'], [/^按 AUTO 键/, 'podset'], [/^选杯数，再按|^取消定时/, 'podpress'], [/^这个功能要 AUTO OFF|^想改时间/, 'podhold'], [/^打奶底座的灯/, 'podwhisk'], [/^POD 和 CARAFE|^COFFEE 和|^冲泡键在闪：可以按/, 'podsteady'], [/^CARAFE 键亮红灯/, 'podjugwarm'], [/^AUTO 灯和小时钟/, 'podset'], [/^所有的灯一起闪/, 'call'], [/^杯量键全亮/, 'podsteady'], [/^红色加热灯|^冲泡灯一明一暗/, 'podwarm'], [/^绿色 Auto Off/, 'podpress'],
+    [/^把空的咖啡壶放好|^用 CARAFE 和/, 'podjug'], [/^选 POD 和|^再用 POD 和/, 'podtwelve'], [/^放 30 分钟以上，再把/, 'podsoak'], [/^灯一闪/, 'podpress'], [/^进不了除垢/, 'podclean'], [/^水箱里加/, 'descale'], [/^每次用完：.*咖啡壶/, 'podjug'], [/^经常：取出滤杯/, 'podjugfilter'], [/^每次用：换新鲜/, 'autorefill'], [/^硬水每|^咖啡变慢、变凉，或到了/, 'descale'],
+    [/^取下水箱，(抬起|压下)把手/, 'podtank'], [/^压下把手。排完|^等水停下/, 'askoff'], [/^同时按住两个(键|按键)/, 'podhold'], [/^灯在闪，(还没|只流)|^橙灯闪三下/, 'podblink'], [/^闪一下、停一下/, 'podblink'], [/^连着做了很多杯/, 'podcool'], [/^(不停地一起闪|乱闪，又刚)/, 'podhold'],
     // putting it away
     [/^关机，拔掉插头，取出用过/, 'podout'], [/^倒空水箱/, 'podtank'], [/^直立放在/, 'podupright'], [/^再用时：.*除一次垢/, 'descale'], [/^再用时/, 'podtwelve'], [/^在零度以下/, 'podthaw'], [/^拔掉插头。打开机头/, 'podeject'], [/^合上机头/, 'podlock'], [/^按住按键不放/, 'podplughold'], [/^大约 30 秒后|^排空后它|^排完它会/, 'askoff'], [/^同时按 Espresso/, 'podpress'], [/^取下水箱，抬起/, 'podpot'], [/^同时按住两个键/, 'podhold'], [/^压下把手，倒空/, 'trayout'],
     [/^要用的时候再开机/, 'podon'], [/^(停用 |平时它停用).*自己关机/, 'askoff'], [/^想改成 30 分钟|^不想让它自动关机/, 'podhold'], [/^先把机器连上/, 'podwifi'], [/^打开 Keurig App/, 'podset'], [/^到时间之前/, 'podfill'],
@@ -108,6 +122,8 @@
     ppower: [front(bad(56, 62)), front(light(72, 'lit') + light(60, 'lit') + yes(56, 62)), '灯亮了，机器能启动', 'The light comes on and the machine starts'],
     ptaste: [mug(56, 62) + c(56, 30, 20, 'lit') + p('M47 25v3M65 25v3M46 41q10-9 20 0') + p('M88 26q8 6 0 12t0 12', 'redl'), mug(56, 62) + c(56, 30, 20, 'lit') + p('M47 25v3M65 25v3M46 34q10 10 20 0'), '没有怪味', 'No odd taste'],
     plights: [front(light(72, 'red') + light(60, 'lit') + light(48, 'lit')), front(light(72, 'b') + light(60, 'ok') + light(48, 'ok') + yes(56, 62)), '灯正常，能做咖啡', 'The light is normal and it brews'],
+    pcarafe: [g(12, 8, r(0, 0, 80, 14, 5, 'mid') + g(20, 18, jug(0, 0, 'cof', 8)) + plate(12, 62)) + p('M30 78q-14 8-18 14M92 78q12 6 14 14', 'oill') + bad(104, 40), g(12, 8, r(0, 0, 80, 14, 5, 'mid') + g(20, 18, jug(0, 0, 'cof', 30)) + plate(12, 62, 'red')) + yes(106, 30), '壶装满，不溢出来，做完两小时内是热的', 'The carafe is full, nothing runs over and it stays hot for two hours'],
+    pfroth: [froth(34, 16, 14) + bad(100, 30), froth(34, 16, 26) + [[42, 34], [52, 32], [62, 35], [72, 33]].map(a => c(a[0], a[1], 6, 'w')).join('') + yes(100, 30), '奶是热的，上面有一层细泡', 'The milk is hot with a layer of fine foam on top'],
     pneedle: [r(20, 12, 80, 14, 4, 'mid') + p('M52 26l8 30 8-30z', 'red') + [[54, 34], [64, 38], [58, 46], [70, 30], [48, 40]].map(a => c(a[0], a[1], 3.500, 'cof')).join('') + p('M30 66h60l-6 26H36z', 'dark'), r(20, 12, 80, 14, 4, 'mid') + p('M52 26l8 30 8-30z', 'red') + p('M30 66h60l-6 26H36z', 'dark') + yes(98, 46), '针孔是通的，没有渣', 'The needle holes are clear'],
     pdescale: [g(4, 4, p('M4 20H60V72H4z') + p('M8 60l6-7 7 6 6-8 8 7 7-6 7 6 6-5v18H8z', 'mid')) + bottle(84, 34), g(6, 12, tankBox(0, 0, 16)) + yes(94, 50), '程序走完，清水也冲过了', 'The cycle is finished and rinsed with fresh water'],
     pclock: [r(12, 24, 96, 52, 8, 'dark') + r(20, 32, 80, 36, 4, 'glass') + t(60, 57, '--:--', 20) + bad(102, 26), r(12, 24, 96, 52, 8, 'dark') + r(20, 32, 80, 36, 4, 'glass') + t(60, 57, '7:30', 20) + yes(102, 26), '屏幕显示现在的时间', 'The screen shows the right time'],
@@ -121,7 +137,9 @@
     pod: ['放胶囊的地方。机器在这里刺破胶囊，让热水冲过咖啡。', 'Where the pod or capsule goes. The machine pierces it here and runs hot water through the coffee.'],
     needle: ['很尖的小针，上下各一处。上面的让水进去，下面的让咖啡出来。', 'Small sharp needles above and below the pod. The upper one lets water in, the lower one lets coffee out.'],
     lever: ['打开和合上机器的把手。放好胶囊后，要合到底。', 'Opens and closes the machine. Close it all the way after you put a pod in.'],
-    used: ['接用过的胶囊的盒子，满了要倒。', 'Catches the used capsules. Empty it when it is full.']
+    used: ['接用过的胶囊的盒子，满了要倒。', 'Catches the used capsules. Empty it when it is full.'],
+    carafe: ['煮一壶咖啡用的玻璃壶，放在保温盘上。上面是放滤纸的滤杯。', 'The jug for a whole pot. It stands on the hot plate, under the drawer for the paper filter.'],
+    frother: ['单独的打奶杯，放在机器旁边的底座上，里面有搅拌头。', 'A separate jug for milk with a whisk inside. It stands on a base beside the machine.']
   });
   const small = (d, z, x, y) => g(x, y, d, z);
   L.WORD.push(
@@ -129,6 +147,8 @@
     ['coffee', /刺针/, /needle/i, '刺针', 'Needles', '刺穿胶囊的尖针，胶囊上面和下面各一处。', 'The sharp points that pierce the pod, one above it and one below.', () => small(needle(0, 0) + needle(0, 40, 1) + r(-20, -8, 40, 8, 2, 'mid') + r(-20, 40, 40, 6, 2, 'dark'), .8, 28, 8)],
     ['coffee', /漏斗/, /funnel/i, '漏斗', 'Funnel', '套在胶囊座下面的小零件，咖啡从这里流进杯子。用手一拔就下来。', 'The small part under the pod holder that guides coffee into the mug. It pulls off by hand.', () => small(funnel(0, 0), 1.4, 7, 6)],
     ['coffee', /废胶囊盒/, /capsule container/i, '废胶囊盒', 'Used capsule container', '接用过的胶囊的盒子，可以抽出来倒。', 'The box that catches used capsules. It slides out.', () => p('M8 12h40l-4 28H12z') + small(kcup(0, 0, 'cof'), .7, 28, 18)],
+    ['coffee', /止滴口/, /drip stop/i, '止滴口', 'Drip stop', '滤杯底下的小活门。拿开咖啡壶时，它把咖啡挡住。', 'The small valve under the filter drawer. It holds the coffee back when you take the carafe away.', () => p('M10 8h40l-8 20H18z', 'mid') + c(30, 32, 5, 'red')],
+    ['coffee', /搅拌头/, /whisk/i, '搅拌头', 'Whisk', '打奶杯里会转的小零件，靠磁力带动，可以取出来洗。', 'The small part that turns in the milk. It lifts out for washing.', () => whisk(28, 4)],
     ['coffee', /Lungo/, /\bLungo\b/, 'Lungo 键', 'Lungo button', '大杯键，出约 110 毫升。旁边的 Espresso 键出约 40 毫升。', 'The large cup button, about 3.7 oz. Espresso next to it gives about 1.35 oz.', () => c(16, 26, 9) + c(40, 26, 14, 'act')]
   );
   if (node) module.exports = X;
