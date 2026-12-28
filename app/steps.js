@@ -9,7 +9,7 @@
     ebike: { hinge: /折叠扣|折开|合紧/, battery: /电池|触点/, lock: /钥匙|电池开关|拨到/, port: /充电口/, charger: /充电器|插座|插线板|灯变绿|充满/, sensor: /踏板没力|曲柄|E003/, motor: /电机|E007|HOT/, throttle: /油门|E008/, levers: /刹把|刹车把/, brakes: /刹车|碟片|卡钳/, cables: /快插头|插头/, controller: /控制器|E009/, display: /屏幕|代码|设置/, buttons: /按键|助力/, rear: /后轮|打气|轮胎/, front: /前轮/, chain: /链条|变速/, pedals: /踏板/, seat: /坐垫/, frame: /车架|车店|泡|擦/ },
     vacuum: { guard: /盖板|卡扣/, buttons: /SPOT/, dustbin: /尘盒/, filter: /滤网/, brushes: /主刷|毛发/, bearings: /轴套/, body: /客服|底盖/ },
     dish: { pumpcover: /排水泵盖|排水泵/, strainer: /滤网/, drainhose: /排水管/, disposer: /水槽|疏通剂/, keys: /开关键|按住/, plate: /铭牌|53/, tub: /底部|水珠/, frontdoor: /开门/, racks: /碗篮/ },
-    wash: { pumpfilter: /底部的小盖板|排水泵/, draintube: /的排水管|排水口/, gasket: /橡胶圈/, drawer: /洗衣液盒拉|泡沫/, wkeys: /脱水转速|哪个程序|Delay End/, wfeet: /机脚|四只脚|顶板/, shipbolts: /螺栓/, wdrum: /推一推滚筒|开始晃|有没有积水|把筒清空|空筒|平衡环|筒里看得到/, laundry: /衣服抖散|洗衣服|衣服/, wbody: /滚筒洗衣机|客服|机身/ }
+    wash: { pumpfilter: /底部的小盖板|排水泵/, inlethose: /进水(?!多)|水龙头/, draintube: /的排水管|排水口/, gasket: /橡胶圈/, drawer: /洗衣液盒拉|泡沫/, wkeys: /脱水转速|哪个程序|Delay End/, wfeet: /机脚|四只脚|顶板/, shipbolts: /螺栓/, wdrum: /推一推滚筒|开始晃|有没有积水|把筒清空|空筒|平衡环|筒里看得到/, laundry: /衣服抖散|洗衣服|衣服/, wbody: /滚筒洗衣机|客服|机身|运输用的/ }
   };
   // A car has two filters. A bare "滤芯" means the one this answer is about, never the other.
   const FILTERS = ['airfilter', 'cabin'];

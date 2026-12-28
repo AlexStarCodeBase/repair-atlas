@@ -22,7 +22,7 @@
     'wd.even': link('causes', 'laundry', 'wdrum', '衣服缠在一边、塞得太满或太少，就转不快，甩不干。', 'Laundry on one side, or too much or too little of it, keeps the drum from spinning fast enough.', 'lwue lgtopwet samspin gefman getspin wpspin wpboth'),
     'wd.suds': link('causes', 'drawer', 'wdrum', '洗衣液放多了，泡沫会让排水和脱水变慢。', 'Too much detergent makes foam that slows the draining and the spin.', 'samcodes wpdrain mtman amman wpboth'),
     'wd.kink': link('causes', 'draintube', 'wdrum', '排水管折弯、压扁或堵了，水就排不出去。', 'Water cannot get out through a drain hose that is kinked, flattened or clogged.', 'lgdrain lgtopoe samdrain gefdrain getdrain wpdrain wpboth'),
-    'wd.deep': link('causes', 'draintube', 'wdrum', '管子插得太深或封死，水会倒流回筒里。', 'If the hose goes in too deep or is sealed in, water flows back into the drum.', 'lgremain samspin gefman getodor wpspin wpf9'),
+    'wd.deep': link('causes', 'draintube', 'wdrum', '管子插得太深或封死，水会倒流回筒里。', 'If the hose goes in too deep or is sealed in, water flows back into the drum.', 'lgremain lgtopie samspin gefman getodor wpspin wpf9'),
     'wd.filter': link('causes', 'pumpfilter', 'wdrum', '硬币、发夹和线头堵住滤网，水就排得慢或排不掉。', 'Coins, hairpins and lint in the filter slow the draining or stop it.', 'lgdrain samspin gefilter wpf9 wpboth'),
     'wd.pipe': link('causes', 'draintube', 'wdrum', '家里的排水口堵了，洗衣机的水也排不出去。', 'With a clogged household drain the washer cannot drain either.', 'lgdrain gefdrain getdrain'),
     'wd.calib': link('operates', 'wkeys', 'wdrum', '校准以后，三星洗衣机有时就能重新脱水。', 'After a calibration a Samsung washer can sometimes spin again.', 'samspin'),
@@ -33,13 +33,45 @@
     'ws.tub': link('causes', 'wdrum', 'wdrum', '洗衣液和污垢残留在筒里，时间长了就有味道。', 'Detergent and soil that stay in the drum begin to smell over time.', 'lgodor samodor gefodor getbasket wpodor'),
     'ws.mix': link('operates', 'wdrum', 'wdrum', '漂白水不要和醋混，也不要再加别的清洁剂。', 'Do not mix bleach with vinegar or add another cleaner to it.', 'lgtub wpodor lgtub'),
     'ws.filter': link('causes', 'pumpfilter', 'wdrum', '滤网里积的线头和脏水也会发臭。', 'Lint and dirty water in the filter smell too.', 'lgodor samodor gefodor'),
-    'ws.siphon': link('causes', 'draintube', 'wdrum', '排水管插得太深，脏水会倒流回来，带来臭味。', 'If the drain hose goes in too deep, dirty water flows back and brings the smell.', 'samodor gefodor getodor')
+    'ws.siphon': link('causes', 'draintube', 'wdrum', '排水管插得太深，脏水会倒流回来，带来臭味。', 'If the drain hose goes in too deep, dirty water flows back and brings the smell.', 'samodor gefodor getodor'),
+    // Shaking on the washers of the other makers, and on LG top load washers.
+    'wv.recall': link('signals', 'wlid', 'wdrum', '三星召回过一批上开盖洗衣机，脱水时晃得厉害，顶盖可能脱落。', 'Samsung recalled some top load washers whose top can come off when they shake hard in the spin.', 'cpsc17'),
+    'wv.some': link('signals', 'wdrum', 'wbody', '脱水加速和减速时，有一点抖是正常的。', 'Some vibration while the spin speeds up and slows down is normal.', 'lgtopue lwsam gefshake lwue'),
+    'wv.load': link('causes', 'laundry', 'wdrum', '衣服缠在一边，或只洗一件大的，重量就偏了。', 'Laundry on one side, or a single bulky item, puts the weight there.', 'lgtopue lwsam gefshake lwwhirl wptshake'),
+    'wv.level': link('causes', 'wfeet', 'wbody', '四只脚没有都踩实，脱水时就会晃。', 'A washer that does not stand on all four feet shakes in the spin.', 'lgtopue lwsam gefshake gelevel lwwhirl wptshake'),
+    'wv.push': link('signals', 'wdrum', 'shipbolts', '滚筒推得动，说明螺栓已经拆了。推不动，说明还在。', 'If the drum gives when you push it, the bolts are out. If it does not, they are still in.', 'lwsam gefshake lwshake'),
+    'wv.bolts': link('causes', 'shipbolts', 'wdrum', '运输螺栓没拆，滚筒就动不了，脱水时整台机器跟着抖。', 'With the shipping bolts in, the drum cannot move, and the whole washer shakes in the spin.', 'lwsam gefshake lwwhirl'),
+    'wv.pack': link('causes', 'wbody', 'wdrum', '运输用的长杆没拿掉，机器会又抖又响。', 'If the shipping rod was not removed, the washer vibrates and is noisy.', 'getrod'),
+    'wv.calib': link('operates', 'wkeys', 'wdrum', '三星建议调平以后再校准一次。', 'Samsung suggests a calibration after leveling.', 'lwsam'),
+    // Leaks.
+    'wl.where': link('signals', 'wbody', 'inlethose', '水出现的位置，说明该先查哪里。', 'Where the water shows tells what to check first.', 'lgleak lgfloor lgtopleak gefleak gerear wptback samleak'),
+    'wl.seal': link('causes', 'gasket', 'wdoor', '头发、线头或衣服夹在橡胶圈里，门就封不严。', 'Hair, lint or clothing in the gasket keeps the door from sealing.', 'lgleak samleak gefleak wpfleak'),
+    'wl.tray': link('causes', 'drawer', 'wbody', '洗衣液结块堵住水路，或盒子没推到底，水就从那里漏出来。', 'Residue that blocks the water, or a dispenser that is not closed, lets water out there.', 'lgleak gefleak wpfleak'),
+    'wl.fill': link('causes', 'laundry', 'wbody', '放得太满，或有会浮起来的大件，水就会溅出来。', 'An overfull load, or a large item that floats, makes water splash out.', 'lgtopleak wptleak samleak'),
+    'wl.level': link('causes', 'wfeet', 'wbody', '机器没放平，水会从筒边晃出来。', 'In a washer that is not level, water slops over the edge.', 'lgtopleak getleak samleak wptleak'),
+    'wl.suds': link('causes', 'drawer', 'wbody', '泡沫太多，会从缝里挤出来，变成漏水。', 'Too much foam pushes out and shows up as a leak.', 'lgleak lgtopleak samleak gefleak getleak wpfleak'),
+    'wl.inlet': link('causes', 'inlethose', 'wbody', '进水管的垫圈缺了、裂了，或没拧紧，接口就漏。', 'A supply hose drips where its rubber washer is missing or cracked, or where it is loose.', 'lgtopleak lgleak samleak gefleak gerear wpfback wptback'),
+    'wl.drain': link('causes', 'draintube', 'wbody', '排水管松脱或裂了，排水时就漏。', 'A drain hose that is loose or cracked leaks while the washer drains.', 'lgleak lgtopleak samleak gefleak gerear wpfback wptback'),
+    'wl.cap': link('causes', 'pumpfilter', 'wbody', '滤网或旁边的出水口没关紧，水就从正面底部漏出来。', 'If the filter or the spout beside it is not closed tight, water comes out low in front.', 'lgleak samleak'),
+    'wl.pipe': link('causes', 'draintube', 'wbody', '家里的排水口堵了，水会往回冒，看起来像洗衣机漏水。', 'A clogged household drain sends water back up, and it looks as if the washer leaked.', 'lgleak lgtopleak gefleak gerear wpfback wptback'),
+    // Water that does not come in.
+    'wf.how': link('signals', 'inlethose', 'wdrum', '不进水和停不下来，是两回事。停不下来要先关水。', 'No water and water that does not stop are two different things. For the second, the water has to be turned off first.', 'samfill geover samfill'),
+    'wf.code': link('signals', 'wkeys', 'inlethose', '这个代码说的是没有进够水。', 'This code means that not enough water came in.', 'lgie lgtopie samcodes getfill wplf'),
+    'wf.taps': link('causes', 'inlethose', 'wdrum', '水龙头没开到底，或只接了一根管子，水就进不够。', 'With a faucet only partly open, or one hose missing, too little water comes in.', 'lgie lgtopie samfill getfill wpffill wptfill'),
+    'wf.bend': link('causes', 'inlethose', 'wdrum', '进水管折弯，水就过不去。', 'A kinked supply hose holds the water back.', 'lgie lgtopie samfill wpffill wptfill'),
+    'wf.flow': link('signals', 'inlethose', 'wbody', '管子里的水就很小，问题在水龙头、管子或家里的水压。', 'If the hose itself gives little, the faucet, the hose or the water pressure is at fault.', 'lgie gethow geslow wpffill'),
+    'wf.screen': link('causes', 'inlethose', 'wdrum', '进水口的滤网积了泥沙和铁锈，水就进得慢。', 'Sediment and rust in the inlet screens slow the water down.', 'lgie lgtopie samcodes geslow gescreen wphoses'),
+    'wf.siphon': link('causes', 'draintube', 'wdrum', '排水管插得太深，机器一边进水一边流走。', 'With the drain hose in too deep, the water runs out while the washer fills.', 'lgtopie samfill wplf'),
+    'wf.reset': link('operates', 'wkeys', 'wdrum', '断电 1 分钟，能清掉卡住的状态。', '1 minute without power clears a control that is stuck.', 'samfill getfill')
   });
-  const GOOD = { washake: ['不晃了', 'It is calm now'], wadrain: ['水排掉了，也甩干了', 'It drains and spins now'], wasmell: ['没味道了', 'The smell is gone'] }, NOCHANGE = ['没变化', 'No change'], BAD = { washake: NOCHANGE, wadrain: NOCHANGE, wasmell: NOCHANGE }, SEEN = { washake: ['wdrum', '脱水时它转得最快', 'It turns fastest in the spin'], wadrain: ['wdrum', '水留在这里', 'The water stays in here'], wasmell: ['wdrum', '先闻这里', 'Smell in here first'] };
-  const LESS = { washake: ['less', '好一些，但还晃', 'Better, but it still shakes'], wadrain: ['less', '好一些，但还没好', 'Better, but not right yet'], wasmell: ['less', '淡了，但还有', 'Weaker, but still there'] };
+  const GOOD = { washake: ['不晃了', 'It is calm now'], wadrain: ['水排掉了，也甩干了', 'It drains and spins now'], wasmell: ['没味道了', 'The smell is gone'], waleak: ['不漏了', 'It no longer leaks'], wafill: ['进水正常了', 'It fills normally now'] }, NOCHANGE = ['没变化', 'No change'], BAD = { washake: NOCHANGE, wadrain: NOCHANGE, wasmell: NOCHANGE, waleak: NOCHANGE, wafill: NOCHANGE }, SEEN = { washake: ['wdrum', '脱水时它转得最快', 'It turns fastest in the spin'], wadrain: ['wdrum', '水留在这里', 'The water stays in here'], wasmell: ['wdrum', '先闻这里', 'Smell in here first'], waleak: ['wbody', '先擦干地面再看', 'Dry the floor and look'], wafill: ['inlethose', '水从这里进来', 'The water comes in here'] };
+  const LESS = { washake: ['less', '好一些，但还晃', 'Better, but it still shakes'], wadrain: ['less', '好一些，但还没好', 'Better, but not right yet'], wasmell: ['less', '淡了，但还有', 'Weaker, but still there'], waleak: ['less', '漏得少了，但还漏', 'It leaks less, but still leaks'], wafill: ['less', '快一些，但还是慢', 'Faster, but still slow'] };
   const FOUND = { 'lw.load': ['衣服缠在了一边', 'laundry that sat on one side'], 'lw.level': ['机器没放平', 'a washer that was not level'], 'lw.bolts': ['运输螺栓没拆', 'shipping bolts that were still in'],
     'wd.speed': ['脱水转速选低了', 'a spin speed that was set too low'], 'wd.even': ['衣服没有铺匀，或放得太多、太少', 'a load that was uneven, too big or too small'], 'wd.suds': ['泡沫太多', 'too much foam'], 'wd.kink': ['排水管折弯或压住了', 'a kinked or pinched drain hose'], 'wd.filter': ['排水泵滤网堵了', 'a clogged pump filter'], 'wd.calib': ['机器需要校准', 'a washer that needed calibration'],
-    'ws.seal': ['橡胶圈里积了脏东西', 'dirt in the folds of the gasket'], 'ws.drawer': ['洗衣液盒里结了块', 'residue in the dispenser'], 'ws.tub': ['筒里有残留', 'residue in the drum'], 'ws.filter': ['排水泵滤网脏了', 'a dirty pump filter'], 'ws.siphon': ['排水管插得太深', 'a drain hose that went in too deep'] };
+    'ws.seal': ['橡胶圈里积了脏东西', 'dirt in the folds of the gasket'], 'ws.drawer': ['洗衣液盒里结了块', 'residue in the dispenser'], 'ws.tub': ['筒里有残留', 'residue in the drum'], 'ws.filter': ['排水泵滤网脏了', 'a dirty pump filter'], 'ws.siphon': ['排水管插得太深', 'a drain hose that went in too deep'],
+    'wv.load': ['衣服缠在了一边', 'laundry that sat on one side'], 'wv.level': ['机器没放平', 'a washer that was not level'], 'wv.bolts': ['运输螺栓没拆', 'shipping bolts that were still in'], 'wv.pack': ['运输用的东西没拿走', 'shipping material that was still in place'], 'wv.calib': ['机器需要校准', 'a washer that needed calibration'],
+    'wl.seal': ['橡胶圈里夹了东西', 'something caught in the door gasket'], 'wl.tray': ['洗衣液盒堵了或没推到底', 'a dispenser that was clogged or not closed'], 'wl.fill': ['放得太满，水溅了出来', 'an overfull load that splashed'], 'wl.level': ['机器没放平', 'a washer that was not level'], 'wl.suds': ['泡沫太多', 'too much foam'], 'wl.inlet': ['进水管接口漏水', 'a supply hose that dripped at its joint'], 'wl.drain': ['排水管松了', 'a loose drain hose'], 'wl.cap': ['底部滤网没关紧', 'a pump filter that was not closed tight'],
+    'wf.taps': ['水龙头没开到底，或管子没接好', 'a faucet that was not fully open or a hose that was not connected'], 'wf.bend': ['进水管折弯了', 'a kinked supply hose'], 'wf.screen': ['进水口的滤网脏了', 'dirty inlet screens'], 'wf.siphon': ['排水管插得太深', 'a drain hose that went in too deep'], 'wf.reset': ['控制卡住了，断电后恢复', 'a stuck control that power off cleared'] };
   // Between "calm" and "no change" there is "less". It is kept in the record, and the check goes on.
   // Shaking: a washer that was just installed or moved starts with the bolts, and the feet and the laundry still get their turn afterwards.
   const FLOW = guided => {
@@ -51,8 +83,9 @@
       // A sewer smell starts at the hose, and the drum still gets its turn afterwards.
       if (id === 'wasmell') { n.siphon2 = then(n.siphon, 'tub2'); n.tub2 = then(n.tub, 'hand'); }
       if (id !== 'washake') continue;
-      n.drum2 = { ...n.drum, to: n.drum.to.map(o => o[0] === 'stuck' ? [o[0], o[1], o[2], 'bolts2', o[4]] : [o[0], o[1], o[2], 'level2']) };
-      n.bolts2 = then(n.bolts, 'level2'); n.level2 = then(n.level, 'load2'); n.load2 = then(n.load, 'hand'); n.when.to.find(o => o[0] === 'new')[3] = 'drum2';
+      if (n.drum) { n.drum2 = { ...n.drum, to: n.drum.to.map(o => o[0] === 'stuck' ? [o[0], o[1], o[2], 'bolts2', o[4]] : [o[0], o[1], o[2], 'level2']) }; n.bolts2 = then(n.bolts, 'level2'); }
+      if (n.pack) n.pack2 = then(n.pack, 'level2');
+      n.level2 = then(n.level, 'load2'); n.load2 = then(n.load, n.calib ? 'calib' : 'hand'); n.when.to.find(o => o[0] === 'new')[3] = n.drum ? 'drum2' : n.pack ? 'pack2' : 'level2';
     }
     return all;
   };
