@@ -1,0 +1,33 @@
+name: Laundry guide
+
+# "How do I wash this?" has its own run, so that it neither slows down nor holds up the publishing. The pictures are kept for two weeks.
+on:
+  pull_request:
+    paths: ['app/care*', 'app/app.js', 'app/index.html', 'app/wash-models.js', 'tests/browser/care.js', '.github/workflows/care.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  care:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-audit --no-fund playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: OUT=$PWD/pictures node tests/browser/care.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: care-pictures
+          path: pictures
+          retention-days: 14
+      # Temporary: contact sheets in the log, for a look. Taken out before this is ready.
+      - if: always()
+        run: |
+          sudo apt-get install -y -qq imagemagick >/dev/null 2>&1 || true
+          cd pictures && for s in zh-wool en-towels zh-silk zh-daily en-shell zh-down; do montage "$s"*.jpg -tile 3x -geometry 800x+6+6 -quality 60 "/tmp/$s.jpg"; done; montage *-entry.jpg -tile 2x -geometry 900x+6+6 -quality 60 /tmp/entry.jpg
+          for f in /tmp/zh-*.jpg /tmp/en-*.jpg /tmp/entry.jpg; do echo "PIC $(basename $f)"; base64 -w 4000 $f | sed 's/^/B64 /'; done

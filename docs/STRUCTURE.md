@@ -83,6 +83,18 @@ A reload goes on where the reader was. `app.js` keeps that in the browser tab on
 - `app/recalls.js` lists the US recalls of each car, from NHTSA's public file. `tools/recalls.js` builds it: make and model must match exactly, and each recall is given a topic and our own words in `tools/recall-topics.txt`. A problem shows the recalls that may explain it. Only the VIN tells whether one car is included, so the page never claims it. The page names the day the file was checked. `.github/workflows/recalls.yml` fetches it every Monday and opens a pull request when something changed; if that fails, the old list and its date stay. A new recall nobody has read yet is listed as "new", under no problem.
 - `app/bulletins.js` lists what makers told their repair shops about known faults (service bulletins filed with NHTSA). Written by hand in our own words after reading the PDF: the years and build dates it covers, how to tell, what the shop does and the number to say there. It is no recall and says nothing about who pays, and `tests/bulletins.test.js` refuses words that promise either. A gas-only bulletin is not listed for the hybrid. Leave out bulletins that were withdrawn, that are still looking for the cause, or that need a trim the page does not name.
 
+## How do I wash this?
+
+A page of its own inside the washing machine section, at `#washers/care` or `#washers/care/wool`. It is no check of a fault: the reader picks the clothes, says what the care label allows, how dirty they are and which washer it is, and gets one plan and then one act per screen. At most four presses; the washer is asked once and kept in the browser (`atlas-washer`).
+
+- `app/care-data.js` holds the words: fifteen kinds of clothes, each with cycle, water, spin, detergent and drying, and the page every line rests on. A line without a source is shown as our own advice. Where pages disagree, `note` says so.
+- `app/care.js` works out the next question and the plan. Gasoline comes before everything, then the care label, then the washer's own manual (`never`), then the pages about the clothes. A setting the washer does not offer becomes the next gentler one, never a hotter or faster one. Anything with cooking oil on it, and anything without a label, is never tumbled.
+- `app/care-view.js`, `app/care-pics.js` and `app/care.css` draw it. The rows of buttons stand in the same place on every screen, as in the guided line. `app.js` only opens it, closes it and hands over the language.
+
+The names on the panel come from the washers in `wash-models.js`: a model with `cycles` appears in the question "Which washer do you have?" by itself. `cycles` = `{ src, page, he, never, list }`, where `list` has one entry per kind of cycle (`normal`, `heavy`, `delicate`, `wool`, `perm`, `towels`, `bulky`, `sport`, `sheets`, ...) with `name` as printed on the panel, `temps`, `temp`, `spins`, `spin` and `max` in pounds. `he` is the page that asks for HE detergent, and `never` names kinds of clothes its manual rules out, with the page. Until a model has it, `OWN` in `care-data.js` stands in with the one washer read for this page.
+
+`tests/care.test.js` walks every way through for every washer; `tests/browser/care.js` does it in a real browser at five window sizes.
+
 ## A new section
 
 A section is a new kind of thing, such as the 3D printers. It brings files of its own and changes none of the answers of the older ones. The printers are the example to copy: every file named `printer-…` is theirs alone.

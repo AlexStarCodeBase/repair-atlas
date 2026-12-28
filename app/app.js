@@ -868,6 +868,7 @@
       return;
     }
     if (st.view === 'decide') return drawDecide(o);
+    if (CARE && st.cat === 'wash' && (st.view === 'list' && !st.part || ['choose', 'guess', 'none'].includes(st.view) && CARE.asked(st.q))) o.append(CARE.entry(st.q));
     if (st.view === 'none' && aidBox(st.q)) return o.append(aidBox(st.q));
     if (st.view === 'none') return o.append(el('h2', { textContent: t('none') }), el('p', { textContent: t('nonet') }));
     if (['choose', 'guess'].includes(st.view) && !(st.misfit && st.misfit[6])) { const n = modelNote(); if (n) o.append(n); }
@@ -1026,12 +1027,17 @@
     if (step && !narrow.matches) fitStep();
     const aim = st.cat + showing() + step; if (scene3 && aim !== aimed) { aimed = aim; scene3.focus(showing()); }
     note(); if (!failed && scene3) scene3.sync();
+    if (CARE) CARE.redraw();
     route();
   }
+  // "How do I wash this?" (care.js) is a page of its own over the whole window, opened from the washing machine section, with its own address. It reads the washers and changes nothing here.
+  const CARE = PACKS.wash && window.AtlasCareView || null;
+  if (CARE) CARE.setup({ el, li, lang: () => $('lang').onclick(), report, leave: () => { CARE.close(); if (st.cat !== 'wash') setCat('wash'); else draw(); }, danger: () => { CARE.close(); if (st.cat !== 'wash') setCat('wash'); halt('wash', null); showStop(); } });
   // Every model and every problem has its own address (route.js), so it can be sent to someone and the browser's Back button works.
   // Side pages, such as how it works, keep the address of the answer they were opened from. A warning is never an address of its own.
   const R = window.AtlasRoute; let going = false;
   function route(first) {
+    if (CARE && CARE.on()) return;
     if (['works', 'decide', 'real', 'web'].includes(st.view)) return;
     const to = R.make(st.cat, st.model, inStep() ? st.id : null), name = [inStep() && entry()[st.lang][0], carName(), 'Repair Atlas'].filter(Boolean).join(' · ');
     document.title = name; if (to === location.hash) return;
@@ -1039,6 +1045,7 @@
     try { history[first || going || st.view === 'danger' ? 'replaceState' : 'pushState'](null, '', to); } catch (x) { }
   }
   function visit() {
+    if (CARE && CARE.visit()) return;
     const to = R.read(location.hash, APIS); if (!to || location.hash === R.make(st.cat, st.model, inStep() ? st.id : null)) return;
     going = true;
     try {
@@ -1381,8 +1388,9 @@
     try { st.lang = localStorage.getItem('atlas-language') === 'zh' ? 'zh' : 'en'; const c = localStorage.getItem('atlas-cat'); if (PACKS[c]) st.cat = c; } catch (x) { }
     const to = !(d && d.st) && R.read(location.hash, APIS); if (to) { Object.assign(st, { cat: to.cat, model: to.model }); if (mod()) st.brand = mod().brand; }
     if (d && d.st) { Object.assign(st, d.st); if (!PACKS[st.cat]) st.cat = 'coffee'; if (st.view === 'web') st.view = 'list'; if (!mod()) st.model = st.brand = ''; if (st.view === 'works' && !(st.work && modes().includes(st.work.mode))) st.view = 'list'; if ((st.id && !entry()) || (st.part && !partsOf(mod()).includes(st.part))) Object.assign(st, { id: null, part: null, view: 'list' }); $('q').value = st.q; }
+    const care = CARE && CARE.wants(location.hash) && location.hash; if (care) st.cat = 'wash';
     mount(); later();
-    going = true; draw(); if (to && to.id) openEntry(to.id); going = false; if (scene3 && showing()) scene3.focus(showing());
+    going = true; draw(); if (to && to.id) openEntry(to.id); going = false; if (care) { try { history.replaceState(null, '', care); } catch (x) { } CARE.visit(); } if (scene3 && showing()) scene3.focus(showing());
   }
   // Reloading the page, or coming back to it from a source, goes on where the reader was. This stays in the browser tab and is gone when the tab is closed.
   // Another version of the page, or another address, starts clean.
