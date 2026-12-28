@@ -3,7 +3,7 @@
 (function (root) {
   const C = root.AtlasCare, P = root.AtlasCarePics, D = C && C.D; if (!C || !P || !D) return;   // a file did not arrive: the section goes on without this page
   const T = [{
-    name: '什么衣服怎么洗', stage: ['选衣服', '问几句', '定洗法', '动手洗', '晾干'], steps: '走到哪一步', lang: 'English', out: '回到洗衣机', back: '上一步', wrong: '内容有错？告诉我们', danger: '冒烟、焦味或触电？',
+    name: '什么衣服怎么洗', stage: ['选衣服', '问几句', '定洗法', '动手洗', '晾干'], steps: '走到哪一步', lang: 'English', word: '洗衣服', out: '回到首页', back: '上一步', wrong: '内容有错？告诉我们', danger: '冒烟、焦味或触电？',
     most: n => n > 1 ? `最多还有 ${n} 题` : '最后一题', kind: '这次洗什么？', label: '看水盆图案，洗标让怎么洗？', labelt: '洗标一般缝在领口或侧边。', soil: '这次脏成什么样？', soilt: '有几种就选最严重的那种。', washer: '你用的是哪台洗衣机？', washert: '只问这一次，记在你自己的浏览器里。型号写在机器的铭牌上。', any: '别的洗衣机',
     LABEL: { machine: '可以机洗', hand: '只能手洗', no: '水盆打了叉', none: '没有洗标' }, LCHIP: { machine: '洗标：可以机洗', hand: '洗标：只能手洗', no: '洗标：不可水洗', none: '没有洗标' }, SOIL: { normal: '平常脏', heavy: '很脏，汗味重', oil: '沾了食用油', fuel: '沾了汽油、溶剂' },
     best: '照这样洗', byhand: '用手洗', plan: k => `${k}这样洗`, rows: { cycle: '程序', temp: '水温', spin: '脱水', soap: '洗涤剂', dry: '晾干', rinse: '加漂' }, usual: '用程序自带的', bylabel: '照洗标；没写就选冷水', first: '以衣服上的洗标为准。洗标写得更严，就听洗标的。', start: '开始，一步一步来', change: '换一台洗衣机', why: '为什么这样洗', whyshut: '收起', another: '洗别的衣服', yours: '你这台面板上的名字', common: '常见的叫法，你那台可能不同', none: '你这台没有这一档', handrows: { water: ['水', '凉到微温，不超过 30°C'], soap: '洗涤剂', time: ['泡', ''] },
@@ -11,7 +11,7 @@
     done: '这一桶安排好了', donet: k => `${k}就这样洗。下次再来，洗衣机不用重新选。`, donea: k => `${k}就这样洗。`, src: '依据：', ours: '（我们的建议）', page: n => `第 ${n} 页`, note: '示意图，和实物不完全一样。仅供参考，我们不承担法律责任。', stops: { fuel: ['别放进洗衣机，也别烘', '有起火的危险'], no: ['这件别下水', '洗标不让水洗'], nolabel: ['这件先别洗', '先问清楚'], washer: ['这件别放进你这台洗衣机', '你的洗衣机说明书不让洗'] },
     card: '什么衣服怎么洗', cardt: '选好衣服，给你一套照着做的洗法。', cardk: k => `${k}怎么洗？`, temps: '水温 Temp', spins: '脱水 Spin'
   }, {
-    name: 'How do I wash this?', stage: ['Clothes', 'Check', 'Plan', 'Wash', 'Dry'], steps: 'Where you are', lang: '中文', out: 'Back to washers', back: 'Back', wrong: 'Something wrong here? Tell us', danger: 'Smoke, burning smell, shock?',
+    name: 'How do I wash this?', stage: ['Clothes', 'Check', 'Plan', 'Wash', 'Dry'], steps: 'Where you are', lang: '中文', word: 'Laundry', out: 'Back to the start', back: 'Back', wrong: 'Something wrong here? Tell us', danger: 'Smoke, burning smell, shock?',
     most: n => n > 1 ? `${n} questions left at most` : 'Last question', kind: 'What are you washing?', label: 'Which tub is on the care label?', labelt: 'The label is usually sewn in at the neck or a side seam.', soil: 'How dirty is it?', soilt: 'If more than one fits, pick the worst.', washer: 'Which washer do you have?', washert: 'Asked only once and kept in your own browser. The model is on the washer\'s rating label.', any: 'Another washer',
     LABEL: { machine: 'Machine wash', hand: 'Hand wash', no: 'Crossed out', none: 'No label' }, LCHIP: { machine: 'Label: machine wash', hand: 'Label: hand wash', no: 'Label: do not wash', none: 'No label' }, SOIL: { normal: 'Normal', heavy: 'Very dirty, sweaty', oil: 'Cooking oil on it', fuel: 'Gasoline, solvent' },
     best: 'Wash it like this', byhand: 'By hand', plan: k => k, rows: { cycle: 'Cycle', temp: 'Water', spin: 'Spin', soap: 'Soap', dry: 'Dry', rinse: 'Rinse' }, usual: 'As the cycle sets it', bylabel: 'As the label says, else cold', first: 'The care label on the garment comes first. If it is stricter, follow it.', start: 'Start, one step at a time', change: 'Change washer', why: 'Why like this', whyshut: 'Hide', another: 'Wash something else', yours: 'the name on your panel', common: 'a common name, yours may differ', none: 'your washer has no such setting', handrows: { water: ['Water', 'Cool to lukewarm, 30°C (86°F) at most'], soap: 'Soap', time: ['Soak', ''] },
@@ -103,5 +103,5 @@
 
   // The way in from the washing machine section. q = what the reader typed, which may already name the clothes.
   function entry(q) { const t = T[c.li()], k = C.hear(q), kind = C.kindOf(k), n = c.el('button', { type: 'button', className: 'ca-entry', onclick: () => open(kind ? k : null) }), a = c.el('span', { ariaHidden: 'true' }); a.innerHTML = [kind ? k : 'daily', 'wool', 'denim'].filter((x, i, z) => z.indexOf(x) === i).map(P.clothes).join(''); n.append(a, c.el('span', {}, c.el('b', { textContent: kind ? t.cardk(kind.name[c.li()]) : t.card }), c.el('small', { textContent: t.cardt }))); return n; }
-  root.AtlasCareView = { setup(x) { c = x; }, open, close, visit, redraw, entry, asked: q => !!C.hear(q), on: () => on, wants: h => !!C.read(h), state: () => structuredClone(s) };
+  root.AtlasCareView = { setup(x) { c = x; }, open, close, visit, redraw, entry, word: () => T[c.li()].word, asked: q => !!C.hear(q), on: () => on, wants: h => !!C.read(h), state: () => structuredClone(s) };
 })(self);

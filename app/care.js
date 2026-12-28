@@ -55,8 +55,8 @@
   const HOW = /怎么洗|如何洗|咋洗|怎样洗|能(?:不能)?(?:机洗|水洗|放洗衣机)|用什么(?:程序|水温|模式)|洗.{0,8}(?:用|选)(?:什么|哪个)|\b(?:how (?:do|should|can|to)\b.{0,20}\bwash|can i (?:machine )?wash|(?:what|which) (?:cycle|setting|temperature)|wash(?:ing)? instructions?)\b/i;
   const WORDS = { suit: /西装|西服|\bsuits?\b|blazer/i, shell: /冲锋衣|雨衣|防水|gore.?tex|rain (?:jacket|shell|coat)|waterproof/i, quilt: /被子|棉被|羽绒被|毯子|毛毯|comforter|duvet(?! cover)|quilt|blanket/i, down: /羽绒|down (?:jacket|coat|vest)|puffer/i, wool: /羊毛|羊绒|毛衣|wool|cashmere|sweater/i, silk: /真丝|丝绸|丝巾|\bsilk/i, bras: /文胸|胸罩|内衣(?!裤)|蕾丝|\bbras?\b|lace|lingerie/i, denim: /牛仔|\bjeans?\b|denim/i, sport: /运动|瑜伽|速干|健身|activewear|workout|leggings?|gym clothes|sportswear/i, baby: /宝宝|婴儿|孩子的衣服|\bbab(?:y|ies)\b|infant|onesie/i, towels: /毛巾|浴巾|浴袍|towels?/i, sheets: /床单|被套|枕套|床品|sheets?\b|pillow ?cases?|duvet cover/i, under: /内裤|袜子|underwear|socks?\b|boxers|panties/i, shirts: /衬衫|衬衣|西裤|dress shirts?|slacks|blouse/i, daily: /T ?恤|卫衣|衣服|t-?shirts?|\bshirts?\b|\btees?\b|hoodie|clothes|laundry/i };
   const hear = q => { q = String(q || ''); if (!HOW.test(q)) return null; const id = Object.keys(WORDS).find(k => WORDS[k].test(q)); return id === 'daily' && !/T ?恤|卫衣|shirt|tee|hoodie/i.test(q) ? 'any' : id || null; };
-  // The address: #washers/care, or #washers/care/wool. Nothing else about the answers is put there.
-  const AT = '#washers/care', read = h => { const m = /^#washers\/care(?:\/([a-z]+))?$/.exec(String(h || '')); return m ? kindOf(m[1]) ? m[1] : 'any' : null; }, make = id => AT + (kindOf(id) ? '/' + id : '');
+  // The address: #laundry, or #laundry/wool. Nothing else about the answers is put there.
+  const AT = '#laundry', read = h => { const m = /^#laundry(?:\/([a-z]+))?$/.exec(String(h || '')); return m ? kindOf(m[1]) ? m[1] : 'any' : null; }, make = id => AT + (kindOf(id) ? '/' + id : '');
 
   const api = { D, LABEL, SOIL, kindOf, washers, washerOf, fresh, way, asks, left, settings, plan, hear, read, make };
   if (node) module.exports = api; else root.AtlasCare = api;
