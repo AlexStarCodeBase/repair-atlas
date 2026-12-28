@@ -1,10 +1,10 @@
 // The picture beside the card of the guided line: the site's own 3D drawing of the machine, put together, in plain materials, with only the part in hand coloured.
 // It draws one still per screen and moves the camera between them. Without a graphics card plain3d.js draws the same scene. What to show comes from line-data.js:
-// view = { cam, lit: parts, keys: buttons, off: parts left out, lift: parts lifted out, drop: 1 (handle taken off), prop: things on the tray, pins: names }.
+// view = { cam, lit: parts, keys: buttons, off: parts left out, lift: parts lifted out, low: parts on their way down, drop: 1 (handle taken off), prop: things on the tray, pins: names }.
 (function (root) {
   const TEAL = 0x0e93a8, CAMS = {
     // [where it is seen from, what it looks at, how much room around it]
-    front: [[-.30, .20, 1], null, 1.04], hero: [[-.52, .26, 1], null, 1.04], rear: [[-.75, .55, .62], null, 1.0], back: [[-.8, .5, -.62], null, 1.04],
+    front: [[-.30, .20, 1], null, 1.04], hero: [[-.52, .26, 1], null, 1.04], rear: [[-.75, .55, .62], null, 1.0],
     panel: [[-.06, .02, 1], 'keys', 1], group: [[-.42, .06, 1], ['group', 'porta', 'tray'], 1.12], under: [[-.28, -.42, 1], ['group', 'gasket'], 1.7]
   };
   function mount(host, { THREE, build, inner, reduced }) {
@@ -64,7 +64,7 @@
     // pinsOf(name) = the words of a pin. layer = the element that holds them.
     function show(next, layer, words) {
       view = next || {}; const lit = view.lit || [], keys = view.keys || [], off = view.off || [];
-      for (const p in parts) { parts[p].visible = !off.includes(p); parts[p].position.set(0, 0, 0); } for (const p of view.lift || []) if (parts[p]) parts[p].position.set(0, 13, -3); if (view.drop && parts.porta) parts.porta.position.set(0, -4.6, 5);
+      for (const p in parts) { parts[p].visible = !off.includes(p); parts[p].position.set(0, 0, 0); } for (const p of view.lift || []) if (parts[p]) parts[p].position.set(0, 13, -3); for (const p of view.low || []) if (parts[p]) parts[p].position.set(0, 7, -3); if (view.drop && parts.porta) parts.porta.position.set(0, -4.6, 5);
       for (const m of meshes) { const l = m.material.userData.line; if (!l) continue; const pick = keys.includes(m.userData.key), on = pick || lit.includes(m.userData.part) && !(m.userData.part === 'tank' && m.material.transparent && m.material.opacity > .5); m.material.color.setHex(on ? pick ? 0x37bccd : TEAL : l.c); m.material.emissive.setHex(on ? pick ? 0x1aa6ba : 0x06606e : l.e); m.material.emissiveIntensity = on ? pick ? .7 : .35 : l.ei; }
       props.children.slice().forEach(o => { props.remove(o); o.geometry.dispose(); o.material.dispose(); }); scene.updateMatrixWorld(true); (view.prop || []).forEach(p => PROP[p] && PROP[p]()); scene.updateMatrixWorld(true);
       layer.replaceChildren(); pins = (view.pins || []).map(p => { const at = spot(p), text = at && words(p); if (!text) return null; const wrap = document.createElement('div'), el = document.createElement('span'), dot = document.createElement('i'), line = document.createElement('b'); wrap.className = 'ln-pin'; wrap.hidden = true; el.textContent = text; wrap.append(line, dot, el); layer.append(wrap); return { at, el, dot, line }; }).filter(Boolean);

@@ -27,4 +27,4 @@ jobs:
           retention-days: 14
       # Temporary, for looking at the first pictures: small copies in the log.
       - if: always()
-        run: cd pictures && for f in zh-1280-full-0[1257].jpg zh-1280-full-10.jpg zh-1280-full-1[68].jpg zh-1280-full-23.jpg zh-1280-tank-0[45].jpg en-1280-full-0[27].jpg en-1280-full-23.jpg zh-1440-wipe-0[16].jpg zh-1280-seat-02.jpg zh-1280-coffee-04.jpg; do echo "PIC $f $(base64 -w0 "$f")"; done
+        run: cd pictures && for f in zh-1280-full-08.jpg zh-1280-tank-05.jpg zh-1280-full-26.jpg zh-1440-wipe-06.jpg; do echo "PIC $f $(base64 -w0 "$f")"; done
