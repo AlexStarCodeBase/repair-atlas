@@ -63,6 +63,7 @@ To go back to an earlier version of the site: Actions, "Test and publish site", 
 - `app/named.js`: which model a question names, so the page can offer to switch to it
 - `app/match.js`: finds answers by meaning when the exact words do not match; the reader always picks
 - `app/steps.js`: turns each step into a picture, short lines and the part to light up, without changing the words
+- `app/line.js`, `app/line-data.js`, `app/line-view.js`, `app/line-scene.js`, `app/line.css`: the guided line, one screen at a time from the question to the repair and the try-out (Bambino, no water; computers only). See [docs/STRUCTURE.md](docs/STRUCTURE.md#the-guided-line)
 - `app/care.js`, `app/care-data.js`, `app/care-view.js`, `app/care-pics.js`, `app/care.css`: "How do I wash this?", from the kind of clothes to the cycle, water, spin, detergent and drying. See [docs/STRUCTURE.md](docs/STRUCTURE.md#how-do-i-wash-this)
 - `app/flows.js`: guided checks that ask one question at a time: no water, weak steam, a leaking handle, water underneath, no power and no heat, on all 19 machines with a portafilter. Steps rest on the model's own manual or its maker's help pages first. Where those say nothing, a general source is used and the page marks the step as general
 - `app/brew-flows.js`: three more for the same 19 machines: coffee runs too fast, too slow, or tastes sour or bitter

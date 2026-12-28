@@ -25,9 +25,3 @@ jobs:
           name: care-pictures
           path: pictures
           retention-days: 14
-      # Temporary: contact sheets in the log, for a look. Taken out before this is ready.
-      - if: always()
-        run: |
-          sudo apt-get install -y -qq imagemagick >/dev/null 2>&1 || true
-          cd pictures && for s in zh-wool en-towels zh-silk zh-daily en-shell zh-down; do montage "$s"*.jpg -tile 3x -geometry 800x+6+6 -quality 60 "/tmp/$s.jpg"; done; montage *-entry.jpg -tile 2x -geometry 900x+6+6 -quality 60 /tmp/entry.jpg
-          for f in /tmp/zh-*.jpg /tmp/en-*.jpg /tmp/entry.jpg; do echo "PIC $(basename $f)"; base64 -w 4000 $f | sed 's/^/B64 /'; done
