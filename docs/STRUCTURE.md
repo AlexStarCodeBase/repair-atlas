@@ -6,7 +6,7 @@ Three things are fixed: how a page is laid out, what an answer contains, and wha
 
 | Place | What it answers | Address |
 |---|---|---|
-| Section | What kind of thing is broken? | `#coffee`, `#cars`, `#printers`, `#ebikes`, `#vacuums`, `#dishwashers` |
+| Section | What kind of thing is broken? | `#coffee`, `#cars`, `#printers`, `#ebikes`, `#vacuums`, `#dishwashers`, `#washers` |
 | Model | Which one is it, and what does it look like inside? | `#cars/camry` |
 | Problem | What do I check, in which order? | `#cars/camry/nostart` |
 
@@ -111,7 +111,7 @@ The e-bikes (`ebike-*.js`) show the one thing the printers did not need: a secti
 
 The robot vacuums (`vacuum-*.js`) are the smallest a section can be: one series, one problem, six files. They have no "how it works", because the maker's pages do not say it (`none` in the pack, and a line in `MEANT`), and they add their names to `named.js` from `vacuum-models.js`. After each thing that is cleaned, the same patch of floor is tried again, so a cause is named only once the patch came out clean. The next kinds of household machine can start from here.
 
-The dishwashers (`dish-*.js`) were made from it. After each step the shortest cycle is run again. Coffee parts go into a dishwasher too, so `word` in `sections.js` leaves out a dishwasher that something is put into. A look that finds nothing wrong (less than two cups of water) opens a page that says so, and does not count as a repair.
+The dishwashers (`dish-*.js`) were made from it. After each step the shortest cycle is run again. Coffee parts go into a dishwasher too, so `word` in `sections.js` leaves out a dishwasher that something is put into. A look that finds nothing wrong (less than two cups of water) opens a page that says so, and does not count as a repair. The washing machines (`wash-*.js`) follow the same plan; there the first question after the kind of washer is when it began, since one that was just installed starts with its shipping bolts.
 
 Warranty terms go in `decide.js`. `tools/replay.js` only knows coffee machines and cars. What the maker recalls goes into an answer of its own with its government page, as for the A1.
 
