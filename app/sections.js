@@ -15,7 +15,10 @@
     // A bike has brakes, tires and a throttle too, so while a bike is named, or this section is open, only the words in over mean a car.
     { id: 'ebike', at: 'ebikes', mark: 'pedals', own: true, name: ['电动自行车', 'E-bikes'], cross: ['这像是电动自行车的问题', 'This sounds like an e-bike problem'], near: ['“电动自行车”里也有接近的', 'Close matches in E-bikes'],
       over: { car: /(?<!被)汽车(?!撞)|轿车|卡车|皮卡|越野车|发动机|引擎|变速箱|方向盘|汽油|排气管|\b((?<!by an? )(cars?|trucks?|suv|van)(?! (hit|clipped|cut|door|turned|pulled|behind))|engine|hood|bonnet|dashboard|steering|gasoline)\b/i },
-      word: /电动?(自行|单|助力|踏板助力)车|电自行车|(?<!放|装|带|载|拉|辆)自行车(?!架|托架|支架)|折叠车|\b(e-?bikes?|electric (bikes?|bicycles?)|(?<!(dirt|motor|exercise|stationary) |on an? )bikes?(?! ?(racks?|carriers?|hitch|mounts?|knocked|hit|scraped|scratched|ran))|bicycles?(?! ?(racks?|carriers?|hitch|mounts?))|pedal[- ]assist|lectric|aventon|velotric|radrunner|rad power)\b/i }
+      word: /电动?(自行|单|助力|踏板助力)车|电自行车|(?<!放|装|带|载|拉|辆)自行车(?!架|托架|支架)|折叠车|\b(e-?bikes?|electric (bikes?|bicycles?)|(?<!(dirt|motor|exercise|stationary) |on an? )bikes?(?! ?(racks?|carriers?|hitch|mounts?|knocked|hit|scraped|scratched|ran))|bicycles?(?! ?(racks?|carriers?|hitch|mounts?))|pedal[- ]assist|lectric|aventon|velotric|radrunner|rad power)\b/i },
+    // A bare "vacuum" is left out: cars have vacuum hoses, and people vacuum coffee grounds.
+    { id: 'vacuum', at: 'vacuums', mark: 'dustbin', own: true, name: ['扫地机器人', 'Robot vacuums'], cross: ['这像是扫地机器人的问题', 'This sounds like a robot vacuum problem'], near: ['“扫地机器人”里也有接近的', 'Close matches in Robot vacuums'],
+      word: /扫地(机|机器人)|扫拖|吸尘机器人|\b(roombas?|irobot|robot(ic)? vac(uum)?s?)\b/i }
   ];
   const get = id => LIST.find(s => s.id === id);
   // Does the question name this section? open = the section it was typed in. over = the words that still mean an older section where a newer one shares the rest.
