@@ -23,6 +23,8 @@
     irobot: ['iRobot: limited warranty', 'https://homesupport.irobot.com/articles/en_US/Knowledge/3096'],
     bosch: ['Bosch: SHE53B75UC manual, p. 57', 'https://media3.bosch-home.com/Documents/9001964589_A.pdf'],
     lgwash: ['LG: washing machine warranty', 'https://www.lg.com/us/PDF/warranty/ha/WM/WM_1.pdf'],
+    samwash: ['Samsung: WA55CG7100 manual, p. 67 (copy hosted by P.C. Richard)', 'https://static.pcrichard.com/docs/WA55CG7100AW_Owners-Manual_01.pdf'], gewash: ['GE Appliances: front load washer manual, p. 35 (copy hosted by P.C. Richard)', 'https://static.pcrichard.com/docs/GFW655SSVWW_Owners-Manual_01.pdf'],
+    wpwash: ['Whirlpool: top load washer guide W11099680, p. 16', 'https://www.maytag.com/content/dam/global/documents/201706/useandcareguide-w11099680-reva.pdf'], mtwash: ['Maytag: top load washer guide W10845225, p. 16', 'https://www.maytag.com/content/dam/global/documents/201512/owners-manual-W10845225-RevA.pdf'], amwash: ['Amana: top load washer guide W11578293, p. 18', 'https://www.whirlpool.com/content/dam/global/documents/202301/owners-manual-w11578293-revB.pdf'],
     elegoo: ['Elegoo: Centauri Carbon manual, p. 18', 'https://elegoo-downloads.oss-us-west-1.aliyuncs.com/tutorials/Centauri%20Carbon/Accompanying/Centauri%20Carbon%20User%20Manual-EN-V1.2.pdf'],
     nhtsarecalls: ['NHTSA: recalls', 'https://www.nhtsa.gov/recalls'], cpsc: ['CPSC: recalls', 'https://www.cpsc.gov/Recalls'],
     ftc: ['FTC: auto warranties', 'https://www.ftc.gov/news-events/news/press-releases/2011/01/ftc-offers-tips-making-most-your-auto-warranty'],
@@ -52,7 +54,13 @@
     iRobot: { src: 'irobot', months: 12, call: MAKER, receipt: 1, alter: 1, checked: '2026-12-27', note: ['包括电池，但正常变旧不算。滤网和主刷是消耗品，不保。在未经授权的卖家那里买的，也不保。', 'It includes the battery, but not normal wear. Filters and brushes are consumables and are not covered, and neither is a robot from an unauthorized seller.'] },
     Bosch: { src: 'bosch', months: 12, call: MAKER, receipt: 1, open: 1, from: 1, checked: '2026-12-27', note: ['整机保 365 天，从送到那天算起。装错造成的问题和正常变旧不算。', 'The whole machine is covered for 365 days from delivery. Faults from a wrong installation and normal wear are not covered.'] },
     // LG has two versions of the terms for washers. Both give one year for parts and labor and differ in what they add for single parts.
-    LG: { src: 'lgwash', months: 12, call: MAKER, receipt: 1, alter: 1, checked: '2026-12-27', note: ['零件和人工保 1 年，滚筒电机的零件保 10 年。装错造成的问题，和上门教怎么用、装机，不算在内。', 'Parts and labor are covered for 1 year, and the parts of the drum motor for 10. Faults from a wrong installation, and visits to install it or explain it, are not included.'] }
+    LG: { src: 'lgwash', months: 12, call: MAKER, receipt: 1, alter: 1, checked: '2026-12-27', note: ['零件和人工保 1 年，滚筒电机的零件保 10 年。装错造成的问题，和上门教怎么用、装机，不算在内。', 'Parts and labor are covered for 1 year, and the parts of the drum motor for 10. Faults from a wrong installation, and visits to install it or explain it, are not included.'] },
+    // Read in one manual of each maker. The year for parts and labor is the same in all of them; what single parts get on top differs by model, so the note sends the reader to their own booklet.
+    Samsung: { src: 'samwash', months: 12, call: MAKER, phone: '1-800-726-7864', receipt: 1, alter: 1, checked: '2026-12-28', note: ['零件和人工保 1 年。电机和不锈钢筒只保零件，时间更长，各款不同，看你的说明书。', 'Parts and labor are covered for 1 year. The motor and the steel tub have a longer cover for the part only, which differs by model, so see your manual.'] },
+    GE: { src: 'gewash', months: 12, call: MAKER, phone: '1-833-426-3393', receipt: 1, checked: '2026-12-28', note: ['零件和人工保 1 年。有些型号的电机保 10 年，但只保零件。装错造成的问题不算。', 'Parts and labor are covered for 1 year. On some models the motor is covered for 10, for the part only. Faults from a wrong installation are not included.'] },
+    Whirlpool: { src: 'wpwash', months: 12, call: MAKER, phone: '1-800-253-1301', receipt: 1, open: 1, checked: '2026-12-28', note: ['零件和人工保 1 年，只算家里自用。装错造成的问题不算。', 'Parts and labor are covered for 1 year, for use at home only. Faults from a wrong installation are not included.'] },
+    Maytag: { src: 'mtwash', months: 12, call: MAKER, phone: '1-800-688-9900', receipt: 1, alter: 1, checked: '2026-12-28', note: ['零件和人工保 1 年。第 2 到 10 年，只保驱动电机和筒壁的零件，不含人工。', 'Parts and labor are covered for 1 year. In years 2 to 10 only the drive motor and the basket walls are covered, for the part and not the labor.'] },
+    Amana: { src: 'amwash', months: 12, call: MAKER, phone: '1-800-843-0304', receipt: 1, alter: 1, checked: '2026-12-28', note: ['零件和人工保 1 年，只算家里自用。装错造成的问题不算。', 'Parts and labor are covered for 1 year, for use at home only. Faults from a wrong installation are not included.'] }
   };
   const MODEL = {
     xp3: { src: 'lectric3' },
@@ -114,8 +122,8 @@
   // A street address, read with its capitals, so "5 miles down the road" is not one.
   const ADDRESS = /\b\d{1,5} (?:[NSEW]\.? )?(?:[A-Z][\w']+ ){1,3}(?:St|Street|Ave|Avenue|Rd|Road|Blvd|Boulevard|Dr|Ln|Lane|Ct|Court|Pl|Place)\b\.?|(?:[\u4e00-\u9fff]{1,8}(?:路|街|道|巷|弄|小区|花园))\s?\d+\s?(?:号|弄|栋|幢|室)(?:\s?\d+\s?(?:号|楼|单元|室|栋))*/g;
   const PRIVATE = /(?:\b(?:serial(?: ?(?:number|no\.?))?|s\/n|sn|vin|licen[cs]e plate|plate (?:number|no\.?))|序列号|机身号|机身编号|出厂编号|车牌号?|车架号)\s*(?:is|是|为|[:：#])?\s*(?=[\u4e00-\u9fff]?[A-Z0-9-]*\d)[\u4e00-\u9fff]?[A-Z0-9][A-Z0-9-]{3,}|[\w.+-]+@[\w-]+\.[\w.]+|\+?\(?\d[\d ().-]{7,}\d|\b(?=[A-Z0-9-]*\d)(?=[A-Z0-9-]*[A-Z])[A-Z0-9][A-Z0-9-]{8,}[A-Z0-9]\b/gi;
-  // A date stays, and so does the model number of a Bosch dishwasher or an LG washer: it is as long as a serial number, but it is what a service needs first.
-  const secret = s => !/^\d{4}[-./ ]\d{1,2}[-./ ]\d{1,2}$|^S[GHP][A-Z]\d\d[A-Z]{1,2}\d{1,2}[A-Z]{1,2}$|^W[KM][A-Z]{0,3}\d{3,4}[A-Z]{2,3}$/i.test(s.trim());
+  // A date stays, and so does the model number of a Bosch dishwasher or a washing machine: it is as long as a serial number, but it is what a service needs first.
+  const secret = s => !/^\d{4}[-./ ]\d{1,2}[-./ ]\d{1,2}$|^S[GHP][A-Z]\d\d[A-Z]{1,2}\d{1,2}[A-Z]{1,2}$|^W[KM][A-Z]{0,3}\d{3,4}[A-Z]{2,3}$|^W[AF]\d\d[A-Z]{1,2}\d{4}[A-Z]{1,3}$|^[GP][FT]W\d{3}[A-Z\d]{4,6}$|^[WMN][TFHV]W\d{4}[A-Z]{1,3}\d?$/i.test(s.trim());
   const personal = s => [...String(s).match(ADDRESS) || [], ...(String(s).match(PRIVATE) || []).filter(secret)], clean = (s, w) => String(s).replace(ADDRESS, w).replace(PRIVATE, m => secret(m) ? w : m);
 
   const api = { CHECKED, S, BRAND, MODEL, FIELDS, warrantyOf, covered, amount, total, blank, shut, advise, personal, clean };
