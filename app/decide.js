@@ -22,6 +22,8 @@
     lectric3: ['Lectric: XP 3.0 manual, p. 61', 'https://cdn.shopify.com/s/files/1/0229/0735/5214/files/3.0-Manual-Hydraulic-v1.5.pdf?v=1762459148'], aventon: ['Aventon: warranty', 'https://www.aventon.com/pages/warranty'],
     irobot: ['iRobot: limited warranty', 'https://homesupport.irobot.com/articles/en_US/Knowledge/3096'],
     bosch: ['Bosch: SHE53B75UC manual, p. 57', 'https://media3.bosch-home.com/Documents/9001964589_A.pdf'],
+    dwwarwh: ['Whirlpool: dishwasher user guide, p. 8', 'https://www.whirlpool.com/content/dam/global/documents/201707/UserGuide-W10901523-RevA(ECO).pdf'], dwwarka: ['KitchenAid: major appliance warranty', 'https://www.whirlpool.com/content/dam/global/documents/201609/warranty-W10896670-W.pdf'], dwwarge: ['GE Appliances: dishwasher manual, p. 24', 'https://images.salsify.com/image/upload/s--is-cXSHS--/da518f9c79ea9964e31d77b9507d3da12a3db05f.pdf'],
+    dwwarsa: ['Samsung: warranty summary', 'https://image-us.samsung.com/SamsungUS/samsungbusiness/pdfs/Samsung_Warranty_Summary.pdf'], dwwarlg: ['LG: dishwasher warranty', 'https://www.lg.com/us/PDF/warranty/ha/LG_Dishwasher_Warranty_22.pdf'],
     lgwash: ['LG: washing machine warranty', 'https://www.lg.com/us/PDF/warranty/ha/WM/WM_1.pdf'],
     samwash: ['Samsung: WA55CG7100 manual, p. 67 (copy hosted by P.C. Richard)', 'https://static.pcrichard.com/docs/WA55CG7100AW_Owners-Manual_01.pdf'], gewash: ['GE Appliances: front load washer manual, p. 35 (copy hosted by P.C. Richard)', 'https://static.pcrichard.com/docs/GFW655SSVWW_Owners-Manual_01.pdf'],
     wpwash: ['Whirlpool: top load washer guide W11099680, p. 16', 'https://www.maytag.com/content/dam/global/documents/201706/useandcareguide-w11099680-reva.pdf'], mtwash: ['Maytag: top load washer guide W10845225, p. 16', 'https://www.maytag.com/content/dam/global/documents/201512/owners-manual-W10845225-RevA.pdf'], amwash: ['Amana: top load washer guide W11578293, p. 18', 'https://www.whirlpool.com/content/dam/global/documents/202301/owners-manual-w11578293-revB.pdf'],
@@ -63,6 +65,12 @@
     Amana: { src: 'amwash', months: 12, call: MAKER, phone: '1-800-843-0304', receipt: 1, alter: 1, checked: '2026-12-28', note: ['零件和人工保 1 年，只算家里自用。装错造成的问题不算。', 'Parts and labor are covered for 1 year, for use at home only. Faults from a wrong installation are not included.'] }
   };
   const MODEL = {
+    // A maker of both dishwashers and washers has its washer terms in BRAND, so its dishwashers bring their own here, with nothing left over from the washers.
+    whirldw: { src: 'dwwarwh', months: 12, phone: undefined, receipt: 1, open: 1, alter: undefined, checked: '2026-12-28', note: undefined }, samsungdw: { src: 'dwwarsa', months: 12, phone: undefined, receipt: undefined, open: undefined, alter: undefined, checked: '2026-12-28', note: undefined },
+    // The part of its manual for the US names no length, so none is claimed.
+    gedw: { src: 'dwwarge', months: null, phone: undefined, receipt: undefined, open: undefined, alter: undefined, checked: '2026-12-28', note: undefined },
+    kadw: { src: 'dwwarka', phone: '1-800-422-1230', receipt: 1, open: 1, checked: '2026-12-28', note: ['从买的那天算起保 1 年。外观的毛病要在 30 天内说。', 'One year from the day you bought it. Report faults in its looks within 30 days.'] },
+    lgdw: { src: 'dwwarlg', checked: '2026-12-28', note: ['零件和人工保 1 年。主控板、碗篮和内胆的零件保 2 年，直驱电机的零件保 10 年，这两样的人工要自己付。', 'Parts and labor are covered for 1 year. Parts of the control board, racks and tub are covered for 2 years and the direct drive motor for 10, but you pay the labor for those.'] },
     xp3: { src: 'lectric3' },
     ec260: { src: 'dl260', more: [12, '在厂家网站登记过，会再多 1 年。', 'Registering it with the maker adds 1 year.'] },
     kes6551: { src: 'ka6551', months: 24, from: 1 },
@@ -122,8 +130,8 @@
   // A street address, read with its capitals, so "5 miles down the road" is not one.
   const ADDRESS = /\b\d{1,5} (?:[NSEW]\.? )?(?:[A-Z][\w']+ ){1,3}(?:St|Street|Ave|Avenue|Rd|Road|Blvd|Boulevard|Dr|Ln|Lane|Ct|Court|Pl|Place)\b\.?|(?:[\u4e00-\u9fff]{1,8}(?:路|街|道|巷|弄|小区|花园))\s?\d+\s?(?:号|弄|栋|幢|室)(?:\s?\d+\s?(?:号|楼|单元|室|栋))*/g;
   const PRIVATE = /(?:\b(?:serial(?: ?(?:number|no\.?))?|s\/n|sn|vin|licen[cs]e plate|plate (?:number|no\.?))|序列号|机身号|机身编号|出厂编号|车牌号?|车架号)\s*(?:is|是|为|[:：#])?\s*(?=[\u4e00-\u9fff]?[A-Z0-9-]*\d)[\u4e00-\u9fff]?[A-Z0-9][A-Z0-9-]{3,}|[\w.+-]+@[\w-]+\.[\w.]+|\+?\(?\d[\d ().-]{7,}\d|\b(?=[A-Z0-9-]*\d)(?=[A-Z0-9-]*[A-Z])[A-Z0-9][A-Z0-9-]{8,}[A-Z0-9]\b/gi;
-  // A date stays, and so does the model number of a Bosch dishwasher or a washing machine: it is as long as a serial number, but it is what a service needs first.
-  const secret = s => !/^\d{4}[-./ ]\d{1,2}[-./ ]\d{1,2}$|^S[GHP][A-Z]\d\d[A-Z]{1,2}\d{1,2}[A-Z]{1,2}$|^W[KM][A-Z]{0,3}\d{3,4}[A-Z]{2,3}$|^W[AF]\d\d[A-Z]{1,2}\d{4}[A-Z]{1,3}$|^[GP][FT]W\d{3}[A-Z\d]{4,6}$|^[WMN][TFHV]W\d{4}[A-Z]{1,3}\d?$/i.test(s.trim());
+  // A date stays, and so does the model number of a dishwasher or a washing machine: it is as long as a serial number, but it is what a service needs first.
+  const secret = s => !/^\d{4}[-./ ]\d{1,2}[-./ ]\d{1,2}$|^S[GHP][A-Z]\d\d[A-Z]{1,2}\d{1,2}[A-Z]{1,2}$|^W[KM][A-Z]{0,3}\d{3,4}[A-Z]{2,3}$|^W[AF]\d\d[A-Z]{1,2}\d{4}[A-Z]{1,3}$|^[GP][FT]W\d{3}[A-Z\d]{4,6}$|^[WMN][TFHV]W\d{4}[A-Z]{1,3}\d?$|^(?:WD[FPT]|KD[A-Z]{2}|[GP]D[FPT])\d{3}[A-Z]{3,6}\d?$|^DW[89]0[A-Z]{1,2}\d{4}[A-Z]{1,3}$|^LD[A-Z]{1,3}\d{4}[A-Z]{1,3}$/i.test(s.trim());
   const personal = s => [...String(s).match(ADDRESS) || [], ...(String(s).match(PRIVATE) || []).filter(secret)], clean = (s, w) => String(s).replace(ADDRESS, w).replace(PRIVATE, m => secret(m) ? w : m);
 
   const api = { CHECKED, S, BRAND, MODEL, FIELDS, warrantyOf, covered, amount, total, blank, shut, advise, personal, clean };
