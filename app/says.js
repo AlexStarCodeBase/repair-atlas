@@ -372,6 +372,30 @@
       wapipe: '一排水地上的管子就往外冒|厨房水槽也跟着返水|water shoots out of the pipe in the wall|the drain in the wall overflows when it empties|the laundry sink backs up',
       waother: '我的不是 LG，也是一脱水就跳|是和烘干机叠在一起的|惠而浦的一脱水就跳|三星的也一样晃|mine is not an lg and it shakes too|it is a one piece tower|the dryer sits on top of it|what if i have another brand',
       washake: '屏幕上显示 UE|一甩干整个阳台都在震|洗到最后像要飞起来|自己从墙边挪出来了|楼下邻居说像在打桩|每次甩干都咣咣响|搬家以后甩起来特别凶|新买的一脱水就跳舞|衣服拧成一团然后机器乱晃|脱着脱着就停下来重新加水|屏幕跳 UE|it dances across the laundry room|sounds like a helicopter at the end|the whole floor trembles when it spins|it crept out from the wall|bangs against the cabinet on the last part|got a new one and it goes crazy in the spin|started after we moved house|one heavy blanket and it goes nuts|it stops spinning and says ue|the machine hops around|clothes end up in one lump and it thuds'
+    },
+    dryer: {
+      '-': '烘干机多少钱|哪个牌子的烘干机好|烘干纸要不要用|衣服烘完缩水了|毛衣能烘吗|which dryer should i buy|do i need dryer sheets|can i put wool in it|my shirt shrank|how much power does it use',
+      drheat: '转是转，就是没热气|摸着里面冰凉|衣服拿出来是冷的|一直在吹凉风|昨天还热今天就不热了|跳过一次闸以后就不热了|燃气的点不着|it tumbles but there is no warmth|clothes come out cold|the air inside is cold|it was hot yesterday and cool today|since the breaker tripped it only blows cool|the burner never lights',
+      drslow: '烘了两个小时还没干|一篮要烘三遍|毛巾怎么烘都是潮的|牛仔裤腰那里总是湿的|越来越慢了|以前一小时现在要两小时|屏幕上是 d80|Check Vent 一直亮|it takes three rounds to dry towels|jeans are still wet at the waist|used to take an hour and now it takes two|everything comes out clammy|the check vent light stays on|it runs all evening',
+      drstart: '按了开始没动静|一点反应都没有|整个面板是黑的|灯亮着就是不转|按哪个键都不理我|停电以后开不了|好像被锁住了|nothing happens when i press start|the panel is black|lights come on but the drum sits still|none of the buttons do anything|it went dead after the power cut|a little padlock is lit',
+      drshort: '十分钟就停了衣服还是湿的|还剩四十分钟突然变成五分钟|自动程序老是提前结束|它以为衣服已经干了|转一会儿自己就关了|it quits after ten minutes and everything is wet|the timer skips from forty minutes to five|the automatic cycle always ends too soon|it thinks the clothes are dry already|it turns itself off halfway through',
+      drnoise: '转起来咚咚咚像敲鼓|吱吱叫得邻居都听见|里面有东西叮叮当当|像铁皮在刮|开头几分钟特别响|it sounds like a drum|it squeaks so loud the neighbors hear it|something clinks around inside|metal scraping sound|there is a loud thud on every turn',
+      drsmell: '烘出来的衣服有怪味|有一股机油味|闻着像臭袜子|新买的有塑料味|排气管里像死了老鼠|clothes come out smelling funny|it has an oily smell|it smells like wet socks|it is brand new and has an odd smell|like something died in the vent',
+      drcode: '屏幕上跳出几个字母|一直在哔哔响|显示 tE1 是什么意思|出来个 F1 E1|上面写着 HC|it shows some letters and numbers|it keeps beeping|what does te1 mean|there is a pf on the screen|says f1 e1',
+      drvent: '后面的管子多久清一次|管子里全是毛絮怎么弄|管子可以接多长|用铝箔软管行不行|外墙那个口怎么清|how often do i clean the hose behind it|the pipe is full of lint|can i use the foil hose|how far can the pipe run|birds nest in the outside cover',
+      drother: '我的后面没有管子|水盒里有水的那种|洗衣机上面叠着的一体机|mine has no hose at the back|the one with a water tank|the washer and dryer are one piece'
+    },
+    fridge: {
+      '-': '冰箱多少钱|哪个牌子的冰箱好|冰箱怎么摆东西|鸡蛋能放几天|冰箱贴哪里买|which refrigerator should i buy|how do i organize my shelves|how long do eggs keep|can i put hot soup in it|how much power does a refrigerator use',
+      rfwarm: '牛奶摸着是温的|冰淇淋都软了|里面跟室温差不多|上面不凉下面还行|调到最低也没用|昨天搬了家以后就不凉了|菜放两天就馊了|the milk feels lukewarm|ice cream is soft|the top part is room temperature and the bottom is fine|turning it down does nothing|it quit chilling last night|everything inside is going bad',
+      rfice: '冰盒一直是空的|三天了一块冰都没有|冰块变得特别小|以前满满一盒现在只有几块|装好以后就没出过冰|the bucket stays empty|three days and not a single cube|cubes come out tiny|it used to fill up and now only a handful|it has never made any since we installed it',
+      rfwater: '按了杯子里没东西|水像细线一样|换了芯以后就不来水了|门上那个接水的坏了|水流越来越小|i push the glass and nothing comes|just a thin trickle|it stopped after i changed the filter|the thing in the door is dead|it takes a minute to fill a glass',
+      rfleak: '早上起来厨房地上湿了一片|蔬菜盒下面积了一层水|拉出来看到后面在滴|门边一直有水流下来|每天都要擦一次地|woke up to a wet kitchen floor|there is a pool below the crisper|something drips behind it|water runs down the front|i mop under it every day',
+      rfnoise: '半夜突然轰的一下|像有人在敲墙|一直嗡个不停|后面咕嘟咕嘟像水开了|开门就不叫了关上又叫|it hums all night|sounds like someone knocking|like water boiling at the back|it goes quiet when i open the door|a loud crack in the middle of the night',
+      rffrost: '后壁上厚厚一层白的|抽屉被冰粘住了|冷冻袋上全是雪|顶上一直滴水珠|门边都是湿的|a thick white layer on the back|the drawer is stuck in ice|bags are covered in snow|drops hang from the ceiling|the edges of the door are wet',
+      rfcold: '生菜都成冰了|鸡蛋裂开了硬邦邦的|饮料拿出来是冰沙|葡萄冻得像石头|my lettuce turned to ice|eggs cracked and went solid|soda comes out as slush|grapes are hard as rocks',
+      rfcode: '屏幕上跳出几个字母|显示 Er FF|出来个 21E 是什么|一直闪 PO|上面写着 dE|数字不见了变成字母|the screen shows letters instead of the temperature|says er ff|what does 21e mean|po keeps blinking|there is a pf on the panel',
+      rfother: '宿舍里那个小的|放红酒的柜子|停电一天了里面的还能吃吗|我的是不是被召回了|柜子里嵌着的那种|the little one in my dorm|my wine cabinet|the power was out all day is the food ok|was mine recalled|the kind built into the cabinets'
     }
   };
   if (typeof module !== 'undefined') module.exports = SAYS; else root.AtlasSays = SAYS;
