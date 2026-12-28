@@ -197,3 +197,46 @@ D|El pedal no regresa, $900 discos y pastillas delanteros
 D|Me dicen que el líquido de frenos se está saliendo, $900 discos y pastillas delanteros
 N|Mi carro no hace ruido, ¿por qué cambiar pastillas delanteras por $400?
 N|En este caso, ¿es justo pagar $700 por pastillas delanteras?
+S|El taller pide $300 por una batería nueva. La batería está hinchada y muy caliente
+S|La batería gotea ácido, me cobran $280 por cambiarla
+S|Me piden $300 por cambiar la batería, huele a huevo podrido
+S|Sale humo de las rejillas, el taller quiere $1200 por cambiar el compresor del aire
+S|El aire huele a quemado, presupuesto de $900 por el compresor
+S|El taller pide $300 por la batería y el carro no frena
+D|Cambiar la batería cuesta $300, el auto se apaga en marcha
+D|Me piden $300 por la batería y el volante se pone duro
+D|Presupuesto de $900 por el aire acondicionado, me mareo cuando lo prendo
+D|$300 por la batería. Cuando me detengo el pedal se va
+N|El taller me cobra $450 por cambiar la batería de mi Honda CR-V 2015. Arranca bien.
+N|Me piden 320 dólares por una batería nueva, el carro tarda en arrancar
+N|La luz de la batería está encendida y el taller quiere $420 por una batería nueva
+N|La batería se descarga si el auto está parado dos días, me piden $300 por cambiarla
+N|Le tengo que pasar corriente cada mañana, cotización $250 batería nueva
+N|El taller probó la batería: 320 de 600 CCA. Cobra $280 por una Interstate Grupo 35 AGM
+N|No me dieron el informe de la prueba. $300 por una batería
+N|El concesionario pide $6,800 por la batería híbrida de mi Camry Hybrid 2012
+N|Me cotizaron $1,450 por cambiar el compresor del aire acondicionado, ¿qué debo preguntar?
+N|El aire no enfría y el taller quiere $1,200 por el compresor
+N|Enfría cuando manejo pero no cuando estoy parado. $950 por arreglar el aire acondicionado
+N|El aire acondicionado todavía enfría pero el concesionario pide $1200 por cambiar el compresor
+N|Sale poco aire por las rejillas, dicen que necesito un compresor nuevo por $1300
+N|$350 por recargar el gas del aire, sale aire caliente
+N|El taller cobra $600 por reparar una fuga de refrigerante
+N|Presupuesto del aire: compresor $700, mano de obra $500, refrigerante $250, total $1,450
+N|No revisaron si hay fugas ni explicaron por qué, piden $1600 por cambiar el compresor
+N|El clutch del compresor no engancha, no encontraron fugas, presupuesto $1100
+N|Mi Corolla 2016 no prende por las mañanas y me quieren vender una batería de $260
+N|AutoZone me probó la batería gratis y salió bien, pero el taller insiste en cambiarla por $310
+N|Batería $210, instalación $45, reciclaje $18, me lo presupuestó el taller
+N|El dealer dice que la batería está mala y cobra $389 instalada, Toyota RAV4 2019
+N|Me piden $190 por una batería nueva pero no me dicen la marca
+N|El aire del carro no sale frío, el mecánico dice que es el compresor y cobra $1,100
+N|¿$1,500 por compresor nuevo, condensador y mano de obra es mucho? Nissan Rogue 2018
+N|Me quieren cobrar $280 por cargar gas al aire acondicionado sin buscar la fuga
+N|Encontraron una fuga en el condensador y piden $750 por cambiarlo
+N|El taller dice que hay que reparar el aire acondicionado, $900, y no me explica qué piezas
+D|$300 por una batería, a veces el tablero se vuelve loco y pierde fuerza
+D|Me piden $1200 por el compresor y sale un vapor dulce por las rejillas
+D|La batería echa vapor, el taller pide $300 por otra
+D|$280 por la batería, chisporrotea cuando la conecto
+D|Cotización $900 por el aire, el auto no frena igual con el aire prendido
