@@ -66,7 +66,7 @@ const HOT = ['xhot', 'hot', 'warm', 'cold', 'tap'], FAST = ['xhigh', 'high', 'me
 for (const { id: who, kind, full, cycles: c } of D.PANELS) {
   ok(D.modelOf(kind) && full && D.S[c.src] && SITE.test(D.S[c.src][1]) && c.page && /^\d{4}-\d\d-\d\d$/.test(c.checked) && c.list.normal, who, 'its kind, its guide, page and day'); ok(N.find(full.replace(/^\S+( Queen)? /, '')).some(x => x.id === kind), who, 'its number leads to its kind', full);
   for (const [k, x] of Object.entries(c.list)) ok(x.name && x.temps.length && x.temps.every(t => HOT.includes(t)) && x.spins.length && x.spins.every(t => FAST.includes(t)) && (!x.temp || x.temps.includes(x.temp)) && x.spins.includes(x.spin), who, k, 'its settings');
-  for (const [what, [k, page]] of Object.entries(c.put || {})) ok(c.list[k] && page > 0 && !(c.never || {})[what], who, what, 'the cycle its manual names'); ok(Object.keys(c.say || {}).every(k => HOT.concat(FAST).includes(k)) && (!c.note || c.note[0] && c.note[1]), who, 'its own words');
+  for (const [what, [k, page]] of Object.entries(c.put || {})) ok(c.list[k] && page > 0 && !(c.never || {})[what], who, what, 'the cycle its manual names'); ok(Object.keys(c.say || {}).every(k => HOT.concat(FAST).includes(k)) && (!c.note || c.note[0] && c.note[1]), who, 'its own words'); ok(!/^Level \d/.test((c.say || {}).warm || '') || /洗标/.test(c.note[0]) && /care label/.test(c.note[1]) && c.note[2] > 0 && (c.note[3] === 'samcyc' || /说明书/.test(c.note[0])), who, 'levels without a name: the page says whose words they are');
 }
 
 // --- the search, on sentences that it was not taught, and on questions it has no answer for

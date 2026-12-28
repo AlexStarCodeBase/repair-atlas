@@ -539,7 +539,7 @@ const GROUPS = {
     for (const [q, re] of [['the battery is swollen', /Do not open the battery/], ['my roomba is on fire', /911/]]) { await at('vacuums'); await find(g, q); t.ok(await stops(g) && re.test(await text(g)), 'danger: ' + q, (await text(g)).slice(0, 200)); }
     await at('vacuums'); await find(g, 'my roomba s9 leaves debris'); t.ok(/Roomba/.test(await text(g)) && (await state(g)).model === '', 'another series is not taken for this one', (await text(g)).slice(0, 200));
     await at('vacuums/roborocks7/rvdebris'); for (const [b, re] of [['some is left', /rinse the dustbin with clean water/], ['No change', /open the brush cover/], ['No change', /dry for 24 hours/]]) { await say(b); t.ok(re.test(await text(g)), 'Roborock, after "' + b + '"', (await text(g)).slice(0, 300)); }
-    for (const [c, re] of [['roombai/rvcharge', /hold CLEAN for 20 seconds/], ['sharkai/rvcode', /only DOCK flashes red/i], ['eufy11s/rvcode', /4 beeps/]]) { await at('vacuums/' + c); t.ok(re.test(await text(g)), c, (await text(g)).slice(0, 300)); }
+    for (const [c, step, re] of [['roombai/rvcharge', 6, /hold CLEAN for 20 seconds/], ['sharkai/rvcode', 2, /only DOCK flashes red/i], ['eufy11s/rvcode', 4, /4 beeps/]]) { await at('vacuums/' + c); await g.locator('#rail button').nth(step - 1).click(); t.ok(re.test(await text(g)), c, (await text(g)).slice(0, 300)); }
     await at('cars'); await find(g, 'there is a vacuum leak'); t.ok((await state(g)).cat === 'car' && !/robot vacuum/i.test(await g.innerText('#out')), 'a vacuum hose is about the car'); await close(t, g, 'vacuum');
   },
   // The dishwashers: one check for water at the bottom, with the shortest cycle again after each step, and the same problem at another maker.
