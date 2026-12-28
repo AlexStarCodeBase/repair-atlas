@@ -25,7 +25,7 @@ for (const m of [null, ...D.MODELS]) for (const e of D.kbFor(m ? m.id : '')) {
   // Never a step: the cabinet, the springs, the dampers, the motor. No odds.
   ok(!/(?<!不要)拆开机身|弹簧|减震|电机|电路板|\b(springs?|dampers?|shock absorbers?|motor|circuit board)\b/i.test(zh + en) && !/\d ?%|多半|通常是|\b(probably|most likely|usually the)\b/i.test(zh + en), who, 'what is not for a reader, or odds');
   ok(!e.own === !(m && ['washake', 'wadrain', 'wasmell', 'waleak', 'wafill', 'wadoor', 'wastart', 'wacode'].includes(e.id)), who, 'only the checks of a chosen kind are marked as its own');
-  if (m) { const w = T.faults(D, m.id, e.id); if (f) ok(!w.length, who, w.join(' ')); }
+  if (m && f) { const w = T.faults(D, m.id, e.id); ok(!w.length, who, w.join(' ')); }
   if (e.id === 'waother') { ok(!f && /只适用于/.test(zh) === (!m || m.brand === 'LG' && !D.WASH.V[m.fam].top) && !/扳手|逆时针/.test(zh) && /不要自己挪/.test(zh), who, 'takes nothing apart and moves no tower'); continue; }
   if (['waring', 'wapipe', 'waover', 'wasupply', 'warecall', 'wacode'].includes(e.id)) { ok(!f && (!e.own || e.id === 'wacode'), who, 'says what was found, and marks no maker'); continue; }
   const walk = (k, trail, seen) => f.nodes[k] ? f.nodes[k].to.forEach(o => { ok(!trail.some(([a]) => a === k), who, 'goes in a circle', k); walk(o[3], [...trail, [k, o[0]]], seen); }) : seen(k, trail), named = (k, trail) => k.startsWith('goto:') || [0, 1].forEach(l => { const x = F.facts(f, trail, l); ok(k === 'solved' || trail.some(([, b]) => ['stuck', 'back', 'weak'].includes(b)) || !x.maybe, who, 'a cause nobody has shown', JSON.stringify(trail), x.maybe); });
