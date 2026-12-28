@@ -39,7 +39,10 @@
     n.coffee = { kind: 'do', part: 'porta', pic: 'coarser', why: ['noflow.coffee'], zh: ['研磨调粗一点，少放粉，再做一杯。', '先用清洁工具上的针通开粉碗小孔。'], en: ['Grind a little coarser, use less coffee and make another cup.', 'First clear the basket holes with the pin on the cleaning tool.'],
       to: [['yes', '出咖啡了', 'Coffee flows now', 'solved'], ['no', '还是不出', 'Still nothing', last, null]] };
     if (o.hot) n.hot = { kind: 'ask', part: o.hot[0], pic: 'knob', why: ['noflow.split'], zh: o.hot[1], en: o.hot[2],
-      to: [[...YES, o.wipe === 0 ? 'clean' : 'wipe', ['冲煮头这一侧的水路堵了', 'a blockage on the group head side']], [...NO, 'clean', ['水泵或共用的水路有问题', 'the pump or the shared water path']], [...DUNNO, 'clean']] };
+      to: [[...YES, o.wipe === 0 ? 'clean' : 'wipe', ['冲煮头这一侧的水路堵了', 'a blockage on the group head side']], [...NO, o.prime ? 'prime' : 'clean', ['水泵或共用的水路有问题', 'the pump or the shared water path']], [...DUNNO, o.prime ? 'prime' : 'clean']] };
+    // No water on either side: the maker's general page draws water in before it thinks of descaling. prime = the button for one cycle.
+    if (o.prime) n.prime = { kind: 'do', part: 'group', pic: 'flush', why: ['noflow.repeat'], zh: [`不装手柄，按${o.prime[0]}冲一次，等它自己停。来回做几次，直到水稳稳流出来。`, '下面放一个大杯子，水很烫。水箱要一直有水。'], en: [`With the portafilter off, press ${o.prime[1]} and let it stop by itself. Do this a few times, until water flows steadily.`, 'Put a large cup underneath. The water is very hot. Keep water in the tank.'],
+      to: [[...WORKS, 'solved'], [...STILL, 'clean']] };
     if (o.wipe !== 0) n.wipe = { kind: 'do', part: 'gasket', pic: 'groupwipe', why: ['noflow.screen'], zh: [`放凉后用湿布擦净冲煮头和分水网，再${o.run[0]}。`, '不要自己拆分水网。'], en: [`Let it cool, wipe the group head and shower screen with a damp cloth, then ${o.run[1]}.`, 'Do not take the shower screen out.'],
       to: [[...WORKS, 'solved'], [...STILL, last]] };
     if (o.screen && n.wipe) Object.assign(n.wipe, { list: 'screen', zh: [n.wipe.zh[0], '还是脏，下面有拆下来洗的步骤。'], en: [n.wipe.en[0], 'Still dirty? The steps for taking the screen out are below.'] });
@@ -268,7 +271,7 @@
     'ec9155/gasketleak': [['arte', 'dlarteleak'], rim(['seat'])], 'ec9155/under': [['arte', 'dlarteleak'], leak(['often', 'anytank'], ['seat'], null, 0, DRYCORD)],
     'kes6403/gasketleak': ['kes6403', rim(THREE)], 'kes6403/under': ['kes6403', leak(['often', 'anytank'], THREE)],
     'kes6551/gasketleak': ['kes6551', rim(['fine', 'dose', 'seat'])], 'kes6551/under': ['kes6551', leak(['own', 'tank'], ['fine', 'dose', 'seat'])],
-    'bes450/noflow': ['BES450', noflow({ run: cup, flash: 1, scale: ['清洁除垢程序', 'clean and descale cycle'], hot: ['wand', ['按“热水”键，蒸汽棒出热水吗？', '蒸汽棒对着接水盘或杯子，小心烫伤。'], ['Press HOT WATER. Does hot water come out of the steam wand?', 'Point the wand into the drip tray or a cup and mind the heat.']] })],
+    'bes450/noflow': ['BES450', noflow({ run: cup, flash: 1, prime: ['“双杯”键', '2 CUP'], scale: ['清洁除垢程序', 'clean and descale cycle'], hot: ['wand', ['按“热水”键，蒸汽棒出热水吗？', '蒸汽棒对着接水盘或杯子，小心烫伤。'], ['Press HOT WATER. Does hot water come out of the steam wand?', 'Point the wand into the drip tray or a cup and mind the heat.']] })],
     'bes500/noflow': ['BES500', noflow({ run: cup, scale: cycle })],
     'bes870/noflow': ['BES870', noflow({ run: cup, scale: cycle, screen: 1, warm: ['等电源键的灯不再闪', 'Wait until the POWER light stops flashing'], hot: outlet('knob', '把蒸汽旋钮转到热水', 'Turn the steam dial to hot water') })],
     'bes878/noflow': ['BES878', noflow({ run: cup, scale: cycle, hot: outlet('knob', '把蒸汽旋钮转到热水', 'Turn the steam dial to hot water') })],

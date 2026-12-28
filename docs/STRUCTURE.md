@@ -83,6 +83,16 @@ A reload goes on where the reader was. `app.js` keeps that in the browser tab on
 - `app/recalls.js` lists the US recalls of each car, from NHTSA's public file. `tools/recalls.js` builds it: make and model must match exactly, and each recall is given a topic and our own words in `tools/recall-topics.txt`. A problem shows the recalls that may explain it. Only the VIN tells whether one car is included, so the page never claims it. The page names the day the file was checked. `.github/workflows/recalls.yml` fetches it every Monday and opens a pull request when something changed; if that fails, the old list and its date stay. A new recall nobody has read yet is listed as "new", under no problem.
 - `app/bulletins.js` lists what makers told their repair shops about known faults (service bulletins filed with NHTSA). Written by hand in our own words after reading the PDF: the years and build dates it covers, how to tell, what the shop does and the number to say there. It is no recall and says nothing about who pays, and `tests/bulletins.test.js` refuses words that promise either. A gas-only bulletin is not listed for the hybrid. Leave out bulletins that were withdrawn, that are still looking for the cause, or that need a trim the page does not name.
 
+## The guided line
+
+One problem on one machine can be led from the first question to "fixed": Tell, Check, Decide, Do, Try. It is there for the Breville Bambino (BES450) with no water, on a window wider than 980 px. Everything else keeps the ordinary page, and `?line=off` shows the ordinary page here too.
+
+- `app/line-data.js` holds what the line says, one entry per `section/model/problem`. A check from `flows.js` gets a shorter question, a job gets its plan, its steps, what each step should look like, what to do when it does not, and one sentence for the message to the maker in English, Spanish and Chinese.
+- `app/line.js` works out the screen from the trail of answers. It never decides an answer: the way through is the one in `flows.js`, so a flow without an entry still works and an entry cannot lead anywhere the flow does not.
+- `app/line-view.js` draws the card. Its rows of buttons have fixed heights and places on every screen: yes left, no right, lesser choices under them, back at the lower left. Drawings stand above the buttons and never move them. `app/line-scene.js` draws the picture, `app/line.css` is the layout.
+
+The ordinary page is drawn underneath as before, and the line presses its answers. That keeps one record, one danger rule and one set of sources. To add a machine or a problem, add an entry to `line-data.js`; `tests/line.test.js` walks every way through it and fails if a node has no words, a step has no source or a way does not end.
+
 ## A new section
 
 A section is a new kind of thing, such as the 3D printers. It brings files of its own and changes none of the answers of the older ones. The printers are the example to copy: every file named `printer-…` is theirs alone.
