@@ -36,6 +36,7 @@
     [/^先看电池外面：有没有鼓/, '电池外面鼓、裂、湿、发黑或有怪味', 'Battery swollen, cracked, wet, blackened or smelly'], [/^屏幕上现在是什么样/, '屏幕上的样子', 'What the display shows'], [/^找一块空地，慢慢试两次/, '分别试过踏板和油门', 'Pedaling and the throttle, tried one at a time'], [/^两头都插好以后，充电器/, '两头插好后，充电器的灯', 'Light on the charger, both ends plugged in'],
     [/^是怎么变短的/, '里程变短的方式', 'How the range got shorter'], [/^推着车走，捏刹车/, '推着车捏刹车，停得住、刹把有空隙', 'Stops when walked with the brakes on, with a gap left at the lever'], [/^用力捏到底，刹把/, '用力捏到底，刹把碰到车把', 'Lever touches the handlebar when squeezed hard'], [/^先停到路边。断电的时候/, '断电时的屏幕', 'The display when the power cut out'],
     [/^屏幕上是哪个代码/, '屏幕上的代码', 'Code on the display'], [/^刹车是哪一种？看接/, '刹车的种类，看接在刹把上的', 'Kind of brakes, by what comes out of the lever'], [/^是 2022 年 11 月到 2023/, '2022 年 11 月到 2023 年 5 月买的，没换过刹车卡钳', 'Bought from November 2022 to May 2023, calipers never replaced'], [/^代码前面的字母/, '代码前面的字母', 'Letter in front of the code'], [/^E 后面是哪个数字/, 'E 后面的数字', 'Number after the E'], [/^W 后面是哪个数字/, 'W 后面的数字', 'Number after the W'],
+    [/^让机器停下，从充电座上拿开/, '主刷盖板有两个黄色卡扣，里面有毛刷', 'Two yellow tabs on the brush guard, bristle brush inside'], [/^把它正着放在有碎屑的地方/, '按 SPOT 扫过后，同一处还有碎屑', 'Debris still on the same patch after a SPOT run'],
     [/^主要是哪一种|^最像哪一种|^是哪一种声音|^是哪一种/, '最像的情况', 'Closest match']
   ];
   // The question as the name of what was looked at. Without a line of its own: its last question, without the steps before it.
