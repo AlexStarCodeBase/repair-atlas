@@ -117,7 +117,7 @@ A section adds supplies of its own in its own file, without touching the shared 
   id: { name: ['中文', 'English'], say: ['中文', 'English'], find: 'english words', not: [], mind: [], src: ['key'], fit: true, on: { dryer: /lint brush/i } } } });
 ```
 
-`fit` adds the model on the page to the description and the search. `on` names the section (its id in `sections.js`) and a pattern: the supply is offered at every step there whose English words match. Ids are used once in the whole site; `not`, `mind`, `src`, `fit` and `on` may be left out. `tests/buy.test.js` checks the shared list and which supply each plan of the laundry guide asks for.
+`fit` adds the model on the page to the description and the search. `spec` is a pattern (with `g`) for the one figure the step itself gives, such as `54 mm`; it is added too, and nothing is added when the step gives two. `on` names the section (its id in `sections.js`) and a pattern: the supply is offered at every step there whose English words match. Ids are used once in the whole site; `not`, `mind`, `src`, `fit` and `on` may be left out. `tests/buy.test.js` checks the shared list and which supply each plan of the laundry guide asks for.
 
 ## A new section
 

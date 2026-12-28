@@ -7,7 +7,11 @@ const seen = new Set(); for (const p of B.packs()) for (const [id, x] of Object.
   ok(x.say[1].split(/\s+/).length <= 30 && x.name[1].length <= 20 && x.name[0].length <= 9, id, 'is short enough'); ok(x.find && !CJK.test(x.find), id, 'has English words to search for'); ok((x.src || []).every(k => p.S[k] && /^https:/.test(p.S[k][1])), id, 'names sources that exist');
 }
 ok(/^https:\/\/www\.google\.com\/search\?q=wool/.test(B.link(B.find('wool'))) && B.text(B.find('wool'), 1) === B.find('wool').say[1], 'what is copied and searched');
-ok(B.text({ say: ['刷子。', 'A brush.'], fit: true }, 1, 'LG WM4370H') === 'A brush. To fit: LG WM4370H.' && /q=brush%20LG%20WM4370H$/.test(B.link({ find: 'brush', fit: true }, 'LG WM4370H')), 'the model is added to what has to fit');
+ok(B.text({ say: ['刷子。', 'A brush.'], fit: true }, 1, { model: 'LG WM4370H' }) === 'A brush. To fit: LG WM4370H.' && /q=brush%20LG%20WM4370H$/.test(B.link({ find: 'brush', fit: true }, { model: 'LG WM4370H' })), 'the model is added to what has to fit');
+
+// Repair steps: the supply a step names, and nothing where a step only talks about it
+for (const [cat, words, want] of [['coffee', 'Fit a new gasket, then make another cup.', 'gasket'], ['coffee', 'Pour descaler into the tank, add water to MAX and switch on.', 'descaler'], ['coffee', 'If you suspect scale, contact La Marzocco service rather than adding descaler.', ''], ['coffee', 'Lock away descaler and cleaning tablets, and never leave any standing in a cup.', ''], ['coffee', 'The manual says not to brush the shower screen.', ''], ['dish', 'Fill up the rinse aid.', 'rinseaid'], ['dish', 'See whether rinse aid was spilled.', ''], ['wash', 'Fill up the rinse aid.', ''], ['ebike', 'If it goes down again soon, the tube has a hole and needs a patch or replacing.', 'biketube']]) ok(B.named(cat, words).join() === want, 'what a step asks for:', words, B.named(cat, words));
+ok(B.text(B.find('torque'), 1, { words: 'to 25–30 Nm with a torque wrench' }).endsWith(' Spec: 25–30 Nm.') && !/Spec/.test(B.text(B.find('torque'), 1, { words: '35 Nm in front, 40 Nm behind' })), 'one figure is added, two are not');
 
 // Every plan of the laundry guide
 for (const k of C.D.KINDS) for (const label of C.LABEL) for (const [soil, stain] of C.SOIL.flatMap(x => x === 'stain' ? C.D.STAINS.map(y => ['stain', y.id]) : [[x, null]])) {
