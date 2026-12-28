@@ -37,7 +37,7 @@ const SIZES = [[1280, 720], [1440, 900], [1024, 700], [1280, 650], [1920, 1080]]
     try {
       await g.waitForSelector('.ca-card .ca-h'); for (const way of list) {
         await g.evaluate(() => { localStorage.removeItem('atlas-washer'); AtlasCareView.close(); AtlasCareView.open(); }); let x = await look(g, tag + ' ' + way[0]); ok(x.kind === 'kind', tag + ' starts with the clothes', x.kind);
-        for (const a of way) { const at = [tag, way.slice(0, 4).join('/'), 'at', a].join(' '); if (a === '*' && x.kind === 'done') break; if (!await press(g, a, at)) break; x = await look(g, at); }
+        for (const a of way) { const at = [tag, way.slice(0, 4).join('/'), 'at', a].join(' '); if (a === '*' && x.kind === 'done' || x.kind === 'stop') break; if (!await press(g, a, at)) break; x = await look(g, at); }
         ok(way.length < 7 || x.kind === 'done' || x.kind === 'stop', tag + ' ' + way.join('/') + ' reaches its end', x.kind);
       } ok(!g.errs.length, tag + ' has no page error', g.errs);
     } catch (e) { ok(false, tag, e.message); } await g.context().close();

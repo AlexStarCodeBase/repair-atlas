@@ -48,7 +48,7 @@
     top.replaceChildren(btn('Repair Atlas', () => c.leave(), 'ca-mark'), el('span', { className: 'ca-model', textContent: t.name }), el('ol', { className: 'ca-way', ariaLabel: t.steps }, ...t.stage.map((x, i) => { const n = el('li', { className: i === now ? 'on' : i < now ? 'was' : '', textContent: x }); if (i === now) n.setAttribute('aria-current', 'step'); return n; })), btn(t.danger, () => c.danger(), 'ca-danger'), btn(t.lang, () => c.lang(), 'ca-lang'));
 
     let body = [], one = [], sub = [], left = past.length || s.kind ? btn(t.back, back, 'ca-back') : null, right = null, bars = null, view = ['pick', {}];
-    const kk = x => el('p', { className: 'ca-k', textContent: x }), head = x => el('h2', { className: 'ca-h', tabIndex: -1, textContent: x }), tip = x => el('p', { className: 'ca-tip', textContent: x });
+    const kk = x => el('p', { className: 'ca-k', textContent: x }), head = x => el('h2', { className: 'ca-h', tabIndex: -1 }, ...(zh ? x.split(/(?<=[，。；])/).map(y => el('span', { textContent: y })) : [x])), tip = x => el('p', { className: 'ca-tip', textContent: x });
     // Looking at an answer shows it on the stage; pressing it gives it.
     const peek = (b, scene, args) => { const f = () => { hot = [scene, args]; paint(hot); }, g = () => { hot = null; paint(view); }; b.onmouseenter = b.onfocus = f; b.onmouseleave = b.onblur = g; return b; };
     const choose = (key, v) => () => move(() => { s[key] = v; if (key === 'washer') keep(v); });
