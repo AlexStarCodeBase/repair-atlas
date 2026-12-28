@@ -5,7 +5,7 @@
   const node = typeof module !== 'undefined', M = node ? require('./match.js') : root.AtlasMatch, N = node ? require('./named.js') : root.AtlasNamed, K = node ? require('./decide.js') : root.AtlasDecide, J = node ? require('./cars-quote.js') : root.AtlasCarsQuote;
 
   // --- the job ---
-  const PADS = /\b(brake )?pads?\b|刹车片|刹车皮|煞车皮|来令片|制动片|前片(?=[和跟与加连带、+\/ ]*前?[盘碟])/i, ROTORS = /\b(rotors?|dis[ck]s?)\b|(刹车|煞车|制动)(盘|碟)|碟盘|碟片|片(和|跟|与|加|连|带|、|\+|\/| )*(刹车|前)?(盘|碟)/i, BRAKES = /\bbrakes?\b|刹车|煞车|制动/i;
+  const PADS = /\b(brake )?pads?\b|刹车片|刹车皮|煞车皮|来令片|制动片|前片(?=[和跟与加连带、+\/ ]*前?[盘碟])|(?<=(?<!方向|离合|仪表|[底光键硬托压转罗])[盘碟](?:和|跟|与|加|连|带|、|\+|\/| )*)[前后]?片(?![子刻段区])/i, ROTORS = /\b(rotors?|dis[ck]s?)\b|(刹车|煞车|制动)(盘|碟)|碟盘|碟片|片(和|跟|与|加|连|带|、|\+|\/| )*(刹车|前)?(盘|碟)|(?<!方向|离合|仪表|[底光键硬托压转罗])[盘碟](?:和|跟|与|加|连|带|、|\+|\/| )*[前后]?片(?![子刻段区])/i, BRAKES = /\bbrakes?\b|刹车|煞车|制动/i;
   const FRONT = /\bfronts?\b|前(轮|面|边|轴|桥|刹|煞|制动|片|盘|碟|后|左|右)|左右前/i, REAR = /\brears?\b|\bback (brakes?|pads?|rotors?|axle|wheels?|ones)\b|\b(all (four|4)|both axles|four wheels)\b|后(轮|面|边|轴|桥|刹|煞|制动|片|盘|碟)|前后|四个?轮|四个都/i;
   const SHOP = /\b(quot\w+|estimates?|wants?|charg(e|es|ing)|ask(s|ing)|shops?|mechanics?|dealers?(hips?)?|garage|they (say|said)|says? i need|told me)\b|报价|要价|开价|修理店|修车店|店里|这家店|师傅|4s|车行|他们(说|要)|收我|让我(换|花)|要我(换|花)|报(?=\s*[$￥¥]?\d)/i;
   const OWN = /\b(myself|diy|install(ing)?|how (do i|to)(?! (?:stop|tell|know|ask|say|talk|avoid|negotiate|decide|respond|judge|make sure|push back|get (?:them|a)))|(bought|ordered)\b[^.,;]{0,20}\b(pads?|rotors?|parts)|paid|already (replaced|changed|done))\b|自己(换|装|动手)|怎么换|买了[^，。]{0,8}(片|盘|零件|配件)|已经?(付|换|修)|换过|刚换/i, FIRM = /\b(quot\w+|estimates?|wants?|asking)\b|报价|要价|开价|让我|要我|报(?=\s*[$￥¥]?\d)/i;
@@ -78,7 +78,7 @@
   // --- signs that the brakes may not hold. Then the car should not be driven, and the price can wait. ---
   const WORN = /\bgrind(s|ing)?\b(?! (the |down )?(rotors?|dis[ck]s?))|\bmetal[- ]?(on|to|against)[- ]?metal\b|\b(metal\w*|scraping) (noise|sound|scrap\w*|grind\w*)|\bscraping\b|\b(worn|down) (down )?to (the )?(metal|backing)|\b(pedal|brakes?)\b[^.,;]{0,24}\b(soft|spongy|mushy|squishy|sinks?|sinking|fad(es?|ing)|weak)\b|\b(soft|spongy|mushy|sinking|low) (brake )?(pedal|brakes)\b|\b(longer|more distance|farther|further) to stop\b|\b(barely|hardly|won'?t|doesn'?t|does not|will not|can'?t|cannot) (really |even )?(stop|brake|slow)(s|ing)?\b(?! (calling|texting|push\w*|ask\w*|talk\w*))|\b(forever|ages|a long time|so long) to (stop|slow)\b|\bred (brake )?(warning )?light\b|\bbrake (warning )?light (is |came |stays |just came )*on\b|\bbrake fluid (is )?(leak\w*|low)|\bleak\w* brake fluid|踏板[^，。,.]{0,8}(软|下沉|沉下去|到底|没力|变低)|刹车[^，。,.]{0,8}(发软|变软|太软|越来越软|没劲|没力|变弱|不灵|失灵)|金属[^，。,.]{0,4}(声|响)|磨金属|铁磨铁|磨到(底|铁|金属)|(刹车|制动)(警告|故障)?灯[^，。,.]{0,5}亮|红灯[^，。,.]{0,4}亮|(刹车|制动)距离[^，。,.]{0,5}(长|远)|(漏|少)(了)?(刹车油|制动液)|(刹车油|制动液)[^，。,.]{0,4}(漏|少)/gi;
   const DENY = /\b(no|not|without|never|isn'?t|aren'?t|don'?t|doesn'?t|didn'?t|nothing)( (any|really|hear|heard|hearing|feel|have|a|the|is|are|it|there|brake|signs? of|ever))*\s*$|(没有?|不|无|未|并没)(听到|听见|任何|什么|出现|觉得|有|感觉)*$/i;
-  const UNLIKE = /(?<!有)(?:没有?|未|不)(?:失灵|不灵|变弱|变软|发软|亮)$|(?:\bnot|n't)(?: really| too| at all)? (?:soft|spongy|mushy|squishy|weak|sinking|fading)$/i;   // the sign itself is denied inside the words that name it
+  const UNLIKE = /(?<!有)(?:没有?|未|不)(?:会|觉得|感觉|感到)*(?:失灵|不灵|变弱|[变发偏]?软|下沉|变低|亮)$|(?:\bnot|n't)(?: really| too| at all)? (?:soft|spongy|mushy|squishy|weak|sinking|fading)$/i;   // the sign itself is denied inside the words that name it
   const signs = s => { const q = M.plain(String(s || '')); for (const m of q.matchAll(WORN)) if (!UNLIKE.test(m[0]) && !DENY.test(q.slice(0, m.index)) && !/^[^，。,.;]{0,24}(正常|没问题|\bfine\b|\bnormal\b)/i.test(q.slice(m.index).replace(/^.*?(软|soft)/i, ''))) return true; return false; };
 
   // Nobody can list every way of saying that a car does not stop. So it is read the other way round: from a quote are taken the words that say all is well (sound, in cars-kb.js),
@@ -115,9 +115,11 @@
     const on = jobOf(s), front = REAR.test(on) ? false : FRONT.test(s) ? true : null; if (!pads && !rotors && !(front && sums.length)) return null;
     const job = pads && rotors ? 'both' : pads ? 'pads' : rotors ? 'rotors' : 'brakes', work = split(q); return { front, parts: job, amounts: sums, told: told(q, job), work };
   }
+  // A quote without a card of its own (rear brakes, or front and rear) that is told with its amount and without a noise or a job already done: the page about any quote is the answer.
+  const AFTER = /[换修付花做装][了好完]|还是|仍|又|[之以]后|\b(?:paid|after|since|still|again)\b/i, general = (q, r) => { const s = M.plain(String(q || '')).replace(QUIETER, ' '); return !!r && !r.kind && r.front === false && r.amounts.length > 0 && !NOISE.test(s) && !AFTER.test(s); };
   // Who quoted: a letter, a number, a well-known name or the kind of shop. null = not said. 'other' = said to be another one.
   const WHO = [[/\b(another|other|different|second|third|next) (shop|place|dealer\w*|garage|mechanic|quote|estimate|store)\b|\b(shop|place|garage|quote|estimate) (two|three|2|3)\b|另外?(的)?一?(家|个|份|间)|第[二三]\s?(家|份|个)|别的店|换(了)?一家|[乙丙]店/i, () => 'other'], [/\b(?:shop|garage|dealer|place|quote) ([a-e]|\d)\b(?! ?(?:mm|%))/i, m => m[1].toLowerCase()], [/([A-Ea-e甲])\s?(?:店|家|厂)/, m => m[1].toLowerCase()],
-    [/\b(midas|firestone|pep ?boys|jiffy lube|meineke|monro|goodyear|walmart|costco|sears|les schwab|ntb|valvoline|mavis|just brakes|brakes plus|big o|discount tire|autozone)\b/i, m => m[1].toLowerCase().replace(/\s/g, '')], [/\bdealer(ship)?s?\b|4s店?/i, () => 'dealer'], [/\b(independent|local) (shop|garage|mechanic)\b|路边店|私人店/i, () => 'independent']];
+    [/\b(midas|firestone|pep ?boys|jiffy lube|meineke|monro|goodyear|walmart|costco|sears|les schwab|ntb|valvoline|mavis|just brakes|brakes plus|big o|discount tire|autozone)\b/i, m => m[1].toLowerCase().replace(/\s/g, '')], [/\bdealer(ship)?s?\b|4s店?|经销商/i, () => 'dealer'], [/\b(independent|local) (shop|garage|mechanic)\b|路边店|私人店/i, () => 'independent']];
   // A shop by its own name: "松林店报价", "Pine Grove Auto wants". Words for any shop, such as "修理店" or "the garage", name none.
   const NAMED = /(?:^|[^\u4e00-\u9fff]|[去在到是给问从找让被说和跟与])([\u4e00-\u9fff]{2,6}?)的?(?:修理|修车|汽修|维修|快修|汽车)?店(?!里)/, ANYSHOP = /[家个们到去在回进送来说]$|^(?:这|那|该|本|原|同|别|其他|另|哪|某)|修理|修车|维修|汽修|快修|汽车|轮胎|零件|配件|专卖|直营|连锁|旗舰|路边|私人|独立|附近|便宜|刹车|电瓶|空调|保养|美容|小|大|新|老|旧/, SIGNED = /\b([A-Z][\w'’&]+(?: [A-Z][\w'’&]+){0,2}) (?:Auto(?:motive)?|Garage|Motors|Tires?)\b/, ANYNAME = /^(?:the|my|our|a|an|this|that|another|other|local|front|rear|new|all|any|your)$/i;
   const named = q => { const z = NAMED.exec(q), e = SIGNED.exec(q), zh = z && z[1].replace(/^.*[片盘碟去在到是给问从找让被说](?=[\u4e00-\u9fff]{2})/, ''), en = e && e[1].replace(/^(?:the|at|my|our) /i, ''); return zh && zh.length > 1 && !ANYSHOP.test(zh) ? zh : en && !ANYNAME.test(en) ? en.toLowerCase() : null; };
@@ -268,6 +270,6 @@
     }
     fresh(); return box;
   }
-  const api = { read, amounts, told, measures, split, who, quotes, relate, again, join, carry, drift, bared, signs, unsafe, start, missing, money, message, lines, draw, T, ITEM, JOB, PART: J && J.OF, OPEN: J && J.OPEN };
+  const api = { read, general, amounts, told, measures, split, who, quotes, relate, again, join, carry, drift, bared, signs, unsafe, start, missing, money, message, lines, draw, T, ITEM, JOB, PART: J && J.OF, OPEN: J && J.OPEN };
   if (node) module.exports = api; else if (M && N && K) root.AtlasQuote = api;
 })(typeof self !== 'undefined' ? self : this);

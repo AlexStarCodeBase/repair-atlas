@@ -17,6 +17,7 @@ for (const [q, want] of [[SAY, ['$950']], [ZH, ['$950']], ['front pads and rotor
 // Which questions get the card.
 const job = q => { const r = Q.read(q); return r && [r.front, r.parts]; };
 for (const [q, want] of [[SAY, [true, 'both']], [ZH, [true, 'both']], ['Shop quoted $400 for front brake pads', [true, 'pads']], ['店里说要换前刹车盘，650 美元', [true, 'rotors']], ['Shop quoted 950 for front brakes', [true, 'brakes']], ['brake pads and rotors quoted $700', [null, 'both']], ['rear pads $400 quote', [false, 'pads']], ['front and rear pads and rotors $1800', [false, 'both']],
+  ['经销商说前片剩 4mm，换盘和片一共 $670', [true, 'both']], ['换前片盘报价 $720', [true, 'both']], ['刹车片有正常磨损，换前后片 $800', [false, 'pads']], ['离合器压盘和片要 $900', null],
   ['how much does it cost to replace front pads and rotors', null], ['how do I change front pads and rotors myself, parts were $120', null], ['I paid $950 for front pads and rotors last week and they squeal', null], ['my front brakes squeak', null], ['They quoted $1,450 to replace the alternator', null]]) is(job(q), want, 'job: ' + q);
 
 // What the shop already gave is not asked for again, and what it refused is not taken as given.
@@ -82,7 +83,10 @@ const halt = q => !!R.check(q, 'car', API) || !!M.hurt(M.plain(q)) || Q.unsafe(q
 const list = require('fs').readFileSync(require('path').join(__dirname, 'quote-check.txt'), 'utf8').split('\n').filter(l => l && l[0] !== '#').map(l => [l[0], l.slice(2)]); let extra = 0;
 for (const [k, q] of list) if (k === 'N') { is(halt(q), false, 'no warning: ' + q); if (asks(q)) extra++; } else is(halt(q) || asks(q), true, 'no price beside it: ' + q);
 is(extra <= 1, true, 'ordinary quotes that are asked about danger first: ' + extra); for (const [k, q] of list) if (k !== 'N') is(!!Q.read(q), true, 'is known to be about a quote, so that the page asks: ' + q);
-for (const q of ['刹车不能正常停住了', 'the brakes no longer stop normally', '有没有刹不住的问题？', '以前没有刹不住的问题，现在有了', "I can't say there is no brake failure", 'No brake failure yesterday. It does now']) is(C.sound(M.plain(q)), M.plain(q), 'not taken for "all is well": ' + q);
+is(stop('刹车踏板突然比平时软很多，店里报价 $600，我还能开吗'), true, 'a pedal that went soft stops, also without a part');
+is(gave('经销商说前片剩 4mm，换盘和片一共 $670'), ['4mm', 'why,items', '670'], 'a quote without that word: thickness and total');
+for (const [q, want] of [['换后刹车片报价 $420，踏板没有发软', true], ['刹车片有正常磨损，换前后片 $800', true], ['rear pads $400 quote', true], ['前刹车片报价 $420', false], ['后刹车片换了花 $300，还是响', false], ['rear brakes squeal, shop wants $300', false], ['要换后刹车片', false]]) is(Q.general(q, Q.read(q)), want, 'the page about any quote: ' + q);
+for (const q of ['刹车不能正常停住了', '踏板有没有发软', 'the brakes no longer stop normally', '有没有刹不住的问题？', '以前没有刹不住的问题，现在有了', "I can't say there is no brake failure", 'No brake failure yesterday. It does now']) is(C.sound(M.plain(q)), M.plain(q), 'not taken for "all is well": ' + q);
 
 for (const q of ['the shop wants $600 for brakes but the brakes are gone', 'they charged me $600 for brakes and now nothing happens when I brake', 'dealer wants $600 for brakes, the car does not stop', 'no brakes']) is(!!R.check(q, 'car', API), true, 'money does not hide a danger: ' + q);
 const shape = v => typeof v === 'function' ? 'f' : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, shape(v[k])])) : typeof v; is(shape(Q.T.en), shape(Q.T.zh), 'same wording keys');

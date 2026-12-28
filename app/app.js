@@ -346,7 +346,7 @@
   const quotedPart = r => r.kind ? QT.PART[r.kind] : 'brake';
   function quoteFirst(models) {
     const cars = models.filter(x => x.cat === 'car'), any = QT && QT.read(st.q); if (!any || models.length && !cars.length || st.cat === 'ebike' && !cars.length || any.kind && !cars.length && st.cat !== 'car' && (st.model || window.AtlasSections.get(st.cat).own)) return false;
-    if (!ownQuote(st.q) && !doubt(st.q)) return false;
+    if (!ownQuote(st.q) && !doubt(st.q) && !QT.general(st.q, any)) return false;
     if (st.cat !== 'car') { const q = st.q; setCat('car'); $('q').value = st.q = q; } if (!KB().some(e => e.id === 'quote')) return false; const ask = doubt(st.q);
     const y = N.year(st.q), one = cars.length === 1 && cars[0].id, gone = !cars.length && stranger(st.q), was = st.model;
     if (!otherYear(cars) && (cars.length && !cars.some(x => x.id === st.model) || gone)) { if (one && y) { st.model = one; st.car = null; } else { st.model = ''; st.car = carOf(y, cars.length ? cars[0].id : null, gone || A().modelOf(cars[0].id).full); } }
