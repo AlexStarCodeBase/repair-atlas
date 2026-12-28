@@ -82,6 +82,7 @@
   for (const [key, q] of Object.entries(A.AUTO.GUIDED)) { IDS.add(key.split('/')[1]); for (const [, , pic, , head, more] of q.steps) LINE[head + (more || '')] = pic; }
   for (const id of ['alights', 'abrewer', 'adescale', 'aclean']) IDS.add(id);
   const RULES = [
+    [/^19：/, 'plugfine'], [/^水箱的图标/, 'seat'], [/^点清洁图标/, 'autobutton'], [/^05：里面有空气。关机/, 'autoair'], [/^中途停了/, 'autorefill'],
     [/^只有三角灯|^三角灯(和|亮、)|^水箱灯和三角灯/, 'autotriangle'], [/^水箱灯亮/, 'seat'],    [/^先看插头和插座/, 'wetplug'],    [/联系.{0,12}客服|客服（/, 'call'], [/^只用.*(除垢|EcoDecalk)/, 'descale'], [/^只用 JURA 清洁片/, 'autotab'], [/^“?水箱”?的?灯亮|^Fill tank|^Fill water|^取下水箱，加满/, 'seat'], [/咖啡豆的灯|Fill bean/, 'autobag'], [/饮品的灯/, 'autodrink'], [/所有警示灯/, 'autofilter'], [/总警报|General alarm/, 'autobrush'],
     [/一直亮：渣盒|not fitted/, 'trayin'], [/在闪：冲泡组件|03 或 04/, 'brewrinse'], [/Insert brewing/, 'brewin'], [/水路空了|circuit empty|里面有空气。加满/, 'autoair'], [/^05：/, 'seat'], [/^01：|粉道|咖啡粉口有没有堵|咖啡粉口和水箱|清理咖啡粉口/, 'autochute'], [/Too hot|过热/, 'autocool'], [/太冷/, 'autocold'], [/Ground too fine/, 'autogrind'], [/Set dial/, 'autodial'], [/该除垢了/, 'descale'], [/Clean、Descale/, 'autobutton'],
     [/润滑脂/, 'autogrease'], [/箭头|黄色标记/, 'automark'], [/^按住 PUSH|往里按/, 'brewpull'], [/清水冲干净|泡约 5 分钟|泡水冲洗|泡 5 分钟|冲洗冲泡组件/, 'brewrinse'], [/自然晾干/, 'brewrinse'], [/^顺着|^装回抽屉/, 'brewin'], [/再关门|^关好侧门/, 'autoclose'], [/打开(右边的)?侧门/, 'autodoor'], [/用电源键关机/, 'autooff'], [/剩的咖啡渣|刷掉、吸走/, 'autobrush'],

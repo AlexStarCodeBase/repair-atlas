@@ -4,7 +4,7 @@ const A = require('../app/auto-models.js'), F = require('../app/flows.js'); requ
 const X = require('../app/auto-pics.js'), L = require('../app/looks.js'), W = require('../app/auto-works.js'), T = require('../app/trace.js'), D = require('../app/decide.js'), G = require('../app/steps.js');
 let n = 0, bad = 0; const ok = (v, ...m) => { n++; if (!v) { bad++; console.log('FAIL', ...m); } }, han = s => /[\u4e00-\u9fff]/.test(s);
 const M = A.MODELS.filter(m => m.bean), HANDLE = /手柄|粉碗|压粉|冲煮头|分水网|portafilter|\btamp|group head|shower screen|basket/i;
-ok(M.length === 6 && A.SEMI.length === 19 && A.MODELS.filter(m => !m.pod).length === 25, 'which machines there are');
+ok(M.length === 9 && A.SEMI.length === 19 && A.MODELS.filter(m => !m.pod).length === 28, 'which machines there are');
 ok(new Set(A.MODELS.map(m => m.id)).size === A.MODELS.length && !A.SEMI.some(m => m.bean), 'an id is used twice');
 const JOBS = ['agclean', 'atemp', 'atimer', 'avolume', 'atankmix', 'ablackout', 'akids', 'acrema', 'aplace', 'alights', 'abrewer', 'adescale', 'aclean', 'astore', 'arinse', 'abeans', 'aidle', 'aused', 'afirst', 'adrinks', 'awash', 'akind', 'agrit', 'aspill', 'avolts', 'abugs', 'areset', 'amove', 'asupport', 'asink', 'acaff', 'ashine', 'apart', 'atall', 'ahard', 'amilkpick', 'afeed', 'apair', 'awatt', 'adryrun', 'aodor'], MUST = ['anocoffee', 'aweak', 'acold', 'amilk', 'aleak', 'apower', 'awater', 'anoise', 'ataste', 'apucks', 'alights', 'adescale', 'aclean', 'trip'];
 for (const m of M) {

@@ -8,7 +8,7 @@ An interactive 3D repair guide for coffee machines, cars, 3D printers, e-bikes, 
 
 ## What it covers
 
-- **Coffee machines:** 19 semi-automatic espresso machines, 6 fully automatic (bean-to-cup) ones and 17 pod or capsule machines (Keurig and Nespresso), from 13 brands
+- **Coffee machines:** 19 semi-automatic espresso machines, 9 fully automatic (bean-to-cup) ones and 17 pod or capsule machines (Keurig and Nespresso), from 13 brands
 - **Cars:** 87 models from 32 brands sold in the US, with the manual year shown for each. Where we could not find a figure, the page says so
 - **3D printers:** Bambu Lab A1 mini, A1 and P1S, and Elegoo Centauri Carbon, with the checks from the makers' own pages where they have them
 - **E-bikes:** Lectric XP4, with its error codes and the checks from its manual

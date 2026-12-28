@@ -4138,6 +4138,33 @@
     "checked": "2026-12-23"
    }
   },
+  "ep4347": {
+   "tank": {
+    "value": "1.8 L",
+    "src": "ph4300",
+    "page": "29",
+    "how": "original",
+    "checked": "2026-12-28"
+   }
+  },
+  "ep5447": {
+   "tank": {
+    "value": "1.8 L",
+    "src": "ph4300",
+    "page": "29",
+    "how": "original",
+    "checked": "2026-12-28"
+   }
+  },
+  "ep5544": {
+   "tank": {
+    "value": "1.8 L",
+    "src": "ph5500",
+    "page": "21",
+    "how": "original",
+    "checked": "2026-12-28"
+   }
+  },
   "ecam29043": {
    "tank": {
     "value": "1.8 L",
