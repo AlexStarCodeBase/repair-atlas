@@ -14,6 +14,8 @@
     // The same on both kinds: four feet, and the drain hose that leaves low at the back, climbs and goes into the pipe in the wall.
     const feet = () => { g = part('wfeet', 0, -5, 0); for (const x of [-W / 2 + 2.2, W / 2 - 2.2]) for (const z of [-Z + 2.2, Z - 2.2]) { add(g, cyl(.5, 2.2, 16), steel(), x, Y - 1, z); add(g, cyl(1.1, .6, 6), yellow(), x, Y - .6, z); add(g, cyl(1.5, .5, 20), dark(), x, Y - 1.9, z); } };
     const hose = () => { g = part('draintube', 6, 0, -10); const line = new THREE.CatmullRomCurve3([[W / 2 - 4, Y + 4, -Z], [W / 2 - 3, Y + 4, -Z - 3], [W / 2 + 1, Y + 10, -Z - 4], [W / 2 + 2, Y + 30, -Z - 4], [W / 2 + 4, Y + 34, -Z - 4], [W / 2 + 6, Y + 31, -Z - 4], [W / 2 + 6, Y + 26, -Z - 4]].map(p => new THREE.Vector3(...p))); add(g, new THREE.TubeGeometry(line, 60, .9, 12), dark()); add(g, cyl(1.7, 16, 24, true), light(), W / 2 + 6, Y + 20, -Z - 4); };
+    // Two supply hoses from the faucets in the wall to the ports high at the back: hot is red, cold is blue.
+    const inlet = () => { g = part('inlethose', -6, 4, -10); for (const [x, k] of [[-7, red], [-3, blue]]) { const line = new THREE.CatmullRomCurve3([[x, Y + T - 3, -Z], [x, Y + T - 3, -Z - 2.6], [x - 1, Y + T - 9, -Z - 3.4], [x - 1, Y + T + 2, -Z - 4], [x, Y + T + 7, -Z - 4]].map(p => new THREE.Vector3(...p))); add(g, new THREE.TubeGeometry(line, 48, .5, 10), k()); add(g, cyl(.9, 1.2, 12), steel(), x, Y + T - 3, -Z - .6, H); add(g, cyl(.8, 2.4, 16), steel(), x, Y + T + 7.6, -Z - 4); add(g, box(2.4, .5, .7), k(), x, Y + T + 9, -Z - 4); } };
     if (lid) {
       // Top load: the drum stands upright and opens at the top, the lid is folded back against the panel.
       g = part('wbody', 0, 0, -10); for (const x of [-W / 2, W / 2]) add(g, box(.5, T, 2 * Z), light(), x, Y + T / 2, 0); add(g, box(W, T, .5), grey(), 0, Y + T / 2, -Z); add(g, box(W, T, .5), light(), 0, Y + T / 2, Z); add(g, box(W, .5, 2 * Z), grey(), 0, Y, 0);
@@ -23,7 +25,7 @@
       g = part('laundry', 0, 14, 6); for (const [x, y, z, r, k] of [[-5, 14, 2, 2.6, blue()], [3, 13.4, 5, 2.4, light()], [5.4, 14, -1, 2.6, red()], [-2, 13.6, -5, 2.4, light()]]) add(g, new THREE.SphereGeometry(r, 14, 10), k, x, Y + y, z).scale.set(1.2, .75, 1);
       g = part('wlid', 0, 6, -4); add(g, box(19, .7, 17), light(), 0, Y + T + 9.4, -Z + 5.4, -1.25); add(g, box(13, .5, 11), glass(), 0, Y + T + 9.5, -Z + 5.7, -1.25);
       g = part('drawer', -4, 4, 6); add(g, box(6, 2.4, 3.4), blue(), -7.4, Y + T - .4, Z - 2.4); add(g, box(6.6, .5, 4), light(), -7.4, Y + T + 1, Z - 2.4);
-      feet(); hose(); return done();
+      feet(); hose(); inlet(); return done();
     }
     // The cabinet: sides, top and back as plates, the front as a frame around the opening.
     g = part('wbody', 0, 0, -10); for (const x of [-W / 2, W / 2]) add(g, box(.5, T, 2 * Z), light(), x, Y + T / 2, 0); add(g, box(W, .6, 2 * Z), light(), 0, Y + T, 0); add(g, box(W, T, .5), grey(), 0, Y + T / 2, -Z); add(g, box(W, .5, 2 * Z), grey(), 0, Y, 0);
@@ -35,7 +37,7 @@
     g = part('laundry', 0, 0, 20); for (const [x, y, z, r, m] of [[-3.6, -5.2, 2, 2.6, blue()], [0, -6, 3, 2.4, light()], [3.2, -5.4, 1.5, 2.6, red()], [-1.4, -3.8, .5, 2.2, light()]]) add(g, new THREE.SphereGeometry(r, 14, 10), m, x, C + y, z).scale.set(1.25, .75, 1);
     // The door stands open to the left.
     g = part('wdoor', -6, 0, 8); add(g, ring(6.6, 1.4), dark(), -11.6, C, Z + 8.4, 0, H); add(g, cyl(5.8, .8), glass(), -11.6, C, Z + 8.4, 0, 0, H);
-    feet(); hose();
+    feet(); hose(); inlet();
     g = part('shipbolts', 0, 0, -16); for (const x of [-6.5, 6.5]) for (const y of [C - 6, C + 6]) { add(g, cyl(.6, 4, 16), yellow(), x, y, -Z, H); add(g, cyl(1.2, .8, 6), yellow(), x, y, -Z - 1.4, H); }
     g = part('foamblock', 0, -4, 14); add(g, box(13, 2, 9), foam(), 0, Y + 1.4, 0); add(g, box(3, 1.6, 9), foam(), -5, Y + 3, 0); add(g, box(3, 1.6, 9), foam(), 5, Y + 3, 0);
     // The rubber ring at the opening, the dispenser at the upper left, and the pump filter behind its small cover at the bottom right.

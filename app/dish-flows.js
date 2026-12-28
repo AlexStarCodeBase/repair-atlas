@@ -3,21 +3,36 @@
 (function (root) {
   const node = typeof module !== 'undefined', A = node ? require('./dish-models.js') : root.DishAtlas, F = node ? require('./auto-flows.js') : root.AtlasFlows, R = node ? require('./relations.js') : root.AtlasLinks;
   if (!A || !A.DISH) return;
-  const D = '2026-12-27', link = (type, from, to, zh, en, at) => { const own = at.split(' ').map(x => x.split(':')); return { type, from, to, zh, en, at: Object.fromEntries(own.map(([k, p]) => [k, p ? +p : 'web'])), checked: D, tech: null, general: own[own.length - 1][0] }; };
+  const D = '2026-12-27', NEW = '2026-12-28', link = (type, from, to, zh, en, at) => { const own = at.split(' ').map(x => x.split(':')); return { type, from, to, zh, en, at: Object.fromEntries(own.map(([k, p]) => [k, p ? +p : 'web'])), checked: D, tech: null, general: own[own.length - 1][0] }; }, fresh = (...a) => Object.assign(link(...a), { checked: NEW });
+  // The last source of a link also stands behind it, marked as general, for a dishwasher whose own pages do not say it.
   Object.assign(R.LINKS, {
     'dw.plate': link('part_of', 'plate', 'frontdoor', '型号写在门里面的铭牌上。', 'The model number is on the plate inside the door.', 'dwman'),
     'dw.little': link('signals', 'tub', 'strainer', '洗完剩下不超过两杯水是正常的。', 'Up to two cups of water after a cycle is normal.', 'dwuk'),
-    'dw.code': link('signals', 'keys', 'drainhose', 'E:61-03 说的是水排不出去。先看排水管和厨余处理机的塞子，再看排水泵。', 'E:61-03 means that the water is not draining. Check the hose and the disposal plug, then the drain pump.', 'dwman:42'),
-    'dw.reset': link('operates', 'keys', 'drainpump', '按住约 4 秒，程序就取消，剩下的水会被抽走，大约 1 分钟。', 'Holding it for about 4 seconds cancels the cycle, and the water that is left is pumped out in about 1 minute.', 'dwman:32'),
-    'dw.filter': link('causes', 'strainer', 'tub', '滤网堵了，洗完水就会留在里面。', 'With the filter blocked, water stays in after the cycle.', 'dwman:51'),
-    'dw.sump': link('operates', 'strainer', 'pumpcover', '滤网要转到箭头对齐才算装好。', 'The filter is in place only when its arrows line up.', 'dwman:39'),
-    'dw.pump': link('causes', 'pumpcover', 'drainpump', '大块的食物残渣或别的东西会卡住排水泵。', 'Large bits of food or other objects can block the drain pump.', 'dwman:54'),
-    'dw.click': link('causes', 'pumpcover', 'drainpump', '泵盖松了，水也排不出去。要按到咔哒一声。', 'A loose pump cover also stops the draining. It has to click into place.', 'dwman:42'),
-    'dw.kink': link('causes', 'drainhose', 'tub', '排水管折弯，或厨余处理机的塞子没拿掉，水就排不出去。', 'Water cannot drain through a kinked hose, or into a disposal that still has its plug.', 'dwman:42'),
-    'dw.loop': link('part_of', 'drainhose', 'disposer', '排水管要有一段抬高，离柜底 33 到 43 英寸。', 'Part of the drain hose has to sit 33 to 43 inches above the cabinet floor.', 'dwspec')
+    'dw.code': link('signals', 'keys', 'drainhose', 'E:61-03 说的是水排不出去。先看排水管和厨余处理机的塞子，再看排水泵。', 'E:61-03 means that the water is not draining. Check the hose and the disposal plug, then the drain pump.', 'dw8man:28 dwman:42'),
+    'dw.reset': link('operates', 'keys', 'drainpump', '按住约 4 秒，程序就取消，剩下的水会被抽走，大约 1 分钟。', 'Holding it for about 4 seconds cancels the cycle, and the water that is left is pumped out in about 1 minute.', 'dw1man:20 dw5man:20 dw8man:21 dwman:32'),
+    'dw.filter': link('causes', 'strainer', 'tub', '滤网堵了，洗完水就会留在里面。', 'With the filter blocked, water stays in after the cycle.', 'dw8man:25 dw5man:24 dw1man:31 dwwhirl dwkdrain dwge dwsdrain dwldrain dwman:51'),
+    'dw.sump': link('operates', 'strainer', 'pumpcover', '滤网要转到箭头对齐才算装好。', 'The filter is in place only when its arrows line up.', 'dw8man:26 dw5man:25 dw1man:25 dwman:39'),
+    'dw.pump': link('causes', 'pumpcover', 'drainpump', '大块的食物残渣或别的东西会卡住排水泵。', 'Large bits of food or other objects can block the drain pump.', 'dw8man:35 dw5man:33 dw1man:32 dwman:54'),
+    'dw.click': link('causes', 'pumpcover', 'drainpump', '泵盖松了，水也排不出去。要按到咔哒一声。', 'A loose pump cover also stops the draining. It has to click into place.', 'dw8man:35 dw1man:33 dwman:42'),
+    'dw.kink': link('causes', 'drainhose', 'tub', '排水管折弯，或厨余处理机的塞子没拿掉，水就排不出去。', 'Water cannot drain through a kinked hose, or into a disposal that still has its plug.', 'dw8man:28 dw1man:26 dwwhirl dwkdrain dwge dwsdrain dwldrain dwman:42'),
+    'dw.loop': link('part_of', 'drainhose', 'disposer', '排水管要有一段抬高，离柜底 33 到 43 英寸。', 'Part of the drain hose has to sit 33 to 43 inches above the cabinet floor.', 'dwspec'),
+    'dw.high': fresh('part_of', 'drainhose', 'disposer', '排水管要有一段抬高，脏水才不会流回来。', 'Part of the drain hose has to be raised, or dirty water can run back.', 'dw8man:28 dwwhirl dwkdrain dwsdrain dwge'),
+    'dw.cancel': fresh('operates', 'keys', 'drainpump', '按住 Cancel/Drain 键 3 秒，它会排水 2 分钟。', 'Holding Cancel/Drain for 3 seconds starts a 2-minute drain.', 'dwwguide:5'),
+    'dw.grit': fresh('causes', 'strainer', 'drainpump', '滤网下面的坑里有残渣，会堵住或卡住排水泵。', 'Debris in the well under the filter can block or jam the drain pump.', 'dwkdrain dwwhirl'),
+    'dw.clog': fresh('causes', 'drainhose', 'disposer', '排水管里、它的接口或水槽的下水堵了，水就排不走。', 'A clog in the drain hose, at its end or in the sink drain keeps the water in.', 'dwkdrain dwwhirl'),
+    'dw.sumpok': fresh('signals', 'tub', 'strainer', '滤网那里留一点清水是正常的，盖住底部就太多了。', 'A little clear water at the filter is normal. Covering the bottom is too much.', 'dwlwater dwge'),
+    'dw.gearrow': fresh('operates', 'strainer', 'tub', '细滤网要对准平滤网上的箭头，再顺时针锁紧。', 'The Ultra Fine filter goes in by the arrow on the flat filter and locks clockwise.', 'dwgfilter'),
+    'dw.sink': fresh('causes', 'disposer', 'tub', '水槽或厨余处理机堵了，洗碗机的水就排不走。', 'With the sink or the disposal clogged, the dishwasher cannot drain.', 'dwsdrain dwge'),
+    'dw.gap': fresh('causes', 'disposer', 'drainhose', '水槽边那个小圆帽里堵了残渣，水就排不过去。', 'Debris in the air gap beside the faucet keeps the water from passing.', 'dwldrain dwge'),
+    'dw.sstart': fresh('operates', 'keys', 'drainpump', '按住 Start 超过 3 秒，程序就取消，并把水排掉。', 'Holding Start for more than 3 seconds cancels the cycle and drains the water.', 'dwsstart'),
+    'dw.samfit': fresh('causes', 'strainer', 'tub', '滤网或排水口的零件没装对，也会排不出水。', 'Filter or drain parts that are missing or put in wrong also stop the draining.', 'dwsdrain'),
+    'dw.lgforce': fresh('operates', 'keys', 'drainpump', '开机后按住 Start 至少 3 秒，它会强制排水 2 到 3 分钟。', 'With the power on, holding Start for at least 3 seconds forces it to drain for 2 to 3 minutes.', 'dwlcodes'),
+    'dw.lgclick': fresh('operates', 'strainer', 'tub', '滤网要顺时针转到咔哒一声，才算装好。', 'The filter is in place once it clicks when turned clockwise.', 'dwldrain'),
+    'dw.lgloop': fresh('part_of', 'drainhose', 'disposer', '排水管末端要离地 12 到 40 英寸。', 'The end of the drain hose has to be 12 to 40 inches above the floor.', 'dwldrain')
   });
   const GOOD = { dwwater: ['水排掉了', 'The water is gone'] }, BAD = { dwwater: ['没变化', 'No change'] }, SEEN = { dwwater: ['strainer', '水从这里排走', 'The water leaves here'] };
-  const FOUND = { 'dw.reset': ['程序没有走完', 'a cycle that had not ended'], 'dw.filter': ['滤网堵了', 'a blocked filter'], 'dw.pump': ['排水泵卡了东西，或泵盖没卡紧', 'something in the drain pump, or a cover that was not clicked in'], 'dw.kink': ['排水管折弯了', 'a kinked drain hose'] };
+  const FOUND = { 'dw.reset': ['程序没有走完', 'a cycle that had not ended'], 'dw.filter': ['滤网堵了', 'a blocked filter'], 'dw.pump': ['排水泵卡了东西，或泵盖没卡紧', 'something in the drain pump, or a cover that was not clicked in'], 'dw.kink': ['排水管折弯了', 'a kinked drain hose'],
+    'dw.cancel': ['程序没有走完', 'a cycle that had not ended'], 'dw.sstart': ['程序没有走完', 'a cycle that had not ended'], 'dw.lgforce': ['程序没有走完', 'a cycle that had not ended'], 'dw.clog': ['排水管或它的接口堵了', 'a clog in the drain hose or at its end'], 'dw.sink': ['水槽或厨余处理机堵了', 'a clogged sink or disposal'], 'dw.gap': ['水槽边的小圆帽堵了', 'a clogged air gap'] };
   // Between "gone" and "no change" there is "less". It is kept in the record, and the check goes on.
   // With E:61-03 on the display the hose comes first, as in the manual, and the filter and the pump still get their turn afterwards.
   const FLOW = guided => {
@@ -25,7 +40,7 @@
     for (const [, { nodes: n }] of Object.values(all)) {
       for (const x of Object.values(n)) if (x.kind === 'do') x.to.splice(1, 0, ['less', '少了，但还有', 'Less, but some is left', x.to.find(o => o[0] === 'no')[3], null]);
       const then = (x, next) => ({ ...x, to: x.to.map(o => o[3] === 'solved' ? o : [o[0], o[1], o[2], next, null]) });
-      n.hose2 = then(n.hose, 'strainer2'); n.strainer2 = then(n.strainer, 'pump2'); n.pump2 = then(n.pump, 'hand'); n.much.to.find(o => o[0] === 'code')[3] = 'hose2';
+const code = n.much && n.much.to.find(o => o[0] === 'code'); if (code) { n.hose2 = then(n.hose, 'strainer2'); n.strainer2 = then(n.strainer, 'pump2'); n.pump2 = then(n.pump, 'hand'); code[3] = 'hose2'; }
     }
     return all;
   };

@@ -12,8 +12,8 @@ An interactive 3D repair guide for coffee machines, cars, 3D printers, e-bikes, 
 - **Cars:** 87 models from 32 brands sold in the US, with the manual year shown for each. Where we could not find a figure, the page says so
 - **3D printers:** Bambu Lab A1 mini, A1 and P1S, and Elegoo Centauri Carbon, with the checks from the makers' own pages where they have them
 - **E-bikes:** Lectric XP4, with its error codes and the checks from its manual
-- **Robot vacuums:** the ordinary iRobot Roomba 600 series, and one problem so far: debris left after cleaning. Every step rests on iRobot's own US help pages
-- **Dishwashers:** the Bosch 300 Series with 53 in its model number, and one problem so far: water left at the bottom. The steps follow Bosch's own manual
+- **Robot vacuums:** iRobot Roomba (ordinary 600 series, i Series and j Series), Roborock (Q5, S7, S8), Shark (IQ and AI Robot) and eufy (RoboVac 11S, 30C, 15C Max), with six kinds of problems: debris left behind, not charging, not finding the base, stuck brushes and wheels, errors and Wi-Fi. The steps follow each maker's own pages and manuals
+- **Dishwashers:** Bosch (100, 300, 500 and 800 Series), Whirlpool, KitchenAid, GE, Samsung and LG, with six problems: water left at the bottom, dirty dishes, wet dishes, leaks, not starting and error codes. The steps follow each maker's own manuals and help pages
 - **Washing machines:** LG front load washers that stand by themselves, and one problem so far: shaking in the spin. The steps follow LG's own US pages
 
 Answers for espresso and fully automatic machines also show **real repairs**: what happened to 378 home espresso machines taken to community repair events, including the ones that could not be fixed. The records rarely name a model, so they are shown by problem, as plain counts, and never as a brand ranking.

@@ -20,7 +20,35 @@
   const foam = (x, y) => [[0, 0, 7], [11, -4, 8], [22, 1, 7], [6, 9, 6], [17, 9, 7]].map(([a, b, q]) => c(x + a, y + b, q)).join(''), smell = (x, y, k = 'go') => p(`M${x} ${y}q-6-7 0-14t0-14M${x + 12} ${y}q-6-7 0-14t0-14M${x + 24} ${y}q-6-7 0-14t0-14`, k);
   const again = (x, y = 14) => arrow(x - 20, y + 38, x - 4, y + 38) + front(x, y, 'even', .6) + yes(x + 44, y + 2);
 
+  // Water supply: a faucet in the wall with its hose, a hose over a bucket, the screen in the port, a puddle, and the washer from the side with its back to the right.
+  const tap = (x, y, k = 'red', z = 1) => g(x, y, r(0, 12, 26, 9, 3) + r(20, 12, 9, 18, 2) + r(5, 2, 16, 5, 2, k === 'red' ? 'act' : 'mid') + p('M13 7v5', 'thick') + p('M24 30v26', k === 'red' ? 'redl' : 'thick'), z), bucket = (x, y) => p(`M${x} ${y}h34l-5 28h-24z`, 'mid') + p(`M${x + 2} ${y + 9}h30`, 'water'), screen = (x, y, dirty) => c(x, y, 13, 'mid') + p(`M${x - 9} ${y - 5}h18M${x - 11} ${y}h22M${x - 9} ${y + 5}h18M${x - 5} ${y - 9}v18M${x} ${y - 11}v22M${x + 5} ${y - 9}v18`, 'th') + (dirty ? c(x - 4, y - 3, 3, 'dark') + c(x + 4, y + 4, 3.5, 'dark') + c(x + 3, y - 6, 2, 'dark') : ''),
+    puddle = (x, y, w = 44) => p(`M${x} ${y}q${w / 2}-9 ${w} 0q-${w / 2} 9-${w} 0z`, 'water'), side = (x, y, where = '') => g(x, y, r(0, 0, 56, 80, 4) + r(4, 80, 9, 6, 2, 'dark') + r(43, 80, 9, 6, 2, 'dark') + p('M56 20h10v-16M56 66h12v-50', 'thick') + (where === 'front' ? puddle(-40, 86, 38) + drip(-8, 44) + drip(-8, 62) : where === 'back' ? puddle(62, 86, 38) + drip(76, 34) + drip(76, 58) : where === 'low' ? puddle(-22, 88, 40) + r(-2, 64, 6, 12, 1, 'lit') : ''));
+  // A padlock, a clock, the panel, and an outlet with its reset button.
+  const padlock = (x, y, open) => p(open ? `M${x + 6} ${y + 20}v-8q0-10 10-10t10 8` : `M${x + 6} ${y + 20}v-8q0-10 10-10t10 10v8`, 'thick') + r(x, y + 20, 32, 26, 4, 'lit') + c(x + 16, y + 32, 4, 'dark'), clock = (x, y) => c(x, y, 24, 'dark') + c(x, y, 20) + p(`M${x} ${y}V${y - 15}M${x} ${y}l10 6`, 'thick'), panel = (x, y, on, s = '') => r(x, y, 96, 40, 5, 'dark') + r(x + 34, y + 9, 54, 22, 3, on ? 'glass' : 'dark') + c(x + 17, y + 20, 9, on ? 'lit' : 'mid') + (s ? t(x + 42, y + 26, s, 15, 'v') : ''), socket = (x, y) => r(x, y, 40, 64, 5) + [12, 44].map(q => p(`M${x + 14} ${y + q}v8M${x + 26} ${y + q}v8`, 'thick')).join('') + r(x + 13, y + 26, 14, 6, 1, 'red') + r(x + 13, y + 34, 14, 6, 1, 'dark');
   Object.assign(D, {
+    wadoorq: () => front(24, 8) + padlock(112, 26) + t(168, 74, '?', 44, 'v'),
+    wapause: () => panel(10, 30, 1) + p('M22 44v12M30 44v12', 'thick') + arrow(112, 50, 126, 50) + clock(154, 50) + arrow(184, 50, 196, 50) + padlock(202, 26, 1),
+    walock: () => padlock(20, 24) + arrow(60, 50, 76, 50) + panel(84, 30, 1) + t(90, 24, '3 s', 14, 'v') + arrow(186, 50, 198, 50) + padlock(204, 24, 1),
+    walatch: () => c(60, 54, 40, 'dark') + c(60, 54, 30) + cloth(82, 62) + bad(104, 20) + arrow(112, 54, 134, 54) + front(146, 8) + padlock(222, 40),
+    waunplug: () => g(14, 14, plug(0, 0), .9) + arrow(82, 50, 98, 50) + clock(126, 50) + arrow(156, 50, 170, 50) + front(178, 14, '', .75),
+    wastartq: () => panel(30, 30, 0) + t(150, 74, '?', 44, 'v') + p('M47 90V66', 'go'),
+    waoutlet: () => socket(16, 18) + p('M56 36h22q8 0 8 8v10', 'thick') + p('M74 54h24l8 22h-40z', 'lit') + p('M86 76v14M72 92h28', 'thick') + arrow(110, 50, 126, 50) + r(134, 12, 46, 76, 5, 'dark') + r(148, 30, 18, 36, 3, 'mid') + r(150, 32, 14, 14, 2, 'act') + arrow(196, 66, 196, 34),
+    wapress: () => front(12, 8) + arrow(108, 50, 92, 50) + panel(122, 30, 1) + p('M139 90V64', 'go') + t(182, 86, '3 s', 14, 'v'),
+    wacode: () => panel(30, 28, 1, 'OE') + arrow(136, 48, 152, 48) + r(160, 12, 66, 76, 4) + p('M168 26h48M168 40h48M168 54h32M168 68h40', 'th'),
+    waleakq: () => side(40, 6) + puddle(16, 94, 150) + t(150, 70, '?', 40, 'v'),
+    wacap: () => hatch(16, 24) + drip(30, 78) + puddle(14, 94, 60) + turn(52, 38, 14, 1) + arrow(88, 50, 112, 50) + hatch(130, 24) + yes(204, 30),
+    wainlet: () => g(8, 6, plug(0, 0), .6) + bad(42, 12) + tap(52, 2, 'mid') + turn(72, 60, 12, -1) + c(122, 34, 13, 'act') + c(122, 34, 6, 'dark') + p('M116 60h12v26h-12z', 'mid') + arrow(122, 50, 122, 58) + arrow(146, 54, 164, 54) + tap(176, 6, 'mid') + yes(218, 84),
+    waloose: () => pipe(4, 8) + drip(110, 50) + drip(114, 66) + puddle(84, 96, 44) + arrow(130, 50, 146, 50) + g(148, 8, r(28, 34, 16, 56, 2) + p('M2 72H12Q20 72 20 62V22Q20 12 28 12T36 22V50', 'thick') + p('M24 40h24', 'act')) + yes(214, 30),
+    wafillq: () => tap(30, 6, 'mid', 1.1) + front(84, 8) + t(176, 74, '?', 44, 'v'),
+    wataps: () => tap(34, 20) + tap(84, 20, 'mid') + turn(50, 16, 12, -1) + turn(100, 16, 12, -1) + arrow(128, 54, 146, 54) + front(156, 10) + yes(236, 90),
+    wabend: () => r(4, 8, 58, 84, 5, 'mid') + p('M58 24h10l16 8-14 12 16 12V4', 'redl') + bad(98, 24) + arrow(110, 50, 126, 50) + r(134, 8, 58, 84, 5, 'mid') + p('M188 24h14q8 0 8-8V4', 'thick') + yes(222, 40),
+    waflow: () => tap(26, 0) + bucket(34, 62) + tap(80, 0, 'mid') + bucket(88, 62) + turn(38, 4, 11, -1) + t(160, 74, '?', 44, 'v'),
+    wascreen: () => screen(34, 50, 1) + arrow(56, 50, 74, 50) + brush(84, 34) + p('M84 64q17 8 34 0', 'water') + arrow(128, 50, 146, 50) + screen(172, 50) + yes(204, 50),
+    wareset: () => g(10, 14, plug(0, 0), .9) + arrow(76, 50, 91, 50) + c(120, 52, 26, 'dark') + c(120, 52, 22) + p('M120 52V36M120 52l10 6', 'thick') + t(152, 58, '1 min', 14, 'v') + front(196, 24, '', .55),
+    wapack: () => top(14, 8) + p('M22 44q28-14 56 0v8q-28-10-56 0z', 'lit') + arrow(50, 40, 50, 12) + r(120, 8, 60, 84, 5, 'mid') + p('M176 78h40', 'thick') + arrow(196, 68, 222, 68),
+    warecallq: () => top(18, 8) + r(110, 18, 100, 64, 5) + t(120, 40, 'MODEL WA…', 13) + p('M120 52h78M120 64h50', 'th') + c(200, 24, 9, 'lit'),
+    waoff: () => tap(30, 20) + tap(80, 20, 'mid') + turn(46, 16, 12, 1) + turn(96, 16, 12, 1) + bad(124, 24) + r(156, 14, 46, 74, 5, 'dark') + r(170, 30, 18, 34, 3, 'mid') + r(172, 48, 14, 14, 2, 'act') + t(162, 82, 'OFF', 11, 'inv'),
+    watowel: () => tap(40, 16, 'mid', 1.2) + r(46, 28, 40, 24, 8, 'act') + p('M52 22q-4-5 0-10M66 22q-4-5 0-10M80 22q-4-5 0-10', 'go') + t(128, 62, '5 min', 20, 'v'),
     waface: () => front(14, 8, 'even') + yes(92, 16) + p('M112 8v92', 'th') + top(128, 8, '', .8) + bad(190, 14) + g(200, 4, r(0, 0, 32, 46, 3) + c(16, 24, 10, 'dark') + r(0, 48, 32, 46, 3) + c(16, 72, 10, 'dark'), .95) + bad(216, 50),
     wawhen: () => front(30, 8, 'side', 1, 4) + shaking(28, 10) + t(150, 74, '?', 44, 'v'),
     waload: () => front(8, 10, 'side', .95) + arrow(79, 56, 95, 56) + front(98, 10, 'even', .95) + again(185, 24),
@@ -51,16 +79,31 @@
   const N = { waFront: () => front(84, 8, 'even'), waOther: () => top(58, 8, '', .95) + g(154, 6, r(0, 0, 40, 46, 3) + c(20, 24, 13, 'dark') + r(0, 48, 40, 46, 3) + c(20, 72, 13, 'dark')), waNew: () => front(64, 8) + p('M150 30l24-12 24 12v34l-24 12-24-12zM150 30l24 12 24-12M174 42v34', 'l'), waOnce: () => front(84, 8, 'side', 1, 3) + shaking(82, 8), waAlways: () => [22, 96, 170].map(x => front(x, 26, 'even', .62, 4) + g(x, 22, shaking(0, 0), .62)).join(''), waMoves: () => front(50, 8) + arrow(146, 44, 116, 44) + arrow(146, 62, 176, 62) + yes(196, 53), waStuck: () => front(50, 8) + arrow(176, 53, 138, 53) + bad(196, 53),
     waWater: () => pool(84, 8), waDamp: () => front(84, 8, 'even') + drip(108, 70) + drip(122, 74) + drip(136, 70), waRing: () => top(84, 8) + p('M174 30q8 10 0 20M184 24q12 16 0 32', 'go'), waRuns: () => r(110, 30, 22, 62, 3) + p('M88 14Q116 10 121 36', 'water') + arrow(121, 44, 121, 82) + yes(158, 60), waBacks: () => r(110, 30, 22, 62, 3) + p('M113 34q8-5 16 0v20h-16z', 'water') + arrow(121, 28, 121, 8) + drip(98, 30) + drip(144, 30) + bad(166, 60),
     waMusty: () => front(84, 8) + [[106, 40], [134, 44], [112, 70], [130, 68]].map(([a, b]) => c(a, b, 4, 'dark')).join(''), waSewer: () => pipe(66, 8, 'deep') + smell(182, 40), waBurnt: () => front(84, 8) + p('M112 4q-6-4 0-8M126 4q-6-4 0-8', 'th') + p('M120 36l-10 18h8l-4 16 14-20h-8l4-14z', 'lit') };
+  Object.assign(N, { waShut: () => padlock(104, 28), waLoose: () => c(110, 54, 38, 'dark') + c(110, 54, 28) + cloth(132, 62) + bad(170, 26), waDry: () => front(84, 8, 'even') + yes(178, 30), waDark: () => panel(72, 30, 0) + bad(188, 30), waLit: () => panel(72, 30, 1) + yes(188, 30), waLeakFront: () => side(92, 4, 'front'), waLeakBack: () => side(70, 4, 'back'), waLeakLow: () => side(92, 4, 'low'), waStrong: () => tap(88, 0, 'mid', 1.1) + p('M108 34h14v34h-14z', 'water') + bucket(98, 66) + yes(170, 50), waWeak: () => tap(88, 0, 'mid', 1.1).replace('M24 30v26', 'M24 30v2') + drip(115, 46) + bucket(98, 66) + bad(170, 50),
+    waNoWater: () => front(84, 8) + bad(178, 30), waSlowWater: () => front(84, 8) + drip(120, 46) + drip(120, 62), waOverfull: () => g(84, 8, front(0, 0) + p('M17 40q5-4 10 0t10 0 10 0 9 0A20 20 0 0 1 17 52z', 'water')) + puddle(66, 100, 108) + drip(72, 70) });
   Object.assign(P.N, N); for (const k in N) D['pair-' + k] = N[k];
   P.ONE['washake/waface'] = { yes: 'waFront', no: 'waOther' }; P.ONE['washake/wawhen'] = { new: 'waNew', once: 'waOnce', always: 'waAlways' }; P.ONE['wadrain/waseen'] = { water: 'waWater', damp: 'waDamp', ring: 'waRing' }; P.ONE['wadrain/wapour'] = { down: 'waRuns', back: 'waBacks' }; P.ONE['wasmell/wasmellq'] = { must: 'waMusty', sewer: 'waSewer', burnt: 'waBurnt' };
+  P.ONE['wadoor/wadoorq'] = { stuck: 'waShut', loose: 'waLoose' }; P.ONE['wadoor/waseen'] = { yes: 'waWater', no: 'waDry' }; P.ONE['wastart/wastartq'] = { dark: 'waDark', on: 'waLit' };
+  P.ONE['waleak/waleakq'] = { front: 'waLeakFront', back: 'waLeakBack', low: 'waLeakLow' }; P.ONE['waleak/wapour'] = { down: 'waRuns', back: 'waBacks' }; P.ONE['wafill/wafillq'] = { none: 'waNoWater', slow: 'waSlowWater', over: 'waOverfull' }; P.ONE['wafill/waflow'] = { strong: 'waStrong', weak: 'waWeak' };
   P.ONE['washake/wadrum'] = { moves: 'waMoves', stuck: 'waStuck' };
 
-  const RULES = [[/^(?:是|看它是不是) ?LG 的滚筒/, 'waface'], [/什么时候开始晃/, 'wawhen'], [/^按暂停，等滚筒停稳、水排掉/, 'waload'], [/顶板的对角/, 'walevel'], [/推一推滚筒/, 'wadrum'], [/^先拔掉插头。/, 'wabolts'], [/^按暂停，等滚筒停稳，把衣服/, 'waspread'], [/^刚装好的滚筒/, 'waask'], [/^看四只脚/, 'wastand'], [/^还是晃|^还是不行：先不要再用|^还是有味道/, 'wacall'],
+  const RULES = [[/是哪种情况？.*烫|是打不开，还是锁不上/, 'wadoorq'], [/^按 Start\/Pause 暂停/, 'wapause'], [/Child Lock/, 'walock'], [/锁孔边/, 'walatch'], [/^隔着门上的玻璃看/, 'waseen'], [/^拔掉插头，等 (?!1 分钟再插回去。重新)/, 'waunplug'], [/^按电源键，/, 'wastartq'], [/插一盏灯/, 'waoutlet'], [/按住开始键 3 秒/, 'wapress'], [/^还是不行：联系|^还是不启动/, 'wacall'],
+    [/水是从哪里出来|看水从哪里出来/, 'waleakq'], [/^打开正面底部的小盖板，看滤网/, 'wacap'], [/橡胶垫圈/, 'wainlet'], [/有没有裂口/, 'waloose'], [/^进水是哪种情况|^刚按下开始/, 'wafillq'], [/^把冷、热两个水龙头都开到底|^看别的水龙头|^只有接洗衣机的/, 'wataps'], [/背后的进水管，把折弯/, 'wabend'], [/^先关掉两个水龙头，拔掉插头。拧下/, 'waflow'], [/接进水管的口/, 'wascreen'], [/^拔掉插头，等 1 分钟/, 'wareset'], [/^看运输用的东西/, 'wapack'], [/^这台是 2011|^2011 年到|年的召回|^不在里面/, 'warecallq'], [/^关掉冷、热两个水龙头|^修好以前/, 'waoff'], [/^天冷时，水龙头/, 'watowel'], [/^衣服松松地放/, 'waspread'], [/^联系厂家，告诉|^还漏|^还是不进水/, 'wacall'], [/^刚装好的，问安装/, 'waask'],
+    [/^(?:是|看它是不是) ?LG 的滚筒/, 'waface'], [/什么时候开始晃/, 'wawhen'], [/^按暂停，等滚筒停稳、水排掉/, 'waload'], [/顶板的对角/, 'walevel'], [/推一推滚筒/, 'wadrum'], [/^先拔掉插头。/, 'wabolts'], [/^按暂停，等滚筒停稳，把衣服/, 'waspread'], [/^刚装好的滚筒/, 'waask'], [/^看四只脚/, 'wastand'], [/^还是晃|^还是不行：先不要再用|^还是有味道/, 'wacall'],
     [/筒里有没有积水/, 'waseen'], [/脱水转速（Spin）|^看洗的是哪个程序/, 'waspeed'], [/^按暂停，等它停稳/, 'waload'], [/很多泡沫/, 'wasuds'], [/的排水管/, 'wahose'], [/^先拔掉插头，等水放凉/, 'wafilter'], [/往排水口慢慢倒/, 'wapour'], [/Delay End/, 'wacalib'], [/^闻一闻空筒/, 'wasmellq'], [/橡胶圈/, 'waseal'], [/洗衣液盒拉出来/, 'wadrawer'], [/^把筒清空/, 'watub'],
     [/平衡环|^刚搬过机器/, 'waring'], [/^筒里看得到水/, 'waseen'], [/^先不要再洗衣服|^请水管工/, 'waplumb'], [/^通好以后/, 'wahose']];
   const pick = X.pick; X.pick = (zh, id, cat) => cat === 'wash' ? (RULES.find(q => q[0].test(zh)) || [])[1] || '' : pick(zh, id, cat);
 
+  const CODE = /^(?:[A-Za-z0-9 、，]|或|只有|灯闪|灯一直亮|一直闪|次|\/|没有屏幕|和)*[：，]|^代码每家|^别的(?: F 和 E )?代码|灯在闪的|^LG 的 [OI]E、/; RULES.push([CODE, 'wacode']);
   L.LOOKS.wash = {
+    wadoor: [front(24, 6) + padlock(104, 24), front(24, 6) + padlock(104, 24, 1), '停下几分钟后，锁的灯灭了，门就能开', 'A few minutes after it stops, the lock light goes out and the door opens'],
+    wastart: [panel(20, 28, 0) + bad(126, 20), panel(20, 28, 1) + yes(126, 20), '按下开始，灯亮，水流进来', 'After you press start, a light comes on and water runs in'],
+    wacode: [panel(20, 28, 1, 'OE'), panel(20, 28, 1, '45'), '屏幕上只有剩下的时间', 'The display shows only the time that is left'],
+    waleak: [side(50, 2, 'back'), front(24, 6) + yes(108, 16), '洗完地面是干的', 'The floor is dry after a wash'],
+    wafill: [front(24, 6) + bad(108, 16), pool(24, 6) + yes(108, 16), '开始以后几分钟，水进到筒里', 'A few minutes after the start, water runs into the drum'],
+    waover: [N.waOverfull(), pool(24, 6) + yes(108, 16), '进够水就自己停', 'The water stops by itself once there is enough'],
+    wasupply: [g(-40, 0, N.waWeak()), g(-40, 0, N.waStrong()), '水龙头开到底，水流又粗又急', 'With the faucet fully open the water runs thick and fast'],
+    warecall: [top(24, 6, '') + shaking(22, 6), top(24, 6) + yes(108, 16), '型号和序列号不在召回里', 'The model and serial number are not in a recall'],
     wadrain: [pool(24, 6), front(24, 6, 'even') + yes(108, 16), '筒里没有积水，衣服只有点潮，不滴水', 'No water in the drum, and the laundry is damp but does not drip'],
     wasmell: [front(24, 6) + smell(48, 60, 'redl'), front(24, 6) + yes(108, 16), '空筒闻不出霉味或臭味', 'The empty drum has no musty or bad smell'],
     waring: [top(24, 6) + p('M104 30q8 10 0 20M114 24q12 16 0 32', 'go'), top(24, 6) + yes(108, 16), '筒里看不到水，只有一点晃水声', 'No water to see in the drum, only a little sloshing'],
@@ -70,6 +113,7 @@
   };
   L.PART.wash = {
     wdrum: ['装衣服的筒，脱水时转得最快。', 'The drum that holds the laundry. It turns fastest in the spin.'], laundry: ['缠在一边，重量就偏了。大约三分之二满最好。', 'Tangled on one side, it puts the weight there. About two thirds full is best.'], wfeet: ['底下四只能调高低的脚，上面有锁紧螺母。', 'The four feet underneath that can be set higher or lower. Each has a lock nut.'],
+    inlethose: ['背后两根细管，把冷水和热水从水龙头接进来。红色是热水，蓝色是冷水。', 'The two thinner hoses at the back that bring hot and cold water from the faucets. Red is hot, blue is cold.'],
     gasket: ['门口一圈软橡胶，挡住水。头发和线头爱藏在褶里。', 'The soft ring at the door that keeps the water in. Hair and lint hide in its folds.'], drawer: ['放洗衣液的地方，要常拿出来冲一冲。', 'Where the detergent goes. Rinse it out from time to time.'], pumpfilter: ['正面底部小盖板后面，拦住硬币和线头。放掉水再拧开。', 'Behind the small cover at the bottom front. It catches coins and lint. Let the water out before you open it.'],
     draintube: ['背后的软管，把脏水送进墙上的排水管。', 'The hose at the back that takes the dirty water to the drain pipe in the wall.'], wlid: ['停稳以后才能打开。脱水时会锁住。', 'Open it only once the drum stands still. It locks during the spin.'],
     shipbolts: ['运输时固定滚筒的长螺栓，在背后。装好后必须拆掉。', 'Long bolts at the back that hold the drum in transport. They have to come out once the washer is in place.'], foamblock: ['运输时垫在滚筒底下的泡沫，也要拿走。', 'The foam under the drum in transport. It has to come out too.'], wkeys: ['选程序和脱水转速的地方。出故障时，这里会显示代码。', 'Where you choose the cycle and the spin speed. It shows a code when something is wrong.'],

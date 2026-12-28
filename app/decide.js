@@ -20,11 +20,16 @@
     bambu: ['Bambu Lab: announcement of the longer US warranty', 'https://forum.bambulab.com/t/buy-more-save-more-on-filaments-plus-new-30-day-return-window-now-available/258287'],
     lectric: ['Lectric: XP4 manual, p. 68', 'https://cdn.shopify.com/s/files/1/0229/0735/5214/files/XP4-Manual-v1.3.pdf?v=1763584969'],
     lectric3: ['Lectric: XP 3.0 manual, p. 61', 'https://cdn.shopify.com/s/files/1/0229/0735/5214/files/3.0-Manual-Hydraulic-v1.5.pdf?v=1762459148'], aventon: ['Aventon: warranty', 'https://www.aventon.com/pages/warranty'],
+    rbwar: ['Roborock: US warranty', 'https://us.roborock.com/pages/service-warranty'], euwar: ['eufy: how the warranty works', 'https://service.eufy.com/article-description/How-Your-eufy-Warranty-Service-Works'],
+    shiqwar: ["Shark: IQ Robot RV1000AE owner's guide (copy at Home Depot)", 'https://images.thdstatic.com/catalog/pdfImages/68/68efd634-26b0-4b2c-9fa3-234d70635918.pdf'], shaiwar: ["Shark: AI Robot RV2000 owner's guide (copy at Lowe's)", 'https://pdf.lowes.com/productdocuments/41151fa7-48cb-49d0-bb46-c746dd965366/84270957.pdf'],
     irobot: ['iRobot: limited warranty', 'https://homesupport.irobot.com/articles/en_US/Knowledge/3096'],
     bosch: ['Bosch: SHE53B75UC manual, p. 57', 'https://media3.bosch-home.com/Documents/9001964589_A.pdf'],
+    dwwarwh: ['Whirlpool: dishwasher user guide, p. 8', 'https://www.whirlpool.com/content/dam/global/documents/201707/UserGuide-W10901523-RevA(ECO).pdf'], dwwarka: ['KitchenAid: major appliance warranty', 'https://www.whirlpool.com/content/dam/global/documents/201609/warranty-W10896670-W.pdf'], dwwarge: ['GE Appliances: dishwasher manual, p. 24', 'https://images.salsify.com/image/upload/s--is-cXSHS--/da518f9c79ea9964e31d77b9507d3da12a3db05f.pdf'],
+    dwwarsa: ['Samsung: warranty summary', 'https://image-us.samsung.com/SamsungUS/samsungbusiness/pdfs/Samsung_Warranty_Summary.pdf'], dwwarlg: ['LG: dishwasher warranty', 'https://www.lg.com/us/PDF/warranty/ha/LG_Dishwasher_Warranty_22.pdf'],
     lgwash: ['LG: washing machine warranty', 'https://www.lg.com/us/PDF/warranty/ha/WM/WM_1.pdf'],
     samwash: ['Samsung: WA55CG7100 manual, p. 67 (copy hosted by P.C. Richard)', 'https://static.pcrichard.com/docs/WA55CG7100AW_Owners-Manual_01.pdf'], gewash: ['GE Appliances: front load washer manual, p. 35 (copy hosted by P.C. Richard)', 'https://static.pcrichard.com/docs/GFW655SSVWW_Owners-Manual_01.pdf'],
     wpwash: ['Whirlpool: top load washer guide W11099680, p. 16', 'https://www.maytag.com/content/dam/global/documents/201706/useandcareguide-w11099680-reva.pdf'], mtwash: ['Maytag: top load washer guide W10845225, p. 16', 'https://www.maytag.com/content/dam/global/documents/201512/owners-manual-W10845225-RevA.pdf'], amwash: ['Amana: top load washer guide W11578293, p. 18', 'https://www.whirlpool.com/content/dam/global/documents/202301/owners-manual-w11578293-revB.pdf'],
+    sqwash: ['Speed Queen: limited warranty for home laundry', 'https://speedqueen.com/wp-content/uploads/2021/03/speedqueenwarrantyboundnew.pdf'], elwash: ['Electrolux: ELFW7537AW guide A20448601, p. 51 (copy hosted by ManualOwl)', 'https://www.manualowl.com/m/Electrolux/ELFW7537AW/Manual/653519?page=51'],
     elegoo: ['Elegoo: Centauri Carbon manual, p. 18', 'https://elegoo-downloads.oss-us-west-1.aliyuncs.com/tutorials/Centauri%20Carbon/Accompanying/Centauri%20Carbon%20User%20Manual-EN-V1.2.pdf'],
     nhtsarecalls: ['NHTSA: recalls', 'https://www.nhtsa.gov/recalls'], cpsc: ['CPSC: recalls', 'https://www.cpsc.gov/Recalls'],
     ftc: ['FTC: auto warranties', 'https://www.ftc.gov/news-events/news/press-releases/2011/01/ftc-offers-tips-making-most-your-auto-warranty'],
@@ -60,9 +65,24 @@
     GE: { src: 'gewash', months: 12, call: MAKER, phone: '1-833-426-3393', receipt: 1, checked: '2026-12-28', note: ['零件和人工保 1 年。有些型号的电机保 10 年，但只保零件。装错造成的问题不算。', 'Parts and labor are covered for 1 year. On some models the motor is covered for 10, for the part only. Faults from a wrong installation are not included.'] },
     Whirlpool: { src: 'wpwash', months: 12, call: MAKER, phone: '1-800-253-1301', receipt: 1, open: 1, checked: '2026-12-28', note: ['零件和人工保 1 年，只算家里自用。装错造成的问题不算。', 'Parts and labor are covered for 1 year, for use at home only. Faults from a wrong installation are not included.'] },
     Maytag: { src: 'mtwash', months: 12, call: MAKER, phone: '1-800-688-9900', receipt: 1, alter: 1, checked: '2026-12-28', note: ['零件和人工保 1 年。第 2 到 10 年，只保驱动电机和筒壁的零件，不含人工。', 'Parts and labor are covered for 1 year. In years 2 to 10 only the drive motor and the basket walls are covered, for the part and not the labor.'] },
-    Amana: { src: 'amwash', months: 12, call: MAKER, phone: '1-800-843-0304', receipt: 1, alter: 1, checked: '2026-12-28', note: ['零件和人工保 1 年，只算家里自用。装错造成的问题不算。', 'Parts and labor are covered for 1 year, for use at home only. Faults from a wrong installation are not included.'] }
+    Amana: { src: 'amwash', months: 12, call: MAKER, phone: '1-800-843-0304', receipt: 1, alter: 1, checked: '2026-12-28', note: ['零件和人工保 1 年，只算家里自用。装错造成的问题不算。', 'Parts and labor are covered for 1 year, for use at home only. Faults from a wrong installation are not included.'] },
+    // Its length differs by model, so no single one is claimed.
+    'Speed Queen': { src: 'sqwash', months: null, call: MAKER, phone: '1-800-552-5475', receipt: 1, open: 1, checked: '2026-12-28', note: ['零件和人工：TR3 保 3 年，TR5 保 5 年，TR7 保 7 年。TC5 看序列号，以 2102 或更大的数开头的保 5 年，更早的保 3 年。', 'Parts and labor: 3 years for a TR3, 5 for a TR5 and 7 for a TR7. A TC5 goes by its serial number: 5 years if it begins with 2102 or higher, 3 if it is older.'] },
+    Electrolux: { src: 'elwash', months: 12, call: MAKER, phone: '1-877-435-3287', receipt: 1, open: 1, checked: '2026-12-28', note: ['零件和人工保 1 年，第 2 年只保零件。只算家里自用。装错造成的问题不算。', 'Parts and labor are covered for 1 year, and in year 2 the parts only. For use at home only. Faults from a wrong installation are not included.'] }
   };
+  // Makers that also sell other things: their terms are written for the robot vacuums only, never for the brand.
+  const RBVAC = { src: 'rbwar', months: 12, call: MAKER, receipt: 1, alter: 1, checked: '2026-12-28', note: ['没有收据的，从出厂后 3 个月算起。刷子这类消耗品不保，官方店的翻新机保 6 个月。', 'Without a receipt it starts 3 months after the robot left the factory. Consumables such as brushes are not covered, and refurbished ones from the official store have 6 months.'] };
+  const SHVAC = (src, phone) => ({ src, months: 12, call: MAKER, phone, receipt: 1, checked: '2026-12-28', note: ['只保第一个买主，要在授权的店买。电池正常变旧不算。', 'Only the first buyer is covered, and only from an authorized shop. Normal wear of the battery is not included.'] });
+  // The eufy page names no length, so none is claimed.
+  const EUVAC = { src: 'euwar', months: null, call: MAKER, receipt: 1, checked: '2026-12-28' };
   const MODEL = {
+    roborockq5: RBVAC, roborocks7: RBVAC, roborocks8: RBVAC, sharkiq: SHVAC('shiqwar', '1-888-228-5531'), sharkai: SHVAC('shaiwar', '1-888-668-9600'), eufy11s: EUVAC, eufy30c: EUVAC, eufy15cmax: EUVAC,
+    // A maker of both dishwashers and washers has its washer terms in BRAND, so its dishwashers bring their own here, with nothing left over from the washers.
+    whirldw: { src: 'dwwarwh', months: 12, phone: undefined, receipt: 1, open: 1, alter: undefined, checked: '2026-12-28', note: undefined }, samsungdw: { src: 'dwwarsa', months: 12, phone: undefined, receipt: undefined, open: undefined, alter: undefined, checked: '2026-12-28', note: undefined },
+    // The part of its manual for the US names no length, so none is claimed.
+    gedw: { src: 'dwwarge', months: null, phone: undefined, receipt: undefined, open: undefined, alter: undefined, checked: '2026-12-28', note: undefined },
+    kadw: { src: 'dwwarka', phone: '1-800-422-1230', receipt: 1, open: 1, checked: '2026-12-28', note: ['从买的那天算起保 1 年。外观的毛病要在 30 天内说。', 'One year from the day you bought it. Report faults in its looks within 30 days.'] },
+    lgdw: { src: 'dwwarlg', checked: '2026-12-28', note: ['零件和人工保 1 年。主控板、碗篮和内胆的零件保 2 年，直驱电机的零件保 10 年，这两样的人工要自己付。', 'Parts and labor are covered for 1 year. Parts of the control board, racks and tub are covered for 2 years and the direct drive motor for 10, but you pay the labor for those.'] },
     xp3: { src: 'lectric3' },
     ec260: { src: 'dl260', more: [12, '在厂家网站登记过，会再多 1 年。', 'Registering it with the maker adds 1 year.'] },
     kes6551: { src: 'ka6551', months: 24, from: 1 },
@@ -122,8 +142,8 @@
   // A street address, read with its capitals, so "5 miles down the road" is not one.
   const ADDRESS = /\b\d{1,5} (?:[NSEW]\.? )?(?:[A-Z][\w']+ ){1,3}(?:St|Street|Ave|Avenue|Rd|Road|Blvd|Boulevard|Dr|Ln|Lane|Ct|Court|Pl|Place)\b\.?|(?:[\u4e00-\u9fff]{1,8}(?:路|街|道|巷|弄|小区|花园))\s?\d+\s?(?:号|弄|栋|幢|室)(?:\s?\d+\s?(?:号|楼|单元|室|栋))*/g;
   const PRIVATE = /(?:\b(?:serial(?: ?(?:number|no\.?))?|s\/n|sn|vin|licen[cs]e plate|plate (?:number|no\.?))|序列号|机身号|机身编号|出厂编号|车牌号?|车架号)\s*(?:is|是|为|[:：#])?\s*(?=[\u4e00-\u9fff]?[A-Z0-9-]*\d)[\u4e00-\u9fff]?[A-Z0-9][A-Z0-9-]{3,}|[\w.+-]+@[\w-]+\.[\w.]+|\+?\(?\d[\d ().-]{7,}\d|\b(?=[A-Z0-9-]*\d)(?=[A-Z0-9-]*[A-Z])[A-Z0-9][A-Z0-9-]{8,}[A-Z0-9]\b/gi;
-  // A date stays, and so does the model number of a Bosch dishwasher or a washing machine: it is as long as a serial number, but it is what a service needs first.
-  const secret = s => !/^\d{4}[-./ ]\d{1,2}[-./ ]\d{1,2}$|^S[GHP][A-Z]\d\d[A-Z]{1,2}\d{1,2}[A-Z]{1,2}$|^W[KM][A-Z]{0,3}\d{3,4}[A-Z]{2,3}$|^W[AF]\d\d[A-Z]{1,2}\d{4}[A-Z]{1,3}$|^[GP][FT]W\d{3}[A-Z\d]{4,6}$|^[WMN][TFHV]W\d{4}[A-Z]{1,3}\d?$/i.test(s.trim());
+  // A date stays, and so does the model number of a dishwasher or a washing machine: it is as long as a serial number, but it is what a service needs first.
+  const secret = s => !/^\d{4}[-./ ]\d{1,2}[-./ ]\d{1,2}$|^S[GHP][A-Z]\d\d[A-Z]{1,2}\d{1,2}[A-Z]{1,2}$|^W[KM][A-Z]{0,3}\d{3,4}[A-Z]{2,3}$|^W[AF]\d\d[A-Z]{1,2}\d{4}[A-Z]{1,3}$|^[GP][FT]W\d{3}[A-Z\d]{4,6}$|^[WMN][TFHV]W\d{4}[A-Z]{1,3}\d?$|^(?:WD[FPT]|KD[A-Z]{2}|[GP]D[FPT])\d{3}[A-Z]{3,6}\d?$|^DW[89]0[A-Z]{1,2}\d{4}[A-Z]{1,3}$|^LD[A-Z]{1,3}\d{4}[A-Z]{1,3}$/i.test(s.trim());
   const personal = s => [...String(s).match(ADDRESS) || [], ...(String(s).match(PRIVATE) || []).filter(secret)], clean = (s, w) => String(s).replace(ADDRESS, w).replace(PRIVATE, m => secret(m) ? w : m);
 
   const api = { CHECKED, S, BRAND, MODEL, FIELDS, warrantyOf, covered, amount, total, blank, shut, advise, personal, clean };

@@ -6,13 +6,13 @@
   // The makers' pages tell what to put right, not how the parts work together inside, so there is no "how it works" here.
   const NONE = { ...K, modesOf: () => [], none: true };
   const wash = {
-    api: A, build: window.buildWash, first: ['wadrain', 'wasmell', 'washake'], ghost: ['wbody'], hidden: ['foamblock', 'laundry', 'draintube'], far: ['wbody', 'wdrum'], rear: ['shipbolts', 'draintube'],
+    api: A, build: window.buildWash, first: ['wadrain', 'wasmell', 'washake', 'waleak', 'wafill', 'wadoor', 'wastart'], ghost: ['wbody'], hidden: ['foamblock', 'laundry', 'draintube', 'inlethose'], far: ['wbody', 'wdrum'], rear: ['shipbolts', 'draintube', 'inlethose'],
     marks: true, worth: true, alias: {}, kinds: [], kind: () => '', works: () => NONE, usual: m => m.kb.map(e => e.id),
     query: ['洗衣机 ', 'washing machine '],
     ask: { who: 'You help people troubleshoot a washing machine, front load or top load, from makers such as LG, Samsung, GE, Whirlpool and Maytag.', thing: 'Washing machine', stop: 'Say when to stop using it and contact the maker. Tell the user to wait until the drum stands still before opening the door, and to pull the plug before working at the back. Never tell the user to open the cabinet, or to tilt or move the washer alone.', off: 'If the problem is not about a washing machine, say this tool cannot help with it.' },
     text: {
       zh: {
-        ph: '例如：洗完筒里还有水', ph2: '例如：洗完筒里还有水', anyt: '洗衣机', sysn: '系统按零件的用途分组，不代表内部接线。', guide: { addph: '例如：屏幕上显示 OE 或 5C', danger: '冒烟、焦味、摸着发麻，或水流到插座旁边？点这里' }, nothingt: '洗衣机目前收了三类问题：排不出水或甩不干，有霉味或臭味，脱水时晃动大。别的问题可以联网查找，或联系厂家。',
+        ph: '例如：洗完筒里还有水', ph2: '例如：洗完筒里还有水', anyt: '洗衣机', sysn: '系统按零件的用途分组，不代表内部接线。', guide: { addph: '例如：屏幕上显示 OE 或 5C', danger: '冒烟、焦味、摸着发麻，或水流到插座旁边？点这里' }, nothingt: '洗衣机目前收了这些问题：排不出水或甩不干，漏水，不进水，有霉味或臭味，脱水时晃动大，门打不开或锁不上，不启动，还有屏幕上的代码。别的问题可以联网查找，或联系厂家。',
         elec: '动手前先按暂停，等滚筒停稳再开门。拧滤网、拆螺栓前先拔插头，插头旁边有水就先关断路器。要挪机器就两个人一起挪，叠放的不要自己挪。', pro: '这一项请交给厂家。', hand: '转给厂家客服', handt: '这里的检查没有解决问题。把下面的记录发给厂家客服或维修店。',
         first: [['冒烟、焦味或火花', null], ['碰到机器会发麻', null], ['水流到插座或电线旁边', 'wet']],
         injuries: [['触电，手松不开', 'shock'], ['叫不醒、没有呼吸、触电倒下', 'out'], ['在流血', 'bleed'], ['被烫伤', 'burn']],
@@ -23,7 +23,7 @@
         x: { to: { solved: '看原来的问题还在不在', hand: '停下来，转给厂家', stop: '马上停下，先处理触电危险', danger: '马上停用，先保证安全' } }
       },
       en: {
-        ph: 'For example: water is left in the drum', ph2: 'For example: water is left in the drum', anyt: 'Any washing machine', sysn: 'Systems group parts by what they do. They do not show how wiring runs inside.', guide: { addph: 'For example: the display shows OE or 5C', danger: 'Smoke, a burning smell, a tingle, or water near an outlet?' }, nothingt: 'Washing machines cover three problems so far: water that stays in or laundry that stays wet, a musty or bad smell, and shaking in the spin. For anything else, search the web or contact the maker.',
+        ph: 'For example: water is left in the drum', ph2: 'For example: water is left in the drum', anyt: 'Any washing machine', sysn: 'Systems group parts by what they do. They do not show how wiring runs inside.', guide: { addph: 'For example: the display shows OE or 5C', danger: 'Smoke, a burning smell, a tingle, or water near an outlet?' }, nothingt: 'Washing machines cover these problems so far: water that stays in or laundry that stays wet, leaks, water that does not come in, a musty or bad smell, shaking in the spin, a door that stays shut or does not lock, a washer that does not start, and the codes on the display. For anything else, search the web or contact the maker.',
         elec: 'Press pause first and open the door only once the drum stands still. Pull the plug before you open the filter or take out any bolts, and with water near the plug switch off the breaker first. Moving the washer takes two people. Do not move a stacked one yourself.', pro: 'Leave this one to the maker.', hand: 'Hand it to the maker\'s support', handt: 'The checks here did not solve it. Send this record to the maker\'s support or a repair shop.',
         first: [['Smoke, a burning smell or sparks', null], ['Touching it makes your hand tingle', null], ['Water near an outlet or a cord', 'wet']],
         injuries: [['Being shocked and cannot let go', 'shock'], ['Will not wake up, not breathing, or collapsed after a shock', 'out'], ['Bleeding', 'bleed'], ['Burned', 'burn']],

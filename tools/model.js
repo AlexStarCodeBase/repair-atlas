@@ -18,9 +18,11 @@ const MEANT = {
   'ec9155/steam': 'its manual names no cause of weak steam that could be shown',
   'silvia/warranty': 'the maker publishes no terms for home machines, so the page sends the reader to the seller', 'go/warranty': 'the same',
   'roomba600/works': 'the pages we could read do not say how its parts work together',
+  'roombai/works': 'the same', 'roombaj/works': 'the same', 'roborockq5/works': 'the same', 'roborocks7/works': 'the same', 'roborocks8/works': 'the same', 'sharkiq/works': 'the same', 'sharkai/works': 'the same', 'eufy11s/works': 'the same', 'eufy30c/works': 'the same', 'eufy15cmax/works': 'the same',
   'bosch300/works': 'its manual says what to clean, not how the parts work together',
+  'bosch100/works': 'the same', 'bosch500/works': 'the same', 'bosch800/works': 'the same', 'whirldw/works': 'the same', 'kadw/works': 'the same', 'gedw/works': 'the same', 'samsungdw/works': 'the same', 'lgdw/works': 'the same',
   'lgfront/works': 'the pages say what to put right, not how the parts work together',
-  'lg4370/works': 'the same', 'lgtop/works': 'the same', 'samfront/works': 'the same', 'samtop/works': 'the same', 'gefront/works': 'the same', 'getop/works': 'the same', 'whfront/works': 'the same', 'whtop/works': 'the same', 'mtfront/works': 'the same', 'mttop/works': 'the same', 'amtop/works': 'the same'
+  'lg4370/works': 'the same', 'lgtop/works': 'the same', 'samfront/works': 'the same', 'samtop/works': 'the same', 'gefront/works': 'the same', 'getop/works': 'the same', 'whfront/works': 'the same', 'whtop/works': 'the same', 'mtfront/works': 'the same', 'mttop/works': 'the same', 'amtop/works': 'the same', 'lg3600/works': 'the same', 'sam55/works': 'the same', 'sqtop/works': 'the same', 'elfront/works': 'the same'
 };
 // Figures the page shows as "not in the sources". They may stay empty, but never by accident.
 const FIGURES = { car: ['oil', 'lug', 'cool', 'brake', 'key'], semi: ['heat', 'pf', 'tank', 'valve'], bean: ['tank'], pod: ['tank'], printer: [], ebike: [], vacuum: [], dish: [], wash: [] };
@@ -36,7 +38,7 @@ function check(m) {
     { what: 'guided checks the others of its kind have', file: list('app/', 'flows.js'), missing: same(m).filter(id => !guided.includes(id) && !MEANT[m.id + '/' + id]) },
     { what: 'guided checks without a fault', file: list('app/', 'flows.js'), missing: guided.flatMap(id => T.faults(a, m.id, id)).map(x => x.join(' ')) },
     { what: 'how it works, and what if', file: list('app/', 'works.js'), missing: (w => w.length ? w.filter(x => !W[k in W ? k : 'car'].faultsOf(m.id, x).length && !MEANT[m.id + '/' + x]) : MEANT[m.id + '/works'] ? [] : ['none'])(W[k in W ? k : 'car'].modesOf(m.id)) },
-    { what: 'warranty for "Repair or replace?"', file: 'app/decide.js', missing: isCar(m) || D.BRAND[m.brand] || MEANT[m.id + '/warranty'] ? [] : [m.brand] },
+    { what: 'warranty for "Repair or replace?"', file: 'app/decide.js', missing: isCar(m) || D.BRAND[m.brand] || (D.MODEL[m.id] || {}).src || MEANT[m.id + '/warranty'] ? [] : [m.brand] },
     { what: 'key figures found in their source, with page and date', file: 'tools/figures.json', missing: isCar(m) ? C.FIGURES.filter(f => m[f] && !(REG.cars[m.id] || {})[f] && /\d+ (miles|qt|lb)|minute|CR\d|DOT|cool/.test(m[f][1])) : a.FIGURES.filter(f => m[f] && !((REG[cat] || {})[m.id] || {})[f]) },
     { what: 'a picture for every problem', file: 'app/looks.js', soft: 1, missing: kb.filter(e => !L.look(cat, e.id)).map(e => e.id) },
     { what: 'figures the sources give', file: list('app/', 'models.js'), soft: 1, missing: FIGURES[k in FIGURES ? k : 'car'].filter(x => m[x] == null && !(m.ev && ['oil', 'cool'].includes(x))) }
