@@ -63,7 +63,7 @@
   Object.assign(P.N, N); for (const k in N) D['pair-' + k] = N[k];
   P.ONE['dwwater/dwplate'] = { yes: 'dwIs53', no: 'dwNot53', unsure: 'dwNoPlate' }; P.ONE['dwwater/dwmuch'] = { lots: 'dwLots', little: 'dwLittle', code: 'dwCode' };
 
-  const RULES = [[/^打开门，看门里面/, 'dwplate'], [/程序走完后/, 'dwmuch'], [/^关好门/, 'dwreset'], [/撬开排水泵盖/, 'dwpump'], [/^等它凉了/, 'dwfilter'], [/^看水槽下面/, 'dwhose'], [/^还有水/, 'dwcall'], [/^不要照这里/, 'dwnot'], [/^看水槽是不是/, 'dwsink'], [/疏通剂/, 'dwpour'], [/^不到两杯/, 'dwsmall'], [/^内壁上/, 'dwdrops'], [/^每次洗完/, 'dwlook']];
+  const RULES = [[/^打开门，看门里面/, 'dwplate'], [/程序走完后/, 'dwmuch'], [/^关好门/, 'dwreset'], [/撬开排水泵盖/, 'dwpump'], [/^等它凉了|取出下碗篮，把(上)?滤网逆时针转/, 'dwfilter'], [/^看水槽下面/, 'dwhose'], [/^还有水/, 'dwcall'], [/^不要照(这里| Bosch)/, 'dwnot'], [/^看水槽是不是/, 'dwsink'], [/疏通剂/, 'dwpour'], [/^不到两杯/, 'dwsmall'], [/^内壁上/, 'dwdrops'], [/^每次洗完/, 'dwlook']];
   // The lists: first what is the same in several of them, then one drawing for each problem.
   const STILL = /^(还是|还在|还有水|碗还是|仍|有代码，或|水从正下方来|水从机器底下来|别的代码|又出现)/;
   RULES.push([STILL, 'dwcall'], [/^按住 Cancel|^开机，按住 Start|按住 Cancel\/Drain 键|按住 Start 键/, 'dwreset'], [/松开卡箍/, 'dwflush'], [/^打开水槽的水龙头/, 'dwtap'], [/^水槽边上有个|^水从水槽边/, 'dwgap'], [/^看水槽自己/, 'dwsink'], [/^看(水槽下面的)?排水管/, 'dwhose'], [/^程序走完后/, 'dwmuch'], [/滤网那个坑|没有细滤网|^有细滤网|^滤网下面|^水是脏的/, 'dwsmall'], [/^下一次开始/, 'dwreset'], [/^先在上面的型号|^在上面选/, 'dwplate']);
