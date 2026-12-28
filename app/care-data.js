@@ -176,6 +176,7 @@
     nolabel: ['没有洗标，先别下水。', 'Without a label, do not wash it yet.'], nolabelm: ['没有洗标，所以选了最稳妥的：冷水，不烘。这是我们的建议。', 'Without a label we chose the safest way: cold water and no dryer. This is our own advice.'],
     handlab: ['洗标写只能手洗，就手洗。', 'If the label says hand wash, wash it by hand.', 'symbols', 'wool'], handown: ['你这台的说明书把标着“可手洗”的衣服放在这个程序：', 'Your washer\'s manual puts clothes marked hand-washable on this cycle: ', 'lgman:23'],
     awaywhy: ['你这台的说明书写了：不要洗防水的衣物，会剧烈抖动，损坏机器。', 'Your washer\'s manual says not to wash waterproof clothes. They can shake it hard and damage the tub.'], awaydo: ['换一台允许洗防水衣物的机器，例如有 Bedding/Waterproof 程序的三星。', 'Use a washer that allows it, such as a Samsung with a Bedding/Waterproof cycle.', 'samcyc'], awaycare: ['或者交给 GORE-TEX 授权的护理店。', 'Or take it to a care service authorized by GORE-TEX.', 'gorehow'],
+    dryer: ['先看洗标：烘干的图标打了叉，就别烘，晾干。', 'Look at the care label first. If the dryer symbol is crossed out, hang it up instead.', 'symbols'],
     put: ['你这台的说明书把防水的衣物放在这个程序里。', 'Your washer\'s manual puts waterproof clothes in this cycle.'],
     downwet: ['外层防水的羽绒服不要放进你这台：它的说明书不让洗防水衣物。', 'Keep a down jacket with a waterproof shell out of your washer. Its manual rules out waterproof clothes.', 'lgman:18']
   };
