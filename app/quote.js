@@ -5,7 +5,7 @@
   const node = typeof module !== 'undefined', M = node ? require('./match.js') : root.AtlasMatch, N = node ? require('./named.js') : root.AtlasNamed, K = node ? require('./decide.js') : root.AtlasDecide, J = node ? require('./cars-quote.js') : root.AtlasCarsQuote;
 
   // --- the job ---
-  const PADS = /\b(brake )?pads?\b|刹车片|刹车皮|煞车皮|来令片|制动片|前片(?=[和跟与加连带、+\/ ]*前?[盘碟])/i, ROTORS = /\b(rotors?|dis[ck]s?)\b|(刹车|煞车|制动)(盘|碟)|碟盘|碟片|片(和|跟|与|加|连|带|、|\+|\/| )*(刹车|前)?(盘|碟)/i, BRAKES = /\bbrakes?\b|刹车|煞车|制动/i;
+  const PADS = /\b(brake )?pads?\b|刹车片|刹车皮|煞车皮|来令片|制动片|前片(?=[和跟与加连带、+\/ ]*前?[盘碟])|(?<=(?<!方向|离合|仪表|[底光键硬托压转罗])[盘碟](?:和|跟|与|加|连|带|、|\+|\/| )*)[前后]?片(?![子刻段区])/i, ROTORS = /\b(rotors?|dis[ck]s?)\b|(刹车|煞车|制动)(盘|碟)|碟盘|碟片|片(和|跟|与|加|连|带|、|\+|\/| )*(刹车|前)?(盘|碟)|(?<!方向|离合|仪表|[底光键硬托压转罗])[盘碟](?:和|跟|与|加|连|带|、|\+|\/| )*[前后]?片(?![子刻段区])/i, BRAKES = /\bbrakes?\b|刹车|煞车|制动/i;
   const FRONT = /\bfronts?\b|前(轮|面|边|轴|桥|刹|煞|制动|片|盘|碟|后|左|右)|左右前/i, REAR = /\brears?\b|\bback (brakes?|pads?|rotors?|axle|wheels?|ones)\b|\b(all (four|4)|both axles|four wheels)\b|后(轮|面|边|轴|桥|刹|煞|制动|片|盘|碟)|前后|四个?轮|四个都/i;
   const SHOP = /\b(quot\w+|estimates?|wants?|charg(e|es|ing)|ask(s|ing)|shops?|mechanics?|dealers?(hips?)?|garage|they (say|said)|says? i need|told me)\b|报价|要价|开价|修理店|修车店|店里|这家店|师傅|4s|车行|他们(说|要)|收我|让我(换|花)|要我(换|花)|报(?=\s*[$￥¥]?\d)/i;
   const OWN = /\b(myself|diy|install(ing)?|how (do i|to)(?! (?:stop|tell|know|ask|say|talk|avoid|negotiate|decide|respond|judge|make sure|push back|get (?:them|a)))|(bought|ordered)\b[^.,;]{0,20}\b(pads?|rotors?|parts)|paid|already (replaced|changed|done))\b|自己(换|装|动手)|怎么换|买了[^，。]{0,8}(片|盘|零件|配件)|已经?(付|换|修)|换过|刚换/i, FIRM = /\b(quot\w+|estimates?|wants?|asking)\b|报价|要价|开价|让我|要我|报(?=\s*[$￥¥]?\d)/i;
@@ -78,7 +78,7 @@
   // --- signs that the brakes may not hold. Then the car should not be driven, and the price can wait. ---
   const WORN = /\bgrind(s|ing)?\b(?! (the |down )?(rotors?|dis[ck]s?))|\bmetal[- ]?(on|to|against)[- ]?metal\b|\b(metal\w*|scraping) (noise|sound|scrap\w*|grind\w*)|\bscraping\b|\b(worn|down) (down )?to (the )?(metal|backing)|\b(pedal|brakes?)\b[^.,;]{0,24}\b(soft|spongy|mushy|squishy|sinks?|sinking|fad(es?|ing)|weak)\b|\b(soft|spongy|mushy|sinking|low) (brake )?(pedal|brakes)\b|\b(longer|more distance|farther|further) to stop\b|\b(barely|hardly|won'?t|doesn'?t|does not|will not|can'?t|cannot) (really |even )?(stop|brake|slow)(s|ing)?\b(?! (calling|texting|push\w*|ask\w*|talk\w*))|\b(forever|ages|a long time|so long) to (stop|slow)\b|\bred (brake )?(warning )?light\b|\bbrake (warning )?light (is |came |stays |just came )*on\b|\bbrake fluid (is )?(leak\w*|low)|\bleak\w* brake fluid|踏板[^，。,.]{0,8}(软|下沉|沉下去|到底|没力|变低)|刹车[^，。,.]{0,8}(发软|变软|太软|越来越软|没劲|没力|变弱|不灵|失灵)|金属[^，。,.]{0,4}(声|响)|磨金属|铁磨铁|磨到(底|铁|金属)|(刹车|制动)(警告|故障)?灯[^，。,.]{0,5}亮|红灯[^，。,.]{0,4}亮|(刹车|制动)距离[^，。,.]{0,5}(长|远)|(漏|少)(了)?(刹车油|制动液)|(刹车油|制动液)[^，。,.]{0,4}(漏|少)/gi;
   const DENY = /\b(no|not|without|never|isn'?t|aren'?t|don'?t|doesn'?t|didn'?t|nothing)( (any|really|hear|heard|hearing|feel|have|a|the|is|are|it|there|brake|signs? of|ever))*\s*$|(没有?|不|无|未|并没)(听到|听见|任何|什么|出现|觉得|有|感觉)*$/i;
-  const UNLIKE = /(?<!有)(?:没有?|未|不)(?:失灵|不灵|变弱|变软|发软|亮)$|(?:\bnot|n't)(?: really| too| at all)? (?:soft|spongy|mushy|squishy|weak|sinking|fading)$/i;   // the sign itself is denied inside the words that name it
+  const UNLIKE = /(?<!有)(?:没有?|未|不)(?:会|觉得|感觉|感到)*(?:失灵|不灵|变弱|[变发偏]?软|下沉|变低|亮)$|(?:\bnot|n't)(?: really| too| at all)? (?:soft|spongy|mushy|squishy|weak|sinking|fading)$/i;   // the sign itself is denied inside the words that name it
   const signs = s => { const q = M.plain(String(s || '')); for (const m of q.matchAll(WORN)) if (!UNLIKE.test(m[0]) && !DENY.test(q.slice(0, m.index)) && !/^[^，。,.;]{0,24}(正常|没问题|\bfine\b|\bnormal\b)/i.test(q.slice(m.index).replace(/^.*?(软|soft)/i, ''))) return true; return false; };
 
   // Nobody can list every way of saying that a car does not stop. So it is read the other way round: from a quote are taken the words that say all is well (sound, in cars-kb.js),
@@ -115,10 +115,17 @@
     const on = jobOf(s), front = REAR.test(on) ? false : FRONT.test(s) ? true : null; if (!pads && !rotors && !(front && sums.length)) return null;
     const job = pads && rotors ? 'both' : pads ? 'pads' : rotors ? 'rotors' : 'brakes', work = split(q); return { front, parts: job, amounts: sums, told: told(q, job), work };
   }
+  // A quote without a card of its own (rear brakes, or front and rear) that is told with its amount and without a noise or a job already done: the page about any quote is the answer.
+  const AFTER = /[换修付花做装][了好完]|还是|仍|又|[之以]后|\b(?:paid|after|since|still|again)\b/i, general = (q, r) => { const s = M.plain(String(q || '')).replace(QUIETER, ' '); return !!r && !r.kind && r.front === false && r.amounts.length > 0 && !NOISE.test(s) && !AFTER.test(s); };
   // Who quoted: a letter, a number, a well-known name or the kind of shop. null = not said. 'other' = said to be another one.
   const WHO = [[/\b(another|other|different|second|third|next) (shop|place|dealer\w*|garage|mechanic|quote|estimate|store)\b|\b(shop|place|garage|quote|estimate) (two|three|2|3)\b|另外?(的)?一?(家|个|份|间)|第[二三]\s?(家|份|个)|别的店|换(了)?一家|[乙丙]店/i, () => 'other'], [/\b(?:shop|garage|dealer|place|quote) ([a-e]|\d)\b(?! ?(?:mm|%))/i, m => m[1].toLowerCase()], [/([A-Ea-e甲])\s?(?:店|家|厂)/, m => m[1].toLowerCase()],
-    [/\b(midas|firestone|pep ?boys|jiffy lube|meineke|monro|goodyear|walmart|costco|sears|les schwab|ntb|valvoline|mavis|just brakes|brakes plus|big o|discount tire|autozone)\b/i, m => m[1].toLowerCase().replace(/\s/g, '')], [/\bdealer(ship)?s?\b|4s店?/i, () => 'dealer'], [/\b(independent|local) (shop|garage|mechanic)\b|路边店|私人店/i, () => 'independent']];
-  const who = q => { for (const [re, f] of WHO) { const m = re.exec(q); if (m) return f(m); } return null; };
+    [/\b(midas|firestone|pep ?boys|jiffy lube|meineke|monro|goodyear|walmart|costco|sears|les schwab|ntb|valvoline|mavis|just brakes|brakes plus|big o|discount tire|autozone)\b/i, m => m[1].toLowerCase().replace(/\s/g, '')], [/\bdealer(ship)?s?\b|4s店?|经销商/i, () => 'dealer'], [/\b(independent|local) (shop|garage|mechanic)\b|路边店|私人店/i, () => 'independent']];
+  // A shop by its own name: "松林店报价", "Pine Grove Auto wants". Words for any shop, such as "修理店" or "the garage", name none.
+  const NAMED = /(?:^|[^\u4e00-\u9fff]|[去在到是给问从找让被说和跟与])([\u4e00-\u9fff]{2,6}?)的?(?:修理|修车|汽修|维修|快修|汽车)?店(?!里)/, ANYSHOP = /[家个们到去在回进送来说]$|^(?:这|那|该|本|原|同|别|其他|另|哪|某)|修理|修车|维修|汽修|快修|汽车|轮胎|零件|配件|专卖|直营|连锁|旗舰|路边|私人|独立|附近|便宜|刹车|电瓶|空调|保养|美容|小|大|新|老|旧/, SIGNED = /\b([A-Z][\w'’&]+(?: [A-Z][\w'’&]+){0,2}) (?:Auto(?:motive)?|Garage|Motors|Tires?)\b/, ANYNAME = /^(?:the|my|our|a|an|this|that|another|other|local|front|rear|new|all|any|your)$/i;
+  const named = q => { const z = NAMED.exec(q), e = SIGNED.exec(q), zh = z && z[1].replace(/^.*[片盘碟去在到是给问从找让被说](?=[\u4e00-\u9fff]{2})/, ''), en = e && e[1].replace(/^(?:the|at|my|our) /i, ''); return zh && zh.length > 1 && !ANYSHOP.test(zh) ? zh : en && !ANYNAME.test(en) ? en.toLowerCase() : null; };
+  const who = q => { for (const [re, f] of WHO) { const m = re.exec(q); if (m) return f(m); } return named(String(q || '')); };
+  // Two shops, by what the words call them. A longer form of one name ("去松林" and "松林") is no second shop.
+  const apart = (a, b) => a === 'other' || !!a && !!b && a !== b && !(a.length > 1 && b.length > 1 && (a.endsWith(b) || b.endsWith(a)));
   // The amounts that are neither the labor nor the parts of the same words.
   const totals = (q, w = split(q)) => amounts(q).filter(a => !w || a.n !== w.labor && a.n !== w.parts);
   // Two quotes in one question, each with a total of its own and told apart by the shop: the words of each, or null. What stands before the first one (the car) goes with both.
@@ -129,21 +136,23 @@
     }
     return out.length > 1 ? out.map(o => (lead.trim() + ' ' + o.text.trim()).trim()) : null;
   }
-  // How words typed after "edit" stand to the quote that was on the page (was = read of it, d = its answers, its words): 'adds' = they only add to it; 'own' = a whole quote of
-  // its own, which takes nothing over; 'ask' = they bring an amount, a breakdown or a shop that does not go with it, and only the reader can say; null = something else.
+  // How words typed after "edit" stand to the quote that was on the page (was = read of it, d = its answers, its words): 'adds' = they only add to it; 'own' = a whole quote,
+  // which the page asks about unless it is the same one told again (again); 'ask' = they bring an amount, a breakdown or a shop that does not go with it, and only the reader can say; null = something else.
   const ELSEWISE = /\b(tires?|tyres?|tread|engine|battery|alternator|coolant|radiator|transmission|wipers?|headlights?|start(s|ed|ing)?|leak\w*|suspension|struts?|shocks?|a\/?c)\b|胎|机油|电瓶|发动机|变速箱|雨刮|空调|打不着|启动|漏|减震/i;
   function relate(more, was, d, words) {
-    if (was.kind) return J.relate(more, was, d, words, { plain: x => M.plain(String(x || '')), amounts, amount: K.amount, who, shop: SHOP });
+    if (was.kind) return J.relate(more, was, d, words, { plain: x => M.plain(String(x || '')), amounts, amount: K.amount, who, apart, shop: SHOP });
     const s = M.plain(String(more || '')), w = split(more), full = w && w.labor !== null && w.parts !== null, t = told(more, was.parts), sum = totals(more, w), names = parts(s).some(Boolean), kept = K.amount(d.n), a = who(more), b = who(words);
     if (!s || REAR.test(jobOf(s)) && !FRONT.test(s) || OWN.test(s) && !FIRM.test(s)) return null;
-    if (sum.length && names || (a === 'other' || a && b && a !== b) && (sum.length || full) && names) return 'own';
+    if (sum.length && names || apart(a, b) && full && names) return 'own';
     const says = ITEM.some(k => t[k] !== null), on = t.thick !== null || t.items !== null || names || /\breplac\w*|\bneed\w*|换/i.test(s) || s.length < 40;
     if (ELSEWISE.test(s) || !(says && on || sum.length && (SHOP.test(s) || s.length < 40))) return null;
-    if (a === 'other' || a && b && a !== b || sum.length && !(kept !== null && sum.some(x => x.n === kept)) && (kept !== null || d.split)) return 'ask';
+    if (apart(a, b) || sum.length && !(kept !== null && sum.some(x => x.n === kept)) && (kept !== null || d.split)) return 'ask';
     if (full && kept !== null && (w.labor + w.parts > kept * 1.005 || w.labor + w.parts < kept * .8)) return 'ask';
     if (full && was.work && was.work.labor !== null && was.work.parts !== null && (w.labor !== was.work.labor || w.parts !== was.work.parts)) return 'ask';
     return 'adds';
   }
+  // A whole quote ('own') that is the one before, told again: no other shop, and no total that was not there already. Its answers stay. Any other whole quote is asked about.
+  const again = (more, was, d, words) => { const s = was.kind && J.sums(more, amounts), now = s ? s.sum ? [s.sum] : s.rest : totals(more), old = [K.amount(d.n), ...was.amounts.map(a => a.n)]; return !apart(who(more), who(words)) && now.length > 0 && now.every(a => old.includes(a.n)); };
   // A quote for brakes, on any wheel, told together with a sign that they may not hold.
   const unsafe = (q, sound = q) => { const s = M.plain(String(q || '')); return BRAKES.test(s.replace(PADS, '刹车')) && (SHOP.test(s) || !!amounts(q).length) && signs(sound); };
 
@@ -197,14 +206,14 @@
   }
 
   const T = {
-    zh: { quote: '报价', unknown: '未知', bad: '请只填数字', cur: '货币', curq: '是哪种钱？选一下。', nocar: '车型没写，或不在我们的资料里。复制后自己加上车型，店里好核对。', noyear: '年份没写。在上面的问题里补上，店里好核对。',
+    zh: { quote: '报价', unknown: '未知', bad: '请只填数字', cur: '货币', curq: '是哪种钱？选一下。', nocar: '车型没写，或不在我们的资料里。复制后自己加上车型，店里好核对。', noyear: '年份没写。在上面的问题里补上，店里好核对。', open: v => `车身或版本还没确认（${v}）。发之前补上，规格才对得上。`,
       joined: '这句话已经接在刚才那份报价后面。', own: '这是另一份报价', same: a => `这和刚才那份${a ? ' ' + a + ' ' : ''}报价是同一份吗？`, samet: '里面的金额、明细或店家和刚才的对不上。选好之前，不会生成发给店里的话。', yes2: '是同一份，更新它', no2: '是另一份，单独看', later: a => `把这句话接到刚才那份${a ? ' ' + a + ' ' : ''}报价后面`, two: n => `你写了 ${n} 份报价。先看哪一份？`, twot: '一次看一份，两家的金额和依据不会混在一起。', many: n => `你写了 ${n} 个金额。哪一个是这次的总价？`, split: '都是分项，没写总价', where: '是前面的刹车吗？', front: '前面', rear: '后面，或前后都换',
       say: { both: '单看总价还不能判断。先弄清楚为什么刹车片和刹车盘都要换。', pads: '单看总价还不能判断。先弄清楚刹车片还剩多厚。', rotors: '单看总价还不能判断。先弄清楚刹车盘为什么要换。', brakes: '单看总价还不能判断。先弄清楚要换哪些零件、为什么。' }, nosum: '还不知道报价。空着就是未知，不会当成 0。', whole: '店里该给的说法都有了，但这是店里说的，没有独立核实。不放心，就请另一家也写一张报价单。',
       q: { both: '店里提供了刹车片厚度，或换刹车盘的理由吗？', pads: '店里提供了刹车片厚度，或更换的理由吗？', rotors: '店里提供了刹车盘厚度，或更换的理由吗？', brakes: '店里提供了刹车片厚度，或更换的理由吗？' }, proof: { yes: '有，填一下', no: '没有，帮我问', unsure: '不确定' }, tick: '店里给了哪几样？点一下，内容可填可不填。',
       item: { thick: r => r === 'rotors' ? '前刹车盘厚度' : '前刹车片厚度', why: r => ({ pads: '换刹车片的理由', brakes: '换哪些零件和理由' })[r] || '换刹车盘的理由', items: () => '零件和人工明细' }, ph: { thick: '例如：2 mm', why: '例如：低于最小厚度' },
       have: '店里说过的', havet: '（店里的说法，没有核实）', gap: '还缺的依据', send: '发给店里的话', only: '只复制，不会自动发送。', to: { en: 'English', es: 'Español', zh: '中文' }, copy: '复制这段话', copied: '已复制', copyno: '无法自动复制，请选中文字复制。', danger: '刹不住、踏板发软、磨金属声或刹车灯亮？点这里', rec: '放进维修记录', more: '看报价的一般方法', thickq: '刹车片剩多厚该换',
       line: { sum: s => '店里报价：' + s, thick: '店里说的厚度', why: '店里说的更换理由', items: '店里给了零件和人工明细', none: '店里还没给：' } },
-    en: { quote: 'Quote', unknown: 'Unknown', bad: 'Numbers only', cur: 'Currency', curq: 'Which currency is it? Please pick one.', nocar: 'No car given, or not one we know. Add it to the message yourself, so the shop can match it.', noyear: 'No year given. Add it to your question above, so the shop can match it.',
+    en: { quote: 'Quote', unknown: 'Unknown', bad: 'Numbers only', cur: 'Currency', curq: 'Which currency is it? Please pick one.', nocar: 'No car given, or not one we know. Add it to the message yourself, so the shop can match it.', noyear: 'No year given. Add it to your question above, so the shop can match it.', open: v => `Which version it is has not been settled (${v}). Add it to the message, so that the parts match.`,
       joined: 'Added to the quote you were looking at.', own: 'This is a different quote', same: a => `Is this the same quote as the ${a ? a + ' ' : ''}one before?`, samet: 'The amount, the breakdown or the shop does not match it. Until you choose, there is no message to send.', yes2: 'Same quote, update it', no2: 'Another quote, on its own', later: a => `Add this to the ${a ? a + ' ' : ''}quote before`, two: n => `You gave ${n} quotes. Which one first?`, twot: 'One at a time, so that the amounts and reasons of two shops do not mix.', many: n => `You gave ${n} amounts. Which one is the total for this job?`, split: 'These are separate items, no total', where: 'Is it for the front brakes?', front: 'Front', rear: 'Rear, or front and rear',
       say: { both: 'The total alone cannot tell you. First find out why both the pads and the rotors need replacing.', pads: 'The total alone cannot tell you. First find out how thick the pads still are.', rotors: 'The total alone cannot tell you. First find out why the rotors need replacing.', brakes: 'The total alone cannot tell you. First find out which parts need replacing, and why.' }, nosum: 'The price is not known yet. Empty means unknown, never zero.', whole: 'The shop has given its reasons for everything. They are the shop\'s words and nobody else has checked them. If you are not sure, get a written estimate from a second shop.',
       q: { both: 'Did the shop give you the pad thickness, or a reason to replace the rotors?', pads: 'Did the shop give you the pad thickness, or a reason to replace them?', rotors: 'Did the shop give you the rotor thickness, or a reason to replace them?', brakes: 'Did the shop give you the pad thickness, or a reason for the work?' }, proof: { yes: 'Yes, add it', no: 'No, help me ask', unsure: 'Not sure' }, tick: 'What did the shop give you? Tap each one. The details are optional.',
@@ -241,7 +250,7 @@
       el('div', { className: 'qt-sum' }, el('label', {}, el('b', { textContent: t.quote }), el('span', { className: 'dc-money' }, cur, sum)), err, d.split ? el('span', { textContent: money(d, r) }) : null));
     if (r.amounts.length > 1 && !total(r) && !(r.kind && r.apart && r.bill.length > 1 && d.split)) box.append(el('p', { textContent: t.many(r.amounts.length) }), el('div', { className: 'chips dc-chips', role: 'group' }, ...r.amounts.map((a, i) => { const b = btn((a.cur || '') + figure(a.n), 'q-n' + i, set('q-n' + i, () => { d.n = String(a.n); d.cur = a.cur || d.cur; d.split = false; }), !d.split && K.amount(d.n) === a.n); picks.push([b, a.n]); return b; }), btn(t.split, 'q-split', set('q-split', () => { d.split = true; d.n = ''; }), d.split)));
     if (!d.cur && (d.n || d.split)) box.append(el('p', { className: 'soft', textContent: t.curq }));
-    if (!c.car.name || !c.car.year) box.append(el('p', { className: 'soft', textContent: c.car.name ? t.noyear : t.nocar }));
+    if (!c.car.name || !c.car.year) box.append(el('p', { className: 'soft', textContent: c.car.name ? t.noyear : t.nocar })); if (c.car.open) box.append(el('p', { className: 'soft', textContent: t.open(c.car.open) }));
     box.append(verdict, btn(x ? x.danger[r.kind] : t.danger, 'q-danger', () => c.danger(), undefined, 'text qt-danger'));
     // What the reader sees decides what is worth asking first. It goes into the message as a fact, and a second press takes it out again.
     if (x) box.append(...[el('p', { className: 'head', textContent: x.see.q[r.kind] }), el('div', { className: 'chips dc-chips qt-see', role: 'group' }, ...Object.entries(x.see[r.kind]).map(([k, s]) => btn(s, 'q-see-' + k, set('q-see-' + k, () => { d.sees = d.sees === k ? null : k; }), d.sees === k))), d.sees ? el('p', { className: 'qt-mean' }, x.see.mean[r.kind][d.sees], ...(d.sees === 'light' && c.light ? [' ', btn(x.light, 'q-light', c.light, undefined, 'text')] : [])) : null].filter(Boolean));
@@ -261,6 +270,6 @@
     }
     fresh(); return box;
   }
-  const api = { read, amounts, told, measures, split, who, quotes, relate, join, carry, drift, bared, signs, unsafe, start, missing, money, message, lines, draw, T, ITEM, JOB, PART: J && J.OF, OPEN: J && J.OPEN };
+  const api = { read, general, amounts, told, measures, split, who, quotes, relate, again, join, carry, drift, bared, signs, unsafe, start, missing, money, message, lines, draw, T, ITEM, JOB, PART: J && J.OF, OPEN: J && J.OPEN };
   if (node) module.exports = api; else if (M && N && K) root.AtlasQuote = api;
 })(typeof self !== 'undefined' ? self : this);
