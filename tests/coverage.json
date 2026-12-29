@@ -22215,6 +22215,62 @@
   "lgtop/wacode": "steps",
   "lgtop/warecall": "none",
   "lgtop/waring": "none",
+  "lg7405/wadoor": "mixed",
+  "lg7405/wastart": "mixed",
+  "lg7405/waleak": "model",
+  "lg7405/wafill": "mixed",
+  "lg7405/waover": "common",
+  "lg7405/wasupply": "common",
+  "lg7405/wadrain": "model",
+  "lg7405/wasmell": "mixed",
+  "lg7405/wapipe": "common",
+  "lg7405/washake": "model",
+  "lg7405/waother": "common",
+  "lg7405/wacode": "steps",
+  "lg7405/warecall": "none",
+  "lg7405/waring": "none",
+  "lg7900/wadoor": "mixed",
+  "lg7900/wastart": "mixed",
+  "lg7900/waleak": "model",
+  "lg7900/wafill": "mixed",
+  "lg7900/waover": "common",
+  "lg7900/wasupply": "common",
+  "lg7900/wadrain": "model",
+  "lg7900/wasmell": "mixed",
+  "lg7900/wapipe": "common",
+  "lg7900/washake": "model",
+  "lg7900/waother": "common",
+  "lg7900/wacode": "steps",
+  "lg7900/warecall": "none",
+  "lg7900/waring": "none",
+  "lg8400/wadoor": "mixed",
+  "lg8400/wastart": "mixed",
+  "lg8400/waleak": "model",
+  "lg8400/wafill": "mixed",
+  "lg8400/waover": "common",
+  "lg8400/wasupply": "common",
+  "lg8400/wadrain": "model",
+  "lg8400/wasmell": "mixed",
+  "lg8400/wapipe": "common",
+  "lg8400/washake": "model",
+  "lg8400/waother": "common",
+  "lg8400/wacode": "steps",
+  "lg8400/warecall": "none",
+  "lg8400/waring": "none",
+  "lg7200/wadoor": "mixed",
+  "lg7200/wastart": "mixed",
+  "lg7200/waleak": "model",
+  "lg7200/wafill": "mixed",
+  "lg7200/waover": "common",
+  "lg7200/wasupply": "common",
+  "lg7200/wadrain": "model",
+  "lg7200/wasmell": "mixed",
+  "lg7200/wapipe": "common",
+  "lg7200/washake": "model",
+  "lg7200/waother": "common",
+  "lg7200/wacode": "steps",
+  "lg7200/warecall": "none",
+  "lg7200/waring": "none",
   "lg7150/wadoor": "mixed",
   "lg7150/wastart": "mixed",
   "lg7150/waleak": "model",
@@ -60037,6 +60093,174 @@
    "general": 0,
    "withPage": 0
   },
+  "lg7405/wadoor": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 0
+  },
+  "lg7405/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "lg7405/waleak": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 0
+  },
+  "lg7405/wafill": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 0
+  },
+  "lg7405/wadrain": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 0
+  },
+  "lg7405/wasmell": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 0
+  },
+  "lg7405/washake": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "lg7900/wadoor": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 0
+  },
+  "lg7900/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "lg7900/waleak": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 0
+  },
+  "lg7900/wafill": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 0
+  },
+  "lg7900/wadrain": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 0
+  },
+  "lg7900/wasmell": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 0
+  },
+  "lg7900/washake": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "lg8400/wadoor": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 0
+  },
+  "lg8400/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "lg8400/waleak": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 0
+  },
+  "lg8400/wafill": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 0
+  },
+  "lg8400/wadrain": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 0
+  },
+  "lg8400/wasmell": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 0
+  },
+  "lg8400/washake": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "lg7200/wadoor": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 0
+  },
+  "lg7200/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "lg7200/waleak": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 0
+  },
+  "lg7200/wafill": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 0
+  },
+  "lg7200/wadrain": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 0
+  },
+  "lg7200/wasmell": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 0
+  },
+  "lg7200/washake": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
   "lg7150/wadoor": {
    "questions": 5,
    "reasons": 5,
@@ -62983,6 +63207,10 @@
   "lg8900": {},
   "lgtower": {},
   "lgtop": {},
+  "lg7405": {},
+  "lg7900": {},
+  "lg8400": {},
+  "lg7200": {},
   "lg7150": {},
   "samfront": {},
   "sam90": {},
