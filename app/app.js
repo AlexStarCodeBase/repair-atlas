@@ -1430,8 +1430,8 @@
   }
 
   function boot(d) {
-    // English unless the reader has switched. The older 'atlas-lang' key was saved without a choice, so it is ignored.
-    try { st.lang = localStorage.getItem('atlas-language') === 'zh' ? 'zh' : 'en'; const c = localStorage.getItem('atlas-cat'); if (PACKS[c]) st.cat = c; } catch (x) { }
+    // index.html has worked out the language: the reader's own switch, or else the browser's. The older 'atlas-lang' key was saved without a choice, so it is ignored.
+    st.lang = window.atlasLang === 'zh' ? 'zh' : 'en'; try { const c = localStorage.getItem('atlas-cat'); if (PACKS[c]) st.cat = c; } catch (x) { }
     const to = !(d && d.st) && R.read(location.hash, APIS); if (to) { Object.assign(st, { cat: to.cat, model: to.model }); if (mod()) st.brand = mod().brand; }
     if (d && d.st) { Object.assign(st, d.st); if (!PACKS[st.cat]) st.cat = 'coffee'; if (st.view === 'web') st.view = 'list'; if (!mod()) st.model = st.brand = ''; if (st.view === 'works' && !(st.work && modes().includes(st.work.mode))) st.view = 'list'; if ((st.id && !entry()) || (st.part && !partsOf(mod()).includes(st.part))) Object.assign(st, { id: null, part: null, view: 'list' }); $('q').value = st.q; }
     const care = CARE && CARE.wants(location.hash) && location.hash;
