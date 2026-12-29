@@ -23307,6 +23307,16 @@
   "mtdr/drvent": "steps",
   "mtdr/drwater": "none",
   "mtdr/drcare": "none",
+  "ned58dr/drheat": "mixed",
+  "ned58dr/drslow": "mixed",
+  "ned58dr/drstart": "steps",
+  "ned58dr/drshort": "steps",
+  "ned58dr/drnoise": "steps",
+  "ned58dr/drsmell": "steps",
+  "ned58dr/drcode": "steps",
+  "ned58dr/drvent": "steps",
+  "ned58dr/drwater": "none",
+  "ned58dr/drcare": "none",
   "amdr/drheat": "mixed",
   "amdr/drslow": "mixed",
   "amdr/drstart": "steps",
@@ -23561,6 +23571,14 @@
   "rf25cfr/rffrost": "steps",
   "rf25cfr/rfcold": "steps",
   "rf25cfr/rfcode": "steps",
+  "rf18fr/rfwarm": "mixed",
+  "rf18fr/rfice": "mixed",
+  "rf18fr/rfwater": "steps",
+  "rf18fr/rfleak": "steps",
+  "rf18fr/rfnoise": "steps",
+  "rf18fr/rffrost": "steps",
+  "rf18fr/rfcold": "steps",
+  "rf18fr/rfcode": "steps",
   "rf72fr/rfwarm": "mixed",
   "rf72fr/rfice": "mixed",
   "rf72fr/rfwater": "steps",
@@ -23617,6 +23635,14 @@
   "ge25fr/rffrost": "steps",
   "ge25fr/rfcold": "steps",
   "ge25fr/rfcode": "steps",
+  "lg22fr/rfwarm": "mixed",
+  "lg22fr/rfice": "mixed",
+  "lg22fr/rfwater": "steps",
+  "lg22fr/rfleak": "steps",
+  "lg22fr/rfnoise": "steps",
+  "lg22fr/rffrost": "steps",
+  "lg22fr/rfcold": "steps",
+  "lg22fr/rfcode": "steps",
   "lf24fr/rfwarm": "mixed",
   "lf24fr/rfice": "model",
   "lf24fr/rfwater": "steps",
@@ -63321,6 +63347,18 @@
    "general": 3,
    "withPage": 0
   },
+  "ned58dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "ned58dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 1
+  },
   "amdr/drheat": {
    "questions": 5,
    "reasons": 5,
@@ -63657,6 +63695,18 @@
    "general": 1,
    "withPage": 2
   },
+  "rf18fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 5
+  },
+  "rf18fr/rfice": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 1
+  },
   "rf72fr/rfwarm": {
    "questions": 7,
    "reasons": 8,
@@ -63740,6 +63790,18 @@
    "reasons": 6,
    "general": 1,
    "withPage": 3
+  },
+  "lg22fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 5
+  },
+  "lg22fr/rfice": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 4,
+   "withPage": 1
   },
   "lf24fr/rfwarm": {
    "questions": 7,
@@ -65743,6 +65805,7 @@
   "mt66dr": {},
   "whdr": {},
   "mtdr": {},
+  "ned58dr": {},
   "amdr": {},
   "el76dr": {},
   "eldr": {},
@@ -65771,6 +65834,7 @@
   "rs25jfr": {},
   "rs25hfr": {},
   "rf25cfr": {},
+  "rf18fr": {},
   "rf72fr": {},
   "rs28afr": {},
   "sam27fr": {},
@@ -65778,6 +65842,7 @@
   "samfr": {},
   "getpfr": {},
   "ge25fr": {},
+  "lg22fr": {},
   "lf24fr": {},
   "lf20fr": {},
   "ltcsfr": {},
