@@ -24016,7 +24016,71 @@
   "sa67rg/rgsurf": "none",
   "sa67rg/rgcode": "steps",
   "sa67rg/rglock": "steps",
-  "sa67rg/rgsafe": "common"
+  "sa67rg/rgsafe": "common",
+  "wf25rg/rgburn": "mixed",
+  "wf25rg/rgoven": "mixed",
+  "wf25rg/rgtemp": "mixed",
+  "wf25rg/rgclick": "steps",
+  "wf25rg/rgsurf": "none",
+  "wf25rg/rgcode": "steps",
+  "wf25rg/rglock": "steps",
+  "wf25rg/rgsafe": "common",
+  "we25rg/rgburn": "none",
+  "we25rg/rgoven": "mixed",
+  "we25rg/rgtemp": "mixed",
+  "we25rg/rgclick": "none",
+  "we25rg/rgsurf": "steps",
+  "we25rg/rgcode": "steps",
+  "we25rg/rglock": "steps",
+  "we25rg/rgsafe": "common",
+  "mg66rg/rgburn": "mixed",
+  "mg66rg/rgoven": "model",
+  "mg66rg/rgtemp": "mixed",
+  "mg66rg/rgclick": "steps",
+  "mg66rg/rgsurf": "none",
+  "mg66rg/rgcode": "steps",
+  "mg66rg/rglock": "steps",
+  "mg66rg/rgsafe": "common",
+  "me66rg/rgburn": "none",
+  "me66rg/rgoven": "mixed",
+  "me66rg/rgtemp": "mixed",
+  "me66rg/rgclick": "none",
+  "me66rg/rgsurf": "steps",
+  "me66rg/rgcode": "steps",
+  "me66rg/rglock": "steps",
+  "me66rg/rgsafe": "common",
+  "kf5erg/rgburn": "none",
+  "kf5erg/rgoven": "mixed",
+  "kf5erg/rgtemp": "mixed",
+  "kf5erg/rgclick": "none",
+  "kf5erg/rgsurf": "steps",
+  "kf5erg/rgcode": "steps",
+  "kf5erg/rglock": "steps",
+  "kf5erg/rgsafe": "common",
+  "ks90rg/rgburn": "none",
+  "ks90rg/rgoven": "mixed",
+  "ks90rg/rgtemp": "mixed",
+  "ks90rg/rgclick": "none",
+  "ks90rg/rgsurf": "steps",
+  "ks90rg/rgcode": "steps",
+  "ks90rg/rglock": "steps",
+  "ks90rg/rgsafe": "common",
+  "sa81rg/rgburn": "none",
+  "sa81rg/rgoven": "mixed",
+  "sa81rg/rgtemp": "mixed",
+  "sa81rg/rgclick": "none",
+  "sa81rg/rgsurf": "steps",
+  "sa81rg/rgcode": "steps",
+  "sa81rg/rglock": "steps",
+  "sa81rg/rgsafe": "common",
+  "lg23rg/rgburn": "none",
+  "lg23rg/rgoven": "mixed",
+  "lg23rg/rgtemp": "mixed",
+  "lg23rg/rgclick": "none",
+  "lg23rg/rgsurf": "steps",
+  "lg23rg/rgcode": "steps",
+  "lg23rg/rglock": "steps",
+  "lg23rg/rgsafe": "common"
  },
  "guided": {
   "bes450/nopower": {
@@ -63978,6 +64042,114 @@
    "reasons": 5,
    "general": 1,
    "withPage": 2
+  },
+  "wf25rg/rgburn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 2
+  },
+  "wf25rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 2
+  },
+  "wf25rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 2
+  },
+  "we25rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 3
+  },
+  "we25rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 2
+  },
+  "mg66rg/rgburn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 3
+  },
+  "mg66rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 3
+  },
+  "mg66rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 2
+  },
+  "me66rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 3
+  },
+  "me66rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 2
+  },
+  "kf5erg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 3
+  },
+  "kf5erg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 2
+  },
+  "ks90rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "ks90rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 2
+  },
+  "sa81rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 2
+  },
+  "sa81rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 2
+  },
+  "lg23rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 2
+  },
+  "lg23rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 3
   }
  },
  "demos": {
@@ -64849,7 +65021,15 @@
   "bo54rg": {},
   "bo46rg": {},
   "cf95rg": {},
-  "sa67rg": {}
+  "sa67rg": {},
+  "wf25rg": {},
+  "we25rg": {},
+  "mg66rg": {},
+  "me66rg": {},
+  "kf5erg": {},
+  "ks90rg": {},
+  "sa81rg": {},
+  "lg23rg": {}
  },
  "noPicture": [],
  "faults": [],
