@@ -65,15 +65,15 @@
   Object.assign(P.N, N); for (const k in N) D['pair-' + k] = N[k];
   P.ONE['dwwater/dwplate'] = { yes: 'dwIs53', no: 'dwNot53', unsure: 'dwNoPlate' }; P.ONE['dwwater/dwmuch'] = { lots: 'dwLots', little: 'dwLittle', code: 'dwCode' };
 
-  const RULES = [[/^打开门，看门里面/, 'dwplate'], [/glass trap），抓住/, 'dwtrap'], [/程序走完后/, 'dwmuch'], [/^关好门|^按住 START\/CANCEL 键|^开着门，按一下 CANCEL|按一下 Cancel 键|按住 Cancel\/Drain 键|^按 Cancel 键|^按住 Start 键/, 'dwreset'], [/撬开排水泵盖|推排水泵盖/, 'dwpump'], [/^等它凉了|取出下碗篮，把(上|里面的)?滤网(的把手)?逆时针转|^程序走完，等 30 分钟放凉/, 'dwfilter'], [/^看水槽下面/, 'dwhose'], [/^还有水/, 'dwcall'], [/^不要照(这里| Bosch)/, 'dwnot'], [/^看水槽是不是/, 'dwsink'], [/疏通剂/, 'dwpour'], [/^不到两杯/, 'dwsmall'], [/^内壁上/, 'dwdrops'], [/^每次洗完/, 'dwlook']];
+  const RULES = [[/^打开门，看门里面/, 'dwplate'], [/glass trap），抓住/, 'dwtrap'], [/程序走完后/, 'dwmuch'], [/^关好门|^按住 START\/CANCEL 键|^开着门，按一下 CANCEL|按一下 Cancel 键|按住 Cancel\/Drain 键|^按 Cancel 键|^按住 Start 键/, 'dwreset'], [/撬开排水泵盖|推排水泵盖|把排水泵盖的卡扣/, 'dwpump'], [/^等它凉了|取出下碗篮，把(上|里面的)?滤网(的把手)?逆时针转|^程序走完，等 30 分钟放凉/, 'dwfilter'], [/^看水槽下面/, 'dwhose'], [/^还有水/, 'dwcall'], [/^不要照(这里| Bosch)/, 'dwnot'], [/^看水槽是不是/, 'dwsink'], [/疏通剂/, 'dwpour'], [/^不到两杯/, 'dwsmall'], [/^内壁上/, 'dwdrops'], [/^每次洗完/, 'dwlook']];
   // The lists: first what is the same in several of them, then one drawing for each problem.
   const STILL = /^(还是|还在|还有水|碗还是|仍|有代码，或|水从正下方来|水从机器底下来|别的代码|又出现)/;
   RULES.push([STILL, 'dwcall'], [/^按住 Cancel|^开机，按住 Start|按住 Cancel\/Drain 键|按住 Start 键/, 'dwreset'], [/松开卡箍/, 'dwflush'], [/^打开水槽的水龙头/, 'dwtap'], [/^水槽边上有个|^水从水槽边/, 'dwgap'], [/^看水槽自己/, 'dwsink'], [/^看(水槽下面的)?排水管/, 'dwhose'], [/^程序走完后/, 'dwmuch'], [/滤网那个坑|没有细滤网|^有细滤网|^滤网下面|^水是脏的/, 'dwsmall'], [/^下一次开始/, 'dwreset'], [/^先在上面的型号|^在上面选/, 'dwplate']);
   const BY = {
-    dwclean: [[/进水阀/, 'dwinlet'], [/glass trap），抓住/, 'dwtrap'], [/^用手转一圈/, 'dwarm'], [/滤网/, 'dwfilter'], [/喷臂上的小孔/, 'dwarm'], [/热水器|热水/, 'dwhot'], [/洗洁精|洗碗块|洗涤剂盒|洗碗粉/, 'dwpod'], [/白雾|光亮剂/, 'dwrinse'], [/程序|只洗一层/, 'dwoption'], [/./, 'dwload']],
-    dwdry: [[/光亮剂/, 'dwrinse'], [/热水|水温/, 'dwhot'], [/内壁/, 'dwdrops'], [/斜着放|碰在一起/, 'dwload'], [/^(选|打开|看有没有 Heated)/, 'dwoption'], [/^看屏幕|^屏幕/, 'dwscreen'], [/./, 'dwajar']],
-    dwleak: [[/^先停下来|^又漏了/, 'dwoff'], [/^看水在哪里|^把水全部/, 'dwwhere'], [/门封/, 'dwseal'], [/泡沫/, 'dwsuds'], [/光亮剂/, 'dwrinse'], [/放平/, 'dwlevel'], [/浮子/, 'dwfloat'], [/屏幕/, 'dwscreen'], [/喷臂/, 'dwarm'], [/洗涤剂/, 'dwpod'], [/门有没有关严/, 'dwshut'], [/./, 'dwinlet']],
-    dwstart: [[/^屏幕上有 IE|进水阀/, 'dwinlet'], [/延时/, 'dwdelay'], [/锁/, 'dwlock'], [/^(用力把门|看门)/, 'dwshut'], [/排水声|只按一下|先按 Power|用软布擦干面板/, 'dwoption'], [/倒 1 品脱/, 'dwtap'], [/^(关掉|按 Cancel)/, 'dwoff'], [/./, 'dwpower']],
+    dwclean: [[/进水阀/, 'dwinlet'], [/glass trap），抓住/, 'dwtrap'], [/^用手转一圈/, 'dwarm'], [/滤网/, 'dwfilter'], [/喷臂上的小孔/, 'dwarm'], [/热水器|热水/, 'dwhot'], [/洗洁精|洗碗块|洗涤剂盒|洗碗粉|多放一点洗涤剂/, 'dwpod'], [/白雾|光亮剂/, 'dwrinse'], [/程序|只洗一层/, 'dwoption'], [/./, 'dwload']],
+    dwdry: [[/光亮剂/, 'dwrinse'], [/热水|水温/, 'dwhot'], [/内壁/, 'dwdrops'], [/斜着放|碰在一起/, 'dwload'], [/^(选|打开|按 Dry Boost|晚上洗|看有没有 Heated)/, 'dwoption'], [/^看屏幕|^屏幕/, 'dwscreen'], [/./, 'dwajar']],
+    dwleak: [[/^先停下来|^又漏了/, 'dwoff'], [/^看水在哪里|^把水全部/, 'dwwhere'], [/门封/, 'dwseal'], [/泡沫/, 'dwsuds'], [/光亮剂/, 'dwrinse'], [/放平/, 'dwlevel'], [/浮子/, 'dwfloat'], [/屏幕/, 'dwscreen'], [/喷臂/, 'dwarm'], [/洗涤剂/, 'dwpod'], [/门有没有关严/, 'dwshut'], [/刀叉盘/, 'dwload'], [/./, 'dwinlet']],
+    dwstart: [[/^屏幕上有 (IE|F12)|进水阀/, 'dwinlet'], [/延时/, 'dwdelay'], [/锁/, 'dwlock'], [/^(用力把门|把门关紧|看门)/, 'dwshut'], [/排水声|只按一下|先按 Power|用软布擦干面板/, 'dwoption'], [/倒 1 品脱/, 'dwtap'], [/^(关掉|按 Cancel)/, 'dwoff'], [/./, 'dwpower']],
     dwcode: [[/./, 'dwscreen']]
   }, sort = (zh, id) => ((BY[id] || []).find(q => q[0].test(zh)) || [])[1];
   const pick = X.pick; X.pick = (zh, id, cat) => cat === 'dish' ? !STILL.test(zh) && !/^在上面选/.test(zh) && sort(zh, id) || (RULES.find(q => q[0].test(zh)) || [])[1] || '' : pick(zh, id, cat);
@@ -99,7 +99,7 @@
     ['dish', /光亮剂/, /\brinse aid\b/i, '光亮剂', 'Rinse aid', '另外倒进去的液体，让水从碗上滑下来，干得快。不是洗涤剂。', 'A liquid with its own small tank. It makes water slide off the dishes so they dry. It is not detergent.', () => small(r(14, 4, 20, 8, 2, 'dark') + r(10, 12, 28, 26, 4, 'water'))],
     ['dish', /air gap/, /\bair gap\b/i, '小圆帽（air gap）', 'Air gap', '有的水槽在水龙头旁边有这个小圆帽，防止脏水流回洗碗机。', 'A small round cap beside the faucet on some sinks. It keeps dirty water from running back.', () => small(p('M6 36h36', 'thick') + r(16, 12, 16, 24, 6, 'mid'))],
     ['dish', /断路器/, /\bbreaker\b/i, '断路器', 'Circuit breaker', '配电箱里的开关，一个管一路电。', 'A switch in the home panel. Each one controls one circuit.', () => small(r(14, 6, 20, 32, 3) + r(18, 10, 12, 12, 2, 'dark'))],
-    ['dish', /排水泵盖|泵盖/, /\bpump cover\b/i, '排水泵盖', 'Pump cover', '滤网下面的小盖子，能用勺子撬开。', 'The small cover below the filter. A spoon lifts it off.', () => small(cover(24, 24))],
+    ['dish', /排水泵盖|泵盖/, /\bpump cover\b/i, '排水泵盖', 'Pump cover', '滤网下面的小盖子，盖着排水泵。', 'The small cover below the filter, over the drain pump.', () => small(cover(24, 24))],
     ['dish', /厨余处理机/, /\bgarbage disposals?\b/i, '厨余处理机', 'Garbage disposal', '装在水槽下面、把剩菜打碎的机器。', 'The machine under the sink that grinds up food scraps.', () => small(r(12, 8, 24, 28, 5, 'dark') + p('M10 6h28', 'thick'))]
   );
   if (node) module.exports = X;
