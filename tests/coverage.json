@@ -9,16 +9,16 @@
   "vacuum": 11,
   "dish": 14,
   "wash": 19,
-  "dryer": 20,
+  "dryer": 21,
   "fridge": 24,
-  "guided": 6254,
+  "guided": 6256,
   "combos": {
-   "mixed": 3112,
+   "mixed": 3114,
    "general": 2750,
    "common": 13070,
-   "steps": 1531,
+   "steps": 1537,
    "model": 392,
-   "none": 1772
+   "none": 1774
   },
   "records": 378,
   "examples": 45
@@ -22329,6 +22329,16 @@
   "samdr/drvent": "steps",
   "samdr/drwater": "none",
   "samdr/drcare": "none",
+  "ge58dr/drheat": "mixed",
+  "ge58dr/drslow": "mixed",
+  "ge58dr/drstart": "steps",
+  "ge58dr/drshort": "steps",
+  "ge58dr/drnoise": "steps",
+  "ge58dr/drsmell": "steps",
+  "ge58dr/drcode": "steps",
+  "ge58dr/drvent": "steps",
+  "ge58dr/drwater": "none",
+  "ge58dr/drcare": "none",
   "ge42dr/drheat": "mixed",
   "ge42dr/drslow": "mixed",
   "ge42dr/drstart": "steps",
@@ -59733,6 +59743,18 @@
    "general": 1,
    "withPage": 0
   },
+  "ge58dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 4
+  },
+  "ge58dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 3,
+   "withPage": 5
+  },
   "ge42dr/drheat": {
    "questions": 5,
    "reasons": 5,
@@ -60862,6 +60884,7 @@
   "sam45dr": {},
   "sam47dr": {},
   "samdr": {},
+  "ge58dr": {},
   "ge42dr": {},
   "ge65dr": {},
   "gefdr": {},
