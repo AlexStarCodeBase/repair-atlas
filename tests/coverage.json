@@ -9,16 +9,16 @@
   "vacuum": 11,
   "dish": 14,
   "wash": 22,
-  "dryer": 23,
+  "dryer": 24,
   "fridge": 24,
-  "guided": 6281,
+  "guided": 6283,
   "combos": {
-   "mixed": 3131,
+   "mixed": 3133,
    "general": 2750,
    "common": 13082,
-   "steps": 1552,
+   "steps": 1558,
    "model": 400,
-   "none": 1784
+   "none": 1786
   },
   "records": 378,
   "examples": 45
@@ -22431,6 +22431,16 @@
   "wh49dr/drvent": "steps",
   "wh49dr/drwater": "none",
   "wh49dr/drcare": "none",
+  "mt62dr/drheat": "mixed",
+  "mt62dr/drslow": "mixed",
+  "mt62dr/drstart": "steps",
+  "mt62dr/drshort": "steps",
+  "mt62dr/drnoise": "steps",
+  "mt62dr/drsmell": "steps",
+  "mt62dr/drcode": "steps",
+  "mt62dr/drvent": "steps",
+  "mt62dr/drwater": "none",
+  "mt62dr/drcare": "none",
   "mt66dr/drheat": "mixed",
   "mt66dr/drslow": "mixed",
   "mt66dr/drstart": "steps",
@@ -60003,6 +60013,18 @@
    "general": 1,
    "withPage": 5
   },
+  "mt62dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 2
+  },
+  "mt62dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 1
+  },
   "mt66dr/drheat": {
    "questions": 5,
    "reasons": 5,
@@ -61105,6 +61127,7 @@
   "gefdr": {},
   "gedr": {},
   "wh49dr": {},
+  "mt62dr": {},
   "mt66dr": {},
   "whdr": {},
   "mtdr": {},
