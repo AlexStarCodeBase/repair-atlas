@@ -26,7 +26,7 @@
   // Each maker writes its codes in its own way: E007, a bare 21, or E21.
   const coded = m => m && m.brand === 'Rad Power Bikes' ? '21' : !m || m.brand !== 'Aventon' ? 'E007' : /3$/.test(m.id) ? 'E21' : '21', stars = (x, y) => [0, 1, 2, 3].map(i => c(x + i * 11, y, 3.2, 'dark')).join('');
   // The five lights of the assist level, 0 to 4, with those that flash.
-  const lamps = (on, x = 14, y = 40, d = 26) => r(x - 6, y - 14, d * 5 + 4, 48, 6, 'dark') + [0, 1, 2, 3, 4].map(i => c(x + 9 + i * d, y + 2, 7, on.includes(i) ? 'red' : 'mid') + t(x + 9 + i * d, y + 27, i, 12, 'w')).join('');
+  const lamps = (on, x = 14, y = 40, d = 26) => r(x - 6, y - 14, d * 5 + 4, 48, 6, 'dark') + [0, 1, 2, 3, 4].map(i => c(x + 9 + i * d, y + 2, 7, on.includes(i) ? 'red' : 'mid') + t(x + 9 + i * d, y + 27, i, 13, 'inv')).join('');
   // A padlock. shut = locked.
   const padlock = (x, y, shut) => p(shut ? `M${x + 6} ${y}v-9a9 9 0 0 1 18 0v9` : `M${x + 6} ${y}v-9a9 9 0 0 1 18 0v2`, 'l') + r(x, y, 30, 24, 4, shut ? 'red' : 'ok') + c(x + 15, y + 11, 3, 'dark');
 
@@ -162,7 +162,7 @@
   const LINE = {};
   for (const q of [...Object.values(A.BIKE.GUIDED), ...Object.values(A.BIKE.COMMON)]) for (const [, , pic, , head, more, , , o] of (q.steps || q[1].steps)) { LINE[(o && o.tag ? o.tag[0] : '') + head + (more || '')] = pic; if (o && o.say) LINE[o.say[0]] = pic; }
   const RULES = [
-    [/^电池背面的标签/, 'eblabel'], [/危险废物/, 'ebdeadpack'], [/^厂家告诉/, 'ebserial'], [/把钥匙转到“关/, 'ebkeyout'], [/^看链条张紧器/, 'ebtension'], [/^链子老是掉/, 'ebshop'],
+    [/^电池背面的标签/, 'eblabel'], [/^从车上取下来/, 'ebpop'], [/^厂家告诉/, 'ebserial'], [/把钥匙转到“关/, 'ebkeyout'], [/^看链条张紧器/, 'ebtension'], [/^链子老是掉/, 'ebshop'],
     [/^(在美国，多数|出厂时最高|最高速度看|手册没写最高)/, 'eblimit'], [/设置里改/, 'ebclass'], [/^能不能改/, 'ebaskaventon'], [/^油门最多/, 'ebthrlimit'], [/^不要装解除/, 'ebnomod'], [/^速度很低/, 'ebassist'],
     [/^停下来，下车推/, 'ebwalk'], [/^先打气/, 'ebpump'], [/^一会儿又瘪/, 'ebtube'], [/^前轮：/, 'ebfront'], [/^后轮：/, 'ebrear'],
     [/把电池取下来，.*用干布/, 'ebdry'], [/^看电池的触点和充电口/, 'ebairdry'], [/^全干了/, 'ebnowet'], [/^洗车/, 'ebhose'], [/水里泡过/, 'ebdrown'],
