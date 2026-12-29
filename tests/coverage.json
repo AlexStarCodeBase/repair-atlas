@@ -21957,6 +21957,22 @@
   "gdf530/dwcode": "steps",
   "gdf530/dwother": "none",
   "gdf530/dwnormal": "steps",
+  "gdt630/dwwater": "model",
+  "gdt630/dwclean": "steps",
+  "gdt630/dwdry": "steps",
+  "gdt630/dwleak": "steps",
+  "gdt630/dwstart": "steps",
+  "gdt630/dwcode": "steps",
+  "gdt630/dwother": "none",
+  "gdt630/dwnormal": "steps",
+  "gdt226/dwwater": "model",
+  "gdt226/dwclean": "steps",
+  "gdt226/dwdry": "steps",
+  "gdt226/dwleak": "steps",
+  "gdt226/dwstart": "steps",
+  "gdt226/dwcode": "steps",
+  "gdt226/dwother": "none",
+  "gdt226/dwnormal": "steps",
   "dw80b70/dwwater": "model",
   "dw80b70/dwclean": "steps",
   "dw80b70/dwdry": "steps",
@@ -22331,6 +22347,20 @@
   "gefront/wacode": "steps",
   "gefront/warecall": "none",
   "gefront/waring": "none",
+  "gfw148/wadoor": "mixed",
+  "gfw148/wastart": "mixed",
+  "gfw148/waleak": "mixed",
+  "gfw148/wafill": "mixed",
+  "gfw148/waover": "common",
+  "gfw148/wasupply": "common",
+  "gfw148/wadrain": "mixed",
+  "gfw148/wasmell": "mixed",
+  "gfw148/wapipe": "common",
+  "gfw148/washake": "model",
+  "gfw148/waother": "common",
+  "gfw148/wacode": "steps",
+  "gfw148/warecall": "none",
+  "gfw148/waring": "none",
   "getop/wadoor": "mixed",
   "getop/wastart": "mixed",
   "getop/waleak": "model",
@@ -59465,6 +59495,18 @@
    "general": 0,
    "withPage": 5
   },
+  "gdt630/dwwater": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 4
+  },
+  "gdt226/dwwater": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 4
+  },
   "dw80b70/dwwater": {
    "questions": 5,
    "reasons": 7,
@@ -60276,6 +60318,48 @@
    "withPage": 0
   },
   "gefront/washake": {
+   "questions": 11,
+   "reasons": 11,
+   "general": 0,
+   "withPage": 0
+  },
+  "gfw148/wadoor": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 3,
+   "withPage": 0
+  },
+  "gfw148/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 0
+  },
+  "gfw148/waleak": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 0
+  },
+  "gfw148/wafill": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 0
+  },
+  "gfw148/wadrain": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 3,
+   "withPage": 0
+  },
+  "gfw148/wasmell": {
+   "questions": 8,
+   "reasons": 10,
+   "general": 2,
+   "withPage": 0
+  },
+  "gfw148/washake": {
    "questions": 11,
    "reasons": 11,
    "general": 0,
@@ -62534,6 +62618,8 @@
   "dw80r50": {},
   "dw80cg40": {},
   "gdf530": {},
+  "gdt630": {},
+  "gdt226": {},
   "dw80b70": {},
   "ldth555": {},
   "mieleg7": {},
@@ -62568,6 +62654,7 @@
   "sam73": {},
   "sam55": {},
   "gefront": {},
+  "gfw148": {},
   "getop": {},
   "gtw465": {},
   "gtw585": {},
