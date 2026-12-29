@@ -521,7 +521,8 @@
   const norm = s => (s || '').toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   // English phrases must begin at a word boundary, so "dead" does not match inside other words.
-  const has = (q, k) => /^[\x00-\x7f]+$/.test(k) ? new RegExp('(^|[^a-z0-9])' + esc(k)).test(q) : q.includes(k);
+  const made = new Map();   // the pattern of each phrase, made once; null = Chinese, found as it is
+  const has = (q, k) => { let re = made.get(k); if (re === undefined) made.set(k, re = /^[\x00-\x7f]+$/.test(k) ? new RegExp('(^|[^a-z0-9])' + esc(k)) : null); return re ? re.test(q) : q.includes(k); };
   Object.assign(S, ASK.S); KB.push(...ASK.SEMI); KB.find(e => e.id === 'store').by = ASK.storeBy;
   KB.forEach(e => { e.keys = e.kw.split('|'); });
 
