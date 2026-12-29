@@ -27,6 +27,7 @@ The library keeps growing, and the model menu on the site is always the current 
 | **Washing machines** | LG, Samsung, GE, Whirlpool, Maytag, Amana, Speed Queen, Electrolux, Bosch and Miele, and the LG WashTower | Door, not starting, leaks, filling, draining, smells, shaking, codes |
 | **Dryers** | LG, Samsung, GE, Whirlpool, Maytag, Amana, Electrolux, Frigidaire, Speed Queen and Kenmore; without a vent, Bosch and Miele | No heat, takes too long, stops early, not starting, noise, smells, codes, the vent |
 | **Refrigerators** | LG, Samsung, GE, Café, Whirlpool, Maytag, KitchenAid, Amana, Frigidaire, Electrolux, Bosch, Kenmore, Hisense, Sub-Zero, Fisher & Paykel, Haier and Thermador | Not cold enough, no ice, no water, leaks, noises, frost, food that freezes, codes |
+| **Ranges and ovens** | GE, Café, Whirlpool, Maytag, KitchenAid, Samsung, LG, Frigidaire, Electrolux and Bosch, by brand, gas and electric | A gas burner that will not light, an oven that stays cold, a temperature that is off, clicking, an electric burner that stays cold, codes, a locked door, knob recalls |
 | **Dishwashers** | Bosch, Whirlpool, KitchenAid, Maytag, GE, Samsung, LG, Frigidaire and Miele | Water left at the bottom, dirty or wet dishes, leaks, not starting, codes |
 | **Robot vacuums** | iRobot Roomba, Roborock, Shark and eufy | Debris left behind, charging, finding the base, stuck brushes and wheels, errors, Wi-Fi |
 | **3D printers** | Bambu Lab, Elegoo and Creality | Prints that do not stick, stringing, layer shifts, clogs, heating, codes |
@@ -36,7 +37,7 @@ Some appliances are covered by exact model and others by brand. Where we could n
 
 Answers for espresso and fully automatic machines also show **real repairs**: what happened to 378 home espresso machines taken to community repair events, including the ones that could not be fixed. The records rarely name a model, so they are shown by problem, as plain counts, and never as a brand ranking.
 
-When the library has no reliable answer, it lists the closest entries and labels them as guesses. Dangerous situations such as smoke, shock or brake failure show a stop warning instead of repair steps.
+When the library has no reliable answer, it lists the closest entries and labels them as guesses. Dangerous situations such as smoke, shock, a smell of gas or brake failure show a stop warning instead of repair steps.
 
 ## Run it
 
@@ -121,7 +122,7 @@ Found a wrong step? Use "This is wrong" under the answer, or [open an issue](htt
 
 ## 中文说明
 
-Repair Atlas 是一个免费的 3D 维修自查网站，目前是测试版，不用安装，也不用注册。现在能查汽车、咖啡机、洗衣机、烘干机、冰箱、洗碗机、扫地机器人、3D 打印机和电动自行车。选好型号，点击出问题的零件，或者用自己的话描述问题，再一步一步排查。每一步都有图，每个答案都附来源链接。也可以直接看图找问题，包括汽车仪表盘上的警告灯。
+Repair Atlas 是一个免费的 3D 维修自查网站，目前是测试版，不用安装，也不用注册。现在能查汽车、咖啡机、洗衣机、烘干机、冰箱、炉灶和烤箱、洗碗机、扫地机器人、3D 打印机和电动自行车。选好型号，点击出问题的零件，或者用自己的话描述问题，再一步一步排查。每一步都有图，每个答案都附来源链接。也可以直接看图找问题，包括汽车仪表盘上的警告灯。
 
 除了排查故障，还可以核对常见的汽车维修报价（缺了什么、该问店家什么）、比较修和换、查衣服怎么洗，以及看步骤里的用品该怎么买。
 

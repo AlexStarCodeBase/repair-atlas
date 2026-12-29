@@ -609,6 +609,17 @@ const GROUPS = {
     await at('refrigerators'); await find(g, 'the refrigerator is smoking'); t.ok(await stops(g) && /circuit breaker/.test(await text(g)), 'danger', (await text(g)).slice(0, 200));
     await at('refrigerators'); await find(g, 'my haier refrigerator is not cold'); t.ok(/Haier/.test(await text(g)) && (await state(g)).model === '', 'another maker is not taken for one of these', (await text(g)).slice(0, 200)); await close(t, g, 'fridge');
   },
+  // The ranges: three checks, gas and electric part ways, and a smell of gas ends everything.
+  async range(t) {
+    const g = await open({ flat: true, path: '#ranges' }), at = async c => { await g.goto(url + '?' + Math.random() + '#' + c); await g.waitForSelector('#out .pick button, #out .step-card'); }, say = b => g.locator('.step-card button, #out .chips button, .pickone button', { hasText: b }).first().click(), home = 'ranges/gerg/rgburn';
+    t.ok((await state(g)).cat === 'range' && /Any range or oven/.test(await g.innerText('#name')) && !await g.locator('.wk-open').count(), 'its address opens the section, without an empty "how it works"');
+    await at(home); for (const [b, re] of [['nothing clicks', /Nothing clicks/], ['Still no flame', /only look at the gas valve/], ['Still no flame', /Lift the burner cap/], ['Still no flame', /with a pin/], ['Still no flame', /igniter beside the burner/]]) { await say(b); t.ok(re.test(await text(g)), 'after "' + b + '"', (await text(g)).slice(0, 300)); }
+    await say('Still no flame'); const s = await text(g); t.ok((await state(g)).view === 'hand' && /GE Appliances service/.test(s) && !/probably/i.test(s), 'still no flame: a record for the maker', s.slice(0, 300));
+    await at('ranges/smrg/rgoven'); await say('normal but stays cold'); await say('Gas'); t.ok(/burners on top/.test(await text(g)), 'gas goes to the burners', (await text(g)).slice(0, 300)); await say('does not light'); t.ok((await state(g)).id === 'rgburn', 'no gas on top is the other check', JSON.stringify(await state(g)).slice(0, 200));
+    for (const q of ['i smell gas near the stove', 'the oven is on fire']) { await at('ranges'); await find(g, q); t.ok(await stops(g) && /911/.test(await text(g)), 'danger: ' + q, (await text(g)).slice(0, 200)); }
+    await at('ranges'); await find(g, 'it sparks but will not light'); t.ok(!await stops(g), 'the spark of an igniter is no danger', (await text(g)).slice(0, 200));
+    await at('ranges'); await find(g, 'my wolf range does not heat'); t.ok(/Wolf/.test(await text(g)) && (await state(g)).model === '', 'another maker is not taken for one of these', (await text(g)).slice(0, 200)); await close(t, g, 'range');
+  },
   // The dryers: two checks, and electric and gas go different ways.
   async dryer(t) {
     const g = await open({ flat: true, path: '#dryers' }), at = async c => { await g.goto(url + '?' + Math.random() + '#' + c); await g.waitForSelector('#out .pick button, #out .step-card'); }, say = b => g.locator('.step-card button, #out .chips button, .pickone button', { hasText: b }).first().click(), home = 'dryers/lgdr/drheat';
