@@ -25,7 +25,7 @@
     shocks: [/\bstruts?\b|\bshocks?( absorbers?)?\b|减震|减振|避震/i, /\b(sticker|electric(al)?|price|bill|in|a|total|such a|quite a) shock\b(?! absorber)|\b(trunk|hood|lift ?gate|tail ?gate|hatch|gas) (struts?|shocks?)\b|(后备箱|尾门|引擎盖|机盖)[^，。,.]{0,4}(减震|撑杆)/gi, /\b(struts?|shocks?( absorbers?)?|suspension|alignments?|springs?|mounts?)\b|减震器?|减振器?|避震器?|悬挂|悬架|四轮定位|定位/gi]
   };
   if (L) put(MORE, L.MORE);
-  const KINDS = Object.keys(MORE), LATER = L ? Object.keys(L.MORE) : [], kindOf = parts => MORE[parts] ? parts : /\+/.test(parts) ? 'two' : parts === 'battery' ? 'battery' : 'ac', names = (k, s) => MORE[k][0].test(s.replace(MORE[k][1], ' ')), OTHERS = /\b(e-?bikes?|bikes?|bicycles?|scooters?|mowers?|tractors?|motorcycles?|golf carts?|boats?|rv|trailers?|wheelchairs?|generators?|dryers?|washers?|dishwashers?|espresso|coffee|pool|sump|basement)\b|咖啡|洗衣|洗碗|泳池|(自行|单|滑板|摩托|踏板)车|割草|房车|摩托/i;
+  const KINDS = Object.keys(MORE), LATER = L ? [...Object.keys(L.MORE), 'pack'] : [], kindOf = parts => MORE[parts] || parts === 'pack' ? parts : /\+/.test(parts) ? 'two' : parts === 'battery' ? 'battery' : 'ac', names = (k, s) => MORE[k][0].test(s.replace(MORE[k][1], ' ')), OTHERS = /\b(e-?bikes?|bikes?|bicycles?|scooters?|mowers?|tractors?|motorcycles?|golf carts?|boats?|rv|trailers?|wheelchairs?|generators?|dryers?|washers?|dishwashers?|espresso|coffee|pool|sump|basement)\b|咖啡|洗衣|洗碗|泳池|(自行|单|滑板|摩托|踏板)车|割草|房车|摩托/i;
   // A part that is only said to be all right, and the battery light, are no job of their own.
   const WELL = /\b(battery|alternator|starter|brakes?|tires?|belt)s? (is|are|was|were|tests?|tested|looks?|checks? out|checked out|seems?)( \w+)? (fine|good|ok(ay)?|new|healthy|strong)\b|\b(battery|charging)( system)? (warning )?light\b|(电瓶|电池|发电机|[起启]动机|刹车|轮胎)[^，。,.]{0,5}(没问题|没坏|正常|是新的|是好的|刚换的?)|(电瓶|电池|充电)(警告|指示)?灯/gi;
   // Why the work is wanted is no second job: "an alternator because the battery keeps dying".
@@ -54,7 +54,7 @@
   for (const k of LATER) KEY[k] = 'why';
   const CORE = ROW.slice(0, -3), SETS = []; ROW.forEach((a, i) => ROW.slice(i + 1).forEach((b, j) => { if (COOLS.includes(a)) return; SETS.push([a, b]); if (!COOLS.includes(b)) ROW.slice(i + j + 2).forEach(c => SETS.push([a, b, c])); }));
   const dry = x => L ? x.replace(new RegExp(L.MORE.bfluid[0].source, 'gi'), ' ') : x, isJob = (j, x) => MORE[j] ? names(j, x) : j === 'brake' ? BRAKE.test(dry(x)) : j === 'battery' ? BATT.test(x) : AC.test(x) && !INDOOR.test(x);
-  const GOESON = /\b(and|plus|also|with|then|a|an|the|my|new|front|rear|back|all|both|four|two|set|pair|of|on|in|car|pads?|rotors?|replac\w*|install\w*|absorbers?|v|12)\b|[和跟加换前后左右新两四个条根套副的片盘器也还有并及与\d\s,，、.。;；&+-]/gi;
+  const GOESON = /\b(and|plus|also|with|then|a|an|the|my|new|front|rear|back|all|both|four|two|set|pair|of|on|in|car|pads?|rotors?|replac\w*|install\w*|absorbers?|flush\w*|fluids?|services?|chang\w*|clean\w*|v|12)\b|[和跟加换前后左右新两四个条根套副的片盘器也还有并及与清洗冲油液\d\s,，、.。;；&+-]/gi;
   const listed = c => !DONE.test(c) && CORE.some(j => isJob(j, c)) && ![...KINDS.flatMap(k => [new RegExp(MORE[k][0].source, 'gi'), ...(LATER.includes(k) ? [MORE[k][2]] : [])]), new RegExp(BRAKE.source, 'gi'), new RegExp(BATT.source, 'gi'), new RegExp(AC.source, 'gi'), GOESON].reduce((t, re) => t.replace(re, ' '), c).trim();
   function several(q, s, shop, amounts) {
     if (OTHERS.test(s) || OWN.test(s) || DONE.test(s) && !PRICED.test(s)) return null; const m = sums(q, amounts); if (!shop.test(s) && !m.all.length || !m.all.length && !TOTAL.test(s)) return null;
@@ -66,6 +66,15 @@
     if (on.some(c => ELSEWHERE.test(rest(c)) || FILTER.test(c) || /\bor\b|或|还是/i.test(c) && jobs.filter(j => isJob(j, c)).length > 1) || jobs.includes('battery') && !V12.test(s) && (HIGH.test(s) || powered(q)) || jobs.includes('tires') && on.some(c => TIREFIX.test(c)) && !/\b(new|replac\w*)\b|换|新/i.test(s) || DIAG.test(s) && !on.some(c => WORK.test(c.replace(DIAG, ' ')))) return null;
     const parts = jobs.map(j => j === 'ac' ? jobOf(on.filter(c => AC.test(c)).join(' ; ')) : j).join('+');
     return { kind: 'two', front: true, parts, amounts: m.all, sum: m.sum || fee(jobs, m), apart: m.apart, bill: m.lines, told: told(q, parts, amounts), sees: null, work: null, odd: /alternator|starter/.test(parts) && powered(q) };
+  }
+  // A list too long for a card of each: a service package, an oil change along with other services, or more than three jobs. Without this the whole price would be read as that of the first job.
+  function bundle(q, s, shop, amounts) {
+    if (!L || OTHERS.test(s) || OWN.test(s) || DONE.test(s) && !PRICED.test(s)) return null; const m = sums(q, amounts), P = L.PACK; if (!m.all.length && !TOTAL.test(s)) return null;
+    const bare = c => Object.values(P.extra).reduce((t, re) => t.replace(re, ' '), c), paid = c => amounts(c).length || FIRM.test(c) || PRICED.test(c) || /\brecommend|推荐/i.test(c); let open = false;
+    const on = clauses(s).filter(c => open = paid(c) || open && (listed(bare(c)) || bare(c) !== c && !bare(c).replace(GOESON, ' ').trim())).filter(c => !(DONE.test(c) && !PRICED.test(c))).map(alone);
+    const all = CORE.filter(j => on.some(c => isJob(j, bare(c)))), jobs = whole(all), has = re => on.some(c => c.replace(re, '') !== c), more = Object.values(P.extra).filter(has).length, easy = jobs.every(j => P.with.includes(j));
+    if (!(jobs.length > 3 || easy && on.some(c => P.name.test(c.replace(P.at, ' '))) || easy && more && jobs.length + more > 1 || all.length + more > 2 && (has(P.extra.oil) || has(P.extra.rotate)))) return null;
+    return { kind: 'pack', front: true, parts: 'pack', amounts: m.all, sum: m.sum, apart: m.apart, bill: m.lines, told: told(q, 'pack', amounts), sees: seen('pack', s), work: null };
   }
   const jobOf = s => { const t = s.replace(SOUND, ' '); return COMP.test(t) ? 'compressor' : FIXLEAK.test(t) ? 'leak' : GASUP.test(t) ? 'recharge' : 'ac'; };
   const FIRM = /\b(quot\w+|estimates?|wants?|asking|recommend\w*|needs?|should|has to be|have to)\b|报价|要价|开价|让我|要我|要(?=换|修|加|\s*\d|\s*[$￥¥])|该(换|修)|得(换|修)|需要|建议|报(?=\s*[$￥¥]?\d)/i, PRICED = /\b(quot\w+|estimates?|wants?|asking)\b|报价|要价|开价|让我|要我|报(?=\s*[$￥¥]?\d)/i;
@@ -169,7 +178,7 @@
 
   // null = not a quote for one of these jobs. s = the question with its spelling evened out, shop = quote.js's words for a shop.
   function read(q, s, shop, amounts) {
-    const x = several(q, s, shop, amounts) || another(q, s, shop, amounts); if (x !== undefined) return x;
+    const x = bundle(q, s, shop, amounts) || several(q, s, shop, amounts) || another(q, s, shop, amounts); if (x !== undefined) return x;
     if (clauses(s).some(c => FILTER.test(c) && amounts(c).length)) return null; s = s.replace(FILTER, ' '); const b = BATT.test(s) && !(THING.test(s) && !V12.test(s)), a = AC.test(s) && !INDOOR.test(s); if (!a && !b || OWN.test(s)) return null;
     const m = sums(q, amounts), firm = FIRM.test(s), done = DONE.test(s); if (!shop.test(s) && !m.all.length || !m.all.length && !firm || done && !PRICED.test(s)) return null;
     // Both named: the one that is priced or to be replaced. Two jobs in one quote belong on the general page, and so does one that names other work beside this.

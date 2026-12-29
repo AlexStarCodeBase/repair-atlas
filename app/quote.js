@@ -179,7 +179,7 @@
   }
   // A whole quote ('own') that is the one before, told again: no other shop, and no total that was not there already. Its answers stay. Any other whole quote is asked about.
   const again = (more, was, d, words) => { const s = was.kind && J.sums(more, amounts), now = s ? s.sum ? [s.sum] : s.rest : totals(more), old = [K.amount(d.n), ...was.amounts.map(a => a.n)]; return !apart(who(more), who(words)) && now.length > 0 && now.every(a => old.includes(a.n)); };
-  const burst = (s, parts) => !!J && [['tires', 'tires '], ['bearing', 'wheel bearing: '], ['axle', 'CV axle: '], ['pump', 'water pump: '], ['radiator', 'radiator: '], ['head', 'head gasket: '], ['arms', 'control arm: '], ['cooling', 'coolant flush: '], ['aligning', 'wheel alignment: ']].some(([k, w]) => String(parts).split('+').includes(k) && J.unsafe(w + M.plain(String(s || ''))));   // a note on the card of a quote for tires or a wheel bearing
+  const burst = (s, parts) => !!J && [['tires', 'tires '], ['bearing', 'wheel bearing: '], ['axle', 'CV axle: '], ['pump', 'water pump: '], ['radiator', 'radiator: '], ['head', 'head gasket: '], ['arms', 'control arm: '], ['cooling', 'coolant flush: '], ['aligning', 'wheel alignment: ']].some(([k, w]) => (parts === 'pack' || String(parts).split('+').includes(k)) && J.unsafe(w + M.plain(String(s || ''))));   // a note on the card of a quote for tires or a wheel bearing
   // A quote for brakes, on any wheel, told together with a sign that they may not hold.
   const unsafe = (q, sound = q) => { const s = M.plain(String(q || '')); if (J && J.unsafe(s) && (SHOP.test(s) || amounts(q).length)) return true; return BRAKES.test(s.replace(PADS, '刹车')) && (SHOP.test(s) || !!amounts(q).length) && signs(sound); };
 

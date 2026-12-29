@@ -277,3 +277,7 @@ N|Me cobran $120 por la alineación, el auto se va a un lado
 N|El taller quiere $900 por un compresor y refrigerante
 S|Me cobran $150 por el líquido de frenos, el pedal está blando
 S|Hay fuga de líquido de frenos, me cobran $300
+N|Me cobran $900 por el servicio de las 60,000 millas
+N|Me piden $350 por cambio de aceite, líquido de frenos y anticongelante
+N|El taller quiere $3000 por llantas, amortiguadores, batería y alternador
+S|Me cobran $900 por el servicio mayor, los frenos fallan
