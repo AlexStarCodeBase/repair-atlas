@@ -21949,6 +21949,14 @@
   "dw80cg40/dwcode": "steps",
   "dw80cg40/dwother": "none",
   "dw80cg40/dwnormal": "none",
+  "dw80r20/dwwater": "model",
+  "dw80r20/dwclean": "steps",
+  "dw80r20/dwdry": "steps",
+  "dw80r20/dwleak": "steps",
+  "dw80r20/dwstart": "steps",
+  "dw80r20/dwcode": "steps",
+  "dw80r20/dwother": "none",
+  "dw80r20/dwnormal": "none",
   "gdf530/dwwater": "model",
   "gdf530/dwclean": "steps",
   "gdf530/dwdry": "steps",
@@ -22093,6 +22101,14 @@
   "fdpc4314/dwcode": "steps",
   "fdpc4314/dwother": "none",
   "fdpc4314/dwnormal": "none",
+  "fdph4316/dwwater": "model",
+  "fdph4316/dwclean": "steps",
+  "fdph4316/dwdry": "steps",
+  "fdph4316/dwleak": "steps",
+  "fdph4316/dwstart": "steps",
+  "fdph4316/dwcode": "steps",
+  "fdph4316/dwother": "none",
+  "fdph4316/dwnormal": "none",
   "fdsp4401/dwwater": "model",
   "fdsp4401/dwclean": "steps",
   "fdsp4401/dwdry": "steps",
@@ -59801,6 +59817,12 @@
    "general": 0,
    "withPage": 1
   },
+  "dw80r20/dwwater": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 1
+  },
   "gdf530/dwwater": {
    "questions": 6,
    "reasons": 8,
@@ -59904,6 +59926,12 @@
    "withPage": 4
   },
   "fdpc4314/dwwater": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 5
+  },
+  "fdph4316/dwwater": {
    "questions": 5,
    "reasons": 6,
    "general": 0,
@@ -63577,6 +63605,7 @@
   "ldfn454": {},
   "dw80r50": {},
   "dw80cg40": {},
+  "dw80r20": {},
   "gdf530": {},
   "gdt630": {},
   "gdt226": {},
@@ -63595,6 +63624,7 @@
   "mdb4949": {},
   "fdpc4221": {},
   "fdpc4314": {},
+  "fdph4316": {},
   "fdsp4401": {},
   "gdsh4715": {},
   "maytagdw": {},
