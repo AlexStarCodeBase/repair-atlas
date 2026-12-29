@@ -22537,6 +22537,16 @@
   "lg3400dr/drvent": "steps",
   "lg3400dr/drwater": "none",
   "lg3400dr/drcare": "none",
+  "lg8000dr/drheat": "mixed",
+  "lg8000dr/drslow": "mixed",
+  "lg8000dr/drstart": "steps",
+  "lg8000dr/drshort": "steps",
+  "lg8000dr/drnoise": "steps",
+  "lg8000dr/drsmell": "steps",
+  "lg8000dr/drcode": "steps",
+  "lg8000dr/drvent": "steps",
+  "lg8000dr/drwater": "none",
+  "lg8000dr/drcare": "none",
   "lg3900dr/drheat": "model",
   "lg3900dr/drslow": "mixed",
   "lg3900dr/drstart": "steps",
@@ -60881,6 +60891,18 @@
    "general": 3,
    "withPage": 1
   },
+  "lg8000dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 1
+  },
+  "lg8000dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 4
+  },
   "lg3900dr/drheat": {
    "questions": 5,
    "reasons": 5,
@@ -62583,6 +62605,7 @@
   "sqtop": {},
   "elfront": {},
   "lg3400dr": {},
+  "lg8000dr": {},
   "lg3900dr": {},
   "lg4000dr": {},
   "lg7200dr": {},
