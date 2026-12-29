@@ -1050,7 +1050,7 @@
     for (const [id, k] of [['swapt', 'swap'], ['exl', 'ex'], ['xray', 'xr'], ['reset', 'rs'], ['ql', 'ql'], ['find', 'find'], ['web', 'web'], ['lang', 'lang'], ['note', 'note'], ['legal', 'legal']]) $(id).textContent = t(k); $('wrong').textContent = window.AtlasReport.T[st.lang].open;
     $('web').textContent = t(canAsk() ? 'web' : 'openb'); $('web').hidden = !WEB || !(['guess', 'web', 'need'].includes(st.view) || st.view === 'choose' && st.loose); $('q').placeholder = mod() && mod().about && P().text[st.lang].ph2 || t('ph'); if (esp()) { $('ql').textContent = ES.T.ask; $('find').textContent = ES.T.go; $('q').placeholder = ES.T.ph; }
     $('xray').setAttribute('aria-pressed', st.xray); $('explode').value = closed() ? 0 : st.ex;
-    document.querySelectorAll('#cats button[data-cat]').forEach(b => { b.hidden = !PACKS[b.dataset.cat]; b.textContent = t('kinds')[b.dataset.cat]; b.setAttribute('aria-pressed', b.dataset.cat === st.cat); }); $('cats').setAttribute('aria-label', t('kindl'));
+    document.querySelectorAll('#cats button[data-cat]').forEach(b => { b.hidden = !PACKS[b.dataset.cat]; b.textContent = SEC.tab(b.dataset.cat, st.lang === 'zh' ? 0 : 1); b.setAttribute('aria-pressed', b.dataset.cat === st.cat); }); $('cats').setAttribute('aria-label', t('kindl'));
     menu(); $('every').textContent = t(every ? 'close' : 'every'); $('every').setAttribute('aria-expanded', every); $('more3').textContent = t('view3'); $('swapt').textContent = t(st.model ? 'swap' : 'choose'); $('swap').classList.toggle('go', !st.model); $('legals').textContent = t('legals');
     tagUI();
     specLine();

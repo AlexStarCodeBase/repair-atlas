@@ -23,7 +23,7 @@
     { id: 'dish', at: 'dishwashers', mark: 'strainer', own: true, name: ['洗碗机', 'Dishwashers'], cross: ['这像是洗碗机的问题', 'This sounds like a dishwasher problem'], near: ['“洗碗机”里也有接近的', 'Close matches in Dishwashers'],
       word: /(?<!(?:放|进|扔|丢|用|塞|能|可以)[^，。,.]{0,2})洗碗机(?!洗|上层|安全)|洗碗机[^，。,.]{0,12}(?:排水|积水|有水|剩水|没排|排不)|(?<!\b(?:go|goes|going|went|put|puts|throw|toss|stick|wash|washed|clean|cleaned|run|ran|like)\b[^.?!]{0,40}(?:in|into|through|of) (?:the |a |my |our )?)\bdish ?washers?\b(?![- ]?safe)|\bdish ?washer\b(?=[^.?!]*\b(?:drain\w*|standing water|water (?:left|at|in|stays?|sits?)))/i },
     // "Washer" alone is also the windshield washer of a car and a ring under a bolt, so it counts only with laundry or the spin beside it.
-    { id: 'wash', at: 'washers', mark: 'wdrum', own: true, name: ['洗衣机', 'Washing machines'], cross: ['这像是洗衣机的问题', 'This sounds like a washing machine problem'], near: ['“洗衣机”里也有接近的', 'Close matches in Washing machines'],
+    { id: 'wash', at: 'washers', mark: 'wdrum', own: true, name: ['洗衣机', 'Washing machines'], tab: ['洗衣机', 'Washers'], cross: ['这像是洗衣机的问题', 'This sounds like a washing machine problem'], near: ['“洗衣机”里也有接近的', 'Close matches in Washing machines'],
       word: /(?<!(?:放|进|扔|丢|用|塞|跟|像|和)[^，。,.]{0,2})洗衣机|(?<!\blike (?:a |the |my )?)(?<!\b(?:go|goes|going|put|puts|throw|toss|stick|wash|washed|run|ran|like)\b[^.?!]{0,40}(?:in|into|through) (?:the |a |my |our )?)\bwashing machines?\b|\b(?:front|top)[- ]?load(?:er|ing)?\b(?: washers?)?|\bwash ?tower\b|(?<!\b(?:windshield|windscreen|wiper|pressure|power|crush|seal|sealing|drain|plug|bolt|rubber|metal|copper) )\bwasher\b(?! ?(?:fluid|nozzle|jet|pump|bottle|tank|reservoir|spray|hose))(?=[^.?!]*\b(?:spin\w*|laundry|clothes|shak\w*|walk\w*|vibrat\w*|loads?)\b)/i },
     // Clothes are put into a dryer, and hair, hands and paint have dryers too, so those are not meant.
     { id: 'dryer', at: 'dryers', mark: 'drydrum', own: true, name: ['烘干机', 'Dryers'], cross: ['这像是烘干机的问题', 'This sounds like a dryer problem'], near: ['“烘干机”里也有接近的', 'Close matches in Dryers'],
@@ -32,7 +32,7 @@
     { id: 'fridge', at: 'refrigerators', mark: 'fgfresh', own: true, name: ['冰箱', 'Refrigerators'], cross: ['这像是冰箱的问题', 'This sounds like a refrigerator problem'], near: ['“冰箱”里也有接近的', 'Close matches in Refrigerators'],
       word: /(?<!(?:放|进|扔|丢|用|塞|跟|像|和|能|可以|存|车载|从|在)[^，。,.]{0,3})(?:电?冰箱(?!贴|也|都)|雪柜)|制冰机|(?<!\b(?:car|truck|portable|milk|still|even the) )(?<!\b(?:milk|cream|water|beans) (?:from|in) (?:the|my) )(?<!\b(?:go|goes|going|put|puts|store|stored|storing|keep|kept|stick|from|out of|chill|chilled|cool|leave|left)\b[^.?!]{0,40}(?:in|into|from|of) (?:the |a |my |our )?)\b(?:refrigerators?|fridges?|ice ?makers?)\b(?![- ]?(?:magnets?|temperature milk)| [a-z ]{2,12} too\b)/i },
     // An electric car has a range, filament is dried in an oven and a microwave is another thing, so a bare "range" and an oven that something is put into are not meant.
-    { id: 'range', at: 'ranges', mark: 'rgcap', own: true, name: ['炉灶和烤箱', 'Ranges and ovens'], cross: ['这像是炉灶或烤箱的问题', 'This sounds like a range or oven problem'], near: ['“炉灶和烤箱”里也有接近的', 'Close matches in Ranges and ovens'],
+    { id: 'range', at: 'ranges', mark: 'rgcap', own: true, name: ['炉灶和烤箱', 'Ranges and ovens'], tab: ['炉灶和烤箱', 'Ranges'], cross: ['这像是炉灶或烤箱的问题', 'This sounds like a range or oven problem'], near: ['“炉灶和烤箱”里也有接近的', 'Close matches in Ranges and ovens'],
       word: /(?<!(?:放|进|扔|用|塞|跟|像|和|能|可以|拿)[^，。,.]{0,2})(?:(?<!小)烤箱|燃气灶|煤气灶)|炉灶|灶台|灶头|灶具|炉头|电磁炉|电陶炉|\b(?:gas|kitchen|induction|slide[- ]in|freestanding) (?:range|stove)s?\b|\belectric (?:range|stove)s?\b(?=[^.?!]*\b(?:oven|burners?|cook\w*|stove|coil|bake|broil|knobs?)\b)|\b(?:stove ?tops?|cook ?tops?)\b|(?<!\b(?:camp|camping|wood|pellet) )\bstoves?\b(?! top espresso)|(?<!\b(?:toaster|microwave|pizza|like an?|(?:car|cabin|inside|it) is an?) )(?<!\b(?:go|goes|put|puts|dry|dried|drying|bake|baked|baking|stick|run|warm)\b[^.?!]{0,40}(?:in|into) (?:the |a |an |my |our )?)\bovens?\b(?![- ]?(?:safe|mitts?|cleaner|dried))(?! (?:to|for) (?:dry|drying|bake|heat|anneal))/i }
   ];
   const get = id => LIST.find(s => s.id === id);
@@ -42,6 +42,8 @@
     // Whose list of parts this is. The first section is the one without a mark.
     of: parts => (LIST.find(s => s.mark && parts[s.mark]) || LIST[0]).id,
     // One wording of every section, such as { coffee: 'Coffee machines', car: 'Cars' }.
+    // The button at the top. A long name has a short one there, so that every button fits a small laptop whatever font it has.
+    tab: (id, li) => { const s = LIST.find(s => s.id === id); return (s.tab || s.name)[li]; },
     say: (what, li) => Object.fromEntries(LIST.map(s => [s.id, s[what][li]])),
     names,
     // May a question asked in section a be answered from section b?
