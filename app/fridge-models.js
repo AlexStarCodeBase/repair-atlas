@@ -699,6 +699,8 @@
       bofr: `(?:bosch )?b(?:09|1[018]|2[0-6]|3[06])[a-z]{2} ?\\d{2,3}[a-z]{2,4}|${maker('bosch', '博世')}`, knfr: `(?:kenmore (?:elite )?)?795 ?[57]\\d{3,4}(?: ?\\d{3})?|kenmore(?: elite)? 106 ?\\d{4,8}|${maker('kenmore', 'kenmore')}`,
       amfr: `(?:amana )?a(?:bb|rt|si|sd|fi|ff|br|fd) ?\\d{3,4}[a-z0-9]{0,6}|${maker('amana', '阿曼纳')}`, elfr: `(?:electrolux )?(?:er(?:f[cg]|mc) ?\\d{4}[a-z0-9]{0,4}|e[iw]\\d{2}[a-z]{2}\\d{2}[a-z0-9]{0,4})|${maker('electrolux', '伊莱克斯')}`,
       cafr: `(?:ge )?(?:caf[eé] )?c(?:ve|xe|we|fe|ye|zs|ge|qe|je) ?\\d{2}[a-z][a-z0-9]{1,8}|${maker('(?:ge )?caf[eé]', 'caf[eé]')}`, hifr: `(?:hisense )?h(?:rf|rs|rm|bm|rt|rb) ?\\d{3,5}[a-z0-9]{0,6}|${maker('hisense', '海信')}` };
+    // LRG and LRE are LG ranges, not refrigerators.
+    NAMED.lgfr = NAMED.lgfr.replace('l(?:r[a-z]', 'l(?:r(?![gei][a-z]? ?\\d{4})[a-z]');
     for (const id in NAMED) N.NAMES.push(['fridge', [id], name(NAMED[id])]);
     const NONE = [...['Miele', 'Haier', 'Midea', 'Fisher Paykel', 'Insignia', 'Thermador', 'Viking', 'Danby', 'Galanz', 'Hotpoint', 'Beko', 'Liebherr', 'Magic Chef', 'JennAir'].map(b => [`${b.toLowerCase()}(?: (?!dish|wash|dry)\\w+){0,3} ${D}`, b]), ['(?:西门子|美的|海尔|美菱|容声|松下|小米|日立|东芝)(?:的)? ?冰箱', '冰箱']].map(([re, full]) => [name(re), full]);
     const covered = q => N.find(q).some(x => x.cat === 'fridge'), missing = N.missing; N.missing = q => missing(q) || (covered(q) ? null : (NONE.find(([re]) => flat(q).search(re) >= 0) || [])[1] || null);

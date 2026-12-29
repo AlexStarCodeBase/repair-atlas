@@ -203,6 +203,8 @@
     ecam29043: { months: 24, more: [12, '在厂家网站登记过，会再多 1 年。', 'Registering it with the maker adds 1 year.'], moreSrc: 'dlevo' }
   };
   // Every machine gets an answer. With nothing read for its maker, only the seller is named and no length is claimed.
+  // Ranges with a manual of their own share the terms of their maker.
+  for (const [of, ids] of Object.entries({ gerg: 'ge66rg gb60rg gb55rg gs45rg gs86rg', lgrg: 'lg58rg lg63rg lg23rg', whrg: 'wf55rg wf25rg we25rg', mtrg: 'mg66rg me66rg', karg: 'kf5erg ks90rg', borg: 'bo54rg bo46rg', cfrg: 'cf95rg', smrg: 'sa67rg sa81rg' })) ids.split(' ').forEach(id => { MODEL[id] = MODEL[of]; });
   function warrantyOf(cat, m) {
     if (cat === 'car') return { months: null, call: ['经销商', 'the dealer'], src: null };
     return { months: null, call: SELLER, src: null, ...(m && BRAND[m.brand]), ...(m && MODEL[m.id]) };

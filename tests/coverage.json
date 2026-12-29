@@ -24106,7 +24106,167 @@
   "cfrg/rgsurf": "steps",
   "cfrg/rgcode": "steps",
   "cfrg/rglock": "steps",
-  "cfrg/rgsafe": "common"
+  "cfrg/rgsafe": "common",
+  "ge66rg/rgburn": "model",
+  "ge66rg/rgoven": "model",
+  "ge66rg/rgtemp": "mixed",
+  "ge66rg/rgclick": "steps",
+  "ge66rg/rgsurf": "none",
+  "ge66rg/rgcode": "steps",
+  "ge66rg/rglock": "steps",
+  "ge66rg/rgsafe": "common",
+  "gb60rg/rgburn": "none",
+  "gb60rg/rgoven": "model",
+  "gb60rg/rgtemp": "mixed",
+  "gb60rg/rgclick": "none",
+  "gb60rg/rgsurf": "steps",
+  "gb60rg/rgcode": "steps",
+  "gb60rg/rglock": "steps",
+  "gb60rg/rgsafe": "common",
+  "gb55rg/rgburn": "none",
+  "gb55rg/rgoven": "model",
+  "gb55rg/rgtemp": "mixed",
+  "gb55rg/rgclick": "none",
+  "gb55rg/rgsurf": "steps",
+  "gb55rg/rgcode": "steps",
+  "gb55rg/rglock": "steps",
+  "gb55rg/rgsafe": "common",
+  "gs45rg/rgburn": "none",
+  "gs45rg/rgoven": "model",
+  "gs45rg/rgtemp": "mixed",
+  "gs45rg/rgclick": "none",
+  "gs45rg/rgsurf": "steps",
+  "gs45rg/rgcode": "steps",
+  "gs45rg/rglock": "steps",
+  "gs45rg/rgsafe": "common",
+  "gs86rg/rgburn": "none",
+  "gs86rg/rgoven": "model",
+  "gs86rg/rgtemp": "mixed",
+  "gs86rg/rgclick": "none",
+  "gs86rg/rgsurf": "steps",
+  "gs86rg/rgcode": "steps",
+  "gs86rg/rglock": "steps",
+  "gs86rg/rgsafe": "common",
+  "lg58rg/rgburn": "model",
+  "lg58rg/rgoven": "mixed",
+  "lg58rg/rgtemp": "mixed",
+  "lg58rg/rgclick": "common",
+  "lg58rg/rgsurf": "none",
+  "lg58rg/rgcode": "steps",
+  "lg58rg/rglock": "steps",
+  "lg58rg/rgsafe": "common",
+  "lg63rg/rgburn": "none",
+  "lg63rg/rgoven": "mixed",
+  "lg63rg/rgtemp": "mixed",
+  "lg63rg/rgclick": "none",
+  "lg63rg/rgsurf": "steps",
+  "lg63rg/rgcode": "steps",
+  "lg63rg/rglock": "steps",
+  "lg63rg/rgsafe": "common",
+  "wf55rg/rgburn": "mixed",
+  "wf55rg/rgoven": "mixed",
+  "wf55rg/rgtemp": "mixed",
+  "wf55rg/rgclick": "steps",
+  "wf55rg/rgsurf": "none",
+  "wf55rg/rgcode": "steps",
+  "wf55rg/rglock": "steps",
+  "wf55rg/rgsafe": "common",
+  "bo54rg/rgburn": "mixed",
+  "bo54rg/rgoven": "mixed",
+  "bo54rg/rgtemp": "mixed",
+  "bo54rg/rgclick": "common",
+  "bo54rg/rgsurf": "none",
+  "bo54rg/rgcode": "steps",
+  "bo54rg/rglock": "common",
+  "bo54rg/rgsafe": "common",
+  "bo46rg/rgburn": "none",
+  "bo46rg/rgoven": "mixed",
+  "bo46rg/rgtemp": "mixed",
+  "bo46rg/rgclick": "none",
+  "bo46rg/rgsurf": "common",
+  "bo46rg/rgcode": "steps",
+  "bo46rg/rglock": "common",
+  "bo46rg/rgsafe": "common",
+  "cf95rg/rgburn": "model",
+  "cf95rg/rgoven": "model",
+  "cf95rg/rgtemp": "mixed",
+  "cf95rg/rgclick": "steps",
+  "cf95rg/rgsurf": "none",
+  "cf95rg/rgcode": "steps",
+  "cf95rg/rglock": "steps",
+  "cf95rg/rgsafe": "common",
+  "sa67rg/rgburn": "model",
+  "sa67rg/rgoven": "model",
+  "sa67rg/rgtemp": "mixed",
+  "sa67rg/rgclick": "steps",
+  "sa67rg/rgsurf": "none",
+  "sa67rg/rgcode": "steps",
+  "sa67rg/rglock": "steps",
+  "sa67rg/rgsafe": "common",
+  "wf25rg/rgburn": "mixed",
+  "wf25rg/rgoven": "mixed",
+  "wf25rg/rgtemp": "mixed",
+  "wf25rg/rgclick": "steps",
+  "wf25rg/rgsurf": "none",
+  "wf25rg/rgcode": "steps",
+  "wf25rg/rglock": "steps",
+  "wf25rg/rgsafe": "common",
+  "we25rg/rgburn": "none",
+  "we25rg/rgoven": "mixed",
+  "we25rg/rgtemp": "mixed",
+  "we25rg/rgclick": "none",
+  "we25rg/rgsurf": "steps",
+  "we25rg/rgcode": "steps",
+  "we25rg/rglock": "steps",
+  "we25rg/rgsafe": "common",
+  "mg66rg/rgburn": "mixed",
+  "mg66rg/rgoven": "model",
+  "mg66rg/rgtemp": "mixed",
+  "mg66rg/rgclick": "steps",
+  "mg66rg/rgsurf": "none",
+  "mg66rg/rgcode": "steps",
+  "mg66rg/rglock": "steps",
+  "mg66rg/rgsafe": "common",
+  "me66rg/rgburn": "none",
+  "me66rg/rgoven": "mixed",
+  "me66rg/rgtemp": "mixed",
+  "me66rg/rgclick": "none",
+  "me66rg/rgsurf": "steps",
+  "me66rg/rgcode": "steps",
+  "me66rg/rglock": "steps",
+  "me66rg/rgsafe": "common",
+  "kf5erg/rgburn": "none",
+  "kf5erg/rgoven": "mixed",
+  "kf5erg/rgtemp": "mixed",
+  "kf5erg/rgclick": "none",
+  "kf5erg/rgsurf": "steps",
+  "kf5erg/rgcode": "steps",
+  "kf5erg/rglock": "steps",
+  "kf5erg/rgsafe": "common",
+  "ks90rg/rgburn": "none",
+  "ks90rg/rgoven": "mixed",
+  "ks90rg/rgtemp": "mixed",
+  "ks90rg/rgclick": "none",
+  "ks90rg/rgsurf": "steps",
+  "ks90rg/rgcode": "steps",
+  "ks90rg/rglock": "steps",
+  "ks90rg/rgsafe": "common",
+  "sa81rg/rgburn": "none",
+  "sa81rg/rgoven": "mixed",
+  "sa81rg/rgtemp": "mixed",
+  "sa81rg/rgclick": "none",
+  "sa81rg/rgsurf": "steps",
+  "sa81rg/rgcode": "steps",
+  "sa81rg/rglock": "steps",
+  "sa81rg/rgsafe": "common",
+  "lg23rg/rgburn": "none",
+  "lg23rg/rgoven": "mixed",
+  "lg23rg/rgtemp": "mixed",
+  "lg23rg/rgclick": "none",
+  "lg23rg/rgsurf": "steps",
+  "lg23rg/rgcode": "steps",
+  "lg23rg/rglock": "steps",
+  "lg23rg/rgsafe": "common"
  },
  "guided": {
   "bes450/nopower": {
@@ -64242,6 +64402,294 @@
    "reasons": 5,
    "general": 1,
    "withPage": 2
+  },
+  "ge66rg/rgburn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 6
+  },
+  "ge66rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 3
+  },
+  "ge66rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 1
+  },
+  "gb60rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 3
+  },
+  "gb60rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 2
+  },
+  "gb55rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 3
+  },
+  "gb55rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 2
+  },
+  "gs45rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 3
+  },
+  "gs45rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 2
+  },
+  "gs86rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 3
+  },
+  "gs86rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 2
+  },
+  "lg58rg/rgburn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 1
+  },
+  "lg58rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 2
+  },
+  "lg58rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 3
+  },
+  "lg63rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 2
+  },
+  "lg63rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 3
+  },
+  "wf55rg/rgburn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 2
+  },
+  "wf55rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 2
+  },
+  "wf55rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 2
+  },
+  "bo54rg/rgburn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 5
+  },
+  "bo54rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 3
+  },
+  "bo54rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 1
+  },
+  "bo46rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 3
+  },
+  "bo46rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 1
+  },
+  "cf95rg/rgburn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 5
+  },
+  "cf95rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 3
+  },
+  "cf95rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 2
+  },
+  "sa67rg/rgburn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "sa67rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 2
+  },
+  "sa67rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 2
+  },
+  "wf25rg/rgburn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 2
+  },
+  "wf25rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 2
+  },
+  "wf25rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 2
+  },
+  "we25rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 3
+  },
+  "we25rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 2
+  },
+  "mg66rg/rgburn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 3
+  },
+  "mg66rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 3
+  },
+  "mg66rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 2
+  },
+  "me66rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 3
+  },
+  "me66rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 2
+  },
+  "kf5erg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 3
+  },
+  "kf5erg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 2
+  },
+  "ks90rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 2,
+   "withPage": 2
+  },
+  "ks90rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 2
+  },
+  "sa81rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 2
+  },
+  "sa81rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 2
+  },
+  "lg23rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 2
+  },
+  "lg23rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 3
   }
  },
  "demos": {
@@ -65119,7 +65567,27 @@
   "karg": {},
   "borg": {},
   "elrg": {},
-  "cfrg": {}
+  "cfrg": {},
+  "ge66rg": {},
+  "gb60rg": {},
+  "gb55rg": {},
+  "gs45rg": {},
+  "gs86rg": {},
+  "lg58rg": {},
+  "lg63rg": {},
+  "wf55rg": {},
+  "bo54rg": {},
+  "bo46rg": {},
+  "cf95rg": {},
+  "sa67rg": {},
+  "wf25rg": {},
+  "we25rg": {},
+  "mg66rg": {},
+  "me66rg": {},
+  "kf5erg": {},
+  "ks90rg": {},
+  "sa81rg": {},
+  "lg23rg": {}
  },
  "noPicture": [],
  "faults": [],
