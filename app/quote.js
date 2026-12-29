@@ -1,4 +1,4 @@
-// "Is this quote fair?", for brakes (front, rear with discs or drums, or both axles at once: r.side), and with cars-quote.js for a 12-volt battery and the air conditioning (r.kind): what the reader's words already say (amount, parts, what the shop showed), what is still missing, and the
+// "Is this quote fair?", for brakes (front, rear with discs or drums, or both axles at once: r.side), and with cars-quote.js for a 12-volt battery, the air conditioning, the alternator, the starter, tires and shocks (r.kind): what the reader's words already say (amount, parts, what the shop showed), what is still missing, and the
 // words to ask the shop for it in English, Spanish and Chinese. read, asks and message are the rules, with no page code; draw() is the card in the answer panel.
 // No verdict on the price and none on the parts: a total alone cannot carry one. An amount nobody gave is unknown, never zero, and two amounts are never added up.
 (function (root) {
@@ -176,8 +176,9 @@
   }
   // A whole quote ('own') that is the one before, told again: no other shop, and no total that was not there already. Its answers stay. Any other whole quote is asked about.
   const again = (more, was, d, words) => { const s = was.kind && J.sums(more, amounts), now = s ? s.sum ? [s.sum] : s.rest : totals(more), old = [K.amount(d.n), ...was.amounts.map(a => a.n)]; return !apart(who(more), who(words)) && now.length > 0 && now.every(a => old.includes(a.n)); };
+  const burst = s => !!J && J.unsafe('tires ' + M.plain(String(s || '')));   // a note on the card of a tire quote
   // A quote for brakes, on any wheel, told together with a sign that they may not hold.
-  const unsafe = (q, sound = q) => { const s = M.plain(String(q || '')); return BRAKES.test(s.replace(PADS, '刹车')) && (SHOP.test(s) || !!amounts(q).length) && signs(sound); };
+  const unsafe = (q, sound = q) => { const s = M.plain(String(q || '')); if (J && J.unsafe(s) && (SHOP.test(s) || amounts(q).length)) return true; return BRAKES.test(s.replace(PADS, '刹车')) && (SHOP.test(s) || !!amounts(q).length) && signs(sound); };
 
   // --- the answers on the card. d = { n (as typed), cur, split, side, proof: null, 'yes', 'no' or 'unsure', has: { thick, why, items }, note: { thick, why } } ---
   const ITEM = ['thick', 'why', 'items'], TWO = ['thick', 'thickr', 'why', 'items'], itemsOf = x => x.kind ? J.ITEM[x.parts] : x.side === 'all' ? TWO : ITEM;
@@ -259,15 +260,15 @@
   };
   // The wording of the other jobs, put beside that of the brakes. Without their file only brakes are checked.
   if (J) for (const l of ['zh', 'en']) {
-    const t = T[l], x = J.T[l], why = t.item.why, items = t.item.items, kindOf = r => r === 'battery' ? 'battery' : 'ac'; Object.assign(t.say, x.say); Object.assign(t.q, x.q); Object.assign(t.item, x.item, { why: r => x.why[r] || why(r), items: r => J.ITEM[r] ? x.items[kindOf(r)] : items(r) }); Object.assign(t.ph, x.ph); t.extra = x;
+    const t = T[l], x = J.T[l], why = t.item.why, items = t.item.items; Object.assign(t.say, x.say); Object.assign(t.q, x.q); Object.assign(t.item, x.item, { why: r => x.why[r] || why(r), items: r => J.ITEM[r] ? x.items[J.kindOf(r)] : items(r) }); Object.assign(t.ph, x.ph); Object.assign(t.note, x.note); t.extra = x;
   }
   if (J) for (const l of ['en', 'es', 'zh']) Object.assign(JOB[l], J.JOB[l]);
   // The name of one thing the shop can give, for the axle of this quote.
   function label(lang, k, r, d) { const f = T[lang].item, side = sideIn(r, d), a = axleOf(r); return r.kind || k === 'items' ? f[k](r.parts) : k === 'thickr' ? REARED[lang](f.thick(a.rear)) : k === 'why' ? f.why(side === 'all' ? 'all' : r.parts) : side === 'rear' ? REARED[lang](f.thick(r.parts)) : f.thick(side === 'all' ? a.front : r.parts); }
   const keyOf = (r, d) => !r.kind && sideIn(r, d) === 'all' ? 'all' : r.parts;
   // What is worth knowing about rear brakes, each with where it comes from.
-  const FROM = { wear: ['Les Schwab', 'https://www.lesschwab.com/article/brakes/should-you-replace-all-four-brakes.html'], park: ['Vehicle Service Pros', 'https://www.vehicleservicepros.com/industry-news/article/53089883/theres-no-stopping-the-electric-parking-brake-2018-02-16'], drum: ['Haynes', 'https://us.haynes.com/blogs/tips-tutorials/rear-drum-brake-shoe-replacement'] };
-  const notes = (r, d) => { const side = sideIn(r, d), drum = (side === 'all' ? axleOf(r).rear : r.parts) === 'drum'; return r.kind || side === 'front' ? [] : [...(side === 'all' ? ['wear'] : []), drum ? 'drum' : 'park']; };
+  const FROM = { wear: ['Les Schwab', 'https://www.lesschwab.com/article/brakes/should-you-replace-all-four-brakes.html'], park: ['Vehicle Service Pros', 'https://www.vehicleservicepros.com/industry-news/article/53089883/theres-no-stopping-the-electric-parking-brake-2018-02-16'], drum: ['Haynes', 'https://us.haynes.com/blogs/tips-tutorials/rear-drum-brake-shoe-replacement'], ...(J ? J.FROM : {}) };
+  const notes = (r, d) => { const side = sideIn(r, d), drum = (side === 'all' ? axleOf(r).rear : r.parts) === 'drum'; return r.kind ? J.NOTES[r.kind] || [] : side === 'front' ? [] : [...(side === 'all' ? ['wear'] : []), drum ? 'drum' : 'park']; };
   // The same facts as lines for the repair record (decide-view.js). They are marked as the shop's words.
   function lines(lang, r, d) {
     if (d.front !== true) return []; const t = T[lang], sum = money(d, r), c = lang === 'zh' ? '：' : ': ', gap = d.proof ? missing(d) : [];
@@ -294,6 +295,7 @@
     if (r.amounts.length > 1 && !total(r) && !(r.kind && r.apart && r.bill.length > 1 && d.split)) box.append(el('p', { textContent: t.many(r.amounts.length) }), el('div', { className: 'chips dc-chips', role: 'group' }, ...r.amounts.map((a, i) => { const b = btn((a.cur || '') + figure(a.n), 'q-n' + i, set('q-n' + i, () => { d.n = String(a.n); d.cur = a.cur || d.cur; d.split = false; }), !d.split && K.amount(d.n) === a.n); picks.push([b, a.n]); return b; }), btn(t.split, 'q-split', set('q-split', () => { d.split = true; d.n = ''; }), d.split)));
     if (!d.cur && (d.n || d.split)) box.append(el('p', { className: 'soft', textContent: t.curq }));
     if (!c.car.name || !c.car.year) box.append(el('p', { className: 'soft', textContent: c.car.name ? t.noyear : t.nocar })); if (c.car.open) box.append(el('p', { className: 'soft', textContent: t.open(c.car.open) }));
+    if (x && J.perOne(r, d)) box.append(el('p', { className: 'soft', textContent: x.each[r.kind] })); if (r.odd) box.append(el('p', { textContent: x.odd }));
     box.append(verdict, btn(x ? x.danger[r.kind] : t.danger, 'q-danger', () => c.danger(), undefined, 'text qt-danger'));
     // What the reader sees decides what is worth asking first. It goes into the message as a fact, and a second press takes it out again.
     if (x) box.append(...[el('p', { className: 'head', textContent: x.see.q[r.kind] }), el('div', { className: 'chips dc-chips qt-see', role: 'group' }, ...Object.entries(x.see[r.kind]).map(([k, s]) => btn(s, 'q-see-' + k, set('q-see-' + k, () => { d.sees = d.sees === k ? null : k; }), d.sees === k))), d.sees ? el('p', { className: 'qt-mean' }, x.see.mean[r.kind][d.sees], ...(d.sees === 'light' && c.light ? [' ', btn(x.light, 'q-light', c.light, undefined, 'text')] : [])) : null].filter(Boolean));
@@ -305,7 +307,7 @@
       const note = k => k === 'items' ? works(lang, r, d) : (d.note[k] || '').trim(), kinds = itemsOf(d).map(k => [k, label(lang, k, r, d)]), told1 = el('ul'), list = () => told1.replaceChildren(...kinds.filter(([k]) => d.has[k]).map(([k, s]) => el('li', { textContent: s + (note(k) ? (zh ? '：' : ': ') + note(k) : '') })));
       if (d.proof === 'yes') box.append(el('p', { className: 'soft', textContent: t.tick }), el('div', { className: 'qt-items' }, ...kinds.map(([k, label]) => {
         const row = el('div', {}, btn((d.has[k] ? '✓ ' : '') + label, 'q-has-' + k, set('q-has-' + k, () => { d.has[k] = !d.has[k]; }), d.has[k]));
-        if (d.has[k] && k !== 'items') { const n = el('input', { type: 'text', maxLength: 120, autocomplete: 'off', placeholder: x && k === 'why' ? x.phwhy : t.ph[k === 'thickr' ? 'thick' : k], ariaLabel: label, value: d.note[k] || '' }); n.dataset.k = 'q-note-' + k; n.oninput = () => { d.note[k] = n.value; list(); }; n.onchange = () => { c.danger(n.value); }; row.append(n); } return row; })));
+        if (d.has[k] && k !== 'items') { const n = el('input', { type: 'text', maxLength: 120, autocomplete: 'off', placeholder: x && x.hint[r.kind] ? x.hint[r.kind][k] : x && k === 'why' ? x.phwhy : t.ph[k === 'thickr' ? 'thick' : k], ariaLabel: label, value: d.note[k] || '' }); n.dataset.k = 'q-note-' + k; n.oninput = () => { d.note[k] = n.value; list(); }; n.onchange = () => { c.danger(n.value); }; row.append(n); } return row; })));
       const gap = missing(d), part = (head, ul, cls) => el('div', { className: 'qt-list ' + cls }, el('b', { textContent: head }), ul); list();
       box.append(...[d.proof === 'yes' && gap.length < kinds.length ? part(t.have + t.havet, told1, 'have') : null, gap.length ? part(t.gap, el('ul', {}, ...kinds.filter(([k]) => gap.includes(k)).map(x => el('li', { textContent: x[1] }))), 'gap') : null].filter(Boolean),
         el('p', { className: 'head', textContent: t.send }), el('div', { className: 'chips dc-chips', role: 'group' }, ...['en', 'es', 'zh'].map(k => { const b = btn(t.to[k], 'q-to-' + k, set('q-to-' + k, () => { d.to = k; }), d.to === k); b.lang = k; return b; })), el('div', { className: 'ans' }, text),
@@ -314,6 +316,6 @@
     }
     fresh(); return box;
   }
-  const api = { read, jobName, label, notes, pick, amounts, told, measures, split, who, quotes, relate, again, join, carry, drift, bared, signs, unsafe, start, missing, money, message, lines, draw, T, ITEM, JOB, PART: J && J.OF, OPEN: J && J.OPEN };
+  const api = { read, jobName, label, notes, pick, amounts, told, measures, split, who, quotes, relate, again, join, carry, drift, bared, signs, unsafe, burst, start, missing, money, message, lines, draw, T, ITEM, JOB, PART: J && J.OF, OPEN: J && J.OPEN, STOP: J ? J.STOP : {}, kindOf: J && J.kindOf, merge: J && J.merge };
   if (node) module.exports = api; else if (M && N && K) root.AtlasQuote = api;
 })(typeof self !== 'undefined' ? self : this);

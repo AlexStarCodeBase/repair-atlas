@@ -243,3 +243,11 @@ D|Cotización $900 por el aire, el auto no frena igual con el aire prendido
 N|El taller me cobra $420 por pastillas y discos traseros de mi Honda CR-V 2015
 N|Frenos de tambor traseros, presupuesto $380
 N|Zapatas traseras $300, dice el taller
+S|La llanta tiene una bola, me cobran $200 por una nueva
+S|Se ven los alambres de la llanta, el taller pide $800 por llantas nuevas
+N|El taller me cobra $700 por cambiar el alternador de mi Honda CR-V 2015, la luz de la batería está encendida
+N|Me cotizaron $600 por el motor de arranque, solo hace un clic
+N|Quieren $900 por cuatro llantas nuevas, están gastadas de un lado
+N|Me cobran $180 por cada llanta
+N|Me piden $1,200 por los amortiguadores delanteros, dicen que gotean aceite
+N|Presupuesto: llantas $600, montaje $100, alineación $120, total $820
