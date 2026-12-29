@@ -357,7 +357,7 @@
   // exactly this question settles it.
   const doubt = q => { if (ES && QT && ES.is(q)) return st.cleared !== q && ES.doubt(q); if (!QT || !QT.read(q) || st.cleared === q) return false; const car = window.CarAtlas, s = car.sound(M.plain(q)), left = QT.bared(s); return QT.drift(s) || M.uneasy(q) || car.unsure(left) || st.cat === 'car' && !(Math.min(dangerous(left), dangerous(q)) < .3); };
   function askQuote() { if (!inStep()) keepView(0); Object.assign(st, fresh(), { id: null, hits: ['quote'], hurt: false, loose: false, untold: false, alt: null, misfit: null, view: 'choose', wary: true }); }
-  const quotedPart = r => r.kind ? QT.PART[r.kind] : 'brake';
+  const quotedPart = r => r.kind ? QT.PART[r.parts] || QT.PART[r.kind] : 'brake';
   function quoteFirst(models) {
     const cars = models.filter(x => x.cat === 'car'), any = QT && QT.read(st.q); if (!any || models.length && !cars.length || st.cat === 'ebike' && !cars.length || any.kind && !cars.length && st.cat !== 'car' && (st.model || window.AtlasSections.get(st.cat).own)) return false;
     if (!ownQuote(st.q) && !doubt(st.q)) return false;
@@ -401,7 +401,7 @@
     const more = { two, ask: here && here.ask ? { sum: here.sum, yes: () => { here.ask = false; draw(); }, no: alone } : null, own: here && !here.ask && !here.later ? alone : null, later: here && here.later ? { sum: here.sum, go: () => { link({ ...here, q: here.all, later: false }); lookup(false, draw); draw(); } } : null };
     return QT.draw({ ...x, ...more, lang: es ? 'es' : st.lang, el, car: { year: y, name: cardName(), open: versions(es ? 2 : li()) },
       again: k => { draw(); const n = $('out').querySelector(k ? `[data-k="${k}"]` : '.qt'); if (n) { n.focus({ preventScroll: true }); if (n.setSelectionRange) n.setSelectionRange(n.value.length, n.value.length); } }, open: es || x.r.kind && !KB().some(e => e.id === QT.OPEN[x.r.kind]) ? null : () => follow(x.r.kind ? QT.OPEN[x.r.kind] : 'wearlife'), light: !es && KB().some(e => e.id === 'battlight') ? () => follow('battlight') : null, before: !es && x.r.kind === 'ac' && backOf() && KB().some(e => e.id === SN.ENTRY) ? () => follow(SN.ENTRY) : null, record: es ? null : () => openDecide('record'),
-      danger: s => { if (s === undefined) { halt('car', x.r.kind ? QT.STOP[x.r.kind] || null : 'brake'); showStop(); return true; } if (!s.trim()) return false; const r = danger(s), hurt = M.hurt(M.plain(s)); if (!r && !hurt && !QT.signs(s) && !(x.r.kind === 'tires' && QT.burst(s))) return false; if (hurt) st.q = s; halt(r ? r.from : 'car', r ? r.kind : hurt ? null : 'tow'); showStop(); return true; } });
+      danger: s => { if (s === undefined) { halt('car', x.r.kind ? QT.STOP[x.r.parts] || null : 'brake'); showStop(); return true; } if (!s.trim()) return false; const r = danger(s), hurt = M.hurt(M.plain(s)); if (!r && !hurt && !QT.signs(s) && !(/tires/.test(x.r.parts) && QT.burst(s))) return false; if (hurt) st.q = s; halt(r ? r.from : 'car', r ? r.kind : hurt ? null : 'tow'); showStop(); return true; } });
   }
   function look(asis, after) {
     // A part the app picked while showing an earlier answer says nothing about this question.

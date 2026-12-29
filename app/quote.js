@@ -107,6 +107,9 @@
     // what one does to them or pays for them, up to the end of the phrase: "replace the front brakes", "换前刹车", "检查刹车"
     new RegExp('\\b(?:for|replac\\w+|chang\\w+|do|doing|did|done|redo\\w*|fix\\w*|install\\w*|need\\w*|get\\w*|want\\w*|check\\w*|inspect\\w*|measur\\w+|test\\w*|servic\\w+|look\\w* (?:at|over)|quot\\w+(?: \\w+)?(?: for| on)?|about|of) (?:' + SIDE + ' )*brakes?' + END, 'gi'),
     /(换|修|做|检查|检测|看看?|弄|更换|保养|测|报|问)(了|过|一下|一?下|前|后|左右|新|的|整套|全套|两个|四个|副|套|我的?|车的?)*(刹车|制动|脚刹|煞车)(?=[，。,.？?！!、\s]|$|的?(时候)?(报价|多少|要|吗|么|呢|吧|花|大概|需要|费|贵|值|和|跟|加))/g,
+    // brakes named beside another job in the same price: "new tires and front brakes", "轮胎和刹车"
+    new RegExp('(?<=\\b(?:t[iy]res?|struts?|shocks?|alternator|starter|battery|a\\/?c)\\s*(?:, and|,|and|&|\\+|plus|with)\\s*(?:' + SIDE + ' )*)\\bbrakes?' + END, 'gi'),
+    /(?<=(轮胎|车胎|减震器?|减振器?|避震器?|电瓶|电池|发电机|[起启]动机|空调)(和|跟|与|加|、|以及|还有|带)(前|后|四轮|四个)*)(刹车|制动|煞车)(?=[，。,.？?！!、\s]|$|的?报价|一共|总共|总价|[\d$￥¥])/g,
     // what the shop or the reader says of their state, when it is about wear and age: "brakes are at 20%", "front brakes are worn", "were replaced 3 years ago"
     /\b(front |rear |my |the |all )*brakes? (are|is|were|was|look\w*|have|has|had|got)( (been|a bit|little|getting|pretty|quite|almost|about|only|really|also|still|just|down to|at|last|recently|both|all))* (worn( down| out)?|thin(ning)?|due|low|old|original|new|rusty|dusty|dirty|replaced|changed|checked|inspected|measured|serviced|done|next|\d+ ?(%|percent|mm|\/32)|(\d+|three|two|four|five) (years?|months?|miles?))(?!\w)/gi,
     /(前|后|前后|四轮)(刹车|制动|煞车|刹)(?=[，。,.？?！!、\s]|$|报价|总价|多少|要(?!命)|[\d$￥¥一两三四五六七八九]|需要|大概|花|费|贵|值|都?该换|都?要换|薄|磨|旧)/g, /(刹车|制动|煞车)(都|也|已经|有点|比较|快)*(薄|磨损|磨薄|旧|老|该换|要换|到期|到寿命|换过|检查过|保养过|是(原厂|新|去年|前年)[^，。,.]{0,3})(了|的)?/g
@@ -296,9 +299,9 @@
     if (!d.cur && (d.n || d.split)) box.append(el('p', { className: 'soft', textContent: t.curq }));
     if (!c.car.name || !c.car.year) box.append(el('p', { className: 'soft', textContent: c.car.name ? t.noyear : t.nocar })); if (c.car.open) box.append(el('p', { className: 'soft', textContent: t.open(c.car.open) }));
     if (x && J.perOne(r, d)) box.append(el('p', { className: 'soft', textContent: x.each[r.kind] })); if (r.odd) box.append(el('p', { textContent: x.odd }));
-    box.append(verdict, btn(x ? x.danger[r.kind] : t.danger, 'q-danger', () => c.danger(), undefined, 'text qt-danger'));
+    box.append(verdict, btn(x ? x.danger[r.parts] || x.danger[r.kind] : t.danger, 'q-danger', () => c.danger(), undefined, 'text qt-danger'));
     // What the reader sees decides what is worth asking first. It goes into the message as a fact, and a second press takes it out again.
-    if (x) box.append(...[el('p', { className: 'head', textContent: x.see.q[r.kind] }), el('div', { className: 'chips dc-chips qt-see', role: 'group' }, ...Object.entries(x.see[r.kind]).map(([k, s]) => btn(s, 'q-see-' + k, set('q-see-' + k, () => { d.sees = d.sees === k ? null : k; }), d.sees === k))), d.sees ? el('p', { className: 'qt-mean' }, x.see.mean[r.kind][d.sees], ...(d.sees === 'light' && c.light ? [' ', btn(x.light, 'q-light', c.light, undefined, 'text')] : [])) : null].filter(Boolean));
+    if (x && x.see[r.kind]) box.append(...[el('p', { className: 'head', textContent: x.see.q[r.kind] }), el('div', { className: 'chips dc-chips qt-see', role: 'group' }, ...Object.entries(x.see[r.kind]).map(([k, s]) => btn(s, 'q-see-' + k, set('q-see-' + k, () => { d.sees = d.sees === k ? null : k; }), d.sees === k))), d.sees ? el('p', { className: 'qt-mean' }, x.see.mean[r.kind][d.sees], ...(d.sees === 'light' && c.light ? [' ', btn(x.light, 'q-light', c.light, undefined, 'text')] : [])) : null].filter(Boolean));
     box.append(el('p', { className: 'head' }, t.q[keyOf(r, d)]), el('div', { className: 'chips dc-chips qt-gave', role: 'group' }, ...['yes', 'no', 'unsure'].map(k => btn(t.proof[k], 'q-' + k, set('q-' + k, () => { d.proof = k; }), d.proof === k))));
     for (const k of notes(r, d)) box.append(el('p', { className: 'soft' }, t.note[k] + ' ', el('a', { href: FROM[k][1], target: '_blank', rel: 'noopener', lang: 'en', textContent: FROM[k][0] })));
     if (x && c.before) box.append(el('p', { className: 'soft' }, btn(x.before, 'q-before', c.before, undefined, 'text')));
@@ -307,7 +310,7 @@
       const note = k => k === 'items' ? works(lang, r, d) : (d.note[k] || '').trim(), kinds = itemsOf(d).map(k => [k, label(lang, k, r, d)]), told1 = el('ul'), list = () => told1.replaceChildren(...kinds.filter(([k]) => d.has[k]).map(([k, s]) => el('li', { textContent: s + (note(k) ? (zh ? '：' : ': ') + note(k) : '') })));
       if (d.proof === 'yes') box.append(el('p', { className: 'soft', textContent: t.tick }), el('div', { className: 'qt-items' }, ...kinds.map(([k, label]) => {
         const row = el('div', {}, btn((d.has[k] ? '✓ ' : '') + label, 'q-has-' + k, set('q-has-' + k, () => { d.has[k] = !d.has[k]; }), d.has[k]));
-        if (d.has[k] && k !== 'items') { const n = el('input', { type: 'text', maxLength: 120, autocomplete: 'off', placeholder: x && x.hint[r.kind] ? x.hint[r.kind][k] : x && k === 'why' ? x.phwhy : t.ph[k === 'thickr' ? 'thick' : k], ariaLabel: label, value: d.note[k] || '' }); n.dataset.k = 'q-note-' + k; n.oninput = () => { d.note[k] = n.value; list(); }; n.onchange = () => { c.danger(n.value); }; row.append(n); } return row; })));
+        if (d.has[k] && k !== 'items') { const n = el('input', { type: 'text', maxLength: 120, autocomplete: 'off', placeholder: r.kind === 'two' ? '' : x && x.hint[r.kind] ? x.hint[r.kind][k] : x && k === 'why' ? x.phwhy : t.ph[k === 'thickr' ? 'thick' : k], ariaLabel: label, value: d.note[k] || '' }); n.dataset.k = 'q-note-' + k; n.oninput = () => { d.note[k] = n.value; list(); }; n.onchange = () => { c.danger(n.value); }; row.append(n); } return row; })));
       const gap = missing(d), part = (head, ul, cls) => el('div', { className: 'qt-list ' + cls }, el('b', { textContent: head }), ul); list();
       box.append(...[d.proof === 'yes' && gap.length < kinds.length ? part(t.have + t.havet, told1, 'have') : null, gap.length ? part(t.gap, el('ul', {}, ...kinds.filter(([k]) => gap.includes(k)).map(x => el('li', { textContent: x[1] }))), 'gap') : null].filter(Boolean),
         el('p', { className: 'head', textContent: t.send }), el('div', { className: 'chips dc-chips', role: 'group' }, ...['en', 'es', 'zh'].map(k => { const b = btn(t.to[k], 'q-to-' + k, set('q-to-' + k, () => { d.to = k; }), d.to === k); b.lang = k; return b; })), el('div', { className: 'ans' }, text),
@@ -316,6 +319,6 @@
     }
     fresh(); return box;
   }
-  const api = { read, jobName, label, notes, pick, amounts, told, measures, split, who, quotes, relate, again, join, carry, drift, bared, signs, unsafe, burst, start, missing, money, message, lines, draw, T, ITEM, JOB, PART: J && J.OF, OPEN: J && J.OPEN, STOP: J ? J.STOP : {}, kindOf: J && J.kindOf, merge: J && J.merge };
+  const api = { read, jobName, label, notes, pick, amounts, told, measures, split, who, quotes, relate, again, join, carry, drift, bared, signs, unsafe, burst, start, missing, money, message, lines, draw, T, ITEM, JOB, PART: J && J.OF, OPEN: J && J.OPEN, STOP: J ? J.STOP : {}, kindOf: J && J.kindOf, merge: J && J.merge, combine: J && J.combine };
   if (node) module.exports = api; else if (M && N && K) root.AtlasQuote = api;
 })(typeof self !== 'undefined' ? self : this);
