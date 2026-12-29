@@ -10,13 +10,13 @@
   "dish": 14,
   "wash": 19,
   "dryer": 20,
-  "fridge": 23,
-  "guided": 6252,
+  "fridge": 24,
+  "guided": 6254,
   "combos": {
-   "mixed": 3110,
+   "mixed": 3112,
    "general": 2750,
    "common": 13070,
-   "steps": 1525,
+   "steps": 1531,
    "model": 392,
    "none": 1772
   },
@@ -22507,6 +22507,14 @@
   "samfr/rffrost": "steps",
   "samfr/rfcold": "steps",
   "samfr/rfcode": "steps",
+  "getpfr/rfwarm": "mixed",
+  "getpfr/rfice": "mixed",
+  "getpfr/rfwater": "steps",
+  "getpfr/rfleak": "steps",
+  "getpfr/rfnoise": "steps",
+  "getpfr/rffrost": "steps",
+  "getpfr/rfcold": "steps",
+  "getpfr/rfcode": "steps",
   "ge25fr/rfwarm": "mixed",
   "ge25fr/rfice": "mixed",
   "ge25fr/rfwater": "steps",
@@ -59953,6 +59961,18 @@
    "general": 1,
    "withPage": 0
   },
+  "getpfr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 3,
+   "withPage": 4
+  },
+  "getpfr/rfice": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 1
+  },
   "ge25fr/rfwarm": {
    "questions": 7,
    "reasons": 8,
@@ -60861,6 +60881,7 @@
   "sam27fr": {},
   "sam28hfr": {},
   "samfr": {},
+  "getpfr": {},
   "ge25fr": {},
   "ge28fr": {},
   "ge27fr": {},
