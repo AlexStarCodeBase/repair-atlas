@@ -329,6 +329,20 @@ const GROUPS = {
       const h = await open({ flat: 1, view: PHONE, path: '/#cars' }); await find(h, SAY); await k(h, 'q-yes'); await k(h, 'q-has-thick'); t.ok(await h.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'fits a phone'); if (OUT) await h.screenshot({ path: path.join(OUT, 'quote-phone.png'), fullPage: true }); await close(t, h, 'quote phone');
       const u = await open({ flat: 1, path: '/#cars', before: c => c.route(/\/quote\.js/, x => x.abort()) }); await find(u, SAY); t.ok(['entry', 'guess', 'choose'].includes((await state(u)).view), 'without this file the page about quotes still answers'); await close(t, u, 'quote lost'); }
   },
+  // A quote for a washing machine, a dryer, a refrigerator or a dishwasher (home-quote.js): the right section and card in three languages, danger before price, and the car's own card left alone.
+  async homequote(t) {
+    const k = (g, x) => g.click(`[data-k="${x}"]`), msg = g => g.innerText('.qt-text');
+    for (const [lang, q, cat, want] of [['en', 'The technician wants $450 to replace the control board on my LG washer', 'wash', /\$450 quote to replace the control board in my washer/], ['zh', '师傅说冰箱压缩机坏了，要 $900，上门费 $90', 'fridge', /\$900 quote to replace the compressor[\s\S]*warranty[\s\S]*\$90 service call/], ['en', 'El técnico quiere $300 por cambiar la bomba de desagüe de mi lavavajillas', 'dish', /\$300 quote to replace the drain pump/]]) {
+      const g = await open({ flat: 1, lang, path: '/#coffee' }); await find(g, q); const s = await state(g); t.ok(s.view === 'bill' && s.cat === cat && want.test(await msg(g)), 'opens the card in its own section', [q, s.view, s.cat]);
+      await k(g, 'h-has-why'); await g.fill('[data-k=h-sum]', '500'); t.ok(/\$500/.test(await msg(g)) && !/What test|for a clog/.test(await msg(g)), 'what is answered is not asked', await msg(g)); await k(g, 'h-to-zh'); t.ok(/我同意之前/.test(await msg(g)), 'in Chinese too', await msg(g));
+      await k(g, 'h-check'); t.ok((await state(g)).view === 'entry', 'the free checks are one press away'); await g.click('#back'); await k(g, 'h-decide'); t.ok((await state(g)).view === 'decide', 'and so is repair or replace'); await g.click('#back'); t.ok(/\$500/.test(await msg(g)), 'the answers are kept'); await close(t, g, 'homequote ' + cat);
+    }
+    { const g = await open({ flat: 1, path: '/#dishwashers' }); await find(g, 'Repair quote $350 for a drain pump, and there is a burning smell'); t.ok((await state(g)).view === 'danger' && !await g.locator('.qt').count(), 'a danger comes first'); await close(t, g, 'homequote danger'); }
+    { const g = await open({ flat: 1, path: '/#coffee' }); await find(g, 'mi secadora huele a gas y me cobran $200 por la tarjeta'); t.ok(/No lo vuelva a encender/.test(await text(g)) && !await g.locator('.qt-text').count(), 'in Spanish too', await text(g)); await close(t, g, 'homequote alarma'); }
+    { const g = await open({ flat: 1, path: '/#cars' }); await find(g, 'Tech says the AC compressor is bad, $900 to replace it'); t.ok((await state(g)).id === 'quote', 'a car keeps its own card'); await close(t, g, 'homequote car'); }
+    { const g = await open({ flat: 1, view: PHONE, path: '/#washers' }); await find(g, 'Repairman quoted $280 for a drain pump'); t.ok(await g.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'fits a phone'); await close(t, g, 'homequote phone'); }
+    const u = await open({ flat: 1, path: '/#washers', before: c => c.route(/\/home-quote\.js/, x => x.abort()) }); await find(u, 'Repairman quoted $280 for a drain pump, it does not drain'); t.ok(['entry', 'guess', 'choose'].includes((await state(u)).view), 'without this file the page still answers', (await state(u)).view); await close(t, u, 'homequote lost');
+  },
   // A repair that did not last, and a shop's price weighed against a new machine (shopnote.js): one question first, and every change of an answer shows in the result.
   async shopnote(t) {
     const k = (g, x) => g.click(`[data-k="${x}"]`), msg = g => g.innerText('.qt-text'), next = g => g.innerText('.dc-next');
