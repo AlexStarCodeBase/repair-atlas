@@ -27,7 +27,7 @@ The library keeps growing, and the model menu on the site is always the current 
 | **Washing machines** | LG, Samsung, GE, Whirlpool, Maytag, Amana, Speed Queen, Electrolux, Bosch and Miele, and the LG WashTower | Door, not starting, leaks, filling, draining, smells, shaking, codes |
 | **Dryers** | LG, Samsung, GE, Whirlpool, Maytag, Amana, Electrolux, Frigidaire, Speed Queen and Kenmore; without a vent, Bosch and Miele | No heat, takes too long, stops early, not starting, noise, smells, codes, the vent |
 | **Refrigerators** | LG, Samsung, GE, Café, Whirlpool, Maytag, KitchenAid, Amana, Frigidaire, Electrolux, Bosch, Kenmore and Hisense | Not cold enough, no ice, no water, leaks, noises, frost, food that freezes, codes |
-| **Dishwashers** | Bosch, Whirlpool, KitchenAid, Maytag, GE, Samsung, LG and Frigidaire | Water left at the bottom, dirty or wet dishes, leaks, not starting, codes |
+| **Dishwashers** | Bosch, Whirlpool, KitchenAid, Maytag, GE, Samsung, LG, Frigidaire and Miele | Water left at the bottom, dirty or wet dishes, leaks, not starting, codes |
 | **Robot vacuums** | iRobot Roomba, Roborock, Shark and eufy | Debris left behind, charging, finding the base, stuck brushes and wheels, errors, Wi-Fi |
 | **3D printers** | Bambu Lab, Elegoo and Creality | Prints that do not stick, stringing, layer shifts, clogs, heating, codes |
 | **E-bikes** | Lectric, Aventon and Rad Power Bikes. The RadRunner models start with the battery number, because of a US fire warning | No power, no motor, error codes, charging, range, brakes |
