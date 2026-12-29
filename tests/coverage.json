@@ -22403,6 +22403,16 @@
   "lg3400dr/drvent": "steps",
   "lg3400dr/drwater": "none",
   "lg3400dr/drcare": "none",
+  "lg4000dr/drheat": "model",
+  "lg4000dr/drslow": "mixed",
+  "lg4000dr/drstart": "steps",
+  "lg4000dr/drshort": "steps",
+  "lg4000dr/drnoise": "steps",
+  "lg4000dr/drsmell": "steps",
+  "lg4000dr/drcode": "steps",
+  "lg4000dr/drvent": "steps",
+  "lg4000dr/drwater": "none",
+  "lg4000dr/drcare": "none",
   "lg7200dr/drheat": "model",
   "lg7200dr/drslow": "mixed",
   "lg7200dr/drstart": "steps",
@@ -22423,6 +22433,16 @@
   "lgdr/drvent": "steps",
   "lgdr/drwater": "none",
   "lgdr/drcare": "none",
+  "sam63dr/drheat": "model",
+  "sam63dr/drslow": "mixed",
+  "sam63dr/drstart": "steps",
+  "sam63dr/drshort": "steps",
+  "sam63dr/drnoise": "steps",
+  "sam63dr/drsmell": "steps",
+  "sam63dr/drcode": "steps",
+  "sam63dr/drvent": "steps",
+  "sam63dr/drwater": "none",
+  "sam63dr/drcare": "none",
   "sam50dr/drheat": "model",
   "sam50dr/drslow": "mixed",
   "sam50dr/drstart": "steps",
@@ -22739,6 +22759,38 @@
   "wrs325fr/rffrost": "steps",
   "wrs325fr/rfcold": "steps",
   "wrs325fr/rfcode": "steps",
+  "krfc30fr/rfwarm": "mixed",
+  "krfc30fr/rfice": "model",
+  "krfc30fr/rfwater": "steps",
+  "krfc30fr/rfleak": "steps",
+  "krfc30fr/rfnoise": "steps",
+  "krfc30fr/rffrost": "steps",
+  "krfc30fr/rfcold": "steps",
+  "krfc30fr/rfcode": "steps",
+  "krmf706fr/rfwarm": "mixed",
+  "krmf706fr/rfice": "model",
+  "krmf706fr/rfwater": "steps",
+  "krmf706fr/rfleak": "steps",
+  "krmf706fr/rfnoise": "steps",
+  "krmf706fr/rffrost": "steps",
+  "krmf706fr/rfcold": "steps",
+  "krmf706fr/rfcode": "steps",
+  "wrs588fr/rfwarm": "mixed",
+  "wrs588fr/rfice": "model",
+  "wrs588fr/rfwater": "steps",
+  "wrs588fr/rfleak": "steps",
+  "wrs588fr/rfnoise": "steps",
+  "wrs588fr/rffrost": "steps",
+  "wrs588fr/rfcold": "steps",
+  "wrs588fr/rfcode": "steps",
+  "mfi257fr/rfwarm": "mixed",
+  "mfi257fr/rfice": "model",
+  "mfi257fr/rfwater": "steps",
+  "mfi257fr/rfleak": "steps",
+  "mfi257fr/rfnoise": "steps",
+  "mfi257fr/rffrost": "steps",
+  "mfi257fr/rfcold": "steps",
+  "mfi257fr/rfcode": "steps",
   "wrf555fr/rfwarm": "mixed",
   "wrf555fr/rfice": "model",
   "wrf555fr/rfwater": "steps",
@@ -60189,6 +60241,18 @@
    "general": 3,
    "withPage": 1
   },
+  "lg4000dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 4
+  },
+  "lg4000dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 5
+  },
   "lg7200dr/drheat": {
    "questions": 5,
    "reasons": 5,
@@ -60212,6 +60276,18 @@
    "reasons": 8,
    "general": 2,
    "withPage": 0
+  },
+  "sam63dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 4
+  },
+  "sam63dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 4
   },
   "sam50dr/drheat": {
    "questions": 5,
@@ -60616,6 +60692,54 @@
    "withPage": 2
   },
   "wrs325fr/rfice": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 1
+  },
+  "krfc30fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 4
+  },
+  "krfc30fr/rfice": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 1
+  },
+  "krmf706fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 0
+  },
+  "krmf706fr/rfice": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "wrs588fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 1
+  },
+  "wrs588fr/rfice": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 1
+  },
+  "mfi257fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 4
+  },
+  "mfi257fr/rfice": {
    "questions": 5,
    "reasons": 5,
    "general": 0,
@@ -61470,8 +61594,10 @@
   "sqtop": {},
   "elfront": {},
   "lg3400dr": {},
+  "lg4000dr": {},
   "lg7200dr": {},
   "lgdr": {},
+  "sam63dr": {},
   "sam50dr": {},
   "sam45dr": {},
   "sam47dr": {},
@@ -61506,6 +61632,10 @@
   "ge27fr": {},
   "gefr": {},
   "wrs325fr": {},
+  "krfc30fr": {},
+  "krmf706fr": {},
+  "wrs588fr": {},
+  "mfi257fr": {},
   "wrf555fr": {},
   "wrf535fr": {},
   "whfr": {},
