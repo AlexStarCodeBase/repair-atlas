@@ -147,8 +147,10 @@
   const kept = {}, M = window.AtlasMatch, ES = window.AtlasSpanish, N = ES ? ES.names : window.AtlasNamed, P = () => PACKS[st.cat], A = () => P().api, partsOf = m => A().partsOf(m), search = (...a) => A().search(...a);
   // A section may reword only some lines of a group such as `guide`; the rest stay as they are.
   const t = k => { const own = P().text[st.lang][k], all = T[st.lang][k]; return own && all && own.constructor === Object ? { ...all, ...own } : own ?? all; }, li = () => st.lang === 'zh' ? 0 : 1, pn = id => (mod()?.names?.[id] || A().PARTS[id])[li()], KB = () => A().kbFor(st.model), mod = () => A().modelOf(st.model), entry = () => KB().find(e => e.id === st.id);
+  // A quote for a repair of a washing machine, a dryer, a refrigerator or a dishwasher (home-quote.js), read from the question. Its answers are kept for each question.
+  const HQ = window.AtlasHomeQuote, bills = {}, billOf = () => { const r = HQ && st.q.trim() && HQ.read(st.q, st.cat); return r && PACKS[r.cat] ? { r, d: bills[st.q] = bills[st.q] || HQ.start(r) } : null; };
   // A quote typed in Spanish (quote-es.js) is read and answered in Spanish, whichever language the rest of the page is in. st.es = asked for before anything was typed.
-  const esp = () => !!ES && !!QT && (st.q.trim() ? ES.is(st.q) : !!st.es && st.cat === 'car');
+  const esp = () => !!ES && !!QT && (st.q.trim() ? ES.is(st.q) && !billOf() : !!st.es && st.cat === 'car');
   // Every way to an answer asks this first: search, parts, lists, back and the web lookup. True = the warning is on screen instead.
   const APIS = Object.fromEntries(Object.entries(PACKS).map(([c, p]) => [c, p.api]));
   const danger = q => window.AtlasRisk.check(q, st.cat, APIS, !!(mod() && (mod().ev || mod().hev)));
@@ -403,11 +405,25 @@
       again: k => { draw(); const n = $('out').querySelector(k ? `[data-k="${k}"]` : '.qt'); if (n) { n.focus({ preventScroll: true }); if (n.setSelectionRange) n.setSelectionRange(n.value.length, n.value.length); } }, open: es || x.r.kind && !KB().some(e => e.id === QT.OPEN[x.r.kind]) ? null : () => follow(x.r.kind ? QT.OPEN[x.r.kind] : 'wearlife'), light: !es && KB().some(e => e.id === 'battlight') ? () => follow('battlight') : null, before: !es && x.r.kind === 'ac' && backOf() && KB().some(e => e.id === SN.ENTRY) ? () => follow(SN.ENTRY) : null, record: es ? null : () => openDecide('record'),
       danger: s => { if (s === undefined) { halt('car', x.r.kind ? QT.STOP[x.r.parts] || null : 'brake'); showStop(); return true; } if (!s.trim()) return false; const r = danger(s), hurt = M.hurt(M.plain(s)); if (!r && !hurt && !QT.signs(s) && !QT.burst(s, x.r.parts)) return false; if (hurt) st.q = s; halt(r ? r.from : 'car', r ? r.kind : hurt ? null : 'tow'); showStop(); return true; } });
   }
+  // The card for it, in the section of that machine. What may be a danger is asked about before any price is shown.
+  function billFirst(models) {
+    const b = billOf(), q = st.q; if (!b || models.some(x => x.cat !== b.r.cat)) return false; if (b.r.cat !== st.cat) { setCat(b.r.cat); $('q').value = st.q = q; if (stopped()) return true; }
+    if (models.length && !models.some(x => x.id === st.model)) { alone = null; st.model = models.length === 1 ? models[0].id : ''; st.brand = mod() ? mod().brand : ''; scene3 && scene3.build(); }
+    const part = HQ.part(b.r); if (!inStep()) keepView(0); Object.assign(st, fresh(), { id: null, hits: [], hurt: false, loose: false, untold: false, alt: null, misfit: null, view: 'bill', wary: !b.r.es && wary(q) });
+    if (partsOf(mod()).includes(part)) { st.part = part; st.auto = true; scene3 && scene3.focus(part); } return true;
+  }
+  function billPage() {
+    const b = billOf(), q = st.q; if (!b) return []; const es = b.r.es, w = HQ.T[es ? 'es' : st.lang], id = HQ.check(b.r), to = [];
+    if (st.wary) return [el('h2', { textContent: t('x').first }), el('p', { textContent: t('x').firstt }), firstBox(), el('div', { className: 'chips' }, btn(HQ.T[st.lang].safe, () => { st.cleared = q; st.wary = false; draw(); }, 'go'))];
+    if (!(es && b.r.alarm)) to.push(el('details', { className: 'every folded' }, el('summary', { textContent: t('foldq') }), firstBox()));
+    return [el('h2', { className: 'big', textContent: w.title }), ...to, HQ.draw({ el, ...b, lang: es ? 'es' : st.lang, name: mod() ? mod().full : '', again: k => { draw(); const n = $('out').querySelector(`[data-k="${k}"]`); if (n) n.focus({ preventScroll: true }); }, check: KB().some(e => e.id === id) ? () => openEntry(id) : null, decide: window.AtlasDecideView ? () => openDecide() : null })];
+  }
   function look(asis, after) {
     // A part the app picked while showing an earlier answer says nothing about this question.
     if (st.auto) { st.part = null; st.auto = false; }
     if (stopped()) return; if (esp()) return spanish();
     const models = asis ? [] : N.find(st.q).filter(x => PACKS[x.cat]);
+    if (billFirst(models)) return;
     if (quoteFirst(models)) return;
     // Every model named belongs to the other section: go there first, so its dangers, drawing and answers are the ones shown.
     if (models.length && models.every(x => x.cat !== st.cat)) { const q = st.q; setCat(models[0].cat); $('q').value = st.q = q; return look(asis, after); }
@@ -878,7 +894,7 @@
   const spoken = () => (navigator.languages || []).some(x => /^es\b/i.test(x)), offerEs = () => { if (!ES || !QT || st.part || !(st.cat === 'car' || spoken())) return null; const b = btn(ES.T.offer, () => { if (st.cat !== 'car') setCat('car'); st.es = true; $('q').value = st.q = ''; st.view = 'list'; draw(); $('q').focus({ preventScroll: true }); }, 'text'); b.lang = 'es'; b.dataset.k = 'es'; return el('p', { className: 'soft' }, b); };
   function drawOut() {
     const o = $('out'); o.textContent = ''; live = ''; $('found').textContent = ''; const es = !(every && st.view === 'list') && esp() && inSpanish(); o.lang = es ? 'es' : ''; if (es) return o.append(...es.filter(Boolean));
-    if (every && ['list', 'choose', 'guess', 'none', 'need'].includes(st.view)) return o.append(problems());
+    if (every && ['list', 'choose', 'guess', 'none', 'need', 'bill'].includes(st.view)) return o.append(problems());
     if (st.view === 'danger') {
       if (st.kind === 'injury') return o.append(el('div', { className: 'warn', role: 'alert' }, el('h2', { textContent: t('injuryq') }), el('div', { className: 'chips' }, ...t('injuries').map(([name, k]) => btn(name, () => { st.kind = 'aid-' + k; showStop(); })))));
       // Water has two pages: one for people who are still in it, one for the car once they are out. Each leads to the other, and only one shows at a time.
@@ -890,6 +906,7 @@
       return;
     }
     if (st.view === 'decide') return drawDecide(o);
+    if (st.view === 'bill') return o.append(...billPage());
     if (CARE && st.cat === 'wash' && (st.view === 'list' && !st.part || ['choose', 'guess', 'none'].includes(st.view) && CARE.asked(st.q))) o.append(CARE.entry(st.q));
     if (st.view === 'none' && aidBox(st.q)) return o.append(aidBox(st.q));
     if (st.view === 'none') return o.append(el('h2', { textContent: t('none') }), el('p', { textContent: t('nonet') }));
@@ -914,7 +931,7 @@
       // Warning lights are picked by their symbol. After them, four pictures at most: every other problem is behind "All problems", sorted by area.
       const lamps = (P().lamps || []).filter(id => KB().some(e => e.id === id)), extra = [worksBox(), helpBox(), st.cat === 'coffee' && !(mod() && mod().pod) && Real.entry(st.lang, openReal), savedBox()];
       const now = matches(); live = now.join(); $('found').textContent = now.length ? t('found')(now.length) : ''; if (now.length) return o.append(el('h2', { textContent: t('hits') }), listOf(now));
-      const mine = offerEs(), top = mine && spoken(); return o.append(...[top && mine, lamps.length && el('h2', { textContent: t('lampq') }), lamps.length && listOf(lamps, openEntry, 'lamps'), el('h2', { textContent: t('all') }), listOf(ids.filter(id => !lamps.includes(id)).slice(0, 4), openEntry, lamps.length ? '' : 'home'), !top && mine, fold('home', t('extra'), extra)].filter(Boolean));
+      const mine = offerEs(), top = mine && spoken(); return o.append(...[top && mine, lamps.length && el('h2', { textContent: t('lampq') }), lamps.length && listOf(lamps, openEntry, 'lamps'), el('h2', { textContent: t('all') }), listOf(ids.filter(id => !lamps.includes(id)).slice(0, 4), openEntry, lamps.length ? '' : 'home'), HQ && HQ.CATS.includes(st.cat) && el('p', { className: 'soft', textContent: HQ.T[st.lang].hint }), !top && mine, fold('home', t('extra'), extra)].filter(Boolean));
     }
     if (st.view === 'entry' || st.view === 'solved' || st.view === 'hand') {
       const e = entry(), d = e[st.lang], n = d[2].length;
