@@ -23323,6 +23323,30 @@
   "ge25fr/rffrost": "steps",
   "ge25fr/rfcold": "steps",
   "ge25fr/rfcode": "steps",
+  "pvdfr/rfwarm": "mixed",
+  "pvdfr/rfice": "model",
+  "pvdfr/rfwater": "steps",
+  "pvdfr/rfleak": "steps",
+  "pvdfr/rfnoise": "steps",
+  "pvdfr/rffrost": "steps",
+  "pvdfr/rfcold": "steps",
+  "pvdfr/rfcode": "steps",
+  "pgefr/rfwarm": "mixed",
+  "pgefr/rfice": "model",
+  "pgefr/rfwater": "steps",
+  "pgefr/rfleak": "steps",
+  "pgefr/rfnoise": "steps",
+  "pgefr/rffrost": "steps",
+  "pgefr/rfcold": "steps",
+  "pgefr/rfcode": "steps",
+  "cvefr/rfwarm": "mixed",
+  "cvefr/rfice": "model",
+  "cvefr/rfwater": "steps",
+  "cvefr/rfleak": "steps",
+  "cvefr/rfnoise": "steps",
+  "cvefr/rffrost": "steps",
+  "cvefr/rfcold": "steps",
+  "cvefr/rfcode": "steps",
   "gepsfr/rfwarm": "mixed",
   "gepsfr/rfice": "mixed",
   "gepsfr/rfwater": "steps",
@@ -62493,6 +62517,42 @@
    "general": 1,
    "withPage": 3
   },
+  "pvdfr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 3,
+   "withPage": 3
+  },
+  "pvdfr/rfice": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 3
+  },
+  "pgefr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 3,
+   "withPage": 3
+  },
+  "pgefr/rfice": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 4
+  },
+  "cvefr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 3,
+   "withPage": 3
+  },
+  "cvefr/rfice": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 4
+  },
   "gepsfr/rfwarm": {
    "questions": 7,
    "reasons": 8,
@@ -63746,6 +63806,9 @@
   "samfr": {},
   "getpfr": {},
   "ge25fr": {},
+  "pvdfr": {},
+  "pgefr": {},
+  "cvefr": {},
   "gepsfr": {},
   "ge28fr": {},
   "ge27fr": {},
