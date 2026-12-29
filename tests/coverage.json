@@ -8,17 +8,17 @@
   "ebike": 10,
   "vacuum": 11,
   "dish": 14,
-  "wash": 19,
+  "wash": 22,
   "dryer": 20,
   "fridge": 23,
-  "guided": 6252,
+  "guided": 6273,
   "combos": {
-   "mixed": 3110,
+   "mixed": 3124,
    "general": 2750,
-   "common": 13070,
-   "steps": 1525,
-   "model": 392,
-   "none": 1772
+   "common": 13082,
+   "steps": 1528,
+   "model": 399,
+   "none": 1778
   },
   "records": 378,
   "examples": 45
@@ -22035,6 +22035,34 @@
   "lg3600/wacode": "steps",
   "lg3600/warecall": "none",
   "lg3600/waring": "none",
+  "lg5500/wadoor": "model",
+  "lg5500/wastart": "mixed",
+  "lg5500/waleak": "model",
+  "lg5500/wafill": "mixed",
+  "lg5500/waover": "common",
+  "lg5500/wasupply": "common",
+  "lg5500/wadrain": "mixed",
+  "lg5500/wasmell": "mixed",
+  "lg5500/wapipe": "common",
+  "lg5500/washake": "model",
+  "lg5500/waother": "common",
+  "lg5500/wacode": "steps",
+  "lg5500/warecall": "none",
+  "lg5500/waring": "none",
+  "lg8900/wadoor": "model",
+  "lg8900/wastart": "mixed",
+  "lg8900/waleak": "model",
+  "lg8900/wafill": "mixed",
+  "lg8900/waover": "common",
+  "lg8900/wasupply": "common",
+  "lg8900/wadrain": "mixed",
+  "lg8900/wasmell": "mixed",
+  "lg8900/wapipe": "common",
+  "lg8900/washake": "model",
+  "lg8900/waother": "common",
+  "lg8900/wacode": "steps",
+  "lg8900/warecall": "none",
+  "lg8900/waring": "none",
   "lgtop/wadoor": "mixed",
   "lgtop/wastart": "mixed",
   "lgtop/waleak": "model",
@@ -22161,6 +22189,20 @@
   "whfront/wacode": "steps",
   "whfront/warecall": "none",
   "whfront/waring": "none",
+  "wfw56/wadoor": "model",
+  "wfw56/wastart": "mixed",
+  "wfw56/waleak": "mixed",
+  "wfw56/wafill": "mixed",
+  "wfw56/waover": "common",
+  "wfw56/wasupply": "common",
+  "wfw56/wadrain": "mixed",
+  "wfw56/wasmell": "mixed",
+  "wfw56/wapipe": "common",
+  "wfw56/washake": "mixed",
+  "wfw56/waother": "common",
+  "wfw56/wacode": "steps",
+  "wfw56/warecall": "none",
+  "wfw56/waring": "none",
   "whtop/wadoor": "model",
   "whtop/wastart": "model",
   "whtop/waleak": "mixed",
@@ -58969,6 +59011,90 @@
    "general": 0,
    "withPage": 0
   },
+  "lg5500/wadoor": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "lg5500/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "lg5500/waleak": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 0,
+   "withPage": 0
+  },
+  "lg5500/wafill": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 0
+  },
+  "lg5500/wadrain": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 2,
+   "withPage": 0
+  },
+  "lg5500/wasmell": {
+   "questions": 8,
+   "reasons": 10,
+   "general": 2,
+   "withPage": 0
+  },
+  "lg5500/washake": {
+   "questions": 12,
+   "reasons": 19,
+   "general": 0,
+   "withPage": 0
+  },
+  "lg8900/wadoor": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "lg8900/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "lg8900/waleak": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 0,
+   "withPage": 0
+  },
+  "lg8900/wafill": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 0
+  },
+  "lg8900/wadrain": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 0
+  },
+  "lg8900/wasmell": {
+   "questions": 8,
+   "reasons": 10,
+   "general": 2,
+   "withPage": 0
+  },
+  "lg8900/washake": {
+   "questions": 12,
+   "reasons": 19,
+   "general": 0,
+   "withPage": 0
+  },
   "lgtop/wadoor": {
    "questions": 5,
    "reasons": 5,
@@ -59342,6 +59468,48 @@
    "withPage": 0
   },
   "whfront/washake": {
+   "questions": 11,
+   "reasons": 11,
+   "general": 5,
+   "withPage": 0
+  },
+  "wfw56/wadoor": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "wfw56/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 0
+  },
+  "wfw56/waleak": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 0
+  },
+  "wfw56/wafill": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 0
+  },
+  "wfw56/wadrain": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 1,
+   "withPage": 0
+  },
+  "wfw56/wasmell": {
+   "questions": 8,
+   "reasons": 10,
+   "general": 4,
+   "withPage": 0
+  },
+  "wfw56/washake": {
    "questions": 11,
    "reasons": 11,
    "general": 5,
@@ -60819,6 +60987,8 @@
   "lgfront": {},
   "lg4370": {},
   "lg3600": {},
+  "lg5500": {},
+  "lg8900": {},
   "lgtop": {},
   "samfront": {},
   "sam63": {},
@@ -60828,6 +60998,7 @@
   "getop": {},
   "gtw585": {},
   "whfront": {},
+  "wfw56": {},
   "whtop": {},
   "mtfront": {},
   "mhw6630": {},
