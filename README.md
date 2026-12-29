@@ -12,7 +12,7 @@ A free, interactive 3D guide to finding out what is wrong with cars, coffee mach
 - **How do I wash this?** The cycle, water, spin, detergent and drying for clothes, coats, shoes and bedding
 - **What to buy**: press a supply or part in a step to get a description you can copy
 
-The answers are written in advance from makers' manuals, help pages and other linked sources; no chatbot makes them up while you read. The page opens in English, and the button at the top right switches to Chinese.
+The answers are written in advance from makers' manuals, help pages and other linked sources; no chatbot makes them up while you read. The page opens in Chinese if your browser is set to Chinese, and in English for everyone else. The button at the top right switches, and your choice is remembered.
 
 > **Disclaimer.** Repair Atlas is a knowledge base we put together from the sources shown. It may contain mistakes. It is for information only and is not professional repair advice. You act on it at your own risk and, as far as the law allows, we accept no liability for any loss, damage or injury. The manual for your model comes first. If unsure, use a professional.
 
@@ -124,7 +124,7 @@ Repair Atlas 是一个免费的 3D 维修自查网站，目前是测试版，不
 
 除了排查故障，还可以核对常见的汽车维修报价（缺了什么、该问店家什么）、比较修和换、查衣服怎么洗，以及看步骤里的用品该怎么买。
 
-答案都是根据厂家手册、官网和其他注明的来源事先写好的，不是聊天机器人临时生成的。内容还在增加，型号以网站上的菜单为准。页面默认显示英文，点右上角的“中文”即可切换，下次打开会记住。
+答案都是根据厂家手册、官网和其他注明的来源事先写好的，不是聊天机器人临时生成的。内容还在增加，型号以网站上的菜单为准。浏览器设为中文时页面显示中文，其他语言显示英文；点右上角可以切换，下次打开会记住。
 
 **[打开 Repair Atlas](https://alexstarcodebase.github.io/repair-atlas/)**
 
