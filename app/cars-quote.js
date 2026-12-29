@@ -1,8 +1,10 @@
-// The jobs beside brakes whose quotes can be checked: a 12-volt battery, the air conditioning, the alternator, the starter, tires, and shocks or struts. quote.js owns the card, the amounts and the languages; this file says
+// The jobs beside brakes whose quotes can be checked: a 12-volt battery, the air conditioning, the alternator, the starter, tires, and shocks or struts; the words of the later ones are in cars-quote-more.js. quote.js owns the card, the amounts and the languages; this file says
 // for each job how it is told, which evidence a shop should have, and what goes with what the reader sees. A new job goes here: its words, ITEMS, ASK, SEES and T.
 // Nothing here calls a quote cheap or dear, and nothing says that a part is good or bad. What the shop has not shown stays open.
 (function (root) {
   const node = typeof module !== 'undefined', N = node ? require('./named.js') : root.AtlasNamed;
+  // L = the words and patterns of the later jobs (cars-quote-more.js). put = lays one table over another, level by level.
+  const L = (node ? require('./cars-quote-more.js') : root.AtlasMoreQuotes) || null, put = (t, a) => { for (const k of Object.keys(a || {})) if (a[k] && typeof a[k] === 'object' && !Array.isArray(a[k]) && t[k]) put(t[k], a[k]); else t[k] = a[k]; return t; };
 
   // --- which job ---
   const BATT = /\bbatter(?:y|ies)\b|电瓶|蓄电池|电池/i, V12 = /\b12[- ]?v(olts?)?\b|12 ?伏|低压|小电瓶|\b(small|low[- ]voltage) battery\b/i, AC = /\ba\/?c\b|\bair[- ]?con(ditioning|ditioner|d)?\b|空调|冷气|压缩机|冷媒|制冷剂|雪种|加氟|补氟|\bcompressors?\b|\brefrigerant\b|\bfreon\b/i;
@@ -13,7 +15,7 @@
   // "CR-V" alone may be either kind, so only a name that is always one of them counts.
   const powered = q => MAINS.test(q) || (l => l.length > 0 && l.every(m => big(m.id)))(N.find(q).filter(m => m.cat === 'car')) || /hybrid|plug-in|\bEV\b|Leaf|Bolt|ID\.4| (Prime|PHEV|4xe|Lightning)|Electrified/i.test(N.missing(q) || '');
   // Work of another kind that is priced in the same breath: then the quote is not for this job alone, and the general page is the honest one.
-  const ELSEWHERE = /\b(alternator|starter|transmission|engine|tires?|tyres?|struts?|shocks?|suspension|alignment|spark plugs?|timing|head gasket|radiator|water pump|catalytic|muffler|windshield|wipers?|oil change|brakes?|brake pads?|rotors?|tune-?up)\b|发电机|起动机|启动机|变速箱|发动机|轮胎|减震|悬挂|定位|火花塞|正时|缸垫|水箱|水泵|三元|消声器|挡风玻璃|雨刮|机油|刹车|制动/i;
+  const ELSEWHERE = /\b(alternator|starter|transmission|engine|tires?|tyres?|struts?|shocks?|suspension|alignment|spark plugs?|timing|head gasket|radiator|water pump|(wheel|hub) bearings?|catalytic|muffler|windshield|wipers?|oil change|brakes?|brake pads?|rotors?|tune-?up)\b|发电机|起动机|启动机|变速箱|发动机|轮胎|减震|悬挂|定位|火花塞|正时|缸垫|水箱|水泵|轴承|三元|消声器|挡风玻璃|雨刮|机油|刹车|制动/i;
   const COMP = /\bcompressors?\b|压缩机/i, SOUND = /\bcompressor (is|was|looks|tested|seems) (\w+ )?(fine|good|ok(ay)?|working)|压缩机[^，。,.]{0,4}(没坏|没问题|正常|是好的)/gi, GASUP = /\b(recharg\w*|refill\w*|top(ped|ping)? (it )?(up|off))\b|(加|补|充)(点|了|一次)?(氟|冷媒|制冷剂|雪种)/i, FIXLEAK = /\b(fix|repair|seal|patch)\w*\b[^.,;]{0,24}\bleaks?\b|\bleak repair\b|(修|补|堵)[^，。,.]{0,6}漏/i;
   // The other jobs, one part each. [the name, words left out before it is looked for, what may be priced along with it]
   const MORE = {
@@ -22,7 +24,8 @@
     tires: [/\bt[iy]res?\b|轮胎|车胎|外胎|新胎|换胎|条胎|个胎/i, /\bt[iy]re[- ](rotation|pressure|sensor|light|balanc\w*|repair|shop|store|gauge|place|size|wear|noise)s?\b|\brotat\w+ (?:of )?(?:the |my |all |four )*t[iy]res\b|\bspare t[iy]res?\b|轮胎(换位|平衡|压力|传感器|气压|店|灯|噪音)|胎压[^，。,.]{0,3}|补胎|备胎/gi, /\b(t[iy]res?|alignments?|wheels?)\b|轮胎|四轮定位|定位/gi],
     shocks: [/\bstruts?\b|\bshocks?( absorbers?)?\b|减震|减振|避震/i, /\b(sticker|electric(al)?|price|bill|in|a|total|such a|quite a) shock\b(?! absorber)|\b(trunk|hood|lift ?gate|tail ?gate|hatch|gas) (struts?|shocks?)\b|(后备箱|尾门|引擎盖|机盖)[^，。,.]{0,4}(减震|撑杆)/gi, /\b(struts?|shocks?( absorbers?)?|suspension|alignments?|springs?|mounts?)\b|减震器?|减振器?|避震器?|悬挂|悬架|四轮定位|定位/gi]
   };
-  const KINDS = Object.keys(MORE), kindOf = parts => MORE[parts] ? parts : /\+/.test(parts) ? 'two' : parts === 'battery' ? 'battery' : 'ac', names = (k, s) => MORE[k][0].test(s.replace(MORE[k][1], ' ')), OTHERS = /\b(e-?bikes?|bikes?|bicycles?|scooters?|mowers?|tractors?|motorcycles?|golf carts?|boats?|rv|trailers?|wheelchairs?|generators?|dryers?)\b|(自行|单|滑板|摩托|踏板)车|割草|房车|摩托/i;
+  if (L) put(MORE, L.MORE);
+  const KINDS = Object.keys(MORE), LATER = L ? Object.keys(L.MORE) : [], kindOf = parts => MORE[parts] ? parts : /\+/.test(parts) ? 'two' : parts === 'battery' ? 'battery' : 'ac', names = (k, s) => MORE[k][0].test(s.replace(MORE[k][1], ' ')), OTHERS = /\b(e-?bikes?|bikes?|bicycles?|scooters?|mowers?|tractors?|motorcycles?|golf carts?|boats?|rv|trailers?|wheelchairs?|generators?|dryers?|washers?|dishwashers?|espresso|coffee|pool|sump|basement)\b|咖啡|洗衣|洗碗|泳池|(自行|单|滑板|摩托|踏板)车|割草|房车|摩托/i;
   // A part that is only said to be all right, and the battery light, are no job of their own.
   const WELL = /\b(battery|alternator|starter|brakes?|tires?|belt)s? (is|are|was|were|tests?|tested|looks?|checks? out|checked out|seems?)( \w+)? (fine|good|ok(ay)?|new|healthy|strong)\b|\b(battery|charging)( system)? (warning )?light\b|(电瓶|电池|发电机|[起启]动机|刹车|轮胎)[^，。,.]{0,5}(没问题|没坏|正常|是新的|是好的|刚换的?)|(电瓶|电池|充电)(警告|指示)?灯/gi;
   // Why the work is wanted is no second job: "an alternator because the battery keeps dying".
@@ -43,15 +46,16 @@
   }
   // Two or three jobs in one price. Each keeps the one proof that matters most for it, and the shop is asked to price them apart. parts = the jobs joined with "+", in this order.
   const BRAKE = /\bbrakes?\b|\b(brake )?(pads?|rotors?)\b|刹车|制动|煞车/i, ROW = ['brake', ...KINDS, 'battery', 'ac', 'compressor', 'recharge', 'leak'], KEY = { brake: 'thick', alternator: 'test', starter: 'test', tires: 'depth', shocks: 'why', battery: 'test', ac: 'why', compressor: 'why', recharge: 'leak', leak: 'leak' }, COOLS = ['ac', 'compressor', 'recharge', 'leak'];
-  const SETS = []; ROW.forEach((a, i) => ROW.slice(i + 1).forEach((b, j) => { if (COOLS.includes(a)) return; SETS.push([a, b]); if (!COOLS.includes(b)) ROW.slice(i + j + 2).forEach(c => SETS.push([a, b, c])); }));
+  for (const k of LATER) KEY[k] = 'why';
+  const CORE = ROW.slice(0, -3), SETS = []; ROW.forEach((a, i) => ROW.slice(i + 1).forEach((b, j) => { if (COOLS.includes(a)) return; SETS.push([a, b]); if (!COOLS.includes(b)) ROW.slice(i + j + 2).forEach(c => SETS.push([a, b, c])); }));
   const isJob = (j, x) => MORE[j] ? names(j, x) : j === 'brake' ? BRAKE.test(x) : j === 'battery' ? BATT.test(x) : AC.test(x) && !INDOOR.test(x);
   const GOESON = /\b(and|plus|also|with|then|a|an|the|my|new|front|rear|back|all|both|four|two|set|pair|of|on|in|car|pads?|rotors?|replac\w*|install\w*|absorbers?|v|12)\b|[和跟加换前后左右新两四个条根套副的片盘器也还有并及与\d\s,，、.。;；&+-]/gi;
-  const listed = c => !DONE.test(c) && ROW.slice(0, 7).some(j => isJob(j, c)) && ![...KINDS.map(k => new RegExp(MORE[k][0].source, 'gi')), new RegExp(BRAKE.source, 'gi'), new RegExp(BATT.source, 'gi'), new RegExp(AC.source, 'gi'), GOESON].reduce((t, re) => t.replace(re, ' '), c).trim();
+  const listed = c => !DONE.test(c) && CORE.some(j => isJob(j, c)) && ![...KINDS.flatMap(k => [new RegExp(MORE[k][0].source, 'gi'), ...(LATER.includes(k) ? [MORE[k][2]] : [])]), new RegExp(BRAKE.source, 'gi'), new RegExp(BATT.source, 'gi'), new RegExp(AC.source, 'gi'), GOESON].reduce((t, re) => t.replace(re, ' '), c).trim();
   function several(q, s, shop, amounts) {
     if (OTHERS.test(s) || OWN.test(s) || DONE.test(s) && !PRICED.test(s)) return null; const m = sums(q, amounts); if (!shop.test(s) && !m.all.length || !m.all.length && !TOTAL.test(s)) return null;
     // Behind a comma the list goes on: "$1,500 for shocks, front brakes and a battery", "报价 $1500，换轮胎和刹车".
     const cs = clauses(s), paid = c => amounts(c).length || FIRM.test(c) || PRICED.test(c); let open = false;
-    const on = cs.filter(c => open = paid(c) || open && listed(c)).filter(c => !(DONE.test(c) && !PRICED.test(c))).map(alone), jobs = ROW.slice(0, 7).filter(j => on.some(c => isJob(j, c))); if (jobs.length < 2 || jobs.length > 3) return null;
+    const on = cs.filter(c => open = paid(c) || open && listed(c)).filter(c => !(DONE.test(c) && !PRICED.test(c))).map(alone), jobs = CORE.filter(j => on.some(c => isJob(j, c))); if (jobs.length < 2 || jobs.length > 3) return null;
     // "A battery or a starter" is a guess and not two jobs. A big battery, a patch or work of a kind that is not known here leaves the general page.
     const rest = c => [...KINDS.filter(k => jobs.includes(k)).map(k => MORE[k][2]), ...(jobs.includes('brake') ? [new RegExp(BRAKE.source, 'gi')] : [])].reduce((t, re) => t.replace(re, ' '), c);
     if (on.some(c => ELSEWHERE.test(rest(c)) || FILTER.test(c) || /\bor\b|或|还是/i.test(c) && jobs.filter(j => isJob(j, c)).length > 1) || jobs.includes('battery') && !V12.test(s) && (HIGH.test(s) || powered(q)) || jobs.includes('tires') && on.some(c => TIREFIX.test(c)) && !/\b(new|replac\w*)\b|换|新/i.test(s) || DIAG.test(s) && !on.some(c => WORK.test(c.replace(DIAG, ' ')))) return null;
@@ -65,7 +69,7 @@
   const DIAG = /\b(diagnos\w*|inspection fee)\b|检测费|诊断费?|检查费/i, WORK = /\b(replac\w*|repair\w*|fix\w*|new|install\w*|chang\w*|recharg\w*)\b|换|修|加|补|新/i;
 
   // --- the lines of a bill: [{ k, n, cur }], each a name with an amount of its own. A clause that speaks of the quote or the total is no line. ---
-  const LINE = [['labor', /\blabou?r\b|人工|工时|工钱|手工/i], ['diag', DIAG], ['gas', /\brefrigerant\b|\bfreon\b|\brecharge\b|制冷剂|冷媒|雪种|氟/i], ['comp', COMP], ['cond', /\bcondenser\b|冷凝器/i], ['dry', /\b(receiver[- ]?)?dr[iy]er\b|\baccumulator\b|干燥/i], ['align', /\balignments?\b|定位/i], ['bal', /\bbalanc\w*\b|动平衡|平衡/i], ['valve', /\bvalve stems?\b|\bvalves\b|气门嘴/i], ['fit', /\b(install(ation|ing)?|mount(ing|ed)?|fitting|program\w*|registration|coding)\b|安装|装胎|编程|登记|匹配/i], ['old', /\b(core|disposal|recycl\w*)\b|回收|押金|处理费/i], ['tax', /\btax(es)?\b|税/i], ['parts', /\b(parts?|materials?|supplies|evaporator|expansion valve|hoses?)\b|零件|配件|材料|膨胀阀|蒸发器|管路/i], ['batt', BATT], ...KINDS.map(k => [k, MORE[k][0]]), ['brake', BRAKE], ['ac', AC]];
+  const LINE = [['labor', /\blabou?r\b|人工|工时|工钱|手工/i], ['diag', DIAG], ['gas', /\brefrigerant\b|\bfreon\b|\brecharge\b|制冷剂|冷媒|雪种|氟/i], ['comp', COMP], ['cond', /\bcondenser\b|冷凝器/i], ['dry', /\b(receiver[- ]?)?dr[iy]er\b|\baccumulator\b|干燥/i], ['align', /\balignments?\b|定位/i], ['bal', /\bbalanc\w*\b|动平衡|平衡/i], ['valve', /\bvalve stems?\b|\bvalves\b|气门嘴/i], ['fit', /\b(install(ation|ing)?|mount(ing|ed)?|fitting|program\w*|registration|coding)\b|安装|装胎|编程|登记|匹配/i], ['old', /\b(core|disposal|recycl\w*)\b|回收|押金|处理费/i], ['tax', /\btax(es)?\b|税/i], ...(L ? L.LINE : []), ['parts', /\b(parts?|materials?|supplies|evaporator|expansion valve|hoses?)\b|零件|配件|材料|膨胀阀|蒸发器|管路/i], ['batt', BATT], ...KINDS.map(k => [k, MORE[k][0]]), ['brake', BRAKE], ['ac', AC]];
   const SUM = /\b(total|altogether|in all)\b|总(共|价|计)|一共|合计|共计/i, WHOLE = /\b(quot\w*|estimates?|wants?|asking|total|altogether|in all)\b|报价|要价|开价|总(共|价|计)|一共|合计|共计/i, AMT = '(?:(?:us|ca?|au?)?[$€£¥￥]\\s?\\d[\\d,]*(?:\\.\\d+)?|\\d[\\d,]*(?:\\.\\d+)?\\s?(?:美元|美金|刀|块钱?|元|dollars?|bucks|usd))';
   function bill(q, amounts) {
     const out = [], first = new RegExp('^\\s*' + AMT, 'i'), any = new RegExp(AMT, 'gi');
@@ -79,7 +83,7 @@
   // The total and the lines beside it. One amount alone is the price of the job, unless it is only the labor, a fee or the check. Lines without a total stay apart: they are never added up.
   function sums(q, amounts) {
     const each = eachOf(q), found = amounts(q), all = each !== null && found.length > 1 ? found.filter(a => a.n !== each) : found, lines = bill(q, amounts).filter(l => found.length < 2 || l.n !== each); for (const l of lines) if (l.cur === null && !all.some(a => a.n === l.n)) all.push({ n: l.n, cur: null });
-    const rest = all.filter(a => !lines.some(l => l.n === a.n)), one = all.length === 1 ? (lines[0] && /labor|diag|fit|old|tax|parts|align|bal|valve/.test(lines[0].k) ? null : all[0]) : rest.length === 1 && (lines.length !== 1 || SUM.test(q)) && rest[0].n >= Math.max(...lines.map(l => l.n)) ? rest[0] : null;   // "$700 for the compressor and $500 for labor": nobody said which is the total
+    const rest = all.filter(a => !lines.some(l => l.n === a.n)), one = all.length === 1 ? (lines[0] && /labor|diag|fit|old|tax|parts|align|bal|valve|belt|cool/.test(lines[0].k) ? null : all[0]) : rest.length === 1 && (lines.length !== 1 || SUM.test(q)) && rest[0].n >= Math.max(...lines.map(l => l.n)) ? rest[0] : null;   // "$700 for the compressor and $500 for labor": nobody said which is the total
     return { all, lines: lines.length > 1 ? lines : [], sum: one, apart: lines.length > 1 && !rest.length, rest, each: found.some(a => a.n === each) ? each : null };
   }
 
@@ -95,6 +99,7 @@
     tires: [['nail', /\b(nails?|screw|punctur\w*|flat|slow leak|los(es?|ing) (air|pressure)|leak\w* air)\b|钉|扎(了|破|到)|漏气|撒气/i], ['edge', /\b(inside|inner|outer|outside|one) (edges?|side|shoulder)\b|\buneven\w*\b|\bcupp\w+\b|吃胎|偏磨|[内外一]侧|磨[^，。,.]{0,4}不(均|匀|一样)/i], ['old', /\bdry[- ]?rot\w*\b|\bcrack\w*\b|\btoo old\b|\bt[iy]res? (are|is) (\w+ )?(old|\d+ years)\b|老化|裂纹|太老|[\d十八九七六]年了/i], ['worn', /\b(worn|bald|tread)\b|花纹|胎纹|磨(平|光|损|没)/i]],
     shocks: [['leak', /\b(leak\w*|oily)\b|漏油|渗油|有油/i], ['bounce', /\bbounc\w*\b|\bfloat\w*\b|\bnose[- ]?div\w*\b|弹|颠|发飘|点头/i], ['noise', /\b(clunk\w*|knock\w*|rattl\w*|nois\w*|squeak\w*|creak\w*|thump\w*)\b|响|咚|咯噔/i], ['cup', /\b(cupp\w+|scallop\w*|uneven\w*)\b|偏磨|吃胎|轮胎[^，。,.]{0,6}(波浪|不均|不匀)/i], ['fine', /\b(rides?|drives?|feels?) (just |perfectly |totally )?(fine|ok(ay)?|good|well|smooth(ly)?|normal(ly)?)\b|开(着|起来)[^，。,.]{0,4}(正常|没问题|很稳)/i]]
   };
+  if (L) put(SEEN, L.SEEN);
   const seen = (kind, q) => { for (const [k, re] of SEEN[kind] || []) { const m = re.exec(q); if (m && !(NO.test(q.slice(0, m.index)) && k !== 'warm')) return k; } return null; };
 
   // --- what the shop already gave. '' = given, text = given with what it was, false = refused or not done, null = not spoken of ---
@@ -134,7 +139,11 @@
       if (no && KINDQ.test(c)) r.spec = false; else if (!no && (kind || made)) r.spec = [made && made[0], kind && kind[0]].filter(Boolean).join(' ');
     }
   };
-  const ITEM = { alternator: ['test', 'spec', 'items'], starter: ['test', 'spec', 'items'], tires: ['depth', 'spec', 'items'], shocks: ['why', 'spec', 'items'], battery: ['test', 'spec', 'items'], compressor: ['why', 'leak', 'items'], ac: ['why', 'leak', 'items'], recharge: ['leak', 'items'], leak: ['leak', 'items'] };
+  for (const k of LATER) TOLD[k] = (c, r) => {
+    const no = REFUSED.test(c), kind = [...c.matchAll(new RegExp(L.SPEC[k].source, 'gi'))].map(m => m[0]); if (L.WHY[k].test(c) && !NOT.test(c)) r.why = cut(c); else if (REASON.test(c) && (no || GAVE.test(c))) r.why = no ? false : r.why || '';
+    if (kind.length && !no) r.spec = [r.spec, ...new Set(kind)].filter(Boolean).join(' '); else if (no && KINDQ.test(c)) r.spec = false;
+  };
+  const ITEM = { ...Object.fromEntries(LATER.map(k => [k, ['why', 'spec', 'items']])), alternator: ['test', 'spec', 'items'], starter: ['test', 'spec', 'items'], tires: ['depth', 'spec', 'items'], shocks: ['why', 'spec', 'items'], battery: ['test', 'spec', 'items'], compressor: ['why', 'leak', 'items'], ac: ['why', 'leak', 'items'], recharge: ['leak', 'items'], leak: ['leak', 'items'] };
   for (const l of SETS) ITEM[l.join('+')] = [...l.map(j => j + '.' + KEY[j]), 'items'];
   // What was given for one of several jobs counts only where the words name that job.
   function toldEach(q, parts, amounts) {
@@ -170,11 +179,12 @@
   const calm = s => { if (/\bbrak|\bpedal|刹|制动|踏板/i.test(s)) return s; const x = KINDS.some(k => names(k, s)); return x || BATT.test(s) || AC.test(s) ? s.replace(CALM, ' ').replace(x ? CALMER : /(?!)/g, ' ') : s; };
   // A tire that may burst: no price beside it.
   const BURST = /\b(cords?|steel( belts?)?|wires?|threads?|metal)\b[^.,;]{0,12}\b(show\w*|visible|exposed|sticking|poking|coming)\b|\b(exposed|visible) (cords?|wires?|steel)\b|\bbulg\w*\b|\bbubble\b|露(出)?(了)?[^，。,.]{0,3}(钢丝|帘线|帘布)|(钢丝|帘线|帘布)[^，。,.]{0,4}(露|出来)|鼓(了)?(个)?包|起(了)?(个)?包/i;
-  const unsafe = s => { const m = names('tires', s) && BURST.exec(s); return !!m && !NO.test(s.slice(0, m.index)); };
+  // The same for a wheel that may come off.
+  const unsafe = s => [['tires', BURST], ...(L ? [['bearing', L.LOOSE]] : [])].some(([k, re]) => { const m = names(k, s) && re.exec(s); return !!m && !NO.test(s.slice(0, m.index)); });
 
   // How words typed after "edit" stand to the quote before them: see relate in quote.js, which asks here for these jobs. h = its helpers.
   function relate(more, was, d, words, h) {
-    const s = h.plain(more), m = sums(more, h.amounts), t = told(more, was.parts, h.amounts), own = MORE[was.kind] || was.kind === 'two', jobs = was.kind === 'two' ? was.parts.split('+').map(j => COOLS.includes(j) ? 'ac' : j) : null, mine = jobs ? jobs.some(j => isJob(j, s)) : own ? names(was.kind, s) : was.kind === 'battery' ? BATT.test(s) : AC.test(s), other = jobs ? ROW.slice(0, 7).some(j => !jobs.includes(j) && isJob(j, alone(s))) : own ? beside(s, was.kind) : was.kind === 'battery' ? AC.test(s) : BATT.test(s), a = h.who(more), b = h.who(words), kept = h.amount(d.n), far = h.apart(a, b);
+    const s = h.plain(more), m = sums(more, h.amounts), t = told(more, was.parts, h.amounts), own = MORE[was.kind] || was.kind === 'two', jobs = was.kind === 'two' ? was.parts.split('+').map(j => COOLS.includes(j) ? 'ac' : j) : null, mine = jobs ? jobs.some(j => isJob(j, s)) : own ? names(was.kind, s) : was.kind === 'battery' ? BATT.test(s) : AC.test(s), other = jobs ? CORE.some(j => !jobs.includes(j) && isJob(j, alone(s))) : own ? beside(s, was.kind) : was.kind === 'battery' ? AC.test(s) : BATT.test(s), a = h.who(more), b = h.who(words), kept = h.amount(d.n), far = h.apart(a, b);
     const total = m.lines.length ? m.lines.reduce((x, l) => x + l.n, 0) : 0, sum = m.sum && !m.lines.length ? [m.sum] : m.rest, shift = AC.test(s) && was.kind === 'ac' && jobOf(s) !== 'ac' && jobOf(s) !== was.parts && was.parts !== 'ac';
     if (!s || other || !own && ELSEWHERE.test(s) || OWN.test(s) || DONE.test(s) && !PRICED.test(s)) return null; if (sum.length && mine && (h.shop.test(s) || far || shift)) return 'own';
     const says = Object.values(t).some(v => v !== null), on = says || mine || seen(was.kind, s) || s.length < 40; if (!((says || seen(was.kind, s)) && on || (sum.length || total) && (h.shop.test(s) || s.length < 60))) return null;
@@ -198,6 +208,7 @@
   };
   const LAST = { en: { alternator: 'Thank you for the details. Before I approve it, could you put the parts and labor warranty in writing and tell me whether I get a deposit back for the old part?', tires: 'Thank you for the details. Before I approve it, could you put the tire warranty in writing and confirm the total with every fee included?', battery: 'Thank you for the details. Before I approve it, could you put the battery warranty in writing and tell me whether the price includes recycling the old battery?', ac: 'Thank you for the details. Before I approve it, could you keep the old parts for me to see and put the parts and labor warranty in writing?' }, es: { alternator: 'Gracias por los datos. Antes de autorizarlo, ¿me puede poner por escrito la garantía de piezas y mano de obra y decirme si me devuelven un depósito por la pieza vieja?', tires: 'Gracias por los datos. Antes de autorizarlo, ¿me puede poner por escrito la garantía de las llantas y confirmar el total con todos los cargos?', battery: 'Gracias por los datos. Antes de autorizarlo, ¿me puede poner por escrito la garantía de la batería y decirme si el precio incluye reciclar la vieja?', ac: 'Gracias por los datos. Antes de autorizarlo, ¿me puede guardar las piezas viejas para verlas y poner por escrito la garantía de piezas y mano de obra?' }, zh: { alternator: '谢谢说明。我同意之前，能否把零件和人工的保修写在单子上，并告诉我旧件有没有押金可以退？', tires: '谢谢说明。我同意之前，能否把轮胎的保修写在单子上，并确认包含所有费用的总价？', battery: '谢谢说明。我同意之前，能否把电瓶的保修写在单子上，并告诉我价钱包不包回收旧电瓶？', ac: '谢谢说明。我同意之前，能否把换下来的旧零件留给我看，并把零件和人工的保修写在单子上？' } };
   for (const l of ['en', 'es', 'zh']) { LAST[l].starter = LAST[l].alternator; LAST[l].shocks = LAST[l].ac; }
+  if (L) for (const l of ['en', 'es', 'zh']) { const w = L.TELL[l]; put(JOB[l], w.job); put(ASK[l], w.ask); put(SEES[l], w.sees); for (const k of LATER) LAST[l][k] = w.last[k] || LAST[l].ac; }
   // The words for several jobs at once are put together from those of each.
   JOB.en.brake = 'brake work'; JOB.es.brake = 'los frenos'; JOB.zh.brake = '修刹车';
   ASK.en.brake = { thick: 'share the brake pad or shoe thickness you measured at each wheel' }; ASK.es.brake = { thick: 'indicar el grosor de las pastillas o zapatas que midieron en cada rueda' }; ASK.zh.brake = { thick: '告诉我每个轮子量到的刹车片或蹄片厚度' };
@@ -214,6 +225,7 @@
     return [what, see[0], r.odd ? ODD[lang] : '', ask, see[1]].filter(Boolean).join(lang === 'zh' ? '' : ' ');
   }
   const LABEL = { zh: { brake: '刹车', ac: '空调', align: '四轮定位', bal: '动平衡', valve: '气门嘴', alternator: '发电机', starter: '起动机', tires: '轮胎', shocks: '减震器', labor: '人工', diag: '检测', gas: '制冷剂', comp: '压缩机', cond: '冷凝器', dry: '干燥器', fit: '安装', old: '回收或押金', tax: '税', parts: '零件', batt: '电瓶' }, en: { brake: 'brakes', ac: 'AC', align: 'alignment', bal: 'balancing', valve: 'valve stems', alternator: 'alternator', starter: 'starter', tires: 'tires', shocks: 'shocks or struts', labor: 'labor', diag: 'diagnosis', gas: 'refrigerant', comp: 'compressor', cond: 'condenser', dry: 'drier', fit: 'installation', old: 'recycling or core', tax: 'tax', parts: 'parts', batt: 'battery' }, es: { brake: 'frenos', ac: 'aire acondicionado', align: 'alineación', bal: 'balanceo', valve: 'válvulas', alternator: 'alternador', starter: 'motor de arranque', tires: 'llantas', shocks: 'amortiguadores', labor: 'mano de obra', diag: 'diagnóstico', gas: 'refrigerante', comp: 'compresor', cond: 'condensador', dry: 'filtro deshidratador', fit: 'instalación', old: 'reciclaje o depósito', tax: 'impuestos', parts: 'piezas', batt: 'batería' } };
+  if (L) put(LABEL, L.LABEL);
   const works = (lang, r, m) => (r.bill || []).map(l => LABEL[lang][l.k] + ' ' + m(l.n)).join(lang === 'zh' ? '，' : ', ');
 
   // The wording on the card, put beside that of the brakes in quote.js. Keys are the jobs, or the kind where all AC jobs share a line.
@@ -255,14 +267,17 @@
   };
   // Puts one such block beside the wording of the battery and the AC; quote-es.js does the same with the Spanish one.
   const merge = (t, a) => { for (const k of ['say', 'q', 'why', 'items', 'danger', 'link']) Object.assign(t[k], a[k]); const { test, spec } = t.item; Object.assign(t.item, { test: r => a.test[r] || test(r), spec: r => a.spec[r] || spec(r), depth: () => a.depth }); const { q, ...see } = a.see; Object.assign(t.see.q, q); Object.assign(t.see, see); Object.assign(t.see.mean, a.mean); return Object.assign(t, { hint: a.hint, each: a.each, odd: a.odd, note: a.note }); };
-  for (const l of ['zh', 'en']) merge(T[l], ADD[l]);
+  // The later jobs join the wording of one language, before it is merged.
+  const later = (t, lang) => L ? put(t, L.T[lang]) : t;
+  for (const l of ['zh', 'en']) merge(T[l], later(ADD[l], l));
   // The card for several jobs in one price. w = its few sentences; the names of the proofs are those of each job.
   const BOTH = {
     zh: { say: HOW.zh + '几样活合在一起报价，先让店里分开写：每样多少钱、凭什么要换。', q: '店里说过下面哪几样吗？', items: '每一项分开的价钱', pre: { battery: '电瓶：', alternator: '发电机：', starter: '起动机：', tires: '轮胎：', shocks: '减震器：', brake: '刹车：', ac: '空调：' }, thick: '每个轮子的刹车片厚度', smoke: '有焦味、冒烟？点这里', drive: '刹车发软、轮胎鼓包，或方向盘发松？点这里' },
     en: { say: HOW.en + 'Several jobs are in one price, so first have the shop write them apart: what each one costs, and what shows that it is needed.', q: 'Did the shop give you any of these?', items: 'A price for each job', pre: { battery: 'Battery: ', alternator: 'Alternator: ', starter: 'Starter: ', tires: 'Tires: ', shocks: 'Shocks: ', brake: 'Brakes: ', ac: 'AC: ' }, thick: 'pad thickness at each wheel', smoke: 'Burning smell or smoke?', drive: 'Soft brakes, a bulging tire or loose steering?' },
     es: { say: 'El total solo no basta para saberlo. Hay varios trabajos en un solo precio, así que primero pida que los separen: cuánto cuesta cada uno y qué demuestra que hace falta.', q: '¿El taller le dio algo de esto?', items: 'El precio de cada trabajo', pre: { battery: 'Batería: ', alternator: 'Alternador: ', starter: 'Arranque: ', tires: 'Llantas: ', shocks: 'Amortiguadores: ', brake: 'Frenos: ', ac: 'Aire: ' }, thick: 'grosor de las pastillas en cada rueda', smoke: '¿Olor a quemado o humo?', drive: '¿Frenos blandos, una bola en la llanta o volante flojo?' }
   };
-  const OF = { battery: 'battery', ac: 'dash', alternator: 'engine', starter: 'engine', tires: 'tire', shocks: 'tire', brake: 'brake' }, STOP = { tires: 'tow', shocks: 'tow' }, drives = l => l.some(j => /brake|tires|shocks/.test(j));
+  if (L) put(BOTH, Object.fromEntries(['zh', 'en', 'es'].map(l => [l, { pre: L.PRE[l] }])));
+  const OF = { battery: 'battery', ac: 'dash', alternator: 'engine', starter: 'engine', tires: 'tire', shocks: 'tire', brake: 'brake' }, STOP = { tires: 'tow', shocks: 'tow' }, drives = l => l.some(j => /brake|tires|shocks|bearing/.test(j)); if (L) { put(OF, L.OF); put(STOP, L.STOP); }
   function combine(t, lang) {
     const w = BOTH[lang], first = s => lang === 'zh' ? s : s[0].toLowerCase() + s.slice(1), name = j => j === 'brake' ? w.thick : KEY[j] === 'why' ? t.why[j] : t.item[KEY[j]](j); t.items.two = w.items; t.see.q.two = '';
     for (const j of ROW) { const s = w.pre[COOLS.includes(j) ? 'ac' : j] + first(name(j)); t.item[j + '.' + KEY[j]] = () => s; }
@@ -271,6 +286,7 @@
   for (const l of ['zh', 'en']) combine(T[l], l); for (const x of SETS) { const p = x.join('+'); OF[p] = OF[x[0]]; if (drives(x)) STOP[p] = 'tow'; }
   const NOTES = { alternator: ['belt', 'core'], starter: ['cable', 'core'], tires: ['fees'], shocks: ['weep', 'whole'] };
   const FROM = { belt: ['DENSO', 'https://www.densoautoparts.com/charging-system-diagnosis'], core: ['CARiD', 'https://carid.com/articles/starters-and-alternators-reman-vs-new.html'], cable: ['Delco Remy', 'https://www.delcoremy.com/the-latest/2023/june-2023/tech-tip-diagnosing-starter-cranking-problems'], fees: ['Discount Tire', 'https://www.discounttire.com/learn/tire-installation-cost'], weep: ['Monroe', 'https://aftermarket.monroe.com/technical-resources/servicegrams/weepage-vs-leakage-shocks-struts.html'], whole: ['Tire Review', 'https://www.tirereview.com/complete-strut-assemblies-offer-many-advantages/'] };
-  const api = { kindOf, merge, combine, SETS, unsafe, perOne, NOTES, FROM, STOP, read, told, relate, sums, seen, calm, message, works, ITEM, JOB, T, OF, OPEN: { battery: 'batage', ac: 'acwarm', alternator: 'startsort', starter: 'startsort', tires: 'newtires', shocks: 'shocks' } };
+  const OPEN = { battery: 'batage', ac: 'acwarm', alternator: 'startsort', starter: 'startsort', tires: 'newtires', shocks: 'shocks' }; if (L) { put(NOTES, L.NOTES); put(FROM, L.FROM); put(OPEN, L.OPEN); }
+  const api = { kindOf, merge, combine, later, SETS, unsafe, perOne, NOTES, FROM, STOP, read, told, relate, sums, seen, calm, message, works, ITEM, JOB, T, OF, OPEN };
   if (node) module.exports = api; else if (N) root.AtlasCarsQuote = api;
 })(typeof self !== 'undefined' ? self : this);
