@@ -23411,6 +23411,14 @@
   "cafr/rffrost": "steps",
   "cafr/rfcold": "steps",
   "cafr/rfcode": "steps",
+  "szfr/rfwarm": "mixed",
+  "szfr/rfice": "mixed",
+  "szfr/rfwater": "steps",
+  "szfr/rfleak": "steps",
+  "szfr/rfnoise": "steps",
+  "szfr/rffrost": "steps",
+  "szfr/rfcold": "steps",
+  "szfr/rfcode": "steps",
   "hrbfr/rfwarm": "mixed",
   "hrbfr/rfice": "mixed",
   "hrbfr/rfwater": "steps",
@@ -62255,6 +62263,18 @@
    "general": 1,
    "withPage": 0
   },
+  "szfr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 6
+  },
+  "szfr/rfice": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 3
+  },
   "hrbfr/rfwarm": {
    "questions": 7,
    "reasons": 8,
@@ -63081,6 +63101,7 @@
   "amfr": {},
   "elfr": {},
   "cafr": {},
+  "szfr": {},
   "hrbfr": {},
   "hifr": {}
  },
