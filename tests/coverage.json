@@ -23185,6 +23185,16 @@
   "ge70dr/drvent": "steps",
   "ge70dr/drwater": "none",
   "ge70dr/drcare": "none",
+  "ge81dr/drheat": "mixed",
+  "ge81dr/drslow": "mixed",
+  "ge81dr/drstart": "steps",
+  "ge81dr/drshort": "steps",
+  "ge81dr/drnoise": "steps",
+  "ge81dr/drsmell": "steps",
+  "ge81dr/drcode": "steps",
+  "ge81dr/drvent": "steps",
+  "ge81dr/drwater": "none",
+  "ge81dr/drcare": "none",
   "ge58dr/drheat": "mixed",
   "ge58dr/drslow": "mixed",
   "ge58dr/drstart": "steps",
@@ -23663,6 +23673,14 @@
   "ge25fr/rffrost": "steps",
   "ge25fr/rfcold": "steps",
   "ge25fr/rfcode": "steps",
+  "lgd22fr/rfwarm": "mixed",
+  "lgd22fr/rfice": "mixed",
+  "lgd22fr/rfwater": "steps",
+  "lgd22fr/rfleak": "steps",
+  "lgd22fr/rfnoise": "steps",
+  "lgd22fr/rffrost": "steps",
+  "lgd22fr/rfcold": "steps",
+  "lgd22fr/rfcode": "steps",
   "lg22fr/rfwarm": "mixed",
   "lg22fr/rfice": "mixed",
   "lg22fr/rfwater": "steps",
@@ -23863,6 +23881,14 @@
   "wrf560fr/rffrost": "steps",
   "wrf560fr/rfcold": "steps",
   "wrf560fr/rfcode": "steps",
+  "wrt541fr/rfwarm": "mixed",
+  "wrt541fr/rfice": "mixed",
+  "wrt541fr/rfwater": "steps",
+  "wrt541fr/rfleak": "steps",
+  "wrt541fr/rfnoise": "steps",
+  "wrt541fr/rffrost": "steps",
+  "wrt541fr/rfcold": "steps",
+  "wrt541fr/rfcode": "steps",
   "wrt518fr/rfwarm": "mixed",
   "wrt518fr/rfice": "mixed",
   "wrt518fr/rfwater": "steps",
@@ -63279,6 +63305,18 @@
    "general": 3,
    "withPage": 4
   },
+  "ge81dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 0
+  },
+  "ge81dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 4,
+   "withPage": 1
+  },
   "ge58dr/drheat": {
    "questions": 5,
    "reasons": 5,
@@ -63903,6 +63941,18 @@
    "general": 1,
    "withPage": 3
   },
+  "lgd22fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 5
+  },
+  "lgd22fr/rfice": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 4,
+   "withPage": 1
+  },
   "lg22fr/rfwarm": {
    "questions": 7,
    "reasons": 8,
@@ -64202,6 +64252,18 @@
    "reasons": 5,
    "general": 0,
    "withPage": 2
+  },
+  "wrt541fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 5
+  },
+  "wrt541fr/rfice": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 1
   },
   "wrt518fr/rfwarm": {
    "questions": 7,
@@ -65904,6 +65966,7 @@
   "sam47dr": {},
   "samdr": {},
   "ge70dr": {},
+  "ge81dr": {},
   "ge58dr": {},
   "ge42dr": {},
   "gfd14dr": {},
@@ -65956,6 +66019,7 @@
   "samfr": {},
   "getpfr": {},
   "ge25fr": {},
+  "lgd22fr": {},
   "lg22fr": {},
   "lf24fr": {},
   "lf20fr": {},
@@ -65981,6 +66045,7 @@
   "krfc704fr": {},
   "krmf706fr": {},
   "wrf560fr": {},
+  "wrt541fr": {},
   "wrt518fr": {},
   "wrf767fr": {},
   "wrx986fr": {},
