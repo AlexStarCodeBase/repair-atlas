@@ -85,7 +85,7 @@ jobs:
           - part: 2
             copy: brought web carry steady layout quote homequote shopnote spanish
           - part: 3
-            copy: match works vacuum dish wash dryer fridge
+            copy: match works vacuum dish wash dryer fridge range
             plain: early lost
     steps:
       - uses: actions/checkout@v4

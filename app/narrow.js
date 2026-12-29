@@ -78,6 +78,13 @@
       ['noise', '有响声', 'It makes noises', 'rfnoise'],
       ['froze', '太冷，菜冻了', 'Too cold, food freezes', 'rfcold'],
       ['code', '有代码，或是小冰箱、查召回', 'A code, a minifridge or a recall', 'rfcode rfother']
+    ],
+    range: [
+      ['gas', '燃气炉头点不着，或一直咔哒响', 'A gas burner will not light, or keeps clicking', 'rgburn rgclick'],
+      ['oven', '烤箱不热，或温度不准', 'The oven stays cold, or the temperature is off', 'rgoven rgtemp'],
+      ['elec', '电炉头不热', 'An electric burner does not heat', 'rgsurf'],
+      ['door', '门锁住了，或有代码', 'The door is locked, or there is a code', 'rglock rgcode'],
+      ['safe', '旋钮会被碰开、召回、取暖', 'Knobs bumped on, recalls, heating the room', 'rgsafe']
     ]
   };
   const sorts = Object.fromEntries(Object.entries(KINDS).map(([c, l]) => [c, l.map(([key, zh, en, ids]) => ({ key, zh, en, ids: ids.split(' ') }))]));
