@@ -7,9 +7,9 @@
   const NONE = { ...K, modesOf: () => [], none: true };
   const dish = {
     api: A, build: window.buildDish, first: ['dwwater', 'dwclean', 'dwdry', 'dwleak', 'dwstart', 'dwcode'], ghost: ['tub'], hidden: ['pumpcover', 'drainpump'], far: ['tub', 'disposer'], rear: [],
-    marks: true, worth: true, alias: { Whirlpool: '惠而浦', KitchenAid: '凯膳怡', Bosch: '博世', Samsung: '三星', GE: '通用电气' }, kinds: [], kind: () => '', works: () => NONE, usual: m => m.kb.map(e => e.id),
+    marks: true, worth: true, alias: { Maytag: '美泰克', Whirlpool: '惠而浦', KitchenAid: '凯膳怡', Bosch: '博世', Samsung: '三星', GE: '通用电气' }, kinds: [], kind: () => '', works: () => NONE, usual: m => m.kb.map(e => e.id),
     query: ['洗碗机 ', 'dishwasher '],
-    ask: { who: 'You help people troubleshoot a built-in dishwasher, from Bosch, Whirlpool, KitchenAid, GE, Samsung or LG.', thing: 'Dishwasher', stop: 'Say when to stop using it and contact the maker. Tell the user to switch off its circuit breaker before reaching below the filter. Never tell the user to take off the bottom panel, open the wiring or pour drain cleaner into the dishwasher.', off: 'If the problem is not about a dishwasher, say this tool cannot help with it.' },
+    ask: { who: 'You help people troubleshoot a built-in dishwasher, from Bosch, Whirlpool, KitchenAid, Maytag, GE, Samsung, LG or Frigidaire.', thing: 'Dishwasher', stop: 'Say when to stop using it and contact the maker. Tell the user to switch off its circuit breaker before reaching below the filter. Never tell the user to take off the bottom panel, open the wiring or pour drain cleaner into the dishwasher.', off: 'If the problem is not about a dishwasher, say this tool cannot help with it.' },
     text: {
       zh: {
         ph: '例如：洗完底部有水', ph2: '例如：洗完底部有水', anyt: '洗碗机', sysn: '系统按零件的用途分组，不代表内部接线。', guide: { addph: '例如：屏幕上显示 E:61-03', danger: '冒烟、焦味、摸着发麻，或水流到插座旁边？点这里' }, nothingt: '洗碗机目前收了这些问题：洗完底部有水、洗不干净、洗完是湿的、漏水、不启动、错误代码。别的问题可以联网查找，或联系厂家。',
