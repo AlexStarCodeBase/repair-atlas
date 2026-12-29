@@ -9,16 +9,16 @@
   "vacuum": 11,
   "dish": 20,
   "wash": 22,
-  "dryer": 24,
-  "fridge": 24,
-  "guided": 6289,
+  "dryer": 25,
+  "fridge": 25,
+  "guided": 6293,
   "combos": {
-   "mixed": 3133,
+   "mixed": 3135,
    "general": 2750,
    "common": 13082,
-   "steps": 1588,
-   "model": 406,
-   "none": 1798
+   "steps": 1600,
+   "model": 408,
+   "none": 1800
   },
   "records": 378,
   "examples": 45
@@ -22469,6 +22469,16 @@
   "gedr/drvent": "steps",
   "gedr/drwater": "none",
   "gedr/drcare": "none",
+  "wh56dr/drheat": "model",
+  "wh56dr/drslow": "mixed",
+  "wh56dr/drstart": "steps",
+  "wh56dr/drshort": "steps",
+  "wh56dr/drnoise": "steps",
+  "wh56dr/drsmell": "steps",
+  "wh56dr/drcode": "steps",
+  "wh56dr/drvent": "steps",
+  "wh56dr/drwater": "none",
+  "wh56dr/drcare": "none",
   "wh49dr/drheat": "model",
   "wh49dr/drslow": "mixed",
   "wh49dr/drstart": "steps",
@@ -22685,6 +22695,14 @@
   "wrs325fr/rffrost": "steps",
   "wrs325fr/rfcold": "steps",
   "wrs325fr/rfcode": "steps",
+  "wrf555fr/rfwarm": "mixed",
+  "wrf555fr/rfice": "model",
+  "wrf555fr/rfwater": "steps",
+  "wrf555fr/rfleak": "steps",
+  "wrf555fr/rfnoise": "steps",
+  "wrf555fr/rffrost": "steps",
+  "wrf555fr/rfcold": "steps",
+  "wrf555fr/rfcode": "steps",
   "wrf535fr/rfwarm": "mixed",
   "wrf535fr/rfice": "model",
   "wrf535fr/rfwater": "steps",
@@ -60085,6 +60103,18 @@
    "general": 5,
    "withPage": 0
   },
+  "wh56dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "wh56dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 0
+  },
   "wh49dr/drheat": {
    "questions": 5,
    "reasons": 5,
@@ -60368,6 +60398,18 @@
    "withPage": 2
   },
   "wrs325fr/rfice": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 1
+  },
+  "wrf555fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 2
+  },
+  "wrf555fr/rfice": {
    "questions": 5,
    "reasons": 5,
    "general": 0,
@@ -61216,6 +61258,7 @@
   "ge65dr": {},
   "gefdr": {},
   "gedr": {},
+  "wh56dr": {},
   "wh49dr": {},
   "mt62dr": {},
   "mt66dr": {},
@@ -61240,6 +61283,7 @@
   "ge27fr": {},
   "gefr": {},
   "wrs325fr": {},
+  "wrf555fr": {},
   "wrf535fr": {},
   "whfr": {},
   "mtfr": {},
