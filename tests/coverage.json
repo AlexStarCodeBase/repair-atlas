@@ -61242,14 +61242,14 @@
   "lrf27fr/rfwarm": {
    "questions": 7,
    "reasons": 8,
-   "general": 4,
-   "withPage": 3
+   "general": 3,
+   "withPage": 4
   },
   "lrf27fr/rfice": {
    "questions": 7,
    "reasons": 7,
    "general": 0,
-   "withPage": 1
+   "withPage": 3
   },
   "lgfr/rfwarm": {
    "questions": 7,
