@@ -15,8 +15,8 @@ ok(B.text(B.find('torque'), 1, { words: 'to 25–30 Nm with a torque wrench' }).
 
 // Every plan of the laundry guide
 for (const k of C.D.KINDS) for (const label of C.LABEL) for (const [soil, stain] of C.SOIL.flatMap(x => x === 'stain' ? C.D.STAINS.map(y => ['stain', y.id]) : [[x, null]])) {
-  const s = { ...C.fresh(), kind: k.id, label, soil, stain, washer: 'any' }, p = C.plan(s), ids = B.laundry(s, p, k), who = [k.id, label, stain || soil].join('/'); ok(ids.every(B.find), who, 'supplies that exist', ids); if (p.stop) { ok(!ids.length || k.id === 'leather', who, 'nothing to buy where nothing is washed'); continue; }
+  const s = { ...C.fresh(), kind: k.id, label, soil, stain, washer: 'any' }, p = C.plan(s), ids = B.laundry(s, p, k), who = [k.id, label, stain || soil].join('/'); ok(ids.every(B.find), who, 'supplies that exist', ids); if (p.stop) { ok(!ids.length || D.STOP[k.id], who, 'nothing to buy where nothing is washed'); continue; }
   ok(ids.length, who, 'has a detergent'); ok(p.steps.every(x => B.laundry(s, p, k, x).every(y => ids.includes(y))), who, 'the plan lists what its steps need');
-  if (k.id === 'wool' || k.id === 'silk') ok(ids[0] === k.id && !ids.some(y => ['enzyme', 'oxy', 'remover', 'he'].includes(y)), who, 'no enzymes and no bleach on wool or silk', ids); if (k.id === 'acetate') ok(!ids.includes('alcohol'), who, 'no alcohol on acetate'); if (k.id === 'shell') ok(!ids.includes('stain'), who, 'GORE-TEX rules out stain removers');
+  if (['wool', 'silk', 'coat'].includes(k.id)) ok(ids[0] === (k.id === 'coat' ? 'wool' : k.id) && !ids.some(y => ['enzyme', 'oxy', 'remover', 'he'].includes(y)), who, 'no enzymes and no bleach on wool or silk', ids); if (k.id === 'acetate') ok(!ids.includes('alcohol'), who, 'no alcohol on acetate'); if (k.id === 'shell') ok(!ids.includes('stain'), who, 'GORE-TEX rules out stain removers');
 }
 console.log(n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);

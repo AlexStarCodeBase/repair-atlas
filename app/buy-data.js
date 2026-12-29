@@ -16,7 +16,7 @@
     b_stain: ['American Cleaning Institute: stain guide', 'https://www.cleaninginstitute.org/cleaning-tips/clothes/stain-removal-guide'], b_bleach: ['American Cleaning Institute: using bleach', 'https://cleaninginstitute.org/cleaning-tips/clothes/detergents/using-bleach-laundry'], b_rit: ['Rit: color remover', 'https://www.ritdye.com/instructions/how-to-use-rit-color-remover/sink-or-bucket/'],
     b_obd: ['EPA: 1996 and newer cars', 'https://www.epa.gov/sites/default/files/2013-08/documents/420f02016.pdf'],
     b_cdc: ['CDC: bleach safety', 'https://www.cdc.gov/natural-disasters/safety/how-to-safely-clean-and-sanitize-with-bleach.html'],
-    b_mesh: ['Maytag: mesh laundry bags', 'https://www.maytag.com/blog/washers-and-dryers/what-is-a-mesh-laundry-bag.html'], b_suit: ['Whirlpool: suits', 'https://www.whirlpool.com/blog/washers-and-dryers/how-to-wash-a-suit.html'], b_suede: ['Aritzia: leather and suede', 'https://www.aritzia.com/en/fabric-care-guide-leather-and-suede']
+    b_mesh: ['Maytag: mesh laundry bags', 'https://www.maytag.com/blog/washers-and-dryers/what-is-a-mesh-laundry-bag.html'], b_suit: ['Whirlpool: suits', 'https://www.whirlpool.com/blog/washers-and-dryers/how-to-wash-a-suit.html'], b_suede: ['Aritzia: leather and suede', 'https://www.aritzia.com/en/fabric-care-guide-leather-and-suede'], b_brush: ['Woolmark: general care', 'https://www.woolmark.com/care/general-care/'], b_wax: ['Barbour: cleaning a waxed jacket', 'https://www.barbour.com/us/blog/how-to-clean-a-barbour-jacket/']
   };
   const items = {
     // --- detergents ---
@@ -48,9 +48,11 @@
     // --- things to wash and dry with ---
     bag: { name: ['洗衣网袋', 'Mesh laundry bag'], say: ['带拉链的网眼洗衣袋，大小几个一套，机洗内衣、毛衣和娇嫩衣物用。', 'Mesh laundry bags with zipper, set of several sizes, for washing bras, sweaters and delicates in the machine.'], find: 'mesh laundry bags zipper delicates set',
       not: ['布做的洗衣袋。水不容易流过去。', 'A bag made of solid fabric. Water does not flow through it as well.'], src: ['b_mesh'] },
-    balls: { name: ['网球', 'Tennis balls'], say: ['干净的新网球，两三个，烘羽绒服时放进烘干机，把结团打散。', 'New, clean tennis balls, pack of 2 or 3, to tumble with a down jacket in the dryer and break up clumps.'], find: 'tennis balls 3 pack', src: ['b_rei', 'b_pata'] },
+    balls: { name: ['网球', 'Tennis balls'], say: ['干净的新网球，两三个，烘羽绒服、棉服时放进烘干机，把结团打散。', 'New, clean tennis balls, pack of 2 or 3, to tumble with a down or padded jacket in the dryer and break up clumps.'], find: 'tennis balls 3 pack', src: ['b_rei', 'b_pata'] },
     rack: { name: ['平铺晾衣网', 'Flat drying rack'], say: ['平铺晾毛衣用的网面晾衣架，可以折叠，透气，衣服不会拉长。', 'Flat mesh drying rack for sweaters, foldable, lets air through, keeps knitwear from stretching.'], find: 'flat mesh sweater drying rack foldable', src: ['b_wdry'] },
     hanger: { name: ['宽肩衣架', 'Wide hanger'], say: ['挂西装用的宽肩衣架，肩部厚，能撑住形状。', 'Suit hanger with wide shoulders, holds the shape of a jacket while it dries.'], find: 'wide shoulder suit hanger', src: ['b_suit'] },
+    clothesbrush: { name: ['衣刷', 'Garment brush'], say: ['刷大衣用的软毛衣刷，顺着布纹刷掉灰。', 'Soft-bristled garment brush for wool coats, for brushing off dust.'], find: 'soft bristle garment brush wool coat', src: ['b_brush'] },
+    jacketwax: { name: ['外套蜡', 'Jacket wax'], say: ['给油蜡棉外套重新打的蜡，罐装，最好和外套同一个牌子。', 'Wax dressing in a tin for re-waxing a waxed cotton jacket, same brand as the jacket if possible.'], find: 'waxed cotton jacket wax dressing tin', not: ['家具蜡、皮革油。', 'Furniture wax or leather conditioner.'], src: ['b_wax'] },
     suede: { name: ['麂皮刷', 'Suede brush'], say: ['清洁麂皮衣服的专用刷子，干刷，用来刷掉灰和脏。', 'Suede brush for clothes and jackets, for brushing off dirt and dust dry.'], find: 'suede brush for jackets', src: ['b_suede'] },
 
     // --- coffee machines ---
@@ -135,10 +137,13 @@
   };
 
   // Which of them a kind of clothes needs, for "How do I wash this?" (ids of care-data.js). What is not listed takes the ordinary detergent.
-  const SOAP = { denim: 'dark', bras: 'gentle', linen: 'gentle', rayon: 'gentle', acetate: 'gentle', swim: 'gentle', quilt: 'gentle', suit: 'gentle', toys: 'gentle', curtain: 'gentle', poly: 'gentle', cap: 'gentle', silk: 'silk', wool: 'wool', down: 'down', shell: 'shell', baby: 'free', micro: 'free', fleece: 'free' };
+  const SOAP = { coat: 'wool', padded: 'gentle', fauxfur: 'gentle', denim: 'dark', bras: 'gentle', linen: 'gentle', rayon: 'gentle', acetate: 'gentle', swim: 'gentle', quilt: 'gentle', suit: 'gentle', toys: 'gentle', curtain: 'gentle', poly: 'gentle', cap: 'gentle', silk: 'silk', wool: 'wool', down: 'down', shell: 'shell', baby: 'free', micro: 'free', fleece: 'free' };
   const STAIN = { blood: ['enzyme'], grass: ['enzyme'], coffee: ['stain'], wine: ['stain'], choc: ['stain'], sweat: ['stain'], makeup: ['stain', 'alcohol'], ink: ['alcohol'], dye: ['remover', 'oxy'] };
-  const DRY = { down: 'balls', suit: 'hanger' };
+  const DRY = { down: 'balls', padded: 'balls', suit: 'hanger' };
 
-  const pack = { S, items }, api = { pack, SOAP, STAIN, DRY };
+  // For clothes that stay out of the water.
+  const STOP = { leather: ['suede'], coat: ['clothesbrush'], wax: ['jacketwax'] };
+
+  const pack = { S, items }, api = { pack, STOP, SOAP, STAIN, DRY };
   if (typeof module !== 'undefined') module.exports = api; else { root.AtlasBuyData = api; (root.AtlasBuys = root.AtlasBuys || []).push(pack); }
 })(typeof self !== 'undefined' ? self : this);
