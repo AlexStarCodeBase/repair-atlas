@@ -927,7 +927,7 @@
       o.append(...[bar, mine, askedLine(e), told && firstBox(true), modelNote(), el('h2', { className: 'big', textContent: d[0] }), st.view === 'entry' ? el('div', { className: 'scopes' }, scopeOf(e), recallCue(e), bulletinCue(e)) : null, st.view === 'entry' && !first ? null : el('p', { className: 'basis' + (st.model && (e.own || flow() && !general(flow())) ? ' own' : ''), textContent: !st.model && st.car && st.car.off ? carNote() : t(!st.model ? 'gen0' : flow() && general(flow()) && !e.own ? 'gen' : flow() && mixed(flow()) ? 'mixed' : e.own || flow() ? 'own' : e.filled ? 'genf' : 'gen') + (copied(e) ? t('copyt') : '') }), flow() || st.view === 'entry' && (st.step || low.matches) ? null : why].filter(Boolean));
       const f = flow(), go = f => () => { if (guided() && take()) return showStop(); f(); draw(); const s = document.querySelector('.step-card') || $('back'); s && s.focus({ preventScroll: true }); if (narrow.matches) { if (s && s.id !== 'back') s.scrollIntoView({ block: 'center' }); return; }
         // On a computer the answers stay at the bottom of the panel. Start at the top, and move on only if they would cover the question.
-        $('scroll').scrollTop = 0; fitStep(); const bar = $('out').querySelector('.act'); if (bar && s.getBoundingClientRect().bottom > bar.getBoundingClientRect().top) s.scrollIntoView({ block: 'start' }); };
+        $('scroll').scrollTop = 0; fitStep(); const bar = $('out').querySelector('.act'); if (bar && s.getBoundingClientRect().bottom > bar.getBoundingClientRect().top) s.scrollIntoView({ block: 'start' }); const good = s.querySelector('.goalt'); if (bar && good && good.getBoundingClientRect().bottom > bar.getBoundingClientRect().top) { $('out').classList.add('near'); goodFirst(s); } };
       const stepBack = () => { let n = st.trail.length; while (n && st.trail[n - 1][2]) n--; go(() => { if (!n && st.past.length) { const p = st.past[st.past.length - 1]; resume(st.past.length - 1, F.flowOf(st.model, p.id, st.cat) ? -1 : undefined); return; } st.trail = st.trail.slice(0, Math.max(0, n - 1)); st.outcome = null; st.view = 'entry'; })(); if (guided()) backView(n); };
       lineBack = stepBack;
       const undo = () => btn(t('guide').back, f ? stepBack : go(() => { mark(); st.outcome = null; st.view = 'entry'; }), 'text');
@@ -1095,11 +1095,16 @@
   window.addEventListener('popstate', visit); window.addEventListener('hashchange', visit);
   // On a short screen the first step may not fit above the answer buttons. Put its picture beside the words, then the way
   // back beside the title and the words a little smaller, then the question above the notes about it. If that is still not enough let the buttons follow the words, so an answer never covers the question it belongs to.
+  // Answers with pictures that would reach below the window get small pictures and stay at the bottom edge, whatever the height (slim).
+  // How it looks when it is right goes above where the part is; a long note on the place would push it out of sight.
+  const goodFirst = o => { const good = o.querySelector('.step-card .goalt') || o.querySelector('.goalt'), at = o.querySelector('.step-card .where') || o.querySelector('.where'); if (good && at) good.after(at); };
   function fitStep() {
-    const o = $('out'), bar = o.querySelector('.act'), head = o.querySelector('.head'); o.classList.remove('tight', 'snug', 'close'); if (!bar || !head || st.step || st.trail.length && !byWords() || $('scroll').scrollTop) return;
+    const o = $('out'), bar = o.querySelector('.act'), head = o.querySelector('.head'), s = $('scroll'); o.classList.remove('tight', 'snug', 'close', 'near', 'wrap'); if (!bar || !head) return;
+    if (bar.matches('.shots')) { bar.classList.remove('slim'); if (bar.lastElementChild.previousElementSibling.getBoundingClientRect().bottom - s.getBoundingClientRect().top + s.scrollTop > s.clientHeight) bar.classList.add('slim'); }
+    if (st.step || st.trail.length && !byWords() || $('scroll').scrollTop) return;
     const hides = e => e.getBoundingClientRect().bottom > bar.getBoundingClientRect().top, last = o.querySelector('.step-card .goalt') || head;
-    for (const c of ['tight', 'snug', 'close']) if (hides(last)) o.classList.add(c);
-    if (hides(head)) bar.classList.add('late');
+    for (const c of ['tight', 'snug', 'close', 'near', 'wrap']) if (hides(last)) { o.classList.add(c); if (c === 'near') goodFirst(o); }
+    bar.classList.remove('dense', 'late'); if (hides(head) && bar.matches('.shots')) bar.classList.add('dense'); if (hides(head)) bar.classList.add('late');
   }
   // A quote has its questions in the page, not in a bar: in a short window it is set smaller, so that they and all their answers are in sight before anything is scrolled.
   function fitQuote() {
