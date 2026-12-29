@@ -21893,6 +21893,14 @@
   "bosch800/dwcode": "steps",
   "bosch800/dwother": "none",
   "bosch800/dwnormal": "common",
+  "wdf520/dwwater": "model",
+  "wdf520/dwclean": "steps",
+  "wdf520/dwdry": "steps",
+  "wdf520/dwleak": "steps",
+  "wdf520/dwstart": "steps",
+  "wdf520/dwcode": "steps",
+  "wdf520/dwother": "none",
+  "wdf520/dwnormal": "none",
   "wdt750/dwwater": "model",
   "wdt750/dwclean": "steps",
   "wdt750/dwdry": "steps",
@@ -22383,6 +22391,20 @@
   "sam90/wacode": "steps",
   "sam90/warecall": "none",
   "sam90/waring": "none",
+  "sam65/wadoor": "model",
+  "sam65/wastart": "model",
+  "sam65/waleak": "mixed",
+  "sam65/wafill": "mixed",
+  "sam65/waover": "common",
+  "sam65/wasupply": "common",
+  "sam65/wadrain": "mixed",
+  "sam65/wasmell": "model",
+  "sam65/wapipe": "common",
+  "sam65/washake": "model",
+  "sam65/waother": "common",
+  "sam65/wacode": "steps",
+  "sam65/warecall": "none",
+  "sam65/waring": "none",
   "sam61/wadoor": "model",
   "sam61/wastart": "model",
   "sam61/waleak": "mixed",
@@ -60147,6 +60169,12 @@
    "general": 1,
    "withPage": 14
   },
+  "wdf520/dwwater": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 3
+  },
   "wdt750/dwwater": {
    "questions": 4,
    "reasons": 6,
@@ -60982,6 +61010,48 @@
    "withPage": 0
   },
   "sam90/washake": {
+   "questions": 12,
+   "reasons": 12,
+   "general": 0,
+   "withPage": 0
+  },
+  "sam65/wadoor": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "sam65/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "sam65/waleak": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 0
+  },
+  "sam65/wafill": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 0
+  },
+  "sam65/wadrain": {
+   "questions": 8,
+   "reasons": 10,
+   "general": 2,
+   "withPage": 0
+  },
+  "sam65/wasmell": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 0,
+   "withPage": 0
+  },
+  "sam65/washake": {
    "questions": 12,
    "reasons": 12,
    "general": 0,
@@ -64660,6 +64730,7 @@
   "bosch100": {},
   "bosch500": {},
   "bosch800": {},
+  "wdf520": {},
   "wdt750": {},
   "kdtm404": {},
   "gdt645": {},
@@ -64710,6 +64781,7 @@
   "lg7150": {},
   "samfront": {},
   "sam90": {},
+  "sam65": {},
   "sam61": {},
   "sam42": {},
   "sam74": {},
