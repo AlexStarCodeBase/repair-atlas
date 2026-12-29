@@ -76,6 +76,16 @@
     droften: () => r(24, 18, 72, 66, 5) + r(24, 18, 72, 14, 5, 'red') + [0, 1, 2].map(i => [0, 1, 2, 3].map(j => c(36 + j * 16, 46 + i * 13, 3, j === 2 && i === 1 ? 'act' : 'mid')).join('')).join('') + arrow(108, 52, 126, 52) + metal('M140 60H200') + p('M206 40v40M214 46v28', 'thick') + yes(170, 28),
     droutdoor: () => p('M10 46L60 10L110 46V98H10z') + front(24, 44, '', .56) + metal('M66 82H124') + arrow(126, 82, 156, 82) + yes(186, 60),
     drtest: () => front(8, 14, heat, .8) + metal('M70 80H112') + hood(120, 6, 2) + yes(212, 26),
+    drreplug: () => wall(10, 26) + g(70, 34, plug(0, 0)) + arrow(108, 26, 142, 26) + clock(176, 38, '5 min') + arrow(214, 74, 188, 74),
+    drrinse: () => screen(6, 22, 1) + arrow(36, 20, 36, 4) + arrow(72, 46, 88, 46) + p('M104 8h24v10', 'thick') + drop(128, 28) + drop(124, 40, .8) + drop(133, 42, .8) + screen(98, 50, 0, .85) + clock(188, 40, '') + yes(222, 60),
+    drcond: () => front(6, 6, r(44, 74, 26, 12, 2, 'act')) + arrow(88, 82, 108, 82) + r(114, 30, 62, 40, 3, 'mid') + p('M122 34v32M130 34v32M138 34v32M146 34v32M154 34v32M162 34v32M170 34v32', 'th') + p('M196 8h20v12', 'thick') + drop(216, 32) + drop(210, 44, .8) + drop(221, 46, .8),
+    drfins: () => front(6, 6, r(44, 74, 26, 12, 2, 'act')) + arrow(88, 82, 108, 82) + r(114, 30, 62, 40, 3, 'mid') + p('M122 34v32M130 34v32M138 34v32M146 34v32M154 34v32M162 34v32M170 34v32', 'th') + p('M222 10V40L190 52', 'cable') + p('M176 46l14 0 0 14-14 0z', 'act'),
+    drtank: () => front(6, 8, r(5, 5, 30, 12, 2, 'act')) + arrow(56, 4, 92, 4) + g(108, 14, r(0, 0, 54, 26, 4, 'mid') + r(4, 10, 46, 13, 2, 'water')) + arrow(134, 46, 134, 66) + p('M112 74q22-8 44 0v12h-44z', 'water') + metal('M184 90V60Q184 40 200 40T216 60V96') + yes(230, 30),
+    drhoseturn: () => metal('M10 40H50L58 60L66 36L74 60H100') + bad(60, 18) + arrow(108, 50, 126, 50) + metal('M134 50H214') + drop(224, 64) + yes(176, 26),
+    drair: () => r(8, 12, 100, 86, 2) + front(18, 34, '', .62) + arrow(104, 74, 70, 74) + p('M108 30v44', 'thick') + arrow(112, 40, 140, 40) + g(172, 30, c(0, 34, 8, 'red') + r(-4, -20, 8, 50, 4) + p('M0 30V4', 'redl')) + p('M182 14h8M182 34h8M182 54h8', 'th') + yes(214, 40),
+    drmop: () => front(8, 2, '', .8) + p('M6 92q16-8 34-3t34 3q-12 9-34 7t-34-7z', 'water') + cloth(80, 66) + breaker(140, 26, 0) + arrow(176, 34, 176, 64) + bad(208, 46),
+    drmove: z => front(10, 8) + arrow(96, 50, 118, 50) + clock(150, 40, (/(\d) 小时/.exec(z) || [0, '1'])[1] + ' h') + arrow(180, 50, 194, 50) + front(196, 26, socks, .5),
+    drpillow: () => p('M20 30q40-12 80 0 10 24 0 48-40 12-80 0-10-24 0-48z', 'act') + p('M116 60q-6-8 0-16t0-16M130 60q-6-8 0-16t0-16', 'th') + yes(180, 50),
     drnovent: () => back(8, 6, '') + metal('M46 84H92') + yes(100, 20) + p('M118 10v88', 'th') + g(140, 6, r(0, 0, 76, 90, 5) + r(8, 8, 60, 62, 3, 'mid')) + bad(226, 20),
     drheatpump: () => front(14, 8, socks) + r(112, 14, 60, 22, 4, 'mid') + p('M118 24q8-6 16 0t16 0 16 0v8h-48z', 'water') + p('M96 84q30 8 40-8', 'thick') + drop(142, 90) + clock(204, 44, ''),
     drtower: () => r(40, 2, 56, 50, 4) + c(68, 30, 15, 'dark') + r(40, 54, 56, 50, 4) + c(68, 82, 15, 'dark') + breaker(130, 34, 1) + metal('M176 50H224'),
@@ -90,8 +100,12 @@
   Object.assign(P.N, N); for (const k in N) D['pair-' + k] = N[k];
   P.ONE['drheat/drcycle'] = { warm: 'drWarm', damp: 'drDamp', cold: 'drCold' }; P.ONE['drheat/drfuel'] = { elec: 'drElec', gas: 'drGasIn' }; P.ONE['drslow/drfeel'] = { warm: 'drFeelWarm', cold: 'drFeelCold' }; P.ONE['drslow/drhood'] = { strong: 'drStrong', weak: 'drWeak', unsure: 'drNoHood' };
 
-  const STILL = /^(还是|还在|还不|味道还在|风还是|别的代码|又出现)[^，。]*[：，]?.*联系/;
+  const STILL = /^(还是|还在|还不|清完还是|味道还在|风还是|别的代码|又出现)[^，。]*[：，]?.*联系/;
+  const NOV = { drheat: [[/^关机，拔/, 'drreplug'], [/^(取出门口|拿出毛絮滤网，打开)/, 'drrinse']], drslow: [[/^(取出门口|拿出毛絮滤网，打开)/, 'drrinse'], [/^冷凝款/, 'drcond'], [/散热片/, 'drfins'], [/^看水排/, 'drtank'], [/进风口/, 'drair']], drstart: [[/放着 \d 小时/, 'drmove'], [/^Finish in|^先选好/, 'drtimed']],
+    drshort: [[/^水盒/, 'drtank'], [/^看滤网/, 'drrinse'], [/^还有一点|^放得太少|^Wrinkle/, 'drtimed']], drsmell: [[/深度保养/, 'drcond'], [/洗衣液/, 'drwash'], [/枕头/, 'drpillow']] };
   const BY = {
+    drwater: [[/^先擦干/, 'drmop'], [/排水管/, 'drhoseturn'], [/^冷凝款/, 'drcond'], [/平不平/, 'drlevel'], [/门开一下/, 'drdoor'], [/./, 'drtank']],
+    drcare: [[/^每烘一篮/, 'drlint'], [/^(取出门口|拿出毛絮滤网，打开)/, 'drrinse'], [/^冷凝款/, 'drcond'], [/散热片/, 'drfins'], [/感应条/, 'drsensor'], [/./, 'drair']],
     drheat: [[/^用电的/, 'drbreaker'], [/^用燃气的/, 'drgas'], [/^清干净/, 'drflow'], [/用电加热|用电还是/, 'drfuel'], [/./, 'drcycle']],
     drslow: [[/^取出毛絮/, 'drlint'], [/到屋外/, 'drhood'], [/^拔掉插头，看机器后面/, 'drduct'], [/感应条(?!，它)/, 'drsensor'], [/水平尺/, 'drlevel'], [/滚筒装|只烘一桶|别塞满/, 'drload'], [/./, 'drfeel']],
     drstart: [[/^看插头/, 'drpower'], [/又跳/, 'drtrips'], [/^按住 Start/, 'drstartbtn'], [/^把手和面板/, 'drtouch'], [/筒里的灯/, 'drlamp'], [/童锁|锁住|Controls Locked/, 'drlock'], [/^不亮/, 'drpower'], [/合上，按 Power|把断路器合上/, 'drbreaker'], [/^停过电/, 'drreset'], [/^屏幕上是 (dE|dC)/, 'drdoor'], [/^(屏幕上是|新装的)/, 'drscreen'], [/筒却不转/, 'drspin'], [/太热/, 'drcool'], [/旋钮停在/, 'drtimed'], [/延长线/, 'drunplug'], [/./, 'drdoor']],
@@ -102,7 +116,7 @@
     drvent: [[/^拔掉插头/, 'drunplug'], [/^拆下机器/, 'drsweep'], [/^到屋外/, 'drouts'], [/^管子要用/, 'drmetal'], [/^每/, 'droften'], [/^必须/, 'droutdoor'], [/^都接好/, 'drtest'], [/./, 'drlong']],
     drother: [[/^看机器后面/, 'drnovent'], [/^没有这根/, 'drheatpump'], [/一座塔/, 'drtower'], [/2023/, 'drrecall'], [/./, 'drplate']]
   };
-  const pick = X.pick; X.pick = (zh, id, cat) => cat === 'dryer' ? STILL.test(zh) ? 'drcall' : ((BY[id] || []).find(q => q[0].test(zh)) || [])[1] || '' : pick(zh, id, cat);
+  const pick = X.pick; X.pick = (zh, id, cat) => cat === 'dryer' ? STILL.test(zh) ? 'drcall' : ([...(NOV[id] || []), ...(BY[id] || [])].find(q => q[0].test(zh)) || [])[1] || '' : pick(zh, id, cat);
 
   const pan = s => r(12, 30, 100, 36, 5, 'dark') + r(22, 38, 80, 20, 3, 'glass') + s, ring = k => p('M100 34q8 14 0 28M108 28q12 20 0 40', k);
   L.LOOKS.dryer = {
@@ -114,15 +128,19 @@
     drsmell: [front(18, 6, socks) + p('M100 60q-6-8 0-16t0-16M110 60q-6-8 0-16t0-16', 'redl'), front(18, 6, socks) + yes(104, 18), '只有干净衣服的味道', 'Only the smell of clean clothes'],
     drcode: [pan(t(40, 54, 'd90', 16, 'v')) + bad(112, 24), pan(t(40, 54, '0:41', 16, 'v')) + yes(112, 24), '屏幕上只有剩下的时间', 'The display shows only the time that is left'],
     drvent: [hood(40, 8, 1) + bad(100, 18), hood(40, 8, 2) + yes(108, 18), '机器转着，屋外的盖板被风吹开', 'With the dryer running, air pushes the outside flap open'],
+    drwater: [front(18, 2, '', .9) + p('M14 92q16-8 34-3t34 3q-12 9-34 7t-34-7z', 'water') + bad(104, 18), front(18, 2, '', .9) + yes(104, 18), '地上是干的，它能一直烘到完', 'The floor is dry and it runs to the end'],
+    drcare: [screen(26, 24, 1) + bad(104, 18), screen(26, 24, 0) + yes(104, 18), '滤网是干净的，看得见网眼', 'The filter is clean and you can see through the mesh'],
     drother: [front(10, 6, '', .9) + t(90, 60, '?', 26, 'v'), back(10, 6, '', .9) + metal('M44 80H112') + yes(104, 24), '后面有粗管子通到屋外，才照这里做', 'The steps fit only a dryer with a wide duct to the outside']
   };
   L.PART.dryer = {
     lintscreen: ['挡住毛絮的网，在门口下沿或机器顶上。每烘一篮都要清。', 'The screen that catches lint, at the door opening or on top. Clean it after every load.'], ventduct: ['机器后面那根粗管子，把湿热的风送到屋外。', 'The wide duct behind the dryer that takes the warm, moist air outside.'], venthood: ['外墙上的出风口，有一块会自己开关的盖板。', 'The outlet on the outside wall, with a flap that opens and shuts by itself.'],
     drydrum: ['衣服在里面翻的大圆筒。', 'The big round drum the clothes tumble in.'], drybars: ['滚筒里或滤网旁的两条金属，衣服碰到它，它就知道干没干。', 'Two metal strips in the drum or near the lint screen. They feel how damp the clothes are.'], drypanel: ['选程序、开始、锁按键都在这里。错误代码也显示在这里。', 'You choose and start cycles and lock the buttons here. Error codes show here too.'],
-    drydoor: ['门没扣紧，它就不转。型号写在门框里面。', 'It does not turn unless the door is latched. The model number is inside the opening.'], drypower: ['插头和配电箱里的断路器。用电加热的有两个。', 'The plug and the breakers in the home panel. An electric dryer has two.'], gascock: ['用燃气的才有。手柄和管子平行，就是开着。', 'Only a gas dryer has it. It is open when the handle is parallel to the pipe.'], dryfeet: ['四只能转高转低的脚，用来放平。', 'Four legs that turn up or down to level it.']
+    drydoor: ['门没扣紧，它就不转。型号写在门框里面。', 'It does not turn unless the door is latched. The model number is inside the opening.'], drypower: ['插头和配电箱里的断路器。用电加热的有两个。', 'The plug and the breakers in the home panel. An electric dryer has two.'], gascock: ['用燃气的才有。手柄和管子平行，就是开着。', 'Only a gas dryer has it. It is open when the handle is parallel to the pipe.'], dryfeet: ['四只能转高转低的脚，用来放平。', 'Four legs that turn up or down to level it.'],
+    drycond: ['没有排气管的才有。湿气在这里变成水。前面还有一片滤网，毛絮会积在上面。', 'Only in a dryer without a vent. The moisture turns to water here. Lint collects on it and on the filter in front.'], dryhose: ['没有排气管的才有。水流进水盒，要自己倒，或从后面的细管排走。', 'Only in a dryer without a vent. The water goes into a container you empty, or down a thin hose at the back.']
   };
   const small = (d, z = 1, x = 2, y = 2) => g(x, y, d, z);
   L.WORD.push(
+    ['dryer', /冷凝器/, /\bcondenser\b/i, '冷凝器', 'Condenser', '一块带很多薄片的金属，湿气碰到它变成水。', 'A block of thin metal fins where the moisture turns to water.', () => small(r(4, 8, 36, 28, 3, 'mid') + p('M10 10v24M16 10v24M22 10v24M28 10v24M34 10v24', 'th'))],
     ['dryer', /断路器/, /\bbreakers?\b/i, '断路器', 'Circuit breaker', '配电箱里的开关。用电的烘干机占两个，常常连在一起。', 'A switch in the home panel. An electric dryer uses two, often joined together.', () => small(r(8, 6, 14, 32, 3) + r(26, 6, 14, 32, 3) + r(11, 10, 8, 12, 2, 'dark') + r(29, 10, 8, 12, 2, 'dark'))],
     ['dryer', /感应条/, /\bsensor\b/i, '湿度感应条', 'Moisture sensor', '两条露在外面的金属，衣服碰到时量出还有多湿。', 'Two bare metal strips that measure how damp the clothes are when they touch.', () => small(c(22, 22, 19, 'mid') + r(10, 26, 10, 4, 1, 'glass') + r(24, 26, 10, 4, 1, 'glass'))],
     ['dryer', /排气口/, /\bhood\b/i, '屋外的排气口', 'Vent hood', '外墙上的小罩子，烘干机的风从这里出去。', 'The small cover on the outside wall where the air of the dryer leaves.', () => small(hood(4, 2, 0, .5))],

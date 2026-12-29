@@ -6,7 +6,7 @@
   if (!A) return;   // the file before this one did not arrive: the site goes on without this section (dryer-pack.js)
   const { PARTS } = A;
   const SYSTEMS = [
-    { id: 'air', zh: '排风', en: 'Airflow', parts: ['lintscreen', 'ventduct', 'venthood'] }, { id: 'heat', zh: '电和燃气', en: 'Power and gas', parts: ['drypower', 'gascock'] },
+    { id: 'air', zh: '排风', en: 'Airflow', parts: ['lintscreen', 'ventduct', 'venthood', 'drycond', 'dryhose'] }, { id: 'heat', zh: '电和燃气', en: 'Power and gas', parts: ['drypower', 'gascock'] },
     { id: 'drum', zh: '滚筒', en: 'Drum', parts: ['drydrum', 'drybars', 'dryfeet'] }, { id: 'front', zh: '门和按键', en: 'Door and buttons', parts: ['drydoor', 'drypanel'] }
   ];
   // own = the pages of this maker that are about this model or all of its dryers. run = how long the empty dryer runs before the hand goes in. cold = what makes it run without heat on purpose.
@@ -21,13 +21,29 @@
     wh: { ...WPV, own: ['drwheat', 'drwslow'], shop: ['Whirlpool 客服', 'Whirlpool support'] }, mt: { ...WPV, own: ['drmheat', 'drmslow'], shop: ['Maytag 客服', 'Maytag support'] }, am: { ...WPV, own: ['draheat', 'draslow'], shop: ['Amana 客服', 'Amana support'] },
     el: { ...EXV, own: ['dreheat', 'dreslow'], shop: ['Electrolux 客服', 'Electrolux support'] }, fr: { ...EXV, own: ['drfheat', 'drfslow'], shop: ['Frigidaire 客服', 'Frigidaire support'] },
     sq: { run: ['3 分钟', '3 minutes'], cold: ['选了 No Heat，它本来就只吹凉风。', 'On No Heat it blows only cool air by design.'], own: ['drqman', 'drqinst'], shop: ['Speed Queen 的维修点', 'a Speed Queen service provider'] },
+    kn: { ...WPV, own: ['drkman', 'drkman69'], shop: ['Kenmore 客服', 'Kenmore support'] },
+    // dry = it has no vent: the water goes into a container or down a hose, and the checks are others (HEATV, SLOWV).
+    bo: { dry: 1, run: F5, cold: ['选了 Air Fluff，它本来就只吹凉风。热泵款烘的时候只是温的，不烫手，是正常的。', 'On Air Fluff it blows only cool air by design. A heat pump dryer gets warm and never hot, and that is normal.'], own: ['drbwtg', 'drbwqb', 'drbcodes', 'drbdry'], shop: ['Bosch 客服', 'Bosch support'] },
+    mi: { dry: 1, run: F5, cold: ['热泵烘干机烘的时候只是温的，不烫手，是正常的。', 'A heat pump dryer gets warm and never hot, and that is normal.'], own: ['drimtwi', 'drimt1'], shop: ['Miele 客服', 'Miele support'] },
     any: { run: F5, cold: ['选了只吹风的程序（Air Only、Air Fluff、No Heat），它本来就不热。', 'On a cycle that only blows air (Air Only, Air Fluff, No Heat) it stays cool by design.'], own: [], shop: ['厂家客服', 'the maker'] }
   };
-  const KIN = { lg3: 'lg', lg: 'lg', sa45: 'sa', sa47: 'sa', sa: 'sa', ge65: 'ge', gef: 'ge', ge: 'ge', wh: 'wp', mt: 'wp', am: 'wp', el: 'ex', fr: 'ex', sq: 'sq', any: 'any' };
+  const KIN = { lg3: 'lg', lg: 'lg', sa45: 'sa', sa47: 'sa', sa: 'sa', ge65: 'ge', gef: 'ge', ge: 'ge', wh: 'wp', mt: 'wp', am: 'wp', el: 'ex', fr: 'ex', sq: 'sq', kn: 'kn', bo: 'bo', mi: 'mi', any: 'any' };
 
   // --- it turns, but stays cold ---
   const TRY = v => [`选有加热的定时程序，空筒跑 ${v.run[0]}，开门摸摸`, `choose a timed cycle with heat, run it empty for ${v.run[1]}, open the door and feel inside`];
+  // Without a vent there is no gas and no hood: the power is cut for a while, then the filters are washed.
+  const HEATV = (v, k) => {
+    const [tz, te] = TRY(v);
+    return [['转，但是不热', '先确认真的不热，再断电重开，然后清滤网。', 'It turns but does not heat', 'Make sure first that it really stays cold. Then cut the power for a while, and clean the filters after that.', { elec: 1 }], [
+      ['cycle', 'drypanel', 'drcycle', k === 'bo' ? ['dr.cold', 'dr.mild'] : ['dr.mild'], `${tz}：里面温吗？`, v.cold[0], `Now ${te}. Is it warm?`, v.cold[1],
+        { ask: [['warm', '温的，之前选的程序不加热', 'Warm. The cycle before had no heat', 'solved', ['之前选了不加热的程序', 'a cycle without heat']], ['damp', '温的，但衣服总烘不干', 'Warm, but clothes never get dry', 'goto:drslow'], ['cold', '还是凉的', 'Still cold', 'reset'], ['unsure', '不确定', 'Not sure', 'reset']], say: [`${tz}。${v.cold[0]}`, `First ${te}. ${v.cold[1]}`] }],
+      ['reset', 'drypower', 'drreplug', ['dr.reset'], `关机，拔掉插头，等 5 分钟，再插上。${tz}。`, '插头要直接插墙上的插座，不要用延长线。', `Switch it off, pull the plug, wait 5 minutes and plug it in again. Then ${te}.`, 'It has to be plugged straight into the wall outlet, not into an extension cord.'],
+      ['flow', 'lintscreen', 'drrinse', ['dr.rinse'], `${RINSE[k][0]}${tz}。`, '滤网堵了，风过不去，它会热过头，自己停掉加热。', `${RINSE[k][1]} Then ${te}.`, 'With clogged filters the air cannot pass, and the dryer gets too hot and cuts its own heat.']
+    ], [`还是不热：联系 ${v.shop[0]}，把型号、屏幕上的代码、上面每一步的结果告诉他们。不要拆机器的面板。`, `If it is still cold, contact ${v.shop[1]}. Tell them the model number, any code on the display and what each step showed. Do not take off any panel.`]];
+  };
+  const RINSE = { bo: ['拿出毛絮滤网，打开，去掉毛絮，用温水冲干净，完全晾干再装回。', 'Take out the lint filter, open it, remove the lint and rinse it with warm water. Let it dry fully before you put it back.'], mi: ['取出门口的毛絮滤网，再取出下面盖板里的底部滤网。用温水冲干净，完全晾干再装回。', 'Take out the lint filters at the door, then the lower filter behind the flap at the bottom. Rinse them with warm water and let them dry fully before you put them back.'] };
   const HEAT = (v, k) => {
+    if (v.dry) return HEATV(v, k);
     const [tz, te] = TRY(v), kin = KIN[k], LETTER = { lg: ['看型号也行：DLE 开头的用电，DLG 开头的用燃气。', 'The model number tells it too: DLE is electric and DLG is gas.'], sa: ['看型号也行：DVE 开头的用电，DVG 开头的用燃气。', 'The model number tells it too: DVE is electric and DVG is gas.'] }[kin] || ['也可以看门框上的铭牌或说明书。', 'The plate at the door opening or the manual tells it too.'];
     return [['转，但是不热', '先确认真的不热，再分清是用电还是用燃气：用电的看两个断路器，用燃气的看阀门。', 'It turns but does not heat', 'Make sure first that it really stays cold. Then tell electric from gas: an electric one has two breakers to check, a gas one a valve.', { elec: 1 }], [
       ['cycle', 'drypanel', 'drcycle', ['dr.cold'], `${tz}：里面热吗？`, v.cold[0], `Now ${te}. Is it warm?`, v.cold[1],
@@ -46,6 +62,7 @@
     sa: ['找到滚筒里两条弯的金属感应条。用软布蘸一滴洗洁精和水擦干净，再擦干。', '上面有一层膜，它就看不准衣服干了没有。', 'Find the two curved metal sensor bars in the drum. Wipe them with a soft cloth, water and a drop of dish soap, then dry them.', 'A film on them keeps the dryer from telling whether clothes are dry.'],
     ex: ['拔掉插头，找到滚筒前面的金属感应条。用温肥皂水擦干净，再擦干，插回去。', '烘干纸会在上面留一层蜡，它就看不准衣服干了没有。', 'Pull the plug and find the metal sensor bars at the front of the drum. Wash them with warm soapy water, dry them and plug it in again.', 'Dryer sheets leave wax on them, and then the dryer cannot tell whether clothes are dry.']
   };
+  SENSOR.kn = SENSOR.lg; SENSOR.bo = ['找到滚筒里的金属感应条。冷凝款用布蘸白醋擦，热泵款用湿海绵擦，再擦干。', '上面有一层膜，它就看不准衣服干了没有。', 'Find the metal sensor strips in the drum. On a condensation dryer wipe them with white vinegar on a cloth, on a heat pump dryer with a damp sponge. Then dry them.', 'A film on them keeps the dryer from telling whether clothes are dry.'];
   const LEVEL = ['把水平尺放在机器顶上，转底脚调平，左右、前后都要平，四只脚都着地。', '机器歪着，衣服碰不到感应条，它就看不准干了没有。', 'Put a level on top and turn the legs until the dryer is level from side to side and front to back, with all four legs on the floor.', 'In a tilted dryer clothes miss the sensor, so it cannot tell whether they are dry.'];
   const LOADS = {
     lg: ['一次只烘一桶洗好的衣服，别塞满，抖散。选 Normal，把 Energy Saver 关掉，再烘一篮。', '厚的和薄的分开烘。Energy Saver 省电，但时间更长。', 'Dry one washer load at a time without packing it in, and shake it out. Choose Normal, turn Energy Saver off and dry another load.', 'Dry thick and thin things apart. Energy Saver uses less power but takes longer.'],
@@ -56,7 +73,25 @@
     sq: ['别塞满，抖散，厚的和薄的分开。把 Dryness 调高一档，再烘一篮。', '也别只放一两件：太少了翻不起来，干得不匀。', 'Do not pack it in, shake the clothes out and keep thick and thin things apart. Set Dryness one step higher and dry another load.', 'Do not dry just one or two things either. They do not tumble well and dry unevenly.'],
     any: ['滚筒装一半到四分之三，抖散，厚的和薄的分开。关掉节能，干度调高一档，再烘一篮。', '节能的选项会烘得更久。', 'Fill the drum half to three quarters, shake the clothes out and keep thick and thin things apart. Turn the eco option off, set the dryness one step higher and dry another load.', 'Eco options take longer.']
   };
+  LOADS.kn = LOADS.any;
+  const COND = {
+    bo: ['冷凝款（WTG）：选 Air Fluff 吹凉，拔掉插头，取出冷凝器，只用温水冲干净，完全干了再装回，插上。热泵款（WQB）：不用拆，照屏幕跑一次 basic appliance care 保养程序。然后再烘一篮。', '冷凝款的冷凝器大约每月清一次。', 'Condensation dryer (WTG): cool it down on Air Fluff, pull the plug, take out the condenser and rinse it with warm water only. Put it back when it is fully dry and plug the dryer in. Heat pump dryer (WQB): take nothing out and run the basic appliance care program as the display tells you. Then dry another load.', 'Clean the condenser of a condensation dryer about once a month.'],
+    mi: ['拔掉插头，打开下面的盖板，看底部滤网后面的散热片。有毛絮，就用吸尘器的软刷轻轻吸掉。插回去，再烘一篮。', '动作要轻，不要压弯散热片。', 'Pull the plug, open the flap at the bottom and look at the fins behind the lower filter. If there is lint on them, vacuum it off gently with a soft brush nozzle. Plug it in again and dry another load.', 'Be gentle and do not bend the fins.']
+  }, WATER = ['看水排不排得走：有水盒的，倒掉，再推到底。接了排水管的，把折弯的地方理直。再烘一篮。', '水排不走，它会停下来，或越烘越慢。', 'See whether the water gets away. Empty the water container, if it has one, and push it all the way in. Straighten a drain hose where it is kinked. Then dry another load.', 'When the water cannot get away, the dryer stops or gets slower.'];
+  const AIRIN = { bo: ['房间要在 59 到 86°F 之间，机器前面的进风口不要挡住。开门或开窗通风，再烘一篮。', '它吸的是屋里的空气。房间太冷、太热，都会烘得久。', 'The room should be between 59 and 86°F, with nothing in front of the air inlet. Open a door or a window and dry another load.', 'It draws in the air of the room. When that is too cold or too hot, drying takes longer.'], mi: ['机器前面的进风口不要挡住。小房间要开门或开窗通风，再烘一篮。', '它吸的是屋里的空气，太闷太热就烘得久。', 'Keep the air inlet at the front clear. In a small room open a door or a window, and dry another load.', 'It draws in the air of the room. When that is hot and stale, drying takes longer.'] };
+  const SPIN = { bo: ['滚筒别塞满，抖散。洗衣机先用高转速甩一次，干度（Dry Level）调高一档，再烘一篮。', '只有一两件时，用 Time Dry。', 'Do not pack the drum, and shake the clothes out. Spin them at high speed in the washer first, set Dry Level one step higher and dry another load.', 'For just one or two things use Time Dry.'], mi: ['滚筒别塞满，把拧成一团的衣服抖散。洗衣机先用高转速甩一次，再烘一篮。', '最后还有一点潮，就用 Time Dry 再烘一会儿。', 'Do not pack the drum, and shake out clothes that have balled up. Spin them at high speed in the washer first and dry another load.', 'If they are still slightly damp at the end, finish with Time Dry.'] };
+  const SLOWV = (v, k) => {
+    const [tz, te] = TRY(v), end = SENSOR[k], add = (s, z, e) => [s[0].replace(/。$/, '') + z, s[1], s[2] + e, s[3]];
+    return [['烘很久，衣服还是潮的', '先确认是温的，再依次看滤网、装了多少、冷凝器、水和房间。每做一样，都再烘一篮。', 'It runs for ages and clothes stay damp', 'Make sure that it heats. Then look at the filters, the load, the condenser, the water and the room in turn, and dry another load after each.', { elec: 1 }], [
+      ['warm', 'drydrum', 'drfeel', ['dr.mild'], `${tz}：里面温吗？`, '没有排气管的烘干机温度低，一篮要的时间本来就长一些。', `Now ${te}. Is it warm?`, 'A dryer without a vent runs cooler, so a load takes longer by nature.',
+        { ask: [['warm', '温的', 'Warm', 'lint'], ['cold', '凉的', 'Cold', 'goto:drheat'], ['unsure', '不确定', 'Not sure', 'lint']], say: [`${tz}。是凉的，就照“转，但是不热”查。`, `First ${te}. If it is cold, follow the check for a dryer that does not heat.`] }],
+      ['lint', 'lintscreen', 'drrinse', ['dr.rinse'], ...add([RINSE[k][0], '每烘一篮都要清毛絮。没装滤网时不要开机。', RINSE[k][1], 'Remove the lint after every load. Never run the dryer without its filter.'], '，再烘一篮。', ' Then dry another load.')],
+      ['load', 'drydrum', 'drload', ['dr.spin'], ...SPIN[k]], ['cond', 'drycond', 'drcond', ['dr.cond'], ...COND[k]], ['drain', 'dryhose', 'drtank', ['dr.water'], ...WATER], ['room', 'drycond', 'drair', ['dr.room'], ...AIRIN[k]],
+      ...(end ? [['sensor', 'drybars', 'drsensor', ['dr.bars'], ...add(end, '，再烘一篮。', ' Then dry another load.')]] : [])
+    ], [`还是烘不干：联系 ${v.shop[0]}，把型号、屏幕上的代码、每一步的结果告诉他们。`, `If clothes still stay damp, contact ${v.shop[1]}. Tell them the model number, any code on the display and what each step showed.`]];
+  };
   const SLOW = (v, k) => {
+    if (v.dry) return SLOWV(v, k);
     const kin = KIN[k], [tz, te] = TRY(v), end = SENSOR[kin] || (/ge|wp/.test(kin) ? LEVEL : null), last = end ? 'sensor' : 'hand', l = LOADS[kin], code = { lg: ['屏幕上是 d80、d90 或 d95，说的就是风排不出去。', 'd80, d90 or d95 on the display means that the air cannot get out.'], wp: ['屏幕上是 AF 或 F4E3，或 Check Vent 亮着，说的就是风排不出去。', 'AF, F4E3 or a lit Check Vent means that the air cannot get out.'] }[kin] || ['风出不去，湿气就留在筒里。', 'When the air cannot get out, the moisture stays in the drum.'];
     return [['烘很久，衣服还是潮的', '先确认是热的，再依次看毛絮滤网、装了多少、排气管。每做一样，都再烘一篮。', 'It runs for ages and clothes stay damp', 'Make sure that it heats. Then look at the lint screen, the load and the vent in turn, and dry another load after each.', { elec: 1 }], [
       ['warm', 'drydrum', 'drfeel', ['dr.warm'], `${tz}：里面热吗？`, '是热的，机器就在加热，接着看风和衣服。', `Now ${te}. Is it warm?`, 'If it is warm, the heat works, so look at the air and the load next.',
@@ -76,7 +111,7 @@
   const list = (zt, zw, et, ew, steps, flags) => J([zt, zw, steps.map(x => x[0])], [et, ew, steps.map(x => x[1])], flags);
 
   const SZ = '烘干机不启动', SE = 'The dryer will not start', TRIPS = ['断路器合上又跳，就不要再合，请电工来查。不要换更大的保险丝。', 'If a breaker trips again, leave it off and call an electrician. Do not fit a bigger fuse.'];
-  const BOTH = ['看插头插紧没有，再看配电箱：用电的有两个断路器，用燃气的有一个。关掉再合上。', 'See whether the plug is all the way in, then look at the home panel. An electric dryer has two breakers and a gas dryer one. Switch them off and on.'], BZ = '还是不启动', BE = 'Still will not start';
+  const BOTH = ['看插头插紧没有，再看配电箱：用电的有两个断路器，用燃气的有一个。关掉再合上。', 'See whether the plug is all the way in, then look at the home panel. An electric dryer has two breakers and a gas dryer one. Switch them off and on.'], BZ = '还是不启动', BE = 'Still will not start', ONE = ['看插头插紧没有，再到配电箱把它的断路器关掉，合上。', 'See whether the plug is all the way in, then switch its breaker at the home panel off and on.'];
   const start = {
     wp: v => list(SZ, '先按久一点，再看断路器、门和按键锁。', SE, 'Hold the button longer first, then check the breakers, the door and the control lock.', [
       ['按住 Start 2 到 5 秒。轻轻一点，电机不会转。', 'Hold Start for 2 to 5 seconds. A quick tap does not start the motor.'],
@@ -112,6 +147,16 @@
       ['按键没反应，是锁住了。按住 Signal 键 3 秒。', 'If the buttons do nothing, they are locked. Hold Signal for 3 seconds.'],
       ['转着转着停了：电机太热。等 10 分钟再按 Start。', 'If it stopped while running, the motor got too hot. Wait 10 minutes and press Start again.'],
       ['屏幕上是 Er 或 ro：按一下 Start/Pause。又出现，就停用，找人修。', 'If the display shows Er or ro, press Start/Pause. If it comes back, stop using it and have it repaired.'], still(v, BZ, BE)]),
+    kn: v => list(SZ, '先按久一点，再看断路器、门和按键锁。', SE, 'Hold the button longer first, then check the breakers, the door and the control lock.', [
+      ['按住 Start，等滚筒转起来再松手。', 'Hold Start until the drum turns, then let go.'], BOTH, TRIPS, ['把门关紧，看有没有衣服夹着。', 'Shut the door firmly and see whether clothes are caught in it.'],
+      ['屏幕上是 CL，是童锁。按住 Less Time 键 3 秒。', 'If the display shows CL, the control lock is on. Hold Less Time for 3 seconds.'], ['屏幕上是 LE：启动的时候门没关好。关紧，再按 Start。', 'If the display shows LE, the door was open at the start. Shut it firmly and press Start again.'], still(v, BZ, BE)]),
+    bo: v => list(SZ, '先看插头和门，再看童锁和定时。', SE, 'Check the plug and the door first, then the child lock and the timer.', [
+      ONE, TRIPS, ['把门推到咔一声。看有没有衣服夹着。', 'Push the door until it clicks. See whether clothes are caught in it.'], ['先选好程序，再按 Start/Pause。', 'Choose a program first, then press Start/Pause.'],
+      ['按键没反应，是童锁。有一个键写着 3 Sec. 的，按住它 3 秒。没有的，同时按住 Time Dry 和 Finish in 3 秒。', 'If the buttons do nothing, the child lock is on. If one button says 3 Sec., hold it for 3 seconds. If none does, hold Time Dry and Finish in together for 3 seconds.'],
+      ['Finish in 设了时间，它会等到那时才开始。不要等，就取消它。', 'With a time set under Finish in, it waits before it starts. Cancel that if you do not want to wait.'], ['热泵款刚搬过来的：先放着 2 小时，再开机。', 'A heat pump dryer that was just moved has to stand for 2 hours before you switch it on.'], still(v, BZ, BE)]),
+    mi: v => list(SZ, '先看插头和门，再看屏幕。', SE, 'Check the plug and the door first, then the display.', [
+      ONE, TRIPS, ['把门关紧，看有没有衣服夹着。', 'Shut the door firmly and see whether clothes are caught in it.'], ['屏幕上是 000：它在问密码，出厂的密码是 250。自己改过又忘了，找 Miele 客服。', 'If the display shows 000, it asks for a PIN, which is 250 from the factory. If you changed it and forgot it, contact Miele service.'],
+      ['刚装好或刚搬过来的：先放着 1 小时，再开机。', 'A dryer that was just installed or moved has to stand for 1 hour before you switch it on.'], ['不要用接线板或延长线，插到墙上的插座里。', 'Do not use a power strip or an extension cord. Plug it into the wall outlet.'], still(v, BZ, BE)]),
     any: v => list(SZ, '先看插头和断路器，再看门和按键锁。', SE, 'Check the plug and the breakers first, then the door and the control lock.', [
       BOTH, TRIPS, ['按住 Start 2 到 5 秒。轻轻一点，有的机器不会转。', 'Hold Start for 2 to 5 seconds. A quick tap does not start some dryers.'],
       ['把门推紧，看有没有衣服夹着，毛絮滤网推到底没有。', 'Push the door shut. See whether clothes are caught and whether the lint screen is pushed in.'],
@@ -145,6 +190,14 @@
       AS('只有一两条小毛巾，别用自动程序，改用 Time Dry。', 'For just one or two small towels do not use an automatic cycle. Use Time Dry.'),
       AS('太少翻不起来，加几条大毛巾一起烘。', 'Too few things do not tumble. Add a few large towels.'),
       AS('选了 No Heat 的自动程序很快就结束。要吹凉风，用 Time Dry。', 'An automatic cycle on No Heat ends very soon. To tumble without heat use Time Dry.'), VENTED, still(v, ...TB)]),
+    kn: v => list(TZ, '先看放了几件，再擦感应条。', TE, 'Look at how much is in it first, then wipe the sensor.', [FEW, bars('kn'), LV,
+      AS('Wrinkle Guard 亮着时，它是烘完以后不加热地翻，最长 40 分钟，不是没烘完。', 'While Wrinkle Guard is lit it tumbles without heat after the end, for up to 40 minutes. The load is finished.'), VENTED, still(v, ...TB)]),
+    bo: v => list(TZ, '先看放了几件，再看干度和感应条。', TE, 'Look at the load first, then at the dryness setting and the sensor.', [
+      AS('放得太少，它以为干了。改用 Time Dry。', 'With too little in it, it thinks the load is dry. Use Time Dry.'), AS('把干度（Dry Level）调高一档。', 'Set Dry Level one step higher.'), bars('bo'),
+      AS('水盒满了，它也会停。倒掉，推到底，再按 Start/Pause。', 'It also stops when the water container is full. Empty it, push it all the way in and press Start/Pause.'), still(v, ...TB)]),
+    mi: v => list(TZ, '先用定时的程序补烘，再看水盒和滤网。', TE, 'Finish with a timed program first, then look at the container and the filters.', [
+      AS('还有一点潮，就用 Time Dry 再烘一会儿。', 'If they are slightly damp, dry them a little longer with Time Dry.'), AS('水盒满了，它会停。倒掉，推到底，再开。', 'It stops when the water container is full. Empty it, push it all the way in and start again.'),
+      AS('看滤网有没有堵。门口的和下面的都用温水冲干净，完全晾干再装回。', 'See whether the filters are clogged. Rinse those at the door and the lower one with warm water, and let them dry fully before you put them back.'), still(v, ...TB)]),
     any: v => list(TZ, '先看放了几件，再看干度和感应条。', TE, 'Look at the load first, then at the dryness setting and the sensor.', [FEW,
       AS('把干度调高一档，再烘一次。', 'Set the dryness one step higher and run it again.'),
       AS('找到滚筒前面或滤网旁边的两条金属感应条，用湿布擦干净，再擦干。', 'Find the two metal sensor bars at the front of the drum or near the lint screen. Wipe them with a damp cloth and dry them.'), LV, VENTED, still(v, ...TB)])
@@ -154,6 +207,7 @@
   const COINS = ['停下来，沿着滚筒前后两圈的缝看，拿掉硬币、别针、螺丝。', 'Stop it and look along the seam at the front and back of the drum. Remove coins, pins or screws.'], FLAT = ['放了一阵没用，刚开始几分钟咚咚响是正常的。滚轮压扁了，转热就圆回来。', 'After a while without use, thumping in the first few minutes is normal. The rollers went flat and round out as they warm up.'];
   const EVEN = ['看机器平不平，四只脚都要着地。歪了就转底脚调平。', 'See whether it stands level with all four legs on the floor. If not, turn the legs until it does.'], VALVE = ['用燃气的，烘的时候一下一下咔哒响，是燃气阀在开关，正常。', 'A gas dryer clicks now and then while it runs. That is the gas valve opening and closing, and it is normal.'];
   const TOP = ['拿开机器顶上、旁边靠着的东西。有底座抽屉的，看抽屉里有没有东西在晃。', 'Move things that lie on top or lean against it. With a pedestal, see whether something rattles in its drawer.'], BALL = ['大件拧成一团也会咚咚响。停下来抖散，再接着烘。', 'Large things that ball up thump too. Stop it, shake them out and go on.'];
+  const PUMP = ['嗡嗡声、抽水声：是压缩机和水泵在工作，正常。', 'Humming and pumping come from the compressor and the water pump. That is normal.'], EMPTY = ['停下来，拿掉筒里和衣袋里的硬币、扣子。', 'Stop it and remove coins and buttons from the drum and the pockets.'];
   const noise = {
     wp: v => list(NZ, '先分清是正常的声音，还是有东西卡着。', NE, 'First tell a normal sound from something that is stuck.', [VALVE, FLAT, COINS, BALL, ['咔啦响：衣袋掏空，拉链和扣子扣好，里外翻过来。', 'For rattling, empty the pockets, close zippers and buckles and turn things inside out.'], TOP, EVEN, still(v, ...NB)]),
     lg: v => list(NZ, '先掏空衣袋，再听是什么声音。', NE, 'Empty the pockets first, then listen to what kind of sound it is.', [
@@ -176,6 +230,8 @@
     sq: v => list(NZ, '先分清哪些声音是正常的。', NE, 'First know which sounds are normal.', [
       ['滚筒的接缝碰到滚轮，会有节奏地咚咚响，正常。计时器的滴答声、排气的呼呼声也正常。', 'The seam of the drum thumps evenly as it passes a roller. That is normal, and so are a ticking timer and the rush of air.'],
       ['停下来，拿掉筒里的钉子、硬币、发夹、塑料小玩具。', 'Stop it and remove nails, coins, hairpins or small plastic toys from the drum.'], EVEN, still(v, ...NB)]),
+    kn: v => list(NZ, '先分清是正常的声音，还是有东西卡着。', NE, 'First tell a normal sound from something that is stuck.', [VALVE, FLAT, COINS, BALL, EVEN, still(v, ...NB)]),
+    bo: v => list(NZ, '嗡嗡声和抽水声是正常的。', NE, 'Humming and pumping are normal.', [PUMP, EMPTY, EVEN, still(v, ...NB)]), mi: v => list(NZ, '嗡嗡声是正常的。', NE, 'Humming is normal.', [PUMP, EMPTY, EVEN, still(v, ...NB)]),
     any: v => list(NZ, '先分清是正常的声音，还是有东西卡着。', NE, 'First tell a normal sound from something that is stuck.', [VALVE, FLAT, COINS, BALL, TOP, EVEN, ['一直尖叫、像金属在磨：别再用，要修。', 'If it keeps squealing or grinds like metal, stop using it. It needs a repair.'], still(v, ...NB)])
   };
 
@@ -184,6 +240,7 @@
   const NEWONE = n => [`新机器头几次有点焦味或油味，是正常的。空筒开着跑大约 ${n} 分钟，把窗打开。`, `A new dryer smells slightly burnt or oily at first. That is normal. Run it empty for about ${n} minutes with a window open.`];
   const ROOM = ['它吸的是屋里的空气。旁边刚刷过漆或有油烟，先开窗散味，再把衣服重洗重烘。', 'It draws in the air of the room. If something was just painted or fried nearby, air the room first, then wash and dry the clothes again.'], MUSTY = ['发霉的味道是衣服湿着放太久。重洗一次，洗完马上拿出来烘。', 'A musty smell comes from clothes that sat wet for too long. Wash them again and dry them right away.'];
   const DRUM = ['擦滚筒：用布蘸温水和洗衣粉调的糊擦，再用湿布擦净，烘几条旧毛巾把它烘干。', 'To clean the drum, rub it with a paste of laundry powder and warm water on a cloth, wipe it with a damp cloth and tumble some old towels to dry it.'], OB = ['味道还在', 'The smell stays'];
+  const GASV = ['闻到燃气味：这种烘干机不用燃气，是家里别处漏了。别开关任何电器，叫大家都出去，到外面给燃气公司或 911 打电话。', 'If you smell gas, it leaks somewhere else in the home, because this dryer uses none. Do not switch anything on or off. Get everyone out and call the gas company or 911 from outside.'];
   const smell = {
     wp: (v, k) => list(OZ, '先排除燃气味和烧焦味，再找普通的味道。', OE, 'Rule out gas and burning first, then look for ordinary smells.', [GASSY, SCORCH, ...(k === 'wh' ? [] : [NEWONE(15)]), ROOM, ...(k === 'wh' ? [DRUM] : [MUSTY]), still(v, ...OB)]),
     lg: v => list(OZ, '先排除燃气味和烧焦味。', OE, 'Rule out gas and burning first.', [GASSY, SCORCH,
@@ -200,6 +257,9 @@
     ex: v => list(OZ, '先排除燃气味和烧焦味。', OE, 'Rule out gas and burning first.', [GASSY, SCORCH,
       ['机器外面发烫、有热味：毛絮滤网堵了，或排气管太细、堵着。先清通再用。', 'If the outside gets hot or smells hot, the lint screen is clogged or the vent is blocked or too narrow. Clear it before you use it again.'], ROOM, still(v, ...OB)]),
     sq: v => list(OZ, '先排除燃气味和烧焦味。', OE, 'Rule out gas and burning first.', [GASSY, SCORCH, ROOM, ['烘之前先开窗，把油烟、油漆、清洁剂的味道散掉。', 'Before you dry, open a window and let the smell of frying, paint or cleaners out.'], still(v, ...OB)]),
+    kn: v => list(OZ, '先排除燃气味和烧焦味。', OE, 'Rule out gas and burning first.', [GASSY, SCORCH, ['新的用电的机器，第一次加热有点味道，是正常的。', 'A new electric dryer smells slightly the first time it heats. That is normal.'], ROOM, still(v, ...OB)]),
+    bo: v => list(OZ, '先排除燃气味和烧焦味。', OE, 'Rule out gas and burning first.', [GASV, SCORCH, ['有潮味的热泵款：照屏幕跑一次 intensive care 深度保养程序。', 'A heat pump dryer that smells musty: run the intensive care program as the display tells you.'], MUSTY, still(v, ...OB)]),
+    mi: v => list(OZ, '先排除燃气味和烧焦味。', OE, 'Rule out gas and burning first.', [GASV, SCORCH, ['衣服烘完有味道：洗的时候洗衣液可能放少了。重洗一次，照瓶子上写的量放够。', 'If clothes smell after drying, there may have been too little detergent in the wash. Wash them again with the full amount on the bottle.'], ['羽绒枕头烘热了有自己的味道，正常。', 'Feather pillows have a smell of their own when they get warm. That is normal.'], still(v, ...OB)]),
     any: v => list(OZ, '先排除燃气味和烧焦味，再找普通的味道。', OE, 'Rule out gas and burning first, then look for ordinary smells.', [GASSY, SCORCH, NEWONE(15), ROOM, MUSTY, DRUM, still(v, ...OB)])
   };
 
@@ -248,6 +308,24 @@
       ['Er 或 ro：电机太热，自己停了。按一下 Start/Pause。又出现，就停用，找人修。', 'Er or ro: the motor got too hot and stopped. Press Start/Pause. If it comes back, stop using it and have it repaired.'],
       ['锁的图标：按键锁住了。按住 Signal 键 3 秒。', 'A padlock: the buttons are locked. Hold Signal for 3 seconds.'],
       ['别的字母或数字：关掉断路器 1 分钟，再合上试一次。', 'Any other letters or numbers: switch the breaker off for 1 minute, switch it on and try again.'], NEXT(v)]),
+    kn: v => list(KZ, '这些是 111.6914 和 111.7914 这一批说明书里的代码。别的款可能不同。', KE, 'These are the codes in the manual of the 111.6914 and 111.7914. Others may differ.', [
+      ['LE：启动的时候门没关好。关紧，再按 Start。', 'LE: the door was open at the start. Shut it firmly and press Start again.'], ['CL：是童锁，不是坏了。按住 Less Time 键 3 秒。', 'CL: the control lock is on. It is not a fault. Hold Less Time for 3 seconds.'],
+      ['E1：湿度感应条脏了。擦干净毛絮滤网下面的两条金属。', 'E1: the moisture sensor is dirty. Clean the two metal strips below the lint filter.'], ['E3：排气口的温度不对。清掉排气口和管子里的毛絮。又出现，就要修。', 'E3: the temperature at the air outlet is wrong. Clear lint from the outlet and the duct. If the code comes back, it needs a repair.'],
+      ['E8：电机转不动。拿掉一些衣服，再开。', 'E8: the motor has trouble turning. Take some clothes out and start again.'], ['E6：燃气没点着。看阀门开着没有，别的燃气灶点不点得着。', 'E6: the gas does not light. See whether its valve is open and whether other gas appliances work.'],
+      ['HV：来的电压太高。别再用，请电工来查。', 'HV: the voltage that arrives is too high. Stop using it and call an electrician.'], ['E2：里面的温度感应器出错，要找人修。', 'E2: a temperature sensor inside has a fault and needs a repair.'], NEXT(v)]),
+    bo: v => list(KZ, '先分清哪些能自己处理，哪些要修。', KE, 'First tell the codes you can deal with from the ones that need a repair.', [
+      ['E01 或 E02：毛絮滤网堵了。冲干净，晾干，装回去。还是 E02，就把断路器关掉 30 秒，再合上。', 'E01 or E02: the lint filter is blocked. Rinse it, let it dry and put it back. If E02 stays, switch the breaker off for 30 seconds and on again.'],
+      ['E03：排水管堵了或折弯了。理直，再开。', 'E03: the drain hose is blocked or kinked. Straighten it and start again.'], ['E04：装得太多。拿出一些再开。', 'E04: there is too much in it. Take some out and start again.'],
+      ['E12：太热，风不够。清滤网和冷凝器，进风口不要挡住。', 'E12: it got too hot, with too little air. Clean the filter and the condenser and keep the air inlet clear.'], ['E16：烘的时候门开了。关紧，再按 Start/Pause。', 'E16: the door was opened during the cycle. Shut it firmly and press Start/Pause.'],
+      ['E56：湿度感应条脏了。擦干净，再擦干。', 'E56: the moisture sensor is dirty. Wipe it clean and dry it.'], ['DR：门没关好，或水没排干净，看是哪一款。先关紧门，再看排水管。', 'DR: the door is not shut or the water has not drained, which differs by model. Shut the door firmly first, then look at the drain hose.'],
+      ['CArE 或 CrE：是提醒你跑保养程序，不是故障。', 'CArE or CrE: a reminder to run the care program. It is no fault.'], ['Hot：滚筒还在转，是在放凉，不是故障。等它停。', 'Hot: the drum still turns to cool down. It is no fault, so wait until it stops.'],
+      ['E63：加热出了故障，要修。', 'E63: the heating has a fault and needs a repair.'], ['E06、E08、E09、E24、E25、E28、E36 或 E90：要找人修。', 'E06, E08, E09, E24, E25, E28, E36 or E90: it needs a repair.'],
+      ['想清掉代码：拔掉插头至少 5 分钟，再插上。', 'To clear a code, pull the plug for at least 5 minutes and plug it in again.'], NEXT(v)]),
+    mi: v => list(KZ, 'Miele 用字写出来，只有真正的故障才带 F 和数字。', KE, 'Miele spells its messages out. Only real faults come with an F and a number.', [
+      ['Clean the lint filter and the plinth filter：门口的滤网和下面的底部滤网都要用温水冲，完全晾干。', 'Clean the lint filter and the plinth filter: rinse the filters at the door and the lower one with warm water, and let them dry fully.'],
+      ['Empty container：倒掉水盒，推到底，再开一下门、关上。接了排水管的，看管子有没有折弯。', 'Empty container: empty the water container and push it all the way in, then open and shut the door once. With a drain hose, see whether it is kinked.'],
+      ['Blockage detected：衣服拧成一团了。抖散，再开。', 'Blockage detected: the clothes have balled up. Shake them out and start again.'], ['Cooling down：快结束了，在放凉，不是故障。', 'Cooling down: it is nearly finished and cools the load. It is no fault.'],
+      ['Service Fault 加 F 和数字：关机，再开。又出现，抄下来，找人修。', 'Service Fault with an F and a number: switch it off and on. If it comes back, write it down and have it repaired.'], ['000：它在问密码，出厂的密码是 250。', '000: it asks for a PIN, which is 250 from the factory.'], NEXT(v)]),
     any: () => list(KZ, '同一个代码，各家的意思不一样。', KE, 'The same code means different things on different makes.', [
       ['在上面选你的品牌和型号，再查这个代码。', 'Choose your brand and model above, then look the code up.'],
       ['没有你的型号，就看说明书里的代码表。', 'If yours is not there, look at the list of codes in its manual.'],
@@ -267,30 +345,45 @@
     ge65: LONG('半硬的金属管最长 8 英尺。更长的一段用硬管。不要加增压风机。', 'Semi-rigid metal duct may be 8 feet at most. Use rigid duct for anything longer. Do not add a booster fan.'), gef: LONG('半硬的金属管最长 8 英尺。更长的一段用硬管。不要加增压风机。', 'Semi-rigid metal duct may be 8 feet at most. Use rigid duct for anything longer. Do not add a booster fan.'), ge: LONG('半硬的金属管最长 8 英尺。更长的一段用硬管。不要加增压风机。', 'Semi-rigid metal duct may be 8 feet at most. Use rigid duct for anything longer. Do not add a booster fan.'),
     wh: LONG('整段最好短于 35 英尺，一个弯头也要算进去。软的金属管最长 7¾ 英尺。', 'Keep the whole run under 35 feet, elbows counted in. Flexible metal duct may be 7¾ feet at most.'), mt: LONG('整段最好短于 35 英尺，弯头越少越好。机器离墙至少 4 英寸，管子才不会压扁。', 'Keep the whole run under 35 feet with as few elbows as possible. Leave at least 4 inches to the wall so that the duct is not crushed.'), am: LONG('整段最好短于 35 英尺，弯头越少越好。确切的长度看安装说明。', 'Keep the whole run under 35 feet with as few elbows as possible. The exact length is in the installation guide.'),
     el: LONG('最长 125 英尺，每拐一个弯少 10 英尺，最多 4 个 90 度的弯。', '125 feet at most, 10 feet less for every turn, and no more than 4 elbows of 90 degrees.'), fr: LONG('最多 4 个 90 度的弯。机器前后都不要被东西挡住。', 'No more than 4 elbows of 90 degrees. Keep the front and back of the dryer clear.'),
-    sq: RIGID('', '', [65, 55, 47, 36, 28]), any: LONG('越短越直越好。Whirlpool 建议整段短于 35 英尺，弯头也要算进去。', 'The shorter and straighter, the better. Whirlpool advises less than 35 feet for the whole run, elbows counted in.')
+    sq: RIGID('', '', [65, 55, 47, 36, 28]), kn: LONG('硬金属管最长：不拐弯 65 英尺，拐 1 个弯 55 英尺，再多一个弯少 6 英尺，最多 4 个弯。这是 111.6914 的数字，你的款看它自己的说明书。', 'Longest rigid metal duct: 65 feet without an elbow and 55 feet with 1. Every further elbow takes 6 feet off, and 4 is the limit. These are the figures of the 111.6914, so see the manual of yours.'), any: LONG('越短越直越好。Whirlpool 建议整段短于 35 英尺，弯头也要算进去。', 'The shorter and straighter, the better. Whirlpool advises less than 35 feet for the whole run, elbows counted in.')
   };
-  const OFTEN = { wp: ['每 1 到 2 年清一次整条管子，烘得慢了就提前清。', 'Have the whole vent cleaned every 1 to 2 years, or sooner when drying slows down.'], sa: ['每年清 1 到 2 次。Samsung 建议请专业的人来做。', 'Clean it 1 to 2 times a year. Samsung advises having a professional do it.'], ge: ['每年清一次整条管子。', 'Clean the whole duct once a year.'], sq: ['每年用吸尘器吸一次滤网下面的风道。', 'Vacuum the passage below the lint screen once a year.'] };
+  const OFTEN = { wp: ['每 1 到 2 年清一次整条管子，烘得慢了就提前清。', 'Have the whole vent cleaned every 1 to 2 years, or sooner when drying slows down.'], sa: ['每年清 1 到 2 次。Samsung 建议请专业的人来做。', 'Clean it 1 to 2 times a year. Samsung advises having a professional do it.'], kn: ['每年清一次整条管子，每个月看一眼屋外的排气口。', 'Clean the whole duct once a year and look at the hood outside once a month.'], ge: ['每年清一次整条管子。', 'Clean the whole duct once a year.'], sq: ['每年用吸尘器吸一次滤网下面的风道。', 'Vacuum the passage below the lint screen once a year.'] };
   const venting = k => { const v = V[k], kin = KIN[k]; return list(WZ, '风路通了，烘得快，也安全。', WE, 'With a clear vent it dries fast and safely.', [UNPLUG, SWEEP, OUTS, METAL, VLEN[k], ...(OFTEN[kin] || k === 'any' ? [OFTEN[kin] || OFTEN.wp] : []),
     ['必须通到屋外，不能排在屋里、阁楼里。燃气烘干机排在屋里会一氧化碳中毒。', 'It must lead outdoors, never into the house or attic. A gas dryer vented indoors can cause carbon monoxide poisoning.'], TEST(v), still(v, ...CB).map((s, i) => i ? s.replace(/: contact .*/, ': contact a vent cleaning service.') : s.replace(/：联系.*/, '：联系专门清管道的人。'))]); };
 
+  // Without a vent: where the water goes, and what has to be cleaned instead of a duct.
+  const QZ = '漏水，或水排不走', QE = 'It leaks, or the water does not drain', UNP = ['先擦干地上的水。水碰到了插座，别碰插头，先去配电箱关掉断路器。', 'Wipe up the water first. If water has reached the outlet, do not touch the plug. Switch off its breaker at the home panel first.'], QB = ['还是漏，或还是排不走', 'It still leaks or does not drain'];
+  const tankwater = {
+    bo: v => list(QZ, '先擦干，再看水盒、排水管和机器平不平。', QE, 'Wipe it dry first, then look at the container, the hose and whether it stands level.', [UNP, ['有水盒的：倒掉，推到底。水盒满了，它会停。', 'If it has a water container, empty it and push it all the way in. The dryer stops when it is full.'], ['接了排水管的：看管子接紧没有，有没有折弯或堵住。', 'With a drain hose, see whether it is tight, kinked or blocked.'],
+      ['冷凝款：拔掉插头，看冷凝器推到底没有，它的胶圈上有没有毛絮。擦干净，装紧。', 'On a condensation dryer pull the plug and see whether the condenser is all the way in and whether there is lint on its seal. Wipe the seal and fit the condenser firmly.'], ['看机器平不平，四只脚都要着地。歪了就转底脚调平。', 'See whether it stands level with all four legs on the floor. If not, turn the legs until it does.'], still(v, ...QB)]),
+    mi: v => list(QZ, '先擦干，再看水盒和排水管。', QE, 'Wipe it dry first, then look at the container and the hose.', [UNP, ['每次烘完都倒掉水盒，推到底。', 'Empty the water container after every program and push it all the way in.'], ['倒了还说 Empty container：把门开一下，再关上。', 'If it still says Empty container, open the door once and shut it.'],
+      ['接了排水管的：理直折弯的地方。管子最长 4 米。', 'With a drain hose, straighten it where it is kinked. It may be 4 meters long at most.'], still(v, ...QB)])
+  };
+  const YZ = '没有排气管的，怎么清', YE = 'Cleaning a dryer without a vent', YB = ['清完还是烘得很慢', 'It still dries slowly after that'], EACH = ['每烘一篮，都清一次门口的毛絮滤网。', 'Remove the lint from the filter at the door after every load.'], cut = (x, i) => x[i].replace(/。?(?:插回去，|然后)再烘一篮。$|，再烘一篮。$/, '。').replace(/ (?:Plug it in again and|Then) dry another load\.$/, '').replace(/, and dry another load\.$| and dry another load\.$/, '.');
+  const cleaning = {
+    bo: v => list(YZ, '它没有排气管，毛絮留在滤网和冷凝器上。', YE, 'It has no vent duct, so the lint stays on the filter and the condenser.', [EACH, RINSE.bo, [cut(COND.bo, 0) + COND.bo[1], cut(COND.bo, 2) + ' ' + COND.bo[3]], bars('bo'), [cut(AIRIN.bo, 0), cut(AIRIN.bo, 2)], still(v, ...YB)]),
+    mi: v => list(YZ, '它没有排气管，毛絮留在滤网和散热片上。', YE, 'It has no vent duct, so the lint stays on the filters and the fins.', [EACH, RINSE.mi, [cut(COND.mi, 0) + COND.mi[1], cut(COND.mi, 2) + ' ' + COND.mi[3]], [cut(AIRIN.mi, 0), cut(AIRIN.mi, 2)], still(v, ...YB)])
+  };
+
   // Dryers that work in another way: nothing here fits their vents, because they have none.
-  const OTHER = list('没有排气管的，或洗烘一体的', '这里的步骤是给单独的、有排气管的烘干机写的。', 'A dryer without a vent, or a tower', 'The steps here are for a separate dryer with a vent duct.', [
+  const OTHER = list('没有排气管的，或洗烘一体的', '没有选型号时，这里的步骤是给单独的、有排气管的烘干机写的。', 'A dryer without a vent, or a tower', 'With no model chosen, the steps here are for a separate dryer with a vent duct.', [
     ['看机器后面：有一根大约 4 英寸粗的管子通到屋外，才是这里说的这种。', 'Look behind it. Only a dryer with a duct about 4 inches wide that leads outside is the kind meant here.'],
-    ['没有这根管子，是热泵式或冷凝式。它把水收在盒子里，或从细管排走，温度低，烘得慢一些是正常的。照它自己的说明书清滤网。', 'Without that duct it is a heat pump or condenser dryer. It collects water in a tank or drains it through a thin hose, runs cooler and takes longer by nature. Clean its filters as its own manual shows.'],
+    ['没有这根管子，是热泵式或冷凝式。它把水收在盒子里，或从细管排走，温度低，烘得慢一些是正常的。是 Bosch 或 Miele 的，在上面选它，有专门的步骤。别的牌子照说明书清滤网。', 'Without that duct it is a heat pump or condenser dryer. It collects water in a tank or drains it through a thin hose, runs cooler and takes longer by nature. For a Bosch or a Miele choose it above, where it has steps of its own. For others clean the filters as the manual shows.'],
     ['洗衣机和烘干机连成一座塔的，下面的断路器和排气管一样要看，但按键和代码不同，照它的说明书。', 'On a washer and dryer built as one tower the breakers and the vent matter just as much, but its buttons and codes differ. Follow its manual.'],
     ['Frigidaire 用燃气的洗烘塔在 2023 年有过一次召回，原因是着火的危险。到 CPSC 的网站，拿型号和序列号核对。', 'Frigidaire gas laundry towers were recalled in 2023 because of a fire hazard. Check the model and serial number on the CPSC site.'],
     ['找到型号，写在门框里面，联系厂家时告诉他们。', 'Find the model number inside the door opening and give it to the maker when you contact them.']], { info: [] });
 
-  const each = set => Object.fromEntries(Object.keys(KIN).map(k => [k, set[KIN[k]](V[k], k)]));
-  const JOBS = { drstart: each(start), drshort: each(short), drnoise: each(noise), drsmell: each(smell), drcode: each(codes), drvent: Object.fromEntries(Object.keys(KIN).map(k => [k, venting(k)])), drother: { any: OTHER } };
+  const each = set => Object.fromEntries(Object.keys(KIN).filter(k => set[KIN[k]]).map(k => [k, set[KIN[k]](V[k], k)]));
+  const JOBS = { drstart: each(start), drshort: each(short), drnoise: each(noise), drsmell: each(smell), drcode: each(codes), drwater: each(tankwater), drcare: each(cleaning), drvent: Object.fromEntries(Object.keys(KIN).filter(k => !V[k].dry).map(k => [k, venting(k)])), drother: { any: OTHER } };
   // The pages behind each list, nearest to the model first. A list for any dryer names the makers that say the same.
   const man = { lg3: ['drlman'], sa45: ['drs45'], sa47: ['drs47'], ge65: ['drg65'], gef: ['drgfront'] }, more = (...s) => k => [...(man[k] || []), ...s], FROM = {
-    drstart: { wh: ['drwstart', 'drwcodes'], mt: ['drmstart', 'drmcodes'], am: ['drastart', 'dracodes'], lg: more('drlpower', 'drlcodes'), sa: more('drspower', 'drsspin', 'drscodes'), ge: more('drgstart', 'drglock'), el: ['drestart', 'drestop', 'dreman'], fr: ['drfstart', 'drfman'], sq: ['drqman'], any: ['drwstart', 'drestart', 'drestop', 'drlpower'] },
-    drshort: { wh: ['drwslow', 'drwnoise', 'drwcodes'], mt: ['drmslow', 'drmcodes'], am: ['draslow', 'dranoise', 'dracodes'], lg: more('drlpower', 'drlcodes'), sa: more('drsdry', 'drspower'), ge: more('drgslow'), el: ['dreslow', 'drestop', 'dreman'], fr: ['drfslow', 'drfman'], sq: ['drqman'], any: ['drgslow', 'drsdry', 'draslow'] },
-    drnoise: { wh: ['drwnoise'], mt: ['drmnoise'], am: ['dranoise'], lg: more('drlnoise', 'drlthump', 'drlburn'), sa: more('drsnoise'), ge: more('drgnoise'), el: ['drenoise'], fr: ['drfnoise', 'drfman'], sq: ['drqman'], any: ['drwnoise', 'drsnoise', 'drlthump'] },
-    drsmell: { wh: ['drwsmell', 'drwheat'], mt: ['drmsmell'], am: ['drasmell'], lg: more('drlgas', 'drlburn', 'drlflow'), sa: ['drssmell'], ge: ['drgsmell'], el: ['drfman'], fr: ['drfman'], sq: ['drqman'], any: ['drssmell', 'drmsmell', 'drwsmell'] },
-    drcode: { wh: ['drwcodes', 'drwvent'], mt: ['drmcodes', 'drmvent'], am: ['dracodes'], lg: more('drlcodes'), sa: more('drscodes'), ge: more('drgstart', 'drglock', 'drgfront'), el: ['drecodes'], fr: ['drfman'], sq: ['drqman'], any: ['drwcodes', 'drlcodes', 'drscodes'] },
-    drvent: { wh: ['drwguide', 'drwslow', 'drwvent'], mt: ['drmvent', 'drmslow'], am: ['draslow'], lg3: ['drlman', 'drlflow'], lg: ['drlflow', 'drlcodes'], sa: more('drsdry', 'drsclean', 'drstest'), ge: more('drgduct', 'drgvent', 'drgslow'), el: ['dreman', 'dreslow'], fr: ['drfman', 'drfslow'], sq: ['drqinst', 'drqman'], any: ['drgvent', 'drgduct', 'drwslow'] },
+    drstart: { wh: ['drwstart', 'drwcodes'], mt: ['drmstart', 'drmcodes'], am: ['drastart', 'dracodes'], lg: more('drlpower', 'drlcodes'), sa: more('drspower', 'drsspin', 'drscodes'), ge: more('drgstart', 'drglock'), el: ['drestart', 'drestop', 'dreman'], fr: ['drfstart', 'drfman'], sq: ['drqman'], kn: ['drkman', 'drkman69'], bo: ['drbwtg', 'drbwqb'], mi: ['drimtwi', 'drimt1'], any: ['drwstart', 'drestart', 'drestop', 'drlpower'] },
+    drshort: { wh: ['drwslow', 'drwnoise', 'drwcodes'], mt: ['drmslow', 'drmcodes'], am: ['draslow', 'dranoise', 'dracodes'], lg: more('drlpower', 'drlcodes'), sa: more('drsdry', 'drspower'), ge: more('drgslow'), el: ['dreslow', 'drestop', 'dreman'], fr: ['drfslow', 'drfman'], sq: ['drqman'], kn: ['drkman', 'drkman69'], bo: ['drbwtg', 'drbwqb'], mi: ['drimtwi', 'drimt1'], any: ['drgslow', 'drsdry', 'draslow'] },
+    drnoise: { wh: ['drwnoise'], mt: ['drmnoise'], am: ['dranoise'], lg: more('drlnoise', 'drlthump', 'drlburn'), sa: more('drsnoise'), ge: more('drgnoise'), el: ['drenoise'], fr: ['drfnoise', 'drfman'], sq: ['drqman'], kn: ['drkman', 'drkman69'], bo: ['drbwqb', 'drbwtg'], mi: ['drimtwi', 'drimt1'], any: ['drwnoise', 'drsnoise', 'drlthump'] },
+    drsmell: { wh: ['drwsmell', 'drwheat'], mt: ['drmsmell'], am: ['drasmell'], lg: more('drlgas', 'drlburn', 'drlflow'), sa: ['drssmell'], ge: ['drgsmell'], el: ['drfman'], fr: ['drfman'], sq: ['drqman'], kn: ['drkman'], bo: ['drbwqb'], mi: ['drimtwi'], any: ['drssmell', 'drmsmell', 'drwsmell'] },
+    drcode: { wh: ['drwcodes', 'drwvent'], mt: ['drmcodes', 'drmvent'], am: ['dracodes'], lg: more('drlcodes'), sa: more('drscodes'), ge: more('drgstart', 'drglock', 'drgfront'), el: ['drecodes'], fr: ['drfman'], sq: ['drqman'], kn: ['drkman69'], bo: ['drbcodes', 'drbwqb', 'drbwtg'], mi: ['drimtwi', 'drimt1'], any: ['drwcodes', 'drlcodes', 'drscodes'] },
+    drvent: { wh: ['drwguide', 'drwslow', 'drwvent'], mt: ['drmvent', 'drmslow'], am: ['draslow'], lg3: ['drlman', 'drlflow'], lg: ['drlflow', 'drlcodes'], sa: more('drsdry', 'drsclean', 'drstest'), ge: more('drgduct', 'drgvent', 'drgslow'), el: ['dreman', 'dreslow'], fr: ['drfman', 'drfslow'], sq: ['drqinst', 'drqman'], kn: ['drkman69', 'drkman'], any: ['drgvent', 'drgduct', 'drwslow'] },
+    drwater: { bo: ['drbwtg', 'drbwqb', 'drbcodes'], mi: ['drimtwi', 'drimt1'] }, drcare: { bo: ['drbwtg', 'drbwqb'], mi: ['drimtwi', 'drimt1'] },
     drother: { any: ['dreslow', 'drlcodes', 'drcpsc'] }
   };
   const KEYS = {
@@ -302,11 +395,14 @@
     drsmell: '味道|有味|焦味|糊味|臭|霉味|油味|异味|smell|odor|stink|musty|smells+clothes|smells+new',
     drcode: '错误代码|故障码|代码|报错|灯+闪|error code|fault code|error|code|lights+flash|lights+blink|blinking|flashing',
     drvent: '排气管|排风管|通风管|清+管|管+多长|管+堵|外墙|排气口|怎么接|怎么清|毛絮+清|vent|duct|clean+vent|vent+length|how long+vent|lint buildup|clean+lint|exhaust hose|vent hood|outside flap|foil+hose',
+    drwater: '漏水|漏|排水|水盒|倒水|水排不|地上+水|leak|leaking|leaks|puddle|water on the floor|not draining|won\'t drain|drain hose|container full|empty container|water container|water tank',
+    drcare: '怎么清|清洗|清洁|保养|冷凝器|散热片|底部滤网|clean the filter|clean+filter|clean+condenser|how+clean|condenser|heat exchanger|plinth filter|maintenance|care program',
     drother: '热泵|冷凝|无排气|没有排气管|没有管子|洗烘塔|洗烘一体|一体机|召回|heat pump|ventless|condenser|no vent|without a vent|laundry center|tower|combo|recall'
   };
-  const PART1 = { drheat: ['drypower', 'drypanel', 'gascock', 'lintscreen', 'venthood'], drslow: ['lintscreen', 'ventduct', 'venthood', 'drydrum', 'drybars', 'dryfeet'], drstart: ['drypanel', 'drydoor', 'drypower'], drshort: ['drybars', 'drydrum', 'drypanel', 'dryfeet'], drnoise: ['drydrum', 'dryfeet'], drsmell: ['drydrum', 'lintscreen', 'ventduct'], drcode: ['drypanel'], drvent: ['ventduct', 'venthood', 'lintscreen'], drother: ['ventduct', 'drypower', 'drydoor'] };
+  const PART1 = { drheat: ['drypower', 'drypanel', 'gascock', 'lintscreen', 'venthood'], drslow: ['lintscreen', 'ventduct', 'venthood', 'drydrum', 'drybars', 'dryfeet', 'drycond', 'dryhose'], drstart: ['drypanel', 'drydoor', 'drypower'], drshort: ['drybars', 'drydrum', 'drypanel', 'dryfeet'], drnoise: ['drydrum', 'dryfeet'], drsmell: ['drydrum', 'lintscreen', 'ventduct'], drcode: ['drypanel'], drvent: ['ventduct', 'venthood', 'lintscreen'], drwater: ['dryhose', 'drycond', 'dryfeet'], drcare: ['lintscreen', 'drycond', 'drybars'], drother: ['ventduct', 'drypower', 'drydoor'] };
 
-  const MODEL = (id, fam, brand, name, specs, site, zh, en) => ({ id, fam, brand, name, code: '', lacks: [], specs, site, about: [zh, en] });
+  const NOVENT = ['ventduct', 'venthood', 'gascock'], VENTONLY = ['drycond', 'dryhose'];
+  const MODEL = (id, fam, brand, name, specs, site, zh, en) => ({ id, fam, brand, name, code: '', lacks: V[fam].dry ? NOVENT : VENTONLY, specs, site, about: [zh, en] });
   const ALLOF = (b, z, zn, en) => [`${b} 有排气管的单独烘干机，型号多以 ${zn} 开头。步骤照${z}给所有烘干机写的页面，按键可能不同`, `Separate ${b} dryers with a vent, with numbers such as ${en}. The steps follow the pages ${b} wrote for all of them, so the buttons on yours may differ`];
   const M = [MODEL('lg3400dr', 'lg3', 'LG', 'DLE3400 / DLG3401 dryer', ['drlman'], /^LG(?: Canada)?: /, 'LG DLE3400（用电）和 DLG3401（用燃气）。步骤照它的说明书和 LG 的页面写', 'The LG DLE3400 (electric) and DLG3401 (gas). The steps follow its manual and the pages of LG'),
     MODEL('lgdr', 'lg', 'LG', 'dryer', ['drlcodes', 'drlflow'], /^LG(?: Canada)?: /, ...ALLOF('LG', ' LG ', 'DLE、DLG、DLEX', 'DLE, DLG or DLEX')),
@@ -319,29 +415,32 @@
     MODEL('whdr', 'wh', 'Whirlpool', 'dryer', ['drwheat', 'drwslow'], /^Whirlpool: /, ...ALLOF('Whirlpool', ' Whirlpool ', 'WED、WGD', 'WED or WGD')), MODEL('mtdr', 'mt', 'Maytag', 'dryer', ['drmheat', 'drmslow'], /^Maytag: /, ...ALLOF('Maytag', ' Maytag ', 'MED、MGD', 'MED or MGD')),
     MODEL('amdr', 'am', 'Amana', 'dryer', ['draheat', 'draslow'], /^Amana: /, ...ALLOF('Amana', ' Amana ', 'NED、NGD', 'NED or NGD')),
     MODEL('eldr', 'el', 'Electrolux', 'dryer', ['dreheat', 'dreslow'], /^Electrolux: /, ...ALLOF('Electrolux', ' Electrolux ', 'ELFE、ELFG', 'ELFE or ELFG')), MODEL('frdr', 'fr', 'Frigidaire', 'dryer', ['drfheat', 'drfslow'], /^Frigidaire: /, ...ALLOF('Frigidaire', ' Frigidaire ', 'FFRE、FFRG', 'FFRE or FFRG')),
-    MODEL('sqdr', 'sq', 'Speed Queen', 'DR3, DR5 or DR7 dryer', ['drqman', 'drqinst'], /^Speed Queen: /, 'Speed Queen 家用的 DR3、DR5、DR7。步骤照厂家的使用说明和安装说明写', 'The Speed Queen DR3, DR5 and DR7 for the home. The steps follow the maker\'s user and installation guides')];
+    MODEL('sqdr', 'sq', 'Speed Queen', 'DR3, DR5 or DR7 dryer', ['drqman', 'drqinst'], /^Speed Queen: /, 'Speed Queen 家用的 DR3、DR5、DR7。步骤照厂家的使用说明和安装说明写', 'The Speed Queen DR3, DR5 and DR7 for the home. The steps follow the maker\'s user and installation guides'),
+    MODEL('kndr', 'kn', 'Kenmore', 'dryer', ['drkman', 'drkman69'], /^Kenmore: /, 'Kenmore 有排气管的单独烘干机，用电或用燃气。步骤照 60222、70222、72332 这一批和 111.6914、111.7914 的说明书写。Kenmore 由不同的厂家代工，别的款按键和代码可能不同', 'Separate Kenmore dryers with a vent, electric or gas. The steps follow the manuals of the 60222, 70222 and 72332 and of the 111.6914 and 111.7914. Different companies made them for Kenmore, so buttons and codes on others may differ'),
+    MODEL('bodr', 'bo', 'Bosch', 'ventless dryer', ['drbwtg', 'drbwqb', 'drbcodes', 'drbdry'], /^Bosch: /, 'Bosch 没有排气管的烘干机：冷凝款，例如 WTG86403UC，和热泵款，例如 WQB245AXUC。步骤照这两款的说明书和 Bosch 的页面写', 'Bosch dryers without a vent: condensation dryers such as the WTG86403UC and heat pump dryers such as the WQB245AXUC. The steps follow the manuals of these two and the pages of Bosch'),
+    MODEL('midr', 'mi', 'Miele', 'heat pump dryer', ['drimtwi', 'drimt1'], /^Miele: /, 'Miele 没有排气管的热泵烘干机，型号以 WP 结尾，例如 TWI180 WP、TXD160 WP。步骤照 T1 系列的两份说明书写', 'Miele heat pump dryers without a vent, with numbers that end in WP, such as TWI180 WP or TXD160 WP. The steps follow two manuals of the T1 series')];
   const LIST = Object.keys(PARTS), GUIDED = ALL.answersOf({ M, V, KIND: 'dryer', PART1, ANSWERS, JOBS, KEYS });
   // No model chosen: the same checks, in words that fit every maker.
-  const ANY = [{ id: '', fam: 'any', brand: '', name: '', lacks: [] }], COMMON = ALL.answersOf({ M: ANY, V, KIND: 'dryer', PART1, ANSWERS, JOBS, KEYS });
+  const ANY = [{ id: '', fam: 'any', brand: '', name: '', lacks: VENTONLY }], COMMON = ALL.answersOf({ M: ANY, V, KIND: 'dryer', PART1, ANSWERS, JOBS, KEYS });
   for (const m of [...M, ...ANY]) for (const e of m.kb) if (FROM[e.id]) { const f = FROM[e.id], s = f[m.fam] || f[KIN[m.fam]]; e.src = typeof s === 'function' ? s(m.fam) : s; }
   // A code opens the check it belongs to, for the maker whose code it is. The rest of them open the list of codes, which says what to do about each.
   // "bE", "HE", "dO" and "AC" are ordinary words or letters, so they need the word "code" or "error" beside them.
   const W = { drheat: 'l2', drslow: 'af|f4e3|f4 e3|check vent', drstart: 'loc', drcode: 'pf|f1e1|f1 e1|f# e#' }, near = s => s.split('|').flatMap(x => ['error+' + x, 'code+' + x, 'shows ' + x, '显示 ' + x, '代码 ' + x]).join('|');
   const LGC = { drheat: 'np|n p|ps|9a5|gas error|gas code', drslow: 'd75|d80|d90|d95|flow sense|check filter', drstart: 'cl|de|insert filter|f0', drshort: 'hs', drcode: 'te1|te2|te3|te4|e13|e05|nf|pf|' + near('ne|add') }, SAC = { drheat: '9c1|9e|2e|9e1|hc2', drslow: 'clg|cg|c80|c90|c8|c9', drstart: 'dc|df|bc2|6e|6c2|child lock|' + near('de|do|be|cl'), drcode: 'ts|t5|tc|to|te|te3|tc5|hc|hc4|et|ae4|ae5|fc|3c|od|dn|ct|c1|cl1|' + near('he|ac|ae|fe') };
-  const CODES = { wh: W, mt: W, am: W, lg3: LGC, lg: LGC, sa45: SAC, sa47: SAC, sa: SAC, el: { drheat: 'h4|b4|h2|b2', drslow: 'ef1', drstart: 'e42', drshort: 'e4' }, fr: { drcode: 'pcb failed|sensor failed|humidity sensor|temperature sensor' }, sq: { drstart: 'ro|' + near('er') }, ge65: { drslow: 'check vent' }, gef: { drslow: 'check vent' }, ge: { drslow: 'check vent' }, any: { drslow: 'check vent|af|d80|d90' } };
+  const CODES = { wh: W, mt: W, am: W, lg3: LGC, lg: LGC, sa45: SAC, sa47: SAC, sa: SAC, el: { drheat: 'h4|b4|h2|b2', drslow: 'ef1', drstart: 'e42', drshort: 'e4' }, fr: { drcode: 'pcb failed|sensor failed|humidity sensor|temperature sensor' }, sq: { drstart: 'ro|' + near('er') }, kn: { drheat: 'e6', drslow: 'e3', drshort: 'e1', drstart: 'cl|' + near('le'), drcode: 'e8|e2|' + near('hv') }, bo: { drslow: 'e01|e02|e12', drwater: 'e03', drshort: 'e56', drcode: 'e04|e16|e63|e06|e08|e09|e24|e25|e28|e36|e90|cre|' + near('care|hot|dr') }, mi: { drslow: 'clean the lint filter', drwater: 'empty container', drcode: 'service fault|blockage detected|000|' + near('cooling down') }, ge65: { drslow: 'check vent' }, gef: { drslow: 'check vent' }, ge: { drslow: 'check vent' }, any: { drslow: 'check vent|af|d80|d90' } };
   for (const m of [...M, ...ANY]) for (const e of m.kb) { const c = (CODES[m.fam] || {})[e.id]; if (c) { e.kw += '|' + (e.id === 'drcode' ? c : c.split('|').flatMap(x => /\+|^(?:shows|显示|代码) /.test(x) ? [x] : [x, x + ' error', 'error ' + x, x + ' code', 'code ' + x, x + ' error code', 'error code ' + x, 'shows ' + x, 'dryer shows ' + x, '代码 ' + x, '错误 ' + x, '显示 ' + x, '报错 ' + x]).join('|')); e.keys = e.kw.split('|'); } }
   // The guide of a sister brand stands behind this one, so it is not marked as Electrolux's own.
   for (const m of M) for (const e of m.kb) if (m.fam === 'el' && e.id === 'drsmell') e.own = 0;
   for (const e of ANY[0].kb) { e.own = 0; e.zh[2] = e.zh[2].map(x => x.replace('联系 厂家', '联系厂家')); }
   A.KB.push(...ANY[0].kb);
 
-  const partsOf = () => LIST, kbFor = id => { const m = M.find(m => m.id === id); return m ? m.kb.filter(e => H.keeps(e, true)) : A.KB.filter(e => H.keeps(e, false)); };
-  Object.assign(A, { DRY: { GUIDED, COMMON, V }, MODELS: M, modelOf: id => M.find(m => m.id === id) || null, partsOf, kbFor, GIVEN: {}, FIGURES: [], figure: () => null, systemsOf: () => SYSTEMS,
+  const partsOf = m => { const lacks = (m || ANY[0]).lacks; return LIST.filter(p => !lacks.includes(p)); }, kbFor = id => { const m = M.find(m => m.id === id); return m ? m.kb.filter(e => H.keeps(e, true)) : A.KB.filter(e => H.keeps(e, false)); };
+  Object.assign(A, { DRY: { GUIDED, COMMON, V }, MODELS: M, modelOf: id => M.find(m => m.id === id) || null, partsOf, kbFor, GIVEN: {}, FIGURES: [], figure: () => null, systemsOf: m => SYSTEMS.map(s => ({ ...s, parts: s.parts.filter(p => partsOf(m).includes(p)) })),
     misfit: q => /洗碗机|\bdish ?washers?\b/i.test(q) ? ['这像是洗碗机的问题', 'This sounds like a dishwasher', '这里只查烘干机。请到“洗碗机”里查。', 'Only dryers are covered here. Look under Dishwashers.', [], true] : /洗衣机|\bwashing machines?\b|\b(?:my|the) washer\b/i.test(q) && !/烘干机|干衣机|\bdryers?\b/i.test(q) ? ['这像是洗衣机的问题', 'This sounds like a washing machine', '这里只查烘干机。请到“洗衣机”里查。', 'Only dryers are covered here. Look under Washing machines.', [], true] : null });
 
   // A code on the display: what it means on this make, said above the answer it opens. The words are those of its list of codes.
   const WTO = { drheat: 'l2', drslow: 'af f4e3', drstart: 'loc' }, LTO = { drheat: 'np ps gas 9a5', drslow: 'd75 d80 d90 d95', drstart: 'cl de f0 insertfilter', drshort: 'hs' }, STO = { drheat: '9c1 9e 2e 9e1 hc2', drslow: 'clg cg c80 c90', drstart: 'dc de df do be bc2 6e' };
-  ALL.codesOf(A, { list: 'drcode', models: M, beside: 1, route: { wh: WTO, mt: WTO, am: WTO, lg3: LTO, lg: LTO, sa45: STO, sa47: STO, sa: STO, el: { drheat: 'h4 b4 h2 b2', drslow: 'ef1', drstart: 'e42', drshort: 'e4' }, sq: { drstart: 'er ro' } } });
+  ALL.codesOf(A, { list: 'drcode', models: M, beside: 1, route: { wh: WTO, mt: WTO, am: WTO, lg3: LTO, lg: LTO, sa45: STO, sa47: STO, sa: STO, el: { drheat: 'h4 b4 h2 b2', drslow: 'ef1', drstart: 'e42', drshort: 'e4' }, sq: { drstart: 'er ro' }, kn: { drheat: 'e6', drslow: 'e3', drshort: 'e1', drstart: 'cl le' }, bo: { drslow: 'e01 e02 e12', drwater: 'e03', drshort: 'e56' } } });
 
   // The names. Other dryers are said to be missing, so nobody gets steps that do not fit.
   if (N) {
@@ -350,9 +449,10 @@
     const NAMED = { lg3400dr: '(?:lg )?dl[eg] ?340[01][a-z0-9]{0,4}', sam45dr: '(?:samsung )?dv[eg] ?45[tr]6\\d00[a-z0-9]{0,4}|(?:samsung )?dv[eg] ?45t600[05][a-z0-9]{0,4}', sam47dr: '(?:samsung )?dv[eg] ?47cg35\\d\\d[a-z0-9]{0,4}', ge65dr: '(?:ge )?gtd ?65[a-z0-9]{0,8}', gefdr: `(?:ge (?:profile )?)?(?:gf[dv] ?(?:55|65|85)|pfd ?(?:87|95))[a-z0-9]{0,8}|ge(?: profile)? front ?load(?:ing)? ${D}`,
       lgdr: `(?:lg )?dl[eg]x? ?\\d{4}[a-z0-9]{0,4}|${maker('lg', 'lg')}`, samdr: `(?:samsung )?dv[eg]? ?\\d{2}[a-z]{1,2}\\d{4}[a-z0-9]{0,4}|${maker('samsung', '三星')}`, gedr: `(?:ge (?:profile )?)?(?:gt[dx]|ptd) ?\\d{2}[a-z0-9]{2,8}|${maker('ge(?: appliances)?', '通用电气')}`,
       whdr: `(?:whirlpool )?w[eg]d ?\\d{4}[a-z0-9]{0,4}|${maker('whirlpool', '惠而浦')}`, mtdr: `(?:maytag )?m[eg]d ?[a-z]?\\d{3,4}[a-z0-9]{0,4}|${maker('maytag', '美泰克|美泰')}`, amdr: `(?:amana )?n[eg]d ?\\d{4}[a-z0-9]{0,4}|${maker('amana', '阿曼纳')}`, eldr: `(?:electrolux )?elf[eg] ?\\d{3,4}[a-z0-9]{0,4}|${maker('electrolux', '伊莱克斯')}`,
-      frdr: `(?:frigidaire )?ff[rq][eg] ?\\d{4}[a-z0-9]{0,4}|${maker('frigidaire', '富及第')}`, sqdr: `(?:speed ?queen )?dr ?[357](?:00\\d[a-z]{0,2})?(?: (?:or )?dr ?[357])*(?:[, ]+(?:or )?dr ?[357])*(?: ${D})?|${maker('speed ?queen', '速比坤')}` };
+      frdr: `(?:frigidaire )?ff[rq][eg] ?\\d{4}[a-z0-9]{0,4}|${maker('frigidaire', '富及第')}`, sqdr: `(?:speed ?queen )?dr ?[357](?:00\\d[a-z]{0,2})?(?: (?:or )?dr ?[357])*(?:[, ]+(?:or )?dr ?[357])*(?: ${D})?|${maker('speed ?queen', '速比坤')}`,
+      kndr: `kenmore(?: elite)? (?:110|111|796) ?[6-9]\\d{3,4}(?: ?\\d{3})?|${maker('kenmore', 'kenmore')}`, bodr: `(?:bosch )?w(?:t[gvbz]|qb) ?\\d{2,3}[a-z0-9]{2,7}|${maker('bosch', '博世')}`, midr: `(?:miele )?t[a-z]{2} ?\\d{3} ?wp|${maker('miele', '美诺')}` };
     for (const id in NAMED) N.NAMES.push(['dryer', [id], name(NAMED[id])]);
-    const NONE = [...['Kenmore', 'Miele', 'Bosch', 'Haier', 'Midea', 'Hisense', 'Hotpoint', 'Roper', 'Fisher Paykel', 'Insignia', 'Magic Chef', 'Black Decker', 'Asko', 'Beko'].map(b => [`${b.toLowerCase()}(?: (?!dish|wash|hair)\\w+){0,3} ${D}`, b]), ['(?:西门子|美的|海尔|小天鹅|松下|博世|小米|海信)(?:的)? ?(?:烘干机|干衣机)', '烘干机']].map(([re, full]) => [name(re), full]);
+    const NONE = [...['Haier', 'Midea', 'Hisense', 'Hotpoint', 'Roper', 'Fisher Paykel', 'Insignia', 'Magic Chef', 'Black Decker', 'Asko', 'Beko'].map(b => [`${b.toLowerCase()}(?: (?!dish|wash|hair)\\w+){0,3} ${D}`, b]), ['(?:西门子|美的|海尔|小天鹅|松下|小米|海信)(?:的)? ?(?:烘干机|干衣机)', '烘干机']].map(([re, full]) => [name(re), full]);
     const covered = q => N.find(q).some(x => x.cat === 'dryer'), missing = N.missing; N.missing = q => missing(q) || (covered(q) ? null : (NONE.find(([re]) => flat(q).search(re) >= 0) || [])[1] || null);
   }
   if (node) { module.exports = A; require('./dryer-flows.js'); }
