@@ -15,7 +15,7 @@
   const spout = (x, y, s = '') => r(x, y, 44, 70, 5, 'dark') + r(x + 16, y + 8, 12, 8, 2, 'lit') + s, glass = (x, y, k = '') => p(`M${x} ${y}h24l-3 28h-18z`, 'glass') + k, panel = (x, y, s = '') => r(x, y, 116, 40, 6, 'dark') + r(x + 8, y + 8, 100, 24, 3, 'glass') + s, words = (x, y, s, z = 15) => t(x, y, s, z, 'v');
   const filter = (x, y, k = 'mid', z = 1) => g(x, y, r(0, 0, 58, 22, 9, k) + r(-8, 5, 9, 12, 2, 'dark') + p('M16 0v22M44 0v22', 'th'), z), breaker = (x, y, on) => r(x, y, 26, 40, 3, 'mid') + r(x + 7, on ? y + 5 : y + 21, 12, 14, 2, on ? 'act' : 'red'), pipe = (d, k = 'cable') => p(d, k), valve = (x, y, open) => c(x, y, 12, 'mid') + (open ? p(`M${x - 16} ${y}H${x + 16}`, 'thick') : p(`M${x} ${y - 16}V${y + 16}`, 'thick'));
   const day = (x, y) => clock(x, y, '24 h'), ring = (x, y, k = 'th') => p(`M${x} ${y}q8 10 0 20M${x + 12} ${y - 8}q14 18 0 36`, k), snow = p('M6 8q6-5 12 0t12 0 12 0 12 0', 'flow') + p('M6 52q6 5 12 0t12 0 12 0 12 0', 'flow'), puddle = (x, y) => p(`M${x} ${y}q14-8 30-3t30 3q-12 9-30 7t-30-7z`, 'water');
-  const shown = z => { const m = /^(?:屏幕上是 ?)?(OF OF|Er FF|F dH|Ice Off|21E|88 88|5E|77 77|Door Ajar|DI SP|Cooling Off|Power Outage|[A-Za-z]{2,3}(?![a-z]))/.exec(z) || /(DE|PF|HI|Sb|41)/.exec(z); return m ? m[1] : 'E ?'; };
+  const shown = z => { const m = /^(?:屏幕上是 ?)?(OF OF|Er FF|F dH|Ice Off|21E|88 88|0F 0F|5E|77 77|Door Ajar|DI SP|Cooling Off|Power Outage|[A-Za-z]{2,3}(?![a-z]))/.exec(z) || /(DE|PF|HI|Sb|41)/.exec(z); return m ? m[1] : 'E ?'; };
 
   Object.assign(D, {
     rflook: () => inside(14, 6, food + c(30, 17, 4, 'lit')) + arrow(116, 40, 84, 26) + panel(112, 52, words(134, 78, 'OFF ?', 17)),
@@ -81,10 +81,12 @@
     rfhalf: () => inside(8, 6, r(10, 45, 9, 10, 2, 'act')) + bad(82, 18) + arrow(96, 54, 116, 54) + inside(130, 6, food) + yes(206, 18),
     rfsensor: () => r(10, 10, 100, 86, 4, 'mid') + p('M46 12h28q-2 14-14 14t-14-14z', 'lit') + p('M30 20v22h60v-22', 'th') + arrow(60, 46, 34, 46) + arrow(60, 46, 86, 46) + r(24, 66, 20, 26, 2, 'act') + r(70, 70, 24, 22, 2, 'act') + yes(150, 50),
     rfcode: z => r(30, 20, 180, 60, 6, 'dark') + r(44, 32, 152, 36, 3, 'glass') + words(120 - Math.min(12, shown(z).length) * 5.500, 57, shown(z), 18) + arrow(120, 106, 120, 86),
-    rfoff60: () => breaker(20, 26, 1) + arrow(60, 32, 60, 62) + breaker(76, 26, 0) + clock(134, 38, '60 s') + arrow(166, 62, 166, 32) + breaker(182, 26, 1) + yes(226, 44),
+    rfoff60: z => breaker(20, 26, 1) + arrow(60, 32, 60, 62) + breaker(76, 26, 0) + clock(134, 38, /30 秒/.test(z) ? '30 s' : '60 s') + arrow(166, 62, 166, 32) + breaker(182, 26, 1) + yes(226, 44),
     rfreplug: z => wall(10, 26) + g(70, 34, plug(0, 0)) + arrow(108, 26, 142, 26) + clock(176, 38, /5 分钟/.test(z) ? '5 min' : /30 秒/.test(z) ? '30 s' : '1-2 min') + arrow(214, 74, 188, 74),
     rfthaw: () => inside(10, 6, r(10, 72, 14, 14, 2, 'act') + r(30, 74, 18, 12, 2, 'act') + drop(38, 68, .6)) + arrow(108, 80, 76, 80) + p('M140 30h50v30h-50z', 'act') + flake(165, 45, .8, 'w') + t(202, 58, '?', 26, 'v'),
     rfwrite: () => panel(8, 14, words(30, 40, 'F3 E1', 15)) + arrow(70, 58, 100, 78) + r(110, 60, 60, 40, 3) + p('M118 72h40M118 84h28', 'th') + phone(196, 26),
+    rfpan: () => shut(14, 4, '', .84) + p('M12 90h54l-5 11H17z', 'mid') + r(16, 93, 46, 5, 1, 'water') + drop(98, 60) + arrow(98, 92, 74, 94) + yes(140, 50),
+    rfbottles: () => bottle(20, 20) + bottle(44, 20) + p('M40 14l4-8M48 14l4-8', 'redl') + arrow(90, 50, 116, 50) + bottle(128, 20) + bottle(172, 20) + yes(220, 40),
     rfbrand: () => shut(10, 6) + p('M84 30h60v40h-60z', 'mid') + words(92, 56, 'A B C') + arrow(150, 50, 172, 50) + r(180, 18, 50, 68, 3) + p('M188 32h34M188 46h34M188 60h22', 'th'),
     rfsticker: () => g(8, 4, r(0, 0, 60, 92, 4) + r(4, 4, 52, 52, 2, 'mid') + p('M60 4L90 14V64L60 56z', 'mid') + r(8, 10, 12, 16, 1, 'lit')) + arrow(140, 24, 32, 24) + r(146, 14, 82, 50, 3) + p('M154 28h60M154 40h60M154 52h36', 'th'),
     rfmini: () => r(16, 36, 46, 56, 4) + r(52, 54, 3, 18, 1, 'dark') + p('M30 32q-6-8 0-16M44 32q-6-8 0-16', 'redl') + bad(82, 24) + wall(104, 28) + g(162, 38, plug(0, 0)) + arrow(196, 22, 226, 22),
@@ -102,12 +104,12 @@
   const BY = {
     rfwarm: [[/^看冰箱里的灯/, 'rflook'], [/展示模式里/, 'rfdemo'], [/^灯不亮/, 'rfpower'], [/^把冷藏/, 'rfset'], [/出风口的食物/, 'rfvents'], [/门封/, 'rfseal'], [/./, 'rfround']],
     rfice: [[/铁臂的/, 'rficearm'], [/^(把冷冻)/, 'rficecold'], [/^接一杯水/, 'rfflow'], [/^滤水芯/, 'rffilter'], [/^看进水管/, 'rfline'], [/Test/, 'rftest'], [/^取出冰盒/, 'rfjam'], [/./, 'rficeon']],
-    rfwater: [[/锁|Sabbath/, 'rflock'], [/门都关紧/, 'rfdoors'], [/旁通塞/, 'rfbypass'], [/^慢的话|这时有水/, 'rftry'], [/3\/4 杯/, 'rfcup'], [/水箱会冻住/, 'rffrozen'], [/反渗透/, 'rfro'], [/空气|装满/, 'rfpurge'], [/进水管/, 'rfline'], [/./, 'rffilter']],
-    rfleak: [[/^先擦干/, 'rfwipe'], [/^漏得停不下来/, 'rfshut'], [/^滤水芯用过|^一时没有/, 'rffilter'], [/滤水芯那里|取下滤水芯/, 'rfcrack'], [/纸巾/, 'rftowel'], [/^后面漏|进水管有没有裂|铜管/, 'rfjoint'], [/一直滴/, 'rfpurge'], [/倒空/, 'rfempty'], [/加水壶/, 'rfpitcher'], [/往后仰/, 'rflean'], [/排水管堵/, 'rfdrain'], [/出冰的口/, 'rfchute'], [/门下面/, 'rfunder'], [/架子上/, 'rfshelf'], [/门开了很久/, 'rfdoors'], [/./, 'rfdrip']],
-    rfnoise: [[/^咕噜/, 'rfgurg'], [/^嘶嘶/, 'rfhiss'], [/^噼啪/, 'rfpop'], [/^嗡嗡/, 'rfhum'], [/^隔一阵/, 'rfbuzz'], [/顶上的东西|^抖动/, 'rfshake'], [/^滴滴/, 'rfbeep'], [/^门轴/, 'rfhinge'], [/风扇打到|风扇叶/, 'rffanice'], [/咔哒/, 'rfclick'], [/^砰/, 'rfbang'], [/进水管折弯/, 'rfline'], [/碰到了柜子/, 'rfrub'], [/./, 'rficefall']],
-    rffrost: [[/手电/, 'rftorch'], [/^看门能不能|夹着/, 'rfdoors'], [/^看出冰口/, 'rfchute'], [/冰盒里有霜/, 'rfjam'], [/门封|夹一张纸/, 'rfseal'], [/^挪开挡住|出风口/, 'rfvents'], [/^看冷冻设|^冷藏设|^冷冻不要/, 'rfset'], [/放凉/, 'rfhot'], [/^少开门/, 'rfless'], [/自己化/, 'rfmelt'], [/干毛巾/, 'rfwipefrost'], [/./, 'rflean']],
+    rfwater: [[/锁|Sabbath|光条/, 'rflock'], [/^冰盒没推到底/, 'rfjam'], [/水压/, 'rfflow'], [/门都关紧/, 'rfdoors'], [/旁通塞/, 'rfbypass'], [/^慢的话|这时有水/, 'rftry'], [/3\/4 杯/, 'rfcup'], [/水箱会冻住/, 'rffrozen'], [/反渗透/, 'rfro'], [/空气|装满/, 'rfpurge'], [/进水管/, 'rfline'], [/./, 'rffilter']],
+    rfleak: [[/^先擦干/, 'rfwipe'], [/^漏得停不下来/, 'rfshut'], [/^滤水芯用过|^一时没有/, 'rffilter'], [/滤水芯那里|取下滤水芯/, 'rfcrack'], [/纸巾/, 'rftowel'], [/^后面漏|进水管有没有裂|铜管/, 'rfjoint'], [/一直滴/, 'rfpurge'], [/倒空/, 'rfempty'], [/加水壶/, 'rfpitcher'], [/底下的接水盘/, 'rfpan'], [/往后仰/, 'rflean'], [/排水管堵/, 'rfdrain'], [/出冰的口/, 'rfchute'], [/门下面/, 'rfunder'], [/架子上/, 'rfshelf'], [/门开了很久/, 'rfdoors'], [/./, 'rfdrip']],
+    rfnoise: [[/^咕噜/, 'rfgurg'], [/^嘶嘶/, 'rfhiss'], [/^噼啪/, 'rfpop'], [/^嗡嗡/, 'rfhum'], [/瓶子/, 'rfbottles'], [/^隔一阵/, 'rfbuzz'], [/顶上的东西|^抖动/, 'rfshake'], [/^滴滴/, 'rfbeep'], [/^门轴/, 'rfhinge'], [/风扇打到|风扇叶/, 'rffanice'], [/咔哒/, 'rfclick'], [/^砰/, 'rfbang'], [/进水管折弯/, 'rfline'], [/碰到了柜子/, 'rfrub'], [/./, 'rficefall']],
+    rffrost: [[/手电/, 'rftorch'], [/^看门能不能|夹着/, 'rfdoors'], [/^看出冰口/, 'rfchute'], [/冰盒里有霜/, 'rfjam'], [/门封|夹一张纸/, 'rfseal'], [/^挪开挡住|出风口/, 'rfvents'], [/^看冷冻设|^冷藏设|^冷冻不要/, 'rfset'], [/放凉/, 'rfhot'], [/^少开门/, 'rfless'], [/自己化/, 'rfmelt'], [/干毛巾|干布/, 'rfwipefrost'], [/./, 'rflean']],
     rfcold: [[/制冰机/, 'rficeoff'], [/车库|房间/, 'rfroom'], [/半满/, 'rfhalf'], [/感应器/, 'rfsensor'], [/出风口/, 'rfaway'], [/./, 'rfwarmer']],
-    rfcode: [[/断路器/, 'rfoff60'], [/^Er FF|^F dH|^21E|^化冰前/, 'rfmelt'], [/^Ice Off/, 'rfjam'], [/^FF|冻的东西|^冻的/, 'rfthaw'], [/^要清掉|^停电以后/, 'rfreplug'], [/^F 开头/, 'rfwrite'], [/选你的品牌/, 'rfbrand'], [/贴纸/, 'rfsticker'], [/^灯亮/, 'rflook'], [/./, 'rfcode']],
+    rfcode: [[/断路器/, 'rfoff60'], [/^先看型号/, 'rfsticker'], [/^锁的图标/, 'rflock'], [/有门的图标/, 'rfbeep'], [/没有列别的/, 'rfwrite'], [/^Er FF|^F dH|^21E|^化冰前/, 'rfmelt'], [/^Ice Off/, 'rfjam'], [/^FF|冻的东西|^冻的/, 'rfthaw'], [/^要清掉|^停电以后/, 'rfreplug'], [/^F 开头/, 'rfwrite'], [/选你的品牌/, 'rfbrand'], [/贴纸/, 'rfsticker'], [/^灯亮/, 'rflook'], [/./, 'rfcode']],
     rfother: [[/小冰箱/, 'rfmini'], [/冰盒/, 'rfrecall'], [/贴纸/, 'rfsticker'], [/嵌在/, 'rfbuiltin'], [/停电/, 'rfoutage'], [/./, 'rfcall']]
   };
   const pick = X.pick; X.pick = (zh, id, cat) => cat === 'fridge' ? STILL.test(zh) ? 'rfcall' : ((BY[id] || []).find(q => q[0].test(zh)) || [])[1] || '' : pick(zh, id, cat);

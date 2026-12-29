@@ -586,7 +586,7 @@ const GROUPS = {
     await at(home); for (const [b, re] of [['Light on, normal display', /37°F/], ['Still not cold', /air vents/], ['Still not cold', /door seal/], ['Still not cold', /Look around it/]]) { await say(b); t.ok(re.test(await text(g)), 'after "' + b + '"', (await text(g)).slice(0, 300)); }
     await say('Still not cold'); const s = await text(g); t.ok((await state(g)).view === 'hand' && /GE Appliances service/.test(s) && !/probably/i.test(s), 'still warm: a record for the maker', s.slice(0, 300)); await at(home); await say('shows the shop mode'); t.ok(/1 to 2 minutes/.test(await text(g)), 'the shop mode of this maker', (await text(g)).slice(0, 300));
     await at('refrigerators'); await find(g, 'the refrigerator is smoking'); t.ok(await stops(g) && /circuit breaker/.test(await text(g)), 'danger', (await text(g)).slice(0, 200));
-    await at('refrigerators'); await find(g, 'my kenmore refrigerator is not cold'); t.ok(/Kenmore/.test(await text(g)) && (await state(g)).model === '', 'another maker is not taken for one of these', (await text(g)).slice(0, 200)); await close(t, g, 'fridge');
+    await at('refrigerators'); await find(g, 'my haier refrigerator is not cold'); t.ok(/Haier/.test(await text(g)) && (await state(g)).model === '', 'another maker is not taken for one of these', (await text(g)).slice(0, 200)); await close(t, g, 'fridge');
   },
   // The dryers: two checks, and electric and gas go different ways.
   async dryer(t) {
@@ -595,7 +595,7 @@ const GROUPS = {
     await at(home); for (const [b, re] of [['Still cold', /electricity or/], ['Gas', /handle is parallel/], ['Still cold', /Clean the lint screen/]]) { await say(b); t.ok(re.test(await text(g)), 'after "' + b + '"', (await text(g)).slice(0, 300)); }
     await say('Still cold'); const s = await text(g); t.ok((await state(g)).view === 'hand' && /LG support/.test(s) && !/probably/i.test(s), 'still cold: a record for the maker', s.slice(0, 300)); await at(home); await say('Still cold'); await say('Electric'); t.ok(/both of its breakers/.test(await text(g)), 'electric goes to the breakers', (await text(g)).slice(0, 300));
     await at(home); await say('never get dry'); t.ok((await state(g)).id === 'drslow', 'warm but damp is the other check', JSON.stringify(await state(g)).slice(0, 200)); await at('dryers'); await find(g, 'the dryer is smoking'); t.ok(await stops(g) && /circuit breaker/.test(await text(g)), 'danger', (await text(g)).slice(0, 200));
-    await at('dryers'); await find(g, 'my kenmore dryer does not heat'); t.ok(/Kenmore/.test(await text(g)) && (await state(g)).model === '', 'another maker is not taken for one of these', (await text(g)).slice(0, 200)); await close(t, g, 'dryer');
+    await at('dryers'); await find(g, 'my haier dryer does not heat'); t.ok(/Haier/.test(await text(g)) && (await state(g)).model === '', 'another maker is not taken for one of these', (await text(g)).slice(0, 200)); await close(t, g, 'dryer');
   },
   // The e-bikes: a section whose words (brakes, tires, throttle) belong to cars too.
   async ebike(t) {
