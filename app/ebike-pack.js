@@ -13,7 +13,7 @@
       : kind === 'runaway' && m && m.id === 'aventure3' ? { say: li ? ' This model has cruise control, which keeps it going at the same speed. Pulling a brake switches it off.' : '这款有定速巡航，会自己保持速度。捏一下刹车，它就退出。', src: [S.ebvelo, S.ebav3] } : null,
     // The Sinch.2 is not covered here, but its recall belongs to this very danger.
     query: ['电动自行车 ', 'e-bike '],
-    ask: { who: 'You help people troubleshoot a pedal-assist electric bicycle, such as a Lectric XP4 or an Aventon Level.', thing: 'E-bike', stop: 'Say when to stop riding or charging and contact the maker or a bike shop. Never tell the user to open a battery, change its cells, bypass its protection, use a charger that did not come from the maker, remove a speed limit, take off a wheel with a motor in it, or go on using a battery that is swollen, cracked, soaked or has been dropped.', off: 'If the problem is not about an e-bike, say this tool cannot help with it.' },
+    ask: { who: 'You help people troubleshoot a pedal-assist electric bicycle, such as a Lectric XP4, an Aventon Level or a Rad Power RadRunner.', thing: 'E-bike', stop: 'Say when to stop riding or charging and contact the maker or a bike shop. Never tell the user to open a battery, change its cells, bypass its protection, use a charger that did not come from the maker, remove a speed limit, take off a wheel with a motor in it, or go on using a battery that is swollen, cracked, soaked or has been dropped.', off: 'If the problem is not about an e-bike, say this tool cannot help with it.' },
     text: {
       zh: {
         ph: '例如：骑着骑着突然没电', ph2: '例如：有电，但电机不转', anyt: '通用电动自行车', sysn: '系统按零件的用途分组，不代表内部接线。', guide: { addph: '例如：过坑的时候会断电', danger: '电池冒烟、发烫、鼓包，或刹不住？点这里' }, nothingt: '可以加上零件和现象，例如“充电器不亮灯”。也可以先看看这些常见问题，或联网查找。',
@@ -38,7 +38,7 @@
         gen: '通用步骤，型号不同会有差别', gen0: '通用步骤。选择品牌和型号，可以看到更准确的答案。', own: '按这款车的厂家资料整理', mixed: '按这款车的厂家资料整理；通用做法会注明',
         srcn: '步骤由我们根据上面列出的来源，用自己的话整理。同一款车不同年份的零件可能不一样，以你的手册为准。', webn: '由 Claude 联网整理，未经核实。涉及电池、充电或刹车时，请先问厂家。',
         note: '3D 图由我们自行绘制，只按折叠车和普通车的大致结构示意，不代表真实外观、尺寸或零件位置。品牌和型号名称归各自权利人所有，这里只用来说明适用的车。我们与这些品牌没有合作或授权关系。',
-        x: { to: { solved: '看原来的问题还在不在', hand: '停下来，转给厂家或车店', stop: '马上停下，先处理触电危险', trip: '马上停下，先别充', tow: '不要再骑', fire: '马上离开，拨打 911', danger: '马上停用，先保证安全' } }
+        x: { to: { solved: '看原来的问题还在不在', hand: '停下来，转给厂家或车店', stop: '马上停下，先处理触电危险', trip: '马上停下，先别充', tow: '不要再骑', fire: '马上离开，拨打 911', danger: '马上停用，先保证安全', radbat: '马上停用这块电池' } }
       },
       en: {
         ph: 'For example: it suddenly loses power while riding', ph2: 'For example: it has power, but the motor does not turn', anyt: 'Any e-bike', sysn: 'Systems group parts by what they do. They do not show how wiring runs inside.', guide: { addph: 'For example: it cuts out over bumps', danger: 'Battery smoking, hot or swollen, or no brakes?' }, nothingt: 'Add the part and what it does, such as "no light on the charger". You can also look at these common problems, or search the web.',
@@ -63,7 +63,7 @@
         gen: 'General steps. Details vary by model', gen0: 'General steps. Choose a brand and model for a closer answer.', own: 'Based on the maker\'s pages for this bike', mixed: 'Based on the maker\'s pages for this bike; general steps are marked',
         srcn: 'We put these steps together in our own words from the sources listed above. Parts can differ between years of the same model, so your own manual comes first.', webn: 'Put together by Claude from the web and not verified. Ask the maker before you do anything to the battery, the charging or the brakes.',
         note: 'The 3D drawing is our own. It shows the general layout of a folding or a regular e-bike, not the real look, size or position of parts. Brand and model names belong to their owners and are used only to say which bike the steps are for. We are not affiliated with or endorsed by these brands.',
-        x: { to: { solved: 'see whether the original problem is gone', hand: 'stop and hand it to the maker or a bike shop', stop: 'stop now and deal with the shock hazard first', trip: 'stop now and do not charge it', tow: 'do not ride it', fire: 'get out now and call 911', danger: 'stop using it now and get safe first' } }
+        x: { to: { solved: 'see whether the original problem is gone', hand: 'stop and hand it to the maker or a bike shop', stop: 'stop now and deal with the shock hazard first', trip: 'stop now and do not charge it', tow: 'do not ride it', fire: 'get out now and call 911', danger: 'stop using it now and get safe first', radbat: 'stop using this battery now' } }
       }
     }
   };

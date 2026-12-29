@@ -3,7 +3,7 @@
 (function (root) {
   const node = typeof module !== 'undefined', base = node ? require('./kb.js') : root.Atlas, M = node ? require('./match.js') : root.AtlasMatch;
   const AF = 'https://cdn.shopify.com/s/files/1/1520/2468/files/', AH = 'https://rideaventon.zendesk.com/hc/en-us/articles/';   // Aventon's manuals are numbered one page behind the file. Pages here are pages of the file.
-  const LH = 'https://help.lectricebikes.com/l/en/article/', LF = 'https://cdn.shopify.com/s/files/1/0229/0735/5214/files/';
+  const LH = 'https://help.lectricebikes.com/l/en/article/', LF = 'https://cdn.shopify.com/s/files/1/0229/0735/5214/files/', RF = 'https://cdn.shopify.com/s/files/1/0799/9645/files/';
   const PARTS = {
     battery: ['电池', 'Battery'], lock: ['电池锁和开关', 'Battery lock and switch'], port: ['充电口', 'Charging port'], charger: ['充电器', 'Charger'], motor: ['后轮电机', 'Hub motor'], sensor: ['踏板感应器', 'Pedal sensor'], cables: ['快插头和电线', 'Quick plugs and cables'], controller: ['控制器', 'Controller'],
     display: ['屏幕', 'Display'], buttons: ['按键', 'Button pad'], throttle: ['油门', 'Throttle'], lights: ['车灯', 'Lights'], levers: ['刹车把', 'Brake levers'], brakes: ['碟刹', 'Disc brakes'], front: ['前轮', 'Front wheel'], rear: ['后轮', 'Rear wheel'],
@@ -18,6 +18,9 @@
     ebach: ['Aventon: battery and charger checks', AH + '22772965826843-Battery-and-Charger-Troubleshooting'], eba25: ['Aventon: error 25', AH + '28563879756443-E25-Brake-Sensor-Error'], eba26: ['Aventon: error 26', AH + '29506207079835-E26-Overheat-Protection'], eba27: ['Aventon: error 27', AH + '28563902194843-E27-Motor-Lock-Protection'],
     eba28: ['Aventon: error 28', AH + '28563902515227-E28-Low-Voltage-Protection'], eba30: ['Aventon: error 30', AH + '28563897623067-E30-Controller-Communication-Error'],
     ebsinch: ['CPSC: recall 24-075, Aventon Sinch.2', 'https://www.cpsc.gov/Recalls/2024/Ride-Aventon-Recalls-Sinch2-Folding-E-Bicycles-Due-to-Crash-and-Injury-Hazards'],
+    // Rad's pages are pages of the file, one more than the number printed on them (four more in the two older manuals).
+    ebrr1: ['Rad Power Bikes: RadRunner manual, first version', RF + 'om_run20s1_usa_en_cb_v1-005_up0.pdf'], ebrrp: ['Rad Power Bikes: RadRunner Plus manual', RF + 'om_run20s1p_usa_en_cb_v1-004_up0.pdf'],
+    ebrr2: ['Rad Power Bikes: RadRunner 2 manual', RF + 'om_702-00014_runner2_usa_en_V3.pdf'], ebrw5: ['Rad Power Bikes: RadWagon 5 manual', RF + 'om_702-00023_radwagon5_usa_en_V4.pdf'],
     ebtips: ['Lectric: battery safety tips', LF + 'Essential_eBike_Battery_Safety_Tips.pdf'],
     ebplugs: ['Lectric: checking the quick plugs', LH + 'j8zl0qjlvs-connector-quick-plug-check'], eblank: ['Lectric: the bike will not turn on', LH + 'p4m3dwx0ax-bike-won-t-turn-on-display-is-blank'],
     ebe7: ['Lectric: error E007', LH + 'biybr119bt-error-code-e-007'], ebe8: ['Lectric: error E008', LH + 'wrrkrc0cp8-error-code-e-008'],

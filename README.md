@@ -11,7 +11,7 @@ An interactive 3D repair guide for coffee machines, cars, 3D printers, e-bikes, 
 - **Coffee machines:** 19 semi-automatic espresso machines, 9 fully automatic (bean-to-cup) ones and 17 pod or capsule machines (Keurig and Nespresso), from 13 brands
 - **Cars:** 87 models from 32 brands sold in the US, with the manual year shown for each. Where we could not find a figure, the page says so
 - **3D printers:** Bambu Lab A1 mini, A1, P1S and P2S, Elegoo Centauri Carbon and Centauri Carbon 2, and Creality Ender-3 V3 SE, with the checks from the makers' own pages where they have them
-- **E-bikes:** Lectric XP4, with its error codes and the checks from its manual
+- **E-bikes:** Lectric XP 3.0 and XP4, Aventon Level.2, Level 3, Aventure.2 and Aventure 3, and Rad Power RadRunner 1, 2 and Plus and RadWagon 5, with their error codes and the checks from their manuals. The three RadRunner models start with the battery number, because of a US fire warning
 - **Robot vacuums:** iRobot Roomba (ordinary 600 series, i Series and j Series), Roborock (Q5, S7, S8), Shark (IQ and AI Robot) and eufy (RoboVac 11S, 30C, 15C Max), with six kinds of problems: debris left behind, not charging, not finding the base, stuck brushes and wheels, errors and Wi-Fi. The steps follow each maker's own pages and manuals
 - **Dishwashers:** Bosch (100, 300, 500 and 800 Series), Whirlpool, KitchenAid, GE, Samsung and LG, with six problems: water left at the bottom, dirty dishes, wet dishes, leaks, not starting and error codes. The steps follow each maker's own manuals and help pages
 - **Washing machines:** LG front load washers that stand by themselves, and one problem so far: shaking in the spin. The steps follow LG's own US pages
