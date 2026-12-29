@@ -251,3 +251,9 @@ N|Quieren $900 por cuatro llantas nuevas, están gastadas de un lado
 N|Me cobran $180 por cada llanta
 N|Me piden $1,200 por los amortiguadores delanteros, dicen que gotean aceite
 N|Presupuesto: llantas $600, montaje $100, alineación $120, total $820
+N|El taller quiere $500 por cambiar las bujías de mi Honda CR-V 2015
+N|Me cobran $900 por la bomba de agua, pierde anticongelante
+N|Cotizaron $450 por un balero de rueda, zumba más al ir rápido
+N|Me piden $250 por cambiar el aceite de la transmisión
+N|El taller quiere $1400 por un rodamiento de rueda y frenos delanteros
+S|Me cobran $600 por un balero de rueda, la rueda se está cayendo
