@@ -22671,6 +22671,22 @@
   "lg28fr/rffrost": "steps",
   "lg28fr/rfcold": "steps",
   "lg28fr/rfcode": "steps",
+  "lrf25fr/rfwarm": "mixed",
+  "lrf25fr/rfice": "model",
+  "lrf25fr/rfwater": "steps",
+  "lrf25fr/rfleak": "steps",
+  "lrf25fr/rfnoise": "steps",
+  "lrf25fr/rffrost": "steps",
+  "lrf25fr/rfcold": "steps",
+  "lrf25fr/rfcode": "steps",
+  "lrf27fr/rfwarm": "mixed",
+  "lrf27fr/rfice": "model",
+  "lrf27fr/rfwater": "steps",
+  "lrf27fr/rfleak": "steps",
+  "lrf27fr/rfnoise": "steps",
+  "lrf27fr/rffrost": "steps",
+  "lrf27fr/rfcold": "steps",
+  "lrf27fr/rfcode": "steps",
   "lgfr/rfwarm": "mixed",
   "lgfr/rfice": "model",
   "lgfr/rfwater": "steps",
@@ -22831,6 +22847,14 @@
   "kafr/rffrost": "steps",
   "kafr/rfcold": "steps",
   "kafr/rfcode": "steps",
+  "frfc23fr/rfwarm": "mixed",
+  "frfc23fr/rfice": "model",
+  "frfc23fr/rfwater": "steps",
+  "frfc23fr/rfleak": "steps",
+  "frfc23fr/rfnoise": "steps",
+  "frfc23fr/rffrost": "steps",
+  "frfc23fr/rfcold": "steps",
+  "frfc23fr/rfcode": "steps",
   "grsn26fr/rfwarm": "mixed",
   "grsn26fr/rfice": "model",
   "grsn26fr/rfwater": "steps",
@@ -60565,6 +60589,30 @@
    "general": 0,
    "withPage": 2
   },
+  "lrf25fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 3,
+   "withPage": 4
+  },
+  "lrf25fr/rfice": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 1
+  },
+  "lrf27fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 4,
+   "withPage": 3
+  },
+  "lrf27fr/rfice": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 1
+  },
   "lgfr/rfwarm": {
    "questions": 7,
    "reasons": 8,
@@ -60804,6 +60852,18 @@
    "reasons": 5,
    "general": 0,
    "withPage": 0
+  },
+  "frfc23fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 4
+  },
+  "frfc23fr/rfice": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 1
   },
   "grsn26fr/rfwarm": {
    "questions": 7,
@@ -61621,6 +61681,8 @@
   "bodr": {},
   "midr": {},
   "lg28fr": {},
+  "lrf25fr": {},
+  "lrf27fr": {},
   "lgfr": {},
   "sam28fr": {},
   "sam27fr": {},
@@ -61641,6 +61703,7 @@
   "whfr": {},
   "mtfr": {},
   "kafr": {},
+  "frfc23fr": {},
   "grsn26fr": {},
   "fdfr": {},
   "bofr": {},
