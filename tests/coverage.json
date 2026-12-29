@@ -22683,6 +22683,26 @@
   "kndr/drvent": "steps",
   "kndr/drwater": "none",
   "kndr/drcare": "none",
+  "lghpdr/drheat": "mixed",
+  "lghpdr/drslow": "model",
+  "lghpdr/drstart": "steps",
+  "lghpdr/drshort": "steps",
+  "lghpdr/drnoise": "steps",
+  "lghpdr/drsmell": "steps",
+  "lghpdr/drcode": "steps",
+  "lghpdr/drvent": "none",
+  "lghpdr/drwater": "steps",
+  "lghpdr/drcare": "steps",
+  "whhpdr/drheat": "mixed",
+  "whhpdr/drslow": "mixed",
+  "whhpdr/drstart": "steps",
+  "whhpdr/drshort": "steps",
+  "whhpdr/drnoise": "steps",
+  "whhpdr/drsmell": "steps",
+  "whhpdr/drcode": "steps",
+  "whhpdr/drvent": "none",
+  "whhpdr/drwater": "steps",
+  "whhpdr/drcare": "steps",
   "bodr/drheat": "mixed",
   "bodr/drslow": "mixed",
   "bodr/drstart": "steps",
@@ -60665,6 +60685,30 @@
    "general": 0,
    "withPage": 2
   },
+  "lghpdr/drheat": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 1,
+   "withPage": 2
+  },
+  "lghpdr/drslow": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 7
+  },
+  "whhpdr/drheat": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 1,
+   "withPage": 2
+  },
+  "whhpdr/drslow": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 6
+  },
   "bodr/drheat": {
    "questions": 3,
    "reasons": 4,
@@ -61830,6 +61874,8 @@
   "frdr": {},
   "sqdr": {},
   "kndr": {},
+  "lghpdr": {},
+  "whhpdr": {},
   "bodr": {},
   "midr": {},
   "lg28fr": {},
