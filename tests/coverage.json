@@ -22825,6 +22825,16 @@
   "sam63dr/drvent": "steps",
   "sam63dr/drwater": "none",
   "sam63dr/drcare": "none",
+  "sam53dr/drheat": "mixed",
+  "sam53dr/drslow": "mixed",
+  "sam53dr/drstart": "steps",
+  "sam53dr/drshort": "steps",
+  "sam53dr/drnoise": "steps",
+  "sam53dr/drsmell": "steps",
+  "sam53dr/drcode": "steps",
+  "sam53dr/drvent": "steps",
+  "sam53dr/drwater": "none",
+  "sam53dr/drcare": "none",
   "sam86dr/drheat": "mixed",
   "sam86dr/drslow": "mixed",
   "sam86dr/drstart": "steps",
@@ -23623,6 +23633,22 @@
   "grsc23fr/rffrost": "steps",
   "grsc23fr/rfcold": "steps",
   "grsc23fr/rfcode": "steps",
+  "ffht20fr/rfwarm": "mixed",
+  "ffht20fr/rfice": "model",
+  "ffht20fr/rfwater": "steps",
+  "ffht20fr/rfleak": "steps",
+  "ffht20fr/rfnoise": "steps",
+  "ffht20fr/rffrost": "steps",
+  "ffht20fr/rfcold": "steps",
+  "ffht20fr/rfcode": "steps",
+  "prsc22fr/rfwarm": "mixed",
+  "prsc22fr/rfice": "model",
+  "prsc22fr/rfwater": "steps",
+  "prsc22fr/rfleak": "steps",
+  "prsc22fr/rfnoise": "steps",
+  "prsc22fr/rffrost": "steps",
+  "prsc22fr/rfcold": "steps",
+  "prsc22fr/rfcode": "steps",
   "frte16fr/rfwarm": "mixed",
   "frte16fr/rfice": "model",
   "frte16fr/rfwater": "steps",
@@ -62093,6 +62119,18 @@
    "general": 1,
    "withPage": 4
   },
+  "sam53dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 1
+  },
+  "sam53dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 4
+  },
   "sam86dr/drheat": {
    "questions": 5,
    "reasons": 5,
@@ -63172,6 +63210,30 @@
    "reasons": 6,
    "general": 0,
    "withPage": 1
+  },
+  "ffht20fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 4,
+   "withPage": 2
+  },
+  "ffht20fr/rfice": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 1
+  },
+  "prsc22fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 2
+  },
+  "prsc22fr/rfice": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 3
   },
   "frte16fr/rfwarm": {
    "questions": 7,
@@ -64373,6 +64435,7 @@
   "lg7200dr": {},
   "lgdr": {},
   "sam63dr": {},
+  "sam53dr": {},
   "sam86dr": {},
   "sam41dr": {},
   "sam50dr": {},
@@ -64463,6 +64526,8 @@
   "kafr": {},
   "frfc23fr": {},
   "grsc23fr": {},
+  "ffht20fr": {},
+  "prsc22fr": {},
   "frte16fr": {},
   "grbn20fr": {},
   "ffht14fr": {},
