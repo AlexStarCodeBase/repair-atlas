@@ -102,14 +102,14 @@
 
   const STILL = /^(还是|越来越响|擦掉以后|别的代码)[^。]*[：，]?.*联系/;
   const BY = {
-    rfwarm: [[/^看冰箱里的灯/, 'rflook'], [/展示模式里/, 'rfdemo'], [/^灯不亮/, 'rfpower'], [/^把冷藏/, 'rfset'], [/出风口的食物/, 'rfvents'], [/门封/, 'rfseal'], [/./, 'rfround']],
+    rfwarm: [[/^看冰箱里的灯/, 'rflook'], [/展示模式里/, 'rfdemo'], [/^灯不亮/, 'rfpower'], [/^把冷藏|^按 |^用减号/, 'rfset'], [/出风口的食物/, 'rfvents'], [/门封/, 'rfseal'], [/./, 'rfround']],
     rfice: [[/铁臂的/, 'rficearm'], [/^(把冷冻)/, 'rficecold'], [/^接一杯水/, 'rfflow'], [/^滤水芯/, 'rffilter'], [/^看进水管/, 'rfline'], [/Test/, 'rftest'], [/^取出冰盒/, 'rfjam'], [/./, 'rficeon']],
-    rfwater: [[/锁|Sabbath|光条/, 'rflock'], [/^冰盒没推到底/, 'rfjam'], [/水压/, 'rfflow'], [/门都关紧/, 'rfdoors'], [/旁通塞/, 'rfbypass'], [/^慢的话|这时有水/, 'rftry'], [/3\/4 杯/, 'rfcup'], [/水箱会冻住/, 'rffrozen'], [/反渗透/, 'rfro'], [/空气|装满/, 'rfpurge'], [/进水管/, 'rfline'], [/./, 'rffilter']],
+    rfwater: [[/推到锁住/, 'rffilter'], [/出水口是不是关掉/, 'rflock'], [/压板/, 'rfpurge'], [/锁|Sabbath|光条/, 'rflock'], [/^冰盒没推到底/, 'rfjam'], [/水压/, 'rfflow'], [/门都关紧/, 'rfdoors'], [/旁通塞/, 'rfbypass'], [/^慢的话|这时有水/, 'rftry'], [/3\/4 杯/, 'rfcup'], [/水箱(?:会|可能)冻住/, 'rffrozen'], [/反渗透/, 'rfro'], [/空气|装满/, 'rfpurge'], [/进水管/, 'rfline'], [/./, 'rffilter']],
     rfleak: [[/^先擦干/, 'rfwipe'], [/^漏得停不下来/, 'rfshut'], [/^滤水芯用过|^一时没有/, 'rffilter'], [/滤水芯那里|取下滤水芯/, 'rfcrack'], [/纸巾/, 'rftowel'], [/^后面漏|进水管有没有裂|铜管/, 'rfjoint'], [/一直滴/, 'rfpurge'], [/倒空/, 'rfempty'], [/加水壶/, 'rfpitcher'], [/底下的接水盘/, 'rfpan'], [/往后仰/, 'rflean'], [/排水管堵/, 'rfdrain'], [/出冰的口/, 'rfchute'], [/门下面/, 'rfunder'], [/架子上/, 'rfshelf'], [/门开了很久/, 'rfdoors'], [/./, 'rfdrip']],
     rfnoise: [[/^咕噜/, 'rfgurg'], [/^嘶嘶/, 'rfhiss'], [/^噼啪/, 'rfpop'], [/^嗡嗡/, 'rfhum'], [/瓶子/, 'rfbottles'], [/^隔一阵/, 'rfbuzz'], [/顶上的东西|^抖动/, 'rfshake'], [/^滴滴/, 'rfbeep'], [/^门轴/, 'rfhinge'], [/风扇打到|风扇叶/, 'rffanice'], [/咔哒/, 'rfclick'], [/^砰/, 'rfbang'], [/进水管折弯/, 'rfline'], [/碰到了柜子/, 'rfrub'], [/./, 'rficefall']],
     rffrost: [[/手电/, 'rftorch'], [/^看门能不能|夹着/, 'rfdoors'], [/^看出冰口/, 'rfchute'], [/冰盒里有霜/, 'rfjam'], [/门封|夹一张纸/, 'rfseal'], [/^挪开挡住|出风口/, 'rfvents'], [/^看冷冻设|^冷藏设|^冷冻不要/, 'rfset'], [/放凉/, 'rfhot'], [/^少开门/, 'rfless'], [/自己化/, 'rfmelt'], [/干毛巾|干布/, 'rfwipefrost'], [/./, 'rflean']],
-    rfcold: [[/制冰机/, 'rficeoff'], [/车库|房间/, 'rfroom'], [/半满/, 'rfhalf'], [/感应器/, 'rfsensor'], [/出风口/, 'rfaway'], [/./, 'rfwarmer']],
-    rfcode: [[/断路器/, 'rfoff60'], [/^先看型号/, 'rfsticker'], [/^锁的图标/, 'rflock'], [/有门的图标/, 'rfbeep'], [/没有列别的/, 'rfwrite'], [/^Er FF|^F dH|^21E|^化冰前/, 'rfmelt'], [/^Ice Off/, 'rfjam'], [/^FF|冻的东西|^冻的/, 'rfthaw'], [/^要清掉|^停电以后/, 'rfreplug'], [/^F 开头/, 'rfwrite'], [/选你的品牌/, 'rfbrand'], [/贴纸/, 'rfsticker'], [/^灯亮/, 'rflook'], [/./, 'rfcode']],
+    rfcold: [[/制冰机/, 'rficeoff'], [/车库|房间/, 'rfroom'], [/半满/, 'rfhalf'], [/感应器/, 'rfsensor'], [/出风口|送风口/, 'rfaway'], [/./, 'rfwarmer']],
+    rfcode: [[/断路器/, 'rfoff60'], [/^先看型号/, 'rfsticker'], [/^锁的图标/, 'rflock'], [/有门的图标|^一直滴滴叫|^Door Alarm/, 'rfbeep'], [/没有列别的/, 'rfwrite'], [/^Er FF|^F dH|^21E|^化冰前/, 'rfmelt'], [/^Ice Off/, 'rfjam'], [/^FF|冻的东西|^冻的/, 'rfthaw'], [/^要清掉|^停电以后/, 'rfreplug'], [/^F 开头/, 'rfwrite'], [/选你的品牌/, 'rfbrand'], [/贴纸/, 'rfsticker'], [/^灯亮/, 'rflook'], [/./, 'rfcode']],
     rfother: [[/小冰箱/, 'rfmini'], [/冰盒/, 'rfrecall'], [/贴纸/, 'rfsticker'], [/嵌在/, 'rfbuiltin'], [/停电/, 'rfoutage'], [/./, 'rfcall']]
   };
   const pick = X.pick; X.pick = (zh, id, cat) => cat === 'fridge' ? STILL.test(zh) ? 'rfcall' : ((BY[id] || []).find(q => q[0].test(zh)) || [])[1] || '' : pick(zh, id, cat);

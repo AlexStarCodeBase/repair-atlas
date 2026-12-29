@@ -113,7 +113,7 @@
     drnoise: [[/尖叫，|别再用|皮带/, 'drworse'], [/阀|用燃气的/, 'drvalve'], [/滚轮压扁|滚轮/, 'drflat'], [/^空筒/, 'drempty'], [/拧成一团|抖散，再|尖叫声/, 'drball'], [/后面咔啦/, 'drrattle'], [/滤网下面/, 'drbelow'], [/机器顶上/, 'drtop'], [/平不平/, 'drlevel'], [/^咔啦响：衣袋|里外翻/, 'drpocket'], [/硬币/, 'drcoins'], [/./, 'drhum']],
     drsmell: [[/^闻到燃气/, 'drleave'], [/^有烧焦味/, 'drstop'], [/电线的味道/, 'drwire'], [/涂的那层|空筒开着/, 'drnew'], [/人造丝/, 'drsynth'], [/死老鼠/, 'dranimal'], [/火苗/, 'drblue'], [/^屏幕上是/, 'drscreen'], [/外面发烫/, 'drflow'], [/擦滚筒/, 'drrub'], [/^发霉/, 'drwash'], [/./, 'drroom']],
     drcode: [[/在上面选/, 'drplate'], [/^没有你的型号/, 'drrecall'], [/^说到/, 'drflow'], [/^关掉它|^别的字母/, 'drbreaker'], [/./, 'drscreen']],
-    drvent: [[/^拔掉插头/, 'drunplug'], [/^拆下机器/, 'drsweep'], [/^到屋外/, 'drouts'], [/^管子要用/, 'drmetal'], [/^每/, 'droften'], [/^必须/, 'droutdoor'], [/^都接好/, 'drtest'], [/./, 'drlong']],
+    drvent: [[/^拔掉插头/, 'drunplug'], [/^拆下机器/, 'drsweep'], [/^到屋外/, 'drouts'], [/^管子要用/, 'drmetal'], [/^每/, 'droften'], [/^必须/, 'droutdoor'], [/^都接好|^它能自己测/, 'drtest'], [/./, 'drlong']],
     drother: [[/^看机器后面/, 'drnovent'], [/^没有这根/, 'drheatpump'], [/一座塔/, 'drtower'], [/2023/, 'drrecall'], [/./, 'drplate']]
   };
   const pick = X.pick; X.pick = (zh, id, cat) => cat === 'dryer' ? STILL.test(zh) ? 'drcall' : ([...(NOV[id] || []), ...(BY[id] || [])].find(q => q[0].test(zh)) || [])[1] || '' : pick(zh, id, cat);
