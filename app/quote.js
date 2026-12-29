@@ -107,6 +107,9 @@
     // what one does to them or pays for them, up to the end of the phrase: "replace the front brakes", "换前刹车", "检查刹车"
     new RegExp('\\b(?:for|replac\\w+|chang\\w+|do|doing|did|done|redo\\w*|fix\\w*|install\\w*|need\\w*|get\\w*|want\\w*|check\\w*|inspect\\w*|measur\\w+|test\\w*|servic\\w+|look\\w* (?:at|over)|quot\\w+(?: \\w+)?(?: for| on)?|about|of) (?:' + SIDE + ' )*brakes?' + END, 'gi'),
     /(换|修|做|检查|检测|看看?|弄|更换|保养|测|报|问)(了|过|一下|一?下|前|后|左右|新|的|整套|全套|两个|四个|副|套|我的?|车的?)*(刹车|制动|脚刹|煞车)(?=[，。,.？?！!、\s]|$|的?(时候)?(报价|多少|要|吗|么|呢|吧|花|大概|需要|费|贵|值|和|跟|加))/g,
+    // brakes named beside another job in the same price: "new tires and front brakes", "轮胎和刹车"
+    new RegExp('(?<=\\b(?:t[iy]res?|struts?|shocks?|alternator|starter|battery|a\\/?c)\\s*(?:, and|,|and|&|\\+|plus|with)\\s*(?:' + SIDE + ' )*)\\bbrakes?' + END, 'gi'),
+    /(?<=(轮胎|车胎|减震器?|减振器?|避震器?|电瓶|电池|发电机|[起启]动机|空调)(和|跟|与|加|、|以及|还有|带)(前|后|四轮|四个)*)(刹车|制动|煞车)(?=[，。,.？?！!、\s]|$|的?报价|一共|总共|总价|[\d$￥¥])/g,
     // what the shop or the reader says of their state, when it is about wear and age: "brakes are at 20%", "front brakes are worn", "were replaced 3 years ago"
     /\b(front |rear |my |the |all )*brakes? (are|is|were|was|look\w*|have|has|had|got)( (been|a bit|little|getting|pretty|quite|almost|about|only|really|also|still|just|down to|at|last|recently|both|all))* (worn( down| out)?|thin(ning)?|due|low|old|original|new|rusty|dusty|dirty|replaced|changed|checked|inspected|measured|serviced|done|next|\d+ ?(%|percent|mm|\/32)|(\d+|three|two|four|five) (years?|months?|miles?))(?!\w)/gi,
     /(前|后|前后|四轮)(刹车|制动|煞车|刹)(?=[，。,.？?！!、\s]|$|报价|总价|多少|要(?!命)|[\d$￥¥一两三四五六七八九]|需要|大概|花|费|贵|值|都?该换|都?要换|薄|磨|旧)/g, /(刹车|制动|煞车)(都|也|已经|有点|比较|快)*(薄|磨损|磨薄|旧|老|该换|要换|到期|到寿命|换过|检查过|保养过|是(原厂|新|去年|前年)[^，。,.]{0,3})(了|的)?/g

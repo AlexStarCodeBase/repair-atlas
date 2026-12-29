@@ -45,9 +45,13 @@
   const BRAKE = /\bbrakes?\b|\b(brake )?(pads?|rotors?)\b|刹车|制动|煞车/i, ROW = ['brake', ...KINDS, 'battery', 'ac', 'compressor', 'recharge', 'leak'], KEY = { brake: 'thick', alternator: 'test', starter: 'test', tires: 'depth', shocks: 'why', battery: 'test', ac: 'why', compressor: 'why', recharge: 'leak', leak: 'leak' }, COOLS = ['ac', 'compressor', 'recharge', 'leak'];
   const SETS = []; ROW.forEach((a, i) => ROW.slice(i + 1).forEach((b, j) => { if (COOLS.includes(a)) return; SETS.push([a, b]); if (!COOLS.includes(b)) ROW.slice(i + j + 2).forEach(c => SETS.push([a, b, c])); }));
   const isJob = (j, x) => MORE[j] ? names(j, x) : j === 'brake' ? BRAKE.test(x) : j === 'battery' ? BATT.test(x) : AC.test(x) && !INDOOR.test(x);
+  const GOESON = /\b(and|plus|also|with|then|a|an|the|my|new|front|rear|back|all|both|four|two|set|pair|of|on|in|car|pads?|rotors?|replac\w*|install\w*|absorbers?|v|12)\b|[和跟加换前后左右新两四个条根套副的片盘器也还有并及与\d\s,，、.。;；&+-]/gi;
+  const listed = c => !DONE.test(c) && ROW.slice(0, 7).some(j => isJob(j, c)) && ![...KINDS.map(k => new RegExp(MORE[k][0].source, 'gi')), new RegExp(BRAKE.source, 'gi'), new RegExp(BATT.source, 'gi'), new RegExp(AC.source, 'gi'), GOESON].reduce((t, re) => t.replace(re, ' '), c).trim();
   function several(q, s, shop, amounts) {
     if (OTHERS.test(s) || OWN.test(s) || DONE.test(s) && !PRICED.test(s)) return null; const m = sums(q, amounts); if (!shop.test(s) && !m.all.length || !m.all.length && !TOTAL.test(s)) return null;
-    const on = clauses(s).filter(c => amounts(c).length || FIRM.test(c) || PRICED.test(c)).filter(c => !(DONE.test(c) && !PRICED.test(c))).map(alone), jobs = ROW.slice(0, 7).filter(j => on.some(c => isJob(j, c))); if (jobs.length < 2 || jobs.length > 3) return null;
+    // Behind a comma the list goes on: "$1,500 for shocks, front brakes and a battery", "报价 $1500，换轮胎和刹车".
+    const cs = clauses(s), paid = c => amounts(c).length || FIRM.test(c) || PRICED.test(c); let open = false;
+    const on = cs.filter(c => open = paid(c) || open && listed(c)).filter(c => !(DONE.test(c) && !PRICED.test(c))).map(alone), jobs = ROW.slice(0, 7).filter(j => on.some(c => isJob(j, c))); if (jobs.length < 2 || jobs.length > 3) return null;
     // "A battery or a starter" is a guess and not two jobs. A big battery, a patch or work of a kind that is not known here leaves the general page.
     const rest = c => [...KINDS.filter(k => jobs.includes(k)).map(k => MORE[k][2]), ...(jobs.includes('brake') ? [new RegExp(BRAKE.source, 'gi')] : [])].reduce((t, re) => t.replace(re, ' '), c);
     if (on.some(c => ELSEWHERE.test(rest(c)) || FILTER.test(c) || /\bor\b|或|还是/i.test(c) && jobs.filter(j => isJob(j, c)).length > 1) || jobs.includes('battery') && !V12.test(s) && (HIGH.test(s) || powered(q)) || jobs.includes('tires') && on.some(c => TIREFIX.test(c)) && !/\b(new|replac\w*)\b|换|新/i.test(s) || DIAG.test(s) && !on.some(c => WORK.test(c.replace(DIAG, ' ')))) return null;
