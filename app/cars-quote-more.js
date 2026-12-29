@@ -1,4 +1,4 @@
-// Sixteen more jobs for the quote card: spark plugs, a water pump, a wheel bearing, a transmission fluid service, a catalytic converter, a CV axle, a timing belt, a radiator, a head gasket, a transmission, a fuel pump, ball joints or control arms, a coolant change, a brake fluid change, cleaning the fuel injectors, and a wheel alignment. This file only holds words and patterns; cars-quote.js puts them beside its own jobs
+// Sixteen more jobs for the quote card: spark plugs, a water pump, a wheel bearing, a transmission fluid service, a catalytic converter, a CV axle, a timing belt, a radiator, a head gasket, a transmission, a fuel pump, ball joints or control arms, a coolant change, a brake fluid change, cleaning the fuel injectors, and a wheel alignment; and a card for a whole list in one price. This file only holds words and patterns; cars-quote.js puts them beside its own jobs
 // and does all the reading. A new job of the same shape (what was found, which part, the lines of the price) goes here: MORE, WHY, SPEC, SEEN, NOTES, FROM, OF, OPEN and its words in three languages.
 // Without this file the other jobs work as before.
 (function (root) {
@@ -411,9 +411,47 @@
   lay(LABEL, { zh: { cooling: '冷却液', bfluid: '刹车油', inject: '清洗喷油嘴', aligning: '四轮定位' }, en: { cooling: 'coolant change', bfluid: 'brake fluid', inject: 'injector cleaning', aligning: 'alignment' }, es: { cooling: 'cambio de refrigerante', bfluid: 'líquido de frenos', inject: 'limpieza de inyectores', aligning: 'alineación' } });
   LINE.push(['bfluid', MORE.bfluid[0]]);
 
+  // --- a whole list in one price: a service package, an oil change with other services, or more jobs than fit on a card each ---
+  const PACK = {
+    name: /\b\d{2,3}(k|[ ,]?000)([- ]?(miles?|mi|km))? (major |full )?(service|maintenance|check-?up)\b|\b(major|full|complete|scheduled) (service|maintenance)\b|\b(service|maintenance) (package|bundle|plan)\b|(\d+ ?万|\d+000) ?(公里|英里|迈)?的?(大|小)?保养|(大|小|全车|定期|深度|例行)保养|保养套餐|套餐/i,
+    extra: { oil: /\boil (and filter )?(change|service)\b|\b(change|replace) (the |my )?(engine )?oil\b|(换|更换)(了|个|一次)?机油(和?(滤芯|机滤))?|机油(更换|保养)?(?!灯|压)/gi, filter: /\b((engine|cabin|air|ac|a\/c) )+filters?\b|空调(滤芯|滤清器|格)|空气(滤芯|滤清器|格)|(机|空)滤/gi, rotate: /\bt[iy]re rotations?\b|\brotat\w+ (the |my |all |four )*t[iy]res\b|轮胎(换位|调位)/gi, cool: /\b(and|plus) (new |fresh )?(coolant|antifreeze)\b(?! (is|was|leak\w*|hoses?|tank|reservoir|level|temp\w*|loss|in|light)\b)/gi },
+    // "at my 60k service they want ...": when it was said, and not what is paid for
+    at: /\b(at|during|after|in|since) (the |my |a |its |our )*(last |first |next )?(\d{2,3}(k|[ ,]?000)([- ]?(miles?|mi|km))? |major |full |scheduled )+(service|maintenance)\b|保养(时|的时候|后|完)/gi,
+    with: ['cooling', 'bfluid', 'trans', 'inject', 'aligning', 'plugs']
+  };
+  lay(WHY, { pack: new RegExp(DUE, 'i') }); lay(SPEC, { pack: /\b(urgent|can wait|right away|not urgent)\b|(不|很|最)急|可以(先)?等|先做/i });
+  lay(SEEN, { pack: [['light', /\b(check )?engine light\b(?! (is |was )?(off|not))|\bcel\b|(故障|发动机)(指示)?灯/i], ['due', new RegExp(LONG.source + '|\\b\\d{2,3}k\\b', 'i')], ['fine', ...FINE]] });
+  lay(NOTES, { pack: ['ownplan', 'second'] }); lay(FROM, { ownplan: ['FTC', 'https://consumer.ftc.gov/articles/0211-auto-repair-basics'] });
+  lay(OF, { pack: 'engine' }); lay(OPEN, { pack: 'due' });
+  lay(TELL, {
+    en: { job: { pack: 'the whole list of work' }, ask: { pack: { why: 'tell me which items the carmaker\'s schedule asks for at this mileage, and what you found for each of the others', spec: 'tell me which ones are urgent and which can wait', items: 'price each item separately, with its parts and labor' } },
+      sees: { pack: { light: ['The check engine light is on.', 'Could you tell me the exact code first?'], due: ['The car has reached the mileage for a service.', ''], fine: ['The car runs normally.', ''] } }, last: { pack: 'Thank you for the details. Before I approve anything, could you call me about each item and put the ones I choose in writing with their prices?' } },
+    es: { job: { pack: 'toda la lista de trabajos' }, ask: { pack: { why: 'decir qué trabajos pide el plan del fabricante a este millaje y qué encontraron para cada uno de los demás', spec: 'decir cuáles son urgentes y cuáles pueden esperar', items: 'poner el precio de cada trabajo por separado, con piezas y mano de obra' } },
+      sees: { pack: { light: ['La luz del motor está encendida.', '¿Me puede decir primero el código exacto?'], due: ['El auto llegó al millaje de servicio.', ''], fine: ['El auto funciona con normalidad.', ''] } }, last: { pack: 'Gracias por los datos. Antes de autorizar algo, ¿me puede consultar cada trabajo y poner por escrito los que yo elija, con su precio?' } },
+    zh: { job: { pack: '单子上的全部项目' }, ask: { pack: { why: '告诉我哪几项是厂家保养表在这个里程要求做的，其余每项查到了什么', spec: '告诉我哪几项急、哪几项可以等', items: '把每一项的零件和人工分开报价' } },
+      sees: { pack: { light: ['发动机故障灯亮了。', '能否先告诉我具体的故障码？'], due: ['车到了保养里程。', ''], fine: ['车现在一切正常。', ''] } }, last: { pack: '谢谢说明。我同意之前，能否逐项跟我确认，把我选的项目和价钱写在单子上？' } }
+  });
+  lay(T, {
+    zh: { say: { pack: '单看总价还不能判断。先让店里逐项分开写，再对照手册的保养表，只做到期的和确实有毛病的。' }, q: { pack: '店里说过哪几项是厂家要求的，或哪几项急吗？' }, spec: { pack: '哪几项急，哪几项可以等' }, why: { pack: '哪几项是厂家要求的，其余为什么做' }, items: { pack: '每一项分开的价钱' },
+      hint: { pack: { why: '例如：手册只写火花塞和冷却液', spec: '例如：刹车急，其他可以等' } }, danger: { pack: '刹车发软、有焦味，或方向盘发松？点这里' }, link: { pack: '保养时间表：到底该换什么' },
+      note: { ownplan: '有的店自己定保养表，做得比厂家勤。拿手册里的保养表对一下。多出来的项目，请店里说明为什么要做。' },
+      see: { q: { pack: '车现在怎么样？' }, pack: { light: '发动机故障灯亮', due: '到了保养里程', fine: '一切正常' } }, mean: { pack: { light: '保养不一定能让灯灭。先读故障码，修它要另外说清楚。', due: '翻手册的保养表，看这个里程要做哪几项。单子上多出来的可以先不做。', fine: '没有毛病，就按手册来，不用一次做完整张单子。' } } },
+    en: { say: { pack: 'The total alone cannot tell you. First have the shop price each item apart. Then compare the list with the schedule in your manual, and do only what is due or what is really worn or broken.' }, q: { pack: 'Did the shop say which items the carmaker asks for, or which are urgent?' }, spec: { pack: 'Which are urgent, and which can wait' }, why: { pack: 'Which ones the carmaker asks for, and why the rest' }, items: { pack: 'A price for each item' },
+      hint: { pack: { why: 'For example: the manual lists only spark plugs and coolant', spec: 'For example: brakes are urgent, the rest can wait' } }, danger: { pack: 'Soft brakes, a burning smell or loose steering?' }, link: { pack: 'Maintenance schedule: what is really due' },
+      note: { ownplan: 'Some shops make their own schedule, with more frequent service than the carmaker\'s. Compare the list with your owner\'s manual, and ask the shop to explain anything beyond it.' },
+      see: { q: { pack: 'How is the car now?' }, pack: { light: 'Check engine light', due: 'Due by mileage', fine: 'Runs normally' } }, mean: { pack: { light: 'A service may not turn the light off. Have the code read first, and that repair priced apart.', due: 'Look at the schedule in the manual for this mileage. Items on the list that are not there can wait until the shop explains them.', fine: 'With nothing wrong, go by the manual. You do not have to do the whole list at once.' } } },
+    es: { say: { pack: 'El total solo no basta para saberlo. Primero pida el precio de cada trabajo por separado. Después compare la lista con el plan del manual y haga solo lo que toca o lo que de verdad está gastado o roto.' }, q: { pack: '¿El taller le dijo qué trabajos pide el fabricante o cuáles son urgentes?' }, spec: { pack: 'Cuáles son urgentes y cuáles pueden esperar' }, why: { pack: 'Cuáles pide el fabricante, y por qué los demás' }, items: { pack: 'El precio de cada trabajo' },
+      hint: { pack: { why: 'Por ejemplo: el manual solo pide bujías y refrigerante', spec: 'Por ejemplo: los frenos son urgentes, lo demás puede esperar' } }, danger: { pack: '¿Frenos blandos, olor a quemado o dirección floja?' }, link: { pack: 'Qué mantenimiento toca de verdad (en inglés)' },
+      note: { ownplan: 'Algunos talleres hacen su propio plan, con servicios más frecuentes que los del fabricante. Compare la lista con el manual del auto y pida que le expliquen lo que no esté ahí.' },
+      see: { q: { pack: '¿Cómo está el auto ahora?' }, pack: { light: 'Luz del motor encendida', due: 'Le toca por millaje', fine: 'Funciona normal' } }, mean: { pack: { light: 'Un servicio puede no apagar la luz. Pida primero que lean el código y el precio de esa reparación aparte.', due: 'Vea en el manual qué toca a este millaje. Lo que no esté ahí puede esperar hasta que el taller lo explique.', fine: 'Si no hay ningún problema, guíese por el manual. No tiene que hacer toda la lista de una vez.' } } }
+  });
+  lay(PRE, { zh: { pack: '' }, en: { pack: '' }, es: { pack: '' } });
+  lay(LABEL, { zh: { oil: '机油', filter: '滤芯', rotate: '轮胎换位' }, en: { oil: 'oil change', filter: 'filters', rotate: 'tire rotation' }, es: { oil: 'cambio de aceite', filter: 'filtros', rotate: 'rotación de llantas' } });
+  for (const k of ['oil', 'rotate']) LINE.push([k, new RegExp(PACK.extra[k].source, 'i')]);
+
   // A job that takes in others: a water pump along with a timing belt, the fluid along with a transmission, the alignment along with new tires.
   const OVER = { timing: ['pump', 'cooling'], gearbox: ['trans'], pump: ['cooling'], radiator: ['cooling'], head: ['cooling'], tires: ['aligning'], shocks: ['aligning'], arms: ['aligning'], axle: ['aligning'], bearing: ['aligning'], brake: ['bfluid'] };
 
-  const api = { MORE, WHY, SPEC, SEEN, LOOSE, STEAM, APART, SLACK, OVER, NOTES, FROM, OF, OPEN, STOP: { bearing: 'tow', axle: 'tow', arms: 'tow', bfluid: 'tow', aligning: 'tow' }, TELL, T, PRE, LABEL, LINE };
+  const api = { MORE, WHY, SPEC, SEEN, LOOSE, STEAM, APART, SLACK, PACK, OVER, NOTES, FROM, OF, OPEN, STOP: { bearing: 'tow', axle: 'tow', arms: 'tow', bfluid: 'tow', aligning: 'tow', pack: 'tow' }, TELL, T, PRE, LABEL, LINE };
   if (typeof module !== 'undefined') module.exports = api; else root.AtlasMoreQuotes = api;
 })(typeof self !== 'undefined' ? self : this);
