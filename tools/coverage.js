@@ -1,6 +1,7 @@
 // What each model is covered for, how far each check can be relied on, and what changed since the last count.
 // node tools/coverage.js           compare with tests/coverage.json and list what was added, removed or changed
-// node tools/coverage.js --write   accept the present state as the new count
+// node tools/coverage.js --write   accept the present state as the new count. The sums over all models are left out of the file,
+// because every new model changes them and two branches that add models would always conflict there
 const fs = require('fs'), path = require('path'), FILE = path.join(__dirname, '../tests/coverage.json');
 const T = require('../app/trace.js'), W = require('../app/works.js'), CW = require('../app/cars-works.js'), D = require('../app/cases.js');
 // The bean-to-cup and the pod machines join the same list on the page, but have their own problems, so they are counted apart.
@@ -29,5 +30,5 @@ module.exports = { count, compare, FILE };
 if (require.main === module) {
   const now = count(), had = fs.existsSync(FILE); console.log(JSON.stringify(now.totals)); console.log('faults: ' + now.faults.length + ', parts fitted in a circle: ' + now.circles.length + ', questions without a picture: ' + now.noPicture.length);
   if (had) for (const [k, v] of Object.entries(compare(JSON.parse(fs.readFileSync(FILE)), now))) if (Array.isArray(v) ? v.length : v) console.log(k + ': ' + (Array.isArray(v) ? v.length + '\n  ' + v.join('\n  ') : v));
-  if (process.argv.includes('--write')) { fs.writeFileSync(FILE, JSON.stringify(now, null, 1) + '\n'); console.log('written'); }
+  if (process.argv.includes('--write')) { const { records, examples } = now.totals; fs.writeFileSync(FILE, JSON.stringify({ ...now, totals: { records, examples } }, null, 1) + '\n'); console.log('written'); }
 }

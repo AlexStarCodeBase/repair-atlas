@@ -1,25 +1,5 @@
 {
  "totals": {
-  "coffee": 19,
-  "auto": 9,
-  "pod": 17,
-  "car": 87,
-  "printer": 7,
-  "ebike": 10,
-  "vacuum": 11,
-  "dish": 20,
-  "wash": 26,
-  "dryer": 27,
-  "fridge": 29,
-  "guided": 6333,
-  "combos": {
-   "mixed": 3157,
-   "general": 2750,
-   "common": 13100,
-   "steps": 1640,
-   "model": 426,
-   "none": 1810
-  },
   "records": 378,
   "examples": 45
  },
@@ -22009,6 +21989,14 @@
   "fdpc4221/dwcode": "steps",
   "fdpc4221/dwother": "none",
   "fdpc4221/dwnormal": "none",
+  "fdpc4314/dwwater": "model",
+  "fdpc4314/dwclean": "steps",
+  "fdpc4314/dwdry": "steps",
+  "fdpc4314/dwleak": "steps",
+  "fdpc4314/dwstart": "steps",
+  "fdpc4314/dwcode": "steps",
+  "fdpc4314/dwother": "none",
+  "fdpc4314/dwnormal": "none",
   "fdsp4401/dwwater": "model",
   "fdsp4401/dwclean": "steps",
   "fdsp4401/dwdry": "steps",
@@ -59119,6 +59107,12 @@
    "general": 0,
    "withPage": 4
   },
+  "fdpc4314/dwwater": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 5
+  },
   "fdsp4401/dwwater": {
    "questions": 4,
    "reasons": 5,
@@ -61568,6 +61562,7 @@
   "lgdw": {},
   "mdb4949": {},
   "fdpc4221": {},
+  "fdpc4314": {},
   "fdsp4401": {},
   "gdsh4715": {},
   "maytagdw": {},
