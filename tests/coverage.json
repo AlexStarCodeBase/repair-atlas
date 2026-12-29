@@ -21957,6 +21957,22 @@
   "gdf530/dwcode": "steps",
   "gdf530/dwother": "none",
   "gdf530/dwnormal": "steps",
+  "gdt630/dwwater": "model",
+  "gdt630/dwclean": "steps",
+  "gdt630/dwdry": "steps",
+  "gdt630/dwleak": "steps",
+  "gdt630/dwstart": "steps",
+  "gdt630/dwcode": "steps",
+  "gdt630/dwother": "none",
+  "gdt630/dwnormal": "steps",
+  "gdt226/dwwater": "model",
+  "gdt226/dwclean": "steps",
+  "gdt226/dwdry": "steps",
+  "gdt226/dwleak": "steps",
+  "gdt226/dwstart": "steps",
+  "gdt226/dwcode": "steps",
+  "gdt226/dwother": "none",
+  "gdt226/dwnormal": "steps",
   "dw80b70/dwwater": "model",
   "dw80b70/dwclean": "steps",
   "dw80b70/dwdry": "steps",
@@ -21973,6 +21989,14 @@
   "ldth555/dwcode": "steps",
   "ldth555/dwother": "none",
   "ldth555/dwnormal": "steps",
+  "ldth797/dwwater": "model",
+  "ldth797/dwclean": "steps",
+  "ldth797/dwdry": "steps",
+  "ldth797/dwleak": "steps",
+  "ldth797/dwstart": "steps",
+  "ldth797/dwcode": "steps",
+  "ldth797/dwother": "none",
+  "ldth797/dwnormal": "steps",
   "mieleg7/dwwater": "model",
   "mieleg7/dwclean": "steps",
   "mieleg7/dwdry": "steps",
@@ -22331,6 +22355,20 @@
   "gefront/wacode": "steps",
   "gefront/warecall": "none",
   "gefront/waring": "none",
+  "gfw148/wadoor": "mixed",
+  "gfw148/wastart": "mixed",
+  "gfw148/waleak": "mixed",
+  "gfw148/wafill": "mixed",
+  "gfw148/waover": "common",
+  "gfw148/wasupply": "common",
+  "gfw148/wadrain": "mixed",
+  "gfw148/wasmell": "mixed",
+  "gfw148/wapipe": "common",
+  "gfw148/washake": "model",
+  "gfw148/waother": "common",
+  "gfw148/wacode": "steps",
+  "gfw148/warecall": "none",
+  "gfw148/waring": "none",
   "getop/wadoor": "mixed",
   "getop/wastart": "mixed",
   "getop/waleak": "model",
@@ -22359,6 +22397,34 @@
   "gtw465/wacode": "steps",
   "gtw465/warecall": "none",
   "gtw465/waring": "common",
+  "gtw720/wadoor": "mixed",
+  "gtw720/wastart": "mixed",
+  "gtw720/waleak": "model",
+  "gtw720/wafill": "mixed",
+  "gtw720/waover": "common",
+  "gtw720/wasupply": "common",
+  "gtw720/wadrain": "mixed",
+  "gtw720/wasmell": "mixed",
+  "gtw720/wapipe": "common",
+  "gtw720/washake": "mixed",
+  "gtw720/waother": "common",
+  "gtw720/wacode": "steps",
+  "gtw720/warecall": "none",
+  "gtw720/waring": "common",
+  "waw285/wadoor": "model",
+  "waw285/wastart": "mixed",
+  "waw285/waleak": "mixed",
+  "waw285/wafill": "mixed",
+  "waw285/waover": "common",
+  "waw285/wasupply": "common",
+  "waw285/wadrain": "mixed",
+  "waw285/wasmell": "mixed",
+  "waw285/wapipe": "common",
+  "waw285/washake": "mixed",
+  "waw285/waother": "common",
+  "waw285/wacode": "steps",
+  "waw285/warecall": "none",
+  "waw285/waring": "none",
   "gtw585/wadoor": "mixed",
   "gtw585/wastart": "mixed",
   "gtw585/waleak": "model",
@@ -22537,6 +22603,16 @@
   "lg3400dr/drvent": "steps",
   "lg3400dr/drwater": "none",
   "lg3400dr/drcare": "none",
+  "lg8000dr/drheat": "mixed",
+  "lg8000dr/drslow": "mixed",
+  "lg8000dr/drstart": "steps",
+  "lg8000dr/drshort": "steps",
+  "lg8000dr/drnoise": "steps",
+  "lg8000dr/drsmell": "steps",
+  "lg8000dr/drcode": "steps",
+  "lg8000dr/drvent": "steps",
+  "lg8000dr/drwater": "none",
+  "lg8000dr/drcare": "none",
   "lg3900dr/drheat": "model",
   "lg3900dr/drslow": "mixed",
   "lg3900dr/drstart": "steps",
@@ -22697,6 +22773,16 @@
   "ge42dr/drvent": "steps",
   "ge42dr/drwater": "none",
   "ge42dr/drcare": "none",
+  "gfd14dr/drheat": "mixed",
+  "gfd14dr/drslow": "mixed",
+  "gfd14dr/drstart": "steps",
+  "gfd14dr/drshort": "steps",
+  "gfd14dr/drnoise": "steps",
+  "gfd14dr/drsmell": "steps",
+  "gfd14dr/drcode": "steps",
+  "gfd14dr/drvent": "steps",
+  "gfd14dr/drwater": "none",
+  "gfd14dr/drcare": "none",
   "ge65dr/drheat": "mixed",
   "ge65dr/drslow": "mixed",
   "ge65dr/drstart": "steps",
@@ -23109,6 +23195,14 @@
   "krfc30fr/rffrost": "steps",
   "krfc30fr/rfcold": "steps",
   "krfc30fr/rfcode": "steps",
+  "krfc704fr/rfwarm": "mixed",
+  "krfc704fr/rfice": "model",
+  "krfc704fr/rfwater": "steps",
+  "krfc704fr/rfleak": "steps",
+  "krfc704fr/rfnoise": "steps",
+  "krfc704fr/rffrost": "steps",
+  "krfc704fr/rfcold": "steps",
+  "krfc704fr/rfcode": "steps",
   "krmf706fr/rfwarm": "mixed",
   "krmf706fr/rfice": "model",
   "krmf706fr/rfwater": "steps",
@@ -23197,6 +23291,14 @@
   "ffht14fr/rffrost": "steps",
   "ffht14fr/rfcold": "steps",
   "ffht14fr/rfcode": "steps",
+  "ffss26fr/rfwarm": "mixed",
+  "ffss26fr/rfice": "model",
+  "ffss26fr/rfwater": "steps",
+  "ffss26fr/rfleak": "steps",
+  "ffss26fr/rfnoise": "steps",
+  "ffss26fr/rffrost": "steps",
+  "ffss26fr/rfcold": "steps",
+  "ffss26fr/rfcode": "steps",
   "grsn26fr/rfwarm": "mixed",
   "grsn26fr/rfice": "model",
   "grsn26fr/rfwater": "steps",
@@ -59505,6 +59607,18 @@
    "general": 0,
    "withPage": 5
   },
+  "gdt630/dwwater": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 4
+  },
+  "gdt226/dwwater": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 4
+  },
   "dw80b70/dwwater": {
    "questions": 5,
    "reasons": 7,
@@ -59516,6 +59630,12 @@
    "reasons": 7,
    "general": 0,
    "withPage": 5
+  },
+  "ldth797/dwwater": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 4
   },
   "mieleg7/dwwater": {
    "questions": 3,
@@ -60321,6 +60441,48 @@
    "general": 0,
    "withPage": 0
   },
+  "gfw148/wadoor": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 3,
+   "withPage": 0
+  },
+  "gfw148/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 0
+  },
+  "gfw148/waleak": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 0
+  },
+  "gfw148/wafill": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 0
+  },
+  "gfw148/wadrain": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 3,
+   "withPage": 0
+  },
+  "gfw148/wasmell": {
+   "questions": 8,
+   "reasons": 10,
+   "general": 2,
+   "withPage": 0
+  },
+  "gfw148/washake": {
+   "questions": 11,
+   "reasons": 11,
+   "general": 0,
+   "withPage": 0
+  },
   "getop/wadoor": {
    "questions": 5,
    "reasons": 5,
@@ -60403,6 +60565,90 @@
    "questions": 7,
    "reasons": 7,
    "general": 1,
+   "withPage": 0
+  },
+  "gtw720/wadoor": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 0
+  },
+  "gtw720/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "gtw720/waleak": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 0
+  },
+  "gtw720/wafill": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 0
+  },
+  "gtw720/wadrain": {
+   "questions": 5,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 0
+  },
+  "gtw720/wasmell": {
+   "questions": 5,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 0
+  },
+  "gtw720/washake": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 3,
+   "withPage": 0
+  },
+  "waw285/wadoor": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "waw285/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "waw285/waleak": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 0
+  },
+  "waw285/wafill": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 4,
+   "withPage": 0
+  },
+  "waw285/wadrain": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 3,
+   "withPage": 0
+  },
+  "waw285/wasmell": {
+   "questions": 8,
+   "reasons": 10,
+   "general": 8,
+   "withPage": 0
+  },
+  "waw285/washake": {
+   "questions": 11,
+   "reasons": 11,
+   "general": 5,
    "withPage": 0
   },
   "gtw585/wadoor": {
@@ -60921,6 +61167,18 @@
    "general": 3,
    "withPage": 1
   },
+  "lg8000dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 1
+  },
+  "lg8000dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 4
+  },
   "lg3900dr/drheat": {
    "questions": 5,
    "reasons": 5,
@@ -61108,6 +61366,18 @@
    "withPage": 4
   },
   "ge42dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 3,
+   "withPage": 4
+  },
+  "gfd14dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 1
+  },
+  "gfd14dr/drslow": {
    "questions": 6,
    "reasons": 8,
    "general": 3,
@@ -61665,6 +61935,18 @@
    "general": 0,
    "withPage": 1
   },
+  "krfc704fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 4
+  },
+  "krfc704fr/rfice": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 2
+  },
   "krmf706fr/rfwarm": {
    "questions": 7,
    "reasons": 8,
@@ -61796,6 +62078,18 @@
    "reasons": 6,
    "general": 0,
    "withPage": 1
+  },
+  "ffss26fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 2
+  },
+  "ffss26fr/rfice": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 2
   },
   "grsn26fr/rfwarm": {
    "questions": 7,
@@ -62664,8 +62958,11 @@
   "dw80r50": {},
   "dw80cg40": {},
   "gdf530": {},
+  "gdt630": {},
+  "gdt226": {},
   "dw80b70": {},
   "ldth555": {},
+  "ldth797": {},
   "mieleg7": {},
   "mieleg5": {},
   "mieledw": {},
@@ -62698,8 +62995,11 @@
   "sam73": {},
   "sam55": {},
   "gefront": {},
+  "gfw148": {},
   "getop": {},
   "gtw465": {},
+  "gtw720": {},
+  "waw285": {},
   "gtw585": {},
   "whfront": {},
   "wfw56": {},
@@ -62713,6 +63013,7 @@
   "sqtop": {},
   "elfront": {},
   "lg3400dr": {},
+  "lg8000dr": {},
   "lg3900dr": {},
   "lg4000dr": {},
   "lg7200dr": {},
@@ -62729,6 +63030,7 @@
   "ge70dr": {},
   "ge58dr": {},
   "ge42dr": {},
+  "gfd14dr": {},
   "ge65dr": {},
   "gefdr": {},
   "gedr": {},
@@ -62775,6 +63077,7 @@
   "gefr": {},
   "wrs325fr": {},
   "krfc30fr": {},
+  "krfc704fr": {},
   "krmf706fr": {},
   "wrs588fr": {},
   "mfi257fr": {},
@@ -62786,6 +63089,7 @@
   "frfc23fr": {},
   "grsc23fr": {},
   "ffht14fr": {},
+  "ffss26fr": {},
   "grsn26fr": {},
   "fdfr": {},
   "boclfr": {},
