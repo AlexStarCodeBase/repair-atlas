@@ -9,16 +9,16 @@
   "vacuum": 11,
   "dish": 20,
   "wash": 22,
-  "dryer": 21,
+  "dryer": 24,
   "fridge": 24,
-  "guided": 6283,
+  "guided": 6289,
   "combos": {
-   "mixed": 3128,
+   "mixed": 3133,
    "general": 2750,
    "common": 13082,
-   "steps": 1570,
-   "model": 405,
-   "none": 1792
+   "steps": 1588,
+   "model": 406,
+   "none": 1798
   },
   "records": 378,
   "examples": 45
@@ -22469,6 +22469,36 @@
   "gedr/drvent": "steps",
   "gedr/drwater": "none",
   "gedr/drcare": "none",
+  "wh49dr/drheat": "model",
+  "wh49dr/drslow": "mixed",
+  "wh49dr/drstart": "steps",
+  "wh49dr/drshort": "steps",
+  "wh49dr/drnoise": "steps",
+  "wh49dr/drsmell": "steps",
+  "wh49dr/drcode": "steps",
+  "wh49dr/drvent": "steps",
+  "wh49dr/drwater": "none",
+  "wh49dr/drcare": "none",
+  "mt62dr/drheat": "mixed",
+  "mt62dr/drslow": "mixed",
+  "mt62dr/drstart": "steps",
+  "mt62dr/drshort": "steps",
+  "mt62dr/drnoise": "steps",
+  "mt62dr/drsmell": "steps",
+  "mt62dr/drcode": "steps",
+  "mt62dr/drvent": "steps",
+  "mt62dr/drwater": "none",
+  "mt62dr/drcare": "none",
+  "mt66dr/drheat": "mixed",
+  "mt66dr/drslow": "mixed",
+  "mt66dr/drstart": "steps",
+  "mt66dr/drshort": "steps",
+  "mt66dr/drnoise": "steps",
+  "mt66dr/drsmell": "steps",
+  "mt66dr/drcode": "steps",
+  "mt66dr/drvent": "steps",
+  "mt66dr/drwater": "none",
+  "mt66dr/drcare": "none",
   "whdr/drheat": "model",
   "whdr/drslow": "mixed",
   "whdr/drstart": "steps",
@@ -60055,6 +60085,42 @@
    "general": 5,
    "withPage": 0
   },
+  "wh49dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 4
+  },
+  "wh49dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 5
+  },
+  "mt62dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 2
+  },
+  "mt62dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 1
+  },
+  "mt66dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 2
+  },
+  "mt66dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 4
+  },
   "whdr/drheat": {
    "questions": 5,
    "reasons": 5,
@@ -61150,6 +61216,9 @@
   "ge65dr": {},
   "gefdr": {},
   "gedr": {},
+  "wh49dr": {},
+  "mt62dr": {},
+  "mt66dr": {},
   "whdr": {},
   "mtdr": {},
   "amdr": {},

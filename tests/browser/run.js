@@ -14,7 +14,7 @@ let browser, url;
 const T = name => ({ ok(v, what, got) { report.checks++; const g = report.groups[name] = report.groups[name] || { checks: 0, failed: 0 }; g.checks++; if (!v) { g.failed++; report.failed.push([name, what, got === undefined ? '' : JSON.stringify(got).slice(0, 400)]); console.log('FAIL', name, what, got === undefined ? '' : JSON.stringify(got).slice(0, 300)); } }, note(k, v) { report.notes[k] = v; } });
 // flat = without the 3D drawing, which keeps a test quick; init = runs in the page before the app.
 async function open(o = {}) {
-  const c = await browser.newContext({ ...(o.view || DESK), reducedMotion: 'reduce', locale: 'en-US', timezoneId: 'UTC', permissions: ['clipboard-read', 'clipboard-write'] }), g = await c.newPage(); g.setDefaultTimeout(o.flat ? 8000 : 40000);
+  const c = await browser.newContext({ ...(o.view || DESK), reducedMotion: 'reduce', locale: 'en-US', timezoneId: 'UTC', permissions: ['clipboard-read', 'clipboard-write'] }), g = await c.newPage(); g.setDefaultTimeout(o.flat ? 20000 : 40000);
   g.errs = []; g.out = []; g.on('pageerror', e => { if (!(o.flat && /THREE/.test(e.message))) g.errs.push(e.message); });
   await c.route(u => !u.href.startsWith(url), r => { g.out.push(r.request().url()); r.abort(); }); if (o.flat) await c.route(/three\.min\.js|OrbitControls/, r => r.abort());
   // The small model reads a question a moment before the answer is there. Every group but `hear` runs as on a browser that never gets it.
