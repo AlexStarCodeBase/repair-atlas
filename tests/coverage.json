@@ -21909,6 +21909,14 @@
   "wdt750/dwcode": "steps",
   "wdt750/dwother": "none",
   "wdt750/dwnormal": "none",
+  "kdte334/dwwater": "model",
+  "kdte334/dwclean": "steps",
+  "kdte334/dwdry": "steps",
+  "kdte334/dwleak": "steps",
+  "kdte334/dwstart": "steps",
+  "kdte334/dwcode": "steps",
+  "kdte334/dwother": "none",
+  "kdte334/dwnormal": "none",
   "kdtm404/dwwater": "model",
   "kdtm404/dwclean": "steps",
   "kdtm404/dwdry": "steps",
@@ -60181,6 +60189,12 @@
    "general": 0,
    "withPage": 4
   },
+  "kdte334/dwwater": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 4
+  },
   "kdtm404/dwwater": {
    "questions": 4,
    "reasons": 6,
@@ -64732,6 +64746,7 @@
   "bosch800": {},
   "wdf520": {},
   "wdt750": {},
+  "kdte334": {},
   "kdtm404": {},
   "gdt645": {},
   "dw80cg54": {},
