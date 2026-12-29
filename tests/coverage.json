@@ -23650,7 +23650,47 @@
   "fdrg/rgsurf": "steps",
   "fdrg/rgcode": "steps",
   "fdrg/rglock": "common",
-  "fdrg/rgsafe": "common"
+  "fdrg/rgsafe": "common",
+  "mtrg/rgburn": "mixed",
+  "mtrg/rgoven": "mixed",
+  "mtrg/rgtemp": "mixed",
+  "mtrg/rgclick": "steps",
+  "mtrg/rgsurf": "steps",
+  "mtrg/rgcode": "steps",
+  "mtrg/rglock": "steps",
+  "mtrg/rgsafe": "common",
+  "karg/rgburn": "mixed",
+  "karg/rgoven": "mixed",
+  "karg/rgtemp": "mixed",
+  "karg/rgclick": "steps",
+  "karg/rgsurf": "steps",
+  "karg/rgcode": "steps",
+  "karg/rglock": "steps",
+  "karg/rgsafe": "common",
+  "borg/rgburn": "mixed",
+  "borg/rgoven": "mixed",
+  "borg/rgtemp": "mixed",
+  "borg/rgclick": "common",
+  "borg/rgsurf": "common",
+  "borg/rgcode": "steps",
+  "borg/rglock": "common",
+  "borg/rgsafe": "common",
+  "elrg/rgburn": "mixed",
+  "elrg/rgoven": "mixed",
+  "elrg/rgtemp": "general",
+  "elrg/rgclick": "common",
+  "elrg/rgsurf": "steps",
+  "elrg/rgcode": "steps",
+  "elrg/rglock": "common",
+  "elrg/rgsafe": "common",
+  "cfrg/rgburn": "model",
+  "cfrg/rgoven": "model",
+  "cfrg/rgtemp": "mixed",
+  "cfrg/rgclick": "steps",
+  "cfrg/rgsurf": "steps",
+  "cfrg/rgcode": "steps",
+  "cfrg/rglock": "steps",
+  "cfrg/rgsafe": "common"
  },
  "guided": {
   "bes450/nopower": {
@@ -63036,6 +63076,96 @@
    "reasons": 5,
    "general": 1,
    "withPage": 1
+  },
+  "mtrg/rgburn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 0
+  },
+  "mtrg/rgoven": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 0
+  },
+  "mtrg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "karg/rgburn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 0
+  },
+  "karg/rgoven": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 2,
+   "withPage": 0
+  },
+  "karg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "borg/rgburn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 5
+  },
+  "borg/rgoven": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 3,
+   "withPage": 3
+  },
+  "borg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 4,
+   "withPage": 1
+  },
+  "elrg/rgburn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 0
+  },
+  "elrg/rgoven": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 3,
+   "withPage": 0
+  },
+  "elrg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 5,
+   "withPage": 0
+  },
+  "cfrg/rgburn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 5
+  },
+  "cfrg/rgoven": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 3
+  },
+  "cfrg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 2
   }
  },
  "demos": {
@@ -63862,7 +63992,12 @@
   "whrg": {},
   "smrg": {},
   "lgrg": {},
-  "fdrg": {}
+  "fdrg": {},
+  "mtrg": {},
+  "karg": {},
+  "borg": {},
+  "elrg": {},
+  "cfrg": {}
  },
  "noPicture": [],
  "faults": [],

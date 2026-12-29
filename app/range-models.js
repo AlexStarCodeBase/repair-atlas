@@ -31,6 +31,20 @@
       lock: ['屏幕上有锁的图标、LOC 或 DEMO，就是锁住了，或开着演示模式。按住有锁图标的键 3 秒，演示模式按说明书关。设了延时开始，就取消重来。', 'A padlock, LOC or DEMO on the display means that it is locked or in demo mode. Hold the button with the padlock for 3 seconds. The manual shows how to end demo mode. Cancel a delayed start and begin again.'],
       adj: ['在说明书里找“温度校准”，照着调高或调低。先调 15°F 试试。', '很多烤箱自己就能调，按哪几个键各家不同。', 'Look for "temperature calibration" in the manual and set it higher or lower as it says. Try 15°F first.', 'On many ovens the owner can do this, but the buttons differ by maker.'] }
   };
+  // Makers whose pages say the same as a sister brand's take its words over; what is their own stands here.
+  const own = (from, name, keys, more) => ({ ...from, own: keys.split(' '), shop: [name + ' 客服', name + ' support'], ...more });
+  Object.assign(V, {
+    mtr: own(V.whr, 'Maytag', 'rgmnone rgmsome rgmtemp rgmelec rgmgas'),
+    kar: own(V.whr, 'KitchenAid', 'rgknone rgksome rgktemp rgkelec rgkgas'),
+    bor: own(V.any, 'Bosch', 'rgbgas rgbel rgbcodes', { off: ['5 分钟', '5 minutes'],
+      lock: ['先看选了温度没有。按键没反应，按住 Panel Lock 键 3 秒解锁。', 'See first that a temperature is set. If the buttons do not respond, hold Panel Lock for 3 seconds to unlock them.'],
+      adj: ['烤箱关着时进设置，找 Temperature Offset，调高或调低，再按 Enter。最多能调 35°F。', '在 HGI8054UC 上是第 9 项。你的不同，就按你的说明书来。', 'With the oven off, open the settings, find Temperature Offset, set it higher or lower and press Enter. It goes up to 35°F either way.', 'On the HGI8054UC it is item 9. If yours differs, follow your manual.'] }),
+    elr: own(V.any, 'Electrolux', 'rgeburn rgeheat rgecodes rgef10 rgelock', { off: SEC30,
+      lock: ['屏幕上是一条横线或 Lock，是锁住了：按住 OFF 6 秒，门和按键就会解锁。设了延时开始，就取消重来。', 'If the display shows a dash or Lock, it is locked: hold OFF for 6 seconds, and the door and the buttons unlock. Cancel a delayed start and begin again.'] }),
+    cfr: own(V.ger, 'Café', 'rgcman ' + V.ger.own.join(' '), { shop: ['Café（GE Appliances）客服', 'Café support at GE Appliances'],
+      lock: ['开着安息日模式，或时钟没设好，它不工作，照说明书弄好。屏幕上是 UNLOCK CONTROLS 或锁的图标，是按键锁住了：点锁的图标，再点 Unlock。', 'It does not work in Sabbath mode or with the clock not set, and the manual shows how to change that. UNLOCK CONTROLS or a padlock on the display means that the controls are locked: tap the padlock, then Unlock.'],
+      adj: ['在 Settings 里的 Cooking 找 Adjust Temperature，调高或调低。最多能调 35°F。', '这是有彩色屏幕的 C2S950 的按法。上下两个烤箱要分开调。你的不同，就按你的说明书来。', 'In the settings, under Cooking, find Adjust Temperature and set it higher or lower. It goes up to 35°F either way.', 'This is how the C2S950 with its color display does it. Two ovens are set separately. If yours differs, follow your manual.'] })
+  });
   const FAMS = Object.keys(V), endOf = (v, zh, en) => [`${zh}联系 ${v.shop[0]}，把型号、用电还是用燃气、上面每一步的结果告诉他们。`.replace('联系 厂家', '联系厂家'), `${en} contact ${v.shop[1]}. Tell them the model number, whether it is gas or electric, and what each step showed.`];
 
   // --- a gas burner that does not light ---
@@ -85,6 +99,8 @@
     any: v => list(...CZ, [GASN, ALLC, OFFK, ['刚擦过或汤水漫过，里面还湿。关着，晾几个小时。', 'After cleaning or a spill it is still wet inside. Leave it off for a few hours to dry.'], CAPS, WIPE, still(v, ...CB)])
   };
 
+  click.mtr = click.kar = click.whr; click.cfr = click.ger;
+
   const EZ = ['电炉头不热', '先看是一个不热还是都不热。', 'An electric burner does not heat', 'See first whether it is one burner or all of them.'], CYC = ['一会儿红一会儿不红，是正常的，开到最大也会这样，它在控制温度。', 'Glowing and going dark in turn is normal, even on high. That is how it holds the heat.'], EB = ['还是不热', 'Still cold'];
   const ALLE = v => [`都不热：到配电箱关掉它的两个断路器 ${v.off[0]}，再合上。合上又跳，请电工来查。`, `If all of them are cold, switch both of its breakers off at the home panel for ${v.off[1]}, then on. If they trip again, call an electrician.`], NEWI = ['刚装好就都不热，可能是电源线接错了，请装机的人来。', 'If none have worked since it was installed, the cord may be connected wrong. Call the installer.'];
   const PANI = ['电磁炉要用磁铁吸得住的平底锅，大小要合适，放在圈的中间。', 'An induction cooktop needs a flat pan that a magnet sticks to, of the right size and in the middle of the ring.'];
@@ -98,6 +114,10 @@
     any: v => list(...EZ, [CYC, ALLE(v), SWAP, PANI, NEWI, still(v, ...EB)])
   };
 
+  surf.mtr = surf.whr; surf.cfr = surf.ger;
+  surf.kar = v => list(...EZ, [CYC, ['Keep Warm 和 Simmer 这种小火，热着也不会红。', 'On low settings such as Keep Warm and Simmer it is hot without glowing.'], ['按键锁住了，灶面和烤箱都用不了。照说明书解锁。', 'With the control lock on, neither the cooktop nor the oven works. The manual shows how to unlock it.'], ALLE(v), still(v, ...EB)]);
+  surf.elr = v => list(...EZ, [CYC, ['锅底要平，不要太轻，大小和圈差不多。', 'The pan needs a flat bottom, some weight, and about the size of the ring.'], SWAP, ['玻璃面的：关掉断路器 30 秒，再合上试一次。', 'With a glass top, switch the breaker off for 30 seconds, switch it on and try again.'], NEWI, still(v, ...EB)]);
+
   const KZ = ['屏幕上有代码', '先记下代码，再在下面找。', 'The display shows a code', 'Write the code down, then find it below.'], NEXT = v => [`别的代码，或又出现：关掉它的断路器，别用烤箱，联系 ${v.shop[0]}，把型号和代码告诉他们。`.replace('联系 厂家', '联系厂家'), `Any other code, or it comes back: switch its breaker off, do not use the oven and contact ${v.shop[1]} with the model number and the code.`];
   const RST = v => [`关掉断路器 ${v.off[0]}，再合上，有的代码就没了。`, `Switch the breaker off for ${v.off[1]}, then on. Some codes go away with that.`];
   const codes = {
@@ -110,6 +130,11 @@
     any: v => list(...KZ, [['同一个代码，各家的意思不一样。在上面选你的品牌，再查。', 'The same code means different things on different makes. Choose your brand above and look it up.'], ['没有你的品牌，就看说明书里的代码表。', 'If yours is not there, look at the list of codes in its manual.'], ['锁的图标或 LOC：按键锁住了。按住有锁图标的键 3 秒。', 'A padlock or LOC: the buttons are locked. Hold the button with the padlock for 3 seconds.'], RST(v), NEXT(v)])
   };
 
+  codes.mtr = codes.kar = codes.whr; codes.cfr = codes.ger;
+  codes.bor = v => list(...KZ, [['E011：面板脏了或湿了。擦干净、擦干，再关掉断路器 5 分钟，然后合上。', 'E011: the panel is dirty or wet. Wipe it clean and dry, switch the breaker off for 5 minutes, then on.'], ['E005 或 E100：电子部分出错了。关掉断路器 5 分钟，再合上。', 'E005 or E100: a fault in the electronics. Switch the breaker off for 5 minutes, then on.'], ['E126：门锁。取消 Self Clean，等门自己解锁，再重新开始。', 'E126: the door lock. Cancel Self Clean, wait until the door unlocks and start it again.'], ['E302：里面过热了。把灶面上的锅挪开，关掉，放凉。又出现，就联系厂家。', 'E302: it got too hot inside. Move the pans away, turn it off and let it cool. If it comes back, contact the maker.'],
+    ['ERR 或 toP：自动清洁时开了灶面。把灶面都关掉，再重新开始清洁。', 'ERR or toP: a burner was on during a self clean. Turn every burner off and start the cleaning again.'], ['E310：来的电不对，请电工来查。E101：温度感应器，要修。', 'E310: the power supply is wrong, so call an electrician. E101: the temperature sensor, which needs a repair.'], NEXT(v)]);
+  codes.elr = v => list(...KZ, [['一条横线：锁住了。按住 OFF 6 秒。', 'A dash: it is locked. Hold OFF for 6 seconds.'], ['F10：烤箱热得过头。马上关掉它的断路器，放凉，30 秒以后再合上。又出现就别再用。', 'F10: the oven got far too hot. Switch its breaker off at once and let it cool, for 30 seconds at least, then switch it on. If it comes back, stop using it.'], ['F40 或 F41：灶面锁住了。F90 到 F94：门锁，照“烤箱门锁住了”做。F1：按键。关掉断路器 30 秒，再合上。', 'F40 or F41: the cooktop is locked. F90 to F94: the door lock, so follow the steps for a locked oven door. F1: the keypad. Switch the breaker off for 30 seconds, then on.'], ['F3、F20 或 F26 是里面的连接，F30 或 F31 是探头。又出现就要修。', 'F3, F20 or F26 is a connection inside, and F30 or F31 the probe. If the code comes back, it needs a repair.'], NEXT(v)]);
+
   const LZ = ['烤箱门锁住了，打不开', '先等它放凉，不要硬拉。', 'The oven door is locked', 'Let it cool first. Do not pull hard.'], FORCE = ['不要撬，也不要硬拉。锁钩会弯，玻璃会碎。', 'Do not pry or pull hard. The latch can bend and the glass can break.'], HOT = ['刚自动清洁过，里面还很烫，门会一直锁着。等 30 到 90 分钟放凉。', 'After a self clean it is still very hot inside and the door stays locked. Give it 30 to 90 minutes to cool.'], LB = ['凉透了还是打不开', 'It is cold and still will not open'];
   const lock = {
     ger: v => list(...LZ, [FORCE, ['按 Clear/Off，等烤箱完全放凉，再试着开门。', 'Press Clear/Off, let the oven cool completely and try the door.'], ['有手动锁的把手，凉了以后拨到最左边。平时烤东西不要碰它。', 'If it has a latch handle, move it all the way to the left once the oven is cool. Leave it alone when you bake.'], ['还锁着，就关掉断路器几分钟，再合上。', 'If it is still locked, switch the breaker off for a few minutes, then on.'], still(v, ...LB)]),
@@ -117,6 +142,12 @@
     fdr: v => list(...LZ, [FORCE, HOT, ['屏幕上是 F90 到 F94，说的就是门锁。关掉断路器 30 秒，再合上。', 'F90 to F94 on the display is about the door lock. Switch the breaker off for 30 seconds, then on.'], still(v, ...LB)]),
     any: v => list(...LZ, [FORCE, HOT, ['按 Cancel 或 Off，等 30 秒，别按别的键，让锁退回去。', 'Press Cancel or Off and wait 30 seconds without pressing anything, so that the lock can move back.'], ['还锁着，就关掉断路器 1 分钟，再合上。', 'If it is still locked, switch the breaker off for 1 minute, then on.'], still(v, ...LB)])
   };
+
+  const WAITC = ['按 Cancel/Off，等 30 秒，别按别的键，让锁退回去，再开门。', 'Press Cancel/Off, wait 30 seconds without pressing anything, so that the lock can move back, and open the door.'];
+  lock.mtr = lock.kar = v => list(...LZ, [FORCE, HOT, WAITC, ['清洁时停过电：来电以后选 Self Clean，再按 Cancel，等几分钟。', 'If the power went out during a self clean, choose Self Clean once it is back, then press Cancel and wait a few minutes.'], ['还锁着，就关掉断路器 1 分钟，再合上。', 'If it is still locked, switch the breaker off for 1 minute, then on.'], ['有锁的把手的，放凉以后拨到左边。', 'If it has a latch handle, move it to the left once the oven is cool.'], still(v, ...LB)]);
+  lock.bor = v => list(...LZ, [FORCE, HOT, ['凉了还锁着：关掉断路器，等 5 分钟，再合上。', 'If it is cool and still locked, switch the breaker off, wait 5 minutes and switch it on.'], still(v, ...LB)]);
+  lock.elr = v => list(...LZ, [FORCE, HOT, ['屏幕上是 Lock 或一条横线：按住 OFF 6 秒，等 15 秒让锁退回去。', 'If the display shows Lock or a dash, hold OFF for 6 seconds and give the lock 15 seconds to move back.'], ['屏幕上是 F90 到 F94，说的就是门锁。关掉断路器 30 秒，再合上。', 'F90 to F94 on the display is about the door lock. Switch the breaker off for 30 seconds, then on.'], still(v, ...LB)]);
+  lock.cfr = v => list(...LZ, [FORCE, ['自动清洁或蒸汽清洁时门会锁着。按亮着的 Cancel，等烤箱放凉，再开门。', 'The door stays locked during a self clean or steam clean. Press the lit Cancel pad, let the oven cool and open the door.'], ['还锁着，就关掉断路器几分钟，再合上。', 'If it is still locked, switch the breaker off for a few minutes, then on.'], still(v, ...LB)]);
 
   // The front knobs of some electric ranges are turned on by a bump: two recalls, and what everybody can do.
   const SAFETY = list('旋钮被碰开、召回，和别拿烤箱取暖', '前面的旋钮会被人或宠物碰开。Samsung 和 LG 的电炉为此召回过。', 'Knobs bumped on, recalls, and heating the room', 'People and pets can bump front knobs on. Samsung and LG recalled electric ranges over it.', [
@@ -132,10 +163,10 @@
   const JOBS = { rgclick: each(click), rgsurf: each(surf), rgcode: each(codes), rglock: each(lock), rgsafe: Object.fromEntries(FAMS.map(k => [k, SAFETY])) };
   // The pages behind each list. A maker that has no page about it gets the general list, with the pages of the makers that say so.
   const FROM = {
-    rgclick: { ger: ['rggclick', 'rggslow'], whr: ['rgwclick'], smr: ['rgsburn'], any: ['rggclick', 'rgwclick', 'rgsburn', 'rgaga'] },
-    rgsurf: { ger: ['rggsurf', 'rggfaq'], whr: ['rgwcoil', 'rgwglass'], smr: ['rgssurf', 'rgscodes'], lgr: ['rglelec', 'rglcodes'], fdr: ['rgfheat', 'rgfelec'], any: ['rggsurf', 'rgwglass', 'rgssurf', 'rgfheat'] },
-    rgcode: { ger: ['rggcodes'], whr: ['rgwcodes'], smr: ['rgscodes'], lgr: ['rglcodes'], fdr: ['rgfcodes'], any: ['rggcodes', 'rgwcodes', 'rglcodes'] },
-    rglock: { ger: ['rgglock', 'rggfaq'], whr: ['rgwlock'], fdr: ['rgfcodes', 'rgwlock'], any: ['rgwlock', 'rgglock'] },
+    rgclick: { mtr: ['rgmclick'], kar: ['rgkclick'], cfr: ['rggclick', 'rggslow'], ger: ['rggclick', 'rggslow'], whr: ['rgwclick'], smr: ['rgsburn'], any: ['rggclick', 'rgwclick', 'rgsburn', 'rgaga'] },
+    rgsurf: { mtr: ['rgmcoil', 'rgmglass'], kar: ['rgkglass'], elr: ['rgeheat', 'rgecycle'], cfr: ['rggsurf', 'rggfaq'], ger: ['rggsurf', 'rggfaq'], whr: ['rgwcoil', 'rgwglass'], smr: ['rgssurf', 'rgscodes'], lgr: ['rglelec', 'rglcodes'], fdr: ['rgfheat', 'rgfelec'], any: ['rggsurf', 'rgwglass', 'rgssurf', 'rgfheat'] },
+    rgcode: { mtr: ['rgmcodes'], kar: ['rgkcodes'], bor: ['rgbcodes'], elr: ['rgecodes', 'rgef10', 'rgef90'], cfr: ['rggcodes'], ger: ['rggcodes'], whr: ['rgwcodes'], smr: ['rgscodes'], lgr: ['rglcodes'], fdr: ['rgfcodes'], any: ['rggcodes', 'rgwcodes', 'rglcodes'] },
+    rglock: { mtr: ['rgmlock'], kar: ['rgklock'], bor: ['rgbgas', 'rgbel', 'rgwlock'], elr: ['rgelock', 'rgef90', 'rgwlock'], cfr: ['rgcman', 'rgglock', 'rggfaq'], ger: ['rgglock', 'rggfaq'], whr: ['rgwlock'], fdr: ['rgfcodes', 'rgwlock'], any: ['rgwlock', 'rgglock'] },
     rgsafe: { any: ['rgcpscs', 'rgcpscl', 'rgco'] }
   };
   const KEYS = {
@@ -153,13 +184,16 @@
   const MODEL = (id, fam, brand, specs, zn, en) => ({ id, fam, brand, name: 'range', code: '', lacks: [], specs, site: new RegExp('^' + brand + '(?: Appliances| Canada)?: '), about: [`${brand} 的炉灶和烤箱，用燃气的和用电的都有，型号多以 ${zn} 开头。步骤照厂家给这类机器写的页面和说明书，按键可能不同`, `${brand} ranges, gas and electric, with numbers such as ${en}. The steps follow the pages and manuals ${brand} wrote for them, so the buttons on yours may differ`] });
   const M = [MODEL('gerg', 'ger', 'GE', ['rggburn', 'rggman'], 'JGB、JGS、JB、JS', 'JGB, JGS, JB or JS'), MODEL('whrg', 'whr', 'Whirlpool', ['rgwnone', 'rgwelec'], 'WFG、WFE、WEG、WEE', 'WFG, WFE, WEG or WEE'), MODEL('smrg', 'smr', 'Samsung', ['rgsman', 'rgstemp'], 'NX、NE、NSG、NSE', 'NX, NE, NSG or NSE'),
     MODEL('lgrg', 'lgr', 'LG', ['rglman', 'rglelec'], 'LRG、LRE、LSG、LSE', 'LRG, LRE, LSG or LSE'), MODEL('fdrg', 'fdr', 'Frigidaire', ['rgfman', 'rgfelec'], 'FCRG、FCRE、FFGF、GCRG', 'FCRG, FCRE, FFGF or GCRG')];
+  M.push(MODEL('mtrg', 'mtr', 'Maytag', ['rgmnone', 'rgmelec'], 'MGR、MER、MFGS、MFES', 'MGR, MER, MFGS or MFES'), MODEL('karg', 'kar', 'KitchenAid', ['rgknone', 'rgkelec'], 'KFGG、KFEG、KSGG、KSEG', 'KFGG, KFEG, KSGG or KSEG'), MODEL('borg', 'bor', 'Bosch', ['rgbgas', 'rgbel'], 'HGI、HEI、HDI、HGS', 'HGI, HEI, HDI or HGS'), MODEL('elrg', 'elr', 'Electrolux', ['rgeburn', 'rgeheat'], 'ECFG、ECFI、ECFD、EI30', 'ECFG, ECFI, ECFD or EI30'),
+    { ...MODEL('cfrg', 'cfr', 'Café', ['rgcman', 'rggcodes'], 'CGS、CES、C2S、CHS', 'CGS, CES, C2S or CHS'), site: /^GE Appliances: / });
   const LIST = Object.keys(PARTS), GUIDED = ALL.answersOf({ M, V, KIND: 'range', PART1, ANSWERS, JOBS, KEYS });
   // No model chosen: the same checks, in words that fit every maker.
   const ANY = [{ id: '', fam: 'any', brand: '', name: '', lacks: [] }], COMMON = ALL.answersOf({ M: ANY, V, KIND: 'range', PART1, ANSWERS, JOBS, KEYS });
   for (const m of [...M, ...ANY]) for (const e of m.kb) if (FROM[e.id]) { e.src = FROM[e.id][m.fam] || FROM[e.id].any; if (!m.site || !e.src.every(k => m.site.test(A.S[k][0]))) e.own = 0; }
   for (const e of ANY[0].kb) { e.own = 0; for (const x of [e.zh]) x[2] = x[2].map(s => s.replace('联系 厂家', '联系厂家')); }
+  const WRC = { rgcode: 'f9|f9 e0|pf|sab|5ab|loc|f# e#' };
   // A code opens the check it belongs to, for the maker whose code it is. The rest of them open the list, which says what to do about each.
-  const CODES = { ger: { rgcode: 'f0|f1|f2|f3|f4|f5|f6|f7|f8|f9|f20|f96|f97|fc|fd|bad line|loc', rglock: 'loc door|unlock door' }, whr: { rgcode: 'f9|f9 e0|pf|sab|5ab|loc|f# e#' }, smr: { rgcode: 'test|tes|de|dc|te5t' }, lgr: { rgcode: 'f1|f2|f3|f4|f5|f6|f7|f9|f10|f11|f16|f17|f19|f20|hs|sb|pf' }, fdr: { rgcode: 'f1|f3|f10|f12|f13|f20|f26|f30|f31|f40|f41', rglock: 'f90|f91|f92|f93|f94' }, any: {} };
+  const CODES = { mtr: WRC, kar: WRC, cfr: { rgcode: 'f0|f1|f2|f3|f4|f5|f6|f7|f8|f9|f20|f96|f97|fc|fd|bad line|loc', rglock: 'loc door|unlock door' }, bor: { rgcode: 'e005|e011|e100|e101|e126|e302|e310|err top' }, elr: { rgcode: 'f1|f3|f10|f12|f13|f20|f26|f30|f31|f40|f41', rglock: 'f90|f91|f92|f93|f94' }, ger: { rgcode: 'f0|f1|f2|f3|f4|f5|f6|f7|f8|f9|f20|f96|f97|fc|fd|bad line|loc', rglock: 'loc door|unlock door' }, whr: { rgcode: 'f9|f9 e0|pf|sab|5ab|loc|f# e#' }, smr: { rgcode: 'test|tes|de|dc|te5t' }, lgr: { rgcode: 'f1|f2|f3|f4|f5|f6|f7|f9|f10|f11|f16|f17|f19|f20|hs|sb|pf' }, fdr: { rgcode: 'f1|f3|f10|f12|f13|f20|f26|f30|f31|f40|f41', rglock: 'f90|f91|f92|f93|f94' }, any: {} };
   for (const m of [...M, ...ANY]) for (const e of m.kb) { const c = CODES[m.fam][e.id]; if (c) { e.kw += '|' + c.split('|').flatMap(x => (/^f/.test(x) || / /.test(x) ? [x] : []).concat([x + ' error', 'error ' + x, x + ' code', 'code ' + x, 'error code ' + x, 'shows ' + x, 'says ' + x, '代码 ' + x, '错误 ' + x, '显示 ' + x])).join('|'); e.keys = e.kw.split('|'); } }
   A.KB.push(...ANY[0].kb);
 
@@ -174,8 +208,12 @@
       gerg: `(?:ge (?:profile )?)?(?:j[gbs][a-z]{0,2}|p[gbh][sb]|phs|ggf|gge) ?\\d{2,3}[a-z0-9]{2,9}|${maker('ge(?: appliances| profile)?', '通用电气')}`, whrg: `(?:whirlpool )?w(?:fg|fe|fi|eg|ee|fc|se|sg) ?\\d{3}[a-z0-9]{0,8}|${maker('whirlpool', '惠而浦')}`,
       smrg: `(?:samsung )?(?:n[xey] ?(?:58|59|60|63|30)[a-z]{1,2}\\d{3,4}|ns[gei] ?\\d[a-z0-9]{5,7})[a-z0-9]{0,6}|${maker('samsung', '三星')}`, lgrg: `(?:lg )?l(?:r|s|t|d)(?:g|e|i)[a-z]? ?\\d{4}[a-z0-9]{0,4}|${maker('lg', 'lg')}`,
       fdrg: `(?:frigidaire )?(?:[fgp][cfgp][rfgi][gei][a-z]?|fg[ge][hf]|fgih) ?\\d{3,4}[a-z0-9]{0,4}|${maker('frigidaire(?: gallery| professional)?', '富及第')}` };
+    Object.assign(NAMED, {
+      mtrg: `(?:maytag )?m[ge][rs]\\d{4}[a-z0-9]{0,5}|(?:maytag )?mf[ge]s\\d{4}[a-z0-9]{0,5}|${maker('maytag', '美泰克')}`, karg: `(?:kitchenaid )?k(?:f[ged]|s[gei])[gbdscei] ?\\d{3}[a-z0-9]{0,5}|${maker('kitchen ?aid', '凯膳怡|厨宝')}`,
+      borg: `(?:bosch )?h(?:[ged][is]|iip?)[a-z]?\\d{3,4}[a-z0-9]{0,4}|${maker('bosch', '博世')}`, elrg: `(?:electrolux )?(?:ecf[gid] ?\\d{4}|e[iw]3\\d ?[a-z]{2}\\d{2})[a-z0-9]{0,4}|${maker('electrolux', '伊莱克斯')}`,
+      cfrg: `(?:cafe |café )?c(?:2s|gs|es|hs|gb|eb|cgs|ces|chs|ghs)\\d{3}[a-z0-9]{0,8}|${maker('cafe|café', 'cafe|café')}` });
     for (const id in NAMED) N.NAMES.push(['range', [id], name(NAMED[id])]);
-    const NONE = [...['KitchenAid', 'Maytag', 'Bosch', 'Miele', 'Wolf', 'Viking', 'Thermador', 'Kenmore', 'Amana', 'Electrolux', 'Haier', 'Midea', 'Hisense', 'Hotpoint', 'JennAir', 'Dacor', 'Bertazzoni', 'Zline', 'Cosmo', 'Cafe', 'Fisher Paykel', 'Magic Chef', 'Premier', 'Sharp', 'Insignia'].map(b => [`${b.toLowerCase()}(?: (?!micro|toaster|dish|wash|hair|dryer|refrig|fridge)\\w+){0,2} ${D}`, b]), ['(?:方太|老板|华帝|美的|海尔|西门子|博世|林内|小米|苏泊尔)(?:的)? ?(?:燃气灶|炉灶|灶台|烤箱|电磁炉|灶)', '炉灶或烤箱']].map(([re, full]) => [name(re), full]);
+    const NONE = [...['Miele', 'Wolf', 'Viking', 'Thermador', 'Kenmore', 'Amana', 'Haier', 'Midea', 'Hisense', 'Hotpoint', 'JennAir', 'Dacor', 'Bertazzoni', 'Zline', 'Cosmo', 'Fisher Paykel', 'Magic Chef', 'Premier', 'Sharp', 'Insignia'].map(b => [`${b.toLowerCase()}(?: (?!micro|toaster|dish|wash|hair|dryer|refrig|fridge)\\w+){0,2} ${D}`, b]), ['(?:方太|老板|华帝|美的|海尔|西门子|林内|小米|苏泊尔)(?:的)? ?(?:燃气灶|炉灶|灶台|烤箱|电磁炉|灶)', '炉灶或烤箱']].map(([re, full]) => [name(re), full]);
     const covered = q => N.find(q).some(x => x.cat === 'range'), missing = N.missing; N.missing = q => missing(q) || (covered(q) ? null : (NONE.find(([re]) => flat(q).search(re) >= 0) || [])[1] || null);
   }
   if (node) { module.exports = A; require('./range-flows.js'); }
