@@ -22229,6 +22229,20 @@
   "lg5500/wacode": "steps",
   "lg5500/warecall": "none",
   "lg5500/waring": "none",
+  "lg9000/wadoor": "model",
+  "lg9000/wastart": "mixed",
+  "lg9000/waleak": "model",
+  "lg9000/wafill": "mixed",
+  "lg9000/waover": "common",
+  "lg9000/wasupply": "common",
+  "lg9000/wadrain": "mixed",
+  "lg9000/wasmell": "mixed",
+  "lg9000/wapipe": "common",
+  "lg9000/washake": "model",
+  "lg9000/waother": "common",
+  "lg9000/wacode": "steps",
+  "lg9000/warecall": "none",
+  "lg9000/waring": "none",
   "lg8900/wadoor": "model",
   "lg8900/wastart": "mixed",
   "lg8900/waleak": "model",
@@ -60201,6 +60215,48 @@
    "general": 0,
    "withPage": 0
   },
+  "lg9000/wadoor": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "lg9000/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "lg9000/waleak": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 0,
+   "withPage": 0
+  },
+  "lg9000/wafill": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 0
+  },
+  "lg9000/wadrain": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 0
+  },
+  "lg9000/wasmell": {
+   "questions": 8,
+   "reasons": 10,
+   "general": 2,
+   "withPage": 0
+  },
+  "lg9000/washake": {
+   "questions": 12,
+   "reasons": 19,
+   "general": 0,
+   "withPage": 0
+  },
   "lg8900/wadoor": {
    "questions": 6,
    "reasons": 6,
@@ -63733,6 +63789,7 @@
   "lg4370": {},
   "lg3600": {},
   "lg5500": {},
+  "lg9000": {},
   "lg8900": {},
   "lgtower": {},
   "lgtop": {},
