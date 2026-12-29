@@ -23473,6 +23473,14 @@
   "gseofr/rffrost": "steps",
   "gseofr/rfcold": "steps",
   "gseofr/rfcode": "steps",
+  "rf31cfr/rfwarm": "mixed",
+  "rf31cfr/rfice": "mixed",
+  "rf31cfr/rfwater": "steps",
+  "rf31cfr/rfleak": "steps",
+  "rf31cfr/rfnoise": "steps",
+  "rf31cfr/rffrost": "steps",
+  "rf31cfr/rfcold": "steps",
+  "rf31cfr/rfcode": "steps",
   "rf32cfr/rfwarm": "mixed",
   "rf32cfr/rfice": "mixed",
   "rf32cfr/rfwater": "steps",
@@ -23601,6 +23609,22 @@
   "krmf706fr/rffrost": "steps",
   "krmf706fr/rfcold": "steps",
   "krmf706fr/rfcode": "steps",
+  "wrf767fr/rfwarm": "mixed",
+  "wrf767fr/rfice": "model",
+  "wrf767fr/rfwater": "steps",
+  "wrf767fr/rfleak": "steps",
+  "wrf767fr/rfnoise": "steps",
+  "wrf767fr/rffrost": "steps",
+  "wrf767fr/rfcold": "steps",
+  "wrf767fr/rfcode": "steps",
+  "wrx986fr/rfwarm": "mixed",
+  "wrx986fr/rfice": "model",
+  "wrx986fr/rfwater": "steps",
+  "wrx986fr/rfleak": "steps",
+  "wrx986fr/rfnoise": "steps",
+  "wrx986fr/rffrost": "steps",
+  "wrx986fr/rfcold": "steps",
+  "wrx986fr/rfcode": "steps",
   "wrs588fr/rfwarm": "mixed",
   "wrs588fr/rfice": "model",
   "wrs588fr/rfwater": "steps",
@@ -62999,6 +63023,18 @@
    "general": 1,
    "withPage": 3
   },
+  "rf31cfr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 0
+  },
+  "rf31cfr/rfice": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 1
+  },
   "rf32cfr/rfwarm": {
    "questions": 7,
    "reasons": 8,
@@ -63190,6 +63226,30 @@
    "reasons": 5,
    "general": 0,
    "withPage": 0
+  },
+  "wrf767fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 3
+  },
+  "wrf767fr/rfice": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 2
+  },
+  "wrx986fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 3
+  },
+  "wrx986fr/rfice": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 2
   },
   "wrs588fr/rfwarm": {
    "questions": 7,
@@ -64593,6 +64653,7 @@
   "lfx25fr": {},
   "lt18fr": {},
   "gseofr": {},
+  "rf31cfr": {},
   "rf32cfr": {},
   "rt18fr": {},
   "cfefr": {},
@@ -64609,6 +64670,8 @@
   "krfc30fr": {},
   "krfc704fr": {},
   "krmf706fr": {},
+  "wrf767fr": {},
+  "wrx986fr": {},
   "wrs588fr": {},
   "mfi257fr": {},
   "wrf555fr": {},
