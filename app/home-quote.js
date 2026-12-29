@@ -89,7 +89,7 @@
   const missing = (r, d) => itemsOf(r).filter(k => !d.has[k]);
 
   const S = {
-    angi: ['Angi', 'https://angi.com/articles/3-tips-hiring-appliance-repair-service.htm'], bhgs: ['California Bureau of Household Goods and Services', 'https://bhgs.dca.ca.gov/consumers/bear_faq.shtml'],
+    angi: ['Angi', 'https://angi.com/articles/3-tips-hiring-appliance-repair-service.htm'], bhgs: ['California Bureau of Household Goods and Services', 'https://bhgs.dca.ca.gov/laws/ear_law_book-effective_1-1-24_with_links.pdf'],
     half: ['Consumer Reports', 'https://www.consumerreports.org/media-room/press-releases/2014/01/consumer-reports-offers-insights-on-when-to-repair-and-when-to-replace/'],
     wtech: ['Whirlpool', 'https://www.whirlpool.com/content/dam/global/documents/202502/tech-sheet-w11448643-revb.pdf'], rcboard: ['Repair Clinic', 'https://www.repairclinic.com/Shop-For-Parts/a11c13/Washing-Machine-Circuit-Board-Timer-Parts'],
     rcpump: ['Repair Clinic', 'https://www.repairclinic.com/Repair-Library/Article/287/How-Can-You-Unclog-A-Washing-Machine-Drain-Hose-Pump'], wdrain: ['Whirlpool', 'https://producthelp.whirlpool.com/Dishwashers/Product_Info/Dishwasher_Product_Assistance/Dishwasher_Not_Draining'],
