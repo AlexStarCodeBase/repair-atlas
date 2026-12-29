@@ -23391,6 +23391,14 @@
   "lt18fr/rffrost": "steps",
   "lt18fr/rfcold": "steps",
   "lt18fr/rfcode": "steps",
+  "gseofr/rfwarm": "mixed",
+  "gseofr/rfice": "mixed",
+  "gseofr/rfwater": "steps",
+  "gseofr/rfleak": "steps",
+  "gseofr/rfnoise": "steps",
+  "gseofr/rffrost": "steps",
+  "gseofr/rfcold": "steps",
+  "gseofr/rfcode": "steps",
   "rf32cfr/rfwarm": "mixed",
   "rf32cfr/rfice": "mixed",
   "rf32cfr/rfwater": "steps",
@@ -62697,6 +62705,18 @@
    "general": 5,
    "withPage": 2
   },
+  "gseofr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 3,
+   "withPage": 3
+  },
+  "gseofr/rfice": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 3
+  },
   "rf32cfr/rfwarm": {
    "questions": 7,
    "reasons": 8,
@@ -64054,6 +64074,7 @@
   "ge25fr": {},
   "lf24fr": {},
   "lt18fr": {},
+  "gseofr": {},
   "rf32cfr": {},
   "rt18fr": {},
   "cfefr": {},
