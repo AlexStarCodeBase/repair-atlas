@@ -1,5 +1,7 @@
 // node tests/cars.test.js — car section: search, stop words, data integrity, and per-model answers.
 const A = require('../app/cars-models.js');
+// PART=2/4 asks the questions of every fourth model only, so that four processes can share them (tests/all.js). Everything else runs in each part.
+const [PART, PARTS] = (process.env.PART || '1/1').split('/').map(Number), mine = i => i % PARTS === PART - 1;
 let bad = 0, n = 0; const SEEN = m => A.systemsOf(m).flatMap(s => s.parts); const no = (...x) => { bad++; console.log('FAIL', ...x); };
 const T = [ // [question, part, expected entry | null = must not answer | 'DANGER']
   ['早上打不着火', 'battery', 'nostart'], ["My car won't start", null, 'nostart'], ['It just clicks when I start it', null, 'nostart'], ['车没电了', 'battery', 'nostart'], ['怎么搭电', 'battery', 'jump'], ['How do I jump start it?', 'battery', 'jump'],
@@ -87,8 +89,9 @@ for (const m of A.MODELS.filter(m => m.ev)) { n++; const e = A.kbFor(m.id).find(
 // Charging questions are answered for electric cars and never offered to a car with an engine.
 for (const m of A.MODELS) for (const [q, w] of [['can I charge in the rain', 'evrain'], ['每天充满好不好', 'evlimit'], ['电动车电池寿命', 'evlife']]) { n++; const kb = A.kbFor(m.id), r = A.search(q, null, kb), got = r.hits[0] && r.hits[0].e.id; if (m.ev ? got !== w : kb.some(e => e.id === w)) no(m.id, q, 'want', m.ev ? w : 'no such answer', 'got', got); }
 const used = new Set();
-for (const m of [null, ...A.MODELS]) {
+for (const [i, m] of [null, ...A.MODELS].entries()) {
   const id = m && m.id, kb = A.kbFor(id), parts = A.partsOf(m);
+  if (mine(i)) {
   for (const [q, p, w] of T) {
     if (m && m.ev && w && w !== 'DANGER' && !EVQ[w]) continue; n++;
     const r = A.search(q, parts.includes(p) ? p : null, kb), got = r.danger ? 'DANGER' : r.hits[0] ? r.hits[0].e.id : null;
@@ -96,6 +99,7 @@ for (const m of [null, ...A.MODELS]) {
   }
   for (const k in K) for (const q of K[k]) { n++; const r = A.search(q, null, kb); if (!r.danger || r.kind !== k) no(id || 'generic', q, 'want', k, 'got', r.kind || (r.hits[0] && r.hits[0].e.id)); }
   for (const [q, w] of CALM) { if (m && m.ev && !EVQ[w]) continue; n++; const r = A.search(q, null, kb), g = r.danger ? 'DANGER ' + r.kind : r.hits[0] ? r.hits[0].e.id : null; if (g !== w) no(id || 'generic', q, 'want', w, 'got', g); }
+  }
   for (const e of kb) {
     n++; const all = JSON.stringify([e.zh, e.en]);
     if (e.zh[2].length !== e.en[2].length || e.zh[2].length < 3) no(id, e.id, 'step count');

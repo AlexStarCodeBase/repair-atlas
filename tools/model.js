@@ -9,7 +9,8 @@ const LATER = { printer: P, ebike: E, vacuum: R, dish: DW, wash: WM, dryer: DY, 
 const KIND = m => later(m) || (m.body ? m.ev ? 'ev' : m.hev ? 'hev' : 'gas' : m.pod ? 'pod' : m.bean ? 'bean' : 'semi'), isCar = m => !!m.body, api = m => later(m) ? LATER[later(m)] : isCar(m) ? C : A;
 const ALL = [...A.MODELS, ...C.MODELS, ...P.MODELS, ...E.MODELS, ...R.MODELS, ...DW.MODELS, ...WM.MODELS, ...DY.MODELS, ...FG.MODELS], two = v => Array.isArray(v) && v.length === 2 && v.every(s => typeof s === 'string' && s.trim());
 // The guided checks that every other model of the same kind has: a new one is held to the same list.
-const same = m => { const like = ALL.filter(x => x !== m && KIND(x) === KIND(m)); return like.length ? T.flowsOf(like[0].id).filter(id => like.every(x => T.flowsOf(x.id).includes(id))) : []; };
+const FLOWS = new Map(), flows = id => { if (!FLOWS.has(id)) FLOWS.set(id, T.flowsOf(id)); return FLOWS.get(id); };   // read once for each model, not once for each pair of models
+const same = m => { const like = ALL.filter(x => x !== m && KIND(x) === KIND(m)); return like.length ? flows(like[0].id).filter(id => like.every(x => flows(x.id).includes(id))) : []; };
 // Gaps that are right for that machine, each with its reason. A gap without a reason here holds the model back.
 const MEANT = {
   'marax/wanddrip': 'its own manual gives other steps, so its plain list is kept',

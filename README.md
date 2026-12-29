@@ -29,7 +29,7 @@ Open `app/index.html` in a browser. There is no build step.
 Run the tests with Node.js:
 
 ```
-for f in tests/*.test.js; do node "$f"; done
+node tests/all.js            # every test file, several side by side; node tests/all.js cars runs one
 ```
 
 Test the page itself in a real browser (needs Playwright with Chromium; nothing is sent out). Name one or more groups to run only those: `risk web match layout reach replay map works speed`.

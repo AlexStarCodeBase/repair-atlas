@@ -98,9 +98,10 @@
   const PLAIN = new Set(['clean', 'change', 'check', 'add', 'open', 'many', 'few', 'little', 'after']);
   const LOOSE = new Set(['WATER', 'COFFEE', 'MACHINE', 'CAR', 'SIDE', 'LIGHT', 'after', 'POWER']);
 
+  const EACH = {};   // each pattern of WORDS, made once
   function read(text) {
     let rest = ' ' + text.toLowerCase().replace(/[’‘]/g, "'") + ' '; const set = new Set();
-    for (const w in WORDS) { const re = new RegExp(WORDS[w].source, 'g'); if (re.test(rest)) { set.add(w); rest = rest.replace(new RegExp(WORDS[w].source, 'g'), ' '); } }
+    for (const w in WORDS) { const re = EACH[w] || (EACH[w] = new RegExp(WORDS[w].source, 'g')); re.lastIndex = 0; if (re.test(rest)) { set.add(w); rest = rest.replace(re, ' '); } }
     return { set, rest: rest.replace(FILLER, ' ').replace(/ +/g, ' ').trim() };
   }
   // Letters by which two English words differ, a swap counting once. Stops at 3.
@@ -465,10 +466,10 @@
   function said(question, list, parts) {
     question = unnamed(question);
     const { of, worth, size } = sort(SECTIONS.of(parts)), q = bits(tidy(question)), n = size(q);
-    const words = [...q.keys()].filter(k => k[0] !== '#' && (k.length > 1 || /[a-z]/.test(k)) && !k.includes(' ')), all = words.reduce((n, k) => n + worth(k), 0) || 1;
+    const words = [...q.keys()].filter(k => k[0] !== '#' && (k.length > 1 || /[a-z]/.test(k)) && !k.includes(' ')), all = words.reduce((n, k) => n + worth(k), 0) || 1, asked = [...q].map(([k, v]) => [k, v, worth(k) ** 2]);
     // told = the share of the question's own words that the closest sentence also uses.
     return list.map(e => of(e).reduce((best, l) => {
-      let dot = 0; for (const [k, v] of q) if (l.m.has(k)) dot += v * l.m.get(k) * worth(k) ** 2;
+      let dot = 0; for (let i = 0; i < asked.length; i++) { const a = asked[i], x = l.m.get(a[0]); if (x !== undefined) dot += a[1] * x * a[2]; }
       const score = dot / (n * l.n); return score > best.score ? { e, score, told: words.reduce((n, k) => n + (l.m.has(k) ? worth(k) : 0), 0) / all } : best;
     }, { e, score: 0, told: 0 })).sort((a, b) => b.score - a.score);
   }
