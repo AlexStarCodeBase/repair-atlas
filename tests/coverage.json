@@ -22593,6 +22593,16 @@
   "sam50dr/drvent": "steps",
   "sam50dr/drwater": "none",
   "sam50dr/drcare": "none",
+  "sam85dr/drheat": "mixed",
+  "sam85dr/drslow": "mixed",
+  "sam85dr/drstart": "steps",
+  "sam85dr/drshort": "steps",
+  "sam85dr/drnoise": "steps",
+  "sam85dr/drsmell": "steps",
+  "sam85dr/drcode": "steps",
+  "sam85dr/drvent": "steps",
+  "sam85dr/drwater": "none",
+  "sam85dr/drcare": "none",
   "sam7kdr/drheat": "mixed",
   "sam7kdr/drslow": "mixed",
   "sam7kdr/drstart": "steps",
@@ -22979,6 +22989,14 @@
   "rs25hfr/rffrost": "steps",
   "rs25hfr/rfcold": "steps",
   "rs25hfr/rfcode": "steps",
+  "rf25cfr/rfwarm": "mixed",
+  "rf25cfr/rfice": "mixed",
+  "rf25cfr/rfwater": "steps",
+  "rf25cfr/rfleak": "steps",
+  "rf25cfr/rfnoise": "steps",
+  "rf25cfr/rffrost": "steps",
+  "rf25cfr/rfcold": "steps",
+  "rf25cfr/rfcode": "steps",
   "rf72fr/rfwarm": "mixed",
   "rf72fr/rfice": "mixed",
   "rf72fr/rfwater": "steps",
@@ -60917,6 +60935,18 @@
    "general": 1,
    "withPage": 4
   },
+  "sam85dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 1
+  },
+  "sam85dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 4
+  },
   "sam7kdr/drheat": {
    "questions": 5,
    "reasons": 5,
@@ -61408,6 +61438,18 @@
    "reasons": 7,
    "general": 1,
    "withPage": 3
+  },
+  "rf25cfr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 4
+  },
+  "rf25cfr/rfice": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 2
   },
   "rf72fr/rfwarm": {
    "questions": 7,
@@ -62504,6 +62546,7 @@
   "sam86dr": {},
   "sam41dr": {},
   "sam50dr": {},
+  "sam85dr": {},
   "sam7kdr": {},
   "sam45dr": {},
   "sam47dr": {},
@@ -62545,6 +62588,7 @@
   "rf263fr": {},
   "rs25jfr": {},
   "rs25hfr": {},
+  "rf25cfr": {},
   "rf72fr": {},
   "sam27fr": {},
   "sam28hfr": {},
