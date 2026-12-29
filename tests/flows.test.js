@@ -7,10 +7,10 @@ for (const [key, f] of [...Object.entries(F.FLOWS), ...Object.entries(F.COMMON).
   ok((m || !model) && kb.find(e => e.id === id), key, 'no such model or entry');
   ok(parts.includes(f.seen[0]) && f.seen[1] && f.seen[2], key, 'place where the symptom shows');
   for (const [k, x] of Object.entries(f.nodes)) {
-    ok(!['solved', 'hand', 'stop', 'trip', 'tow', 'gas', 'fire', 'danger'].includes(k), key, k, 'a check has the name of an ending, so the page would stop there');
+    ok(!['solved', 'hand', 'stop', 'trip', 'tow', 'gas', 'fire', 'danger', 'radbat'].includes(k), key, k, 'a check has the name of an ending, so the page would stop there');
     ok(parts.includes(x.part), k, 'part not on machine'); ok(X.D[x.pic], k, 'no drawing'); ok(!x.from && x.why.length && F.whyOf(f, k).every(w => w && A.S[w.src] && parts.includes(w.from) && parts.includes(w.to)), key, k, 'no checked link for this manual'); ok(!x.list || kb.find(e => e.id === x.list), k, 'list');
     ok(x.zh.length === 2 && x.en.length === 2, k, 'text'); ok(new Set(x.to.map(o => o[0])).size === x.to.length && x.to.length <= (x.shots ? 5 : !model ? 4 : 3) && (!x.shots || x.to.every(o => X.D[x.shots[o[0]]])), k, 'answers');
-    ok(x.to.every(o => o[1] && o[2] && (f.nodes[o[3]] || ['solved', 'hand', 'stop', 'trip', 'tow', 'gas', 'fire', 'danger'].includes(o[3]) || o[3].startsWith('goto:') && kb.some(e => 'goto:' + e.id === o[3]))), k, 'answer leads nowhere');
+    ok(x.to.every(o => o[1] && o[2] && (f.nodes[o[3]] || ['solved', 'hand', 'stop', 'trip', 'tow', 'gas', 'fire', 'danger', 'radbat'].includes(o[3]) || o[3].startsWith('goto:') && kb.some(e => 'goto:' + e.id === o[3]))), k, 'answer leads nowhere');
     ok(x.to.every(o => !o[4] || o[4].length === 2 || o[4].length === 3 && ['all', 'until'].includes(o[4][2])), k, 'note text');
     // Every question can be answered "not sure", and only something that was tried can be the fix.
     if (x.kind === 'ask') ok(x.to.some(o => o[0] === 'unsure') && x.to.every(o => o[3] !== 'solved'), k, 'question needs "not sure" and cannot end as fixed');

@@ -18,8 +18,8 @@
     'ec.brick': fact('charger', ['充电器给出合适的电', '每个充电器只配一种电池。电压不对，电池可能起火。'], ['The charger turns it into the right kind', 'Each charger matches one kind of battery. The wrong voltage can set the battery on fire.'], ''),
     'ec.in': fact('port', ['电从充电口进去', '里面有水或脏东西，就不能插。'], ['It goes in through the port', 'Never plug in when there is water or dirt inside.'], ''),
     'ec.guard': fact('battery', ['电池里的保护板看着', '太热、电压不对，它就把电断开。绝对不要绕过它。'], ['A guard inside the battery watches', 'If it gets too hot or the voltage is wrong, it cuts the power. Never bypass it.'], ''),
-    'ec.fill': fact('battery', ['电慢慢充进去', '充电器上是红灯。人要在旁边，不要睡着了还在充。'], ['The battery fills slowly', 'The light on the charger is red. Stay nearby and never charge while you sleep.'], 'ebxp4:55 ebxp3h:50 eblv2:22 eblv3:20 ebav2:20 ebav3:20 ebtips'),
-    'ec.full': fact('charger', ['变绿就是满了', '拔掉充电器，不要一直插着。'], ['Green means full', 'Unplug the charger and do not leave it connected.'], 'ebxp4:55 ebxp3h:50 eblv2:22 eblv3:20 ebav2:20 ebav3:20 ebtips')
+    'ec.fill': fact('battery', ['电慢慢充进去', '充电器上是红灯。人要在旁边，不要睡着了还在充。'], ['The battery fills slowly', 'The light on the charger is red. Stay nearby and never charge while you sleep.'], 'ebrr1:24 ebrrp:25 ebrr2:22 ebrw5:21 ebxp4:55 ebxp3h:50 eblv2:22 eblv3:20 ebav2:20 ebav3:20 ebtips'),
+    'ec.full': fact('charger', ['变绿就是满了', '拔掉充电器，不要一直插着。'], ['Green means full', 'Unplug the charger and do not leave it connected.'], 'ebrr1:24 ebrrp:25 ebrr2:22 ebrw5:21 ebxp4:55 ebxp3h:50 eblv2:22 eblv3:20 ebav2:20 ebav3:20 ebtips')
   };
   const MODES = {
     ride: { steps: [['er.pack'], ['er.feel'], ['er.press'], ['er.brain'], ['er.turn'], ['er.cut']], box: ['battery', 'sensor', 'throttle', 'controller', 'motor', 'levers'], lit: [['feed', 'show'], ['feed', 'step'], ['feed', 'press'], ['feed', 'step', 'drive'], ['feed', 'step', 'drive', 'push'], ['cut']], end: 'wheel',

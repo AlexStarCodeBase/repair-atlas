@@ -75,11 +75,21 @@
     fdnear: (s, m) => g(0, 0, printer(m)(18, 14)) + arrow(96, 58, 134, 58) + r(150, 60, 60, 18, 4, 'dark') + p('M160 60V36M200 60V36', 'thick') + c(164, 69, 2, 'lit') + c(174, 69, 2, 'ok') + g(180, 46, wifi(0, 0), .7),
     fdsame: () => wifi(120, 52) + r(24, 40, 36, 52, 5, 'dark') + r(28, 46, 28, 36, 2, 'glass') + arrow(68, 62, 94, 54) + r(168, 44, 52, 48, 5) + noz(194, 80) + arrow(164, 64, 146, 54),
     fdcard: () => p('M44 20h30l10 12v50H44z', 'dark') + p('M52 26v10M60 26v10M68 28v8', 'lit') + arrow(98, 52, 126, 52) + screen(142, 26, '') + r(214, 40, 8, 20, 1, 'mid') + yes(180, 86),
+    fdzoff: () => noz(54, 72) + plate(16, 84, 78) + arrow(96, 66, 96, 40) + arrow(96, 74, 96, 96) + screen(126, 26, 'Z', 'glass', 60) + c(210, 50, 17, 'mid') + p('M196 24a26 26 0 0 1 28 0l-2-8M224 24l-8 2', 'go'),
+    fdretract: () => r(30, 10, 56, 44, 6) + c(46, 32, 12, 'mid') + c(70, 32, 9, 'mid') + p('M58 0v58', 'plas') + noz(58, 88) + arrow(100, 60, 100, 20) + t(128, 60, '40', 22) + arrow(148, 52, 168, 52) + t(194, 60, '25', 24, 'v') + t(194, 82, 'mm/s', 12, 'v'),
+    fdprobe: () => r(20, 10, 60, 36, 6) + noz(40, 73) + r(60, 46, 14, 16, 2, 'mid') + p('M67 62v24', 'needle') + arrow(92, 60, 92, 86) + arrow(106, 86, 106, 60) + t(134, 78, '×2', 22, 'v') + r(168, 26, 28, 30, 4, 'mid') + c(182, 41, 6, 'red') + p('M160 28l-8-6M204 28l8-6M160 54l-8 6M204 54l8 6', 'redl') + bad(218, 82),
+    fdpid: () => screen(18, 22, '', 'glass', 96) + p('M28 46l9-12 9 20 9-20 9 20 9-20 9 12', 'redl') + arrow(122, 48, 144, 48) + screen(150, 22, '', 'glass', 78) + p('M160 56q8-16 16-14t44 0', 'go'),
+    fdvolt: () => plug(30, 40) + arrow(50, 76, 16, 76) + r(100, 16, 96, 70, 6, 'dark') + r(118, 32, 60, 24, 4, 'red') + r(122, 35, 26, 18, 3, 'lit') + t(135, 75, '115', 14, 'inv') + t(168, 75, '230', 14, 'inv') + yes(218, 30),
+    fdname: () => r(14, 26, 92, 44, 5) + t(60, 54, '★#件.gcode', 13) + bad(112, 24) + arrow(116, 50, 134, 50) + r(142, 26, 82, 44, 5) + t(183, 54, 'part1.gcode', 12, 'v') + yes(226, 84),
+    fdformat: () => p('M30 20h30l10 12v50H30z', 'dark') + p('M38 26v10M46 26v10M54 28v8', 'w') + arrow(82, 50, 104, 50) + r(112, 18, 112, 66, 6, 'dark') + r(118, 24, 100, 48, 3, 'glass') + t(168, 44, 'FAT32', 16, 'v') + t(168, 64, '4096', 15, 'v'),
+    fdcoldmenu: () => screen(18, 24, '✓', 'glass', 84) + finger(82, 58) + arrow(118, 48, 138, 48) + noz(168, 76, 'mid') + p('M168 6v42', 'plas') + arrow(192, 60, 192, 18) + glove(204, 40),
+    fdnetwork: () => r(30, 24, 40, 62, 6, 'dark') + r(35, 31, 30, 44, 2, 'glass') + g(50, 62, wifi(0, 0), .5) + arrow(78, 54, 112, 54) + screen(122, 28, '') + g(159, 62, wifi(0, 0), .45) + yes(214, 28),
     fdphoto: s => screen(20, 26, /103/.test(s) ? '103' : '0300…', 'glass', 88) + r(140, 24, 74, 54, 8, 'dark') + c(177, 52, 17) + c(177, 52, 9, 'glass') + r(148, 18, 18, 8, 2, 'mid') + arrow(136, 50, 116, 50),
     fdfanduct: () => r(40, 14, 58, 58, 6) + c(69, 43, 22, 'mid') + p('M69 43q-2-16 10-18M69 43q14-6 18 6M69 43q8 14-4 18M69 43q-16 4-18-8', 'l') + p('M52 74q8 8 0 18M66 74q8 8 0 18', 'plas') + tweezers(104, 84, -10) + arrow(150, 74, 184, 60),
     fdrail: () => r(20, 60, 180, 8, 3, 'mid') + r(82, 44, 44, 40, 6) + drop(56, 44, .9, 'oil') + p('M44 16h22l-6 16h-10z', 'dark') + arrow(134, 34, 184, 34) + arrow(184, 22, 134, 22),
     fdscrew: () => r(66, 4, 12, 92, 2, 'mid') + [14, 26, 38, 50, 62, 74, 86].map(y => p(`M66 ${y}l12-6`, 'l')).join('') + r(52, 44, 40, 16, 4, 'dark') + arrow(110, 80, 110, 20) + arrow(126, 20, 126, 80) + p('M168 30h26l-4 50h-18z', 'lit') + r(172, 22, 18, 8, 2, 'dark'),
     fdbelt: () => c(44, 50, 18, 'mid') + c(180, 50, 18, 'mid') + p('M44 32h136M44 68h136', 'thick') + p('M112 32v36', 'th') + screen(78, 6, '!', 'lit', 60),
+    fdfilter: () => r(24, 22, 64, 62, 5, 'dark') + p('M34 30v46M44 30v46M54 30v46M64 30v46M74 30v46', 'w') + arrow(100, 54, 126, 54) + r(140, 22, 64, 62, 5, 'lit') + p('M150 30v46M160 30v46M170 30v46M180 30v46M190 30v46', 'th') + yes(218, 26),
     fdserial: () => r(24, 12, 92, 76, 4) + p('M34 22h22v22H34zM40 28h10v10H40z', 'dark') + p('M64 26h40M64 36h30', 'th') + t(70, 74, '…  A  …', 17) + c(70, 68, 13, 'ringo') + t(168, 60, '6', 34, 'v') + arrow(150, 64, 92, 68),
     fdrefund: () => screen(20, 24, 'A1', 'glass', 78) + arrow(106, 48, 128, 48) + r(138, 26, 40, 34, 3, 'mid') + p('M138 36h40M158 26v34', 'l') + t(206, 52, '$', 30, 'v')
   });
@@ -92,6 +102,7 @@
     fdScrape: () => flat() + noz(120, 88) + p('M92 94l12 9M112 94l12 9M132 94l12 9', 'redl') + p('M84 60q-8 6 0 12M156 60q8 6 0 12', 'redl') + frown(204, 28), fdOnlyFlat: () => flat() + p('M74 84h92', 'plas') + noz(120, 78),
     fdAir: () => part(noz(120, 40) + p('M120 44v12', 'th') + frown(204, 28)), fdClick: () => r(84, 12, 72, 50, 6) + c(108, 36, 16, 'mid') + c(134, 36, 13, 'mid') + c(108, 36, 4, 'dark') + c(134, 36, 4, 'dark') + p('M120 0v66', 'plas') + noz(120, 98) + p('M66 24l-12-6M64 38H50M66 52l-12 6M174 24l12-6M176 38h14M174 52l12 6', 'redl'), fdTight: () => flat() + noz(120, 88) + p('M84 78h20M136 78h20', 'th') + frown(204, 28), fdWrap: () => r(92, 2, 56, 34, 6) + p('M82 34q-16 22 4 38t34 4 38-2-2-40q-12-8-36-8t-38 8z', 'act') + p('M94 52q12-8 24 0t24 0M92 64q16 8 34 0', 'w') + frown(204, 28),
     fdGood: () => noz(120, 40) + line(120, 42, 100) + yes(180, 60), fdCurl: () => noz(120, 40) + p('M120 42q0 18 18 14t16-18-20-6', 'plas') + frown(204, 60), fdDry: () => noz(120, 40) + p('M108 58l24 24M132 58l-24 24', 'redl'),
+    fdRestart: () => off(1, p('M104 44a18 18 0 1 1 8 16', 'go') + p('M104 56l8 5-1-10', 'go')),
     fdNoodles: () => flat() + p('M76 84q-6-20 16-18t8-16 22 6 18 4 24 8 2 16z', 'act') + p('M84 78q14-14 26-4t30-4', 'w') + noz(120, 36), fdWrapHot: () => N.fdWrap().replace(frown(204, 28), '') + hot(182, 34) + hot(204, 34), fdWrapCold: () => N.fdWrap().replace(frown(204, 28), '') + t(202, 60, '0°C', 20, 'v'),
     fdLifted: () => flat() + g(120, 64, print(-34, -12, 68, 24), 1, -9) + p('M92 84v-10', 'redl') + noz(166, 48) + frown(204, 28), fdFaster: () => D.fdspeed().slice(0, D.fdspeed().indexOf('<text')) + arrow(136, 60, 176, 60) + t(204, 67, '×2', 24, 'v'), fdFirm: () => part(yes(204, 28)),
     fdNozCold: () => temps('0°C', '60°C', 0), fdBedCold: () => temps('220°C', '0°C', 1), fdSlow: () => temps('120°C', '35°C', 2) + clock(212, 40, '', 18), fdBurnt: () => P.N.plugBurnt(),
@@ -100,7 +111,7 @@
   Object.assign(P.N, N); for (const k in N) D['pair-' + k] = N[k];
   Object.assign(P.ONE, {
     'nostick/fdfirst': { loose: 'fdLoose', edge: 'fdEdge', flat: 'fdFlat', none: 'fdNone' }, 'squish/fdsquish': { yes: 'fdScrape', no: 'fdOnlyFlat' }, 'noflow3d/fdair': { none: 'fdAir', click: 'fdClick', low: 'fdTight', blob: 'fdWrap' }, 'noflow3d/fdpurge': { good: 'fdGood', curl: 'fdCurl', no: 'fdDry' }, 'gaps/fdcurl': { straight: 'fdGood', curl: 'fdCurl' },
-    'blob/fdblob': { loose: 'fdNoodles', heat: 'fdWrapHot', cold: 'fdWrapCold' }, 'layershift/fdshift': { lift: 'fdLifted', fast: 'fdFaster', no: 'fdFirm' }, 'noheat3d/fdtemps': { nozzle: 'fdNozCold', bed: 'fdBedCold', slow: 'fdSlow', smell: 'fdBurnt' }, 'nopower3d/fdswitch': { dead: 'fdDead', dark: 'fdDark', burnt: 'fdBurnt' }, 'offline/fdwifi': { no: 'fdNoWifi', yes: 'fdHasWifi' }
+    'blob/fdblob': { loose: 'fdNoodles', heat: 'fdWrapHot', cold: 'fdWrapCold' }, 'layershift/fdshift': { lift: 'fdLifted', fast: 'fdFaster', no: 'fdFirm' }, 'noheat3d/fdtemps': { nozzle: 'fdNozCold', bed: 'fdBedCold', slow: 'fdSlow', smell: 'fdBurnt' }, 'nopower3d/fdswitch': { dead: 'fdDead', dark: 'fdDark', burnt: 'fdBurnt', restart: 'fdRestart' }, 'offline/fdwifi': { no: 'fdNoWifi', yes: 'fdHasWifi' }
   });
   P.NONE.ear[1] += ' stringing/fdstring homing/fdhome'; P.NONE.sense[1] += ' layershift/fdslide'; P.NONE.plain[1] += ' noheat3d/fdwire';
 
@@ -111,6 +122,8 @@
     [/^等打印板凉/, 'fdclear'], [/^用热水和一点/, 'fdwash'], [/^用热水冲干净/, 'fdfilm'], [/^用干净的纸巾/, 'fdclear'], [/^不要用丙酮/, 'fdacetone'],
     [/^最省事/, 'fddry'], [/^用烤箱/, 'fdoven'], [/^不要用微波炉/, 'fdmicro'], [/^这台可以用热床/, 'fdturn'], [/^这台不能用|^用打印机的热床/, 'fdbedoff'], [/^烘完/, 'fdseal'],
     [/^拍下/, 'fdphoto'], [/^(101|103|0300-0[12]00|和温度)/, 'fdunplug'], [/^401|归零或调平/, 'fdlevel'], [/^701/, 'fdfanduct'], [/^707/, 'fdlatch'], [/^“喷头异常/, 'fdswitch'], [/^(别的代码|选上你的型号)/, 'look'], [/^(查不到|同一个代码)/, 'call'],
+    [/^先把那句话/, 'fdphoto'], [/^说喷头或热床/, 'fdunplug'], [/^说请插入存储卡/, 'fdcard'], [/^说上次意外/, 'fdoutlet'], [/^说 CR-Touch/, 'fdprobe'], [/^屏幕花了/, 'fdswitch'], [/^109/, 'fdfilter'], [/^205/, 'fdunplug'], [/^304/, 'fdlevel'], [/^(1101|1102)/, 'fdfanduct'], [/^1211/, 'fdspool'], [/^1220/, 'fdair'], [/^1231/, 'fdcutter'], [/^2002/, 'fdnear'],
+    [/^左右和前后/, 'fdrail'], [/^升降的/, 'fdscrew'], [/^抹完以后/, 'fdlevel'], [/^皮带松了/, 'fdslide'], [/^空气滤芯/, 'fdfilter'],
     [/^看机身背后/, 'fdserial'], [/^第 6 位是 A/, 'fdunplug'], [/^到 Bambu Lab/, 'fdrefund'], [/^第 6 位不是|^A1 mini 不在/, 'fdserial'],
     [/^每周/, 'fdfanduct'], [/^每个月/, 'fdrail'], [/^每三个月/, 'fdscrew'], [/^常洗/, 'fdwash'], [/^屏幕提示皮带/, 'fdbelt'],
     [/^还有一点细丝/, 'fdstring'], [/^还是翘/, 'fdbrim'], [/^还有缝/, 'fdneedle'], [/^同一个代码/, 'fdphoto'], [/^还是/, 'call']
