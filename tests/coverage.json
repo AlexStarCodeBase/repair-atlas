@@ -23747,6 +23747,14 @@
   "wrs588fr/rffrost": "steps",
   "wrs588fr/rfcold": "steps",
   "wrs588fr/rfcode": "steps",
+  "mfi22fr/rfwarm": "mixed",
+  "mfi22fr/rfice": "mixed",
+  "mfi22fr/rfwater": "steps",
+  "mfi22fr/rfleak": "steps",
+  "mfi22fr/rfnoise": "steps",
+  "mfi22fr/rffrost": "steps",
+  "mfi22fr/rfcold": "steps",
+  "mfi22fr/rfcode": "steps",
   "mfi257fr/rfwarm": "mixed",
   "mfi257fr/rfice": "model",
   "mfi257fr/rfwater": "steps",
@@ -63635,6 +63643,18 @@
    "general": 0,
    "withPage": 1
   },
+  "mfi22fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 3
+  },
+  "mfi22fr/rfice": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 1
+  },
   "mfi257fr/rfwarm": {
    "questions": 7,
    "reasons": 8,
@@ -65055,6 +65075,7 @@
   "wrf767fr": {},
   "wrx986fr": {},
   "wrs588fr": {},
+  "mfi22fr": {},
   "mfi257fr": {},
   "wrf555fr": {},
   "wrf535fr": {},
