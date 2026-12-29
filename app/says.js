@@ -396,6 +396,17 @@
       rfcold: '生菜都成冰了|鸡蛋裂开了硬邦邦的|饮料拿出来是冰沙|葡萄冻得像石头|my lettuce turned to ice|eggs cracked and went solid|soda comes out as slush|grapes are hard as rocks',
       rfcode: '屏幕上跳出几个字母|显示 Er FF|出来个 21E 是什么|一直闪 PO|上面写着 dE|数字不见了变成字母|the screen shows letters instead of the temperature|says er ff|what does 21e mean|po keeps blinking|there is a pf on the panel',
       rfother: '宿舍里那个小的|放红酒的柜子|停电一天了里面的还能吃吗|我的是不是被召回了|柜子里嵌着的那种|the little one in my dorm|my wine cabinet|the power was out all day is the food ok|was mine recalled|the kind built into the cabinets'
+    },
+    range: {
+      '-': '燃气灶多少钱|哪个牌子的烤箱好|烤蛋糕要多久|烤箱怎么清洗|电磁炉费电吗|which stove should i buy|how long do i bake a cake|how do i clean the glass top|can i use cast iron on it|how much power does an oven use',
+      rgburn: '拧到打火那里没反应|哒哒响就是没火苗|左前面那个点不着|擦完灶台以后就点不上了|四个灶头一个都不行|要拿打火机才能点着|停气以后打不着|i turn it to lite and nothing happens|the front left one is dead|i have to use a lighter every time|it clicks and clicks and never catches|stopped lighting after i cleaned it|one of the four quit|none of them come on anymore',
+      rgoven: '预热半天里面还是凉的|灶能用烤箱不能用|一直显示在预热|烤箱灯亮着就是没热气|里面一点温度都没有|the stove works but the oven does not|it says preheating forever|the light is on inside but no warmth|my turkey is still raw because it never got warm|only the broiler works',
+      rgtemp: '设 350 其实只有 300|饼干一边焦一边生|烤什么都要多烤二十分钟|烤箱火力太猛|温度计显示的和设定不一样|says 350 but it is really 300|one side is done and the other is raw|everything takes twenty extra minutes|cakes sink in the middle|my thermometer disagrees with the setting',
+      rgclick: '火着了还在哒哒哒|没人用它自己哒哒响|半夜灶台自己响|洗完灶台一直响|it ticks all night long|makes a tick tick sound when nobody uses it|the ticking does not stop after it lights|since i wiped it down it ticks',
+      rgsurf: '玻璃灶有一个圈不红|后面那个电炉子不热|开到最大一会亮一会灭|锅放上去没反应|the back left ring stays black|the coil does not get red|it turns red and then goes dark|water never boils on it|my pan is not recognized',
+      rgcode: '屏幕上跳出几个字母|一直在哔哔叫|显示 F9 是什么意思|出来个 F10|it shows some letters and numbers|it keeps beeping at me|what does f9 mean|there is an f10 on the screen',
+      rglock: '清洁完门拉不开了|门被锁死了我的菜还在里面|锁的灯一直亮|my dinner is trapped inside|the lock light stays on|cannot open it after the cleaning cycle|the latch will not let go',
+      rgsafe: '猫把灶打开了|路过碰到旋钮就开了|我的是不是被召回了|冬天能开着它取暖吗|the dog turned it on|i brushed against it and it came on|was mine recalled|can i warm up the kitchen with it|how do i keep my toddler from turning it on'
     }
   };
   if (typeof module !== 'undefined') module.exports = SAYS; else root.AtlasSays = SAYS;
