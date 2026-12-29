@@ -264,3 +264,9 @@ N|Cotizaron $1100 por la banda de tiempo y la bomba de agua
 N|Me piden $800 por un radiador nuevo, pierde anticongelante
 N|El taller quiere $1400 por un semieje y frenos delanteros
 S|Me cobran $450 por un semieje, la rueda se está cayendo
+N|El taller quiere $2500 por la junta de culata, se calienta el motor
+N|Me piden $3500 por cambiar la transmisión
+N|Me cobran $300 por cambiar el aceite de la transmisión
+N|Cotizaron $800 por la bomba de gasolina, no arranca
+N|Me piden $600 por las rótulas y los brazos de control
+S|Me cobran $600 por las rótulas, la rueda se está cayendo
