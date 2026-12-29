@@ -257,3 +257,10 @@ N|Cotizaron $450 por un balero de rueda, zumba más al ir rápido
 N|Me piden $250 por cambiar el aceite de la transmisión
 N|El taller quiere $1400 por un rodamiento de rueda y frenos delanteros
 S|Me cobran $600 por un balero de rueda, la rueda se está cayendo
+N|El taller quiere $1800 por un catalizador para mi Honda CR-V 2015, la luz del motor está encendida
+N|Me cobran $450 por un semieje, truena al girar
+N|Me piden $400 por cambiar la flecha, la bota está rota
+N|Cotizaron $1100 por la banda de tiempo y la bomba de agua
+N|Me piden $800 por un radiador nuevo, pierde anticongelante
+N|El taller quiere $1400 por un semieje y frenos delanteros
+S|Me cobran $450 por un semieje, la rueda se está cayendo
