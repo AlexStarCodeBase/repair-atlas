@@ -22877,6 +22877,14 @@
   "rf55fr/rffrost": "steps",
   "rf55fr/rfcold": "steps",
   "rf55fr/rfcode": "steps",
+  "rfdbfr/rfwarm": "mixed",
+  "rfdbfr/rfice": "mixed",
+  "rfdbfr/rfwater": "steps",
+  "rfdbfr/rfleak": "steps",
+  "rfdbfr/rfnoise": "steps",
+  "rfdbfr/rffrost": "steps",
+  "rfdbfr/rfcold": "steps",
+  "rfdbfr/rfcode": "steps",
   "sam27fr/rfwarm": "mixed",
   "sam27fr/rfice": "mixed",
   "sam27fr/rfwater": "steps",
@@ -23061,6 +23069,14 @@
   "fdfr/rffrost": "steps",
   "fdfr/rfcold": "steps",
   "fdfr/rfcode": "steps",
+  "boclfr/rfwarm": "mixed",
+  "boclfr/rfice": "mixed",
+  "boclfr/rfwater": "steps",
+  "boclfr/rfleak": "steps",
+  "boclfr/rfnoise": "steps",
+  "boclfr/rffrost": "steps",
+  "boclfr/rfcold": "steps",
+  "boclfr/rfcode": "steps",
   "bofr/rfwarm": "mixed",
   "bofr/rfice": "model",
   "bofr/rfwater": "steps",
@@ -61169,6 +61185,18 @@
    "general": 1,
    "withPage": 4
   },
+  "rfdbfr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 4
+  },
+  "rfdbfr/rfice": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 4
+  },
   "sam27fr/rfwarm": {
    "questions": 7,
    "reasons": 8,
@@ -61444,6 +61472,18 @@
    "reasons": 7,
    "general": 1,
    "withPage": 1
+  },
+  "boclfr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 3,
+   "withPage": 4
+  },
+  "boclfr/rfice": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 2
   },
   "bofr/rfwarm": {
    "questions": 7,
@@ -62257,6 +62297,7 @@
   "sam28fr": {},
   "rf27fr": {},
   "rf55fr": {},
+  "rfdbfr": {},
   "sam27fr": {},
   "sam28hfr": {},
   "samfr": {},
@@ -62280,6 +62321,7 @@
   "ffht14fr": {},
   "grsn26fr": {},
   "fdfr": {},
+  "boclfr": {},
   "bofr": {},
   "knfr": {},
   "amfr": {},
