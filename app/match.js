@@ -335,7 +335,8 @@
   // "Won't wake" said of a screen, a phone or a machine. Whoever else stands in the sentence only tapped it, unless somebody lies or fell there.
   const DOZES = /\b(?:display|screen|touch ?screen|monitor|dash\w*|phone|tablet|fob|key|key ?card|app|machine|brewer|maker|grinder|car|truck|suv|system)(?: (?:just|still|also|now|really|simply))? (?:won'?t|will not|doesn'?t|does not|didn'?t|can'?t|cannot|isn'?t|refuses to|never) wak(?:e|es|ing)(?: up)?\b/g, LYING = /\b(?:floor|ground|fell|fallen|collapsed?|slumped|lying|laying|lies|passed out|unconscious|breath\w*|respond\w*|next to|beside|near|by the|asleep|shock\w*|and (?:he|she|they)?(?: |$))|[倒躺晕昏]/;
   const awake = q => LYING.test(q) ? q : q.replace(DOZES, ' screen will not turn on ');
-  const tailpipe = q => PIPE.test(q) && !ELSEWHERE.test(q) ? q.replace(/冒[了着出]*|[白黑蓝灰青]?色?的?烟雾?|\b(white|blue|bluish|black|gr[ae]y|dark|light)?[ -]?(smok(?:e|es|ing|ey|y)|puffs?)\b/g, ' ') : q;
+  const CATCON = /\bcat(?= conv(erter)?s?\b)/g;   // the part of a car, no pet
+  const tailpipe = q => (q = q.replace(CATCON, 'catalytic'), PIPE.test(q) && !ELSEWHERE.test(q) ? q.replace(/冒[了着出]*|[白黑蓝灰青]?色?的?烟雾?|\b(white|blue|bluish|black|gr[ae]y|dark|light)?[ -]?(smok(?:e|es|ing|ey|y)|puffs?)\b/g, ' ') : q);
   const undenied = q => tailpipe(DENIED.reduce((s, re) => s.replace(re, ' '), q));
   // Words, with a Chinese character counted as half of one.
   const size = q => (q.match(/[a-z0-9']+/gi) || []).length + (q.match(/[\u4e00-\u9fff]/g) || []).length / 2;
