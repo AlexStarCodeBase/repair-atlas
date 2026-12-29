@@ -22459,6 +22459,16 @@
   "lg3400dr/drvent": "steps",
   "lg3400dr/drwater": "none",
   "lg3400dr/drcare": "none",
+  "lg3900dr/drheat": "model",
+  "lg3900dr/drslow": "mixed",
+  "lg3900dr/drstart": "steps",
+  "lg3900dr/drshort": "steps",
+  "lg3900dr/drnoise": "steps",
+  "lg3900dr/drsmell": "steps",
+  "lg3900dr/drcode": "steps",
+  "lg3900dr/drvent": "steps",
+  "lg3900dr/drwater": "none",
+  "lg3900dr/drcare": "none",
   "lg4000dr/drheat": "model",
   "lg4000dr/drslow": "mixed",
   "lg4000dr/drstart": "steps",
@@ -22759,6 +22769,16 @@
   "whhpdr/drvent": "none",
   "whhpdr/drwater": "steps",
   "whhpdr/drcare": "steps",
+  "ge14dr/drheat": "model",
+  "ge14dr/drslow": "model",
+  "ge14dr/drstart": "steps",
+  "ge14dr/drshort": "steps",
+  "ge14dr/drnoise": "steps",
+  "ge14dr/drsmell": "steps",
+  "ge14dr/drcode": "steps",
+  "ge14dr/drvent": "none",
+  "ge14dr/drwater": "steps",
+  "ge14dr/drcare": "steps",
   "bodr/drheat": "mixed",
   "bodr/drslow": "mixed",
   "bodr/drstart": "steps",
@@ -60573,6 +60593,18 @@
    "general": 3,
    "withPage": 1
   },
+  "lg3900dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 4
+  },
+  "lg3900dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 5
+  },
   "lg4000dr/drheat": {
    "questions": 5,
    "reasons": 5,
@@ -60932,6 +60964,18 @@
    "reasons": 7,
    "general": 1,
    "withPage": 6
+  },
+  "ge14dr/drheat": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 3
+  },
+  "ge14dr/drslow": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 7
   },
   "bodr/drheat": {
    "questions": 3,
@@ -62074,6 +62118,7 @@
   "sqtop": {},
   "elfront": {},
   "lg3400dr": {},
+  "lg3900dr": {},
   "lg4000dr": {},
   "lg7200dr": {},
   "lgdr": {},
@@ -62104,6 +62149,7 @@
   "kndr": {},
   "lghpdr": {},
   "whhpdr": {},
+  "ge14dr": {},
   "bodr": {},
   "midr": {},
   "lg28fr": {},
