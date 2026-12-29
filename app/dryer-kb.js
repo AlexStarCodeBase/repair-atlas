@@ -1,5 +1,5 @@
 // Dryers: parts, sources, what counts as a danger here, and the search. The answers are in dryer-models.js.
-// LG, Samsung, GE, Whirlpool, Maytag, Amana, Electrolux, Frigidaire and Speed Queen. Everything is in our own words; nothing is copied from the makers' pages.
+// LG, Samsung, GE, Whirlpool, Maytag, Amana, Electrolux, Frigidaire, Speed Queen and Kenmore, and the ventless ones of Bosch and Miele. Everything is in our own words; nothing is copied from the makers' pages.
 (function (root) {
   const node = typeof module !== 'undefined', base = node ? require('./kb.js') : root.Atlas, M = node ? require('./match.js') : root.AtlasMatch;
   const PH = '/Laundry/Dryers/Product_Info/Dryer_Product_Assistance/', WP = 'https://producthelp.whirlpool.com' + PH, MP = 'https://producthelp.maytag.com' + PH, AP = 'https://producthelp.amana.com' + PH, ODOR = '/Laundry/Dryers/Dryer/Cleaning_and_Maintenance/Removing_Odors_or_Smells_-_Dryer',
@@ -7,7 +7,8 @@
     EP = 'https://owner.electrolux.com/support-articles/article/', FP = 'https://owner.frigidaire.com/support-articles/article/', PCR = 'https://static.pcrichard.com/docs/', QP = 'https://docs.alliancelaundry.com/tech_pdf/Production/';
   const PARTS = {
     lintscreen: ['毛絮滤网', 'Lint screen'], ventduct: ['排气管', 'Vent duct'], venthood: ['屋外的排气口', 'Outside vent hood'], drydrum: ['滚筒', 'Drum'], drybars: ['湿度感应条', 'Moisture sensor bars'],
-    drypanel: ['按键和屏幕', 'Buttons and display'], drydoor: ['门', 'Door'], drypower: ['插头和断路器', 'Plug and breakers'], gascock: ['燃气阀门', 'Gas shutoff valve'], dryfeet: ['底脚', 'Leveling legs']
+    drypanel: ['按键和屏幕', 'Buttons and display'], drydoor: ['门', 'Door'], drypower: ['插头和断路器', 'Plug and breakers'], gascock: ['燃气阀门', 'Gas shutoff valve'], dryfeet: ['底脚', 'Leveling legs'],
+    drycond: ['冷凝器和底部滤网', 'Condenser and lower filter'], dryhose: ['水盒和排水管', 'Water container and drain hose']   // only in a dryer without a vent
   };
   const S = {
     drwheat: ['Whirlpool: dryer is not heating', WP + 'Dryer_is_Not_Heating'], drwslow: ['Whirlpool: dryer with long dry times', WP + 'Dryer_is_not_Drying_or_Experiencing_Long_Dry_Times'], drwstart: ['Whirlpool: dryer not starting', WP + 'Dryer_Not_Starting_or_No_Operation'], drwcodes: ['Whirlpool: error codes in dryers', WP + 'Error_Codes_in_Dryers'],
@@ -31,6 +32,9 @@
     drfheat: ['Frigidaire: dryer runs but does not heat', FP + '1853007-my-dryer-is-running-but-does-not-seem-to-be-heating-what-should-i-do-'], drfslow: ['Frigidaire: dryer takes too long', FP + '1853008-my-dryer-takes-a-long-time-to-dry-a-load-of-clothes-can-i-do-anything-about-this-'], drfstart: ['Frigidaire: dryer does not start', FP + '1853009-what-should-i-do-if-my-dryer-does-not-start-'], drfnoise: ['Frigidaire: dryer noises', FP + '1841859-laundry-dryer-noises'],
     drfman: ['Frigidaire: dryer guide A29259201', 'https://pdf.lowes.com/productdocuments/612a10c4-91dc-4a96-8853-242677e42ab8/68698487.pdf'],
     drqman: ['Speed Queen: dryer user guide D518541', QP + 'D518541en.pdf'], drqinst: ['Speed Queen: dryer installation guide D518518', QP + 'D518518en.pdf'],
+    drkman: ['Kenmore: manual for dryers such as 60222, 70222 and 72332 (copy hosted by Sears Parts Direct)', 'https://c.searspartsdirect.com/doc/1701247L'], drkman69: ['Kenmore: 111.6914 and 111.7914 dryer manual (copy hosted by Sears Parts Direct)', 'https://c.searspartsdirect.com/doc/2203006L'],
+    drbwtg: ['Bosch: WTG86403UC condensation dryer manual', 'https://media3.bosch-home.com/Documents/9001883723_A.pdf'], drbwqb: ['Bosch: WQB245AXUC heat pump dryer manual', 'https://media3.bosch-home.com/Documents/9001914004_B.pdf'], drbcodes: ['Bosch: dryer error codes', 'https://www.bosch-home.com/us/en/c/spotlight/blt56ded3b491bda225/owner-support/dryers/error-codes'], drbdry: ['Bosch: dryer is not drying', 'https://www.bosch-home.com/us/owner-support/dryers/troubleshooting/not-drying'],
+    drimtwi: ['Miele: TWI180 WP heat pump dryer manual', 'https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dryers/TWI180%20WP-US-en%20Manual.pdf'], drimt1: ['Miele: T1 heat pump dryer manual 11 677 050', 'https://media.miele.com/downloads/5a/3d/02_F6154D09FD0B1EECA4E21B346ACE5A3D.pdf'],
     drcpsc: ['CPSC: Frigidaire gas laundry centers recalled', 'https://www.cpsc.gov/Recalls/2023/Electrolux-Group-Recalls-Frigidaire-Gas-Laundry-Centers-Due-to-Fire-Hazard']
   };
 
@@ -49,7 +53,7 @@
   const unsure = question => base.unsure ? base.unsure(calm(question)) : false;
 
   // Everything here is about a dryer, so naming it says nothing about the problem.
-  const bare = q => { const r = q.replace(/(?:我的?|我家的?|这台|那台)?(?:三星|惠而浦|美泰克?|伊莱克斯|速比坤)?(?:烘干机|干衣机|烘衣机)的?|\b(?:my |our |the |this |a |an )?(?:lg |samsung |ge |whirlpool |maytag |amana |electrolux |frigidaire |speed ?queen )?(?:gas |electric )?(?:clothes |tumble |laundry )?dryer(?:'s)?\b|\b(?:dl[eg]x?|dv[eg]|[gp][ft]d|w[eg]d|m[eg]d|n[eg]d|elf[eg]|ffr[eg])\d\w*\b/gi, ' '); return r.trim().length > 1 ? r : q; };
+  const bare = q => { const r = q.replace(/(?:我的?|我家的?|这台|那台)?(?:三星|惠而浦|美泰克?|伊莱克斯|速比坤|博世|美诺)?(?:热泵|冷凝)?(?:烘干机|干衣机|烘衣机)的?|\b(?:my |our |the |this |a |an )?(?:lg |samsung |ge |whirlpool |maytag |amana |electrolux |frigidaire |speed ?queen |bosch |miele |kenmore (?:elite )?)?(?:gas |electric |ventless |heat pump )*(?:clothes |tumble |laundry )?dryer(?:'s)?\b|\b(?:dl[eg]x?|dv[eg]|[gp][ft]d|w[eg]d|m[eg]d|n[eg]d|elf[eg]|ffr[eg])\d\w*\b/gi, ' '); return r.trim().length > 1 ? r : q; };
   function search(question, part, list) { const r = risk(question); return r ? { danger: true, ...r, hits: [] } : base.search(bare(calm(M.plain(question))), part, list || api.KB, PARTS); }
   // Words that only this section uses.
   const OWN = /烘干机|干衣机|烘衣机|毛絮滤网|\b(?:clothes dryers?|tumble dryers?|lint (?:screen|trap|filter)|dryer vents?)\b/i;
