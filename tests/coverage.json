@@ -22851,6 +22851,36 @@
   "lg8000dr/drvent": "steps",
   "lg8000dr/drwater": "none",
   "lg8000dr/drcare": "none",
+  "lg7150dr/drheat": "mixed",
+  "lg7150dr/drslow": "mixed",
+  "lg7150dr/drstart": "steps",
+  "lg7150dr/drshort": "steps",
+  "lg7150dr/drnoise": "steps",
+  "lg7150dr/drsmell": "steps",
+  "lg7150dr/drcode": "steps",
+  "lg7150dr/drvent": "steps",
+  "lg7150dr/drwater": "none",
+  "lg7150dr/drcare": "none",
+  "lg8400dr/drheat": "mixed",
+  "lg8400dr/drslow": "mixed",
+  "lg8400dr/drstart": "steps",
+  "lg8400dr/drshort": "steps",
+  "lg8400dr/drnoise": "steps",
+  "lg8400dr/drsmell": "steps",
+  "lg8400dr/drcode": "steps",
+  "lg8400dr/drvent": "steps",
+  "lg8400dr/drwater": "none",
+  "lg8400dr/drcare": "none",
+  "lg6100dr/drheat": "mixed",
+  "lg6100dr/drslow": "mixed",
+  "lg6100dr/drstart": "steps",
+  "lg6100dr/drshort": "steps",
+  "lg6100dr/drnoise": "steps",
+  "lg6100dr/drsmell": "steps",
+  "lg6100dr/drcode": "steps",
+  "lg6100dr/drvent": "steps",
+  "lg6100dr/drwater": "none",
+  "lg6100dr/drcare": "none",
   "lg7300dr/drheat": "mixed",
   "lg7300dr/drslow": "mixed",
   "lg7300dr/drstart": "steps",
@@ -22911,6 +22941,16 @@
   "sam63dr/drvent": "steps",
   "sam63dr/drwater": "none",
   "sam63dr/drcare": "none",
+  "sam8kdr/drheat": "mixed",
+  "sam8kdr/drslow": "mixed",
+  "sam8kdr/drstart": "steps",
+  "sam8kdr/drshort": "steps",
+  "sam8kdr/drnoise": "steps",
+  "sam8kdr/drsmell": "steps",
+  "sam8kdr/drcode": "steps",
+  "sam8kdr/drvent": "steps",
+  "sam8kdr/drwater": "none",
+  "sam8kdr/drcare": "none",
   "sam53dr/drheat": "mixed",
   "sam53dr/drslow": "mixed",
   "sam53dr/drstart": "steps",
@@ -23519,6 +23559,14 @@
   "gseofr/rffrost": "steps",
   "gseofr/rfcold": "steps",
   "gseofr/rfcode": "steps",
+  "rf31cfr/rfwarm": "mixed",
+  "rf31cfr/rfice": "mixed",
+  "rf31cfr/rfwater": "steps",
+  "rf31cfr/rfleak": "steps",
+  "rf31cfr/rfnoise": "steps",
+  "rf31cfr/rffrost": "steps",
+  "rf31cfr/rfcold": "steps",
+  "rf31cfr/rfcode": "steps",
   "rf32cfr/rfwarm": "mixed",
   "rf32cfr/rfice": "mixed",
   "rf32cfr/rfwater": "steps",
@@ -23647,6 +23695,22 @@
   "krmf706fr/rffrost": "steps",
   "krmf706fr/rfcold": "steps",
   "krmf706fr/rfcode": "steps",
+  "wrf767fr/rfwarm": "mixed",
+  "wrf767fr/rfice": "model",
+  "wrf767fr/rfwater": "steps",
+  "wrf767fr/rfleak": "steps",
+  "wrf767fr/rfnoise": "steps",
+  "wrf767fr/rffrost": "steps",
+  "wrf767fr/rfcold": "steps",
+  "wrf767fr/rfcode": "steps",
+  "wrx986fr/rfwarm": "mixed",
+  "wrx986fr/rfice": "model",
+  "wrx986fr/rfwater": "steps",
+  "wrx986fr/rfleak": "steps",
+  "wrx986fr/rfnoise": "steps",
+  "wrx986fr/rffrost": "steps",
+  "wrx986fr/rfcold": "steps",
+  "wrx986fr/rfcode": "steps",
   "wrs588fr/rfwarm": "mixed",
   "wrs588fr/rfice": "model",
   "wrs588fr/rfwater": "steps",
@@ -62355,6 +62419,42 @@
    "general": 2,
    "withPage": 4
   },
+  "lg7150dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 1
+  },
+  "lg7150dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 4
+  },
+  "lg8400dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 1
+  },
+  "lg8400dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 4
+  },
+  "lg6100dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 1
+  },
+  "lg6100dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 4
+  },
   "lg7300dr/drheat": {
    "questions": 5,
    "reasons": 5,
@@ -62422,6 +62522,18 @@
    "withPage": 4
   },
   "sam63dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 4
+  },
+  "sam8kdr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 1
+  },
+  "sam8kdr/drslow": {
    "questions": 6,
    "reasons": 8,
    "general": 1,
@@ -63219,6 +63331,18 @@
    "general": 1,
    "withPage": 3
   },
+  "rf31cfr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 0
+  },
+  "rf31cfr/rfice": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 1
+  },
   "rf32cfr/rfwarm": {
    "questions": 7,
    "reasons": 8,
@@ -63410,6 +63534,30 @@
    "reasons": 5,
    "general": 0,
    "withPage": 0
+  },
+  "wrf767fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 3
+  },
+  "wrf767fr/rfice": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 2
+  },
+  "wrx986fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 3
+  },
+  "wrx986fr/rfice": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 2
   },
   "wrs588fr/rfwarm": {
    "questions": 7,
@@ -64744,12 +64892,16 @@
   "elfront": {},
   "lg3400dr": {},
   "lg8000dr": {},
+  "lg7150dr": {},
+  "lg8400dr": {},
+  "lg6100dr": {},
   "lg7300dr": {},
   "lg3900dr": {},
   "lg4000dr": {},
   "lg7200dr": {},
   "lgdr": {},
   "sam63dr": {},
+  "sam8kdr": {},
   "sam53dr": {},
   "sam86dr": {},
   "sam41dr": {},
@@ -64816,6 +64968,7 @@
   "lfx25fr": {},
   "lt18fr": {},
   "gseofr": {},
+  "rf31cfr": {},
   "rf32cfr": {},
   "rt18fr": {},
   "cfefr": {},
@@ -64832,6 +64985,8 @@
   "krfc30fr": {},
   "krfc704fr": {},
   "krmf706fr": {},
+  "wrf767fr": {},
+  "wrx986fr": {},
   "wrs588fr": {},
   "mfi257fr": {},
   "wrf555fr": {},
