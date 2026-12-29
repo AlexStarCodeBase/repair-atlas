@@ -22099,6 +22099,20 @@
   "lg8900/wacode": "steps",
   "lg8900/warecall": "none",
   "lg8900/waring": "none",
+  "lgtower/wadoor": "model",
+  "lgtower/wastart": "mixed",
+  "lgtower/waleak": "model",
+  "lgtower/wafill": "mixed",
+  "lgtower/waover": "common",
+  "lgtower/wasupply": "common",
+  "lgtower/wadrain": "mixed",
+  "lgtower/wasmell": "mixed",
+  "lgtower/wapipe": "common",
+  "lgtower/washake": "model",
+  "lgtower/waother": "common",
+  "lgtower/wacode": "steps",
+  "lgtower/warecall": "none",
+  "lgtower/waring": "none",
   "lgtop/wadoor": "mixed",
   "lgtop/wastart": "mixed",
   "lgtop/waleak": "model",
@@ -22141,6 +22155,20 @@
   "samfront/wacode": "steps",
   "samfront/warecall": "none",
   "samfront/waring": "none",
+  "sam64/wadoor": "model",
+  "sam64/wastart": "model",
+  "sam64/waleak": "mixed",
+  "sam64/wafill": "mixed",
+  "sam64/waover": "common",
+  "sam64/wasupply": "common",
+  "sam64/wadrain": "mixed",
+  "sam64/wasmell": "model",
+  "sam64/wapipe": "common",
+  "sam64/washake": "model",
+  "sam64/waother": "common",
+  "sam64/wacode": "steps",
+  "sam64/warecall": "none",
+  "sam64/waring": "none",
   "sam63/wadoor": "model",
   "sam63/wastart": "model",
   "sam63/waleak": "mixed",
@@ -22365,6 +22393,34 @@
   "amtop/wacode": "steps",
   "amtop/warecall": "none",
   "amtop/waring": "common",
+  "bosch24/wadoor": "model",
+  "bosch24/wastart": "mixed",
+  "bosch24/waleak": "mixed",
+  "bosch24/wafill": "mixed",
+  "bosch24/waover": "common",
+  "bosch24/wasupply": "common",
+  "bosch24/wadrain": "mixed",
+  "bosch24/wasmell": "mixed",
+  "bosch24/wapipe": "common",
+  "bosch24/washake": "mixed",
+  "bosch24/waother": "common",
+  "bosch24/wacode": "steps",
+  "bosch24/warecall": "none",
+  "bosch24/waring": "none",
+  "mielew1/wadoor": "mixed",
+  "mielew1/wastart": "mixed",
+  "mielew1/waleak": "mixed",
+  "mielew1/wafill": "mixed",
+  "mielew1/waover": "common",
+  "mielew1/wasupply": "common",
+  "mielew1/wadrain": "mixed",
+  "mielew1/wasmell": "mixed",
+  "mielew1/wapipe": "common",
+  "mielew1/washake": "mixed",
+  "mielew1/waother": "common",
+  "mielew1/wacode": "steps",
+  "mielew1/warecall": "none",
+  "mielew1/waring": "none",
   "sqtop/wadoor": "mixed",
   "sqtop/wastart": "mixed",
   "sqtop/waleak": "mixed",
@@ -59435,6 +59491,48 @@
    "general": 0,
    "withPage": 0
   },
+  "lgtower/wadoor": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "lgtower/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "lgtower/waleak": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 0,
+   "withPage": 0
+  },
+  "lgtower/wafill": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 0
+  },
+  "lgtower/wadrain": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 1,
+   "withPage": 0
+  },
+  "lgtower/wasmell": {
+   "questions": 8,
+   "reasons": 10,
+   "general": 2,
+   "withPage": 0
+  },
+  "lgtower/washake": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
   "lgtop/wadoor": {
    "questions": 5,
    "reasons": 5,
@@ -59556,6 +59654,48 @@
    "withPage": 0
   },
   "samfront/washake": {
+   "questions": 12,
+   "reasons": 12,
+   "general": 0,
+   "withPage": 0
+  },
+  "sam64/wadoor": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "sam64/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "sam64/waleak": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 0
+  },
+  "sam64/wafill": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 0
+  },
+  "sam64/wadrain": {
+   "questions": 8,
+   "reasons": 10,
+   "general": 2,
+   "withPage": 0
+  },
+  "sam64/wasmell": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 0,
+   "withPage": 0
+  },
+  "sam64/washake": {
    "questions": 12,
    "reasons": 12,
    "general": 0,
@@ -60231,6 +60371,90 @@
    "questions": 5,
    "reasons": 5,
    "general": 1,
+   "withPage": 0
+  },
+  "bosch24/wadoor": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "bosch24/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "bosch24/waleak": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 5,
+   "withPage": 0
+  },
+  "bosch24/wafill": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 4,
+   "withPage": 0
+  },
+  "bosch24/wadrain": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 3,
+   "withPage": 0
+  },
+  "bosch24/wasmell": {
+   "questions": 8,
+   "reasons": 10,
+   "general": 8,
+   "withPage": 0
+  },
+  "bosch24/washake": {
+   "questions": 11,
+   "reasons": 11,
+   "general": 5,
+   "withPage": 0
+  },
+  "mielew1/wadoor": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 0
+  },
+  "mielew1/wastart": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 0
+  },
+  "mielew1/waleak": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 6,
+   "withPage": 0
+  },
+  "mielew1/wafill": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 3,
+   "withPage": 0
+  },
+  "mielew1/wadrain": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 4,
+   "withPage": 0
+  },
+  "mielew1/wasmell": {
+   "questions": 8,
+   "reasons": 10,
+   "general": 7,
+   "withPage": 0
+  },
+  "mielew1/washake": {
+   "questions": 11,
+   "reasons": 11,
+   "general": 5,
    "withPage": 0
   },
   "sqtop/wadoor": {
@@ -61780,9 +62004,11 @@
   "lg3600": {},
   "lg5500": {},
   "lg8900": {},
+  "lgtower": {},
   "lgtop": {},
   "lg7150": {},
   "samfront": {},
+  "sam64": {},
   "sam63": {},
   "samtop": {},
   "sam52": {},
@@ -61799,6 +62025,8 @@
   "mhw6630": {},
   "mttop": {},
   "amtop": {},
+  "bosch24": {},
+  "mielew1": {},
   "sqtop": {},
   "elfront": {},
   "lg3400dr": {},
