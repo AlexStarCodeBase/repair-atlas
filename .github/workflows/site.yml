@@ -15,9 +15,39 @@ on:
 permissions:
   contents: read
 
+# A newer push to a pull request stops the run of the older one. Runs on main and runs by hand are never stopped.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('pull-{0}', github.event.pull_request.number) || format('run-{0}', github.run_id) }}
+  cancel-in-progress: true
+
 jobs:
-  test:
+  # After a merge: did a pull request of this repository already pass everything with exactly these files? Then they are not tested a second time. When main had
+  # moved on meanwhile the files differ, and everything runs. When this cannot be found out, everything runs too. A run by hand always tests.
+  known:
+    if: ${{ github.event_name == 'push' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      same: ${{ steps.look.outputs.same }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tree=$(git rev-parse 'HEAD^{tree}')
+          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=passed-$tree&per_page=100" -q '.artifacts[] | select((.expired | not) and .workflow_run.head_repository_id == .workflow_run.repository_id) | .workflow_run.id' || true)
+          if [ -n "$runs" ]; then echo "same=yes" >> "$GITHUB_OUTPUT"; echo "These files (tree $tree) already passed in run" $runs | tee -a "$GITHUB_STEP_SUMMARY"
+          else echo "No run has passed with these files (tree $tree) yet." | tee -a "$GITHUB_STEP_SUMMARY"; fi
+
+  test:
+    needs: known
+    if: ${{ !cancelled() && needs.known.outputs.same != 'yes' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,8 +56,10 @@ jobs:
         with:
           node-version: 22
       - name: Run every test file
+        # An earlier version (inputs.ref) may not have tests/all.js yet.
         run: |
-          bad=""   # every file runs, so one push shows everything that is wrong
+          if [ -f tests/all.js ]; then node tests/all.js; exit; fi
+          bad=""
           for f in tests/*.test.js; do echo "== $f"; node "$f" || bad="$bad $f"; done
           if [ -n "$bad" ]; then echo "Failed:$bad" >&2; exit 1; fi
       - name: Check that no reference material is included
@@ -39,9 +71,22 @@ jobs:
 
   browser:
     # The page itself, in a real browser. The groups that need the 3D drawing are slow without a graphics card, so those run by hand.
-    if: ${{ !inputs.ref }}
+    # Three computers share the groups. A new group goes into one of the lists under `copy`.
+    needs: known
+    if: ${{ !cancelled() && !inputs.ref && needs.known.outputs.same != 'yes' }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: 1
+            copy: risk replay reach hear printer ebike
+          - part: 2
+            copy: brought web carry steady layout quote shopnote spanish
+          - part: 3
+            copy: match works vacuum dish wash dryer fridge
+            plain: early lost
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -52,11 +97,14 @@ jobs:
       - run: |
           mkdir copy && cp -r app copy/
           node tools/stamp.js copy/app test-copy && node tools/learn.js copy/app
-      - run: APP=$PWD/copy/app node tests/browser/run.js brought risk web match replay carry steady works layout reach hear printer ebike vacuum dish wash dryer fridge quote shopnote spanish
-      - run: node tests/browser/run.js early lost
+      - run: APP=$PWD/copy/app node tests/browser/run.js ${{ matrix.copy }}
+      - if: matrix.plain
+        run: node tests/browser/run.js ${{ matrix.plain }}
+
   answers:
     # Every answer of every check, clicked in the page. Nothing is published while one of them leads to an empty page.
-    if: ${{ !inputs.ref }}
+    needs: known
+    if: ${{ !cancelled() && !inputs.ref && needs.known.outputs.same != 'yes' }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -70,7 +118,8 @@ jobs:
   # How long a slow device waits, now and before the search was brought along (381c554), one after the other on the same machine. The figures and the recordings
   # are kept with the run. It reports; it does not hold up the publishing.
   pace:
-    if: ${{ !inputs.ref }}
+    needs: known
+    if: ${{ !cancelled() && !inputs.ref && needs.known.outputs.same != 'yes' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -93,10 +142,27 @@ jobs:
           path: pace
           retention-days: 90
 
-  deploy:
+  # Notes that exactly these files have passed everything that publishing waits for (see `known`). The name is the fingerprint git gives to the whole folder.
+  passed:
     needs: [test, browser, answers]
+    if: ${{ !cancelled() && !inputs.ref && needs.test.result == 'success' && needs.browser.result == 'success' && needs.answers.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - id: tree
+        run: echo "tree=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"; echo "$GITHUB_SHA" > passed.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: passed-${{ steps.tree.outputs.tree }}
+          path: passed.txt
+          retention-days: 3
+
+  deploy:
+    needs: [known, test, browser, answers]
+    # Either these very files have passed before, or they pass now. Going back to an earlier commit (inputs.ref) asks for its test files only.
     # GitHub Pages is turned on only once the repository is public.
-    if: ${{ !cancelled() && needs.test.result == 'success' && needs.browser.result != 'failure' && contains(fromJSON('["success", "skipped"]'), needs.answers.result) && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !github.event.repository.private }}
+    if: ${{ !cancelled() && (needs.known.outputs.same == 'yes' || (needs.test.result == 'success' && (inputs.ref || (needs.browser.result == 'success' && needs.answers.result == 'success')))) && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !github.event.repository.private }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
