@@ -22633,6 +22633,16 @@
   "amdr/drvent": "steps",
   "amdr/drwater": "none",
   "amdr/drcare": "none",
+  "el76dr/drheat": "mixed",
+  "el76dr/drslow": "mixed",
+  "el76dr/drstart": "steps",
+  "el76dr/drshort": "steps",
+  "el76dr/drnoise": "steps",
+  "el76dr/drsmell": "steps",
+  "el76dr/drcode": "steps",
+  "el76dr/drvent": "steps",
+  "el76dr/drwater": "none",
+  "el76dr/drcare": "none",
   "eldr/drheat": "mixed",
   "eldr/drslow": "mixed",
   "eldr/drstart": "steps",
@@ -22733,6 +22743,14 @@
   "sam28fr/rffrost": "steps",
   "sam28fr/rfcold": "steps",
   "sam28fr/rfcode": "steps",
+  "rf27fr/rfwarm": "mixed",
+  "rf27fr/rfice": "mixed",
+  "rf27fr/rfwater": "steps",
+  "rf27fr/rfleak": "steps",
+  "rf27fr/rfnoise": "steps",
+  "rf27fr/rffrost": "steps",
+  "rf27fr/rfcold": "steps",
+  "rf27fr/rfcode": "steps",
   "sam27fr/rfwarm": "mixed",
   "sam27fr/rfice": "mixed",
   "sam27fr/rfwater": "steps",
@@ -22893,6 +22911,14 @@
   "grsc23fr/rffrost": "steps",
   "grsc23fr/rfcold": "steps",
   "grsc23fr/rfcode": "steps",
+  "ffht14fr/rfwarm": "mixed",
+  "ffht14fr/rfice": "model",
+  "ffht14fr/rfwater": "steps",
+  "ffht14fr/rfleak": "steps",
+  "ffht14fr/rfnoise": "steps",
+  "ffht14fr/rffrost": "steps",
+  "ffht14fr/rfcold": "steps",
+  "ffht14fr/rfcode": "steps",
   "grsn26fr/rfwarm": "mixed",
   "grsn26fr/rfice": "model",
   "grsn26fr/rfwater": "steps",
@@ -60579,6 +60605,18 @@
    "general": 1,
    "withPage": 0
   },
+  "el76dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 4
+  },
+  "el76dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 5
+  },
   "eldr/drheat": {
    "questions": 5,
    "reasons": 5,
@@ -60710,6 +60748,18 @@
    "reasons": 7,
    "general": 1,
    "withPage": 1
+  },
+  "rf27fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 4
+  },
+  "rf27fr/rfice": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 4
   },
   "sam27fr/rfwarm": {
    "questions": 7,
@@ -60946,6 +60996,18 @@
    "withPage": 1
   },
   "grsc23fr/rfice": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 1
+  },
+  "ffht14fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 3,
+   "withPage": 2
+  },
+  "ffht14fr/rfice": {
    "questions": 6,
    "reasons": 6,
    "general": 0,
@@ -61763,6 +61825,7 @@
   "whdr": {},
   "mtdr": {},
   "amdr": {},
+  "el76dr": {},
   "eldr": {},
   "frdr": {},
   "sqdr": {},
@@ -61774,6 +61837,7 @@
   "lrf27fr": {},
   "lgfr": {},
   "sam28fr": {},
+  "rf27fr": {},
   "sam27fr": {},
   "sam28hfr": {},
   "samfr": {},
@@ -61794,6 +61858,7 @@
   "kafr": {},
   "frfc23fr": {},
   "grsc23fr": {},
+  "ffht14fr": {},
   "grsn26fr": {},
   "fdfr": {},
   "bofr": {},
