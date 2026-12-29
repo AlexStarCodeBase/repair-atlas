@@ -31,8 +31,8 @@
   // Why the work is wanted is no second job: "an alternator because the battery keeps dying".
   const CAUSE = /\b(because|since|due to|after|so that)\b.*|\b(the |my )?(battery|car|brakes?|tires?) (keeps?|kept|won'?t|doesn'?t) .*|(因为|由于).*|(电瓶|电池)[^，。,.]{0,4}没电/gi, alone = c => c.replace(WELL, ' ').replace(CAUSE, ' ');
   const beside = (c, k) => { const x = alone(c).replace(MORE[k][2], ' '); return BATT.test(x) || AC.test(x) || ELSEWHERE.test(x) || KINDS.some(o => o !== k && names(o, x)); };
-  // A water pump that is priced along with a timing belt is part of that job: both sit behind the same covers.
-  const whole = l => l.includes('timing') ? l.filter(k => k !== 'pump') : l;
+  // A job that belongs to another one that is named is no job beside it, such as the water pump behind a timing belt.
+  const whole = l => l.filter(k => !L || !l.some(o => L.OVER[o] === k));
   const TIREFIX = /\b(patch|plug|repair|fix)\w*\b|补/i, TOTAL = /\b(quot\w+|estimates?)\b|报价|要价|开价/i;
   // A price for one piece: "$180 each", "每条 $180".
   const EACH = /([\d,]+(?:\.\d+)?)\s?(?:dollars?|bucks|usd|美元|美金|刀|块钱?|元)?\s?(?:\/ ?|a |per )?(?:each|apiece|(?<=\/ ?|a |per )(?:tire|tyre|piece|shock|strut)|一条|每条|一个|每个)(?![a-z])|(?:每|一)(?:条|个|根|支)\s?(?:要|是|报价)?\s?[$￥¥]?\s?([\d,]+(?:\.\d+)?)/i, eachOf = q => { const m = EACH.exec(String(q || '')); return m ? +(m[1] || m[2]).replace(/,/g, '') || null : null; };
@@ -182,7 +182,7 @@
   // A tire that may burst: no price beside it.
   const BURST = /\b(cords?|steel( belts?)?|wires?|threads?|metal)\b[^.,;]{0,12}\b(show\w*|visible|exposed|sticking|poking|coming)\b|\b(exposed|visible) (cords?|wires?|steel)\b|\bbulg\w*\b|\bbubble\b|露(出)?(了)?[^，。,.]{0,3}(钢丝|帘线|帘布)|(钢丝|帘线|帘布)[^，。,.]{0,4}(露|出来)|鼓(了)?(个)?包|起(了)?(个)?包/i;
   // The same for a wheel that may come off, and for an engine that is boiling over.
-  const unsafe = s => [['tires', BURST], ...(L ? [['bearing', L.LOOSE], ['axle', L.LOOSE], ['pump', L.STEAM], ['radiator', L.STEAM]] : [])].some(([k, re]) => { const m = names(k, s) && re.exec(s); return !!m && !NO.test(s.slice(0, m.index)); });
+  const unsafe = s => [['tires', BURST], ...(L ? [['bearing', L.LOOSE], ['axle', L.LOOSE], ['pump', L.STEAM], ['radiator', L.STEAM], ['head', L.STEAM], ['arms', L.LOOSE], ['arms', L.APART]] : [])].some(([k, re]) => { const m = names(k, s) && re.exec(s); return !!m && !NO.test(s.slice(0, m.index)); });
 
   // How words typed after "edit" stand to the quote before them: see relate in quote.js, which asks here for these jobs. h = its helpers.
   function relate(more, was, d, words, h) {
@@ -279,7 +279,7 @@
     es: { say: 'El total solo no basta para saberlo. Hay varios trabajos en un solo precio, así que primero pida que los separen: cuánto cuesta cada uno y qué demuestra que hace falta.', q: '¿El taller le dio algo de esto?', items: 'El precio de cada trabajo', pre: { battery: 'Batería: ', alternator: 'Alternador: ', starter: 'Arranque: ', tires: 'Llantas: ', shocks: 'Amortiguadores: ', brake: 'Frenos: ', ac: 'Aire: ' }, thick: 'grosor de las pastillas en cada rueda', smoke: '¿Olor a quemado o humo?', drive: '¿Frenos blandos, una bola en la llanta o volante flojo?' }
   };
   if (L) put(BOTH, Object.fromEntries(['zh', 'en', 'es'].map(l => [l, { pre: L.PRE[l] }])));
-  const OF = { battery: 'battery', ac: 'dash', alternator: 'engine', starter: 'engine', tires: 'tire', shocks: 'tire', brake: 'brake' }, STOP = { tires: 'tow', shocks: 'tow' }, drives = l => l.some(j => /brake|tires|shocks|bearing|axle/.test(j)); if (L) { put(OF, L.OF); put(STOP, L.STOP); }
+  const OF = { battery: 'battery', ac: 'dash', alternator: 'engine', starter: 'engine', tires: 'tire', shocks: 'tire', brake: 'brake' }, STOP = { tires: 'tow', shocks: 'tow' }, drives = l => l.some(j => /brake|tires|shocks|bearing|axle|arms/.test(j)); if (L) { put(OF, L.OF); put(STOP, L.STOP); }
   function combine(t, lang) {
     const w = BOTH[lang], first = s => lang === 'zh' ? s : s[0].toLowerCase() + s.slice(1), name = j => j === 'brake' ? w.thick : KEY[j] === 'why' ? t.why[j] : t.item[KEY[j]](j); t.items.two = w.items; t.see.q.two = '';
     for (const j of ROW) { const s = w.pre[COOLS.includes(j) ? 'ac' : j] + first(name(j)); t.item[j + '.' + KEY[j]] = () => s; }
