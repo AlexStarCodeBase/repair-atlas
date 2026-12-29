@@ -270,3 +270,10 @@ N|Me cobran $300 por cambiar el aceite de la transmisión
 N|Cotizaron $800 por la bomba de gasolina, no arranca
 N|Me piden $600 por las rótulas y los brazos de control
 S|Me cobran $600 por las rótulas, la rueda se está cayendo
+N|Me cobran $180 por cambiar el anticongelante
+N|Me piden $150 por cambiar el líquido de frenos
+N|Me cobran $200 por limpieza de inyectores
+N|Me cobran $120 por la alineación, el auto se va a un lado
+N|El taller quiere $900 por un compresor y refrigerante
+S|Me cobran $150 por el líquido de frenos, el pedal está blando
+S|Hay fuga de líquido de frenos, me cobran $300
