@@ -22945,6 +22945,30 @@
   "rfdbfr/rffrost": "steps",
   "rfdbfr/rfcold": "steps",
   "rfdbfr/rfcode": "steps",
+  "rf263fr/rfwarm": "mixed",
+  "rf263fr/rfice": "mixed",
+  "rf263fr/rfwater": "steps",
+  "rf263fr/rfleak": "steps",
+  "rf263fr/rfnoise": "steps",
+  "rf263fr/rffrost": "steps",
+  "rf263fr/rfcold": "steps",
+  "rf263fr/rfcode": "steps",
+  "rs25jfr/rfwarm": "mixed",
+  "rs25jfr/rfice": "mixed",
+  "rs25jfr/rfwater": "steps",
+  "rs25jfr/rfleak": "steps",
+  "rs25jfr/rfnoise": "steps",
+  "rs25jfr/rffrost": "steps",
+  "rs25jfr/rfcold": "steps",
+  "rs25jfr/rfcode": "steps",
+  "rs25hfr/rfwarm": "mixed",
+  "rs25hfr/rfice": "mixed",
+  "rs25hfr/rfwater": "steps",
+  "rs25hfr/rfleak": "steps",
+  "rs25hfr/rfnoise": "steps",
+  "rs25hfr/rffrost": "steps",
+  "rs25hfr/rfcold": "steps",
+  "rs25hfr/rfcode": "steps",
   "sam27fr/rfwarm": "mixed",
   "sam27fr/rfice": "mixed",
   "sam27fr/rfwater": "steps",
@@ -61242,14 +61266,14 @@
   "lrf27fr/rfwarm": {
    "questions": 7,
    "reasons": 8,
-   "general": 4,
-   "withPage": 3
+   "general": 3,
+   "withPage": 4
   },
   "lrf27fr/rfice": {
    "questions": 7,
    "reasons": 7,
    "general": 0,
-   "withPage": 1
+   "withPage": 3
   },
   "lgfr/rfwarm": {
    "questions": 7,
@@ -61310,6 +61334,42 @@
    "reasons": 7,
    "general": 1,
    "withPage": 4
+  },
+  "rf263fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 4
+  },
+  "rf263fr/rfice": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 3
+  },
+  "rs25jfr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 4
+  },
+  "rs25jfr/rfice": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 3
+  },
+  "rs25hfr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 4
+  },
+  "rs25hfr/rfice": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 3
   },
   "sam27fr/rfwarm": {
    "questions": 7,
@@ -62419,6 +62479,9 @@
   "rf27fr": {},
   "rf55fr": {},
   "rfdbfr": {},
+  "rf263fr": {},
+  "rs25jfr": {},
+  "rs25hfr": {},
   "sam27fr": {},
   "sam28hfr": {},
   "samfr": {},
