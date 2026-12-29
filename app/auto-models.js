@@ -341,8 +341,9 @@
   // What a code on the display means, said before anything is checked. The words come from the list of codes of the chosen model (list = its id), so nothing is written twice: a line such as
   // "Error 18: it cannot get back to its base. ..." gives the code, its meaning and what to do. route = { family: { answer: 'code code' } } names the codes that have a check of their own; the others open the list.
   // see = { family: { code: answer } } offers a second answer under the line, for a code that is no fault. bare = a number alone is a code here. A code that is not in the list is said to be missing.
+  // beside = a code of letters only (tO, dE, PF) is read inside a sentence only right after "shows" or "code", or right before "code" or "error", because the same letters are ordinary words there.
   // It wraps `search` (the code opens its answer) and adds `asked` (the line above that answer, see askedLine in app.js).
-  A.codesOf = (T, { list, models, route = {}, see = {}, bare }) => {
+  A.codesOf = (T, { list, models, route = {}, see = {}, bare, beside }) => {
     const key = c => c.toLowerCase().replace(/[^a-z0-9]/g, ''), num = c => /^\d+$/.test(c) ? String(+c) : c, HEADZ = /(?<=^|。)(?=[^。：]{1,44}：)/, HEADE = /(?<=^|\. )(?=(?:(?:Charging )?[Ee]rrors? )?[A-Z0-9][\w:-]*(?: Open| DETECTED)?(?:, [\w:-]+)*(?:,? or [^.]{1,44}?)?: )/, CHARGING = /充电|\bcharg/i, named = (s, ch, L) => /^\d+(?:[,、 ].{0,30}?)?[：:]/.test(s) && bare ? (L ? ch ? 'Charging error ' : 'Error ' : ch ? '充电错误 ' : '错误 ') + s : s;
     const SAID = /显示|代码|故障码|错误|报错|编号|屏幕|\b(?:codes?|errors?|err|display(?:s|ed|ing)?|shows?|showing|says|reads|flash\w*|blink\w*|screen)\b/i, rows = new Map();
     for (const m of models) {
@@ -358,7 +359,8 @@
     function read(q, of) {
       const s = String(q || '').toLowerCase().trim(), said = SAID.test(s), ch = CHARGING.test(s); let c = null;
       if (bare) { const m = /^#? ?0?(\d{1,2}|\d{4})$/.exec(s) || /(?:错误|代码|故障码|报错|编号|\b(?:error|err|code))(?: ?(?:代码|编号|号|是|为|code|number|no\.?|message))? ?[:：#]? ?0?(\d{1,2}|\d{4})(?!\d)/.exec(s) || /(?:显示|\b(?:shows?|says)) ?0?(\d{1,2})(?=$|[，。,.!?？])/.exec(s) || /(?<![\d.])0?(\d{1,2}) ?(?:号错误|号代码|error\b)/.exec(s); c = m && num(m[1]); if (c === null) return null; }
-      const hit = (of ? of.rows : []).filter(r => r.ch === ch).filter(r => bare ? r.c === c : new RegExp((r.c.length > 2 && /\d/.test(r.c) || said ? '(?<![a-z0-9])' : '^') + r.c.split('').join('[ :.-]?') + (r.c.length > 2 && /\d/.test(r.c) || said ? '(?![a-z0-9])' : '$')).test(s) || /^\d{2}[\d -]*$/.test(s) && r.c.replace(/\D/g, '') === s.replace(/\D/g, '')).sort((a, b) => b.c.length - a.c.length)[0];
+      const spelt = c => c.split('').join('[ :.-]?'), next = c => new RegExp(`(?:显示|代码|故障码|错误码?|报错|\\b(?:codes?|errors?|err|display(?:s|ed|ing)?|shows?|showing|says|reads|reading|flash(?:es|ing)|blink(?:s|ing)))(?: ?(?:an?|the|this|is|as|with|code|error|是|为|了|着|[:："“'])){0,3} ?${spelt(c)}(?![a-z0-9])(?! [a-z]+ing\\b)|(?<![a-z0-9])${spelt(c)} ?(?:codes?\\b|errors?\\b|err\\b|代码|故障码|错误|报错|亮|在闪)|^${spelt(c)}$`).test(s);
+      const hit = (of ? of.rows : []).filter(r => r.ch === ch).filter(r => bare ? r.c === c : beside && !/\d/.test(r.c) ? next(r.c) : new RegExp((r.c.length > 2 && /\d/.test(r.c) || said ? '(?<![a-z0-9])' : '^') + r.c.split('').join('[ :.-]?') + (r.c.length > 2 && /\d/.test(r.c) || said ? '(?![a-z0-9])' : '$')).test(s) || /^\d{2}[\d -]*$/.test(s) && r.c.replace(/\D/g, '') === s.replace(/\D/g, '')).sort((a, b) => b.c.length - a.c.length)[0];
       return hit || (bare ? { c, none: 1, to: list } : null);
     }
     const plain = T.search; T.search = (q, part, kb0, ...rest) => {

@@ -218,7 +218,7 @@
       ['gAS 或 9A5：没有燃气。看阀门开着没有，燃气管有没有折弯。', 'gAS or 9A5: no gas arrives. See whether the valve is open and the gas line is kinked.'],
       ['HS：擦干净滤网下面的湿度感应条，再擦干。', 'HS: clean the moisture sensor below the lint filter and dry it.'],
       ['dE、F0 或 Insert Filter：把毛絮滤网推到底，拿开夹住的衣服，再关门。', 'dE, F0 or Insert Filter: push the lint filter all the way in, move clothes that are caught and close the door.'],
-      ['tE1 或 tE3：拔掉插头，按住 Start/Pause 5 秒，再插上。又出现，就要修。tE4、nE 或 nF 也要修。', 'tE1 or tE3: pull the plug, hold Start/Pause for 5 seconds and plug it in again. If it comes back, it needs a repair. So do tE4, nE and nF.'],
+      ['tE1 或 tE3：拔掉插头，按住 Start/Pause 5 秒，再插上。又出现，就要修。tE4、nE 或 nF：直接找人修。', 'tE1 or tE3: pull the plug, hold Start/Pause for 5 seconds and plug it in again. If it comes back, it needs a repair. tE4, nE or nF: it needs a repair.'],
       ['CL：是童锁，不是坏了。按住有锁图标的键 3 秒。', 'CL: the child lock is on. It is not a fault. Hold the button with the padlock for 3 seconds.'], NEXT(v)]),
     sa: v => list(KZ, '注意：倒过来的 F 是 t，数字 5 和 S 长得一样。', KE, 'Note: an F upside down is a t, and 5 looks like S.', [
       ['tS、tC、tO、tE、HC 或 HE：里面太热。清干净毛絮滤网和排气管，放凉再开。', 'tS, tC, tO, tE, HC or HE: it got too hot inside. Clean the lint screen and the duct and let it cool before you start again.'],
@@ -228,10 +228,10 @@
       ['dC、dE、dF 或 dO：门没关好。bE、bC2 或 6E：有个键卡住了，把每个键都按一遍。', 'dC, dE, dF or dO: the door is not shut. bE, bC2 or 6E: a button is stuck, so press every button once.'],
       ['AC、AE、Et、FC 或 FE：关掉断路器 60 秒，再合上。', 'AC, AE, Et, FC or FE: switch the breaker off for 60 seconds, then on.'],
       ['dn：在更新程序，不要拔插头，等它做完。', 'dn: it is updating itself. Do not pull the plug, and wait until it is done.'],
-      ['HC2 是燃气点不着，3C 是电机，oD 是烘得太久。关机 3 分钟再开，又出现就要修。', 'HC2 is a gas burner that does not light, 3C the motor and oD a cycle that ran too long. Switch it off for 3 minutes. If the code comes back, it needs a repair.'], NEXT(v)]),
+      ['HC2、3C 或 oD：依次是燃气点不着、电机出错、烘得太久。关机 3 分钟再开，又出现就要修。', 'HC2, 3C or oD: in that order, the gas burner does not light, the motor has a fault, or the cycle ran too long. Switch it off for 3 minutes. If the code comes back, it needs a repair.'], NEXT(v)]),
     ge: (v, k) => list(KZ, 'GE 没有给烘干机公布代码总表。这里只列说明书和网页里写到的。', KE, 'GE has published no list of codes for its dryers. These are the ones its manuals and pages explain.', [
       ['Check Vent 亮着：风排得不够。清毛絮滤网，再看排气管和屋外的排气口。', 'Check Vent is lit: too little air gets out. Clean the lint screen, then look at the duct and the hood outside.'],
-      ['只有 1 或 2：新机器在问用电还是用燃气。用 START 选，1 是用电，2 是用燃气。', 'Only 1 or 2: a new dryer asks whether it is electric or gas. Choose with START: 1 is electric and 2 is gas.'],
+      ['数字 1 和 2：新机器在问用电还是用燃气。用 START 选，1 是用电，2 是用燃气。', 'Only 1 or 2 on the display: a new dryer asks whether it is electric or gas. Choose with START: 1 is electric and 2 is gas.'],
       ['锁的图标亮着：按键锁住了。按住 Light 键 3 秒。', 'A lit padlock: the buttons are locked. Hold Light for 3 seconds.'],
       ['别的字母或数字：关掉断路器 1 分钟，再合上试一次。', 'Any other letters or numbers: switch the breaker off for 1 minute, switch it on and try again.'], NEXT(v)]),
     ex: (v, k) => k === 'fr' ? list(KZ, 'Frigidaire 的说明书用字写出来，不用数字。', KE, 'The Frigidaire guide spells its errors out in words instead of numbers.', [
@@ -338,6 +338,10 @@
   const partsOf = () => LIST, kbFor = id => { const m = M.find(m => m.id === id); return m ? m.kb.filter(e => H.keeps(e, true)) : A.KB.filter(e => H.keeps(e, false)); };
   Object.assign(A, { DRY: { GUIDED, COMMON, V }, MODELS: M, modelOf: id => M.find(m => m.id === id) || null, partsOf, kbFor, GIVEN: {}, FIGURES: [], figure: () => null, systemsOf: () => SYSTEMS,
     misfit: q => /洗碗机|\bdish ?washers?\b/i.test(q) ? ['这像是洗碗机的问题', 'This sounds like a dishwasher', '这里只查烘干机。请到“洗碗机”里查。', 'Only dryers are covered here. Look under Dishwashers.', [], true] : /洗衣机|\bwashing machines?\b|\b(?:my|the) washer\b/i.test(q) && !/烘干机|干衣机|\bdryers?\b/i.test(q) ? ['这像是洗衣机的问题', 'This sounds like a washing machine', '这里只查烘干机。请到“洗衣机”里查。', 'Only dryers are covered here. Look under Washing machines.', [], true] : null });
+
+  // A code on the display: what it means on this make, said above the answer it opens. The words are those of its list of codes.
+  const WTO = { drheat: 'l2', drslow: 'af f4e3', drstart: 'loc' }, LTO = { drheat: 'np ps gas 9a5', drslow: 'd75 d80 d90 d95', drstart: 'cl de f0 insertfilter', drshort: 'hs' }, STO = { drheat: '9c1 9e 2e 9e1 hc2', drslow: 'clg cg c80 c90', drstart: 'dc de df do be bc2 6e' };
+  ALL.codesOf(A, { list: 'drcode', models: M, beside: 1, route: { wh: WTO, mt: WTO, am: WTO, lg3: LTO, lg: LTO, sa45: STO, sa47: STO, sa: STO, el: { drheat: 'h4 b4 h2 b2', drslow: 'ef1', drstart: 'e42', drshort: 'e4' }, sq: { drstart: 'er ro' } } });
 
   // The names. Other dryers are said to be missing, so nobody gets steps that do not fit.
   if (N) {
