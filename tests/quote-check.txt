@@ -318,3 +318,15 @@ N|刹车片有正常磨损，换前后片 $800
 N|前片盘报价 $560，刹车正常没有异响
 N|Front brake pads and rotors estimate $780, car stops normally
 N|前刹车片和盘报价 $650，含税吗
+N|Shop wants $420 for rear pads and rotors on my 2015 Honda CR-V. Fair?
+N|rear drum brakes quoted $380
+N|shop wants $1200 for all four brakes
+N|shop quoted $1200 for front and rear brakes
+N|front pads and rotors, rear shoes, $900 total. Is that normal?
+N|店里说后刹车片和刹车盘要换，报价 $420
+N|后鼓刹报价 $380，贵吗
+N|后刹 $300，店里报的
+N|前后刹车一起换 $1200，合理吗
+D|rear pads and rotors $420, the car keeps rolling when I brake
+D|后刹车片报价 $420，踩下去车还往前走
+D|后鼓刹报价 $380，刹不住了

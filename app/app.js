@@ -347,7 +347,7 @@
     if (of.some(id => !notMine(id, y))) { st.car = null; if (!ids.length && !st.model) { alone = null; st.model = of[0]; st.brand = mod().brand; if (scene3) scene3.build(); } return false; }
     st.car = carOf(y, of[0], st.model === of[0] ? A().modelOf(of[0]).full : saidName(of[0]), true); if (st.model) { alone = null; st.model = st.brand = ''; if (scene3) scene3.build(); } return true;
   }
-  // A quote for front brakes, a 12-volt battery or the AC goes straight to its own card on the page about quotes, unless the words leave a danger to rule out first. Which version of the car it is
+  // A quote for brakes, a 12-volt battery or the AC goes straight to its own card on the page about quotes, unless the words leave a danger to rule out first. Which version of the car it is
   // makes no difference there, so it is not asked: a car that is not settled keeps the name and year it was given.
   // A car that is not among ours, by the name the reader gave it.
   const stranger = q => N.missing(q) || (M.mentions(q, { car: window.CarAtlas.MODELS }) || {}).other || '';
@@ -360,7 +360,7 @@
   const quotedPart = r => r.kind ? QT.PART[r.kind] : 'brake';
   function quoteFirst(models) {
     const cars = models.filter(x => x.cat === 'car'), any = QT && QT.read(st.q); if (!any || models.length && !cars.length || st.cat === 'ebike' && !cars.length || any.kind && !cars.length && st.cat !== 'car' && (st.model || window.AtlasSections.get(st.cat).own)) return false;
-    if (!ownQuote(st.q) && !doubt(st.q) && !QT.general(st.q, any)) return false;
+    if (!ownQuote(st.q) && !doubt(st.q)) return false;
     if (st.cat !== 'car') { const q = st.q; setCat('car'); $('q').value = st.q = q; } if (!KB().some(e => e.id === 'quote')) return false; const ask = doubt(st.q);
     const y = N.year(st.q), one = cars.length === 1 && cars[0].id, gone = !cars.length && stranger(st.q), was = st.model;
     // A car we do not have, named in the question, is the car of this quote, whichever one was there before.
@@ -386,7 +386,7 @@
     const how = QT.relate(more, was.r, was.d, was.q), whole = how === 'own'; if (!how || whole && !was.edit && !on) return;
     // A whole quote takes the place of the old words. Where it does not say which car, the car of the old ones goes in front.
     const car = whole && !on && !ids(more).length && !stranger(more) && N.find(was.q).find(m => m.cat === 'car'), full = car ? [N.year(was.q), nameIn(car.id, was.q)].filter(Boolean).join(' ') + (/[\u4e00-\u9fff]/.test(more) ? '。' : '. ') + more : more;
-    const all = on ? q : whole ? full : QT.join(was.q, more), r = QT.read(all); if (!r) return; const told = whole && QT.again(more, was.r, was.d, was.q), d = QT.carry(was.d, r, QT.told(more, r.parts), more); if (told && was.d.n) Object.assign(d, { n: was.d.n, cur: was.d.cur });
+    const all = on ? q : whole ? full : QT.join(was.q, more), r = QT.read(all); if (!r) return; const told = whole && QT.again(more, was.r, was.d, was.q), d = QT.carry(was.d, r, QT.told(more, r.parts, was.d.side || r.side, r.axle), more); if (told && was.d.n) Object.assign(d, { n: was.d.n, cur: was.d.cur });
     const it = { was, q: all, more: full, r, d, ask: how === 'ask' || whole && !told, sum: QT.money(was.d, was.r), old: whole && !on ? [checks[all], works[all]] : null };
     if (!was.edit && !on) { if (how === 'adds') joined = { ...it, q: more, all, later: true }; return; } link(it, on);
   }
@@ -395,8 +395,8 @@
   const checkOf = () => { const r = st.cat === 'car' && st.q.trim() ? ownQuote(st.q) : null; return r && { r: works[st.q] || r, d: checks[st.q] = checks[st.q] || QT.start(r) }; };
   function quoteCard(x) {
     const y = N.year(st.q) || (st.car && st.car.year);
-    const go = q => { $('q').value = st.q = q; same = null; lookup(false, draw); draw(); }, here = joined && joined.q === st.q ? joined : null, alone = () => { const q = here.more, zh = /[\u4e00-\u9fff]/.test(q), es = ES && ES.is(q); joined = null; if (here.old) [checks, works].forEach((m, i) => { if (here.old[i]) m[here.q] = here.old[i]; else delete m[here.q]; }); go(QT.read(q) || !here.ask ? q : [carName(), QT.JOB[zh ? 'zh' : es ? 'es' : 'en'][here.r.parts]].filter(Boolean).join(zh ? ' ' : ', ') + (zh ? '。' : '. ') + q); }, all = QT.quotes(st.q);
-    const es = esp(), whole = QT.read(st.q), job = whole && QT.JOB[/[\u4e00-\u9fff]/.test(st.q) ? 'zh' : es ? 'es' : 'en'][whole.parts];
+    const go = q => { $('q').value = st.q = q; same = null; lookup(false, draw); draw(); }, here = joined && joined.q === st.q ? joined : null, alone = () => { const q = here.more, zh = /[\u4e00-\u9fff]/.test(q), es = ES && ES.is(q); joined = null; if (here.old) [checks, works].forEach((m, i) => { if (here.old[i]) m[here.q] = here.old[i]; else delete m[here.q]; }); go(QT.read(q) || !here.ask ? q : [carName(), QT.jobName(zh ? 'zh' : es ? 'es' : 'en', here.r, here.d)].filter(Boolean).join(zh ? ' ' : ', ') + (zh ? '。' : '. ') + q); }, all = QT.quotes(st.q);
+    const es = esp(), whole = QT.read(st.q), job = whole && QT.jobName(/[\u4e00-\u9fff]/.test(st.q) ? 'zh' : es ? 'es' : 'en', whole);
     const two = all && all.map(p => { const q = !QT.read(p) && whole.kind ? job + (/[\u4e00-\u9fff]/.test(p) ? '。' : '. ') + p : p, r = QT.read(q), who = /\b(?:otro |segundo )?(?:taller|concesionari[oa]|agencia)(?: [a-e]\b)?|\bshop [a-e]\b|\b(?:the )?(?:other|another|second) \w+|\bdealer\w*|另外?一?[家份]|第二[家份]|[A-Ea-e甲乙丙]\s?店/i.exec(q); return { label: [who && who[0], r && QT.money(QT.start(r), r)].filter(Boolean).join(' ') || q.slice(0, 24), go: () => { joined = null; const c = N.find(st.q).find(m => m.cat === 'car'), y = N.year(st.q); go(c && !N.find(q).length ? [y, nameIn(c.id, st.q)].filter(Boolean).join(' ') + '. ' + q : q); } }; });
     const more = { two, ask: here && here.ask ? { sum: here.sum, yes: () => { here.ask = false; draw(); }, no: alone } : null, own: here && !here.ask && !here.later ? alone : null, later: here && here.later ? { sum: here.sum, go: () => { link({ ...here, q: here.all, later: false }); lookup(false, draw); draw(); } } : null };
     return QT.draw({ ...x, ...more, lang: es ? 'es' : st.lang, el, car: { year: y, name: cardName(), open: versions(es ? 2 : li()) },

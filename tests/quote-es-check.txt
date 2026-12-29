@@ -240,3 +240,6 @@ D|Me piden $1200 por el compresor y sale un vapor dulce por las rejillas
 D|La batería echa vapor, el taller pide $300 por otra
 D|$280 por la batería, chisporrotea cuando la conecto
 D|Cotización $900 por el aire, el auto no frena igual con el aire prendido
+N|El taller me cobra $420 por pastillas y discos traseros de mi Honda CR-V 2015
+N|Frenos de tambor traseros, presupuesto $380
+N|Zapatas traseras $300, dice el taller

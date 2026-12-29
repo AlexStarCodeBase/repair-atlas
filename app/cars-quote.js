@@ -1,4 +1,4 @@
-// The jobs beside front brakes whose quotes can be checked: a 12-volt battery and the air conditioning. quote.js owns the card, the amounts and the languages; this file says
+// The jobs beside brakes whose quotes can be checked: a 12-volt battery and the air conditioning. quote.js owns the card, the amounts and the languages; this file says
 // for each job how it is told, which evidence a shop should have, and what goes with what the reader sees. A new job goes here: its words, ITEMS, ASK, SEES and T.
 // Nothing here calls a quote cheap or dear, and nothing says that a part is good or bad. What the shop has not shown stays open.
 (function (root) {
