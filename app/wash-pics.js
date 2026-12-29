@@ -70,6 +70,7 @@
     // Smells.
     wasmellq: () => front(40, 12) + smell(62, 66) + t(150, 74, '?', 44, 'v'),
     waseal: () => c(62, 54, 44, 'dark') + c(62, 54, 34) + p('M34 74q28 22 56 0', 'redl') + cloth(48, 78) + arrow(92, 90, 118, 82) + arrow(126, 54, 146, 54) + front(154, 8, '', .95) + yes(226, 18),
+    wafilterd: () => g(14, 6, plug(0, 0), .7) + bad(50, 12) + r(8, 34, 62, 24, 4, 'dark') + r(14, 50, 50, 24, 4) + p('M24 60h12M42 60h14', 'th') + arrow(39, 76, 39, 98) + arrow(76, 54, 94, 54) + c(124, 50, 18, 'dark') + c(124, 50, 12, 'act') + r(116, 47, 16, 6, 2) + turn(124, 50, 24, -1) + pan(96, 88) + arrow(154, 54, 168, 54) + front(174, 26, '', .75) + yes(222, 90),
     wadrawer: () => r(14, 20, 86, 30, 4, 'dark') + r(22, 40, 70, 34, 4) + p('M34 50h16M56 50h26', 'th') + arrow(57, 78, 57, 98) + brush(112, 34) + p('M112 62q17 8 34 0', 'water') + arrow(154, 52, 170, 52) + r(176, 34, 54, 26, 4) + yes(222, 26),
     watub: () => front(16, 8) + r(100, 20, 34, 40, 4, 'act') + r(108, 12, 18, 9, 2, 'dark') + arrow(98, 50, 78, 54) + turn(52, 56, 12, 1) + arrow(140, 54, 156, 54) + front(162, 12, '', .85) + yes(222, 88),
     waring: () => top(24, 8) + c(60, 62, 21, 'th') + p('M42 58q6-4 12 0t12 0 12 0', 'water') + yes(116, 16) + t(140, 60, '= OK', 20, 'v'),
@@ -91,11 +92,11 @@
   const RULES = [[/是哪种情况？.*烫|是打不开，还是锁不上/, 'wadoorq'], [/^按 Start\/Pause 暂停/, 'wapause'], [/Child Lock/, 'walock'], [/锁孔边/, 'walatch'], [/^隔着门上的玻璃看/, 'waseen'], [/^拔掉插头，等 (?![12] 分钟再插回去。重新)/, 'waunplug'], [/^按电源键，/, 'wastartq'], [/插一盏灯/, 'waoutlet'], [/按住开始键 3 秒/, 'wapress'], [/^还是不行：联系|^还是不启动/, 'wacall'],
     [/水是从哪里出来|看水从哪里出来/, 'waleakq'], [/^打开正面底部的小盖板，看滤网/, 'wacap'], [/橡胶垫圈/, 'wainlet'], [/有没有裂口/, 'waloose'], [/^进水是哪种情况|^刚按下开始/, 'wafillq'], [/^把冷、热两个水龙头都开到底|^看别的水龙头|^只有接洗衣机的/, 'wataps'], [/背后的进水管，把折弯/, 'wabend'], [/^先关掉两个水龙头，拔掉插头。拧下/, 'waflow'], [/接进水管的口/, 'wascreen'], [/^拔掉插头，等 [12] 分钟/, 'wareset'], [/^看运输用的东西/, 'wapack'], [/^这台是 2011|^2011 年到|年的召回|^不在里面/, 'warecallq'], [/^关掉冷、热两个水龙头|^修好以前/, 'waoff'], [/^天冷时，水龙头/, 'watowel'], [/^衣服松松地放/, 'waspread'], [/^联系厂家，告诉|^还漏|^还是不进水/, 'wacall'], [/^刚装好的，问安装/, 'waask'],
     [/^(?:是|看它是不是) ?LG 的滚筒/, 'waface'], [/什么时候开始晃/, 'wawhen'], [/^按暂停，等滚筒停稳、水排掉/, 'waload'], [/顶板的对角/, 'walevel'], [/推一推滚筒/, 'wadrum'], [/^先拔掉插头。看机器背后/, 'waboltq'], [/^先拔掉插头。/, 'wabolts'], [/^按暂停，等滚筒停稳，把衣服/, 'waspread'], [/^刚装好的滚筒/, 'waask'], [/^看四只脚/, 'wastand'], [/^还是晃|^还是不行：先不要再用|^还是有味道/, 'wacall'],
-    [/筒里有没有积水/, 'waseen'], [/脱水转速（Spin）|^看洗的是哪个程序/, 'waspeed'], [/^按暂停，等它停稳/, 'waload'], [/很多泡沫/, 'wasuds'], [/的排水管/, 'wahose'], [/^先拔掉插头，等水放凉/, 'wafilter'], [/往排水口慢慢倒/, 'wapour'], [/Delay End/, 'wacalib'], [/^闻一闻空筒/, 'wasmellq'], [/橡胶圈/, 'waseal'], [/洗衣液盒拉出来/, 'wadrawer'], [/^把筒清空/, 'watub'],
+    [/筒里有没有积水/, 'waseen'], [/脱水转速（Spin）|^看洗的是哪个程序/, 'waspeed'], [/^按暂停，等它停稳/, 'waload'], [/很多泡沫/, 'wasuds'], [/的排水管/, 'wahose'], [/滤网就在后面/, 'wafilterd'], [/^先拔掉插头，等水放凉/, 'wafilter'], [/往排水口慢慢倒/, 'wapour'], [/Delay End/, 'wacalib'], [/^闻一闻空筒/, 'wasmellq'], [/橡胶圈/, 'waseal'], [/洗衣液盒拉出来/, 'wadrawer'], [/^把筒清空/, 'watub'],
     [/平衡环|^刚搬过机器/, 'waring'], [/^筒里看得到水/, 'waseen'], [/^先不要再洗衣服|^请水管工/, 'waplumb'], [/^通好以后/, 'wahose']];
   const pick = X.pick; X.pick = (zh, id, cat) => cat === 'wash' ? (RULES.find(q => q[0].test(zh)) || [])[1] || '' : pick(zh, id, cat);
 
-  const CODE = /^(?:[A-Za-z0-9 、，]|或|只有|灯闪|灯一直亮|一直闪|一直响|次|\/|没有屏幕|和)*[：，]|^代码每家|^别的(?: F 和 E )?代码|灯在闪的|^LG 的 [OI]E、/; RULES.push([CODE, 'wacode']);
+  const CODE = /^(?:[A-Za-z0-9 .、，]|或|只有|灯闪|灯一直亮|一直闪|一直响|次|\/|没有屏幕|和)*[：，]|^代码每家|^别的(?: F 和 E )?代码|灯在闪的|^LG 的 [OI]E、/; RULES.push([CODE, 'wacode']);
   L.LOOKS.wash = {
     wadoor: [front(24, 6) + padlock(104, 24), front(24, 6) + padlock(104, 24, 1), '停下几分钟后，锁的灯灭了，门就能开', 'A few minutes after it stops, the lock light goes out and the door opens'],
     wastart: [panel(20, 28, 0) + bad(126, 20), panel(20, 28, 1) + yes(126, 20), '按下开始，灯亮，水流进来', 'After you press start, a light comes on and water runs in'],
