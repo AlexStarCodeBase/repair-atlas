@@ -8,14 +8,15 @@
   const FIRST = ['nostick', 'noflow3d', 'stringing', 'layershift', 'blob', 'warp', 'homing', 'noheat3d'];
   const printer = {
     api: A, build: window.buildPrinter, first: FIRST, ghost: ['frame', 'door', 'lid'], hidden: ['hotend', 'extruder'], far: ['frame', 'power', 'door', 'lid'], rear: ['power', 'spool'],
-    marks: true, worth: true, alias: { 'Bambu Lab': '拓竹', Elegoo: '爱乐酷 智能派' }, kinds: [['open', '开放式', 'Open'], ['box', '封闭式', 'Enclosed']], kind: m => m.shape, works: () => window.PrinterWorks, usual: (m, guided) => FIRST.filter(guided).concat(m.kb.map(e => e.id)),
+    marks: true, worth: true, alias: { 'Bambu Lab': '拓竹', Elegoo: '爱乐酷 智能派', Creality: '创想三维' }, kinds: [['open', '开放式', 'Open'], ['box', '封闭式', 'Enclosed']], kind: m => m.shape, works: () => window.PrinterWorks, usual: (m, guided) => FIRST.filter(guided).concat(m.kb.map(e => e.id)),
     query: ['3D 打印机 ', '3D printer '],
-    ask: { who: 'You help people troubleshoot a home 3D printer that melts plastic filament (FDM), such as a Bambu Lab A1 mini or an Elegoo Centauri Carbon.', thing: 'Printer', stop: 'Say when to unplug the printer and contact the maker. Never tell the user to open the power supply or the base, to measure anything with the power on, to bypass a temperature protection or to repair a printer that is under recall.', off: 'If the problem is not about a 3D printer, say this tool cannot help with it.' },
+    ask: { who: 'You help people troubleshoot a home 3D printer that melts plastic filament (FDM), such as a Bambu Lab A1 mini, an Elegoo Centauri Carbon or a Creality Ender-3.', thing: 'Printer', stop: 'Say when to unplug the printer and contact the maker. Never tell the user to open the power supply or the base, to measure anything with the power on, to bypass a temperature protection or to repair a printer that is under recall.', off: 'If the problem is not about a 3D printer, say this tool cannot help with it.' },
     // What a stop warning adds for the chosen printer, and whose page it rests on. A maker is only quoted on its own printers; with none chosen, each is named.
     stop: (kind, m, li) => {
       const k = m ? m.fam : '', bambu = li ? ' Bambu Lab says about a nozzle that is no longer controlled: disconnect the power at once, stop using it and contact support.' : 'Bambu Lab 对喷嘴温度失控的要求：马上断电，停用，联系客服。', cc = li ? ' Elegoo says about its Centauri Carbon: a hotend that heats by itself at power-on has a faulty control board, which support has to deal with.' : 'Elegoo 说它的 Centauri Carbon：一开机喷头就自己加热，是控制板坏了，要由客服处理。';
-      if (kind === 'runaway') return k === 'cc' ? { say: cc, src: [S.ccself] } : k ? { say: bambu, src: [S.bbhms] } : { say: bambu + cc, src: [S.bbhms, S.ccself] };
-      if (kind === 'pinch') return { say: '', src: { cc: [S.ccmanual], a1m: [S.bbminisafe], a1: [S.bba1safe], p1: [S.bbp1safe] }[k] || [S.ccmanual, S.bba1safe] };
+      const ender = li ? ' Creality says that a warning about a temperature that is too high usually means a failed sensor, which support has to deal with.' : '创想三维对温度过高报警的说明：多半是测温头坏了，要由客服处理。';
+      if (kind === 'runaway') return k === 'e3' ? { say: ender, src: [S.e3fault] } : k === 'cc2' ? { say: li ? ' Contact Elegoo support before you use it again.' : '再用以前，先联系 Elegoo 客服。', src: [S.c2index] } : k === 'cc' ? { say: cc, src: [S.ccself] } : k ? { say: bambu, src: [S.bbhms] } : { say: bambu + cc, src: [S.bbhms, S.ccself] };
+      if (kind === 'pinch') return { say: '', src: { cc: [S.ccmanual], a1m: [S.bbminisafe], a1: [S.bba1safe], p1: [S.bbp1safe], p2: [S.bbp1safe], cc2: [S.ccmanual], e3: [S.e3manual] }[k] || [S.ccmanual, S.bba1safe] };
       return null;
     },
     text: {

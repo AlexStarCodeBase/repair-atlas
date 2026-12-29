@@ -11,7 +11,7 @@
     'fw.pull': fact('extruder', ['挤出机把料拉进来', '电机带着齿轮咬住料，从料盘上拉下来，再往下推。'], ['The extruder pulls the filament in', 'A motor turns a gear that grips the filament, draws it off the spool and pushes it down.'], ''),
     'fw.melt': fact('hotend', ['热端把料融化', '料走到这里才变软。不同的料要的温度不同。'], ['The hotend melts it', 'Only here does the filament turn soft. Each kind needs its own temperature.'], ''),
     'fw.lay': fact('nozzle', ['喷嘴画出一条细线', '融化的料从小孔出来，贴着下面那一层走。'], ['The nozzle draws a thin line', 'Melted plastic comes out of a small hole and is laid on the layer below.'], ''),
-    'fw.first': fact('plate', ['第一层粘在打印板上', '后面每一层都站在它上面。它没粘牢，整个零件都会掉。'], ['The first layer sticks to the plate', 'Every later layer stands on it. If it lets go, the whole part comes off.'], 'bbstick ccblob', 'bbstick'),
+    'fw.first': fact('plate', ['第一层粘在打印板上', '后面每一层都站在它上面。它没粘牢，整个零件都会掉。'], ['The first layer sticks to the plate', 'Every later layer stands on it. If it lets go, the whole part comes off.'], 'bbstick ccblob e3first', 'bbstick'),
     'fw.cool': fact('fan', ['风扇把新的一层吹凉', '塑料变硬，才撑得住上面那一层。'], ['A fan cools the new layer', 'The plastic hardens, so that it can carry the next one.'], ''),
     'fw.up': fact('zaxis', ['升高一层，再来一遍', '电机精确地移动喷头和热床，一层一层叠成零件。'], ['Up one layer, and again', 'Motors move the tool head and the bed precisely, and layer upon layer the part grows.'], ''),
     'fh.power': fact('power', ['电源把墙上的电变成低压电', '机器里的加热、电机和屏幕都用它。'], ['The power supply turns wall power into low voltage', 'Heaters, motors and the screen all run on it.'], ''),

@@ -44,6 +44,8 @@
     kndrwar: ['Kenmore: 111.6914 dryer manual, p. 32 (copy hosted by Sears Parts Direct)', 'https://c.searspartsdirect.com/doc/2203006L'], bodrwar: ['Bosch: warranty information', 'https://www.bosch-home.com/us/owner-support/warranty-information'], midrwar: ['Miele: US warranties', 'https://www.mieleusa.com/cs/legal/miele-warranties-131'],
     sqwash: ['Speed Queen: limited warranty for home laundry', 'https://speedqueen.com/wp-content/uploads/2021/03/speedqueenwarrantyboundnew.pdf'], elwash: ['Electrolux: ELFW7537AW guide A20448601, p. 51 (copy hosted by ManualOwl)', 'https://www.manualowl.com/m/Electrolux/ELFW7537AW/Manual/653519?page=51'],
     elegoo: ['Elegoo: Centauri Carbon manual, p. 18', 'https://elegoo-downloads.oss-us-west-1.aliyuncs.com/tutorials/Centauri%20Carbon/Accompanying/Centauri%20Carbon%20User%20Manual-EN-V1.2.pdf'],
+    radcpsc: ['CPSC: warning about Rad Power Bikes batteries', 'https://www.cpsc.gov/Warnings/2026/CPSC-Warns-Consumers-to-Immediately-Stop-Using-Batteries-for-E-Bikes-from-Rad-Power-Bikes-Due-to-Fire-Hazard-Risk-of-Serious-Injury-or-Death'],
+    creality: ['Creality: after-sales policies', 'https://www.creality.com/pages/after-sales-policies'],
     nhtsarecalls: ['NHTSA: recalls', 'https://www.nhtsa.gov/recalls'], cpsc: ['CPSC: recalls', 'https://www.cpsc.gov/Recalls'],
     ftc: ['FTC: auto warranties', 'https://www.ftc.gov/news-events/news/press-releases/2011/01/ftc-offers-tips-making-most-your-auto-warranty'],
     epa: ['EPA: electronics recycling', 'https://www.epa.gov/recycle/electronics-donation-and-recycling']
@@ -66,9 +68,12 @@
     // Announced by the maker. The full terms could not be read, and an owner's copy of them speaks only of printers from the maker's own US and Canada shops.
     'Bambu Lab': { src: 'bambu', months: 24, call: MAKER, checked: '2026-12-25', note: ['这是厂家公告里说的，只算在 Bambu Lab 美国官网买的。在别处买的，先问卖家。', 'This is what the maker announced, for printers from its own US store. Bought elsewhere? Ask that seller first.'] },
     Elegoo: { src: 'elegoo', months: null, call: MAKER, open: 1, checked: '2026-12-25' },
+    Creality: { src: 'creality', months: null, call: MAKER, alter: 1, checked: '2026-12-29' },
     Lectric: { src: 'lectric', months: 12, call: MAKER, checked: '2026-12-25', note: ['从送到那天算起，只保第一个登记的买主。二手的不在内。', 'It starts on the day of delivery and covers only the first registered buyer, so a used bike is not included.'] },
     // The terms changed for bikes bought from January 1, 2026. The parts differ, so no single length is claimed.
     Aventon: { src: 'aventon', months: null, call: MAKER, receipt: 1, checked: '2026-12-25', note: ['2026 年 1 月 1 日起在美国或加拿大买的：电机、电子件保 2 年，电池保 2 年或 300 次充电，先到为准，别的零件多半 1 年。更早买的，按当时的条款。', 'Bought in the US or Canada from January 1, 2026: 2 years for the motor and electrical parts, 2 years or 300 charges for the battery, whichever comes first, and mostly 1 year for other parts. Earlier purchases follow the terms of their time.'] },
+    // No current terms could be read. What the maker told the safety agency about its money matters more here than a length.
+    'Rad Power Bikes': { src: 'radcpsc', months: null, call: MAKER, checked: '2026-12-29', note: ['保多久没查到。厂家告诉过 CPSC，它没有钱给所有人换电池或退款。花钱修以前，先问清楚现在还保什么。', 'We could not find how long it lasts. The maker told the CPSC that it cannot afford new batteries or refunds for everyone. Before you pay for a repair, ask what is still covered.'] },
     iRobot: { src: 'irobot', months: 12, call: MAKER, receipt: 1, alter: 1, checked: '2026-12-27', note: ['包括电池，但正常变旧不算。滤网和主刷是消耗品，不保。在未经授权的卖家那里买的，也不保。', 'It includes the battery, but not normal wear. Filters and brushes are consumables and are not covered, and neither is a robot from an unauthorized seller.'] },
     Bosch: { src: 'bosch', months: 12, call: MAKER, receipt: 1, open: 1, from: 1, checked: '2026-12-27', note: ['整机保 365 天，从送到那天算起。装错造成的问题和正常变旧不算。', 'The whole machine is covered for 365 days from delivery. Faults from a wrong installation and normal wear are not covered.'] },
     // LG has two versions of the terms for washers. Both give one year for parts and labor and differ in what they add for single parts.
