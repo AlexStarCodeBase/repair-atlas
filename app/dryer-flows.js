@@ -20,13 +20,13 @@
     'dr.bars': link('causes', 'drybars', 'drydrum', '感应条上有膜，它就看不准衣服干了没有。', 'With a film on the sensor bars the dryer cannot tell whether clothes are dry.', 'drbw87:40 drg14:24 drlhp14:40 drlcodes dreslow drfman:13 drkman69:31 drbwtg:33 drbwqb:29 drsdry'),
     'dr.level': link('causes', 'dryfeet', 'drybars', '机器要放平，衣服才碰得到感应条。', 'Clothes touch the sensor only when the dryer stands level.', 'drwhp:21 drw56x drw49:12 drg58:12 drg72:12 drgslow dranoise'),
     // Without a vent.
-    'dr.mild': link('operates', 'drycond', 'drydrum', '没有排气管的烘干机温度低，烘得慢一些。', 'A dryer without a vent runs at a lower heat and takes longer.', 'drbw87:27 drlhp55:49 drwhp:4 dreslow'),
+    'dr.mild': link('operates', 'drycond', 'drydrum', '没有排气管的烘干机温度低，烘得慢一些。', 'A dryer without a vent runs at a lower heat and takes longer.', 'drs45g drbw87:27 drlhp55:49 drwhp:4 dreslow'),
     'dr.reset': link('operates', 'drypower', 'drypanel', '断一会儿电，机器会重新来过。', 'Without power for a while the dryer starts afresh.', 'drimtwi:58 drbcodes'),
-    'dr.rinse': link('causes', 'lintscreen', 'drydrum', '滤网堵了，风过不去，就烘得慢，或热过头自己停。', 'With clogged filters too little air passes, so it dries slowly or gets too hot and stops.', 'drbw87:39 drg14:9 drlhp14:38 drlhp55:42 drwhp:11 drimtwi:60 drbwqb:21 drbwtg drbcodes'),
-    'dr.spin': link('causes', 'drydrum', 'drybars', '衣服进来时太湿，或装得太多，就烘得久。', 'Clothes that come in too wet, or too many of them, take longer.', 'drbw87:43 drg14:24 drlhp14:23 drlhp55:49 drwhp:20 drimtwi:60 drbwtg'),
-    'dr.cond': link('causes', 'drycond', 'drydrum', '水汽在冷凝器上变成水。毛絮盖住它，衣服就干得慢。', 'The moisture turns to water at the condenser. When lint covers it, clothes dry slowly.', 'drbw87:9 drg14:10 drlhp14:42 drlhp55:44 drwhp:12 drimtwi:55 drbwqb:27 drbwtg:32'),
-    'dr.water': link('causes', 'dryhose', 'drydrum', '烘出来的水要进水盒或从管子排走。满了或堵了，它就停。', 'The water has to go into the container or down the hose. When that is full or blocked, the dryer stops.', 'drbw87:41 drg14:10 drlhp14:39 drlhp55:48 drwhp:21 drimtwi:57 drbwqb drbcodes'),
-    'dr.room': link('causes', 'drycond', 'drydrum', '房间太热、太冷或太闷，或进风口挡住了，就烘得久。', 'A room that is too hot, too cold or stale, or a covered air inlet, makes it take longer.', 'drbw87:43 drg14:24 drlhp14:45 drlhp55:48 drwhp:20 drimtwi:60 drbwqb drbwtg')
+    'dr.rinse': link('causes', 'lintscreen', 'drydrum', '滤网堵了，风过不去，就烘得慢，或热过头自己停。', 'With clogged filters too little air passes, so it dries slowly or gets too hot and stops.', 'drs45g:52 drbw87:39 drg14:9 drlhp14:38 drlhp55:42 drwhp:11 drimtwi:60 drbwqb:21 drbwtg drbcodes'),
+    'dr.spin': link('causes', 'drydrum', 'drybars', '衣服进来时太湿，或装得太多，就烘得久。', 'Clothes that come in too wet, or too many of them, take longer.', 'drs45g drbw87:43 drg14:24 drlhp14:23 drlhp55:49 drwhp:20 drimtwi:60 drbwtg'),
+    'dr.cond': link('causes', 'drycond', 'drydrum', '水汽在冷凝器上变成水。毛絮盖住它，衣服就干得慢。', 'The moisture turns to water at the condenser. When lint covers it, clothes dry slowly.', 'drs45g:54 drbw87:9 drg14:10 drlhp14:42 drlhp55:44 drwhp:12 drimtwi:55 drbwqb:27 drbwtg:32'),
+    'dr.water': link('causes', 'dryhose', 'drydrum', '烘出来的水要进水盒或从管子排走。满了或堵了，它就停。', 'The water has to go into the container or down the hose. When that is full or blocked, the dryer stops.', 'drs45g:59 drbw87:41 drg14:10 drlhp14:39 drlhp55:48 drwhp:21 drimtwi:57 drbwqb drbcodes'),
+    'dr.room': link('causes', 'drycond', 'drydrum', '房间太热、太冷或太闷，或进风口挡住了，就烘得久。', 'A room that is too hot, too cold or stale, or a covered air inlet, makes it take longer.', 'drs45g drbw87:43 drg14:24 drlhp14:45 drlhp55:48 drwhp:20 drimtwi:60 drbwqb drbwtg')
   });
   const GOOD = { drheat: ['热了', 'It is warm now'], drslow: ['烘干了', 'The load is dry'] }, BAD = { drheat: ['还是凉的', 'Still cold'], drslow: ['没变化', 'No change'] }, LESS = { drslow: ['快了一点，还不够', 'Faster, but not enough'] };
   const SEEN = { drheat: ['drydrum', '热风该到这里', 'The warm air should arrive here'], drslow: ['drydrum', '衣服在这里烘', 'The load dries here'] };

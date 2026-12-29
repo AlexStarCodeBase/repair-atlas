@@ -22973,6 +22973,16 @@
   "lghpdr/drvent": "none",
   "lghpdr/drwater": "steps",
   "lghpdr/drcare": "steps",
+  "samhpdr/drheat": "mixed",
+  "samhpdr/drslow": "mixed",
+  "samhpdr/drstart": "steps",
+  "samhpdr/drshort": "steps",
+  "samhpdr/drnoise": "steps",
+  "samhpdr/drsmell": "steps",
+  "samhpdr/drcode": "steps",
+  "samhpdr/drvent": "none",
+  "samhpdr/drwater": "steps",
+  "samhpdr/drcare": "steps",
   "whhpdr/drheat": "mixed",
   "whhpdr/drslow": "mixed",
   "whhpdr/drstart": "steps",
@@ -61609,6 +61619,18 @@
    "general": 0,
    "withPage": 7
   },
+  "samhpdr/drheat": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 1,
+   "withPage": 1
+  },
+  "samhpdr/drslow": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 3
+  },
   "whhpdr/drheat": {
    "questions": 3,
    "reasons": 3,
@@ -63006,6 +63028,7 @@
   "sqdr": {},
   "kndr": {},
   "lghpdr": {},
+  "samhpdr": {},
   "whhpdr": {},
   "ge14dr": {},
   "bvdr": {},
