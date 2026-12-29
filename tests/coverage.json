@@ -23599,6 +23599,14 @@
   "ge25fr/rffrost": "steps",
   "ge25fr/rfcold": "steps",
   "ge25fr/rfcode": "steps",
+  "lg22fr/rfwarm": "mixed",
+  "lg22fr/rfice": "mixed",
+  "lg22fr/rfwater": "steps",
+  "lg22fr/rfleak": "steps",
+  "lg22fr/rfnoise": "steps",
+  "lg22fr/rffrost": "steps",
+  "lg22fr/rfcold": "steps",
+  "lg22fr/rfcode": "steps",
   "lf24fr/rfwarm": "mixed",
   "lf24fr/rfice": "model",
   "lf24fr/rfwater": "steps",
@@ -63657,6 +63665,18 @@
    "general": 1,
    "withPage": 3
   },
+  "lg22fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 5
+  },
+  "lg22fr/rfice": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 4,
+   "withPage": 1
+  },
   "lf24fr/rfwarm": {
    "questions": 7,
    "reasons": 8,
@@ -65693,6 +65713,7 @@
   "samfr": {},
   "getpfr": {},
   "ge25fr": {},
+  "lg22fr": {},
   "lf24fr": {},
   "lf20fr": {},
   "ltcsfr": {},
