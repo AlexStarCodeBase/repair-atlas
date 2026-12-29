@@ -2,7 +2,7 @@
 // Everything is in our own words. The makers' help pages keep all rights, so nothing is copied from them, and no picture is taken from them.
 (function (root) {
   const node = typeof module !== 'undefined', base = node ? require('./kb.js') : root.Atlas, M = node ? require('./match.js') : root.AtlasMatch;
-  const BW = 'https://wiki.bambulab.com/en/', EW = 'https://wiki.elegoo.com/en/', PDF = 'https://csm.bblcdn.com/hub/';
+  const BW = 'https://wiki.bambulab.com/en/', EW = 'https://wiki.elegoo.com/en/', PDF = 'https://csm.bblcdn.com/hub/', C2 = EW + 'centauri-carbon-2-combo', P2 = BW + 'p2s/', E3 = 'https://wiki.creality.com/en/ender-series/ender-3-v3-se/', E3T = E3 + 'troubleshooting/';
   const PARTS = {
     spool: ['料盘', 'Filament spool'], tube: ['送料管', 'Filament tube'], head: ['喷头外壳', 'Tool head'], extruder: ['挤出机', 'Extruder'], hotend: ['热端', 'Hotend'], nozzle: ['喷嘴', 'Nozzle'], fan: ['风扇', 'Fan'],
     plate: ['打印板', 'Build plate'], bed: ['热床', 'Heated bed'], belts: ['皮带和导轨', 'Belts and rails'], zaxis: ['升降丝杆', 'Lead screws'], screen: ['屏幕', 'Screen'], power: ['电源线和开关', 'Power cord and switch'],
@@ -39,6 +39,14 @@
     ccself: ['Elegoo: hotend heats by itself at power-on', EW + 'Centauri-carbon/centauri-carbon-automatic-heating-of-hotend-when-powered-on'], ccnet: ['Elegoo: connecting the Centauri Carbon', EW + 'Centauri-carbon/connection'],
     ccscreen: ['Elegoo: the touchscreen does not turn on', EW + 'Centauri-carbon/touchscreen-not-work'], ccblob: ['Elegoo: removing and preventing filament blobs', EW + 'centauri-carbon-2-combo/filament-blob-removal-and-prevention'],
     cclimit: ['Elegoo: the bed keeps pressing on the nozzle', EW + 'Centauri-carbon/photoelectric-limit-switch-not-triggering'], ccindex: ['Elegoo: Centauri Carbon help pages', EW + 'Centauri-carbon'],
+    p2faq: ['Bambu Lab: P2S questions and answers', P2 + 'manual/p2s-faq'], p2clog: ['Bambu Lab: P2S clogging', P2 + 'troubleshooting/clogging'], p2unclog: ['Bambu Lab: clearing the P2S nozzle', P2 + 'maintenance/cold-pull-maintenance-hotend'], p2blob: ['Bambu Lab: P2S hotend covered in filament', P2 + 'troubleshooting/hotend_blob'],
+    p2first: ['Bambu Lab: P2S first layer', P2 + 'troubleshooting/first-layer-printing-optimization-guide'], p2power: ['Bambu Lab: P2S does not power on', P2 + 'p2s-circuit-fault-template'], p2care: ['Bambu Lab: P2S maintenance', P2 + 'maintenance/period-maintenance'], p2net: ['Bambu Lab: network connection (H2 series and P2S)', BW + 'h2/manual/h2d-network-connection-guide'],
+    c2index: ['Elegoo: Centauri Carbon 2 help pages', C2], c2faq: ['Elegoo: Centauri Carbon 2 questions and answers', EW + 'faq/centauri-carbon-2-combo'], c2clog: ['Elegoo: Centauri Carbon 2 clogged nozzle', C2 + '/troubleshooting/clogged-nozzle'], c2unclog: ['Elegoo: unclogging the Centauri Carbon 2 nozzle', C2 + '/unclogging-the-nozzle'], c2load: ['Elegoo: Centauri Carbon 2 filament stuck while loading', C2 + '/troubleshooting/filament-load-is-stuck'],
+    c2101: ['Elegoo: Centauri Carbon 2 error 101', C2 + '/errorcode-101'], c2103: ['Elegoo: Centauri Carbon 2 error 103', C2 + '/errorcode-103'], c2304: ['Elegoo: Centauri Carbon 2 error 304', C2 + '/errorcode-304'], c2704: ['Elegoo: Centauri Carbon 2 error 704', C2 + '/errorcode-704'], c21231: ['Elegoo: Centauri Carbon 2 error 1231', C2 + '/errorcode-1231'],
+    c2screen: ['Elegoo: Centauri Carbon 2 touch screen does not turn on', C2 + '/touch-screen-does-not-turn-on'], c2net: ['Elegoo: connecting the Centauri Carbon 2', C2 + '/how-to-connect-the-printer-using-elegoo-slicer-and-elegoo-matrix-app'], c2care: ['Elegoo: Centauri Carbon 2 maintenance', C2 + '/printer-maintenance-guide'],
+    e3spec: ['Creality: the Ender-3 V3 printers side by side', 'https://www.creality.com/compare/compare-ender-3-v3-series'], e3manual: ['Creality: Ender-3 V3 SE manual', E3 + 'quick-start-guide/user-manual'], e3first: ['Creality: Ender-3 V3 SE first layer and leveling data', E3T + 'first-layer-not-adhering-or-compression-layer-or-leveling-data-error'], e3fault: ['Creality: Ender-3 V3 SE messages on the screen', E3T + 'fault-error-analysis'],
+    e3restart: ['Creality: Ender-3 V3 SE restarts when it levels or heats', E3T + 'restart-when-clicking-auto-leveling-heat-and-restart'], e3click: ['Creality: Ender-3 V3 SE extruder noise', E3T + 'extruder-noise-during-printing-retraction-anomaly-noise'], e3card: ['Creality: Ender-3 V3 SE does not read the card', E3T + 'the-mainboard-does-not-read-the-card'], e3name: ['Creality: Ender-3 V3 SE does nothing after you choose a file', E3T + 'unresponsive-machine-after-clicking-print'],
+    e3temp: ['Creality: Ender-3 V3 SE temperature swings', E3T + 'large-temperature-fluctuation'], e3axis: ['Creality: Ender-3 V3 SE X axis stutters', E3T + 'x-axis-movement-stuttering'],
     niosh3d: ['NIOSH: 3D printing at home and at school', 'https://archive.cdc.gov/www_cdc_gov/niosh/newsroom/feature/2022print3D.html'], lbl3d: ['Berkeley Lab: 3D printer fire prevention', 'https://ehs.lbl.gov/service/3d-printing-equipment/3d-printer-hazards/fire-prevention-and-thermal-control/'], resincare: ['Formlabs: handling resin', 'https://formlabs.com/support/Resin-Care/']
   };
 
@@ -114,7 +122,7 @@
   const unsure = question => { const q = calm(M.undenied(M.plain(question))); return q.replace(SMELL, ' ') !== q; };
 
   // A code on the screen says more than any word. codes = the codes an answer covers.
-  const CODE = /\b(0[0-9a-f]{3})[-_ ]?([0-9a-f]{4})(?:[-_ ]?[0-9a-f]{4}){0,2}\b|\b(10[1-4]|401|502|70[1-37])\b/i, SPEAKS = /代码|错误|报错|提示|故障码|\b(code|error|err|hms|fault)\b/i;
+  const CODE = /\b(0[0-9a-f]{3})[-_ ]?([0-9a-f]{4})(?:[-_ ]?[0-9a-f]{4}){0,2}\b|\b(10[1-49]|20[56]|304|401|502|605|70[1-7]|80[12]|110[12]|12[1-6]\d|200[23])\b/i, SPEAKS = /代码|错误|报错|提示|故障码|\b(code|error|err|hms|fault)\b/i;
   // Everything here is about a 3D printer, so naming it says nothing about the problem.
   const bare = q => { const r = q.replace(/(?:我的?|我家的?|这台|那台)?3d ?打印机的?|\b(?:my |our |the |this |a )?3d[- ]?printer(?:'s)?\b/gi, ' '); return r.trim().length > 1 ? r : q; };
   function search(question, part, list) {
@@ -124,7 +132,7 @@
     return e ? { hits: [{ e, score: 99 }], ask: false } : base.search(bare(calm(said).replace(SMELL, ' ')), part, KB, PARTS);
   }
   // Words that only this section uses.
-  const OWN = /3d ?打印|打印(?!说明书|手册|记录|发票|小票|出来的?说明)|热床|热端|喷嘴温度|挤出机|首层|切片软件|\b(3d[- ]?print\w*|printer|extruder|filament|hot ?end|build plate|heat(ed)? ?bed|slicer|stringing|pla|petg|bambu\w*|elegoo)\b/i;
+  const OWN = /3d ?打印|打印(?!说明书|手册|记录|发票|小票|出来的?说明)|热床|热端|喷嘴温度|挤出机|首层|切片软件|\b(3d[- ]?print\w*|printer|extruder|filament|hot ?end|build plate|heat(ed)? ?bed|slicer|stringing|pla|petg|bambu\w*|elegoo|creality|ender[- ]?[35])\b/i;
   const api = { covers: ['coffee', 'car'], OWN, KB: [], PARTS, S, CHECKED: '2026-12-25', risk, unsure, calm, search };
   if (node) module.exports = api; else root.PrinterAtlas = api;
 })(typeof self !== 'undefined' ? self : this);

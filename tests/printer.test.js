@@ -46,7 +46,10 @@ for (const [want, q] of ASK) { ok(!taught.has(q), 'a sentence that measures the 
 ok(first >= ASK.length * 3 * .9, 'the right answer first', first, 'of', ASK.length * 3, '\n  ' + wrong.join('\n  '));
 for (const id in SAYS.printer) ok(id === '-' || kb.some(e => e.id === id), 'sentences for an answer that does not exist', id);
 for (const [q, want] of [['1800 on my a1 mini 0300-1800-0001-0001', 'homing'], ['error 0300 0200 0001 0009', 'noheat3d']]) { const h = P.search(q, null, P.kbFor('a1mini')).hits[0]; ok(h && h.e.id === want, 'a code', q, h && h.e.id); }
-for (const [q, want] of [['my P1P is clogged', /P1P/], ['centauri carbon 2 keeps failing', /Carbon 2/], ['ender 3 no power', /Ender/], ['x1c stringing', /X1/]]) ok(want.test(N.missing(q) || '') && !N.find(q).length, 'a printer that is not covered', q, N.missing(q)); ok(P.misfit('my resin printer leaks') && !P.misfit('my printer leaks filament'), 'resin printers are told apart');
+for (const [q, want] of [['my P1P is clogged', /P1P/], ['ender 3 pro no power', /Ender/], ['ender 3 v2 no power', /Ender/], ['x1c stringing', /X1/]]) ok(want.test(N.missing(q) || '') && !N.find(q).length, 'a printer that is not covered', q, N.missing(q)); for (const [q, want] of [['p2s wifi', 'p2s'], ['centauri carbon 2 keeps failing', 'centauricarbon2'], ['centauri carbon clogged', 'centauricarbon'], ['ender 3 v3 se restarts', 'ender3v3se'], ['my Ender-3 V3 SE is dead', 'ender3v3se']]) ok((N.find(q)[0] || {}).id === want && !N.missing(q), 'a printer that is covered', q, JSON.stringify(N.find(q)), N.missing(q));
+for (const [m, q, want] of [['centauricarbon2', 'error 704', 'homing'], ['centauricarbon2', 'error code 103', 'noheat3d'], ['centauricarbon2', '1231', 'codes3d'], ['ender3v3se', 'it does not read the sd card', 'offline'], ['ender3v3se', '一调平就自动重启', 'nopower3d']]) { const h = P.search(q, null, P.kbFor(m)).hits[0]; ok(h && h.e.id === want, 'opens', m, q, h && h.e.id); }
+ok(!/Wi-Fi 网络|GHz/.test(JSON.stringify(P.kbFor('ender3v3se'))) && !/收不到 5 GHz/.test(JSON.stringify(P.kbFor('p2s'))), 'networks that a printer does not have');
+ok(P.misfit('my resin printer leaks') && !P.misfit('my printer leaks filament'), 'resin printers are told apart');
 
 // --- the drawing: every listed part is there, and nothing else
 const THREE = require(at('vendor/three.min.js')); global.window = { PrinterAtlas: P }; require(at('printer-model.js'));
@@ -64,7 +67,7 @@ const shape = v => Array.isArray(v) ? v.length : v && typeof v === 'object' ? Ob
 for (const kind of ['fire', 'runaway', 'recall', 'live', 'pinch', 'fumes', 'resin', 'wet', 'trip']) for (const l of ['zh', 'en']) { const a = pack.text[l].alarm[kind]; ok(a && a[2] && /^https:\/\//.test(a[2][1]), kind, l, 'a warning with its source'); }
 // A maker is quoted on its own printers only.
 for (const m of [...P.MODELS, null]) for (const li of [0, 1]) for (const kind of ['runaway', 'pinch']) {
-  const a = pack.stop(kind, m, li), other = !m ? null : m.brand === 'Elegoo' ? /bambu/i : /elegoo/i; ok(a && a.src.length && a.src.every(s => /^https:/.test(s[1])), 'a maker for the warning', kind, m && m.id);
+  const a = pack.stop(kind, m, li), other = !m ? null : m.brand === 'Elegoo' ? /bambu|creality/i : m.brand === 'Creality' ? /bambu|elegoo/i : /elegoo|creality/i; ok(a && a.src.length && a.src.every(s => /^https:/.test(s[1])), 'a maker for the warning', kind, m && m.id);
   if (other) ok(!other.test(a.say) && !a.src.some(s => other.test(s[0])), m.id, kind, 'quotes another maker', a.say); else ok(kind !== 'runaway' || /Bambu/.test(a.say) && /Elegoo/.test(a.say), 'both makers named');
 }
 for (const l of ['zh', 'en']) for (const [, kind] of pack.text[l].first) ok(!kind || pack.text[l].alarm[kind], 'a danger button without its warning', kind); ok(!/蒸汽|水箱|steam|portafilter/i.test(JSON.stringify(pack.text)), 'words of a coffee machine');

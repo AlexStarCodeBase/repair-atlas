@@ -11,7 +11,7 @@
       word: /车|发动机|引擎|油门|方向盘|轮胎|变速箱|汽油|排气管|\b(car|truck|suv|van|vehicle|engine|hood|bonnet|t[iy]res?|dashboard|brakes?|steering|gasoline)\b/i },
     // Only words that mean nothing else: a nozzle, a bed or an error code belong to other things too.
     { id: 'printer', at: 'printers', mark: 'nozzle', own: true, name: ['3D 打印机', '3D printers'], cross: ['这像是 3D 打印机的问题', 'This sounds like a 3D printer problem'], near: ['“3D 打印机”里也有接近的', 'Close matches in 3D printers'],
-      word: /3d ?打印|打印(?!说明书|手册|记录|发票|小票|出来的?(说明|资料|清单))|热床|热端|挤出机|首层|切片|光固化|耗材(丝|盘|卷|断|受潮|打结|潮了)|\b(3d[- ]?print\w*|printers?|hot ?end|extruder|(?<!bulb )filament|(print|heated) ?bed|build plate|slicer|pla|petg|bambu\w*|elegoo|centauri|(uncured|liquid|printer) resin|resin (printer|print|vat)s?)\b/i },
+      word: /3d ?打印|打印(?!说明书|手册|记录|发票|小票|出来的?(说明|资料|清单))|热床|热端|挤出机|首层|切片|光固化|耗材(丝|盘|卷|断|受潮|打结|潮了)|\b(3d[- ]?print\w*|printers?|hot ?end|extruder|(?<!bulb )filament|(print|heated) ?bed|build plate|slicer|pla|petg|bambu\w*|elegoo|centauri|creality|ender[- ]?[35]|(uncured|liquid|printer) resin|resin (printer|print|vat)s?)\b/i },
     // A bike has brakes, tires and a throttle too, so while a bike is named, or this section is open, only the words in over mean a car.
     { id: 'ebike', at: 'ebikes', mark: 'pedals', own: true, name: ['电动自行车', 'E-bikes'], cross: ['这像是电动自行车的问题', 'This sounds like an e-bike problem'], near: ['“电动自行车”里也有接近的', 'Close matches in E-bikes'],
       over: { car: /(?<!被)汽车(?!撞)|轿车|卡车|皮卡|越野车|发动机|引擎|变速箱|方向盘|汽油|排气管|\b((?<!by an? )(cars?|trucks?|suv|van)(?! (hit|clipped|cut|door|turned|pulled|behind))|engine|hood|bonnet|dashboard|steering|gasoline)\b/i },
