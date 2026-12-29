@@ -26,7 +26,7 @@ const MEANT = {
   'lg3400dr/works': 'the pages say what to put right, not how the parts work together',
   'lgdr/works': 'the same', 'sam45dr/works': 'the same', 'sam47dr/works': 'the same', 'samdr/works': 'the same', 'ge65dr/works': 'the same', 'gefdr/works': 'the same', 'gedr/works': 'the same', 'whdr/works': 'the same', 'mtdr/works': 'the same', 'amdr/works': 'the same', 'eldr/works': 'the same', 'frdr/works': 'the same', 'sqdr/works': 'the same',
   'lg28fr/works': 'the pages say what to put right, not how the parts work together',
-  'ge27fr/works': 'the same', 'ge28fr/works': 'the same', 'wrs325fr/works': 'the same', 'wrf535fr/works': 'the same', 'grsn26fr/works': 'the same', 'lg7200dr/works': 'the same', 'sam28hfr/works': 'the same', 'sam50dr/works': 'the same',
+  'ge27fr/works': 'the same', 'ge28fr/works': 'the same', 'wrs325fr/works': 'the same', 'wrf535fr/works': 'the same', 'grsn26fr/works': 'the same', 'lg7200dr/works': 'the same', 'sam28hfr/works': 'the same', 'sam27fr/works': 'the same', 'sam50dr/works': 'the same',
   'lgfr/works': 'the same', 'sam28fr/works': 'the same', 'samfr/works': 'the same', 'gefr/works': 'the same', 'whfr/works': 'the same', 'mtfr/works': 'the same', 'kafr/works': 'the same', 'fdfr/works': 'the same', 'kndr/works': 'the same', 'bodr/works': 'the same', 'midr/works': 'the same', 'bofr/works': 'the same', 'knfr/works': 'the same', 'amfr/works': 'the same', 'elfr/works': 'the same', 'cafr/works': 'the same', 'hifr/works': 'the same'
 };
 // Figures the page shows as "not in the sources". They may stay empty, but never by accident.
