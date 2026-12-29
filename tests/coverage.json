@@ -22421,6 +22421,34 @@
   "sam75/wacode": "steps",
   "sam75/warecall": "none",
   "sam75/waring": "none",
+  "sam80/wadoor": "model",
+  "sam80/wastart": "model",
+  "sam80/waleak": "mixed",
+  "sam80/wafill": "mixed",
+  "sam80/waover": "common",
+  "sam80/wasupply": "common",
+  "sam80/wadrain": "mixed",
+  "sam80/wasmell": "model",
+  "sam80/wapipe": "common",
+  "sam80/washake": "model",
+  "sam80/waother": "common",
+  "sam80/wacode": "steps",
+  "sam80/warecall": "none",
+  "sam80/waring": "none",
+  "sam46/wadoor": "model",
+  "sam46/wastart": "model",
+  "sam46/waleak": "mixed",
+  "sam46/wafill": "mixed",
+  "sam46/waover": "common",
+  "sam46/wasupply": "common",
+  "sam46/wadrain": "mixed",
+  "sam46/wasmell": "model",
+  "sam46/wapipe": "common",
+  "sam46/washake": "model",
+  "sam46/waother": "common",
+  "sam46/wacode": "steps",
+  "sam46/warecall": "none",
+  "sam46/waring": "none",
   "sam85/wadoor": "model",
   "sam85/wastart": "model",
   "sam85/waleak": "mixed",
@@ -61427,6 +61455,90 @@
    "general": 0,
    "withPage": 0
   },
+  "sam80/wadoor": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "sam80/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "sam80/waleak": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 0
+  },
+  "sam80/wafill": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 0
+  },
+  "sam80/wadrain": {
+   "questions": 8,
+   "reasons": 10,
+   "general": 2,
+   "withPage": 0
+  },
+  "sam80/wasmell": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 0,
+   "withPage": 0
+  },
+  "sam80/washake": {
+   "questions": 12,
+   "reasons": 12,
+   "general": 0,
+   "withPage": 0
+  },
+  "sam46/wadoor": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "sam46/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "sam46/waleak": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 0
+  },
+  "sam46/wafill": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 0
+  },
+  "sam46/wadrain": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 2,
+   "withPage": 0
+  },
+  "sam46/wasmell": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "sam46/washake": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
   "sam85/wadoor": {
    "questions": 6,
    "reasons": 6,
@@ -65730,6 +65842,8 @@
   "samfront": {},
   "sam90": {},
   "sam75": {},
+  "sam80": {},
+  "sam46": {},
   "sam85": {},
   "sam65": {},
   "sam61": {},
