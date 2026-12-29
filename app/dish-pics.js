@@ -26,6 +26,8 @@
     dwmuch: () => box(20, 10, 22) + arrow(110, 60, 98, 68) + t(120, 40, '?', 30, 'v') + cup(150, 50, 1.1) + cup(192, 50, 1.1),
     dwreset: z => r(10, 24, 104, 30, 5, 'dark') + c(28, 39, 9, 'lit') + r(48, 32, 34, 14, 2, 'glass') + p('M28 92V56', 'thick') + arrow(28, 72, 28, 52) + clock(140, 34, (/(\d) 秒/.exec(z) || [0, '4'])[1] + ' s') + arrow(162, 54, 176, 54) + box(180, 14, 8, .7) + arrow(207, 80, 207, 100),
     dwfilter: () => sieve(10, 40, 1) + arrow(42, 36, 42, 12) + turn(78, 28, 13, -1) + arrow(82, 62, 98, 62) + p('M112 8h22v10', 'thick') + drop(134, 28) + drop(130, 42, .8) + drop(139, 44, .8) + sieve(104, 48, 0, .9) + again(186),
+    // A small cup in the middle of the lower spray arm, pulled out by its handle and emptied.
+    dwtrap: () => r(8, 74, 100, 12, 6, 'mid') + r(46, 40, 24, 36, 4, 'act') + p('M50 40q8-18 16 0', 'thick') + c(54, 66, 2.5, 'red') + c(62, 69, 3, 'red') + arrow(88, 62, 100, 30) + arrow(116, 56, 134, 56) + g(150, 64, r(-12, -18, 24, 36, 4, 'act') + p('M-8-18q8-18 16 0', 'thick'), 1, 115) + c(158, 92, 2.5, 'red') + c(150, 98, 3, 'red') + c(166, 98, 2, 'red') + again(196),
     dwpump: () => wheel(34, 74) + cover(44, 40, 14) + spoon(74, 30, 62) + arrow(82, 34, 82, 10) + c(20, 58, 3, 'red') + c(48, 84, 3, 'red') + p('M12 86l8-5 2 9z', 'red') + arrow(104, 54, 118, 54) + wheel(142, 74) + cover(142, 48) + arrow(142, 8, 142, 26) + again(186),
     dwhose: () => sink(8, 14) + hose(0, 0, 'M52 60H78Q92 60 88 46T100 30Q112 26 114 44V100') + bad(96, 62) + arrow(120, 54, 134, 54) + hose(0, 0, 'M134 60Q146 60 146 30Q148 14 156 16Q164 18 164 34V100') + again(190),
     dwflush: () => sink(8, 14) + hose(0, 0, 'M52 60H72') + arrow(74, 60, 96, 60) + hose(0, 0, 'M100 60H124Q134 60 134 76V100') + p('M176 12h22v12', 'thick') + drop(198, 36) + drop(198, 50, .8) + hose(0, 0, 'M198 62V100') + yes(222, 40),
@@ -63,12 +65,12 @@
   Object.assign(P.N, N); for (const k in N) D['pair-' + k] = N[k];
   P.ONE['dwwater/dwplate'] = { yes: 'dwIs53', no: 'dwNot53', unsure: 'dwNoPlate' }; P.ONE['dwwater/dwmuch'] = { lots: 'dwLots', little: 'dwLittle', code: 'dwCode' };
 
-  const RULES = [[/^打开门，看门里面/, 'dwplate'], [/程序走完后/, 'dwmuch'], [/^关好门|按一下 Cancel 键|按住 Cancel\/Drain 键|^按 Cancel 键|^按住 Start 键/, 'dwreset'], [/撬开排水泵盖|推排水泵盖/, 'dwpump'], [/^等它凉了|取出下碗篮，把(上|里面的)?滤网(的把手)?逆时针转|^程序走完，等 30 分钟放凉/, 'dwfilter'], [/^看水槽下面/, 'dwhose'], [/^还有水/, 'dwcall'], [/^不要照(这里| Bosch)/, 'dwnot'], [/^看水槽是不是/, 'dwsink'], [/疏通剂/, 'dwpour'], [/^不到两杯/, 'dwsmall'], [/^内壁上/, 'dwdrops'], [/^每次洗完/, 'dwlook']];
+  const RULES = [[/^打开门，看门里面/, 'dwplate'], [/glass trap），抓住/, 'dwtrap'], [/程序走完后/, 'dwmuch'], [/^关好门|^按住 START\/CANCEL 键|^开着门，按一下 CANCEL|按一下 Cancel 键|按住 Cancel\/Drain 键|^按 Cancel 键|^按住 Start 键/, 'dwreset'], [/撬开排水泵盖|推排水泵盖/, 'dwpump'], [/^等它凉了|取出下碗篮，把(上|里面的)?滤网(的把手)?逆时针转|^程序走完，等 30 分钟放凉/, 'dwfilter'], [/^看水槽下面/, 'dwhose'], [/^还有水/, 'dwcall'], [/^不要照(这里| Bosch)/, 'dwnot'], [/^看水槽是不是/, 'dwsink'], [/疏通剂/, 'dwpour'], [/^不到两杯/, 'dwsmall'], [/^内壁上/, 'dwdrops'], [/^每次洗完/, 'dwlook']];
   // The lists: first what is the same in several of them, then one drawing for each problem.
   const STILL = /^(还是|还在|还有水|碗还是|仍|有代码，或|水从正下方来|水从机器底下来|别的代码|又出现)/;
   RULES.push([STILL, 'dwcall'], [/^按住 Cancel|^开机，按住 Start|按住 Cancel\/Drain 键|按住 Start 键/, 'dwreset'], [/松开卡箍/, 'dwflush'], [/^打开水槽的水龙头/, 'dwtap'], [/^水槽边上有个|^水从水槽边/, 'dwgap'], [/^看水槽自己/, 'dwsink'], [/^看(水槽下面的)?排水管/, 'dwhose'], [/^程序走完后/, 'dwmuch'], [/滤网那个坑|没有细滤网|^有细滤网|^滤网下面|^水是脏的/, 'dwsmall'], [/^下一次开始/, 'dwreset'], [/^先在上面的型号|^在上面选/, 'dwplate']);
   const BY = {
-    dwclean: [[/进水阀/, 'dwinlet'], [/滤网/, 'dwfilter'], [/喷臂上的小孔/, 'dwarm'], [/热水器|热水/, 'dwhot'], [/洗洁精|洗碗块|洗涤剂盒|洗碗粉/, 'dwpod'], [/白雾|光亮剂/, 'dwrinse'], [/程序|只洗一层/, 'dwoption'], [/./, 'dwload']],
+    dwclean: [[/进水阀/, 'dwinlet'], [/glass trap），抓住/, 'dwtrap'], [/^用手转一圈/, 'dwarm'], [/滤网/, 'dwfilter'], [/喷臂上的小孔/, 'dwarm'], [/热水器|热水/, 'dwhot'], [/洗洁精|洗碗块|洗涤剂盒|洗碗粉/, 'dwpod'], [/白雾|光亮剂/, 'dwrinse'], [/程序|只洗一层/, 'dwoption'], [/./, 'dwload']],
     dwdry: [[/光亮剂/, 'dwrinse'], [/热水|水温/, 'dwhot'], [/内壁/, 'dwdrops'], [/斜着放|碰在一起/, 'dwload'], [/^(选|打开|看有没有 Heated)/, 'dwoption'], [/^看屏幕|^屏幕/, 'dwscreen'], [/./, 'dwajar']],
     dwleak: [[/^先停下来|^又漏了/, 'dwoff'], [/^看水在哪里|^把水全部/, 'dwwhere'], [/门封/, 'dwseal'], [/泡沫/, 'dwsuds'], [/光亮剂/, 'dwrinse'], [/放平/, 'dwlevel'], [/浮子/, 'dwfloat'], [/屏幕/, 'dwscreen'], [/喷臂/, 'dwarm'], [/洗涤剂/, 'dwpod'], [/门有没有关严/, 'dwshut'], [/./, 'dwinlet']],
     dwstart: [[/^屏幕上有 IE|进水阀/, 'dwinlet'], [/延时/, 'dwdelay'], [/锁/, 'dwlock'], [/^(用力把门|看门)/, 'dwshut'], [/排水声|只按一下|先按 Power|用软布擦干面板/, 'dwoption'], [/倒 1 品脱/, 'dwtap'], [/^(关掉|按 Cancel)/, 'dwoff'], [/./, 'dwpower']],
