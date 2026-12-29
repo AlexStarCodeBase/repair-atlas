@@ -24,7 +24,7 @@ The library keeps growing, and the model menu on the site is always the current 
 |---|---|---|
 | **Cars** | More than 80 models from over 30 brands sold in the US, gasoline, hybrid and electric, with the manual year shown for each | Will not start, warning lights, brakes, overheating, AC, leaks, noises, electrics, everyday questions |
 | **Coffee machines** | More than 40: espresso machines with a handle, fully automatic ones, and Keurig and Nespresso pod machines | No water, weak steam, leaks, no heat, coffee that runs too fast or slow or tastes wrong |
-| **Washing machines** | LG, Samsung, GE, Whirlpool, Maytag, Amana, Speed Queen, Electrolux and Bosch | Door, not starting, leaks, filling, draining, smells, shaking, codes |
+| **Washing machines** | LG, Samsung, GE, Whirlpool, Maytag, Amana, Speed Queen, Electrolux, Bosch and Miele, and the LG WashTower | Door, not starting, leaks, filling, draining, smells, shaking, codes |
 | **Dryers** | LG, Samsung, GE, Whirlpool, Maytag, Amana, Electrolux, Frigidaire, Speed Queen and Kenmore; without a vent, Bosch and Miele | No heat, takes too long, stops early, not starting, noise, smells, codes, the vent |
 | **Refrigerators** | LG, Samsung, GE, Café, Whirlpool, Maytag, KitchenAid, Amana, Frigidaire, Electrolux, Bosch, Kenmore and Hisense | Not cold enough, no ice, no water, leaks, noises, frost, food that freezes, codes |
 | **Dishwashers** | Bosch, Whirlpool, KitchenAid, Maytag, GE, Samsung, LG and Frigidaire | Water left at the bottom, dirty or wet dishes, leaks, not starting, codes |
