@@ -94,7 +94,7 @@
     n.flat = { kind: 'do', part: 'tire', pic: 'swap', why: ['tpms.low'], list: 'flat', zh: ['不要继续开。按下面的步骤处理，或叫道路救援。', '处理好也要尽快去轮胎店修好原来的轮胎。'], en: ['Do not drive on it. Use the steps below, or call roadside help.', 'Even then, have a tire shop repair the original tire soon.'],
       to: [['done', '处理好了，还要去修胎', 'Done, now to the tire shop', 'hand'], ['cannot', '做不了，或没把握', 'Cannot do it, or not sure', 'hand']] };
     n.gauge = { kind: 'ask', part: 'tire', pic: 'tirecheck', why: ['tpms.label', 'tpms.cold', ...(o.cold === 0 ? [] : ['tpms.temp'])], zh: ['停车 3 小时后，用胎压计量四个轮胎。有低于门框标签的吗？', '标签在驾驶座门框上。不要照轮胎侧面的数字充气。'], en: ['After 3 hours parked, measure all four tires with a gauge. Is any below the door label?', 'The label is in the driver\'s door opening. Do not go by the number on the side of the tire.'],
-      to: [['yes', '有，偏低', 'Yes, at least one', o.again === 0 ? 'fill' : 'again'], ['no', '四个都够', 'No, all four are right', next], ['unsure', '没有胎压计，或不确定', 'No gauge, or not sure', 'fill']] };
+      to: [['yes', '有轮胎偏低', 'Yes, at least one is low', o.again === 0 ? 'fill' : 'again'], ['no', '四个都够', 'No, all four are right', next], ['unsure', '没有胎压计，或不确定', 'No gauge, or not sure', 'fill']] };
     if (o.again !== 0) {
       n.again = { kind: 'ask', part: 'tire', pic: 'nail', why: ['tpms.leak'], zh: ['这个轮胎最近充过气，又低了吗？', '只有一个轮胎反复变低，多半在漏气。'], en: ['Was this same tire filled lately, and is it low again?', 'One tire that keeps going low is probably leaking.'],
         to: [['yes', '是，又低了', 'Yes, low again', 'leak', ['这个轮胎在慢慢漏气', 'a slow leak in that tire']], ['no', '不是', 'No', 'fill'], [...DUNNO, 'fill']] };
