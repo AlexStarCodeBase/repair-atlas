@@ -23181,6 +23181,26 @@
   "mt62dr/drvent": "steps",
   "mt62dr/drwater": "none",
   "mt62dr/drcare": "none",
+  "mtc4dr/drheat": "mixed",
+  "mtc4dr/drslow": "mixed",
+  "mtc4dr/drstart": "steps",
+  "mtc4dr/drshort": "steps",
+  "mtc4dr/drnoise": "steps",
+  "mtc4dr/drsmell": "steps",
+  "mtc4dr/drcode": "steps",
+  "mtc4dr/drvent": "steps",
+  "mtc4dr/drwater": "none",
+  "mtc4dr/drcare": "none",
+  "mt86dr/drheat": "mixed",
+  "mt86dr/drslow": "mixed",
+  "mt86dr/drstart": "steps",
+  "mt86dr/drshort": "steps",
+  "mt86dr/drnoise": "steps",
+  "mt86dr/drsmell": "steps",
+  "mt86dr/drcode": "steps",
+  "mt86dr/drvent": "steps",
+  "mt86dr/drwater": "none",
+  "mt86dr/drcare": "none",
   "mt66dr/drheat": "mixed",
   "mt66dr/drslow": "mixed",
   "mt66dr/drstart": "steps",
@@ -23695,6 +23715,14 @@
   "krmf706fr/rffrost": "steps",
   "krmf706fr/rfcold": "steps",
   "krmf706fr/rfcode": "steps",
+  "wrt518fr/rfwarm": "mixed",
+  "wrt518fr/rfice": "mixed",
+  "wrt518fr/rfwater": "steps",
+  "wrt518fr/rfleak": "steps",
+  "wrt518fr/rfnoise": "steps",
+  "wrt518fr/rffrost": "steps",
+  "wrt518fr/rfcold": "steps",
+  "wrt518fr/rfcode": "steps",
   "wrf767fr/rfwarm": "mixed",
   "wrf767fr/rfice": "model",
   "wrf767fr/rfwater": "steps",
@@ -23719,6 +23747,14 @@
   "wrs588fr/rffrost": "steps",
   "wrs588fr/rfcold": "steps",
   "wrs588fr/rfcode": "steps",
+  "mfi22fr/rfwarm": "mixed",
+  "mfi22fr/rfice": "mixed",
+  "mfi22fr/rfwater": "steps",
+  "mfi22fr/rfleak": "steps",
+  "mfi22fr/rfnoise": "steps",
+  "mfi22fr/rffrost": "steps",
+  "mfi22fr/rfcold": "steps",
+  "mfi22fr/rfcode": "steps",
   "mfi257fr/rfwarm": "mixed",
   "mfi257fr/rfice": "model",
   "mfi257fr/rfwater": "steps",
@@ -62815,6 +62851,30 @@
    "general": 1,
    "withPage": 1
   },
+  "mtc4dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 4
+  },
+  "mtc4dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 4
+  },
+  "mt86dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 4
+  },
+  "mt86dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 4
+  },
   "mt66dr/drheat": {
    "questions": 5,
    "reasons": 5,
@@ -63535,6 +63595,18 @@
    "general": 0,
    "withPage": 0
   },
+  "wrt518fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 2
+  },
+  "wrt518fr/rfice": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 1
+  },
   "wrf767fr/rfwarm": {
    "questions": 7,
    "reasons": 8,
@@ -63569,6 +63641,18 @@
    "questions": 5,
    "reasons": 5,
    "general": 0,
+   "withPage": 1
+  },
+  "mfi22fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 3
+  },
+  "mfi22fr/rfice": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
    "withPage": 1
   },
   "mfi257fr/rfwarm": {
@@ -64925,6 +65009,8 @@
   "wh56dr": {},
   "wh49dr": {},
   "mt62dr": {},
+  "mtc4dr": {},
+  "mt86dr": {},
   "mt66dr": {},
   "whdr": {},
   "mtdr": {},
@@ -64985,9 +65071,11 @@
   "krfc30fr": {},
   "krfc704fr": {},
   "krmf706fr": {},
+  "wrt518fr": {},
   "wrf767fr": {},
   "wrx986fr": {},
   "wrs588fr": {},
+  "mfi22fr": {},
   "mfi257fr": {},
   "wrf555fr": {},
   "wrf535fr": {},
