@@ -9,16 +9,16 @@
   "vacuum": 11,
   "dish": 14,
   "wash": 19,
-  "dryer": 19,
-  "fridge": 22,
-  "guided": 6248,
+  "dryer": 20,
+  "fridge": 23,
+  "guided": 6252,
   "combos": {
-   "mixed": 3106,
+   "mixed": 3110,
    "general": 2750,
    "common": 13070,
-   "steps": 1513,
+   "steps": 1525,
    "model": 392,
-   "none": 1770
+   "none": 1772
   },
   "records": 378,
   "examples": 45
@@ -22329,6 +22329,16 @@
   "samdr/drvent": "steps",
   "samdr/drwater": "none",
   "samdr/drcare": "none",
+  "ge42dr/drheat": "mixed",
+  "ge42dr/drslow": "mixed",
+  "ge42dr/drstart": "steps",
+  "ge42dr/drshort": "steps",
+  "ge42dr/drnoise": "steps",
+  "ge42dr/drsmell": "steps",
+  "ge42dr/drcode": "steps",
+  "ge42dr/drvent": "steps",
+  "ge42dr/drwater": "none",
+  "ge42dr/drcare": "none",
   "ge65dr/drheat": "mixed",
   "ge65dr/drslow": "mixed",
   "ge65dr/drstart": "steps",
@@ -22497,6 +22507,14 @@
   "samfr/rffrost": "steps",
   "samfr/rfcold": "steps",
   "samfr/rfcode": "steps",
+  "ge25fr/rfwarm": "mixed",
+  "ge25fr/rfice": "mixed",
+  "ge25fr/rfwater": "steps",
+  "ge25fr/rfleak": "steps",
+  "ge25fr/rfnoise": "steps",
+  "ge25fr/rffrost": "steps",
+  "ge25fr/rfcold": "steps",
+  "ge25fr/rfcode": "steps",
   "ge28fr/rfwarm": "mixed",
   "ge28fr/rfice": "mixed",
   "ge28fr/rfwater": "steps",
@@ -59707,6 +59725,18 @@
    "general": 1,
    "withPage": 0
   },
+  "ge42dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 4
+  },
+  "ge42dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 3,
+   "withPage": 4
+  },
   "ge65dr/drheat": {
    "questions": 5,
    "reasons": 5,
@@ -59922,6 +59952,18 @@
    "reasons": 7,
    "general": 1,
    "withPage": 0
+  },
+  "ge25fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 3,
+   "withPage": 3
+  },
+  "ge25fr/rfice": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 1,
+   "withPage": 3
   },
   "ge28fr/rfwarm": {
    "questions": 7,
@@ -60800,6 +60842,7 @@
   "sam45dr": {},
   "sam47dr": {},
   "samdr": {},
+  "ge42dr": {},
   "ge65dr": {},
   "gefdr": {},
   "gedr": {},
@@ -60818,6 +60861,7 @@
   "sam27fr": {},
   "sam28hfr": {},
   "samfr": {},
+  "ge25fr": {},
   "ge28fr": {},
   "ge27fr": {},
   "gefr": {},
