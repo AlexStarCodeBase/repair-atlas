@@ -25194,7 +25194,31 @@
   "kn70rg/rgsurf": "none",
   "kn70rg/rgcode": "steps",
   "kn70rg/rglock": "steps",
-  "kn70rg/rgsafe": "common"
+  "kn70rg/rgsafe": "common",
+  "gp20rg/rgburn": "none",
+  "gp20rg/rgoven": "model",
+  "gp20rg/rgtemp": "mixed",
+  "gp20rg/rgclick": "none",
+  "gp20rg/rgsurf": "none",
+  "gp20rg/rgcode": "steps",
+  "gp20rg/rglock": "steps",
+  "gp20rg/rgsafe": "none",
+  "gp06rg/rgburn": "none",
+  "gp06rg/rgoven": "model",
+  "gp06rg/rgtemp": "mixed",
+  "gp06rg/rgclick": "none",
+  "gp06rg/rgsurf": "none",
+  "gp06rg/rgcode": "steps",
+  "gp06rg/rglock": "steps",
+  "gp06rg/rgsafe": "none",
+  "kn45rg/rgburn": "none",
+  "kn45rg/rgoven": "model",
+  "kn45rg/rgtemp": "mixed",
+  "kn45rg/rgclick": "none",
+  "kn45rg/rgsurf": "none",
+  "kn45rg/rgcode": "steps",
+  "kn45rg/rglock": "steps",
+  "kn45rg/rgsafe": "none"
  },
  "guided": {
   "bes450/nopower": {
@@ -67118,6 +67142,42 @@
    "reasons": 5,
    "general": 3,
    "withPage": 0
+  },
+  "gp20rg/rgoven": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 0
+  },
+  "gp20rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "gp06rg/rgoven": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 0
+  },
+  "gp06rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "kn45rg/rgoven": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 0,
+   "withPage": 0
+  },
+  "kn45rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 0
   }
  },
  "demos": {
@@ -68117,7 +68177,10 @@
   "kn95rg": {},
   "kn74rg": {},
   "kn75rg": {},
-  "kn70rg": {}
+  "kn70rg": {},
+  "gp20rg": {},
+  "gp06rg": {},
+  "kn45rg": {}
  },
  "noPicture": [],
  "faults": [],
