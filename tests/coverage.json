@@ -25510,7 +25510,55 @@
   "hw5irg/rgsurf": "steps",
   "hw5irg/rgcode": "steps",
   "hw5irg/rglock": "none",
-  "hw5irg/rgsafe": "steps"
+  "hw5irg/rgsafe": "steps",
+  "gf50rg/rgburn": "none",
+  "gf50rg/rgoven": "model",
+  "gf50rg/rgtemp": "mixed",
+  "gf50rg/rgclick": "none",
+  "gf50rg/rgsurf": "steps",
+  "gf50rg/rgcode": "steps",
+  "gf50rg/rglock": "steps",
+  "gf50rg/rgsafe": "common",
+  "ce75rg/rgburn": "none",
+  "ce75rg/rgoven": "model",
+  "ce75rg/rgtemp": "mixed",
+  "ce75rg/rgclick": "none",
+  "ce75rg/rgsurf": "steps",
+  "ce75rg/rgcode": "steps",
+  "ce75rg/rglock": "steps",
+  "ce75rg/rgsafe": "common",
+  "gs30rg/rgburn": "model",
+  "gs30rg/rgoven": "model",
+  "gs30rg/rgtemp": "mixed",
+  "gs30rg/rgclick": "steps",
+  "gs30rg/rgsurf": "none",
+  "gs30rg/rgcode": "steps",
+  "gs30rg/rglock": "steps",
+  "gs30rg/rgsafe": "common",
+  "ws47rg/rgburn": "none",
+  "ws47rg/rgoven": "mixed",
+  "ws47rg/rgtemp": "mixed",
+  "ws47rg/rgclick": "none",
+  "ws47rg/rgsurf": "none",
+  "ws47rg/rgcode": "steps",
+  "ws47rg/rglock": "steps",
+  "ws47rg/rgsafe": "none",
+  "wd94rg/rgburn": "none",
+  "wd94rg/rgoven": "mixed",
+  "wd94rg/rgtemp": "mixed",
+  "wd94rg/rgclick": "none",
+  "wd94rg/rgsurf": "none",
+  "wd94rg/rgcode": "steps",
+  "wd94rg/rglock": "common",
+  "wd94rg/rgsafe": "none",
+  "wc64rg/rgburn": "none",
+  "wc64rg/rgoven": "mixed",
+  "wc64rg/rgtemp": "mixed",
+  "wc64rg/rgclick": "none",
+  "wc64rg/rgsurf": "none",
+  "wc64rg/rgcode": "steps",
+  "wc64rg/rglock": "common",
+  "wc64rg/rgsafe": "none"
  },
  "guided": {
   "bes450/nopower": {
@@ -67992,6 +68040,84 @@
    "reasons": 5,
    "general": 1,
    "withPage": 0
+  },
+  "gf50rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 0
+  },
+  "gf50rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "ce75rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 0
+  },
+  "ce75rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "gs30rg/rgburn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 1
+  },
+  "gs30rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 0
+  },
+  "gs30rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "ws47rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 0
+  },
+  "ws47rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 1
+  },
+  "wd94rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 0
+  },
+  "wd94rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 1
+  },
+  "wc64rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 0
+  },
+  "wc64rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 1
   }
  },
  "demos": {
@@ -69026,7 +69152,13 @@
   "ig60rg": {},
   "gw38rg": {},
   "if30rg": {},
-  "hw5irg": {}
+  "hw5irg": {},
+  "gf50rg": {},
+  "ce75rg": {},
+  "gs30rg": {},
+  "ws47rg": {},
+  "wd94rg": {},
+  "wc64rg": {}
  },
  "noPicture": [],
  "faults": [],
