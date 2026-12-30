@@ -23659,6 +23659,16 @@
   "wh92dr/drvent": "steps",
   "wh92dr/drwater": "none",
   "wh92dr/drcare": "none",
+  "mtb8dr/drheat": "mixed",
+  "mtb8dr/drslow": "mixed",
+  "mtb8dr/drstart": "steps",
+  "mtb8dr/drshort": "steps",
+  "mtb8dr/drnoise": "steps",
+  "mtb8dr/drsmell": "steps",
+  "mtb8dr/drcode": "steps",
+  "mtb8dr/drvent": "steps",
+  "mtb8dr/drwater": "none",
+  "mtb8dr/drcare": "none",
   "mt86dr/drheat": "mixed",
   "mt86dr/drslow": "mixed",
   "mt86dr/drstart": "steps",
@@ -24029,6 +24039,14 @@
   "rf23mfr/rffrost": "steps",
   "rf23mfr/rfcold": "steps",
   "rf23mfr/rfcode": "steps",
+  "rf28jfr/rfwarm": "mixed",
+  "rf28jfr/rfice": "mixed",
+  "rf28jfr/rfwater": "steps",
+  "rf28jfr/rfleak": "steps",
+  "rf28jfr/rfnoise": "steps",
+  "rf28jfr/rffrost": "steps",
+  "rf28jfr/rfcold": "steps",
+  "rf28jfr/rfcode": "steps",
   "rf96fr/rfwarm": "mixed",
   "rf96fr/rfice": "mixed",
   "rf96fr/rfwater": "steps",
@@ -65129,6 +65147,18 @@
    "general": 2,
    "withPage": 4
   },
+  "mtb8dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 4
+  },
+  "mtb8dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 3
+  },
   "mt86dr/drheat": {
    "questions": 5,
    "reasons": 5,
@@ -65621,6 +65651,18 @@
    "general": 1,
    "withPage": 3
   },
+  "rf28jfr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 0
+  },
+  "rf28jfr/rfice": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 0
+  },
   "rf96fr/rfwarm": {
    "questions": 7,
    "reasons": 8,
@@ -65649,7 +65691,7 @@
    "questions": 7,
    "reasons": 8,
    "general": 1,
-   "withPage": 3
+   "withPage": 4
   },
   "rf22kfr/rfice": {
    "questions": 7,
@@ -68415,6 +68457,7 @@
   "mtc4dr": {},
   "wh73dr": {},
   "wh92dr": {},
+  "mtb8dr": {},
   "mt86dr": {},
   "mt66dr": {},
   "whdr": {},
@@ -68456,6 +68499,7 @@
   "rs28afr": {},
   "sam27fr": {},
   "rf23mfr": {},
+  "rf28jfr": {},
   "rf96fr": {},
   "rh29fr": {},
   "rf22kfr": {},
