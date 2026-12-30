@@ -14,7 +14,9 @@
     if (!hob) {
     // The oven: its floor with the heat source carries the box around it, left open in front.
     g = part('rgheat', 0, -3, 4); for (const x of [-W / 2, W / 2]) add(g, box(.6, T - 2, 2 * Z), light(), x, T / 2 + 1, 0); add(g, box(W, T - 2, .5), grey(), 0, T / 2 + 1, -Z); add(g, box(W, .6, 2 * Z), light(), 0, T, 0); add(g, box(W, .6, 2 * Z), grey(), 0, 7.4, 0); add(g, box(W, 5.4, 1), light(), 0, 4.4, Z);
-    add(g, tube([[-9, 9, -8], [-9, 9, 6], [-3, 9, 6], [-3, 9, -5], [3, 9, -5], [3, 9, 6], [9, 9, 6], [9, 9, -8]], .5), red());
+    // A gas oven has a straight burner with small flames and an igniter beside it, an electric one a heating element.
+    if (m && m.flame) { add(g, cyl(.8, 17), metal(), 0, 8.8, 0, H); for (let i = 0; i < 9; i++) for (const s of [-1, 1]) add(g, new THREE.ConeGeometry(.35, 1.3, 10), blue(), s * 1.1, 9.4, -7.2 + i * 1.8); add(g, box(.7, .7, 5), brass(), 3, 9, -4); }
+    else add(g, tube([[-9, 9, -8], [-9, 9, 6], [-3, 9, 6], [-3, 9, -5], [3, 9, -5], [3, 9, 6], [9, 9, 6], [9, 9, -8]], .5), red());
     g = part('rgrack', 0, 0, 14); for (const y of [13, 19]) { for (let i = 0; i < 9; i++) add(g, cyl(.18, 19, 10), metal(), -10.4 + i * 2.6, y, 0, H); for (const z of [-9, 9]) add(g, cyl(.26, 25, 10), metal(), 0, y, z, 0, 0, H); }
     g = part('rgdoor', 0, -2, 12); const d = new THREE.Group(); d.position.set(0, 8, Z + .8); d.rotation.x = .95; g.add(d); add(d, box(W - 1, 17, 1.2), white(), 0, 8.5, 0); add(d, box(W - 9, 9, .4), dark(), 0, 8.5, .7); add(d, cyl(.6, W - 6, 16), metal(), 0, 15.4, 1.8, 0, 0, H);
     for (const y of [1.4, 15.6]) add(d, box(W - 5, .5, .5), black(), 0, y, -.8); for (const x of [-11.2, 11.2]) add(d, box(.5, 14.4, .5), black(), x, 8.5, -.8);
