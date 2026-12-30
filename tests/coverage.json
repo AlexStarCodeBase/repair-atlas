@@ -21893,6 +21893,22 @@
   "bosch800/dwcode": "steps",
   "bosch800/dwother": "none",
   "bosch800/dwnormal": "common",
+  "wdf550/dwwater": "model",
+  "wdf550/dwclean": "steps",
+  "wdf550/dwdry": "steps",
+  "wdf550/dwleak": "steps",
+  "wdf550/dwstart": "steps",
+  "wdf550/dwcode": "steps",
+  "wdf550/dwother": "none",
+  "wdf550/dwnormal": "none",
+  "wdt710/dwwater": "model",
+  "wdt710/dwclean": "steps",
+  "wdt710/dwdry": "steps",
+  "wdt710/dwleak": "steps",
+  "wdt710/dwstart": "steps",
+  "wdt710/dwcode": "steps",
+  "wdt710/dwother": "none",
+  "wdt710/dwnormal": "none",
   "wdf540/dwwater": "model",
   "wdf540/dwclean": "steps",
   "wdf540/dwdry": "steps",
@@ -22477,6 +22493,20 @@
   "sam77/wacode": "steps",
   "sam77/warecall": "common",
   "sam77/waring": "none",
+  "sam57/wadoor": "model",
+  "sam57/wastart": "model",
+  "sam57/waleak": "mixed",
+  "sam57/wafill": "mixed",
+  "sam57/waover": "common",
+  "sam57/wasupply": "common",
+  "sam57/wadrain": "mixed",
+  "sam57/wasmell": "model",
+  "sam57/wapipe": "common",
+  "sam57/washake": "model",
+  "sam57/waother": "common",
+  "sam57/wacode": "steps",
+  "sam57/warecall": "common",
+  "sam57/waring": "none",
   "sam85/wadoor": "model",
   "sam85/wastart": "model",
   "sam85/waleak": "mixed",
@@ -60765,6 +60795,18 @@
    "general": 1,
    "withPage": 14
   },
+  "wdf550/dwwater": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 3
+  },
+  "wdt710/dwwater": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
   "wdf540/dwwater": {
    "questions": 4,
    "reasons": 6,
@@ -61828,6 +61870,48 @@
    "withPage": 0
   },
   "sam77/washake": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 0,
+   "withPage": 0
+  },
+  "sam57/wadoor": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "sam57/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 0
+  },
+  "sam57/waleak": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 0
+  },
+  "sam57/wafill": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 0
+  },
+  "sam57/wadrain": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 2,
+   "withPage": 0
+  },
+  "sam57/wasmell": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "sam57/washake": {
    "questions": 7,
    "reasons": 7,
    "general": 0,
@@ -66370,6 +66454,8 @@
   "bosch100": {},
   "bosch500": {},
   "bosch800": {},
+  "wdf550": {},
+  "wdt710": {},
   "wdf540": {},
   "wdf520": {},
   "wdt750": {},
@@ -66428,6 +66514,7 @@
   "sam46": {},
   "sam87": {},
   "sam77": {},
+  "sam57": {},
   "sam85": {},
   "sam65": {},
   "sam61": {},
