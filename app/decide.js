@@ -223,7 +223,7 @@
   };
   // Every machine gets an answer. With nothing read for its maker, only the seller is named and no length is claimed.
   // Ranges with a manual of their own share the terms of their maker.
-  for (const [of, ids] of Object.entries({ gerg: 'hg30rg hr30rg ht90rg hi90rg gw30rg gw50rg ge66rg gb60rg gb55rg gs45rg gs86rg', lgrg: 'hl27rg hl30rg hl33rg lw30rg lg58rg lg63rg lg23rg', whrg: 'hw55rg he55rg wf55rg wf25rg we25rg', mtrg: 'mg66rg me66rg', karg: 'hk55rg hk95rg kw17rg kw50rg kf5erg ks90rg kg70rg kg50rg', fdrg: 'fc3brg hf25rg hf30rg fw26rg fc6erg ff52rg fg83rg fg54rg', borg: 'hb80rg hb86rg hb84rg bw50rg bo54rg bo46rg', cfrg: 'cf95rg', smrg: 'hs65rg hs53rg hs63rg hs78rg sw55rg sw66rg sa67rg sa81rg' })) ids.split(' ').forEach(id => { MODEL[id] = MODEL[of]; });
+  for (const [of, ids] of Object.entries({ gerg: 'hg30rg hr30rg ht90rg hi90rg gw30rg gw50rg ge66rg gb60rg gb55rg gs45rg gs86rg', lgrg: 'lg65rg lg35rg lg38rg lg83rg lg30rg hl27rg hl30rg hl33rg lw30rg lg58rg lg63rg lg23rg', whrg: 'we52rg we32rg hw55rg he55rg wf55rg wf25rg we25rg', mtrg: 'mg66rg me66rg', karg: 'hk55rg hk95rg kw17rg kw50rg kf5erg ks90rg kg70rg kg50rg', fdrg: 'fc3brg hf25rg hf30rg fw26rg fc6erg ff52rg fg83rg fg54rg', borg: 'hb80rg hb86rg hb84rg bw50rg bo54rg bo46rg', cfrg: 'cf95rg', smrg: 'sn43rg sn76rg sn65rg hs65rg hs53rg hs63rg hs78rg sw55rg sw66rg sa67rg sa81rg', elrg: 'el45rg' })) ids.split(' ').forEach(id => { MODEL[id] = MODEL[of]; });
   function warrantyOf(cat, m) {
     if (cat === 'car') return { months: null, call: ['经销商', 'the dealer'], src: null };
     return { months: null, call: SELLER, src: null, ...(m && BRAND[m.brand]), ...(m && MODEL[m.id]) };

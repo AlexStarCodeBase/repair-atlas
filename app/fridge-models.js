@@ -778,7 +778,7 @@
       mtfr: `(?:maytag )?m(?:fi|ss|fw|bf|rt|ff|ft|sf|sc) ?\\d{2,4}[a-z0-9]{1,6}|${maker('maytag', '美泰克|美泰')}`, kafr: `(?:kitchen ?aid )?k(?:rf[cfm]|rm[fm]|rs[cfm]|rb[lrx]|rq[cm]|bs[dn]|bfn) ?\\d{3}[a-z0-9]{0,6}|${maker('kitchen ?aid', '厨宝')}`,
       fdfr: `(?:frigidaire (?:gallery |professional )?)?(?:f(?:rs[cs]|rf[scgnw]|rt[dew]|fs[sc]|fh[tbi]|ft[rd]|gs[sc]|gh[bf]|ps[cs]|phb|rqg)|g(?:rs[scn]|rf[scng]|rmc|rqc|rbn)|p(?:rs[cs]|rf[gsc]|rmc)|dghk|dghx|lfsc|lghk|lghx) ?\\d{4}[a-z0-9]{0,4}|${maker('frigidaire', '富及第')}`,
       bofr: `(?:bosch )?b(?:09|1[018]|2[0-6]|3[06])[a-z]{2} ?\\d{2,3}[a-z]{2,4}|${maker('bosch', '博世')}`, knfr: `(?:kenmore (?:elite )?)?795 ?[57]\\d{3,4}(?: ?\\d{3})?|kenmore(?: elite)? 106 ?\\d{4,8}|${maker('kenmore', 'kenmore')}`,
-      amfr: `(?:amana )?a(?:bb|rt|si|sd|fi|ff|br|fd) ?\\d{3,4}[a-z0-9]{0,6}|${maker('amana', '阿曼纳')}`, elfr: `(?:electrolux )?(?:er(?:f[cg]|mc) ?\\d{4}[a-z0-9]{0,4}|e[iw]\\d{2}[a-z]{2}\\d{2}[a-z0-9]{0,4})|${maker('electrolux', '伊莱克斯')}`,
+      amfr: `(?:amana )?a(?:bb|rt|si|sd|fi|ff|br|fd) ?\\d{3,4}[a-z0-9]{0,6}|${maker('amana', '阿曼纳')}`, elfr: `(?:electrolux )?(?:er(?:f[cg]|mc) ?\\d{4}[a-z0-9]{0,4}|e[iw](?!30[egi][fs])\\d{2}[a-z]{2}\\d{2}[a-z0-9]{0,4})|${maker('electrolux', '伊莱克斯')}`,
       cafr: `(?:ge )?(?:caf[eé] )?c(?:ve|xe|we|fe|ye|zs|ge|qe|je) ?\\d{2}[a-z][a-z0-9]{1,8}|${maker('(?:ge )?caf[eé]', 'caf[eé]')}`, hifr: `(?:hisense )?h(?:rf|rs|rm|bm|rt|rb) ?\\d{3,5}[a-z0-9]{0,6}|${maker('hisense', '海信')}` };
     // LRG and LRE are LG ranges, not refrigerators.
     NAMED.lgfr = NAMED.lgfr.replace('l(?:r[a-z]', 'l(?:r(?![gei][a-z]? ?\\d{4})[a-z]');
