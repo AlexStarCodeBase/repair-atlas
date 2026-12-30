@@ -23057,6 +23057,34 @@
   "mtfront/wacode": "steps",
   "mtfront/warecall": "none",
   "mtfront/waring": "none",
+  "mhw5500/wadoor": "model",
+  "mhw5500/wastart": "mixed",
+  "mhw5500/waleak": "mixed",
+  "mhw5500/wafill": "mixed",
+  "mhw5500/waover": "common",
+  "mhw5500/wasupply": "common",
+  "mhw5500/wadrain": "mixed",
+  "mhw5500/wasmell": "mixed",
+  "mhw5500/wapipe": "common",
+  "mhw5500/washake": "mixed",
+  "mhw5500/waother": "common",
+  "mhw5500/wacode": "steps",
+  "mhw5500/warecall": "none",
+  "mhw5500/waring": "none",
+  "mhw5100/wadoor": "model",
+  "mhw5100/wastart": "mixed",
+  "mhw5100/waleak": "mixed",
+  "mhw5100/wafill": "mixed",
+  "mhw5100/waover": "common",
+  "mhw5100/wasupply": "common",
+  "mhw5100/wadrain": "mixed",
+  "mhw5100/wasmell": "mixed",
+  "mhw5100/wapipe": "common",
+  "mhw5100/washake": "mixed",
+  "mhw5100/waother": "common",
+  "mhw5100/wacode": "steps",
+  "mhw5100/warecall": "none",
+  "mhw5100/waring": "none",
   "mhw8200/wadoor": "model",
   "mhw8200/wastart": "mixed",
   "mhw8200/waleak": "mixed",
@@ -64205,6 +64233,90 @@
    "general": 5,
    "withPage": 0
   },
+  "mhw5500/wadoor": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "mhw5500/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 0
+  },
+  "mhw5500/waleak": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 0
+  },
+  "mhw5500/wafill": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 0
+  },
+  "mhw5500/wadrain": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 1,
+   "withPage": 0
+  },
+  "mhw5500/wasmell": {
+   "questions": 8,
+   "reasons": 10,
+   "general": 4,
+   "withPage": 0
+  },
+  "mhw5500/washake": {
+   "questions": 11,
+   "reasons": 11,
+   "general": 5,
+   "withPage": 0
+  },
+  "mhw5100/wadoor": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "mhw5100/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 0
+  },
+  "mhw5100/waleak": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 0
+  },
+  "mhw5100/wafill": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 0
+  },
+  "mhw5100/wadrain": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 1,
+   "withPage": 0
+  },
+  "mhw5100/wasmell": {
+   "questions": 8,
+   "reasons": 10,
+   "general": 4,
+   "withPage": 0
+  },
+  "mhw5100/washake": {
+   "questions": 11,
+   "reasons": 11,
+   "general": 5,
+   "withPage": 0
+  },
   "mhw8200/wadoor": {
    "questions": 6,
    "reasons": 6,
@@ -68358,6 +68470,8 @@
   "wfw56": {},
   "whtop": {},
   "mtfront": {},
+  "mhw5500": {},
+  "mhw5100": {},
   "mhw8200": {},
   "mhw6630": {},
   "mttop": {},
