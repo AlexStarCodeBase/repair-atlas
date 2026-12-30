@@ -21933,6 +21933,14 @@
   "wdt750/dwcode": "steps",
   "wdt750/dwother": "none",
   "wdt750/dwnormal": "none",
+  "kdfe104/dwwater": "model",
+  "kdfe104/dwclean": "steps",
+  "kdfe104/dwdry": "steps",
+  "kdfe104/dwleak": "steps",
+  "kdfe104/dwstart": "steps",
+  "kdfe104/dwcode": "steps",
+  "kdfe104/dwother": "none",
+  "kdfe104/dwnormal": "none",
   "kdte334/dwwater": "model",
   "kdte334/dwclean": "steps",
   "kdte334/dwdry": "steps",
@@ -22265,6 +22273,20 @@
   "lg4370/wacode": "steps",
   "lg4370/warecall": "none",
   "lg4370/waring": "none",
+  "lg3900/wadoor": "model",
+  "lg3900/wastart": "mixed",
+  "lg3900/waleak": "model",
+  "lg3900/wafill": "mixed",
+  "lg3900/waover": "common",
+  "lg3900/wasupply": "common",
+  "lg3900/wadrain": "mixed",
+  "lg3900/wasmell": "mixed",
+  "lg3900/wapipe": "common",
+  "lg3900/washake": "model",
+  "lg3900/waother": "common",
+  "lg3900/wacode": "steps",
+  "lg3900/warecall": "none",
+  "lg3900/waring": "none",
   "lg3600/wadoor": "model",
   "lg3600/wastart": "mixed",
   "lg3600/waleak": "model",
@@ -61365,6 +61387,12 @@
    "general": 0,
    "withPage": 4
   },
+  "kdfe104/dwwater": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
   "kdte334/dwwater": {
    "questions": 4,
    "reasons": 6,
@@ -61672,6 +61700,48 @@
    "withPage": 0
   },
   "lg4370/washake": {
+   "questions": 12,
+   "reasons": 19,
+   "general": 0,
+   "withPage": 0
+  },
+  "lg3900/wadoor": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "lg3900/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "lg3900/waleak": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 0,
+   "withPage": 0
+  },
+  "lg3900/wafill": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 0
+  },
+  "lg3900/wadrain": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 1,
+   "withPage": 0
+  },
+  "lg3900/wasmell": {
+   "questions": 8,
+   "reasons": 10,
+   "general": 2,
+   "withPage": 0
+  },
+  "lg3900/washake": {
    "questions": 12,
    "reasons": 19,
    "general": 0,
@@ -67773,6 +67843,7 @@
   "wdf540": {},
   "wdf520": {},
   "wdt750": {},
+  "kdfe104": {},
   "kdte334": {},
   "kdtm404": {},
   "gdt645": {},
@@ -67813,6 +67884,7 @@
   "frigdw": {},
   "lgfront": {},
   "lg4370": {},
+  "lg3900": {},
   "lg3600": {},
   "lg5500": {},
   "lg9000": {},
