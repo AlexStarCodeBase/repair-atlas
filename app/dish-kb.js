@@ -34,6 +34,7 @@
     dws20man: ['Samsung: DW80R2031 dishwasher manual DD81-02157B (copy hosted by ManualsLib)', 'https://www.manualslib.com/manual/2710430/Samsung-Dw80r2031us.html'], dws30man: ['Samsung: DW80N3030 dishwasher manual DD81-02613A (copy hosted by ManualMachine)', 'https://manualmachine.com/samsung/dw80n3030uw/4925812-user-manual'],
     dwf16man: ['Frigidaire: FDPH4316 dishwasher guide A23587501 (copy hosted by ManualMachine)', 'https://manualmachine.com/frigidaire/fdph4316ad/27332544-user-guide'],
     dwl56man: ['LG: LDF567 and LDT567 dishwasher manual MFL69261723 (copy hosted by ManualsLib)', 'https://www.manualslib.com/manual/2671311/Lg-Ldf5678bb.html'], dwl43man: ['LG: LDFN343 dishwasher manual MFL69261734 (copy hosted by ManualMachine)', 'https://manualmachine.com/lg/ldfn3432t/17451314-owners-manual'],
+    dwk1man: ['KitchenAid: KDFE104H dishwasher guide W11133228A (copy hosted by ManualMachine)', 'https://manualmachine.com/kitchenaid/kdfe104hps/16685290-use--care-guide'],
     dwf24man: ['Frigidaire: FGID2479 dishwasher guide 117886652 (copy hosted by ManualOwl)', 'https://www.manualowl.com/m/Frigidaire/FGID2479SF/Manual/503604'],
     dwl66man: ['LG: LDT566, LDT779, LDP567, LDP679 and LDF554 dishwasher manual MFL69261715 (copy hosted by ManualOwl)', 'https://www.manualowl.com/m/LG/LDT5665BB/Manual/510176'],
     dwl68man: ['LG: LDP680, LDP681, LDP770, LDP780, LDPS684, LDT680 and LDT780 dishwasher manual MFL69261722 (copy hosted by ManualOwl)', 'https://www.manualowl.com/m/LG/LDP6810SS/Manual/614964'],
