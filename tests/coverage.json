@@ -23207,6 +23207,56 @@
   "lg7300dr/drvent": "steps",
   "lg7300dr/drwater": "none",
   "lg7300dr/drcare": "none",
+  "lg3370dr/drheat": "mixed",
+  "lg3370dr/drslow": "mixed",
+  "lg3370dr/drstart": "steps",
+  "lg3370dr/drshort": "steps",
+  "lg3370dr/drnoise": "steps",
+  "lg3370dr/drsmell": "steps",
+  "lg3370dr/drcode": "steps",
+  "lg3370dr/drvent": "steps",
+  "lg3370dr/drwater": "none",
+  "lg3370dr/drcare": "none",
+  "sam76dr/drheat": "model",
+  "sam76dr/drslow": "mixed",
+  "sam76dr/drstart": "steps",
+  "sam76dr/drshort": "steps",
+  "sam76dr/drnoise": "steps",
+  "sam76dr/drsmell": "steps",
+  "sam76dr/drcode": "steps",
+  "sam76dr/drvent": "steps",
+  "sam76dr/drwater": "none",
+  "sam76dr/drcare": "none",
+  "sam52dr/drheat": "model",
+  "sam52dr/drslow": "mixed",
+  "sam52dr/drstart": "steps",
+  "sam52dr/drshort": "steps",
+  "sam52dr/drnoise": "steps",
+  "sam52dr/drsmell": "steps",
+  "sam52dr/drcode": "steps",
+  "sam52dr/drvent": "steps",
+  "sam52dr/drwater": "none",
+  "sam52dr/drcare": "none",
+  "sam96dr/drheat": "model",
+  "sam96dr/drslow": "mixed",
+  "sam96dr/drstart": "steps",
+  "sam96dr/drshort": "steps",
+  "sam96dr/drnoise": "steps",
+  "sam96dr/drsmell": "steps",
+  "sam96dr/drcode": "steps",
+  "sam96dr/drvent": "steps",
+  "sam96dr/drwater": "none",
+  "sam96dr/drcare": "none",
+  "sam9adr/drheat": "model",
+  "sam9adr/drslow": "mixed",
+  "sam9adr/drstart": "steps",
+  "sam9adr/drshort": "steps",
+  "sam9adr/drnoise": "steps",
+  "sam9adr/drsmell": "steps",
+  "sam9adr/drcode": "steps",
+  "sam9adr/drvent": "steps",
+  "sam9adr/drwater": "none",
+  "sam9adr/drcare": "none",
   "lg3900dr/drheat": "model",
   "lg3900dr/drslow": "mixed",
   "lg3900dr/drstart": "steps",
@@ -23367,7 +23417,7 @@
   "sam74dr/drvent": "steps",
   "sam74dr/drwater": "none",
   "sam74dr/drcare": "none",
-  "sam7hdr/drheat": "mixed",
+  "sam7hdr/drheat": "model",
   "sam7hdr/drslow": "mixed",
   "sam7hdr/drstart": "steps",
   "sam7hdr/drshort": "steps",
@@ -23929,6 +23979,38 @@
   "sam27fr/rffrost": "steps",
   "sam27fr/rfcold": "steps",
   "sam27fr/rfcode": "steps",
+  "rf23mfr/rfwarm": "mixed",
+  "rf23mfr/rfice": "mixed",
+  "rf23mfr/rfwater": "steps",
+  "rf23mfr/rfleak": "steps",
+  "rf23mfr/rfnoise": "steps",
+  "rf23mfr/rffrost": "steps",
+  "rf23mfr/rfcold": "steps",
+  "rf23mfr/rfcode": "steps",
+  "rf96fr/rfwarm": "mixed",
+  "rf96fr/rfice": "mixed",
+  "rf96fr/rfwater": "steps",
+  "rf96fr/rfleak": "steps",
+  "rf96fr/rfnoise": "steps",
+  "rf96fr/rffrost": "steps",
+  "rf96fr/rfcold": "steps",
+  "rf96fr/rfcode": "steps",
+  "rh29fr/rfwarm": "mixed",
+  "rh29fr/rfice": "mixed",
+  "rh29fr/rfwater": "steps",
+  "rh29fr/rfleak": "steps",
+  "rh29fr/rfnoise": "steps",
+  "rh29fr/rffrost": "steps",
+  "rh29fr/rfcold": "steps",
+  "rh29fr/rfcode": "steps",
+  "rf22kfr/rfwarm": "mixed",
+  "rf22kfr/rfice": "mixed",
+  "rf22kfr/rfwater": "steps",
+  "rf22kfr/rfleak": "steps",
+  "rf22kfr/rfnoise": "steps",
+  "rf22kfr/rffrost": "steps",
+  "rf22kfr/rfcold": "steps",
+  "rf22kfr/rfcode": "steps",
   "sam28hfr/rfwarm": "mixed",
   "sam28hfr/rfice": "mixed",
   "sam28hfr/rfwater": "steps",
@@ -64363,6 +64445,66 @@
    "general": 4,
    "withPage": 0
   },
+  "lg3370dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 1
+  },
+  "lg3370dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 3
+  },
+  "sam76dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 3
+  },
+  "sam76dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 4
+  },
+  "sam52dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 3
+  },
+  "sam52dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 4
+  },
+  "sam96dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 3
+  },
+  "sam96dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 4
+  },
+  "sam9adr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 3
+  },
+  "sam9adr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 3
+  },
   "lg3900dr/drheat": {
    "questions": 5,
    "reasons": 5,
@@ -64558,14 +64700,14 @@
   "sam7hdr/drheat": {
    "questions": 5,
    "reasons": 5,
-   "general": 1,
-   "withPage": 1
+   "general": 0,
+   "withPage": 3
   },
   "sam7hdr/drslow": {
    "questions": 6,
    "reasons": 8,
    "general": 1,
-   "withPage": 1
+   "withPage": 4
   },
   "sam7kdr/drheat": {
    "questions": 5,
@@ -65274,6 +65416,54 @@
    "reasons": 7,
    "general": 1,
    "withPage": 4
+  },
+  "rf23mfr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 4
+  },
+  "rf23mfr/rfice": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 3
+  },
+  "rf96fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 4
+  },
+  "rf96fr/rfice": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 3
+  },
+  "rh29fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 4
+  },
+  "rh29fr/rfice": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 3
+  },
+  "rf22kfr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 3
+  },
+  "rf22kfr/rfice": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 3
   },
   "sam28hfr/rfwarm": {
    "questions": 7,
@@ -67953,6 +68143,11 @@
   "lg8400dr": {},
   "lg6100dr": {},
   "lg7300dr": {},
+  "lg3370dr": {},
+  "sam76dr": {},
+  "sam52dr": {},
+  "sam96dr": {},
+  "sam9adr": {},
   "lg3900dr": {},
   "lg4000dr": {},
   "lg7200dr": {},
@@ -68029,6 +68224,10 @@
   "rf72fr": {},
   "rs28afr": {},
   "sam27fr": {},
+  "rf23mfr": {},
+  "rf96fr": {},
+  "rh29fr": {},
+  "rf22kfr": {},
   "sam28hfr": {},
   "samfr": {},
   "getpfr": {},
