@@ -24906,7 +24906,95 @@
   "fc3brg/rgsurf": "steps",
   "fc3brg/rgcode": "steps",
   "fc3brg/rglock": "common",
-  "fc3brg/rgsafe": "common"
+  "fc3brg/rgsafe": "common",
+  "we52rg/rgburn": "none",
+  "we52rg/rgoven": "mixed",
+  "we52rg/rgtemp": "mixed",
+  "we52rg/rgclick": "none",
+  "we52rg/rgsurf": "steps",
+  "we52rg/rgcode": "steps",
+  "we52rg/rglock": "steps",
+  "we52rg/rgsafe": "common",
+  "we32rg/rgburn": "none",
+  "we32rg/rgoven": "mixed",
+  "we32rg/rgtemp": "mixed",
+  "we32rg/rgclick": "none",
+  "we32rg/rgsurf": "steps",
+  "we32rg/rgcode": "steps",
+  "we32rg/rglock": "steps",
+  "we32rg/rgsafe": "common",
+  "sn43rg/rgburn": "none",
+  "sn43rg/rgoven": "mixed",
+  "sn43rg/rgtemp": "mixed",
+  "sn43rg/rgclick": "none",
+  "sn43rg/rgsurf": "steps",
+  "sn43rg/rgcode": "steps",
+  "sn43rg/rglock": "steps",
+  "sn43rg/rgsafe": "common",
+  "sn76rg/rgburn": "none",
+  "sn76rg/rgoven": "mixed",
+  "sn76rg/rgtemp": "mixed",
+  "sn76rg/rgclick": "none",
+  "sn76rg/rgsurf": "steps",
+  "sn76rg/rgcode": "steps",
+  "sn76rg/rglock": "steps",
+  "sn76rg/rgsafe": "common",
+  "sn65rg/rgburn": "model",
+  "sn65rg/rgoven": "model",
+  "sn65rg/rgtemp": "mixed",
+  "sn65rg/rgclick": "steps",
+  "sn65rg/rgsurf": "none",
+  "sn65rg/rgcode": "steps",
+  "sn65rg/rglock": "steps",
+  "sn65rg/rgsafe": "common",
+  "lg65rg/rgburn": "none",
+  "lg65rg/rgoven": "mixed",
+  "lg65rg/rgtemp": "mixed",
+  "lg65rg/rgclick": "none",
+  "lg65rg/rgsurf": "steps",
+  "lg65rg/rgcode": "steps",
+  "lg65rg/rglock": "steps",
+  "lg65rg/rgsafe": "common",
+  "lg35rg/rgburn": "model",
+  "lg35rg/rgoven": "mixed",
+  "lg35rg/rgtemp": "mixed",
+  "lg35rg/rgclick": "common",
+  "lg35rg/rgsurf": "none",
+  "lg35rg/rgcode": "steps",
+  "lg35rg/rglock": "steps",
+  "lg35rg/rgsafe": "common",
+  "lg38rg/rgburn": "model",
+  "lg38rg/rgoven": "mixed",
+  "lg38rg/rgtemp": "mixed",
+  "lg38rg/rgclick": "common",
+  "lg38rg/rgsurf": "none",
+  "lg38rg/rgcode": "steps",
+  "lg38rg/rglock": "steps",
+  "lg38rg/rgsafe": "common",
+  "lg83rg/rgburn": "model",
+  "lg83rg/rgoven": "mixed",
+  "lg83rg/rgtemp": "mixed",
+  "lg83rg/rgclick": "common",
+  "lg83rg/rgsurf": "none",
+  "lg83rg/rgcode": "steps",
+  "lg83rg/rglock": "steps",
+  "lg83rg/rgsafe": "common",
+  "lg30rg/rgburn": "none",
+  "lg30rg/rgoven": "mixed",
+  "lg30rg/rgtemp": "mixed",
+  "lg30rg/rgclick": "none",
+  "lg30rg/rgsurf": "steps",
+  "lg30rg/rgcode": "steps",
+  "lg30rg/rglock": "steps",
+  "lg30rg/rgsafe": "common",
+  "el45rg/rgburn": "none",
+  "el45rg/rgoven": "mixed",
+  "el45rg/rgtemp": "mixed",
+  "el45rg/rgclick": "none",
+  "el45rg/rgsurf": "steps",
+  "el45rg/rgcode": "steps",
+  "el45rg/rglock": "steps",
+  "el45rg/rgsafe": "common"
  },
  "guided": {
   "bes450/nopower": {
@@ -66296,6 +66384,162 @@
    "reasons": 5,
    "general": 1,
    "withPage": 0
+  },
+  "we52rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 0
+  },
+  "we52rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "we32rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 0
+  },
+  "we32rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "sn43rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 0
+  },
+  "sn43rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "sn76rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 0
+  },
+  "sn76rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "sn65rg/rgburn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "sn65rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 0
+  },
+  "sn65rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "lg65rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 0
+  },
+  "lg65rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 1
+  },
+  "lg35rg/rgburn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 1
+  },
+  "lg35rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 0
+  },
+  "lg35rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 1
+  },
+  "lg38rg/rgburn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 1
+  },
+  "lg38rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 0
+  },
+  "lg38rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 1
+  },
+  "lg83rg/rgburn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 1
+  },
+  "lg83rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 0
+  },
+  "lg83rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 1
+  },
+  "lg30rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 0
+  },
+  "lg30rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 1
+  },
+  "el45rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 0
+  },
+  "el45rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 0
   }
  },
  "demos": {
@@ -67263,7 +67507,18 @@
   "hb80rg": {},
   "hb86rg": {},
   "kw17rg": {},
-  "fc3brg": {}
+  "fc3brg": {},
+  "we52rg": {},
+  "we32rg": {},
+  "sn43rg": {},
+  "sn76rg": {},
+  "sn65rg": {},
+  "lg65rg": {},
+  "lg35rg": {},
+  "lg38rg": {},
+  "lg83rg": {},
+  "lg30rg": {},
+  "el45rg": {}
  },
  "noPicture": [],
  "faults": [],
