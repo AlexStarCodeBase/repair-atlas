@@ -23503,6 +23503,16 @@
   "kndr/drvent": "steps",
   "kndr/drwater": "none",
   "kndr/drcare": "none",
+  "lg8402dr/drheat": "mixed",
+  "lg8402dr/drslow": "model",
+  "lg8402dr/drstart": "steps",
+  "lg8402dr/drshort": "steps",
+  "lg8402dr/drnoise": "steps",
+  "lg8402dr/drsmell": "steps",
+  "lg8402dr/drcode": "steps",
+  "lg8402dr/drvent": "none",
+  "lg8402dr/drwater": "steps",
+  "lg8402dr/drcare": "steps",
   "lghpdr/drheat": "mixed",
   "lghpdr/drslow": "model",
   "lghpdr/drstart": "steps",
@@ -23959,6 +23969,14 @@
   "krfc30fr/rffrost": "steps",
   "krfc30fr/rfcold": "steps",
   "krfc30fr/rfcode": "steps",
+  "krsf705fr/rfwarm": "mixed",
+  "krsf705fr/rfice": "model",
+  "krsf705fr/rfwater": "steps",
+  "krsf705fr/rfleak": "steps",
+  "krsf705fr/rfnoise": "steps",
+  "krsf705fr/rffrost": "steps",
+  "krsf705fr/rfcold": "steps",
+  "krsf705fr/rfcode": "steps",
   "krfc704fr/rfwarm": "mixed",
   "krfc704fr/rfice": "model",
   "krfc704fr/rfwater": "steps",
@@ -24079,6 +24097,14 @@
   "kafr/rffrost": "steps",
   "kafr/rfcold": "steps",
   "kafr/rfcode": "steps",
+  "grmc22fr/rfwarm": "mixed",
+  "grmc22fr/rfice": "model",
+  "grmc22fr/rfwater": "steps",
+  "grmc22fr/rfleak": "steps",
+  "grmc22fr/rfnoise": "steps",
+  "grmc22fr/rffrost": "steps",
+  "grmc22fr/rfcold": "steps",
+  "grmc22fr/rfcode": "steps",
   "frfc23fr/rfwarm": "mixed",
   "frfc23fr/rfice": "model",
   "frfc23fr/rfwater": "steps",
@@ -24159,6 +24185,14 @@
   "fdfr/rffrost": "steps",
   "fdfr/rfcold": "steps",
   "fdfr/rfcode": "steps",
+  "boctfr/rfwarm": "mixed",
+  "boctfr/rfice": "mixed",
+  "boctfr/rfwater": "steps",
+  "boctfr/rfleak": "steps",
+  "boctfr/rfnoise": "steps",
+  "boctfr/rffrost": "steps",
+  "boctfr/rfcold": "steps",
+  "boctfr/rfcode": "steps",
   "boclfr/rfwarm": "mixed",
   "boclfr/rfice": "mixed",
   "boclfr/rfwater": "steps",
@@ -63969,6 +64003,18 @@
    "general": 0,
    "withPage": 2
   },
+  "lg8402dr/drheat": {
+   "questions": 3,
+   "reasons": 3,
+   "general": 1,
+   "withPage": 2
+  },
+  "lg8402dr/drslow": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 6
+  },
   "lghpdr/drheat": {
    "questions": 3,
    "reasons": 3,
@@ -64629,6 +64675,18 @@
    "general": 0,
    "withPage": 1
   },
+  "krsf705fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 6
+  },
+  "krsf705fr/rfice": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 1
+  },
   "krfc704fr/rfwarm": {
    "questions": 7,
    "reasons": 8,
@@ -64809,6 +64867,18 @@
    "general": 0,
    "withPage": 0
   },
+  "grmc22fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 2
+  },
+  "grmc22fr/rfice": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 2
+  },
   "frfc23fr/rfwarm": {
    "questions": 7,
    "reasons": 8,
@@ -64928,6 +64998,18 @@
    "reasons": 7,
    "general": 1,
    "withPage": 1
+  },
+  "boctfr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 3,
+   "withPage": 3
+  },
+  "boctfr/rfice": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 4,
+   "withPage": 2
   },
   "boclfr/rfwarm": {
    "questions": 7,
@@ -66601,6 +66683,7 @@
   "frdr": {},
   "sqdr": {},
   "kndr": {},
+  "lg8402dr": {},
   "lghpdr": {},
   "samhpdr": {},
   "whhpdr": {},
@@ -66656,6 +66739,7 @@
   "wrs315fr": {},
   "wrs325fr": {},
   "krfc30fr": {},
+  "krsf705fr": {},
   "krfc704fr": {},
   "krmf706fr": {},
   "wrf560fr": {},
@@ -66671,6 +66755,7 @@
   "whfr": {},
   "mtfr": {},
   "kafr": {},
+  "grmc22fr": {},
   "frfc23fr": {},
   "grsc23fr": {},
   "ffht20fr": {},
@@ -66681,6 +66766,7 @@
   "ffss26fr": {},
   "grsn26fr": {},
   "fdfr": {},
+  "boctfr": {},
   "boclfr": {},
   "bofr": {},
   "knfr": {},
