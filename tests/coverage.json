@@ -21989,6 +21989,14 @@
   "dw80cg40/dwcode": "steps",
   "dw80cg40/dwother": "none",
   "dw80cg40/dwnormal": "none",
+  "dw80j75/dwwater": "model",
+  "dw80j75/dwclean": "steps",
+  "dw80j75/dwdry": "steps",
+  "dw80j75/dwleak": "steps",
+  "dw80j75/dwstart": "steps",
+  "dw80j75/dwcode": "steps",
+  "dw80j75/dwother": "none",
+  "dw80j75/dwnormal": "none",
   "dw80r99/dwwater": "model",
   "dw80r99/dwclean": "steps",
   "dw80r99/dwdry": "steps",
@@ -22189,6 +22197,14 @@
   "fdsh4501/dwcode": "steps",
   "fdsh4501/dwother": "none",
   "fdsh4501/dwnormal": "none",
+  "fgid2479/dwwater": "model",
+  "fgid2479/dwclean": "steps",
+  "fgid2479/dwdry": "steps",
+  "fgid2479/dwleak": "steps",
+  "fgid2479/dwstart": "steps",
+  "fgid2479/dwcode": "steps",
+  "fgid2479/dwother": "none",
+  "fgid2479/dwnormal": "none",
   "fdsp4401/dwwater": "model",
   "fdsp4401/dwclean": "steps",
   "fdsp4401/dwdry": "steps",
@@ -22907,6 +22923,20 @@
   "whfront/wacode": "steps",
   "whfront/warecall": "none",
   "whfront/waring": "none",
+  "wfw92/wadoor": "model",
+  "wfw92/wastart": "mixed",
+  "wfw92/waleak": "mixed",
+  "wfw92/wafill": "mixed",
+  "wfw92/waover": "common",
+  "wfw92/wasupply": "common",
+  "wfw92/wadrain": "mixed",
+  "wfw92/wasmell": "mixed",
+  "wfw92/wapipe": "common",
+  "wfw92/washake": "mixed",
+  "wfw92/waother": "common",
+  "wfw92/wacode": "steps",
+  "wfw92/warecall": "none",
+  "wfw92/waring": "none",
   "wfw9620/wadoor": "model",
   "wfw9620/wastart": "mixed",
   "wfw9620/waleak": "mixed",
@@ -22963,6 +22993,20 @@
   "mtfront/wacode": "steps",
   "mtfront/warecall": "none",
   "mtfront/waring": "none",
+  "mhw8200/wadoor": "model",
+  "mhw8200/wastart": "mixed",
+  "mhw8200/waleak": "mixed",
+  "mhw8200/wafill": "mixed",
+  "mhw8200/waover": "common",
+  "mhw8200/wasupply": "common",
+  "mhw8200/wadrain": "mixed",
+  "mhw8200/wasmell": "mixed",
+  "mhw8200/wapipe": "common",
+  "mhw8200/washake": "mixed",
+  "mhw8200/waother": "common",
+  "mhw8200/wacode": "steps",
+  "mhw8200/warecall": "none",
+  "mhw8200/waring": "none",
   "mhw6630/wadoor": "model",
   "mhw6630/wastart": "mixed",
   "mhw6630/waleak": "mixed",
@@ -61269,6 +61313,12 @@
    "general": 0,
    "withPage": 1
   },
+  "dw80j75/dwwater": {
+   "questions": 4,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 2
+  },
   "dw80r99/dwwater": {
    "questions": 5,
    "reasons": 7,
@@ -61414,6 +61464,12 @@
    "withPage": 5
   },
   "fdsh4501/dwwater": {
+   "questions": 4,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 4
+  },
+  "fgid2479/dwwater": {
    "questions": 4,
    "reasons": 5,
    "general": 0,
@@ -63501,6 +63557,48 @@
    "general": 5,
    "withPage": 0
   },
+  "wfw92/wadoor": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "wfw92/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 0
+  },
+  "wfw92/waleak": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 0
+  },
+  "wfw92/wafill": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 0
+  },
+  "wfw92/wadrain": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 1,
+   "withPage": 0
+  },
+  "wfw92/wasmell": {
+   "questions": 8,
+   "reasons": 10,
+   "general": 4,
+   "withPage": 0
+  },
+  "wfw92/washake": {
+   "questions": 11,
+   "reasons": 11,
+   "general": 5,
+   "withPage": 0
+  },
   "wfw9620/wadoor": {
    "questions": 6,
    "reasons": 6,
@@ -63664,6 +63762,48 @@
    "withPage": 0
   },
   "mtfront/washake": {
+   "questions": 11,
+   "reasons": 11,
+   "general": 5,
+   "withPage": 0
+  },
+  "mhw8200/wadoor": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 0,
+   "withPage": 0
+  },
+  "mhw8200/wastart": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 2,
+   "withPage": 0
+  },
+  "mhw8200/waleak": {
+   "questions": 8,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 0
+  },
+  "mhw8200/wafill": {
+   "questions": 6,
+   "reasons": 7,
+   "general": 2,
+   "withPage": 0
+  },
+  "mhw8200/wadrain": {
+   "questions": 7,
+   "reasons": 9,
+   "general": 1,
+   "withPage": 0
+  },
+  "mhw8200/wasmell": {
+   "questions": 8,
+   "reasons": 10,
+   "general": 4,
+   "withPage": 0
+  },
+  "mhw8200/washake": {
    "questions": 11,
    "reasons": 11,
    "general": 5,
@@ -67390,6 +67530,7 @@
   "ldfn454": {},
   "dw80r50": {},
   "dw80cg40": {},
+  "dw80j75": {},
   "dw80r99": {},
   "dw80r20": {},
   "gdf530": {},
@@ -67415,6 +67556,7 @@
   "fdpc4314": {},
   "fdph4316": {},
   "fdsh4501": {},
+  "fgid2479": {},
   "fdsp4401": {},
   "gdsh4715": {},
   "maytagdw": {},
@@ -67468,10 +67610,12 @@
   "waw285": {},
   "gtw585": {},
   "whfront": {},
+  "wfw92": {},
   "wfw9620": {},
   "wfw56": {},
   "whtop": {},
   "mtfront": {},
+  "mhw8200": {},
   "mhw6630": {},
   "mttop": {},
   "amtop": {},
