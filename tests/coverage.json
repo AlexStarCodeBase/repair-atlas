@@ -23333,6 +23333,26 @@
   "mtc4dr/drvent": "steps",
   "mtc4dr/drwater": "none",
   "mtc4dr/drcare": "none",
+  "wh73dr/drheat": "model",
+  "wh73dr/drslow": "mixed",
+  "wh73dr/drstart": "steps",
+  "wh73dr/drshort": "steps",
+  "wh73dr/drnoise": "steps",
+  "wh73dr/drsmell": "steps",
+  "wh73dr/drcode": "steps",
+  "wh73dr/drvent": "steps",
+  "wh73dr/drwater": "none",
+  "wh73dr/drcare": "none",
+  "wh92dr/drheat": "model",
+  "wh92dr/drslow": "mixed",
+  "wh92dr/drstart": "steps",
+  "wh92dr/drshort": "steps",
+  "wh92dr/drnoise": "steps",
+  "wh92dr/drsmell": "steps",
+  "wh92dr/drcode": "steps",
+  "wh92dr/drvent": "steps",
+  "wh92dr/drwater": "none",
+  "wh92dr/drcare": "none",
   "mt86dr/drheat": "mixed",
   "mt86dr/drslow": "mixed",
   "mt86dr/drstart": "steps",
@@ -23597,6 +23617,14 @@
   "rf55fr/rffrost": "steps",
   "rf55fr/rfcold": "steps",
   "rf55fr/rfcode": "steps",
+  "rfbbfr/rfwarm": "mixed",
+  "rfbbfr/rfice": "mixed",
+  "rfbbfr/rfwater": "steps",
+  "rfbbfr/rfleak": "steps",
+  "rfbbfr/rfnoise": "steps",
+  "rfbbfr/rffrost": "steps",
+  "rfbbfr/rfcold": "steps",
+  "rfbbfr/rfcode": "steps",
   "rfdbfr/rfwarm": "mixed",
   "rfdbfr/rfice": "mixed",
   "rfdbfr/rfwater": "steps",
@@ -23709,6 +23737,14 @@
   "lgd22fr/rffrost": "steps",
   "lgd22fr/rfcold": "steps",
   "lgd22fr/rfcode": "steps",
+  "ldcsfr/rfwarm": "mixed",
+  "ldcsfr/rfice": "mixed",
+  "ldcsfr/rfwater": "steps",
+  "ldcsfr/rfleak": "steps",
+  "ldcsfr/rfnoise": "steps",
+  "ldcsfr/rffrost": "steps",
+  "ldcsfr/rfcold": "steps",
+  "ldcsfr/rfcode": "steps",
   "lg22fr/rfwarm": "mixed",
   "lg22fr/rfice": "mixed",
   "lg22fr/rfwater": "steps",
@@ -23869,6 +23905,14 @@
   "gefr/rffrost": "steps",
   "gefr/rfcold": "steps",
   "gefr/rfcode": "steps",
+  "wrs315fr/rfwarm": "mixed",
+  "wrs315fr/rfice": "model",
+  "wrs315fr/rfwater": "steps",
+  "wrs315fr/rfleak": "steps",
+  "wrs315fr/rfnoise": "steps",
+  "wrs315fr/rffrost": "steps",
+  "wrs315fr/rfcold": "steps",
+  "wrs315fr/rfcode": "steps",
   "wrs325fr/rfwarm": "mixed",
   "wrs325fr/rfice": "model",
   "wrs325fr/rfwater": "steps",
@@ -63609,6 +63653,30 @@
    "general": 1,
    "withPage": 4
   },
+  "wh73dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 4
+  },
+  "wh73dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 4
+  },
+  "wh92dr/drheat": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
+   "withPage": 3
+  },
+  "wh92dr/drslow": {
+   "questions": 6,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 4
+  },
   "mt86dr/drheat": {
    "questions": 5,
    "reasons": 5,
@@ -63945,6 +64013,18 @@
    "general": 1,
    "withPage": 4
   },
+  "rfbbfr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 5
+  },
+  "rfbbfr/rfice": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 1,
+   "withPage": 1
+  },
   "rfdbfr/rfwarm": {
    "questions": 7,
    "reasons": 8,
@@ -64108,6 +64188,18 @@
    "withPage": 5
   },
   "lgd22fr/rfice": {
+   "questions": 7,
+   "reasons": 7,
+   "general": 4,
+   "withPage": 1
+  },
+  "ldcsfr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 2,
+   "withPage": 5
+  },
+  "ldcsfr/rfice": {
    "questions": 7,
    "reasons": 7,
    "general": 4,
@@ -64351,6 +64443,18 @@
    "questions": 6,
    "reasons": 6,
    "general": 1,
+   "withPage": 0
+  },
+  "wrs315fr/rfwarm": {
+   "questions": 7,
+   "reasons": 8,
+   "general": 1,
+   "withPage": 0
+  },
+  "wrs315fr/rfice": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 0,
    "withPage": 0
   },
   "wrs325fr/rfwarm": {
@@ -66236,6 +66340,8 @@
   "wh49dr": {},
   "mt62dr": {},
   "mtc4dr": {},
+  "wh73dr": {},
+  "wh92dr": {},
   "mt86dr": {},
   "mt66dr": {},
   "whdr": {},
@@ -66264,6 +66370,7 @@
   "sam28fr": {},
   "rf27fr": {},
   "rf55fr": {},
+  "rfbbfr": {},
   "rfdbfr": {},
   "rf263fr": {},
   "rs25jfr": {},
@@ -66278,6 +66385,7 @@
   "getpfr": {},
   "ge25fr": {},
   "lgd22fr": {},
+  "ldcsfr": {},
   "lg22fr": {},
   "lf24fr": {},
   "lf20fr": {},
@@ -66298,6 +66406,7 @@
   "ge28fr": {},
   "ge27fr": {},
   "gefr": {},
+  "wrs315fr": {},
   "wrs325fr": {},
   "krfc30fr": {},
   "krfc704fr": {},
