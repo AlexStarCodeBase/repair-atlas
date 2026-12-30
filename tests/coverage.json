@@ -25402,7 +25402,55 @@
   "lg33rg/rgsurf": "none",
   "lg33rg/rgcode": "steps",
   "lg33rg/rglock": "common",
-  "lg33rg/rgsafe": "common"
+  "lg33rg/rgsafe": "common",
+  "ip93rg/rgburn": "none",
+  "ip93rg/rgoven": "model",
+  "ip93rg/rgtemp": "mixed",
+  "ip93rg/rgclick": "none",
+  "ip93rg/rgsurf": "steps",
+  "ip93rg/rgcode": "steps",
+  "ip93rg/rglock": "steps",
+  "ip93rg/rgsafe": "common",
+  "ic90rg/rgburn": "none",
+  "ic90rg/rgoven": "model",
+  "ic90rg/rgtemp": "mixed",
+  "ic90rg/rgclick": "none",
+  "ic90rg/rgsurf": "steps",
+  "ic90rg/rgcode": "steps",
+  "ic90rg/rglock": "steps",
+  "ic90rg/rgsafe": "common",
+  "ig60rg/rgburn": "none",
+  "ig60rg/rgoven": "model",
+  "ig60rg/rgtemp": "mixed",
+  "ig60rg/rgclick": "none",
+  "ig60rg/rgsurf": "steps",
+  "ig60rg/rgcode": "steps",
+  "ig60rg/rglock": "steps",
+  "ig60rg/rgsafe": "common",
+  "gw38rg/rgburn": "none",
+  "gw38rg/rgoven": "model",
+  "gw38rg/rgtemp": "mixed",
+  "gw38rg/rgclick": "none",
+  "gw38rg/rgsurf": "none",
+  "gw38rg/rgcode": "steps",
+  "gw38rg/rglock": "steps",
+  "gw38rg/rgsafe": "none",
+  "if30rg/rgburn": "none",
+  "if30rg/rgoven": "mixed",
+  "if30rg/rgtemp": "mixed",
+  "if30rg/rgclick": "none",
+  "if30rg/rgsurf": "steps",
+  "if30rg/rgcode": "steps",
+  "if30rg/rglock": "steps",
+  "if30rg/rgsafe": "common",
+  "hw5irg/rgburn": "none",
+  "hw5irg/rgoven": "none",
+  "hw5irg/rgtemp": "none",
+  "hw5irg/rgclick": "none",
+  "hw5irg/rgsurf": "steps",
+  "hw5irg/rgcode": "steps",
+  "hw5irg/rglock": "none",
+  "hw5irg/rgsafe": "steps"
  },
  "guided": {
   "bes450/nopower": {
@@ -67674,6 +67722,66 @@
    "reasons": 5,
    "general": 2,
    "withPage": 1
+  },
+  "ip93rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 0
+  },
+  "ip93rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "ic90rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 1
+  },
+  "ic90rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "ig60rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 0
+  },
+  "ig60rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "gw38rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 0,
+   "withPage": 0
+  },
+  "gw38rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
+  },
+  "if30rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 0
+  },
+  "if30rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 1,
+   "withPage": 0
   }
  },
  "demos": {
@@ -68697,7 +68805,13 @@
   "wf77rg": {},
   "lg32rg": {},
   "lg36rg": {},
-  "lg33rg": {}
+  "lg33rg": {},
+  "ip93rg": {},
+  "ic90rg": {},
+  "ig60rg": {},
+  "gw38rg": {},
+  "if30rg": {},
+  "hw5irg": {}
  },
  "noPicture": [],
  "faults": [],
