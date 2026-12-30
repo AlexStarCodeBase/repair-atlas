@@ -24513,6 +24513,14 @@
   "elrg/rgcode": "steps",
   "elrg/rglock": "common",
   "elrg/rgsafe": "common",
+  "kerg/rgburn": "mixed",
+  "kerg/rgoven": "mixed",
+  "kerg/rgtemp": "mixed",
+  "kerg/rgclick": "common",
+  "kerg/rgsurf": "common",
+  "kerg/rgcode": "steps",
+  "kerg/rglock": "steps",
+  "kerg/rgsafe": "common",
   "cfrg/rgburn": "model",
   "cfrg/rgoven": "model",
   "cfrg/rgtemp": "mixed",
@@ -25056,7 +25064,63 @@
   "el45rg/rgsurf": "steps",
   "el45rg/rgcode": "steps",
   "el45rg/rglock": "steps",
-  "el45rg/rgsafe": "common"
+  "el45rg/rgsafe": "common",
+  "kn10rg/rgburn": "none",
+  "kn10rg/rgoven": "mixed",
+  "kn10rg/rgtemp": "mixed",
+  "kn10rg/rgclick": "none",
+  "kn10rg/rgsurf": "common",
+  "kn10rg/rgcode": "steps",
+  "kn10rg/rglock": "steps",
+  "kn10rg/rgsafe": "common",
+  "kn90rg/rgburn": "none",
+  "kn90rg/rgoven": "mixed",
+  "kn90rg/rgtemp": "mixed",
+  "kn90rg/rgclick": "none",
+  "kn90rg/rgsurf": "common",
+  "kn90rg/rgcode": "steps",
+  "kn90rg/rglock": "steps",
+  "kn90rg/rgsafe": "common",
+  "kn46rg/rgburn": "none",
+  "kn46rg/rgoven": "mixed",
+  "kn46rg/rgtemp": "mixed",
+  "kn46rg/rgclick": "none",
+  "kn46rg/rgsurf": "common",
+  "kn46rg/rgcode": "steps",
+  "kn46rg/rglock": "steps",
+  "kn46rg/rgsafe": "common",
+  "kn95rg/rgburn": "none",
+  "kn95rg/rgoven": "mixed",
+  "kn95rg/rgtemp": "mixed",
+  "kn95rg/rgclick": "none",
+  "kn95rg/rgsurf": "common",
+  "kn95rg/rgcode": "steps",
+  "kn95rg/rglock": "steps",
+  "kn95rg/rgsafe": "common",
+  "kn74rg/rgburn": "mixed",
+  "kn74rg/rgoven": "mixed",
+  "kn74rg/rgtemp": "mixed",
+  "kn74rg/rgclick": "common",
+  "kn74rg/rgsurf": "none",
+  "kn74rg/rgcode": "steps",
+  "kn74rg/rglock": "steps",
+  "kn74rg/rgsafe": "common",
+  "kn75rg/rgburn": "mixed",
+  "kn75rg/rgoven": "mixed",
+  "kn75rg/rgtemp": "mixed",
+  "kn75rg/rgclick": "common",
+  "kn75rg/rgsurf": "none",
+  "kn75rg/rgcode": "steps",
+  "kn75rg/rglock": "steps",
+  "kn75rg/rgsafe": "common",
+  "kn70rg/rgburn": "mixed",
+  "kn70rg/rgoven": "mixed",
+  "kn70rg/rgtemp": "mixed",
+  "kn70rg/rgclick": "common",
+  "kn70rg/rgsurf": "none",
+  "kn70rg/rgcode": "steps",
+  "kn70rg/rglock": "steps",
+  "kn70rg/rgsafe": "common"
  },
  "guided": {
   "bes450/nopower": {
@@ -66009,6 +66073,24 @@
    "general": 5,
    "withPage": 0
   },
+  "kerg/rgburn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 3,
+   "withPage": 0
+  },
+  "kerg/rgoven": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 3,
+   "withPage": 0
+  },
+  "kerg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 0
+  },
   "cfrg/rgburn": {
    "questions": 6,
    "reasons": 6,
@@ -66724,6 +66806,108 @@
    "withPage": 0
   },
   "el45rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 0
+  },
+  "kn10rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 0
+  },
+  "kn10rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 0
+  },
+  "kn90rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 0
+  },
+  "kn90rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 0
+  },
+  "kn46rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 0
+  },
+  "kn46rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 0
+  },
+  "kn95rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 0
+  },
+  "kn95rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 0
+  },
+  "kn74rg/rgburn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 3,
+   "withPage": 0
+  },
+  "kn74rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 0
+  },
+  "kn74rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 0
+  },
+  "kn75rg/rgburn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 3,
+   "withPage": 0
+  },
+  "kn75rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 0
+  },
+  "kn75rg/rgtemp": {
+   "questions": 5,
+   "reasons": 5,
+   "general": 3,
+   "withPage": 0
+  },
+  "kn70rg/rgburn": {
+   "questions": 6,
+   "reasons": 6,
+   "general": 3,
+   "withPage": 0
+  },
+  "kn70rg/rgoven": {
+   "questions": 4,
+   "reasons": 4,
+   "general": 1,
+   "withPage": 0
+  },
+  "kn70rg/rgtemp": {
    "questions": 5,
    "reasons": 5,
    "general": 3,
@@ -67645,6 +67829,7 @@
   "karg": {},
   "borg": {},
   "elrg": {},
+  "kerg": {},
   "cfrg": {},
   "ge66rg": {},
   "gb60rg": {},
@@ -67712,7 +67897,14 @@
   "lg38rg": {},
   "lg83rg": {},
   "lg30rg": {},
-  "el45rg": {}
+  "el45rg": {},
+  "kn10rg": {},
+  "kn90rg": {},
+  "kn46rg": {},
+  "kn95rg": {},
+  "kn74rg": {},
+  "kn75rg": {},
+  "kn70rg": {}
  },
  "noPicture": [],
  "faults": [],
